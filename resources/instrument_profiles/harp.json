@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "profile.harp.concert",
+  "name": "콘서트 하프",
+  "family": "strings_plucked",
+  "range_general_midi": [
+    23,
+    104
+  ],
+  "range_recommended_midi": [
+    24,
+    103
+  ],
+  "transposition_semitones": 0,
+  "notation": "대보표(높은음자리표+낮은음자리표)",
+  "polyphony": "다성(양손, 손가락 4개씩)",
+  "envelope": {
+    "attack": "발현음",
+    "decay": "자연 감쇠, 저음 현 울림 길게"
+  },
+  "breath": false,
+  "techniques": [
+    "arpeggio",
+    "glissando",
+    "harmonics",
+    "pres_de_la_table",
+    "string_resonance",
+    "damping"
+  ],
+  "physical_limits": [
+    "페달 설정에 따른 반음 제약(글리산도 음계)",
+    "한 손 최대 약 1옥타브 반 뻗기"
+  ],
+  "sources": [
+    {
+      "status": "미확인",
+      "note": "STEP 0 예시 프로필. 음역·연주법 값은 일반 관현악법 지식에서 옮긴 것으로 문헌 출처를 아직 확인하지 않았다(STEP 3에서 출처 확정)."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "T_ffmpeg_decode",
+  "status": "PASS",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "time": "2026-11-27T13:06:50+0000"
+  },
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "source": "<repo>/artifacts/step0/analysis/melody_flute_liquidsfz.wav",
+  "results": {
+    "wav": {
+      "encode_ok": true,
+      "decode_ok": true,
+      "encoded_bytes": 4248102,
+      "decoded_frames": 708000,
+      "source_frames": 708000,
+      "frame_diff": 0,
+      "estimated_start_offset_samples": 0,
+      "libsndfile_direct_decode": "가능(708000 frames)"
+    },
+    "flac": {
+      "encode_ok": true,
+      "decode_ok": true,
+      "encoded_bytes": 1480178,
+      "decoded_frames": 708000,
+      "source_frames": 708000,
+      "frame_diff": 0,
+      "estimated_start_offset_samples": 0,
+      "libsndfile_direct_decode": "가능(708000 frames)"
+    },
+    "mp3": {
+      "encode_ok": true,
+      "decode_ok": true,
+      "encoded_bytes": 355437,
+      "decoded_frames": 708000,
+      "source_frames": 708000,
+      "frame_diff": 0,
+      "estimated_start_offset_samples": 0,
+      "libsndfile_direct_decode": "가능(708000 frames)"
+    },
+    "ogg": {
+      "encode_ok": true,
+      "decode_ok": true,
+      "encoded_bytes": 194250,
+      "decoded_frames": 708000,
+      "source_frames": 708000,
+      "frame_diff": 0,
+      "estimated_start_offset_samples": 0,
+      "libsndfile_direct_decode": "가능(708000 frames)"
+    },
+    "m4a": {
+      "encode_ok": true,
+      "decode_ok": true,
+      "encoded_bytes": 291179,
+      "decoded_frames": 708608,
+      "source_frames": 708000,
+      "frame_diff": 608,
+      "estimated_start_offset_samples": 0,
+      "libsndfile_direct_decode": "불가: LibsndfileError"
+    }
+  },
+  "note": "디코딩 가능 여부는 이 FFmpeg 빌드 기준. 시험 파일은 자체 렌더를 FFmpeg로 인코딩한 것(외부 실제 파일 아님). frame_diff/start_offset은 인코더 지연·패딩 영향",
+  "command": "<analysis-venv>/bin/python tools/run_analysis_step0.py"
+}

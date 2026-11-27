@@ -1,0 +1,18 @@
+{
+  "_fixture_note": "STEP 0 fixture. 실제 공급자 응답이 아니라 공식 문서(조사일 2026-11-27)에 맞춰 손으로 만든 형식 시험용 데이터",
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": []
+      },
+      "finishReason": "SAFETY",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 90,
+    "candidatesTokenCount": 0,
+    "totalTokenCount": 90
+  }
+}

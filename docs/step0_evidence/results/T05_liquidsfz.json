@@ -1,0 +1,715 @@
+{
+  "id": "T05_liquidsfz",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-11-27T13:13:26+0000"
+  },
+  "patches": [
+    {
+      "patch": "vsco_harp_liquidsfz",
+      "engine": "liquidsfz",
+      "file": "~/step0-samples/vsco2ce/Harp.sfz",
+      "program": 0,
+      "info": {
+        "engine": "liquidsfz",
+        "engine_version": "0.4.2",
+        "unknown_opcodes": [
+          "ampeg_dynamic"
+        ],
+        "key_labels": [
+          [
+            28,
+            ""
+          ],
+          [
+            29,
+            ""
+          ],
+          [
+            30,
+            ""
+          ],
+          [
+            31,
+            ""
+          ],
+          [
+            32,
+            ""
+          ],
+          [
+            33,
+            ""
+          ],
+          [
+            34,
+            ""
+          ],
+          [
+            35,
+            ""
+          ],
+          [
+            36,
+            ""
+          ],
+          [
+            37,
+            ""
+          ],
+          [
+            38,
+            ""
+          ],
+          [
+            39,
+            ""
+          ],
+          [
+            40,
+            ""
+          ],
+          [
+            41,
+            ""
+          ],
+          [
+            42,
+            ""
+          ],
+          [
+            43,
+            ""
+          ],
+          [
+            44,
+            ""
+          ],
+          [
+            45,
+            ""
+          ],
+          [
+            46,
+            ""
+          ],
+          [
+            47,
+            ""
+          ],
+          [
+            48,
+            ""
+          ],
+          [
+            49,
+            ""
+          ],
+          [
+            50,
+            ""
+          ],
+          [
+            51,
+            ""
+          ],
+          [
+            52,
+            ""
+          ],
+          [
+            53,
+            ""
+          ],
+          [
+            54,
+            ""
+          ],
+          [
+            55,
+            ""
+          ],
+          [
+            56,
+            ""
+          ],
+          [
+            57,
+            ""
+          ],
+          [
+            58,
+            ""
+          ],
+          [
+            59,
+            ""
+          ],
+          [
+            60,
+            ""
+          ],
+          [
+            61,
+            ""
+          ],
+          [
+            62,
+            ""
+          ],
+          [
+            63,
+            ""
+          ],
+          [
+            64,
+            ""
+          ],
+          [
+            65,
+            ""
+          ],
+          [
+            66,
+            ""
+          ],
+          [
+            67,
+            ""
+          ],
+          [
+            68,
+            ""
+          ],
+          [
+            69,
+            ""
+          ],
+          [
+            70,
+            ""
+          ],
+          [
+            71,
+            ""
+          ],
+          [
+            72,
+            ""
+          ],
+          [
+            73,
+            ""
+          ],
+          [
+            74,
+            ""
+          ],
+          [
+            75,
+            ""
+          ],
+          [
+            76,
+            ""
+          ],
+          [
+            77,
+            ""
+          ],
+          [
+            78,
+            ""
+          ],
+          [
+            79,
+            ""
+          ],
+          [
+            80,
+            ""
+          ],
+          [
+            81,
+            ""
+          ],
+          [
+            82,
+            ""
+          ],
+          [
+            83,
+            ""
+          ],
+          [
+            84,
+            ""
+          ],
+          [
+            85,
+            ""
+          ],
+          [
+            86,
+            ""
+          ],
+          [
+            87,
+            ""
+          ],
+          [
+            88,
+            ""
+          ],
+          [
+            89,
+            ""
+          ],
+          [
+            90,
+            ""
+          ],
+          [
+            91,
+            ""
+          ],
+          [
+            92,
+            ""
+          ],
+          [
+            93,
+            ""
+          ],
+          [
+            94,
+            ""
+          ],
+          [
+            95,
+            ""
+          ],
+          [
+            96,
+            ""
+          ],
+          [
+            97,
+            ""
+          ],
+          [
+            98,
+            ""
+          ],
+          [
+            99,
+            ""
+          ],
+          [
+            100,
+            ""
+          ],
+          [
+            101,
+            ""
+          ]
+        ],
+        "features": {
+          "cc": "yes",
+          "load_warnings": "1",
+          "note_on_off": "yes",
+          "pitch_bend": "yes",
+          "velocity": "yes"
+        }
+      },
+      "peak_dbfs": -25.767735401034226,
+      "onset_sample": 12000,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -37.52447009927928,
+      "rms_after_off_db": [
+        -47.8,
+        -57.2,
+        -64.3,
+        -69.8,
+        -87.2
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -64.99,
+          -49.08,
+          -40.91,
+          -35.38,
+          -32.88
+        ],
+        "centroid_hz": [
+          757.5,
+          757.5,
+          757.5,
+          757.5,
+          757.5
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -240.0,
+        "10": -240.0,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -45.7,
+        "rms_db_without": -49.1,
+        "difference_db": 3.4
+      },
+      "pitch_bend": {
+        "f_before": 259.52,
+        "f_after": 292.1,
+        "ratio": 1.12554,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": 4.8
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T05_liquidsfz_vsco_harp_liquidsfz_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T05_liquidsfz_vsco_harp_liquidsfz_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_24",
+          "max_abs_error": 6.332993507385254e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T05_liquidsfz_vsco_harp_liquidsfz_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.650303602218628e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    },
+    {
+      "patch": "vsco_flute_ks_liquidsfz",
+      "engine": "liquidsfz",
+      "file": "~/step0-samples/vsco2ce/Flute-KS.sfz",
+      "program": 0,
+      "info": {
+        "engine": "liquidsfz",
+        "engine_version": "0.4.2",
+        "unknown_opcodes": [
+          "ampeg_dynamic",
+          "group_label"
+        ],
+        "key_labels": [
+          [
+            36,
+            "[switch] C2 Sustain Non-Vibrato"
+          ],
+          [
+            37,
+            "[switch] C#2 Sustain Vibrato"
+          ],
+          [
+            38,
+            "[switch] D2 Expression Vibrato"
+          ],
+          [
+            39,
+            "[switch] D#2 Staccato"
+          ],
+          [
+            60,
+            ""
+          ],
+          [
+            61,
+            ""
+          ],
+          [
+            62,
+            ""
+          ],
+          [
+            63,
+            ""
+          ],
+          [
+            64,
+            ""
+          ],
+          [
+            65,
+            ""
+          ],
+          [
+            66,
+            ""
+          ],
+          [
+            67,
+            ""
+          ],
+          [
+            68,
+            ""
+          ],
+          [
+            69,
+            ""
+          ],
+          [
+            70,
+            ""
+          ],
+          [
+            71,
+            ""
+          ],
+          [
+            72,
+            ""
+          ],
+          [
+            73,
+            ""
+          ],
+          [
+            74,
+            ""
+          ],
+          [
+            75,
+            ""
+          ],
+          [
+            76,
+            ""
+          ],
+          [
+            77,
+            ""
+          ],
+          [
+            78,
+            ""
+          ],
+          [
+            79,
+            ""
+          ],
+          [
+            80,
+            ""
+          ],
+          [
+            81,
+            ""
+          ],
+          [
+            82,
+            ""
+          ],
+          [
+            83,
+            ""
+          ],
+          [
+            84,
+            ""
+          ],
+          [
+            85,
+            ""
+          ],
+          [
+            86,
+            ""
+          ],
+          [
+            87,
+            ""
+          ],
+          [
+            88,
+            ""
+          ],
+          [
+            89,
+            ""
+          ],
+          [
+            90,
+            ""
+          ],
+          [
+            91,
+            ""
+          ],
+          [
+            92,
+            ""
+          ],
+          [
+            93,
+            ""
+          ],
+          [
+            94,
+            ""
+          ],
+          [
+            95,
+            ""
+          ],
+          [
+            96,
+            ""
+          ]
+        ],
+        "features": {
+          "cc": "yes",
+          "load_warnings": "2",
+          "note_on_off": "yes",
+          "pitch_bend": "yes",
+          "velocity": "yes"
+        }
+      },
+      "peak_dbfs": -21.463238047762246,
+      "onset_sample": 12002,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -28.97346162712929,
+      "rms_after_off_db": [
+        -34.9,
+        -79.8,
+        -240.0,
+        -240.0,
+        -240.0
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -59.26,
+          -43.35,
+          -33.24,
+          -27.71,
+          -25.21
+        ],
+        "centroid_hz": [
+          1118.3,
+          1118.3,
+          1426.7,
+          1426.7,
+          1426.7
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -240.0,
+        "10": -240.0,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -28.1,
+        "rms_db_without": -83.6,
+        "difference_db": 55.5
+      },
+      "pitch_bend": {
+        "f_before": 523.22,
+        "f_after": 587.31,
+        "ratio": 1.1225,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": 0.1
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T05_liquidsfz_vsco_flute_ks_liquidsfz_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T05_liquidsfz_vsco_flute_ks_liquidsfz_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_24",
+          "max_abs_error": 6.705522537231445e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T05_liquidsfz_vsco_flute_ks_liquidsfz_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.7762184143066406e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    }
+  ],
+  "fail_reasons": [],
+  "command": "pytest tests/step0/test_t03_t05_synthesis.py -k t05_liquidsfz",
+  "listening": "청취 미검증(헤드리스 환경, 사람이 듣지 않음)",
+  "keyswitch": {
+    "rms_db_sustain_sw36": -28.4,
+    "rms_db_staccato_sw39": -85.3,
+    "staccato_minus_sustain_db": -56.9,
+    "works": true
+  },
+  "long_hold_rms_db": {
+    "1s": -28.1,
+    "5s": -29.0,
+    "9s": -32.9,
+    "11s": -240.0,
+    "13s": -240.0
+  },
+  "note": "VSCO 플루트 지속 샘플은 약 10~13초이며 루프 지점이 없으면 그 뒤 무음이 정상"
+}

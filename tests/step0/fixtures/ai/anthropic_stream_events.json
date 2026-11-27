@@ -1,0 +1,152 @@
+{
+  "_fixture_note": "STEP 0 fixture. 실제 공급자 응답이 아니라 공식 문서(조사일 2026-11-27)에 맞춰 손으로 만든 형식 시험용 데이터",
+  "events": [
+    {
+      "type": "message_start",
+      "message": {
+        "id": "msg_s",
+        "type": "message",
+        "role": "assistant",
+        "content": [],
+        "usage": {
+          "input_tokens": 1900,
+          "output_tokens": 1
+        }
+      }
+    },
+    {
+      "type": "content_block_start",
+      "index": 0,
+      "content_block": {
+        "type": "text",
+        "text": ""
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 0,
+      "delta": {
+        "type": "text_delta",
+        "text": "세기를 조정합니다."
+      }
+    },
+    {
+      "type": "content_block_stop",
+      "index": 0
+    },
+    {
+      "type": "content_block_start",
+      "index": 1,
+      "content_block": {
+        "type": "tool_use",
+        "id": "toolu_s",
+        "name": "submit_suggestion",
+        "input": {}
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "{\"schema_version\": 1, \"base_revision\""
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": ": \"fixture-r1\", \"mode\": \"performer\", "
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "\"scope\": {\"track_ids\": [\"harp-01\"], \""
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "start_tick\": 0, \"end_tick\": 3840}, \"o"
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "perations\": [{\"type\": \"update_perform"
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "ance\", \"note_id\": \"n-01\", \"velocity\":"
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": " 72, \"timing_offset_ms\": 8, \"duration"
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "_scale\": 1.05}, {\"type\": \"update_perf"
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "ormance\", \"note_id\": \"n-03\", \"velocit"
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": "y\": 88}], \"reason\": \"하프의 강약을 조절합니다.\","
+      }
+    },
+    {
+      "type": "content_block_delta",
+      "index": 1,
+      "delta": {
+        "type": "input_json_delta",
+        "partial_json": " \"warnings\": []}"
+      }
+    },
+    {
+      "type": "content_block_stop",
+      "index": 1
+    },
+    {
+      "type": "message_delta",
+      "delta": {
+        "stop_reason": "tool_use"
+      },
+      "usage": {
+        "output_tokens": 240
+      }
+    },
+    {
+      "type": "message_stop"
+    }
+  ]
+}

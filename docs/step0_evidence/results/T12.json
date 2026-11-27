@@ -1,0 +1,317 @@
+{
+  "id": "T12",
+  "status": "PASS",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "time": "2026-11-27T13:06:31+0000"
+  },
+  "criteria_fixed_before_run": "- onset ±50 ms, pitch는 같은 반음(±50 cents)\n  - offset 조건: (a) 무시(onset-only), (b) mir_eval 기본: max(50 ms, 음 길이의 20%)\n  - 정확도 임계값은 정하지 않는다(데이터 부족). 수치만 기록한다.",
+  "versions": {
+    "basic_pitch": "0.4.0",
+    "model": "ICASSP 2022 nmp.onnx",
+    "onnxruntime": "1.32.0",
+    "librosa": "1.0.1",
+    "execution": "CPU(onnxruntime CPUExecutionProvider)"
+  },
+  "install_note": "Python 3.13 + basic-pitch 0.4.0은 tensorflow<2.15.1 의존성 때문에 기본 설치 불가 → --no-deps + onnxruntime으로 ONNX 모델 사용",
+  "basic_pitch_defaults": {
+    "onset_threshold": 0.5,
+    "frame_threshold": 0.3,
+    "minimum_note_length_ms": 127.7
+  },
+  "results": {
+    "melody_harp_sfizz": {
+      "kind": "샘플 기반 렌더(SFZ/SF2)",
+      "audio_seconds": 14.75,
+      "reference_notes": 22,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 0.786,
+          "recall": 1.0,
+          "f1": 0.88
+        },
+        "with_offset": {
+          "precision": 0.464,
+          "recall": 0.591,
+          "f1": 0.52
+        },
+        "notes": 28,
+        "seconds": 0.6,
+        "realtime_factor": 0.04,
+        "midi": "<repo>/artifacts/step0/analysis/melody_harp_sfizz.basic_pitch.mid"
+      },
+      "pyin": {
+        "onset_only": {
+          "precision": 0.517,
+          "recall": 0.682,
+          "f1": 0.588
+        },
+        "with_offset": {
+          "precision": 0.414,
+          "recall": 0.545,
+          "f1": 0.471
+        },
+        "notes": 29,
+        "seconds": 11.09,
+        "frame_level": {
+          "Raw Pitch Accuracy": 0.681,
+          "Voicing Recall": 0.979,
+          "Voicing False Alarm": 0.836,
+          "Overall Accuracy": 0.519
+        }
+      }
+    },
+    "melody_flute_liquidsfz": {
+      "kind": "샘플 기반 렌더(SFZ/SF2)",
+      "audio_seconds": 14.75,
+      "reference_notes": 22,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 0.435,
+          "recall": 0.455,
+          "f1": 0.444
+        },
+        "with_offset": {
+          "precision": 0.043,
+          "recall": 0.045,
+          "f1": 0.044
+        },
+        "notes": 23,
+        "seconds": 0.35,
+        "realtime_factor": 0.024,
+        "midi": "<repo>/artifacts/step0/analysis/melody_flute_liquidsfz.basic_pitch.mid"
+      },
+      "pyin": {
+        "onset_only": {
+          "precision": 0.071,
+          "recall": 0.136,
+          "f1": 0.094
+        },
+        "with_offset": {
+          "precision": 0.024,
+          "recall": 0.045,
+          "f1": 0.031
+        },
+        "notes": 42,
+        "seconds": 0.82,
+        "frame_level": {
+          "Raw Pitch Accuracy": 0.843,
+          "Voicing Recall": 0.985,
+          "Voicing False Alarm": 0.373,
+          "Overall Accuracy": 0.776
+        }
+      }
+    },
+    "melody_piano_fluidr3": {
+      "kind": "샘플 기반 렌더(SFZ/SF2)",
+      "audio_seconds": 14.75,
+      "reference_notes": 22,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "with_offset": {
+          "precision": 0.727,
+          "recall": 0.727,
+          "f1": 0.727
+        },
+        "notes": 22,
+        "seconds": 0.3,
+        "realtime_factor": 0.02,
+        "midi": "<repo>/artifacts/step0/analysis/melody_piano_fluidr3.basic_pitch.mid"
+      },
+      "pyin": {
+        "onset_only": {
+          "precision": 0.955,
+          "recall": 0.955,
+          "f1": 0.955
+        },
+        "with_offset": {
+          "precision": 0.909,
+          "recall": 0.909,
+          "f1": 0.909
+        },
+        "notes": 22,
+        "seconds": 0.89,
+        "frame_level": {
+          "Raw Pitch Accuracy": 0.987,
+          "Voicing Recall": 0.994,
+          "Voicing False Alarm": 0.411,
+          "Overall Accuracy": 0.863
+        }
+      }
+    },
+    "melody_flute_fluidr3": {
+      "kind": "샘플 기반 렌더(SFZ/SF2)",
+      "audio_seconds": 14.75,
+      "reference_notes": 22,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 0.952,
+          "recall": 0.909,
+          "f1": 0.93
+        },
+        "with_offset": {
+          "precision": 0.381,
+          "recall": 0.364,
+          "f1": 0.372
+        },
+        "notes": 21,
+        "seconds": 0.28,
+        "realtime_factor": 0.019,
+        "midi": "<repo>/artifacts/step0/analysis/melody_flute_fluidr3.basic_pitch.mid"
+      },
+      "pyin": {
+        "onset_only": {
+          "precision": 0.21,
+          "recall": 0.591,
+          "f1": 0.31
+        },
+        "with_offset": {
+          "precision": 0.081,
+          "recall": 0.227,
+          "f1": 0.119
+        },
+        "notes": 62,
+        "seconds": 0.82,
+        "frame_level": {
+          "Raw Pitch Accuracy": 0.942,
+          "Voicing Recall": 0.99,
+          "Voicing False Alarm": 0.327,
+          "Overall Accuracy": 0.858
+        }
+      }
+    },
+    "melody_flute_expressive": {
+      "kind": "샘플 기반 렌더 + 표현(±6 ms)",
+      "audio_seconds": 14.75,
+      "reference_notes": 22,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 0.435,
+          "recall": 0.455,
+          "f1": 0.444
+        },
+        "with_offset": {
+          "precision": 0.087,
+          "recall": 0.091,
+          "f1": 0.089
+        },
+        "notes": 23,
+        "seconds": 0.32,
+        "realtime_factor": 0.022,
+        "midi": "<repo>/artifacts/step0/analysis/melody_flute_liquidsfz_expressive.basic_pitch.mid"
+      },
+      "pyin": {
+        "onset_only": {
+          "precision": 0.207,
+          "recall": 0.273,
+          "f1": 0.235
+        },
+        "with_offset": {
+          "precision": 0.207,
+          "recall": 0.273,
+          "f1": 0.235
+        },
+        "notes": 29,
+        "seconds": 0.91,
+        "frame_level": {
+          "Raw Pitch Accuracy": 0.859,
+          "Voicing Recall": 0.989,
+          "Voicing False Alarm": 0.335,
+          "Overall Accuracy": 0.799
+        }
+      }
+    },
+    "melody_sine": {
+      "kind": "합성 사인 fixture",
+      "audio_seconds": 12.75,
+      "reference_notes": 22,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "with_offset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "notes": 22,
+        "seconds": 0.23,
+        "realtime_factor": 0.018,
+        "midi": "<repo>/artifacts/step0/analysis/melody_sine_synthetic.basic_pitch.mid"
+      },
+      "pyin": {
+        "onset_only": {
+          "precision": 0.759,
+          "recall": 1.0,
+          "f1": 0.863
+        },
+        "with_offset": {
+          "precision": 0.759,
+          "recall": 1.0,
+          "f1": 0.863
+        },
+        "notes": 29,
+        "seconds": 0.77,
+        "frame_level": {
+          "Raw Pitch Accuracy": 0.997,
+          "Voicing Recall": 0.999,
+          "Voicing False Alarm": 0.347,
+          "Overall Accuracy": 0.926
+        }
+      }
+    },
+    "chords_piano_fluidr3": {
+      "kind": "샘플 기반 렌더(화음)",
+      "audio_seconds": 14.52,
+      "reference_notes": 40,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 0.744,
+          "recall": 0.725,
+          "f1": 0.734
+        },
+        "with_offset": {
+          "precision": 0.59,
+          "recall": 0.575,
+          "f1": 0.582
+        },
+        "notes": 39,
+        "seconds": 0.31,
+        "realtime_factor": 0.021,
+        "midi": "<repo>/artifacts/step0/analysis/chords_piano_fluidr3.basic_pitch.mid"
+      }
+    },
+    "chords_piano_musescore_sf3": {
+      "kind": "샘플 기반 렌더(화음)",
+      "audio_seconds": 14.52,
+      "reference_notes": 40,
+      "basic_pitch": {
+        "onset_only": {
+          "precision": 0.787,
+          "recall": 0.925,
+          "f1": 0.851
+        },
+        "with_offset": {
+          "precision": 0.553,
+          "recall": 0.65,
+          "f1": 0.598
+        },
+        "notes": 47,
+        "seconds": 0.27,
+        "realtime_factor": 0.019,
+        "midi": "<repo>/artifacts/step0/analysis/chords_piano_musescore_sf3.basic_pitch.mid"
+      }
+    }
+  },
+  "status_reason": "실행·MIDI 출력·정답 비교를 수행함(통과 기준은 실행과 기록). 실제 연주 녹음 시험은 BLOCKED",
+  "real_recordings": "BLOCKED: 정답 MIDI가 있는 실제 연주 녹음 없음",
+  "gpu": "SKIPPED: GPU 없음",
+  "command": "<analysis-venv>/bin/python tools/run_analysis_step0.py"
+}

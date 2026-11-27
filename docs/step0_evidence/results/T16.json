@@ -1,0 +1,15 @@
+{
+  "id": "T16",
+  "status": "BLOCKED",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-11-27T13:14:11+0000"
+  },
+  "reason": "공식 기준 음원(EBU Tech 3341/3342 시험 세트 등)과 독립 참조 측정기 결과를 확보하지 못함. sanity 결과는 T16_sanity",
+  "to_unblock": "EBU 'loudness test set' WAV를 받아 tools 경로에 두고 같은 시험을 실행(호스트 tech.ebu.ch 허용 필요)"
+}

@@ -1,0 +1,51 @@
+{
+  "_fixture_note": "STEP 0 fixture. 실제 공급자 응답이 아니라 공식 문서(조사일 2026-11-27)에 맞춰 손으로 만든 형식 시험용 데이터",
+  "id": "msg_fixture_001",
+  "type": "message",
+  "role": "assistant",
+  "model": "fixture-anthropic-model",
+  "content": [
+    {
+      "type": "text",
+      "text": "두 음의 세기를 조정하겠습니다."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_fixture_001",
+      "name": "submit_suggestion",
+      "input": {
+        "schema_version": 1,
+        "base_revision": "fixture-r1",
+        "mode": "performer",
+        "scope": {
+          "track_ids": [
+            "harp-01"
+          ],
+          "start_tick": 0,
+          "end_tick": 3840
+        },
+        "operations": [
+          {
+            "type": "update_performance",
+            "note_id": "n-01",
+            "velocity": 72,
+            "timing_offset_ms": 8,
+            "duration_scale": 1.05
+          },
+          {
+            "type": "update_performance",
+            "note_id": "n-03",
+            "velocity": 88
+          }
+        ],
+        "reason": "하프의 강약을 조절합니다.",
+        "warnings": []
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+    "input_tokens": 1902,
+    "output_tokens": 240
+  }
+}

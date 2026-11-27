@@ -1,0 +1,425 @@
+[
+ {
+  "pack": "Cathedral Keys",
+  "instrument": "그랜드 피아노",
+  "gm_program": 0,
+  "fluidr3_preset": "Yamaha Grand Piano",
+  "musescore_preset": "Grand Piano",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Chordophones/Zithers/Grand Piano, Kawai",
+   "Chordophones/Zithers/Grand Piano, Kawai - Legacy",
+   "Chordophones/Zithers/Grand Piano, Steinway B"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Cathedral Keys",
+  "instrument": "업라이트 피아노",
+  "gm_program": null,
+  "fluidr3_preset": null,
+  "musescore_preset": null,
+  "vsco2ce_sfz": "UprightPiano.sfz",
+  "vcsl_dirs": [
+   "Chordophones/Zithers/Upright Piano, Knight",
+   "Chordophones/Zithers/Upright Piano, Yamaha"
+  ],
+  "note": "GM에 업라이트 없음"
+ },
+ {
+  "pack": "Cathedral Keys",
+  "instrument": "파이프 오르간",
+  "gm_program": 19,
+  "fluidr3_preset": "Church Organ",
+  "musescore_preset": "Church Organ",
+  "vsco2ce_sfz": "OrganLoud.sfz",
+  "vcsl_dirs": [
+   "Aerophones/Edge-blown Aerophones/Pipe Organ"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Cathedral Keys",
+  "instrument": "하프시코드",
+  "gm_program": 6,
+  "fluidr3_preset": "Harpsichord",
+  "musescore_preset": "Harpsichord",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Chordophones/Zithers/Harpsichord, English",
+   "Chordophones/Zithers/Harpsichord, Flemish",
+   "Chordophones/Zithers/Harpsichord, French",
+   "Chordophones/Zithers/Harpsichord, Italian"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Celestial Chimes",
+  "instrument": "오르골",
+  "gm_program": 10,
+  "fluidr3_preset": "Music Box",
+  "musescore_preset": "Music Box",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Celestial Chimes",
+  "instrument": "칼림바",
+  "gm_program": 108,
+  "fluidr3_preset": "Kalimba",
+  "musescore_preset": "Kalimba",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Idiophones/Plucked Idiophones/Kalimba, Kenya",
+   "Idiophones/Plucked Idiophones/Kalimba, Tanzania"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Celestial Chimes",
+  "instrument": "첼레스타",
+  "gm_program": 8,
+  "fluidr3_preset": "Celesta",
+  "musescore_preset": "Celesta",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Celestial Chimes",
+  "instrument": "글로켄슈필",
+  "gm_program": 9,
+  "fluidr3_preset": "Glockenspiel",
+  "musescore_preset": "Glockenspiel",
+  "vsco2ce_sfz": "Glockenspiel.sfz",
+  "vcsl_dirs": [
+   "Idiophones/Struck Idiophones/Glockenspiel",
+   "Idiophones/Struck Idiophones/Tubular Glockenspiel"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Celestial Chimes",
+  "instrument": "비브라폰",
+  "gm_program": 11,
+  "fluidr3_preset": "Vibraphone",
+  "musescore_preset": "Vibraphone",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Idiophones/Struck Idiophones/Vibraphone"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Silken Strings",
+  "instrument": "콘서트 하프",
+  "gm_program": 46,
+  "fluidr3_preset": "Harp",
+  "musescore_preset": "Harp",
+  "vsco2ce_sfz": "Harp.sfz",
+  "vcsl_dirs": [
+   "Chordophones/Composite Chordophones/Concert Harp"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Silken Strings",
+  "instrument": "포크 하프",
+  "gm_program": null,
+  "fluidr3_preset": null,
+  "musescore_preset": null,
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Chordophones/Composite Chordophones/Folk Harp"
+  ],
+  "note": "GM은 하프 1종(46)뿐"
+ },
+ {
+  "pack": "Silken Strings",
+  "instrument": "어쿠스틱 기타",
+  "gm_program": 25,
+  "fluidr3_preset": "Steel String Guitar",
+  "musescore_preset": "Steel String Guitar",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Silken Strings",
+  "instrument": "클래식 기타",
+  "gm_program": 24,
+  "fluidr3_preset": "Nylon String Guitar",
+  "musescore_preset": "Nylon String Guitar",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Silken Strings",
+  "instrument": "바이올린",
+  "gm_program": 40,
+  "fluidr3_preset": "Violin",
+  "musescore_preset": "Violin",
+  "vsco2ce_sfz": "SViolin-KS.sfz",
+  "vcsl_dirs": [],
+  "note": "VSCO는 독주 바이올린"
+ },
+ {
+  "pack": "Silken Strings",
+  "instrument": "비올라",
+  "gm_program": 41,
+  "fluidr3_preset": "Viola",
+  "musescore_preset": "Viola",
+  "vsco2ce_sfz": "ViolaEns-KS.sfz",
+  "vcsl_dirs": [],
+  "note": "VSCO는 앙상블(독주 아님)"
+ },
+ {
+  "pack": "Silken Strings",
+  "instrument": "첼로",
+  "gm_program": 42,
+  "fluidr3_preset": "Cello",
+  "musescore_preset": "Cello",
+  "vsco2ce_sfz": "CelloEns-KS.sfz",
+  "vcsl_dirs": [],
+  "note": "VSCO는 앙상블(독주 아님)"
+ },
+ {
+  "pack": "Sylvan Winds",
+  "instrument": "플루트",
+  "gm_program": 73,
+  "fluidr3_preset": "Flute",
+  "musescore_preset": "Flute",
+  "vsco2ce_sfz": "Flute-KS.sfz",
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Sylvan Winds",
+  "instrument": "오카리나",
+  "gm_program": 79,
+  "fluidr3_preset": "Ocarina",
+  "musescore_preset": "Ocarina",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Aerophones/Edge-blown Aerophones/Ocarina, Small",
+   "Aerophones/Edge-blown Aerophones/Ocarina, Typical"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Sylvan Winds",
+  "instrument": "리코더",
+  "gm_program": 74,
+  "fluidr3_preset": "Recorder",
+  "musescore_preset": "Recorder",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder",
+   "Aerophones/Edge-blown Aerophones/Baroque Bass Recorder",
+   "Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder",
+   "Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Sylvan Winds",
+  "instrument": "팬플루트",
+  "gm_program": 75,
+  "fluidr3_preset": "Pan Flute",
+  "musescore_preset": "Pan Flute",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Sylvan Winds",
+  "instrument": "클라리넷",
+  "gm_program": 71,
+  "fluidr3_preset": "Clarinet",
+  "musescore_preset": "Clarinet",
+  "vsco2ce_sfz": "Clarinet-KS.sfz",
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Sylvan Winds",
+  "instrument": "오보에",
+  "gm_program": 68,
+  "fluidr3_preset": "Oboe",
+  "musescore_preset": "Oboe",
+  "vsco2ce_sfz": "OboeSusVib.sfz",
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Ancient Kingdom",
+  "instrument": "류트",
+  "gm_program": null,
+  "fluidr3_preset": null,
+  "musescore_preset": null,
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "GM에 없음. 나일론 기타(24) 등으로 대체 필요"
+ },
+ {
+  "pack": "Ancient Kingdom",
+  "instrument": "리라",
+  "gm_program": null,
+  "fluidr3_preset": null,
+  "musescore_preset": null,
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "GM에 없음. 하프(46)·고토(107) 등으로 대체 필요"
+ },
+ {
+  "pack": "Ancient Kingdom",
+  "instrument": "만돌린",
+  "gm_program": null,
+  "fluidr3_preset": null,
+  "musescore_preset": null,
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "GM에 없음"
+ },
+ {
+  "pack": "Ancient Kingdom",
+  "instrument": "덜시머",
+  "gm_program": 15,
+  "fluidr3_preset": "Dulcimer",
+  "musescore_preset": "Dulcimer",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [
+   "Chordophones/Zithers/Psaltery, Bowed and Plucked"
+  ],
+  "note": "GM 15는 해머드 덜시머. VCSL Psaltery는 같은 악기가 아님(대체 후보)"
+ },
+ {
+  "pack": "Ancient Kingdom",
+  "instrument": "백파이프",
+  "gm_program": 109,
+  "fluidr3_preset": "BagPipe",
+  "musescore_preset": "Bagpipe",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Royal Orchestra",
+  "instrument": "호른",
+  "gm_program": 60,
+  "fluidr3_preset": "French Horns",
+  "musescore_preset": "French Horns",
+  "vsco2ce_sfz": "FHornSus.sfz",
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Royal Orchestra",
+  "instrument": "트럼펫",
+  "gm_program": 56,
+  "fluidr3_preset": "Trumpet",
+  "musescore_preset": "Trumpet",
+  "vsco2ce_sfz": "TrumpetSus.sfz",
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Royal Orchestra",
+  "instrument": "트롬본",
+  "gm_program": 57,
+  "fluidr3_preset": "Trombone",
+  "musescore_preset": "Trombone",
+  "vsco2ce_sfz": "TromboneSus.sfz",
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Royal Orchestra",
+  "instrument": "튜바",
+  "gm_program": 58,
+  "fluidr3_preset": "Tuba",
+  "musescore_preset": "Tuba",
+  "vsco2ce_sfz": "TubaSus.sfz",
+  "vcsl_dirs": [],
+  "note": ""
+ },
+ {
+  "pack": "Royal Orchestra",
+  "instrument": "팀파니",
+  "gm_program": 47,
+  "fluidr3_preset": "Timpani",
+  "musescore_preset": "Timpani",
+  "vsco2ce_sfz": "Timpani.sfz",
+  "vcsl_dirs": [
+   "Membranophones/Struck Membranophones/Timpani 1",
+   "Membranophones/Struck Membranophones/Timpani 2"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Royal Orchestra",
+  "instrument": "튜블러 벨",
+  "gm_program": 14,
+  "fluidr3_preset": "Tubular Bells",
+  "musescore_preset": "Tubular Bells",
+  "vsco2ce_sfz": "TubularBells.sfz",
+  "vcsl_dirs": [
+   "Idiophones/Struck Idiophones/Tubular Bells 1",
+   "Idiophones/Struck Idiophones/Tubular Bells 2",
+   "Idiophones/Struck Idiophones/Tubular Bells 3 - Legacy"
+  ],
+  "note": ""
+ },
+ {
+  "pack": "Ethereal Voices",
+  "instrument": "혼성 합창",
+  "gm_program": 52,
+  "fluidr3_preset": "Ahh Choir",
+  "musescore_preset": "Choir Aahs",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "GM 52 Choir Aahs(합창 '아' 모음 대체)"
+ },
+ {
+  "pack": "Ethereal Voices",
+  "instrument": "여성 합창",
+  "gm_program": 52,
+  "fluidr3_preset": "Ahh Choir",
+  "musescore_preset": "Choir Aahs",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "성부 구분 없는 GM 대체"
+ },
+ {
+  "pack": "Ethereal Voices",
+  "instrument": "남성 합창",
+  "gm_program": 52,
+  "fluidr3_preset": "Ahh Choir",
+  "musescore_preset": "Choir Aahs",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "성부 구분 없는 GM 대체"
+ },
+ {
+  "pack": "Ethereal Voices",
+  "instrument": "앰비언트 패드",
+  "gm_program": 89,
+  "fluidr3_preset": "Warm Pad",
+  "musescore_preset": "Warm Pad",
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "GM 88~95 신스 패드(합성음)"
+ },
+ {
+  "pack": "Ethereal Voices",
+  "instrument": "드론",
+  "gm_program": null,
+  "fluidr3_preset": null,
+  "musescore_preset": null,
+  "vsco2ce_sfz": null,
+  "vcsl_dirs": [],
+  "note": "전용 패치 없음. 패드 지속음 또는 합성 생성 필요"
+ }
+]

@@ -1,0 +1,70 @@
+// InstrumentBackend 계약 PoC (MASTER_SPEC 2장).
+// 제어 스레드: create/load/unload/capabilities. 오디오 스레드: 이벤트 전달·render.
+#pragma once
+
+#include <cstdint>
+#include <map>
+#include <memory>
+#include <string>
+#include <vector>
+
+namespace fc {
+
+enum class EventType : uint8_t {
+    NoteOff = 0,   // 같은 샘플에서는 NoteOff가 가장 먼저 처리된다
+    Controller = 1,
+    PitchBend = 2,
+    NoteOn = 3,
+};
+
+struct BlockEvent {
+    int offset = 0; // 블록 내부 샘플 오프셋
+    EventType type = EventType::NoteOn;
+    uint8_t channel = 0;
+    uint8_t data1 = 0; // key 또는 CC 번호
+    uint8_t data2 = 0; // velocity 또는 CC 값
+    int32_t bend = 0;  // -8192..8191
+};
+
+// 백엔드가 실제로 확인한 기능. 확인하지 못한 값은 "unknown".
+struct BackendInfo {
+    std::string engine;       // fluidsynth / sfizz / liquidsfz / testpulse
+    std::string engineVersion;
+    std::string sourcePath;
+    bool sampleAccurateEvents = false; // 블록 내부 오프셋을 백엔드가 직접 지원하는가
+    int latencySamples = 0;
+    std::map<std::string, std::string> features; // 키: 기능명, 값: "yes"/"no"/"unknown"/상세
+    std::vector<std::string> unknownOpcodes;    // SFZ 계열만
+    std::vector<std::pair<int, std::string>> presets; // SF2/SF3: (bank*128+program, 이름)
+    std::vector<std::pair<int, std::string>> keyLabels;
+};
+
+class InstrumentBackend {
+public:
+    virtual ~InstrumentBackend() = default;
+
+    // 제어 스레드 전용
+    virtual void prepare(double sampleRate, int maxBlock) = 0;
+    virtual BackendInfo info() const = 0;
+    virtual int activeVoices() const = 0;
+
+    // 오디오 스레드 전용: 블록 하나 분량의 이벤트(오프셋 정렬 완료)를 전달하고 렌더한다.
+    // out[0], out[1]은 frames 길이, 내용을 덮어쓴다.
+    virtual void process(const BlockEvent* events, int numEvents, float* const* out, int frames) = 0;
+    // 즉시 모든 소리 정지(패닉). 오디오 스레드에서 호출.
+    virtual void allSoundOff() = 0;
+};
+
+struct BackendConfig {
+    std::string kind;   // fluidsynth / sfizz / liquidsfz / testpulse
+    std::string path;   // 음원 파일
+    int bank = 0;
+    int program = 0;
+    int polyphony = 256;
+    bool offline = false; // sfizz freewheeling, liquidsfz non-live 등
+};
+
+std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, double sampleRate, int maxBlock);
+std::vector<std::string> availableBackends();
+
+} // namespace fc

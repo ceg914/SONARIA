@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "profile.flute.concert",
+  "name": "플루트",
+  "family": "woodwinds",
+  "range_general_midi": [
+    59,
+    98
+  ],
+  "range_recommended_midi": [
+    60,
+    93
+  ],
+  "transposition_semitones": 0,
+  "notation": "높은음자리표",
+  "polyphony": "단선율",
+  "envelope": {
+    "attack": "호흡 시작(텅잉)",
+    "decay": "호흡 유지 동안 지속"
+  },
+  "breath": true,
+  "techniques": [
+    "legato",
+    "staccato",
+    "vibrato",
+    "flutter_tongue",
+    "double_tongue",
+    "harmonics",
+    "breath_phrasing"
+  ],
+  "physical_limits": [
+    "숨 길이에 따른 프레이즈 길이 제한",
+    "최저음역 음량 작음"
+  ],
+  "sources": [
+    {
+      "status": "미확인",
+      "note": "STEP 0 예시 프로필. 음역·연주법 값은 일반 관현악법 지식에서 옮긴 것으로 문헌 출처를 아직 확인하지 않았다(STEP 3에서 출처 확정)."
+    }
+  ]
+}

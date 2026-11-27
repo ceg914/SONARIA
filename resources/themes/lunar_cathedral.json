@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "lunar_cathedral",
+  "name": "Lunar Cathedral",
+  "description": "달빛이 비치는 대성당처럼 차가운 은청색 강조",
+  "is_default": false,
+  "colors": {
+    "background": "#101116",
+    "panel": "#1C1E26",
+    "border_selection": "#30333F",
+    "accent_primary": "#A5B4CF",
+    "accent_secondary": "#C6C4D2",
+    "text_primary": "#EBEDF4",
+    "success": "#88B59B",
+    "warning": "#D6A66C",
+    "error": "#CC727B",
+    "info": "#8DA9CC",
+    "ai_suggestion": "#B29AD6"
+  },
+  "track_colors": {
+    "keys": "#CDC7BA",
+    "strings": "#C5A477",
+    "woodwinds": "#8EAF9F",
+    "brass": "#C9AD67",
+    "music_box": "#9DADD0",
+    "percussion": "#BB8580",
+    "choir": "#AC9AC9",
+    "synth": "#80AEBE",
+    "ambience": "#89909F",
+    "source_audio": "#A4A8B2"
+  },
+  "typography": {
+    "ui_family": "Pretendard",
+    "numeric_family": "JetBrains Mono",
+    "display_latin_family": "Cinzel",
+    "base_px": 13,
+    "title_px": [
+      16,
+      20
+    ]
+  },
+  "shape": {
+    "radius_px": [
+      3,
+      6
+    ],
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24
+    ],
+    "icon_stroke_px": 1.5,
+    "animation_ms": [
+      100,
+      180
+    ]
+  }
+}

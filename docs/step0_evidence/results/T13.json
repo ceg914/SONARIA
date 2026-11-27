@@ -1,0 +1,112 @@
+{
+  "id": "T13",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-11-27T13:13:59+0000"
+  },
+  "fixture_results": {
+    "openai_function_call.json": {
+      "parsed": true,
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1834,
+        "output_tokens": 212
+      },
+      "stop": "completed"
+    },
+    "openai_structured_output.json": {
+      "parsed": true,
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1790,
+        "output_tokens": 205
+      },
+      "stop": "completed"
+    },
+    "anthropic_tool_use.json": {
+      "parsed": true,
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1902,
+        "output_tokens": 240
+      },
+      "stop": "tool_use"
+    },
+    "anthropic_structured_output.json": {
+      "parsed": true,
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1880,
+        "output_tokens": 230
+      },
+      "stop": "end_turn"
+    },
+    "gemini_function_call.json": {
+      "parsed": true,
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1850,
+        "output_tokens": 220
+      },
+      "stop": "STOP"
+    },
+    "gemini_json_mode.json": {
+      "parsed": true,
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1840,
+        "output_tokens": 210
+      },
+      "stop": "STOP"
+    },
+    "openai_refusal.json": {
+      "suggestion": null,
+      "refusal": "요청을 처리할 수 없습니다."
+    },
+    "anthropic_refusal.json": {
+      "suggestion": null,
+      "refusal": "이 요청은 도와드릴 수 없습니다."
+    },
+    "gemini_safety_block.json": {
+      "suggestion": null,
+      "refusal": "안전 정책으로 차단"
+    },
+    "format_errors": {
+      "openai_truncated_arguments": "거부: JSON 파싱 실패: Unterminated string starting at",
+      "anthropic_wrong_tool": "거부: anthropic: 허용하지 않은 도구 'run_shell'",
+      "gemini_two_calls": "거부: gemini: 편집 명령 호출이 2개입니다(1개만 허용)",
+      "anthropic_max_tokens": "거부: anthropic: max_tokens로 잘린 응답은 적용하지 않습니다"
+    },
+    "stream": {
+      "command_before_block_stop": false,
+      "assembled_equal": true,
+      "truncated_stream": "거부: 끝나지 않은 content block이 남았습니다(스트림 중단)"
+    },
+    "redaction": {
+      "line": "요청 실패 [REDACTED] 경로 ~/projects/a.json",
+      "key_removed": true
+    },
+    "schema_keys": [
+      "base_revision",
+      "mode",
+      "operations",
+      "reason",
+      "schema_version",
+      "scope",
+      "warnings"
+    ]
+  },
+  "real_calls": {
+    "openai": "BLOCKED: API 키 없음",
+    "anthropic": "BLOCKED: API 키 없음",
+    "gemini": "BLOCKED: API 키 없음"
+  },
+  "scope": "fixture 형식 시험만. 실제 공급자 응답·스키마 강제 동작은 미검증",
+  "command": "pytest tests/step0/test_t13_t14_ai.py -k t13"
+}

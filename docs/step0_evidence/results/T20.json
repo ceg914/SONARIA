@@ -1,0 +1,184 @@
+{
+  "id": "T20",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-11-27T13:14:13+0000"
+  },
+  "ctest_returncode": 0,
+  "ctest_tail": [
+    "",
+    "100% tests passed, 0 tests failed out of 2",
+    "",
+    "Total Test time (real) =   0.04 sec"
+  ],
+  "criteria": "각 시나리오 종료 4초 후 활성 발음 0 그리고 마지막 1초 피크 < -90 dBFS; 겹친 같은 음 재발음 1회",
+  "results": {
+    "testpulse": {
+      "stop_with_pedal": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "loop_wrap": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "seek_mid_note": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "overlap_same_pitch": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 0,
+        "retriggers": 1,
+        "stuck": false
+      },
+      "tempo_change": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      }
+    },
+    "fluidsynth_piano": {
+      "stop_with_pedal": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "loop_wrap": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "seek_mid_note": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "overlap_same_pitch": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 0,
+        "retriggers": 1,
+        "stuck": false
+      },
+      "tempo_change": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      }
+    },
+    "sfizz_flute": {
+      "stop_with_pedal": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "loop_wrap": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "seek_mid_note": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "overlap_same_pitch": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 0,
+        "retriggers": 1,
+        "stuck": false
+      },
+      "tempo_change": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      }
+    },
+    "liquidsfz_flute": {
+      "stop_with_pedal": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "loop_wrap": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 3,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "seek_mid_note": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      },
+      "overlap_same_pitch": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 0,
+        "retriggers": 1,
+        "stuck": false
+      },
+      "tempo_change": {
+        "voices_end": 0,
+        "tail_last_second_peak_dbfs": -240.0,
+        "releases_sent": 1,
+        "retriggers": 0,
+        "stuck": false
+      }
+    }
+  },
+  "stuck": {
+    "testpulse": [],
+    "fluidsynth_piano": [],
+    "sfizz_flute": [],
+    "liquidsfz_flute": []
+  },
+  "policy": {
+    "stop": "보유 음표 note off + CC64=0 + 피치 벤드 중앙(릴리스 꼬리는 유지)",
+    "loop_wrap": "루프 끝 샘플에서 보유 음표 해제 후 시작점으로 이동(경계를 넘는 음은 잘림)",
+    "seek": "해제 후 이동, CC64만 chase. 음표 chase 없음",
+    "overlap": "같은 음 겹침은 재발음, note off는 마지막 짝에서만 전달"
+  },
+  "command": "pytest tests/step0/test_t20_scheduling.py"
+}

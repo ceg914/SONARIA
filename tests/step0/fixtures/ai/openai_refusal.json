@@ -1,0 +1,25 @@
+{
+  "_fixture_note": "STEP 0 fixture. 실제 공급자 응답이 아니라 공식 문서(조사일 2026-11-27)에 맞춰 손으로 만든 형식 시험용 데이터",
+  "id": "resp_fixture_003",
+  "object": "response",
+  "status": "completed",
+  "model": "fixture-openai-model",
+  "output": [
+    {
+      "type": "message",
+      "id": "msg_fixture_r",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "refusal",
+          "refusal": "요청을 처리할 수 없습니다."
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 100,
+    "output_tokens": 10,
+    "total_tokens": 110
+  }
+}

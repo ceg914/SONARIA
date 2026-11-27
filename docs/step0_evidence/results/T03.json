@@ -1,0 +1,348 @@
+{
+  "id": "T03",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-11-27T13:12:50+0000"
+  },
+  "patches": [
+    {
+      "patch": "fluidr3_piano",
+      "engine": "fluidsynth",
+      "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+      "program": 0,
+      "info": {
+        "engine": "fluidsynth",
+        "engine_version": "2.3.4",
+        "unknown_opcodes": [],
+        "key_labels": [],
+        "features": {
+          "cc": "yes",
+          "key_range": "unknown(공개 API에서 zone 조회 불가)",
+          "note_on_off": "yes",
+          "pitch_bend": "yes(기본 ±2반음)",
+          "sustain_cc64": "yes",
+          "velocity": "yes",
+          "velocity_layers": "unknown"
+        }
+      },
+      "peak_dbfs": -18.990220432763515,
+      "onset_sample": 12038,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -32.09751300651053,
+      "rms_after_off_db": [
+        -47.8,
+        -107.2,
+        -240.0,
+        -240.0,
+        -240.0
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -59.23,
+          -43.33,
+          -35.13,
+          -29.63,
+          -27.13
+        ],
+        "centroid_hz": [
+          1448.1,
+          1448.1,
+          1448.1,
+          1448.1,
+          1448.1
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -19.3,
+        "10": -18.8,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -39.9,
+        "rms_db_without": -100.7,
+        "difference_db": 60.8
+      },
+      "pitch_bend": {
+        "f_before": 261.53,
+        "f_after": 292.64,
+        "ratio": 1.11896,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": -5.4
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_piano_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_piano_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_24",
+          "max_abs_error": 6.705522537231445e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_piano_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.774728298187256e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    },
+    {
+      "patch": "fluidr3_musicbox",
+      "engine": "fluidsynth",
+      "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+      "program": 10,
+      "info": {
+        "engine": "fluidsynth",
+        "engine_version": "2.3.4",
+        "unknown_opcodes": [],
+        "key_labels": [],
+        "features": {
+          "cc": "yes",
+          "key_range": "unknown(공개 API에서 zone 조회 불가)",
+          "note_on_off": "yes",
+          "pitch_bend": "yes(기본 ±2반음)",
+          "sustain_cc64": "yes",
+          "velocity": "yes",
+          "velocity_layers": "unknown"
+        }
+      },
+      "peak_dbfs": -16.257880663947944,
+      "onset_sample": 12040,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -31.975175707452486,
+      "rms_after_off_db": [
+        -64.7,
+        -109.1,
+        -240.0,
+        -240.0,
+        -240.0
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -58.68,
+          -42.78,
+          -34.58,
+          -29.08,
+          -26.58
+        ],
+        "centroid_hz": [
+          2404.8,
+          2404.8,
+          2404.8,
+          2404.8,
+          2404.8
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -28.6,
+        "10": -16.1,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -56.7,
+        "rms_db_without": -94.4,
+        "difference_db": 37.7
+      },
+      "pitch_bend": {
+        "f_before": 523.59,
+        "f_after": 587.02,
+        "ratio": 1.12116,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": -2.0
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_musicbox_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_musicbox_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_24",
+          "max_abs_error": 7.450580596923828e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_musicbox_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.8835067749023438e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    },
+    {
+      "patch": "fluidr3_church_organ",
+      "engine": "fluidsynth",
+      "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+      "program": 19,
+      "info": {
+        "engine": "fluidsynth",
+        "engine_version": "2.3.4",
+        "unknown_opcodes": [],
+        "key_labels": [],
+        "features": {
+          "cc": "yes",
+          "key_range": "unknown(공개 API에서 zone 조회 불가)",
+          "note_on_off": "yes",
+          "pitch_bend": "yes(기본 ±2반음)",
+          "sustain_cc64": "yes",
+          "velocity": "yes",
+          "velocity_layers": "unknown"
+        }
+      },
+      "peak_dbfs": -17.90030338643904,
+      "onset_sample": 12037,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -27.9326572284971,
+      "rms_after_off_db": [
+        -30.4,
+        -53.9,
+        -77.6,
+        -119.1,
+        -240.0
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -56.25,
+          -40.35,
+          -32.15,
+          -26.65,
+          -24.15
+        ],
+        "centroid_hz": [
+          2121.6,
+          2121.6,
+          2121.6,
+          2121.6,
+          2121.6
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -27.0,
+        "10": -24.4,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -26.3,
+        "rms_db_without": -56.0,
+        "difference_db": 29.7
+      },
+      "pitch_bend": {
+        "f_before": 525.28,
+        "f_after": 589.01,
+        "ratio": 1.12133,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": -1.7
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_church_organ_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_church_organ_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_24",
+          "max_abs_error": 7.450580596923828e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T03_fluidr3_church_organ_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.8864870071411133e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    }
+  ],
+  "fail_reasons": [],
+  "command": "pytest tests/step0/test_t03_t05_synthesis.py -k t03",
+  "listening": "청취 미검증(헤드리스 환경, 사람이 듣지 않음)"
+}

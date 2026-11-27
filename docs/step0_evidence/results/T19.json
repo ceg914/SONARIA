@@ -1,0 +1,227 @@
+{
+  "id": "T19",
+  "status": "FAIL",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-11-27T13:05:00+0000"
+  },
+  "fixture": "melody_mono.mid",
+  "bpm": 96.0,
+  "notes": 22,
+  "renders": {
+    "harp_sfizz": {
+      "wav": "<repo>/artifacts/step0/analysis/melody_harp_sfizz.wav",
+      "peak_dbfs": -20.5,
+      "nan": 0,
+      "lead_s": 0.625,
+      "onsets": {
+        "f1": 0.5,
+        "precision": 0.5,
+        "recall": 0.5,
+        "detected": 22,
+        "reference": 22
+      }
+    },
+    "flute_liquidsfz": {
+      "wav": "<repo>/artifacts/step0/analysis/melody_flute_liquidsfz.wav",
+      "peak_dbfs": -19.8,
+      "nan": 0,
+      "lead_s": 0.625,
+      "onsets": {
+        "f1": 0.348,
+        "precision": 0.255,
+        "recall": 0.545,
+        "detected": 47,
+        "reference": 22
+      }
+    },
+    "piano_fluidr3": {
+      "wav": "<repo>/artifacts/step0/analysis/melody_piano_fluidr3.wav",
+      "peak_dbfs": -17.3,
+      "nan": 0,
+      "lead_s": 0.625,
+      "onsets": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "detected": 22,
+        "reference": 22
+      }
+    },
+    "flute_fluidr3": {
+      "wav": "<repo>/artifacts/step0/analysis/melody_flute_fluidr3.wav",
+      "peak_dbfs": -16.1,
+      "nan": 0,
+      "lead_s": 0.625,
+      "onsets": {
+        "f1": 0.304,
+        "precision": 0.211,
+        "recall": 0.545,
+        "detected": 57,
+        "reference": 22
+      }
+    }
+  },
+  "event_level": {
+    "pulse_count": 22,
+    "expected": 22,
+    "positions_equal": true
+  },
+  "expressive_version": {
+    "wav": "<repo>/artifacts/step0/analysis/melody_flute_liquidsfz_expressive.wav",
+    "humanize_seed": 7,
+    "notes_unchanged": true,
+    "performance_layer": {
+      "0": {
+        "velocity": 60,
+        "duration_scale": 1.0,
+        "offset_ticks": -3
+      },
+      "1": {
+        "velocity": 65,
+        "duration_scale": 1.0,
+        "offset_ticks": -6
+      },
+      "2": {
+        "velocity": 71,
+        "duration_scale": 1.0,
+        "offset_ticks": 3
+      },
+      "3": {
+        "velocity": 77,
+        "duration_scale": 1.0,
+        "offset_ticks": -8
+      },
+      "4": {
+        "velocity": 82,
+        "duration_scale": 1.0,
+        "offset_ticks": 1
+      },
+      "5": {
+        "velocity": 87,
+        "duration_scale": 1.0,
+        "offset_ticks": -2
+      },
+      "6": {
+        "velocity": 91,
+        "duration_scale": 1.0,
+        "offset_ticks": -8
+      },
+      "7": {
+        "velocity": 94,
+        "duration_scale": 0.85,
+        "offset_ticks": 0
+      },
+      "8": {
+        "velocity": 97,
+        "duration_scale": 1.0,
+        "offset_ticks": -9
+      },
+      "9": {
+        "velocity": 98,
+        "duration_scale": 1.0,
+        "offset_ticks": -1
+      },
+      "10": {
+        "velocity": 99,
+        "duration_scale": 1.0,
+        "offset_ticks": -8
+      },
+      "11": {
+        "velocity": 99,
+        "duration_scale": 1.0,
+        "offset_ticks": -8
+      },
+      "12": {
+        "velocity": 98,
+        "duration_scale": 0.85,
+        "offset_ticks": -1
+      },
+      "13": {
+        "velocity": 97,
+        "duration_scale": 1.0,
+        "offset_ticks": 6
+      },
+      "14": {
+        "velocity": 94,
+        "duration_scale": 1.0,
+        "offset_ticks": -7
+      },
+      "15": {
+        "velocity": 91,
+        "duration_scale": 1.0,
+        "offset_ticks": -5
+      },
+      "16": {
+        "velocity": 87,
+        "duration_scale": 0.85,
+        "offset_ticks": 2
+      },
+      "17": {
+        "velocity": 82,
+        "duration_scale": 1.0,
+        "offset_ticks": 8
+      },
+      "18": {
+        "velocity": 77,
+        "duration_scale": 1.0,
+        "offset_ticks": 1
+      },
+      "19": {
+        "velocity": 71,
+        "duration_scale": 1.0,
+        "offset_ticks": -2
+      },
+      "20": {
+        "velocity": 65,
+        "duration_scale": 1.0,
+        "offset_ticks": 9
+      },
+      "21": {
+        "velocity": 60,
+        "duration_scale": 0.85,
+        "offset_ticks": -8
+      }
+    },
+    "onsets": {
+      "f1": 0.471,
+      "precision": 0.414,
+      "recall": 0.545,
+      "detected": 29,
+      "reference": 22
+    },
+    "peak_dbfs": -22.0
+  },
+  "chord_renders": {
+    "piano_fluidr3": {
+      "wav": "<repo>/artifacts/step0/analysis/chords_piano_fluidr3.wav",
+      "lead_s": 0.6818125
+    },
+    "piano_musescore_sf3": {
+      "wav": "<repo>/artifacts/step0/analysis/chords_piano_musescore_sf3.wav",
+      "lead_s": 0.6818125
+    }
+  },
+  "synthetic_sine": {
+    "wav": "<repo>/artifacts/step0/analysis/melody_sine_synthetic.wav",
+    "lead_s": 0.625,
+    "note": "합성 fixture(정답 확인용). 실제 악기 청취 시험을 대신하지 않음"
+  },
+  "listening": "청취 미검증",
+  "command": "python tools/render_step0_fixtures.py",
+  "criteria": "- 이벤트 수준: testpulse 렌더의 펄스 위치·개수 = MIDI 음표 시작 위치·개수(오차 0샘플)\n  - 신호 수준: 악기별 WAV가 유효(NaN 없음, 피크 > -40 dBFS)하고 onset F1 >= 0.9 (±50 ms, mir_eval 방식)\n  - 표현 보정판은 원래 음표 목록을 바꾸지 않는다(음높이/시작/길이 동일, 표현 레이어만 다름)",
+  "post_analysis": {
+    "event_level": "testpulse 펄스 22개가 MIDI 음표 22개의 시작 샘플과 정확히 일치(음표 변경 없음)",
+    "harp_sfizz": "onset 검출 22/22개, 기준 대비 +37~+63 ms로 일정하게 늦음. VSCO 하프 샘플은 1% 크기까지 중앙값 18.7 ms(최대 58.4 ms), 50%까지 35.6 ms → 스케줄 오차가 아니라 음원 attack",
+    "piano_fluidr3": "검출기 자체 지연 약 +16~43 ms 포함해도 ±50 ms 안 → F1 1.0",
+    "flute": "지속 샘플이 피크까지 약 1.6초에 걸쳐 커지고 비브라토가 있어 librosa onset 검출이 가짜 시작점을 다수 검출(47~57개)",
+    "criterion_issue": "시험 전에 정한 오디오 수준 기준(onset F1≥0.9, ±50 ms, librosa 기본 검출기)은 느린 attack 악기에 맞지 않음. 기준은 사후 변경하지 않고 FAIL로 기록",
+    "proposal_needs_user_approval": "T19 오디오 수준 판정을 (a) 패치별 attack 지연을 측정해 보정한 뒤 비교하거나 (b) 정답 음표 위치별 에너지 상승 검사로 바꾸는 안",
+    "product_implication": "PatchCapabilities에 패치별 체감 시작 지연(attack offset)을 기록하고, 트랙 지연 보정(음수 오프셋)을 STEP 5에서 검토"
+  }
+}

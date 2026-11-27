@@ -1,0 +1,53 @@
+# 생성물·빌드 결과 (STEP 0 규칙: 샘플·모델·키·실제 프로젝트·캐시·빌드 결과는 커밋하지 않음)
+artifacts/
+build/
+_build/
+out/
+*.so
+*.pyd
+*.dll
+*.dylib
+*.lib
+*.a
+*.o
+*.obj
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# 음원·모델·대용량 오디오
+*.sf2
+*.sf3
+*.sfz.bak
+samples/
+models/
+*.onnx
+*.tflite
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+# 테스트 fixture 중 자체 생성한 작은 파일만 예외로 허용
+!tests/step0/fixtures/*.mid
+!tests/step0/fixtures/*.json
+
+# 비밀 정보
+.env
+*.key
+secrets*.json
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv*/
+*.egg-info/
+
+# 에디터/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

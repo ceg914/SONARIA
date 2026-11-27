@@ -1,0 +1,185 @@
+{
+ "name": "melody_mono",
+ "bpm": 96.0,
+ "ppq": 960,
+ "program": 73,
+ "notes": [
+  {
+   "start_tick": 0,
+   "length_tick": 864,
+   "pitch": 62,
+   "velocity": 70,
+   "onset_s": 0.0,
+   "offset_s": 0.5625
+  },
+  {
+   "start_tick": 960,
+   "length_tick": 432,
+   "pitch": 64,
+   "velocity": 77,
+   "onset_s": 0.625,
+   "offset_s": 0.90625
+  },
+  {
+   "start_tick": 1440,
+   "length_tick": 432,
+   "pitch": 65,
+   "velocity": 84,
+   "onset_s": 0.9375,
+   "offset_s": 1.21875
+  },
+  {
+   "start_tick": 1920,
+   "length_tick": 864,
+   "pitch": 69,
+   "velocity": 91,
+   "onset_s": 1.25,
+   "offset_s": 1.8125
+  },
+  {
+   "start_tick": 2880,
+   "length_tick": 1296,
+   "pitch": 72,
+   "velocity": 98,
+   "onset_s": 1.875,
+   "offset_s": 2.71875
+  },
+  {
+   "start_tick": 4320,
+   "length_tick": 432,
+   "pitch": 71,
+   "velocity": 105,
+   "onset_s": 2.8125,
+   "offset_s": 3.09375
+  },
+  {
+   "start_tick": 4800,
+   "length_tick": 864,
+   "pitch": 69,
+   "velocity": 72,
+   "onset_s": 3.125,
+   "offset_s": 3.6875
+  },
+  {
+   "start_tick": 5760,
+   "length_tick": 864,
+   "pitch": 67,
+   "velocity": 79,
+   "onset_s": 3.75,
+   "offset_s": 4.3125
+  },
+  {
+   "start_tick": 6720,
+   "length_tick": 432,
+   "pitch": 65,
+   "velocity": 86,
+   "onset_s": 4.375,
+   "offset_s": 4.65625
+  },
+  {
+   "start_tick": 7200,
+   "length_tick": 432,
+   "pitch": 65,
+   "velocity": 93,
+   "onset_s": 4.6875,
+   "offset_s": 4.96875
+  },
+  {
+   "start_tick": 7680,
+   "length_tick": 432,
+   "pitch": 64,
+   "velocity": 100,
+   "onset_s": 5.0,
+   "offset_s": 5.28125
+  },
+  {
+   "start_tick": 8160,
+   "length_tick": 432,
+   "pitch": 62,
+   "velocity": 107,
+   "onset_s": 5.3125,
+   "offset_s": 5.59375
+  },
+  {
+   "start_tick": 8640,
+   "length_tick": 1728,
+   "pitch": 69,
+   "velocity": 74,
+   "onset_s": 5.625,
+   "offset_s": 6.75
+  },
+  {
+   "start_tick": 10560,
+   "length_tick": 288,
+   "pitch": 72,
+   "velocity": 81,
+   "onset_s": 6.875,
+   "offset_s": 7.0625
+  },
+  {
+   "start_tick": 10880,
+   "length_tick": 288,
+   "pitch": 74,
+   "velocity": 88,
+   "onset_s": 7.083333,
+   "offset_s": 7.270833
+  },
+  {
+   "start_tick": 11200,
+   "length_tick": 288,
+   "pitch": 76,
+   "velocity": 95,
+   "onset_s": 7.291667,
+   "offset_s": 7.479167
+  },
+  {
+   "start_tick": 11520,
+   "length_tick": 864,
+   "pitch": 77,
+   "velocity": 102,
+   "onset_s": 7.5,
+   "offset_s": 8.0625
+  },
+  {
+   "start_tick": 12480,
+   "length_tick": 432,
+   "pitch": 76,
+   "velocity": 109,
+   "onset_s": 8.125,
+   "offset_s": 8.40625
+  },
+  {
+   "start_tick": 12960,
+   "length_tick": 432,
+   "pitch": 74,
+   "velocity": 76,
+   "onset_s": 8.4375,
+   "offset_s": 8.71875
+  },
+  {
+   "start_tick": 13440,
+   "length_tick": 864,
+   "pitch": 72,
+   "velocity": 83,
+   "onset_s": 8.75,
+   "offset_s": 9.3125
+  },
+  {
+   "start_tick": 14400,
+   "length_tick": 864,
+   "pitch": 74,
+   "velocity": 90,
+   "onset_s": 9.375,
+   "offset_s": 9.9375
+  },
+  {
+   "start_tick": 15360,
+   "length_tick": 1728,
+   "pitch": 62,
+   "velocity": 97,
+   "onset_s": 10.0,
+   "offset_s": 11.125
+  }
+ ],
+ "source": "STEP 0 자체 작성(저작권 문제 없음)"
+}

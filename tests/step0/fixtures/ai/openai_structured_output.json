@@ -1,0 +1,27 @@
+{
+  "_fixture_note": "STEP 0 fixture. 실제 공급자 응답이 아니라 공식 문서(조사일 2026-11-27)에 맞춰 손으로 만든 형식 시험용 데이터",
+  "id": "resp_fixture_002",
+  "object": "response",
+  "status": "completed",
+  "model": "fixture-openai-model",
+  "output": [
+    {
+      "type": "message",
+      "id": "msg_fixture",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"schema_version\": 1, \"base_revision\": \"fixture-r1\", \"mode\": \"performer\", \"scope\": {\"track_ids\": [\"harp-01\"], \"start_tick\": 0, \"end_tick\": 3840}, \"operations\": [{\"type\": \"update_performance\", \"note_id\": \"n-01\", \"velocity\": 72, \"timing_offset_ms\": 8, \"duration_scale\": 1.05}, {\"type\": \"update_performance\", \"note_id\": \"n-03\", \"velocity\": 88}], \"reason\": \"하프의 강약을 조절합니다.\", \"warnings\": []}",
+          "annotations": []
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 1790,
+    "output_tokens": 205,
+    "total_tokens": 1995
+  }
+}
