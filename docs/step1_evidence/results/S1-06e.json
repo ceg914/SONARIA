@@ -1,0 +1,225 @@
+{
+ "id": "S1-06e",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:15+0000"
+ },
+ "trials": 30,
+ "ok": 30,
+ "details": [
+  {
+   "trial": 0,
+   "states_seen": 41,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 1,
+   "states_seen": 8,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 2,
+   "states_seen": 22,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 3,
+   "states_seen": 20,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 4,
+   "states_seen": 54,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 5,
+   "states_seen": 33,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 6,
+   "states_seen": 62,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 7,
+   "states_seen": 12,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 8,
+   "states_seen": 28,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 9,
+   "states_seen": 7,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 10,
+   "states_seen": 19,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 11,
+   "states_seen": 34,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 12,
+   "states_seen": 6,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 13,
+   "states_seen": 19,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 14,
+   "states_seen": 50,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 15,
+   "states_seen": 38,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 16,
+   "states_seen": 16,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 17,
+   "states_seen": 41,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 18,
+   "states_seen": 55,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 19,
+   "states_seen": 6,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 20,
+   "states_seen": 48,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 21,
+   "states_seen": 45,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 22,
+   "states_seen": 26,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 23,
+   "states_seen": 14,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 24,
+   "states_seen": 68,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 25,
+   "states_seen": 23,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 26,
+   "states_seen": 10,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 27,
+   "states_seen": 13,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 28,
+   "states_seen": 58,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  },
+  {
+   "trial": 29,
+   "states_seen": 49,
+   "opened": true,
+   "known_state": true,
+   "crash_lock": true
+  }
+ ]
+}

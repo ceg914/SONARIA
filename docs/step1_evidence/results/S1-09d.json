@@ -1,0 +1,15 @@
+{
+ "id": "S1-09d",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:44:58+0000"
+ },
+ "focusable_controls": 7,
+ "reached": 7,
+ "missed": [],
+ "without_focus_ring": []
+}

@@ -1,0 +1,37 @@
+{
+ "id": "S1-05e",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:01+0000"
+ },
+ "entries": [
+  [
+   "do",
+   "cmd.move_notes"
+  ],
+  [
+   "do",
+   "cmd.delete_notes"
+  ],
+  [
+   "undo",
+   "cmd.delete_notes"
+  ],
+  [
+   "redo",
+   "cmd.delete_notes"
+  ],
+  [
+   "undo",
+   "cmd.delete_notes"
+  ],
+  [
+   "undo",
+   "cmd.move_notes"
+  ]
+ ]
+}

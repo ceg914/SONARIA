@@ -1,0 +1,26 @@
+{
+ "id": "S1-07b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:46:21+0000"
+ },
+ "items": {
+  "save": {
+   "median_s": 0.3135,
+   "limit_s": 5.0,
+   "pass": true,
+   "all_s": [
+    0.3205,
+    0.3135,
+    0.2804
+   ]
+  }
+ },
+ "notes": 100000,
+ "repeat": 3,
+ "command": "python tools/bench_step1.py"
+}

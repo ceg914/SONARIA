@@ -1,0 +1,14 @@
+{
+ "id": "S1-03b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:37+0000"
+ },
+ "points": 404147,
+ "worst_abs_error_samples": 0.500000000094737,
+ "criterion": "|파이썬 - 유리수 정확값| ≤ 0.5샘플 + 1e-6"
+}

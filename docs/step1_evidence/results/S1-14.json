@@ -1,0 +1,23 @@
+{
+ "id": "S1-14",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:01+0000"
+ },
+ "planned_actions": [
+  "file.export_audio",
+  "file.import_midi",
+  "tools.ai",
+  "tools.library_manager",
+  "transport.loop",
+  "transport.play",
+  "transport.stop",
+  "view.score"
+ ],
+ "planned_buttons": 6,
+ "problems": []
+}

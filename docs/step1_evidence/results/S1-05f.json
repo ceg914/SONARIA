@@ -1,0 +1,24 @@
+{
+ "id": "S1-05f",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:01+0000"
+ },
+ "cases": {
+  "unknown_op": true,
+  "extra_field": true,
+  "pitch_range": true,
+  "empty_ops": true,
+  "bad_id": true,
+  "nan": true,
+  "too_many": true,
+  "protected": true,
+  "missing_ref": true,
+  "stale": true,
+  "equivalent_result": true
+ }
+}

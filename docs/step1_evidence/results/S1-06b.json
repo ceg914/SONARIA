@@ -1,0 +1,43 @@
+{
+ "id": "S1-06b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:01+0000"
+ },
+ "points": {
+  "after_first_part": {
+   "opened_expected_state": true,
+   "expected": "previous",
+   "temp_left_after_open": []
+  },
+  "before_meta": {
+   "opened_expected_state": true,
+   "expected": "previous",
+   "temp_left_after_open": []
+  },
+  "before_revision_rename": {
+   "opened_expected_state": true,
+   "expected": "previous",
+   "temp_left_after_open": []
+  },
+  "before_manifest_write": {
+   "opened_expected_state": true,
+   "expected": "previous",
+   "temp_left_after_open": []
+  },
+  "before_manifest_replace": {
+   "opened_expected_state": true,
+   "expected": "previous",
+   "temp_left_after_open": []
+  },
+  "before_prune": {
+   "opened_expected_state": true,
+   "expected": "new",
+   "temp_left_after_open": []
+  }
+ }
+}

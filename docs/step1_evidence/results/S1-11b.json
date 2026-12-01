@@ -1,0 +1,22 @@
+{
+ "id": "S1-11b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:44:59+0000"
+ },
+ "engine_calls": 3,
+ "calls_on_gui_thread": 0,
+ "bridge_thread_distinct": true,
+ "results_delivered_on_gui_thread": true,
+ "render_peak": 0.787401556968689,
+ "timecheck": [
+  0,
+  30000,
+  240000,
+  285000
+ ]
+}

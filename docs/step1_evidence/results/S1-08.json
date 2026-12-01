@@ -1,0 +1,59 @@
+{
+ "id": "S1-08",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:44:54+0000"
+ },
+ "measurements": {
+  "save_100k": {
+   "rounds": 5,
+   "durations_s": [
+    0.232,
+    0.279,
+    0.226,
+    0.282,
+    0.217
+   ],
+   "samples": 49,
+   "p95_ms": 12.1,
+   "max_ms": 15.4,
+   "median_ms": 10.4
+  },
+  "open_100k": {
+   "rounds": 3,
+   "durations_s": [
+    0.424,
+    0.453,
+    0.397
+   ],
+   "samples": 116,
+   "p95_ms": 16.1,
+   "max_ms": 17.8,
+   "median_ms": 8.7
+  },
+  "engine_render_10s": {
+   "rounds": 3,
+   "durations_s": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "samples": 84,
+   "p95_ms": 10.5,
+   "max_ms": 10.5,
+   "render": {
+    "ok": true,
+    "seconds": 10.0,
+    "frames": 480000,
+    "peak": 0.787401556968689,
+    "elapsed": 0.0074489910002739634,
+    "thread": 140280066709184
+   }
+  }
+ },
+ "criterion": "각 작업 동안 10 ms 타이머 간격 p95 ≤ 30 ms, 최대 ≤ 250 ms"
+}

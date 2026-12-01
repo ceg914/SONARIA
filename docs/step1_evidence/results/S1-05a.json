@@ -1,0 +1,78 @@
+{
+ "id": "S1-05a",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:01+0000"
+ },
+ "commands": {
+  "AddNotes": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "DeleteNotes": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "MoveNotes": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "ResizeNotes": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "SetExpression": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "AddTrack": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "DeleteTrack": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "MoveTrack": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "RenameTrack": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "AddClip": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "DeleteClip": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "SetTiming": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  },
+  "Composite": {
+   "changed": true,
+   "undo_equal": true,
+   "redo_equal": true
+  }
+ }
+}

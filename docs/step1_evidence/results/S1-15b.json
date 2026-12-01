@@ -1,0 +1,24 @@
+{
+ "id": "S1-15b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:49:40+0000"
+ },
+ "results": {
+  "sfizz": {
+   "standard_equals_live": true,
+   "high_differs_from_standard": true,
+   "high_vs_standard_rms_db": -61.1
+  },
+  "liquidsfz": {
+   "high_equals_standard": true
+  },
+  "fluidsynth": {
+   "high_equals_standard": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "S1-09c",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:44:57+0000"
+ },
+ "save_reload": true,
+ "export_import_tokens_equal": true,
+ "invalid_cases": {
+  "json": {
+   "imported": false,
+   "error": "theme.error.bad_json"
+  },
+  "color": {
+   "imported": true,
+   "id": "c1",
+   "warnings": [
+    "theme.warning.bad_color",
+    "theme.warning.missing_token"
+   ]
+  },
+  "unknown": {
+   "imported": true,
+   "id": "c2",
+   "warnings": [
+    "theme.warning.missing_token",
+    "theme.warning.unknown_token"
+   ]
+  },
+  "big": {
+   "imported": false,
+   "error": "theme.error.too_large"
+  },
+  "path": {
+   "imported": true,
+   "id": "user_theme",
+   "warnings": [
+    "theme.warning.bad_id",
+    "theme.warning.missing_token"
+   ]
+  },
+  "contrast": {
+   "imported": true,
+   "id": "c4",
+   "warnings": [
+    "theme.warning.contrast",
+    "theme.warning.missing_token"
+   ],
+   "color_kept": true
+  }
+ },
+ "files_inside_user_dir": true
+}

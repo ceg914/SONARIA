@@ -1,0 +1,19 @@
+{
+ "id": "S1-05d",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:01+0000"
+ },
+ "positions": {
+  "0": "rolled_back",
+  "1": "rolled_back",
+  "2": "rolled_back",
+  "3": "rolled_back",
+  "4": "rolled_back",
+  "5": "rolled_back"
+ }
+}

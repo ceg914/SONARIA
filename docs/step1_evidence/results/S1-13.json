@@ -1,0 +1,24 @@
+{
+ "id": "S1-13",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:00+0000"
+ },
+ "corrupt_settings": {
+  "warning": true,
+  "backup_kept": true,
+  "defaults": true
+ },
+ "conflict_rejected": true,
+ "dialog_conflict_blocks": true,
+ "dialog_valid_applies": true,
+ "dock_restore": {
+  "library_right": true,
+  "ai_hidden": true,
+  "size": true
+ }
+}

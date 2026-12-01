@@ -1,0 +1,25 @@
+{
+ "id": "S1-05c",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:01+0000"
+ },
+ "cases": {
+  "pitch_over": "rejected",
+  "negative": "rejected",
+  "outside_clip": "rejected",
+  "protected_note": "rejected",
+  "missing_note": "rejected",
+  "length_zero": "rejected",
+  "dup_id": "rejected",
+  "missing_clip": "rejected",
+  "missing_track": "rejected",
+  "move_track_range": "rejected",
+  "meter_not_on_bar": "rejected",
+  "composite_second_bad": "rejected"
+ }
+}

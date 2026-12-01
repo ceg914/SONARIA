@@ -1,0 +1,23 @@
+{
+ "id": "S1-06k",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:15+0000"
+ },
+ "disk_full": {
+  "error_raised": true,
+  "still_unsaved": true,
+  "previous_intact": true,
+  "revision_same": true
+ },
+ "permission": {
+  "error_raised": true,
+  "still_unsaved": true,
+  "previous_intact": true,
+  "revision_same": true
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "S1-06f",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "ci": false,
+  "time": "2026-12-01T07:45:15+0000"
+ },
+ "autosave_did_not_touch_main": true,
+ "crash_detected": true,
+ "autosave_offered": true,
+ "restored_equals_autosave": true
+}
