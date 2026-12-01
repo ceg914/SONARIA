@@ -11,6 +11,8 @@ requires-python = ">=3.12"
 dependencies = [
     "PySide6>=6.8,<7",
     "pydantic>=2.10,<3",
+    "numpy>=2",
+    "soundfile>=0.12",
 ]
 
 [project.optional-dependencies]

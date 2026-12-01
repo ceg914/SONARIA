@@ -1,0 +1,682 @@
+"""실시간 재생 서비스: 네이티브 엔진·오디오 장치·프로젝트 동기화·트랜스포트·장치 감시.
+
+스레드 규칙(S2-04e·S2-04f)
+- 오래 걸릴 수 있는 호출(악기 불러오기, 이벤트 컴파일·게시, 템포 맵, 오디오 클립 디코드, 장치 열기·닫기, 엔진 재구성)은
+  모두 서비스 제어 스레드("sonaria-audio") 하나에서 순서대로 한다. GUI 스레드는 작업을 넣고 결과를 알림으로 받는다.
+- 트랜스포트·실시간 음표·믹서 값·미터·위치 읽기는 엔진 명령 큐(잠금 대기 없음)나 원자 변수만 쓰므로 GUI 스레드에서 바로 부른다.
+- 장치 감시 스레드("sonaria-audio-watch")는 장치 통계만 읽고, 끊김을 찾으면 복구 작업을 제어 스레드에 넣는다.
+- GUI 스레드는 문서 스냅샷(document.Snapshot)을 넘긴다. 서비스는 GUI가 바꾸는 문서 사전을 직접 읽지 않는다.
+
+이 모듈은 Qt를 쓰지 않는다. 알림은 notify(ServiceEvent) 콜백으로 보내며, 콜백은 제어·감시 스레드에서 불린다.
+"""
+from __future__ import annotations
+
+import concurrent.futures as cf
+import logging
+import os
+import shutil
+import subprocess
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable
+
+from . import compile as C
+from . import devices as D
+
+log = logging.getLogger("sonaria.audio")
+
+MAX_BLOCK = 4096
+IDLE_UNLOAD_S = 30.0      # 음표가 사라진 트랙의 악기를 내리기까지 기다리는 시간
+STALL_MS = 500.0          # 콜백이 이 시간 동안 없으면 장치가 멈춘 것으로 본다
+LOAD_PAUSE_S = 0.01       # 악기 불러오기 사이 쉬는 시간
+
+
+def lower_thread_priority() -> bool:
+    """서비스 제어 스레드(악기 불러오기·컴파일)를 GUI보다 낮은 우선순위로 둔다. 실패해도 계속한다.
+    Linux: 스레드 nice +5, Windows: THREAD_PRIORITY_BELOW_NORMAL."""
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            k32 = ctypes.windll.kernel32
+            return bool(k32.SetThreadPriority(k32.GetCurrentThread(), -1))
+        if hasattr(os, "setpriority"):
+            os.setpriority(os.PRIO_PROCESS, threading.get_native_id(), 5)
+            return True
+    except (OSError, AttributeError):
+        pass
+    return False
+
+
+@dataclass
+class DeviceSettings:
+    host_api: str = ""
+    device_name: str = ""          # "" = 기본 장치, "null" = 가상 장치
+    sample_rate: int = D.DEFAULT_RATE
+    buffer_frames: int = D.DEFAULT_BUFFER
+
+
+@dataclass
+class ServiceEvent:
+    kind: str                      # synced / device_opened / device_lost / device_recovered / device_failed / error
+    key: str = ""                  # 문자열 키(알림 문구)
+    params: dict = field(default_factory=dict)
+
+
+def default_worker_threads() -> int:
+    """STEP 0.5 측정: 16트랙 이상에서 4스레드가 가장 빨랐고 8트랙 이하는 차이가 작았다. 코어 수를 넘지 않게 최대 4."""
+    return max(1, min(4, os.cpu_count() or 1))
+
+
+class AudioEngineService:
+    def __init__(self, module, *, sample_rate: int = D.DEFAULT_RATE, worker_threads: int | None = None,
+                 search_dirs: list[Path] | None = None, profile_dirs: list[Path] | None = None,
+                 default_spec: C.BackendSpec | None | str = "auto", notify: Callable[[ServiceEvent], None] | None = None,
+                 watchdog_interval: float = 0.1, stall_ms: float = STALL_MS, idle_unload_s: float = IDLE_UNLOAD_S):
+        self.module = module
+        self.sample_rate = int(sample_rate)
+        self.worker_threads = worker_threads or default_worker_threads()
+        self.search_dirs = search_dirs if search_dirs is not None else C.library_search_dirs()
+        self.profile_dirs = profile_dirs or []
+        self.default_spec = default_spec
+        self.notify = notify or (lambda ev: None)
+        self.stall_ms = stall_ms
+        self.idle_unload_s = idle_unload_s
+        self.available = list(module.available_backends())
+        self.heavy_calls: list[tuple[str, int]] = []   # (동작, 스레드 ID): S2-04e 검사용
+        self._lock = threading.RLock()                  # 엔진 참조 교체 보호(짧게만 잡는다)
+        self._engine = self._new_engine(self.sample_rate)
+        self._ctl = cf.ThreadPoolExecutor(max_workers=1, thread_name_prefix="sonaria-audio")
+        self._ctl_thread_id: int | None = None
+        self._src = None
+        self._root: Path | None = None
+        self._loaded: dict[str, tuple[int, tuple]] = {}  # 트랙 ID → (엔진 트랙, 백엔드 키)
+        self._last_active: dict[str, float] = {}
+        self._live_tracks: set[str] = set()
+        self._click: int | None = None
+        self._tempo_cache = None
+        self._events_cache = None
+        self._regions_cache = None
+        self._buffers: dict[str, tuple[int, str, float]] = {}  # 자산 ID → (버퍼 ID, 경로, 수정 시각)
+        self._next_buffer = 1
+        self.track_index: dict[str, int] = {}
+        self.problems: list[tuple[str, str, str]] = []
+        self.metronome = False
+        self.count_in_bars = 0
+        self.play_start_tick = 0
+        self.device: DeviceSettings | None = None
+        self.device_choice: D.DeviceChoice | None = None
+        self._device_open = False
+        self._recovering = False
+        self.recoveries: list[dict] = []
+        self._pending_src = None
+        self._pending_cs = None
+        self._pending_notes = None
+        self._pending_full = False
+        self._clip_cache: dict[str, object] | None = None   # 클립 ID → EventArrays
+        self._clip_track: dict[str, int] = {}               # 클립 ID → 컴파일할 때의 엔진 트랙
+        self._note_clip: dict[str, str] = {}                # 음표 ID → 클립 ID(삭제된 음표의 클립 찾기)
+        self._compiled_index: dict[str, int] = {}
+        self._pending_lock = threading.Lock()
+        self._sync_queued = False
+        self._closed = False
+        self._watch_stop = threading.Event()
+        self._watch = threading.Thread(target=self._watch_loop, args=(watchdog_interval,), name="sonaria-audio-watch",
+                                       daemon=True)
+        self._watch.start()
+
+    # ------------------------------------------------------------------ 내부 도우미
+    def _new_engine(self, sr: int):
+        e = self.module.Engine(float(sr), MAX_BLOCK, 960)
+        e.set_worker_realtime(True)
+        if self.worker_threads > 1:
+            e.set_worker_threads(self.worker_threads)
+        return e
+
+    @property
+    def engine(self):
+        with self._lock:
+            return self._engine
+
+    def _mark(self, what: str) -> None:
+        self.heavy_calls.append((what, threading.get_ident()))
+
+    def submit(self, fn, *args) -> cf.Future:
+        def run():
+            if self._ctl_thread_id != threading.get_ident():
+                self._ctl_thread_id = threading.get_ident()
+                lower_thread_priority()
+            return fn(*args)
+        return self._ctl.submit(run)
+
+    # ------------------------------------------------------------------ 프로젝트 동기화(제어 스레드)
+    def load_project(self, snapshot, project_root: Path | None) -> cf.Future:
+        """프로젝트 전환: 엔진을 비우고(정지·패닉 포함) 새 프로젝트로 채운다."""
+        return self.submit(self._sync, snapshot, Path(project_root) if project_root else None, True)
+
+    def update(self, snapshot, changes=None, clip_notes: dict | None = None) -> cf.Future | None:
+        """편집 반영. 이미 대기 중인 동기화가 있으면 스냅샷만 최신으로 바꾸고 바뀐 범위는 합친다(여러 편집을 한 번에 반영).
+        changes(document.ChangeSet)를 주면 바뀐 클립만 다시 컴파일한다. None이면 전체."""
+        with self._pending_lock:
+            self._pending_src = snapshot
+            if clip_notes is not None and not self._pending_full:
+                self._pending_notes = {**(self._pending_notes or {}), **clip_notes}
+            else:
+                self._pending_notes = None
+            if changes is None or self._pending_full:
+                self._pending_full = True
+                self._pending_cs = None
+            else:
+                if self._pending_cs is None:
+                    from ..model.document import ChangeSet
+
+                    self._pending_cs = ChangeSet()
+                self._pending_cs.merge(changes)
+            if self._sync_queued:
+                return None
+            self._sync_queued = True
+        return self.submit(self._sync_pending)
+
+    def _sync_pending(self):
+        with self._pending_lock:
+            src = self._pending_src
+            cs = None if self._pending_full else self._pending_cs
+            notes = None if self._pending_full else self._pending_notes
+            self._pending_src = None
+            self._pending_cs = None
+            self._pending_notes = None
+            self._pending_full = False
+            self._sync_queued = False
+        if src is None:
+            return None
+        if cs is not None and notes is not None and self._light_sync(src, cs, notes):
+            return self.problems
+        return self._sync(src, self._root, False, cs)
+
+    def _light_sync(self, src, cs, clip_notes: dict) -> bool:
+        """음표·클립만 바뀐 편집: 전체 색인·악기 계획 없이 바뀐 클립만 다시 컴파일한다(GUI가 넘긴 클립별 음표 목록 사용).
+        트랙·템포·악기·믹서가 바뀌었거나, 아직 악기가 없는 트랙에 음이 생기면 False(전체 동기화로)."""
+        if cs.timing or cs.tracks or cs.other or self._clip_cache is None or self._src is None:
+            return False
+        dirty = set(cs.clips)
+        for nid in cs.notes:
+            n = src.notes.get(nid)
+            dirty.add(n.clip_id if n is not None else self._note_clip.get(nid, ""))
+        dirty.discard("")
+        if not dirty <= set(clip_notes):
+            return False
+        for cid in dirty:
+            c = src.clips.get(cid)
+            if c is not None and c.track_id not in self.track_index and clip_notes[cid]:
+                return False  # 새로 소리 낼 트랙: 악기를 올려야 한다
+        self._mark("sync_light")
+        t0 = time.perf_counter()
+        tm = C.TempoMap(list(src.timing.tempo), src.timing.sample_rate, C.PPQ)
+        for cid in dirty:
+            self._clip_cache.pop(cid, None)
+            c = src.clips.get(cid)
+            if c is None or c.track_id not in self.track_index:
+                continue
+            ti = self.track_index[c.track_id]
+            ids = clip_notes[cid]
+            self._clip_cache[cid] = C.compile_clip_events(src, c, ti, None, tm, ids)
+            self._clip_track[cid] = ti
+            for nid in ids:
+                self._note_clip[nid] = cid
+        end = C.song_end_tick(src) + 4 * 3840
+        if src.loop is not None:
+            end = max(end, src.loop.end_tick + 4 * 3840)
+        evs = C.concat_all([self._clip_cache[c] for c in sorted(self._clip_cache)]).concat(
+            C.metronome_events(src, self._click, end))
+        e = self.engine
+        if not evs.equals(self._events_cache):
+            e.set_events_arrays(*evs.cols())
+            self._events_cache = evs
+        self._src = src
+        self.notify(ServiceEvent("synced", params={"problems": self.problems, "tracks": len(self._loaded),
+                                                   "events": len(evs), "seconds": time.perf_counter() - t0,
+                                                   "reset": False, "light": True}))
+        return True
+
+    def close_project(self) -> cf.Future:
+        return self.submit(self._clear)
+
+    def _clear(self):
+        self._mark("clear_all")
+        self.engine.clear_all()
+        self._reset_caches()
+        self._src = None
+        self._root = None
+
+    def _reset_caches(self):
+        self._loaded.clear()
+        self._click = None
+        self._tempo_cache = self._events_cache = self._regions_cache = None
+        self._buffers.clear()
+        self.track_index = {}
+        self._clip_cache = None
+        self._clip_track = {}
+        self._note_clip = {}
+        self._compiled_index = {}
+
+    def _compile_events(self, src, ix, changes, end: int):
+        """클립별 캐시로 이벤트를 만든다. 템포·트랙 배치가 바뀌었거나 바뀐 범위를 모르면 전체를 다시 만든다."""
+        tm = ix.tempo_map()
+        full = (changes is None or changes.timing or self._clip_cache is None or self.track_index != self._compiled_index)
+        if full:
+            self._clip_cache, self._clip_track, self._note_clip = {}, {}, {}
+            dirty = set(src.clips)
+        else:
+            dirty = set(changes.clips)
+            for nid in changes.notes:
+                n = src.notes.get(nid)
+                dirty.add(n.clip_id if n is not None else self._note_clip.get(nid, ""))
+            dirty.discard("")
+        for cid in dirty:
+            self._clip_cache.pop(cid, None)
+            c = src.clips.get(cid)
+            if c is None or c.track_id not in self.track_index:
+                continue
+            ti = self.track_index[c.track_id]
+            self._clip_cache[cid] = C.compile_clip_events(src, c, ti, ix, tm)
+            self._clip_track[cid] = ti
+            for nid in ix.notes_by_clip.get(cid, ()):
+                self._note_clip[nid] = cid
+        self._compiled_index = dict(self.track_index)
+        parts = [self._clip_cache[c] for c in sorted(self._clip_cache)]
+        return C.concat_all(parts).concat(C.metronome_events(src, self._click, end))
+
+    def _sync(self, src, root: Path | None, reset: bool, changes=None):
+        self._mark("sync")
+        e = self.engine
+        t0 = time.perf_counter()
+        if reset:
+            e.clear_all()
+            self._reset_caches()
+            self._last_active.clear()
+        ix = C.Index(src)
+        plan = C.plan_tracks(src, root, search_dirs=self.search_dirs, profile_dirs=self.profile_dirs,
+                             default_spec=self.default_spec, available=self.available, sample_rate=self.sample_rate,
+                             index=ix)
+        now = time.monotonic()
+        problems: list[tuple[str, str, str]] = []
+        desired: dict[str, C.TrackPlan] = {}
+        for tp in plan.tracks:
+            if tp.spec is None:
+                if tp.has_notes:
+                    problems.append((tp.track_id, tp.problem, tp.problem_detail))
+                continue
+            active = tp.has_notes or tp.track_id in self._live_tracks
+            if active:
+                self._last_active[tp.track_id] = now
+            recent = now - self._last_active.get(tp.track_id, -1e9) < self.idle_unload_s
+            if active or (tp.track_id in self._loaded and recent):
+                desired[tp.track_id] = tp
+        for tid, (eid, key) in list(self._loaded.items()):
+            tp = desired.get(tid)
+            if tp is None or tp.spec.key() != key:
+                e.remove_track(eid)   # 비활성·삭제·악기 변경: 백엔드를 내린다(제어 스레드, 실시간 경로 밖)
+                del self._loaded[tid]
+        loads = 0
+        for tid, tp in desired.items():
+            if tid in self._loaded:
+                continue
+            if loads:
+                time.sleep(LOAD_PAUSE_S)  # 악기를 여러 개 불러올 때 CPU를 조금씩 양보한다(열기 직후 GUI·저장과 겹침)
+            loads += 1
+            s = tp.spec
+            try:
+                eid = e.add_track(tp.name, s.kind, s.path, s.bank, s.program, s.polyphony, False, "standard")
+            except Exception as ex:  # noqa: BLE001 - 음원 문제는 그 트랙만 소리 없음으로 처리
+                problems.append((tid, "audio.problem.load_failed", str(ex)[:200]))
+                continue
+            self._loaded[tid] = (eid, s.key())
+            if tp.compensation:
+                e.set_track_compensation(eid, tp.compensation, True, -1)
+        if self._click is None:
+            self._click = e.add_track("click", "click")
+            e.set_metronome(self._click, self.metronome)
+        self.track_index = {tid: eid for tid, (eid, _) in self._loaded.items()}
+        tempo = [(p.tick, p.bpm) for p in src.timing.tempo]
+        if tempo != self._tempo_cache and changes is not None:
+            changes.timing = True
+        if tempo != self._tempo_cache:
+            e.set_tempo_map(tempo)
+            self._tempo_cache = tempo
+        end = plan.end_tick + 4 * 3840
+        if src.loop is not None:
+            end = max(end, src.loop.end_tick + 4 * 3840)
+        evs = self._compile_events(src, ix, changes, end)
+        if not evs.equals(self._events_cache):
+            e.set_events_arrays(*evs.cols())
+            self._events_cache = evs
+        regions = self._sync_regions(src, root, problems)
+        if regions != self._regions_cache:
+            e.set_audio_regions(regions)
+            self._regions_cache = regions
+        self._apply_mix(src)
+        if src.loop is not None:
+            e.set_loop_ticks(src.loop.start_tick, src.loop.end_tick, self._loop_enabled)
+        self._src = src
+        self._root = root
+        self.problems = problems
+        self.notify(ServiceEvent("synced", params={"problems": problems, "tracks": len(self._loaded),
+                                                   "events": len(evs), "seconds": time.perf_counter() - t0,
+                                                   "reset": reset}))
+        return problems
+
+    def _sync_regions(self, src, root, problems) -> list[tuple]:
+        used = {c.asset_id for c in src.clips.values() if c.asset_id is not None and c.track_id in self.track_index}
+        ids: dict[str, int] = {}
+        for aid in used:
+            a = src.assets.get(aid)
+            if a is None or root is None:
+                continue
+            path = (root / a.path)
+            try:
+                mtime = path.stat().st_mtime
+            except OSError:
+                problems.append(("", "audio.problem.asset_missing", a.path))
+                continue
+            cur = self._buffers.get(aid)
+            if cur is None or cur[1] != str(path) or cur[2] != mtime:
+                try:
+                    data = load_audio_file(path, self.sample_rate)
+                except AudioDecodeError as ex:
+                    problems.append(("", ex.key, a.path))
+                    continue
+                bid = cur[0] if cur else self._next_buffer
+                if cur is None:
+                    self._next_buffer += 1
+                self.engine.load_audio_buffer(bid, data)
+                self._buffers[aid] = (bid, str(path), mtime)
+            ids[aid] = self._buffers[aid][0]
+        return C.audio_regions(src, self.track_index, ids, self.sample_rate)
+
+    # ------------------------------------------------------------------ 믹서(어느 스레드든, 잠금 대기 없음)
+    def _apply_mix(self, src) -> None:
+        e = self.engine
+        states = C.mix_states(src)
+        for tid, eid in self.track_index.items():
+            m = states.get(tid)
+            if m is None:
+                continue
+            e.set_track_gain_db(eid, float(m.gain_db))
+            e.set_track_pan(eid, float(m.pan))
+            e.set_track_mute(eid, bool(m.mute))
+        e.set_master_gain_db(float(src.master.gain_db))
+
+    def apply_mix(self, snapshot) -> None:
+        """믹서 값만 바뀐 경우(GUI 스레드에서 바로). 이벤트를 다시 컴파일하지 않는다."""
+        self._apply_mix(snapshot)
+
+    # ------------------------------------------------------------------ 트랜스포트(GUI 스레드에서 바로)
+    _loop_enabled = False
+
+    def tempo_map(self):
+        if self._src is None:
+            return None
+        return C.TempoMap(list(self._src.timing.tempo), self.sample_rate, C.PPQ)
+
+    def position_samples(self) -> int:
+        return int(self.engine.position)
+
+    def position_tick(self) -> int:
+        """곡 위치(tick). 카운트인·pre-roll 중에는 음수."""
+        tm = self.tempo_map()
+        pos = self.position_samples()
+        if tm is None:
+            return 0
+        if pos >= 0:
+            return tm.sample_to_tick(pos)
+        return -tm.sample_to_tick(-pos)
+
+    def is_playing(self) -> bool:
+        return bool(self.engine.playing)
+
+    def play(self) -> None:
+        e = self.engine
+        if e.playing:
+            return
+        tm = self.tempo_map()
+        pos = self.position_samples()
+        self.play_start_tick = tm.sample_to_tick(max(0, pos)) if tm else 0
+        if self.count_in_bars > 0 and self._src is not None and self._click is not None:
+            beats, beat_samples, bpb = C.count_in_params(self._src, self.play_start_tick, self.count_in_bars,
+                                                        self.sample_rate)
+            e.play(beats, beat_samples, bpb, self._click)
+        else:
+            e.play()
+
+    def pause(self) -> None:
+        self.engine.stop()
+
+    def stop(self) -> None:
+        """정지: 보유 음을 해제하고 재생을 시작한 위치로 돌아간다."""
+        e = self.engine
+        e.stop()
+        e.seek_tick(int(self.play_start_tick))
+
+    def seek_tick(self, tick: int) -> None:
+        tick = max(0, int(tick))
+        self.engine.seek_tick(tick)
+        if not self.is_playing():
+            self.play_start_tick = tick
+
+    def set_loop(self, start_tick: int, end_tick: int, enabled: bool) -> None:
+        self._loop_enabled = bool(enabled)
+        if enabled:
+            self.engine.set_loop_ticks(int(start_tick), int(end_tick), True)
+        else:
+            self.engine.set_loop_ticks(0, 0, False)
+
+    def set_metronome(self, on: bool) -> None:
+        self.metronome = bool(on)
+        if self._click is not None:
+            self.engine.set_metronome(self._click, self.metronome)
+
+    def panic(self) -> None:
+        self.engine.panic()
+
+    def live_note(self, track_id: str, key: int, velocity: int, on: bool, duration_ms: float = 0.0) -> bool:
+        """실시간 연주·미리 듣기. 트랙 악기가 아직 올라가 있지 않으면 올리기를 요청하고 False."""
+        eid = self.track_index.get(track_id)
+        if eid is None:
+            if on and track_id not in self._live_tracks and self._src is not None:
+                self._live_tracks.add(track_id)
+                self.update(self._src)
+            return False
+        dur = int(round(duration_ms * self.sample_rate / 1000.0)) if on and duration_ms > 0 else 0
+        self.engine.live_note(eid, int(key), int(velocity), bool(on), dur)
+        return True
+
+    def meters(self) -> dict:
+        m = self.engine.meters()
+        back = {eid: tid for tid, eid in self.track_index.items()}
+        return {"tracks": {back[eid]: v for eid, v in m["tracks"].items() if eid in back}, "master": m["master"]}
+
+    def stats(self) -> dict:
+        e = self.engine
+        out = {"engine": e.stats(), "device": None, "sample_rate": self.sample_rate,
+               "worker_threads": e.worker_threads, "worker_realtime": e.worker_realtime_applied}
+        if self._device_open and e.device_open:
+            out["device"] = e.device_stats(False)
+        return out
+
+    # ------------------------------------------------------------------ 장치(제어 스레드)
+    def list_devices(self) -> tuple[list[dict], list[dict]]:
+        return list(self.module.list_devices()), list(self.module.host_apis())
+
+    def probe(self, index: int, buffer_frames: int) -> list[dict]:
+        return list(self.module.probe_formats(index, [float(r) for r in D.ALLOWED_RATES], buffer_frames))
+
+    def open_device(self, settings: DeviceSettings) -> cf.Future:
+        return self.submit(self._open_device, settings, True)
+
+    def close_device(self) -> cf.Future:
+        return self.submit(self._close_device)
+
+    def _close_device(self):
+        self._mark("close_device")
+        self._device_open = False
+        e = self.engine
+        e.stop_device()
+        e.close_device()
+
+    def _open_device(self, settings: DeviceSettings, announce: bool = True):
+        """설정 검증 → 장치 선택 → (샘플레이트가 다르면 엔진 재구성) → 열기·시작. 재생 상태는 유지한다."""
+        self._mark("open_device")
+        D.validate(int(settings.sample_rate), int(settings.buffer_frames))
+        devices, apis = (([], []) if settings.device_name == D.NULL_DEVICE else self.list_devices())
+        choice, notice = D.select(devices, apis, settings.host_api, settings.device_name)
+        if not choice.null:
+            D.check_formats(self.probe(choice.index, int(settings.buffer_frames)), int(settings.sample_rate))
+        if self._device_open:
+            self._close_device()
+        if int(settings.sample_rate) != self.sample_rate:
+            self._rebuild_engine(int(settings.sample_rate))
+        e = self.engine
+        e.open_device(choice.index, float(settings.sample_rate), int(settings.buffer_frames), choice.null, 0.0, False, True)
+        e.start_device()
+        self.device = settings
+        self.device_choice = choice
+        self._device_open = True
+        if announce:
+            st = e.device_stats(False)
+            self.notify(ServiceEvent("device_opened", notice, {"device": st.get("device_name", ""),
+                                                               "host_api": st.get("host_api", ""),
+                                                               "sample_rate": st.get("actual_sample_rate", 0),
+                                                               "buffer": int(settings.buffer_frames),
+                                                               "latency_ms": 1000.0 * st.get("reported_output_latency", 0.0)}))
+        return choice, notice
+
+    def _rebuild_engine(self, sr: int):
+        """샘플레이트 변경: 새 엔진에 프로젝트를 다시 올리고 재생 상태(위치 tick, 재생 여부)를 옮긴다."""
+        self._mark("rebuild_engine")
+        old = self.engine
+        was_playing = bool(old.playing)
+        tm_old = self.tempo_map()
+        pos = int(old.position)
+        tick = tm_old.sample_to_tick(max(0, pos)) if tm_old else 0
+        new = self._new_engine(sr)
+        with self._lock:
+            self._engine = new
+            self.sample_rate = sr
+        self._reset_caches()
+        if self._src is not None:
+            self._sync(self._src, self._root, False)
+        new.seek_tick(tick)
+        if self._loop_enabled and self._src is not None and self._src.loop is not None:
+            new.set_loop_ticks(self._src.loop.start_tick, self._src.loop.end_tick, True)
+        if was_playing:
+            new.play()
+        old.shutdown()
+
+    # ------------------------------------------------------------------ 장치 감시·복구
+    def _watch_loop(self, interval: float):
+        while not self._watch_stop.wait(interval):
+            if not self._device_open or self._recovering:
+                continue
+            try:
+                e = self.engine
+                if not e.device_open:
+                    continue
+                st = e.device_stats(False)
+            except Exception:  # noqa: BLE001 - 엔진 교체 중 등
+                continue
+            age = st.get("last_callback_age_ms", -1.0)
+            lost = bool(st.get("finished")) or (age is not None and age > self.stall_ms) or not st.get("running", True)
+            if lost:
+                self._recovering = True
+                detected = time.monotonic()
+                reason = "finished" if st.get("finished") else ("stall" if age > self.stall_ms else "stopped")
+                self.submit(self._recover, reason, detected, age)
+
+    def _recover(self, reason: str, detected: float, age_ms: float):
+        self._mark("recover")
+        e = self.engine
+        was_playing = bool(e.playing)
+        pos_before = int(e.position)
+        self.notify(ServiceEvent("device_lost", "audio.notice.device_lost", {"reason": reason}))
+        try:
+            try:
+                e.stop_device()
+                e.close_device()
+            except Exception:  # noqa: BLE001
+                pass
+            self._device_open = False
+            settings = self.device or DeviceSettings()
+            tried = [settings]
+            if settings.device_name not in ("", D.NULL_DEVICE):
+                tried.append(DeviceSettings("", "", settings.sample_rate, settings.buffer_frames))
+            tried.append(DeviceSettings("", D.NULL_DEVICE, settings.sample_rate, settings.buffer_frames))
+            last = None
+            for s in tried:
+                try:
+                    self._open_device(s, announce=False)
+                    break
+                except Exception as ex:  # noqa: BLE001
+                    last = ex
+            else:
+                self.notify(ServiceEvent("device_failed", "audio.notice.device_failed", {"detail": str(last)[:200]}))
+                return
+            rec = {"reason": reason, "detect_age_ms": age_ms, "recover_ms": 1000.0 * (time.monotonic() - detected),
+                   "was_playing": was_playing, "playing_after": bool(self.engine.playing),
+                   "position_before": pos_before, "position_after": int(self.engine.position),
+                   "device": (self.device_choice.name if self.device_choice else "")}
+            self.recoveries.append(rec)
+            self.notify(ServiceEvent("device_recovered", "audio.notice.device_recovered", rec))
+        finally:
+            self._recovering = False
+
+    # ------------------------------------------------------------------ 종료
+    def shutdown(self, timeout_ms: int = 5000) -> bool:
+        if self._closed:
+            return True
+        self._closed = True
+        self._watch_stop.set()
+        self._watch.join(timeout=2.0)
+        self._ctl.shutdown(wait=True, cancel_futures=True)
+        e = self.engine
+        try:
+            if self._device_open:
+                e.stop_device()
+                e.close_device()
+        except Exception:  # noqa: BLE001
+            pass
+        return bool(e.shutdown(timeout_ms))
+
+
+# ---------------------------------------------------------------- 오디오 파일 읽기(오디오 클립)
+class AudioDecodeError(Exception):
+    def __init__(self, key: str):
+        super().__init__(key)
+        self.key = key
+
+
+def load_audio_file(path: Path, sample_rate: int):
+    """float32 (frames, 1|2) 배열. 샘플레이트가 다르면 FFmpeg로 바꾼다(없으면 거부). 3채널 이상은 앞 두 채널만."""
+    import numpy as np
+    import soundfile as sf
+
+    try:
+        data, sr = sf.read(str(path), dtype="float32", always_2d=True)
+    except Exception as ex:  # noqa: BLE001
+        raise AudioDecodeError("audio.problem.decode_failed") from ex
+    if data.shape[1] > 2:
+        data = data[:, :2]
+    if sr != sample_rate:
+        ff = shutil.which("ffmpeg")
+        if ff is None:
+            raise AudioDecodeError("audio.problem.resample_needs_ffmpeg")
+        ch = data.shape[1]
+        p = subprocess.run([ff, "-v", "error", "-i", str(path), "-f", "f32le", "-ac", str(ch), "-ar", str(sample_rate), "-"],
+                           capture_output=True, timeout=600)
+        if p.returncode != 0:
+            raise AudioDecodeError("audio.problem.decode_failed")
+        data = np.frombuffer(p.stdout, dtype="<f4").reshape(-1, ch).copy()
+    if not np.all(np.isfinite(data)):
+        raise AudioDecodeError("audio.problem.decode_failed")
+    return np.ascontiguousarray(data)

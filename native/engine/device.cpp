@@ -11,7 +11,12 @@
 
 #if SONARIA_WITH_PORTAUDIO
 #include <portaudio.h>
+#if defined(_WIN32) && __has_include(<pa_win_wasapi.h>)
+#include <pa_win_wasapi.h>
+#define SONARIA_HAS_WASAPI_EXT 1
 #endif
+#endif
+#include <thread>
 #if defined(__linux__)
 #include <pthread.h>
 #include <sched.h>
@@ -75,9 +80,66 @@ std::vector<DeviceInfo> AudioOutput::listDevices() {
         d.defaultLowLatency = di->defaultLowOutputLatency;
         d.defaultHighLatency = di->defaultHighOutputLatency;
         d.isDefaultOutput = (i == def);
+        d.hostApiIndex = di->hostApi;
+        d.hostApiType = hi ? static_cast<int>(hi->type) : -1;
+        d.isHostApiDefaultOutput = hi && hi->defaultOutputDevice == i;
         v.push_back(d);
     }
     Pa_Terminate();
+#endif
+    return v;
+}
+
+std::vector<HostApiInfo> AudioOutput::hostApis() {
+    std::vector<HostApiInfo> v;
+#if SONARIA_WITH_PORTAUDIO
+    if (Pa_Initialize() != paNoError) return v;
+    const int n = Pa_GetHostApiCount();
+    for (int i = 0; i < n; ++i) {
+        const PaHostApiInfo* hi = Pa_GetHostApiInfo(i);
+        if (!hi) continue;
+        HostApiInfo h;
+        h.index = i;
+        h.type = static_cast<int>(hi->type);
+        h.name = hi->name ? hi->name : "";
+        h.defaultOutputDevice = hi->defaultOutputDevice >= 0 ? hi->defaultOutputDevice : -1;
+        h.deviceCount = hi->deviceCount;
+        v.push_back(h);
+    }
+    Pa_Terminate();
+#endif
+    return v;
+}
+
+std::vector<FormatSupport> AudioOutput::probeFormats(int deviceIndex, const std::vector<double>& rates, int framesPerBuffer) {
+    std::vector<FormatSupport> v;
+#if SONARIA_WITH_PORTAUDIO
+    if (Pa_Initialize() != paNoError) return v;
+    const PaDeviceIndex dev = deviceIndex >= 0 ? deviceIndex : Pa_GetDefaultOutputDevice();
+    const PaDeviceInfo* di = (dev >= 0 && dev < Pa_GetDeviceCount()) ? Pa_GetDeviceInfo(dev) : nullptr;
+    for (double r : rates) {
+        FormatSupport f;
+        f.sampleRate = r;
+        if (!di || di->maxOutputChannels < 2) {
+            f.error = "스테레오 출력 장치가 아닙니다";
+        } else {
+            PaStreamParameters op{};
+            op.device = dev;
+            op.channelCount = 2;
+            op.sampleFormat = paFloat32;
+            op.suggestedLatency = framesPerBuffer > 0 ? framesPerBuffer / r : di->defaultLowOutputLatency;
+            op.hostApiSpecificStreamInfo = nullptr;
+            const PaError err = Pa_IsFormatSupported(nullptr, &op, r);
+            f.supported = err == paFormatIsSupported;
+            if (!f.supported) f.error = Pa_GetErrorText(err);
+        }
+        v.push_back(f);
+    }
+    Pa_Terminate();
+#else
+    (void)deviceIndex;
+    (void)framesPerBuffer;
+    for (double r : rates) v.push_back(FormatSupport{r, false, "PortAudio 없이 빌드되었습니다"});
 #endif
     return v;
 }
@@ -98,6 +160,13 @@ void AudioOutput::open(const StreamConfig& cfg) {
     minFrames_ = 1 << 30;
     maxFrames_ = 0;
     lastError_.clear();
+    finished_ = false;
+    stopping_ = false;
+    lastCallbackNs_ = 0;
+    faultStall_ = 0;
+    faultSlowUs_ = 0;
+    faultSlowCount_ = 0;
+    faultError_ = false;
     if (cfg.null) {
         deviceName_ = "null(벽시계 구동)";
         hostApi_ = "none";
@@ -123,6 +192,18 @@ void AudioOutput::open(const StreamConfig& cfg) {
     op.sampleFormat = paFloat32;
     op.suggestedLatency = cfg.suggestedLatency > 0 ? cfg.suggestedLatency : di->defaultLowOutputLatency;
     op.hostApiSpecificStreamInfo = nullptr;
+#if SONARIA_HAS_WASAPI_EXT
+    PaWasapiStreamInfo wasapi{};
+    const PaHostApiInfo* hostInfo = Pa_GetHostApiInfo(di->hostApi);
+    if (cfg.wasapiAutoConvert && hostInfo && hostInfo->type == paWASAPI) {
+        // 공유 모드에서 장치 믹스 형식과 다른 샘플레이트·형식을 Windows가 변환하게 한다
+        wasapi.size = sizeof(PaWasapiStreamInfo);
+        wasapi.hostApiType = paWASAPI;
+        wasapi.version = 1;
+        wasapi.flags = paWinWasapiAutoConvert;
+        op.hostApiSpecificStreamInfo = &wasapi;
+    }
+#endif
     err = Pa_IsFormatSupported(nullptr, &op, cfg.sampleRate);
     if (err != paFormatIsSupported) {
         Pa_Terminate();
@@ -138,6 +219,7 @@ void AudioOutput::open(const StreamConfig& cfg) {
         throw std::runtime_error(std::string("스트림 열기 실패: ") + Pa_GetErrorText(err));
     }
     stream_ = s;
+    Pa_SetStreamFinishedCallback(s, &AudioOutput::paFinished);
     const PaStreamInfo* si = Pa_GetStreamInfo(s);
     actualSampleRate_ = si ? si->sampleRate : cfg.sampleRate;
     outputLatency_ = si ? si->outputLatency : 0.0;
@@ -154,6 +236,8 @@ void AudioOutput::start() {
     if (!open_) throw std::runtime_error("장치가 열려 있지 않습니다");
     if (cfg_.null) {
         if (nullRun_.load()) return; // 중복 시작 허용
+        finished_ = false;
+        stopping_ = false;
         engine_.attachDevice();
         nullRun_.store(true);
         nullThread_ = std::thread([this] { nullLoop(); });
@@ -162,6 +246,9 @@ void AudioOutput::start() {
 #if SONARIA_WITH_PORTAUDIO
     auto* s = static_cast<PaStream*>(stream_);
     if (Pa_IsStreamActive(s) == 1) return; // 중복 시작 허용
+    if (Pa_IsStreamStopped(s) == 0) Pa_AbortStream(s); // 스스로 끝난(finished) 스트림은 먼저 멈춘 상태로 만든다
+    finished_ = false;
+    stopping_ = false;
     engine_.attachDevice();
     PaError err = Pa_StartStream(s);
     if (err != paNoError) {
@@ -174,8 +261,10 @@ void AudioOutput::start() {
 
 void AudioOutput::stop() {
     if (!open_) return;
+    stopping_ = true;
     if (cfg_.null) {
-        if (nullRun_.exchange(false) && nullThread_.joinable()) nullThread_.join();
+        nullRun_.store(false);
+        if (nullThread_.joinable()) nullThread_.join();
         engine_.detachDevice();
         return;
     }
@@ -208,6 +297,11 @@ void AudioOutput::close() {
     open_ = false;
 }
 
+void AudioOutput::paFinished(void* user) {
+    auto* self = static_cast<AudioOutput*>(user);
+    if (!self->stopping_.load()) self->finished_.store(true); // 정상 정지가 아닌 종료 = 장치 분리·오류
+}
+
 int AudioOutput::paCallback(const void*, void* out, unsigned long frames, const void*, unsigned long statusFlags,
                             void* user) {
     auto* self = static_cast<AudioOutput*>(user);
@@ -228,6 +322,10 @@ void AudioOutput::render(float* interleaved, int frames, unsigned long statusFla
 #else
     (void)statusFlags;
 #endif
+    if (faultSlowCount_.load(std::memory_order_relaxed) > 0) { // 시험용: 처리 지연 주입
+        faultSlowCount_.fetch_sub(1, std::memory_order_relaxed);
+        std::this_thread::sleep_for(std::chrono::microseconds(faultSlowUs_.load(std::memory_order_relaxed)));
+    }
     int done = 0;
     const int cap = static_cast<int>(tmpL_.size());
     while (done < frames) {
@@ -246,6 +344,8 @@ void AudioOutput::render(float* interleaved, int frames, unsigned long statusFla
         cpuUs_[k] = static_cast<float>(threadCpuUs() - c0);
     }
     if (us > 1e6 * frames / cfg_.sampleRate) misses_.fetch_add(1, std::memory_order_relaxed);
+    lastCallbackNs_.store(std::chrono::duration_cast<std::chrono::nanoseconds>(clock::now().time_since_epoch()).count(),
+                          std::memory_order_relaxed);
     if (frames < minFrames_.load(std::memory_order_relaxed)) minFrames_.store(frames, std::memory_order_relaxed);
     if (frames > maxFrames_.load(std::memory_order_relaxed)) maxFrames_.store(frames, std::memory_order_relaxed);
 }
@@ -263,6 +363,15 @@ void AudioOutput::nullLoop() {
     std::vector<float> out(static_cast<size_t>(cfg_.framesPerBuffer) * 2);
     auto next = clock::now();
     while (nullRun_.load(std::memory_order_acquire)) {
+        if (faultError_.load(std::memory_order_acquire)) { // 시험용: 장치 오류로 스트림이 끝남
+            finished_.store(true);
+            break;
+        }
+        if (faultStall_.load(std::memory_order_acquire)) { // 시험용: 콜백이 멈춤(스레드는 살아 있음)
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            next = clock::now();
+            continue;
+        }
         render(out.data(), cfg_.framesPerBuffer, 0);
         next += std::chrono::duration_cast<clock::duration>(period);
         const auto now = clock::now();
@@ -276,7 +385,7 @@ void AudioOutput::nullLoop() {
     }
 }
 
-DeviceStats AudioOutput::stats() const {
+DeviceStats AudioOutput::stats(bool percentiles) const {
     DeviceStats s;
     s.backend = cfg_.null ? "null" : "portaudio";
     s.deviceName = deviceName_;
@@ -294,7 +403,7 @@ DeviceStats AudioOutput::stats() const {
     s.lastError = lastError_;
     s.realtimePriorityApplied = rtApplied_.load();
     const size_t n = std::min<size_t>(s.callbacks, durationsUs_.size());
-    if (n > 0) {
+    if (n > 0 && percentiles) {
         std::vector<float> d(durationsUs_.begin(), durationsUs_.begin() + n);
         double sum = 0;
         for (float x : d) sum += x;
@@ -304,7 +413,16 @@ DeviceStats AudioOutput::stats() const {
         s.p95CallbackUs = d[static_cast<size_t>(0.95 * (n - 1))];
         s.p99CallbackUs = d[static_cast<size_t>(0.99 * (n - 1))];
     }
-    s.running = cfg_.null ? nullRun_.load() : false;
+    s.running = cfg_.null ? (nullRun_.load() && !finished_.load()) : false;
+    s.finished = finished_.load();
+    if (s.finished && s.lastError.empty())
+        s.lastError = cfg_.null ? "모의 장치 오류(시험 주입)" : "장치 스트림이 스스로 끝났습니다(장치 분리 또는 오류)";
+    s.faultsInjected = faults_.load();
+    if (const int64_t ns = lastCallbackNs_.load(); ns > 0) {
+        const int64_t now = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                std::chrono::steady_clock::now().time_since_epoch()).count();
+        s.lastCallbackAgeMs = (now - ns) / 1e6;
+    }
 #if SONARIA_WITH_PORTAUDIO
     if (!cfg_.null && stream_) {
         auto* st = static_cast<PaStream*>(stream_);
@@ -315,6 +433,23 @@ DeviceStats AudioOutput::stats() const {
 #endif
     if (cfg_.null) s.streamActive = s.running;
     return s;
+}
+
+void AudioOutput::injectFault(const std::string& kind, int us, int count) {
+    if (!open_ || !cfg_.null) throw std::runtime_error("고장 주입은 열린 null 장치에서만 쓸 수 있습니다");
+    if (kind == "stall") faultStall_.store(1);
+    else if (kind == "error") faultError_.store(true);
+    else if (kind == "slow") {
+        if (us <= 0 || count <= 0) throw std::invalid_argument("slow 주입에는 양수 us와 count가 필요합니다");
+        faultSlowUs_.store(us);
+        faultSlowCount_.store(count);
+    } else if (kind == "clear") {
+        faultStall_.store(0);
+        faultSlowCount_.store(0);
+        faultError_.store(false);
+        return;
+    } else throw std::invalid_argument("알 수 없는 고장 종류: " + kind);
+    faults_.fetch_add(1);
 }
 
 std::vector<float> AudioOutput::cpuDurations() const {

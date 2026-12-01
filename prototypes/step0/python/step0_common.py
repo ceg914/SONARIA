@@ -14,7 +14,16 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[3]
 ARTIFACTS = Path(os.environ.get("SONARIA_ARTIFACTS", REPO / "artifacts" / "step0"))
 RESULTS = ARTIFACTS / "results"
-BUILD = Path(os.environ.get("SONARIA_BUILD", REPO / "build" / "step0"))
+def _default_build() -> Path:
+    # STEP 2에서 네이티브 소스를 저장소 최상위 native/로 옮기고 기본 빌드 경로를 build/native로 바꿨다.
+    # 이전 빌드(build/step0)가 있으면 그것을 쓴다(호환 모듈 sonaria_poc는 두 빌드 모두에 있음).
+    for d in (REPO / "build" / "native", REPO / "build" / "step0"):
+        if d.is_dir():
+            return d
+    return REPO / "build" / "native"
+
+
+BUILD = Path(os.environ.get("SONARIA_BUILD") or _default_build())
 SAMPLES = Path(os.environ.get("SONARIA_SAMPLES", Path.home() / "step0-samples"))
 
 # 음원 경로는 환경 변수로 바꿀 수 있다. 기본값은 Linux 검증 환경(apt 패키지) 위치.

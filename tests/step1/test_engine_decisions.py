@@ -91,7 +91,9 @@ def test_s1_15ab_export_quality(native):
 def test_s1_15c_sfizz_pin(tmp_path):
     import os
 
-    build_dir = Path(os.environ["SONARIA_BUILD"]) if os.environ.get("SONARIA_BUILD") else ROOT / "build" / "step0"
+    # STEP 2: 네이티브 소스가 저장소 최상위로 옮겨졌다(경로만 바꿈, 기준은 그대로)
+    build_dir = Path(os.environ["SONARIA_BUILD"]) if os.environ.get("SONARIA_BUILD") else next(
+        (d for d in (ROOT / "build" / "native", ROOT / "build" / "step0") if d.is_dir()), ROOT / "build" / "native")
     cache = build_dir / "CMakeCache.txt"
     pinned = "4e70dc0bef53b41f2853ed46e26f5911114c92d0"
     res = {}
@@ -107,7 +109,7 @@ def test_s1_15c_sfizz_pin(tmp_path):
     fake.mkdir()
     (fake / "CMakeLists.txt").write_text("cmake_minimum_required(VERSION 3.13)\nproject(libsfizz\n    LANGUAGES CXX C\n    VERSION 1.2.2\n)\n",
                                          encoding="utf-8")
-    cmd = ["cmake", "-S", str(ROOT / "prototypes" / "step0"), "-B", str(tmp_path / "b"), f"-DSONARIA_SFIZZ_SOURCE_DIR={fake}",
+    cmd = ["cmake", "-S", str(ROOT), "-B", str(tmp_path / "b"), f"-DSONARIA_SFIZZ_SOURCE_DIR={fake}",
            "-DSONARIA_LIQUIDSFZ_SOURCE_DIR=", f"-Dpybind11_DIR={_pybind_dir()}"]
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     out = p.stdout + p.stderr

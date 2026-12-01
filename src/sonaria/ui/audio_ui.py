@@ -1,0 +1,426 @@
+"""GUI와 재생 서비스 연결: 트랜스포트, 재생 헤드, 미터, 믹서, 가상 건반, 음 미리 듣기, 장치 설정, 렌더.
+
+- 서비스 알림(제어·감시 스레드)은 Qt 신호(대기열 연결)로 GUI 스레드에 넘긴다.
+- 편집이 끝나면 40 ms 뒤 한 번 스냅샷을 만들어 서비스에 넘긴다(연속 편집은 한 번에 반영).
+- 화면 갱신(재생 헤드·위치·미터)은 30 Hz 타이머로 엔진의 원자 값을 읽는다(잠금 없음).
+"""
+from __future__ import annotations
+
+import logging
+import os
+import threading
+from pathlib import Path
+
+from PySide6.QtCore import QObject, QTimer, Signal, Slot
+
+from ..audio import devices as D
+from ..audio.render import RenderSettings, render_project
+from ..audio.service import AudioEngineService, DeviceSettings, ServiceEvent
+from ..commands.edits import SetChannelStrip, SetLoop
+from ..core.strings import tr
+from ..model.entities import LoopRange
+from ..model.timebase import format_bbt
+
+log = logging.getLogger("sonaria.ui.audio")
+PREVIEW_MS = 300.0
+
+
+class AudioController(QObject):
+    service_event = Signal(object)
+    render_progress = Signal(float)
+
+    def __init__(self, window):
+        super().__init__(window)
+        self.w = window
+        self.ctx = window.ctx
+        self.service: AudioEngineService | None = None
+        self.module = None
+        self.loop_enabled = False
+        self.service_event.connect(self._on_event)
+        self.ui_timer = QTimer(self)
+        self.ui_timer.setInterval(33)
+        self.ui_timer.timeout.connect(self._tick)
+        self.sync_timer = QTimer(self)
+        self.sync_timer.setSingleShot(True)
+        self.sync_timer.setInterval(40)
+        self.sync_timer.timeout.connect(self._push_update)
+        self.status_timer = QTimer(self)
+        self.status_timer.setInterval(500)
+        self.status_timer.timeout.connect(self._status)
+        self.render_dialog = None
+        self.settings_dialog = None
+        self.last_event: ServiceEvent | None = None
+        self.last_sync: dict = {}
+        self.render_result = None
+        self._render_sr = 48000
+        self._cs = None
+        self._cs_full = False
+        self._shown_tick = None
+
+    # ------------------------------------------------------------ 연결
+    @property
+    def active(self) -> bool:
+        return self.service is not None
+
+    def attach(self, module) -> None:
+        if self.service is not None or module is None:
+            return
+        s = self.ctx.settings.data
+        dirs = list(s.instrument_dirs)
+        from ..audio.compile import library_search_dirs
+
+        profile_dirs = [self.ctx.paths.data / "latency_profiles"]
+        repo_prof = Path(__file__).resolve().parents[3] / "artifacts" / "step0" / "latency"
+        if repo_prof.is_dir():
+            profile_dirs.append(repo_prof)
+        try:
+            self.service = AudioEngineService(module, sample_rate=int(s.audio_sample_rate),
+                                              search_dirs=library_search_dirs(dirs), profile_dirs=profile_dirs,
+                                              notify=self.service_event.emit)
+        except Exception as ex:  # noqa: BLE001
+            log.warning("재생 서비스를 시작하지 못함: %s", ex)
+            self.w.statusBar().showMessage(tr("audio.error.start", detail=type(ex).__name__), 8000)
+            return
+        self.module = module
+        self.service.metronome = bool(s.metronome)
+        self.service.count_in_bars = int(s.count_in_bars)
+        self.open_device(self.saved_device())
+        if self.w.session is not None:
+            self.on_session(self.w.session)
+        self.ui_timer.start()
+        self.status_timer.start()
+        self.w.update_audio_actions()
+
+    def saved_device(self) -> DeviceSettings:
+        s = self.ctx.settings.data
+        name = os.environ.get("SONARIA_AUDIO_DEVICE", s.audio_device)  # 시험·CI: "null"이면 가상 장치
+        return DeviceSettings(s.audio_host_api, name, int(s.audio_sample_rate), int(s.audio_buffer))
+
+    def open_device(self, settings: DeviceSettings):
+        fut = self.service.open_device(settings)
+
+        def done(f):
+            ex = f.exception()
+            if ex is not None:
+                self.service_event.emit(ServiceEvent("error", "audio.error.device_open", {"exc": ex}))
+        fut.add_done_callback(done)
+        return fut
+
+    def on_session(self, session) -> None:
+        if self.service is None:
+            return
+        if session is None:
+            self.service.close_project()
+            self.loop_enabled = False
+            return
+        self.loop_enabled = False
+        self._shown_tick = None
+        self.service.set_loop(0, 0, False)
+        self.service.load_project(session.doc.snapshot(), session.root)
+        self.service.play_start_tick = 0
+
+    def doc_changed(self, cs=None) -> None:
+        if self.service is not None and self.w.session is not None:
+            if cs is None:
+                self._cs_full = True
+            elif not self._cs_full:
+                from ..model.document import ChangeSet
+
+                if self._cs is None:
+                    self._cs = ChangeSet()
+                self._cs.merge(cs)
+            self.sync_timer.start()
+
+    @Slot()
+    def _push_update(self) -> None:
+        cs, self._cs = (None if self._cs_full else self._cs), None
+        self._cs_full = False
+        if self.service is None or self.w.session is None:
+            return
+        doc = self.w.session.doc
+        clip_notes = None
+        if cs is not None and not (cs.timing or cs.tracks or cs.other):
+            # 바뀐 클립의 음표 ID만 넘긴다(서비스가 10만 음표 전체 색인을 만들지 않게)
+            dirty = set(cs.clips)
+            for nid in cs.notes:
+                n = doc.notes.get(nid)
+                if n is not None:
+                    dirty.add(n.clip_id)
+            clip_notes = {cid: list(doc.notes_by_clip.get(cid, ())) for cid in dirty}
+        self.service.update(doc.snapshot(), cs, clip_notes)
+
+    # ------------------------------------------------------------ 트랜스포트
+    def play_pause(self) -> None:
+        if self.service is None or self.w.session is None:
+            return
+        if self.service.is_playing():
+            self.service.pause()
+        else:
+            self.service.play()
+
+    def stop(self) -> None:
+        if self.service is not None:
+            self.service.stop()
+
+    def rewind(self) -> None:
+        if self.service is not None:
+            self.service.seek_tick(0)
+
+    def seek(self, tick: int) -> None:
+        if self.service is not None:
+            self.service.seek_tick(int(tick))
+
+    def panic(self) -> None:
+        if self.service is not None:
+            self.service.panic()
+            self.w.keyboard.keys.release_all()
+
+    def set_metronome(self, on: bool) -> None:
+        self.ctx.settings.update(metronome=bool(on))
+        if self.service is not None:
+            self.service.set_metronome(bool(on))
+
+    def set_count_in(self, bars: int) -> None:
+        self.ctx.settings.update(count_in_bars=int(bars))
+        if self.service is not None:
+            self.service.count_in_bars = int(bars)
+
+    def set_loop(self, on: bool) -> None:
+        s = self.w.session
+        if self.service is None or s is None:
+            return
+        doc = s.doc
+        if on and doc.loop is None:
+            c = doc.clips.get(self.w.sel_clip) if self.w.sel_clip else None
+            loop = LoopRange(start_tick=c.start_tick, end_tick=c.start_tick + c.length_tick) if c else \
+                LoopRange(start_tick=0, end_tick=doc.meter_map.bar_start_tick(5))
+            self.w.run_command(SetLoop(loop))
+        self.loop_enabled = bool(on) and doc.loop is not None
+        if doc.loop is not None:
+            self.service.set_loop(doc.loop.start_tick, doc.loop.end_tick, self.loop_enabled)
+        self.w.timeline.canvas.set_loop(doc.loop, self.loop_enabled)
+
+    # ------------------------------------------------------------ 연주·미리 듣기
+    def preview(self, track_id: str | None, pitch: int, velocity: int) -> None:
+        if self.service is None or track_id is None:
+            return
+        if not self.service.live_note(track_id, pitch, velocity, True, PREVIEW_MS):
+            self.w.statusBar().showMessage(tr("audio.notice.loading_instrument"), 2000)
+
+    def keyboard_note(self, pitch: int, velocity: int, on: bool) -> None:
+        tid = self.w.sel_track
+        if self.service is None or tid is None:
+            return
+        ok = self.service.live_note(tid, pitch, velocity, on)
+        if on and not ok:
+            self.w.statusBar().showMessage(tr("audio.notice.loading_instrument"), 2000)
+
+    # ------------------------------------------------------------ 믹서
+    def mixer_changed(self, tid: str, field: str, value, commit: bool) -> None:
+        s = self.w.session
+        if s is None:
+            return
+        if tid == "":  # 마스터
+            if commit:
+                from ..commands.edits import SetMaster
+
+                self.w.run_command(SetMaster(gain_db=float(value)))
+            elif self.service is not None:
+                self.service.engine.set_master_gain_db(float(value))
+            return
+        if not commit:
+            eid = self.service.track_index.get(tid) if self.service else None
+            if eid is not None:
+                if field == "gain_db":
+                    self.service.engine.set_track_gain_db(eid, float(value))
+                elif field == "pan":
+                    self.service.engine.set_track_pan(eid, float(value))
+            return
+        cur = s.doc.mix.get(tid)
+        if cur is not None and getattr(cur, field) == value:
+            return
+        if self.w.run_command(SetChannelStrip(tid, **{field: value})) and self.service is not None:
+            self.service.apply_mix(s.doc)
+
+    # ------------------------------------------------------------ 화면 갱신
+    @Slot()
+    def _tick(self) -> None:
+        sv, s = self.service, self.w.session
+        if sv is None or s is None:
+            self.w.timeline.canvas.set_playhead(None)
+            self.w.piano.canvas.set_playhead(None)
+            return
+        tick = sv.position_tick()
+        if tick != self._shown_tick:  # 값이 바뀔 때만 글자를 바꾼다(Qt 호출 줄이기)
+            self._shown_tick = tick
+            if tick < 0:
+                self.w.pos_label.setText(tr("transport.count_in_running"))
+                self.w.time_label.setText("")
+            else:
+                doc = s.doc
+                self.w.pos_label.setText(format_bbt(doc.meter_map, tick))
+                sec = doc.tempo_map.tick_to_seconds(tick)
+                self.w.time_label.setText(f"{int(sec // 60):02d}:{sec % 60:06.3f}")
+        shown = max(0, tick)
+        self.w.timeline.canvas.set_playhead(shown)
+        self.w.piano.canvas.set_playhead(shown)
+        self.w.mixer.set_levels(sv.meters())
+        playing = sv.is_playing()
+        a = self.w.actions_["transport.play"]
+        want = tr("action.transport.pause") if playing else tr("action.transport.play")
+        if a.text() != want:
+            a.setText(want)
+
+    @Slot()
+    def _status(self) -> None:
+        sv = self.service
+        if sv is None:
+            return
+        st = sv.stats()
+        dev = st.get("device")
+        if dev:
+            self.w.lbl_device.setText(tr("status.device", name=dev.get("device_name", ""), rate=int(dev.get("actual_sample_rate", 0)),
+                                         buffer=int(dev.get("requested_frames", 0))))
+            self.w.lbl_device.setToolTip(tr("status.device_tip", host=dev.get("host_api", "") or "-",
+                                            latency=f"{1000.0 * dev.get('reported_output_latency', 0.0):.1f}"))
+            load = dev.get("cpu_load", -1.0)
+            self.w.lbl_buffer.setText(tr("status.perf", load=(f"{100.0 * load:.0f}%" if load >= 0 else "-"),
+                                         underruns=int(dev.get("underflow_flags", 0)), misses=int(dev.get("deadline_misses", 0)),
+                                         drops=int(st["engine"].get("track_blocks_dropped", 0))))
+        else:
+            self.w.lbl_device.setText(tr("status.device_none"))
+            self.w.lbl_buffer.setText(tr("status.buffer_none"))
+
+    # ------------------------------------------------------------ 서비스 알림(GUI 스레드)
+    @Slot(object)
+    def _on_event(self, ev: ServiceEvent) -> None:
+        self.last_event = ev
+        sb = self.w.statusBar()
+        if ev.kind == "synced":
+            self.last_sync = ev.params
+            probs = ev.params.get("problems") or []
+            if probs:
+                tid, key, detail = probs[0]
+                name = ""
+                s = self.w.session
+                if s is not None and tid in s.doc.tracks:
+                    name = s.doc.tracks[tid].name
+                sb.showMessage(tr("audio.notice.track_problem", track=name or "-", reason=tr(key, detail=detail),
+                                  count=len(probs)), 8000)
+        elif ev.kind == "device_opened":
+            if ev.key:
+                sb.showMessage(tr(ev.key), 8000)
+            if self.settings_dialog is not None:
+                self.settings_dialog.set_actual(self.service.stats().get("device"))
+        elif ev.kind in ("device_lost", "device_recovered", "device_failed"):
+            sb.showMessage(tr(ev.key, **{k: v for k, v in ev.params.items() if isinstance(v, (str, int, float))}), 8000)
+        elif ev.kind == "error":
+            exc = ev.params.get("exc")
+            from ..audio.devices import SettingsRejected
+
+            if isinstance(exc, SettingsRejected):
+                text = tr(exc.key, **exc.params)
+            else:
+                text = tr(ev.key, detail=str(exc)[:160])
+            sb.showMessage(text, 10000)
+            if self.settings_dialog is not None:
+                self.settings_dialog.show_error(text)
+
+    # ------------------------------------------------------------ 대화 상자
+    def show_settings(self) -> None:
+        from .dialogs.audio import AudioSettingsDialog
+
+        if self.service is None:
+            return
+        try:
+            devices, apis = self.service.list_devices()
+        except Exception:  # noqa: BLE001
+            devices, apis = [], []
+
+        def probe(host, name, frames):
+            if not name:
+                choice = D.choose_default(devices, apis)
+            else:
+                choice = D.find_saved(devices, host, name)
+            if choice is None:
+                return []
+            return self.service.probe(choice.index, frames)
+
+        cur = self.service.device or self.saved_device()
+        dlg = AudioSettingsDialog(devices, probe, cur, self.service.stats().get("device"), self.w)
+        self.settings_dialog = dlg
+
+        def apply(settings):
+            try:
+                D.validate(settings.sample_rate, settings.buffer_frames)
+            except D.SettingsRejected as ex:
+                dlg.show_error(tr(ex.key, **ex.params))
+                return
+            self.ctx.settings.update(audio_host_api=settings.host_api, audio_device=settings.device_name,
+                                     audio_sample_rate=settings.sample_rate, audio_buffer=settings.buffer_frames)
+            self.open_device(settings)
+        dlg.apply_requested.connect(apply)
+        dlg.finished.connect(lambda _r: setattr(self, "settings_dialog", None))
+        dlg.open()
+
+    def export_audio(self) -> None:
+        from .dialogs.audio import RenderDialog
+
+        s = self.w.session
+        if s is None or self.module is None:
+            return
+        base = Path(self.ctx.settings.data.last_render_dir or (s.root.parent if s.root else Path.home()))
+        name = "".join(ch for ch in s.doc.info.name if ch not in '\\/:*?"<>|') or "render"
+        dlg = RenderDialog(base / f"{name}.wav", self.w.sel_clip is not None, s.doc.loop is not None,
+                           self.ctx.settings.data.export_quality, self.w)
+        self.render_dialog = dlg
+        self.render_progress.connect(dlg.set_progress)
+
+        def start(rs: RenderSettings):
+            snap = s.doc.snapshot()
+            if rs.range == "selection" and self.w.sel_clip in s.doc.clips:
+                c = s.doc.clips[self.w.sel_clip]
+                rs.start_tick, rs.end_tick = c.start_tick, c.start_tick + c.length_tick
+            rs.sample_rate = int(snap.timing.sample_rate)
+            self._render_sr = rs.sample_rate
+            self.ctx.settings.update(last_render_dir=str(Path(rs.path).parent))
+            svc = self.service
+            search = svc.search_dirs if svc else None
+            prof = svc.profile_dirs if svc else None
+
+            def work(token, progress):
+                return render_project(self.module, snap, s.root, rs, progress=self.render_progress.emit,
+                                      cancel=dlg.cancel_event, search_dirs=search, profile_dirs=prof)
+            self.ctx.tasks.submit("task.render", work, on_done=lambda h: self._render_done(dlg, h))
+        dlg.start_requested.connect(start)
+        dlg.finished.connect(lambda _r: dlg.cancel_event.set())
+        dlg.open()
+
+    def _render_done(self, dlg, h) -> None:
+        r = h.result if h.state == "done" else None
+        self.render_result = r
+        if r is None:
+            dlg.finished_with(tr("render.result.failed", reason=type(h.exception).__name__ if h.exception else "-"), False)
+            return
+        if r.status in ("done", "done_with_warnings"):
+            text = tr("render.result.done", files=len(r.files), path=str(r.files[0]), peak=f"{r.peak_dbfs:.1f}",
+                      seconds=f"{r.frames / max(1, self._render_sr):.1f}")
+            if r.warnings:
+                text += "\n" + tr("render.warn.clipped", count=r.clipped_samples)
+            if r.tail_hit_max:
+                text += "\n" + tr("render.warn.tail_max")
+            if r.problems:
+                text += "\n" + tr("render.warn.problems", count=len(r.problems))
+            dlg.finished_with(text, True)
+        elif r.status == "cancelled":
+            dlg.finished_with(tr("render.result.cancelled"), False)
+        else:
+            dlg.finished_with(tr("render.result.failed", reason=tr(r.error_key, detail=r.error_detail)), False)
+
+    def shutdown(self) -> None:
+        self.ui_timer.stop()
+        self.status_timer.stop()
+        self.sync_timer.stop()
+        if self.service is not None:
+            self.service.shutdown()
+            self.service = None

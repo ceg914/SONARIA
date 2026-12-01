@@ -1,0 +1,178 @@
+// 오디오 처리 경로의 C++ 동적 할당 계측(전역 operator new/delete 교체). Windows(MSVC)와 Linux에서 같은 코드로 돈다.
+// 한계: 다른 DLL(예: FluidSynth)이 C 런타임 malloc으로 할당하면 셀 수 없다. 같은 실행 파일에 정적으로 링크된 코드
+// (SONARIA 엔진, sfizz)의 C++ 할당만 센다. Linux의 glibc 가로채기(rt_alloc_probe)가 더 넓게 센다.
+// 사용: rt_alloc_probe_cxx <kind> <path> [program] [seconds] [block] [threads] [tracks] [scenario]
+//   scenario: base | ilc(보정+루프+재생 중 탐색) | step2(메트로놈·카운트인·오디오 클립·재생 중 교체·믹서·실시간 음표·패닉·마감 정책)
+#include "engine.hpp"
+
+#include <atomic>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <new>
+#include <string>
+#include <thread>
+#include <vector>
+
+static thread_local bool g_inAudio = false;
+static thread_local uint64_t g_local = 0;
+static std::atomic<uint64_t> g_news{0}, g_workerStarts{0}, g_workerControl{0}, g_audioControl{0};
+
+static void* countedAlloc(std::size_t n) {
+    if (g_inAudio) {
+        g_news.fetch_add(1, std::memory_order_relaxed);
+        ++g_local;
+    }
+    if (n == 0) n = 1;
+    void* p = std::malloc(n);
+    if (!p) throw std::bad_alloc();
+    return p;
+}
+void* operator new(std::size_t n) { return countedAlloc(n); }
+void* operator new[](std::size_t n) { return countedAlloc(n); }
+void* operator new(std::size_t n, const std::nothrow_t&) noexcept {
+    try { return countedAlloc(n); } catch (...) { return nullptr; }
+}
+void* operator new[](std::size_t n, const std::nothrow_t&) noexcept {
+    try { return countedAlloc(n); } catch (...) { return nullptr; }
+}
+void operator delete(void* p) noexcept { std::free(p); }
+void operator delete[](void* p) noexcept { std::free(p); }
+void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+
+// 작업 스레드 계측 hook + 양성 대조군(시작할 때 일부러 new 한 번)
+static void workerHook(bool started) {
+    g_inAudio = started;
+    if (!started) return;
+    g_workerStarts.fetch_add(1);
+    const uint64_t before = g_local;
+    auto* v = new std::vector<int>(64);
+    std::atomic_signal_fence(std::memory_order_seq_cst);
+    delete v;
+    const uint64_t got = g_local - before;
+    g_news.fetch_sub(got);
+    g_workerControl.fetch_add(got);
+}
+
+using namespace sonaria;
+
+int main(int argc, char** argv) {
+    if (argc < 3) {
+        std::fprintf(stderr, "사용: rt_alloc_probe_cxx <kind> <path> [program] [seconds] [block] [threads] [tracks] [scenario]\n");
+        return 2;
+    }
+    const std::string kind = argv[1], path = argv[2];
+    const int program = argc > 3 ? std::atoi(argv[3]) : 0;
+    const double seconds = argc > 4 ? std::atof(argv[4]) : 10.0;
+    const int block = argc > 5 ? std::atoi(argv[5]) : 256;
+    const int threads = argc > 6 ? std::atoi(argv[6]) : 1;
+    const int numTracks = argc > 7 ? std::atoi(argv[7]) : 1;
+    const std::string scenario = argc > 8 ? argv[8] : "base";
+    Engine::setWorkerThreadHook(&workerHook);
+    Engine e(48000.0, 4096, 960);
+    BackendConfig c;
+    c.kind = kind;
+    c.path = path;
+    c.program = program;
+    std::vector<int> ids;
+    for (int n = 0; n < numTracks; ++n) ids.push_back(e.addTrack("probe" + std::to_string(n), c));
+    int click = -1, audio = -1;
+    std::vector<TickEvent> ev;
+    for (int bar = 0; bar < 64; ++bar)
+        for (int t : ids)
+            for (int k = 0; k < 4; ++k) {
+                const int64_t tick = bar * 3840 + k * 960;
+                const uint8_t key = static_cast<uint8_t>(48 + (bar * 5 + k * 3 + t) % 36);
+                ev.push_back({tick, t, EventType::NoteOn, 0, key, static_cast<uint8_t>(60 + k * 10), 0});
+                ev.push_back({tick + 900, t, EventType::NoteOff, 0, key, 0, 0});
+            }
+    if (scenario == "step2") {
+        BackendConfig cc;
+        cc.kind = "click";
+        click = e.addTrack("click", cc);
+        BackendConfig ac;
+        ac.kind = "audio";
+        audio = e.addTrack("audio", ac);
+        for (int b = 0; b < 256; ++b) {
+            ev.push_back({b * 960, click, EventType::NoteOn, 0, static_cast<uint8_t>(b % 4 == 0 ? 1 : 0), 100, 0});
+            ev.push_back({b * 960 + 10, click, EventType::NoteOff, 0, static_cast<uint8_t>(b % 4 == 0 ? 1 : 0), 0, 0});
+        }
+        std::vector<float> buf(48000 * 2);
+        for (size_t i = 0; i < buf.size(); ++i) buf[i] = 0.1f * static_cast<float>((i * 7919) % 1000) / 1000.0f;
+        e.loadAudioBuffer(1, buf, 2);
+        e.setAudioRegions({{audio, 0, 48000, 0, -6.0f, 1}, {audio, 7680, 48000, 0, -6.0f, 1}});
+    }
+    e.setEvents(ev);
+    if (scenario == "ilc" || scenario == "step2") {
+        std::vector<int32_t> table(128 * kVelBands);
+        for (int k = 0; k < 128; ++k)
+            for (int b = 0; b < kVelBands; ++b) table[k * kVelBands + b] = (k * 37 + b * 600) % 4800;
+        for (int t : ids) e.setTrackCompensation(t, table, true, -1);
+        e.setLoopTicks(3840, 3840 * 3, true);
+    }
+    if (threads > 1) e.setWorkerThreads(threads);
+    if (scenario == "step2") {
+        e.setDeadlinePolicy(true, 0.75);
+        e.setMetronome(click, true);
+        Engine::CountIn ci{1, 24000.0, 4, click};
+        e.play(ci);
+    } else {
+        e.play();
+    }
+    std::vector<float> l(block), r(block);
+    std::atomic<bool> audioDone{false};
+    std::atomic<uint64_t> afterWarm{0}, warm{0};
+    std::thread audioThread([&] {
+        const int64_t total = static_cast<int64_t>(seconds * 48000.0);
+        int64_t done = 0;
+        g_inAudio = true;
+        // 양성 대조군: 오디오 스레드에서 new 한 번(계측이 꺼져 있지 않음을 확인)
+        const uint64_t before = g_news.load();
+        auto* v = new std::vector<int>(32);
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        delete v;
+        g_audioControl.store(g_news.load() - before);
+        g_news.store(before);
+        while (done < total) {
+            e.process(l.data(), r.data(), block);
+            done += block;
+            if (done >= 48000 && warm.load() == 0) warm.store(g_news.load() + 1);
+        }
+        g_inAudio = false;
+        audioDone.store(true);
+    });
+    // 제어 스레드: 재생 중 명령과 교체
+    int k = 0;
+    while (!audioDone.load()) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(scenario == "base" ? 200 : 70));
+        if (scenario == "ilc") e.seekTick((k * 1777) % (3840 * 8));
+        if (scenario == "step2") {
+            switch (k % 7) {
+            case 0: e.setEvents(ev); break; // 재생 중 타임라인 교체
+            case 1: e.setTrackGainDb(ids[0], -3.0f - static_cast<float>(k % 5)); break;
+            case 2: e.setTrackMute(ids.back(), (k / 7) % 2 == 0); break;
+            case 3: e.liveNote(ids[0], 72, 90, true, 2400); break;
+            case 4: e.seekTick((k * 1777) % (3840 * 8)); break;
+            case 5: e.setMetronome(click, (k / 7) % 2 == 0); break;
+            case 6: if (k % 21 == 6) e.panic(); else e.setTrackPan(ids[0], -0.5f); break;
+            }
+        }
+        ++k;
+    }
+    audioThread.join();
+    const uint64_t w = warm.load();
+    afterWarm = w ? g_news.load() - (w - 1) : 0;
+    const auto st = e.stats();
+    const bool clean = e.shutdown(5000);
+    std::printf("{\"kind\": \"%s\", \"scenario\": \"%s\", \"threads\": %d, \"tracks\": %d, \"seconds\": %.1f, "
+                "\"news_total\": %llu, \"news_after_first_second\": %llu, \"audio_positive_control\": %llu, "
+                "\"worker_positive_control\": %llu, \"worker_starts\": %llu, \"timeline_swaps_playing\": %llu, "
+                "\"worker_deadline_misses\": %llu, \"clean_shutdown\": %s}\n",
+                kind.c_str(), scenario.c_str(), e.workerThreads(), numTracks, seconds,
+                static_cast<unsigned long long>(g_news.load()), static_cast<unsigned long long>(afterWarm.load()),
+                static_cast<unsigned long long>(g_audioControl.load()), static_cast<unsigned long long>(g_workerControl.load()),
+                static_cast<unsigned long long>(g_workerStarts.load()), static_cast<unsigned long long>(st.timelineSwapsPlaying),
+                static_cast<unsigned long long>(st.workerDeadlineMisses), clean ? "true" : "false");
+    return 0;
+}

@@ -374,3 +374,69 @@ class SetTiming(Command):
 
     def run(self, doc, tx: Tx):
         tx.set_attr("timing", self.timing)
+
+
+# ---------------------------------------------------------------- 믹서·반복 구간(STEP 2)
+class SetChannelStrip(Command):
+    """트랙 볼륨·팬·뮤트·솔로. 바꾸지 않을 값은 None."""
+    label_key = "cmd.set_mix"
+
+    def __init__(self, track_id: str, gain_db: float | None = None, pan: float | None = None, mute: bool | None = None,
+                 solo: bool | None = None):
+        self.track_id = track_id
+        self.changes = {k: v for k, v in (("gain_db", gain_db), ("pan", pan), ("mute", mute), ("solo", solo)) if v is not None}
+
+    def _new(self, doc) -> ChannelStrip:
+        cur = doc.mix.get(self.track_id) or ChannelStrip(track_id=self.track_id)
+        return ChannelStrip.model_validate({**cur.model_dump(), **self.changes})
+
+    def validate(self, doc, policy):
+        if self.track_id not in doc.tracks:
+            return [("error.cmd.track_missing", {"id": self.track_id})]
+        try:
+            self._new(doc)
+        except ValueError:
+            return [("error.cmd.mix_value", {})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        tx.put_in("mix", self.track_id, self._new(doc))
+
+
+class SetLoop(Command):
+    """반복 구간 설정(None이면 해제)."""
+    label_key = "cmd.set_loop"
+
+    def __init__(self, loop):
+        self.loop = loop
+
+    def validate(self, doc, policy):
+        if self.loop is not None and self.loop.end_tick <= self.loop.start_tick:
+            return [("error.cmd.loop_range", {})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        tx.set_attr("loop", self.loop)
+
+
+class SetMaster(Command):
+    """마스터 게인 등 마스터 값. 바꾸지 않을 값은 넘기지 않는다."""
+    label_key = "cmd.set_master"
+
+    def __init__(self, **changes):
+        self.changes = changes
+
+    def _new(self, doc):
+        from ..model.entities import Master
+
+        return Master.model_validate({**doc.master.model_dump(), **self.changes})
+
+    def validate(self, doc, policy):
+        try:
+            self._new(doc)
+        except ValueError:
+            return [("error.cmd.mix_value", {})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        tx.set_attr("master", self._new(doc))

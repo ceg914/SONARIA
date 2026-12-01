@@ -1,6 +1,7 @@
-"""네이티브 엔진(`sonaria_poc`, C++20 PoC 엔진) 찾기와 연결 상태.
+"""네이티브 엔진(`sonaria_native`, C++20 엔진) 찾기와 연결 상태.
 
-찾는 순서: 설정의 엔진 빌드 경로 → 환경 변수 SONARIA_BUILD → 저장소 build/step0 → build/win.
+찾는 순서: 설정의 엔진 빌드 경로 → 환경 변수 SONARIA_BUILD → 저장소 build/native → build/win.
+(STEP 2에서 제품 모듈 이름을 sonaria_poc → sonaria_native로 바꿨다. sonaria_poc는 STEP 0 회귀 시험용 같은 소스 모듈.)
 Windows에서는 SONARIA_DLL_DIRS(예: vcpkg installed\\x64-windows\\bin)를 DLL 검색 경로에 넣는다.
 모듈이 없어도 프로그램은 시작하고, 엔진이 필요한 동작만 비활성이 된다.
 """
@@ -16,7 +17,7 @@ from pathlib import Path
 from ..core.paths import find_repo_root
 
 log = logging.getLogger("sonaria.engine")
-MODULE = "sonaria_poc"
+MODULE = "sonaria_native"
 
 
 @dataclass
@@ -39,7 +40,7 @@ def candidate_dirs(configured: str = "") -> list[Path]:
         return out
     repo = find_repo_root()
     if repo is not None:
-        out += [repo / "build" / "step0", repo / "build" / "win"]
+        out += [repo / "build" / "native", repo / "build" / "win"]
     return out
 
 

@@ -1,11 +1,15 @@
-// STEP 0 백엔드 구현: FluidSynth(SF2/SF3), sfizz(SFZ), liquidsfz(SFZ), testpulse(타이밍 시험).
+// 백엔드 구현: FluidSynth(SF2/SF3), sfizz(SFZ), liquidsfz(SFZ, Linux), testpulse(타이밍 시험),
+// click(메트로놈·카운트인), audio(오디오 클립 트랙: 백엔드 출력은 무음, 엔진이 클립을 섞음).
 #include "backend.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <filesystem>
+#include <chrono>
+#include <limits>
 #include <stdexcept>
+#include <thread>
 
 #if SONARIA_WITH_FLUIDSYNTH
 #include <fluidsynth.h>
@@ -41,6 +45,12 @@ public:
                 if (k == "latency") base_ = v;
                 else if (k == "per_key") perKey_ = v;
                 else if (k == "per_vel") perVel_ = v;
+                // STEP 2 시험용 고장 주입: 처리 지연(마감 초과 정책), NaN 출력(렌더 검사)
+                else if (k == "render_delay_us") delayUs_ = v;
+                else if (k == "delay_every") delayEvery_ = std::max(1, v);
+                else if (k == "delay_count") delayCount_ = v;
+                else if (k == "delay_start") delayStart_ = v;
+                else if (k == "nan_after") nanAfter_ = v;
                 else throw std::invalid_argument("testpulse 설정 키를 알 수 없습니다: " + k);
             }
             pos = end + 1;
@@ -65,6 +75,17 @@ public:
     void process(const BlockEvent* ev, int n, float* const* out, int frames) override {
         std::memset(out[0], 0, sizeof(float) * frames);
         std::memset(out[1], 0, sizeof(float) * frames);
+        if (delayUs_ > 0) {
+            const long long call = calls_++;
+            if (call >= delayStart_ && (call - delayStart_) % delayEvery_ == 0 && delaysDone_ < delayCount_) {
+                ++delaysDone_;
+                std::this_thread::sleep_for(std::chrono::microseconds(delayUs_)); // 할당 없음
+            }
+        }
+        if (nanAfter_ >= 0) {
+            for (int i = 0; i < frames; ++i, ++rendered_)
+                if (rendered_ >= nanAfter_) out[0][i] = out[1][i] = std::numeric_limits<float>::quiet_NaN();
+        }
         // 이전 블록에서 넘어온 임펄스
         int w = 0;
         for (int i = 0; i < count_; ++i) {
@@ -106,9 +127,81 @@ private:
         float amp;
     };
     int base_ = 0, perKey_ = 0, perVel_ = 0;
+    int delayUs_ = 0, delayEvery_ = 1, delayCount_ = 0, delayStart_ = 0, delaysDone_ = 0;
+    long long calls_ = 0;
+    long long nanAfter_ = -1, rendered_ = 0;
     int held_ = 0;
     std::vector<Pulse> queue_;
     int count_ = 0;
+};
+
+// ---------------------------------------------------------------- click(메트로놈·카운트인)
+// note on마다 짧은 감쇠 코사인(30 ms)을 낸다. 첫 샘플이 최대값이라 시작 위치를 샘플 단위로 확인할 수 있다.
+// key 1 = 강박(1,760 Hz), 그 밖 = 약박(1,320 Hz). 진폭 = velocity/127 × 0.5.
+class ClickBackend final : public InstrumentBackend {
+public:
+    void prepare(double sampleRate, int) override {
+        sr_ = sampleRate;
+        len_ = std::max(1, static_cast<int>(0.03 * sampleRate));
+    }
+    BackendInfo info() const override {
+        BackendInfo i;
+        i.engine = "click";
+        i.engineVersion = "step2";
+        i.sampleAccurateEvents = true;
+        i.features = {{"note_on", "yes"}, {"accent_key", "1"}};
+        return i;
+    }
+    int activeVoices() const override { return pos_ < len_ ? 1 : 0; }
+    void process(const BlockEvent* ev, int n, float* const* out, int frames) override {
+        std::memset(out[0], 0, sizeof(float) * frames);
+        std::memset(out[1], 0, sizeof(float) * frames);
+        int cursor = 0;
+        for (int i = 0; i <= n; ++i) {
+            const int until = i < n ? std::min(frames, std::max(cursor, ev[i].offset)) : frames;
+            render(out, cursor, until);
+            cursor = until;
+            if (i < n && ev[i].type == EventType::NoteOn) {
+                pos_ = 0;
+                amp_ = 0.5f * static_cast<float>(ev[i].data2) / 127.0f;
+                w_ = 2.0 * 3.14159265358979323846 * (ev[i].data1 == 1 ? 1760.0 : 1320.0) / sr_;
+            }
+        }
+    }
+    void allSoundOff() override { pos_ = len_; }
+
+private:
+    void render(float* const* out, int from, int to) {
+        for (int i = from; i < to && pos_ < len_; ++i, ++pos_) {
+            const double env = 1.0 - static_cast<double>(pos_) / len_;
+            const float v = static_cast<float>(amp_ * env * env * std::cos(w_ * pos_));
+            out[0][i] += v;
+            out[1][i] += v;
+        }
+    }
+    double sr_ = 48000.0, w_ = 0.0;
+    int len_ = 1440, pos_ = 1 << 30;
+    float amp_ = 0.0f;
+};
+
+// ---------------------------------------------------------------- audio(오디오 클립 트랙)
+class SilentBackend final : public InstrumentBackend {
+public:
+    void prepare(double, int) override {}
+    BackendInfo info() const override {
+        BackendInfo i;
+        i.engine = "audio";
+        i.engineVersion = "step2";
+        i.sampleAccurateEvents = true;
+        i.features = {{"audio_regions", "yes"}};
+        return i;
+    }
+    int activeVoices() const override { return 0; }
+    void process(const BlockEvent*, int, float* const* out, int frames) override {
+        std::memset(out[0], 0, sizeof(float) * frames);
+        std::memset(out[1], 0, sizeof(float) * frames);
+    }
+    void allSoundOff() override {}
 };
 
 #if SONARIA_WITH_FLUIDSYNTH
@@ -273,7 +366,7 @@ private:
 } // namespace
 
 std::vector<std::string> availableBackends() {
-    std::vector<std::string> v{"testpulse"};
+    std::vector<std::string> v{"testpulse", "click", "audio"};
 #if SONARIA_WITH_FLUIDSYNTH
     v.push_back("fluidsynth");
 #endif
@@ -289,6 +382,8 @@ std::vector<std::string> availableBackends() {
 std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, double sampleRate, int maxBlock) {
     std::unique_ptr<InstrumentBackend> b;
     if (cfg.kind == "testpulse") b = std::make_unique<TestPulseBackend>(cfg.path);
+    else if (cfg.kind == "click") b = std::make_unique<ClickBackend>();
+    else if (cfg.kind == "audio") b = std::make_unique<SilentBackend>();
 #if SONARIA_WITH_FLUIDSYNTH
     else if (cfg.kind == "fluidsynth") b = std::make_unique<FluidSynthBackend>(cfg);
 #endif

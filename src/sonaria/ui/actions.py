@@ -24,7 +24,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("file.close", "action.file.close", "Ctrl+W"),
     ActionSpec("file.sample", "action.file.sample"),
     ActionSpec("file.import_midi", "action.file.import_midi", planned_step=4),
-    ActionSpec("file.export_audio", "action.file.export_audio", planned_step=2),
+    ActionSpec("file.export_audio", "action.file.export_audio", "Ctrl+E"),
     ActionSpec("file.quit", "action.file.quit", "Ctrl+Q"),
     # 편집
     ActionSpec("edit.undo", "action.edit.undo", "Ctrl+Z"),
@@ -39,9 +39,12 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("track.down", "action.track.down", "Alt+Down"),
     ActionSpec("track.add_clip", "action.track.add_clip", "Ctrl+Shift+N"),
     # 재생(STEP 2)
-    ActionSpec("transport.play", "action.transport.play", "Space", planned_step=2),
-    ActionSpec("transport.stop", "action.transport.stop", planned_step=2),
-    ActionSpec("transport.loop", "action.transport.loop", "L", planned_step=2),
+    ActionSpec("transport.play", "action.transport.play", "Space"),
+    ActionSpec("transport.stop", "action.transport.stop", "Ctrl+Space"),
+    ActionSpec("transport.rewind", "action.transport.rewind", "Home"),
+    ActionSpec("transport.loop", "action.transport.loop", "L"),
+    ActionSpec("transport.metronome", "action.transport.metronome", "Ctrl+M"),
+    ActionSpec("transport.panic", "action.transport.panic", "Ctrl+Shift+P"),
     # 보기
     ActionSpec("view.reset_layout", "action.view.reset_layout"),
     ActionSpec("view.score", "action.view.score", planned_step=11),
@@ -51,6 +54,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("tools.theme_editor", "action.tools.theme_editor"),
     ActionSpec("tools.tasks", "action.tools.tasks"),
     ActionSpec("tools.diagnostics", "action.tools.diagnostics"),
+    ActionSpec("tools.audio_settings", "action.tools.audio_settings"),
     ActionSpec("tools.engine_test", "action.tools.engine_test"),
     ActionSpec("tools.engine_timecheck", "action.tools.engine_timecheck"),
     ActionSpec("tools.library_manager", "action.tools.library_manager", planned_step=3),

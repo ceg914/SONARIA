@@ -94,15 +94,56 @@ def _dump_small(obj: dict) -> bytes:
     return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1, allow_nan=False) + "\n").encode("utf-8")
 
 
-def _dump_list_chunked(adapter: TypeAdapter, items: list, yield_fn: Callable[[], None] | None) -> bytes:
+def _dump_list_pieces(adapter: TypeAdapter, items: list, yield_fn: Callable[[], None] | None) -> list[bytes]:
+    """JSON 배열 조각 목록. 호출한 쪽이 b"".join으로 한 번에 합친다(큰 bytes를 여러 번 복사하면 그동안 GIL을 쥔다)."""
     if not items:
-        return b"[]"
-    out = []
+        return [b"[]"]
+    out = [b"[\n"]
     for i in range(0, len(items), NOTE_CHUNK):
+        if i:
+            out.append(b",\n")
         out.append(adapter.dump_json(items[i:i + NOTE_CHUNK])[1:-1])
         if yield_fn is not None:
             yield_fn()
-    return b"[\n" + b",\n".join(out) + b"\n]"
+    out.append(b"\n]")
+    return out
+
+
+def _dump_list_chunked(adapter: TypeAdapter, items: list, yield_fn: Callable[[], None] | None) -> bytes:
+    return b"".join(_dump_list_pieces(adapter, items, yield_fn))
+
+
+def _sorted_yielding(items, key, yield_fn: Callable[[], None] | None) -> list:
+    """sorted()와 같은 결과. 큰 목록은 덩어리별로 정렬한 뒤 병합해 C 수준 정렬이 GIL을 오래 쥐지 않게 한다.
+    (STEP 2: 10만 음표를 한 번에 정렬하면 약 40 ms 동안 GIL을 놓지 않아, 저장 중 GUI 응답성이 떨어졌다.)"""
+    items = list(items)
+    if yield_fn is None or len(items) <= NOTE_CHUNK * 4:
+        return sorted(items, key=key)
+    import heapq
+
+    chunks = []
+    for i in range(0, len(items), NOTE_CHUNK * 4):
+        chunks.append(sorted(items[i:i + NOTE_CHUNK * 4], key=key))
+        yield_fn()
+    out = []
+    for k, x in enumerate(heapq.merge(*chunks, key=key)):
+        out.append(x)
+        if k % (NOTE_CHUNK * 4) == 0:
+            yield_fn()
+    return out
+
+
+# STEP 2에서 Clip에 더한 오디오 클립 필드. 기본값이면 파일에 쓰지 않아, 오디오 클립을 쓰지 않는 프로젝트는
+# STEP 1 형식과 바이트 단위로 같다(STEP 1 빌드에서도 열림). 읽을 때는 빠진 필드를 기본값으로 채운다.
+_CLIP_OPTIONAL_DEFAULTS = {"asset_id": None, "source_offset_s": 0.0, "gain_db": 0.0}
+
+
+def _clip_json(c) -> dict:
+    d = c.model_dump(mode="json")
+    for k, v in _CLIP_OPTIONAL_DEFAULTS.items():
+        if d.get(k) == v:
+            d.pop(k, None)
+    return d
 
 
 # ---------------------------------------------------------------- 스냅샷
@@ -128,12 +169,12 @@ class Snapshot:
 
     def to_parts(self, yield_fn: Callable[[], None] | None = None) -> dict[str, bytes]:
         sv = SCHEMA_VERSION
-        notes = sorted(self.notes.values(), key=lambda n: n.id)
-        exprs = sorted(self.expressions.values(), key=lambda e: e.note_id)
-        comp = (b'{"notes": ' + _dump_list_chunked(_NOTES, notes, yield_fn)
-                + b', "part": "composition", "schema_version": ' + str(sv).encode() + b"}\n")
-        perf = (b'{"expressions": ' + _dump_list_chunked(_EXPR, exprs, yield_fn)
-                + b', "part": "performance", "schema_version": ' + str(sv).encode() + b"}\n")
+        notes = _sorted_yielding(self.notes.values(), lambda n: n.id, yield_fn)
+        exprs = _sorted_yielding(self.expressions.values(), lambda e: e.note_id, yield_fn)
+        comp = b"".join([b'{"notes": ', *_dump_list_pieces(_NOTES, notes, yield_fn),
+                         b', "part": "composition", "schema_version": ', str(sv).encode(), b"}\n"])
+        perf = b"".join([b'{"expressions": ', *_dump_list_pieces(_EXPR, exprs, yield_fn),
+                         b', "part": "performance", "schema_version": ', str(sv).encode(), b"}\n"])
 
         def d(models: Iterable[BaseModel]) -> list:
             return [m.model_dump(mode="json") for m in models]
@@ -145,7 +186,7 @@ class Snapshot:
             "info": _dump_small({"part": "info", "schema_version": sv, "info": self.info.model_dump(mode="json")}),
             "timing": _dump_small({"part": "timing", "schema_version": sv, "timing": self.timing.model_dump(mode="json")}),
             "arrangement": _dump_small({"part": "arrangement", "schema_version": sv, "track_order": list(self.track_order),
-                                        "tracks": d(by_id(self.tracks)), "clips": d(by_id(self.clips)),
+                                        "tracks": d(by_id(self.tracks)), "clips": [_clip_json(c) for c in by_id(self.clips)],
                                         "markers": d(by_id(self.markers)),
                                         "loop": self.loop.model_dump(mode="json") if self.loop else None}),
             "composition": comp,
@@ -423,6 +464,12 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
     for c in doc.clips.values():
         if c.track_id not in doc.tracks:
             P.append(("error.model.ref_missing", {"what": "track", "id": c.track_id}))
+        if c.asset_id is not None:
+            a = doc.assets.get(c.asset_id)
+            if a is None or a.kind != "audio":
+                P.append(("error.model.ref_missing", {"what": "asset", "id": c.asset_id}))
+            elif c.track_id in doc.tracks and doc.tracks[c.track_id].kind != "audio":
+                P.append(("error.model.audio_clip_track", {"id": c.id}))
     for n in doc.notes.values():
         c = doc.clips.get(n.clip_id)
         if c is None:

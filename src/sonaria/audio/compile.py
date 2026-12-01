@@ -1,0 +1,416 @@
+"""프로젝트 문서 → 엔진 재생 계획(트랙·이벤트·메트로놈·오디오 클립·믹서 값).
+
+엔진 호출 없이 순수 함수로 만든다. 같은 함수를 실시간 재생 서비스와 오프라인 렌더러가 함께 쓰므로
+"들은 소리 = 내보낸 소리"의 입력이 같다(STEP 2 S2-04c·S2-10a).
+입력은 ProjectDocument 또는 그 스냅샷(document.Snapshot)이다. 둘 다 같은 필드 이름(track_order, tracks, clips,
+notes, expressions, instruments, mix, timing, assets)을 가진다. 백그라운드 스레드에서는 GUI 스레드가 만든
+스냅샷만 읽는다(문서 사전을 동시에 바꾸는 일을 피함).
+
+규칙
+- 음표 절대 위치 = 클립 시작 + 음표 시작. 클립 끝을 넘는 부분은 클립 끝에서 자른다.
+- 연주 표현(NoteExpression)의 velocity·길이 배율·타이밍 오프셋(ms)을 적용한다. 오프셋은 그 위치의 템포로 tick으로 바꾼다.
+- 모든 음은 MIDI 채널 0. 트랙 하나 = 엔진 트랙 하나(트랙별 신스 상태 분리, S2-07a).
+- 뮤트·솔로·게인·팬은 이벤트를 바꾸지 않고 엔진 믹서 값으로 보낸다(재컴파일 없이 즉시 반영).
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from ..model.entities import Clip, Instrument, Track
+from ..model.timebase import MeterMap, TempoMap
+
+PPQ = 960
+
+
+@dataclass(frozen=True)
+class BackendSpec:
+    """엔진 트랙 하나를 만드는 데 필요한 값. 같은 값이면 같은 악기 인스턴스로 볼 수 있다."""
+    kind: str             # fluidsynth / sfizz / liquidsfz / testpulse / click / audio
+    path: str = ""
+    bank: int = 0
+    program: int = 0
+    polyphony: int = 256
+
+    def key(self) -> tuple:
+        return (self.kind, self.path, self.bank, self.program, self.polyphony)
+
+
+@dataclass
+class TrackPlan:
+    track_id: str
+    name: str
+    spec: BackendSpec | None          # None이면 소리를 낼 수 없음(악기 없음·파일 없음)
+    problem: str = ""                 # spec이 None인 이유(문자열 키)
+    problem_detail: str = ""
+    compensation: list[int] | None = None  # 128×8 보정 표(샘플). None이면 끔
+    has_notes: bool = False
+    is_audio: bool = False
+
+
+@dataclass
+class MixState:
+    gain_db: float
+    pan: float
+    mute: bool          # 솔로를 반영한 최종 뮤트
+    user_mute: bool
+    solo: bool
+
+
+@dataclass
+class PlaybackPlan:
+    tracks: list[TrackPlan] = field(default_factory=list)
+    end_tick: int = 0
+
+
+YIELD_EVERY = 512  # 백그라운드 스레드가 이만큼 처리할 때마다 GIL을 양보한다(GUI 응답성, S1-08)
+
+
+def _yield() -> None:
+    # 잠깐(0.2 ms) 쉬면서 GIL을 놓는다. GUI 스레드는 Qt 호출마다 GIL을 다시 얻어야 하므로, 계산 스레드가 GIL을
+    # 계속 쥐고 전환 간격(1 ms)마다만 놓으면 Qt 호출이 많은 화면 그리기가 수십 ms로 늘어난다(STEP 2 S1-08 재측정).
+    # sleep(0)은 곧바로 GIL을 다시 요청하므로 GUI가 받을 틈이 적었다. 10만 음표 전체 컴파일에 약 60 ms가 더 든다.
+    time.sleep(0.0002)
+
+
+class Index:
+    """스냅샷에 없는 색인(트랙별 클립, 클립별 음표)을 한 번 만든다."""
+
+    def __init__(self, src):
+        self.src = src
+        self.clips_by_track: dict[str, list[Clip]] = {}
+        for c in src.clips.values():
+            self.clips_by_track.setdefault(c.track_id, []).append(c)
+        self.notes_by_clip: dict[str, list[str]] = {}
+        nbc = self.notes_by_clip
+        k = 0
+        # setdefault(…, [])는 매번 빈 목록을 새로 만들어 GC 세대 계수를 올린다(10만 번). 있는지 먼저 본다.
+        for nid, n in src.notes.items():
+            lst = nbc.get(n.clip_id)
+            if lst is None:
+                lst = nbc[n.clip_id] = []
+            lst.append(nid)
+            k += 1
+            if k % (YIELD_EVERY * 2) == 0:
+                _yield()
+
+    def tempo_map(self, sample_rate: int | None = None) -> TempoMap:
+        return TempoMap(list(self.src.timing.tempo), sample_rate or self.src.timing.sample_rate, PPQ)
+
+
+# ---------------------------------------------------------------- 악기 해석(STEP 3 라이브러리 관리자 전까지의 임시 규칙)
+# 라이브러리 ID → 파일 이름 후보. 검색 경로에서 처음 찾은 파일을 쓴다.
+KNOWN_LIBRARY = {
+    "fluidr3.gm": ("FluidR3_GM.sf2",),
+    "timgm6mb": ("TimGM6mb.sf2",),
+    "musescore.general_lite": ("MuseScore_General_Lite.sf3",),
+    "musescore.general": ("MuseScore_General.sf3",),
+    "vsco2ce.harp": ("vsco2ce/Harp.sfz",),
+    "vsco2ce.flute_ks": ("vsco2ce/Flute-KS.sfz",),
+    "vsco2ce.flute_sus": ("vsco2ce/FluteSusVib.sfz",),
+}
+
+
+def library_search_dirs(extra: list[str] | None = None) -> list[Path]:
+    out = [Path(p) for p in (extra or []) if p]
+    if os.environ.get("SONARIA_SAMPLES"):
+        out.append(Path(os.environ["SONARIA_SAMPLES"]))
+    out += [Path.home() / "step0-samples", Path("/usr/share/sounds/sf2"), Path("/usr/share/sounds/sf3")]
+    return out
+
+
+def resolve_instrument_path(inst: Instrument, project_root: Path | None, search_dirs: list[Path]) -> Path | None:
+    if inst.source_kind == "file":
+        p = Path(inst.source)
+        if not p.is_absolute() and project_root is not None:
+            p = project_root / p
+        return p if p.is_file() else None
+    for name in KNOWN_LIBRARY.get(inst.source, ()):
+        for d in search_dirs:
+            c = d / name
+            if c.is_file():
+                return c
+    return None
+
+
+def _latency_table(inst: Instrument, profile_dirs: list[Path], sample_rate: int) -> list[int] | None:
+    lat = inst.latency
+    if not lat.enabled or lat.metric == "off":
+        return None
+    if lat.metric == "manual":
+        n = int(round(lat.manual_offset_ms * sample_rate / 1000.0))
+        return [n] * (128 * 8) if n > 0 else None
+    ref = lat.profile_ref or lat.per_articulation.get("sustain")
+    if not ref:
+        return None
+    for d in profile_dirs:
+        f = d / f"{ref}.json"
+        if not f.is_file():
+            continue
+        try:
+            prof = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        if int(prof.get("sample_rate", 0)) != sample_rate:
+            return None  # 다른 샘플레이트에서 잰 표는 쓰지 않는다(재측정 필요)
+        key = "table_samples" if lat.metric == "t10" else f"table_samples_{lat.metric}"
+        table = prof.get(key)
+        if not table or len(table) != 128:
+            return None
+        flat = [int(v) for row in table for v in row]
+        return flat if len(flat) == 128 * 8 else None
+    return None
+
+
+def default_instrument_spec(search_dirs: list[Path]) -> BackendSpec | None:
+    for d in search_dirs:
+        f = d / "FluidR3_GM.sf2"
+        if f.is_file():
+            return BackendSpec("fluidsynth", str(f), 0, 0)
+    return None
+
+
+def plan_tracks(doc, project_root: Path | None = None, *, search_dirs: list[Path] | None = None,
+                profile_dirs: list[Path] | None = None, default_spec: BackendSpec | None | str = "auto",
+                available: list[str] | None = None, sample_rate: int | None = None, index: Index | None = None) -> PlaybackPlan:
+    """트랙마다 엔진 백엔드 설정을 정한다. 엔진에 없는 백엔드(예: Windows의 liquidsfz)는 sfizz로 바꾼다."""
+    ix = index or Index(doc)
+    dirs = search_dirs if search_dirs is not None else library_search_dirs()
+    sr = sample_rate or doc.timing.sample_rate
+    if default_spec == "auto":
+        default_spec = default_instrument_spec(dirs)
+    plan = PlaybackPlan(end_tick=song_end_tick(doc))
+    for tid in doc.track_order:
+        t: Track = doc.tracks[tid]
+        clips = ix.clips_by_track.get(tid, [])
+        has_notes = any(ix.notes_by_clip.get(c.id) for c in clips)
+        if t.kind == "audio":
+            plan.tracks.append(TrackPlan(tid, t.name, BackendSpec("audio"),
+                                         has_notes=any(c.asset_id is not None for c in clips), is_audio=True))
+            continue
+        if t.kind != "instrument":
+            plan.tracks.append(TrackPlan(tid, t.name, None, "audio.problem.track_kind", t.kind, has_notes=has_notes))
+            continue
+        if t.instrument_id is None:
+            spec = default_spec if isinstance(default_spec, BackendSpec) else None
+            plan.tracks.append(TrackPlan(tid, t.name, spec, "" if spec else "audio.problem.no_instrument",
+                                         has_notes=has_notes))
+            continue
+        inst = doc.instruments[t.instrument_id]
+        kind = inst.engine
+        if kind == "testpulse":
+            plan.tracks.append(TrackPlan(tid, t.name, BackendSpec("testpulse", inst.source), has_notes=has_notes))
+            continue
+        if kind == "wav":
+            plan.tracks.append(TrackPlan(tid, t.name, None, "audio.problem.engine_unsupported", kind, has_notes=has_notes))
+            continue
+        if available is not None and kind not in available:
+            if kind == "liquidsfz" and "sfizz" in available:
+                kind = "sfizz"  # STEP 2 결정: Windows는 liquidsfz를 이식하지 않고 sfizz로 재생
+            else:
+                plan.tracks.append(TrackPlan(tid, t.name, None, "audio.problem.engine_unsupported", kind, has_notes=has_notes))
+                continue
+        path = resolve_instrument_path(inst, project_root, dirs)
+        if path is None:
+            plan.tracks.append(TrackPlan(tid, t.name, None, "audio.problem.instrument_missing", inst.source,
+                                         has_notes=has_notes))
+            continue
+        comp = _latency_table(inst, profile_dirs or [], sr)
+        plan.tracks.append(TrackPlan(tid, t.name, BackendSpec(kind, str(path), inst.bank, inst.program),
+                                     compensation=comp, has_notes=has_notes))
+    return plan
+
+
+# ---------------------------------------------------------------- 이벤트
+def song_end_tick(doc) -> int:
+    end = 0
+    for c in doc.clips.values():
+        end = max(end, c.start_tick + c.length_tick)
+    return end
+
+
+def _expr_offset_ticks(tm: TempoMap, tick: int, ms: float) -> int:
+    if ms == 0.0:
+        return 0
+    sec = tm.tick_to_seconds(tick) + ms / 1000.0
+    return tm.seconds_to_tick(max(0.0, sec)) - tick
+
+
+class EventArrays:
+    """엔진 이벤트 열 배열. 큰 목록을 파이썬 튜플 대신 numpy 배열로 넘겨 바인딩이 GIL을 짧게 잡게 한다."""
+    TYPES = {"off": 0, "cc": 1, "bend": 2, "on": 3}
+    NAMES = {v: k for k, v in TYPES.items()}
+
+    def __init__(self, tick, track, type_, ch, d1, d2, bend=None):
+        import numpy as np
+
+        self.tick = np.asarray(tick, dtype=np.int64)
+        self.track = np.asarray(track, dtype=np.int32)
+        self.type = np.asarray(type_, dtype=np.int8)
+        self.ch = np.asarray(ch, dtype=np.uint8)
+        self.d1 = np.asarray(d1, dtype=np.uint8)
+        self.d2 = np.asarray(d2, dtype=np.uint8)
+        self.bend = np.zeros(len(self.tick), dtype=np.int32) if bend is None else np.asarray(bend, dtype=np.int32)
+
+    @staticmethod
+    def from_tuples(evs: list[tuple]) -> "EventArrays":
+        T = EventArrays.TYPES
+        return EventArrays([e[0] for e in evs], [e[1] for e in evs], [T[e[2]] for e in evs], [e[3] for e in evs],
+                           [e[4] for e in evs], [e[5] for e in evs], [e[6] if len(e) > 6 else 0 for e in evs])
+
+    def __len__(self) -> int:
+        return int(self.tick.shape[0])
+
+    def cols(self):
+        return (self.tick, self.track, self.type, self.ch, self.d1, self.d2, self.bend)
+
+    def concat(self, o: "EventArrays") -> "EventArrays":
+        import numpy as np
+
+        return EventArrays(*(np.concatenate([a, b]) for a, b in zip(self.cols(), o.cols())))
+
+    def equals(self, o: "EventArrays | None") -> bool:
+        import numpy as np
+
+        return o is not None and len(self) == len(o) and all(np.array_equal(a, b) for a, b in zip(self.cols(), o.cols()))
+
+    def to_tuples(self) -> list[tuple]:
+        N = self.NAMES
+        return [(int(t), int(tr), N[int(ty)], int(c), int(a), int(b)) for t, tr, ty, c, a, b in
+                zip(self.tick, self.track, self.type, self.ch, self.d1, self.d2)]
+
+
+FLUSH = 8192  # 이만큼 모이면 numpy 배열로 바꾼다(큰 변환 한 번에 GIL을 오래 잡지 않도록)
+
+
+def compile_clip_events(doc, clip, ti: int, ix: Index | None, tm: TempoMap, note_ids=None) -> EventArrays:
+    """클립 하나의 음표 이벤트. 엔진 트랙 번호 ti. note_ids를 주면 색인 대신 그 목록을 쓴다."""
+    exprs = doc.expressions
+    notes = doc.notes
+    parts: list[EventArrays] = []
+    ticks: list[int] = []
+    types: list[int] = []
+    keys: list[int] = []
+    vels: list[int] = []
+
+    def flush():
+        if ticks:
+            n = len(ticks)
+            parts.append(EventArrays(ticks, [ti] * n, types, [0] * n, keys, vels))
+            ticks.clear(); types.clear(); keys.clear(); vels.clear()
+
+    c_start, c_end = clip.start_tick, clip.start_tick + clip.length_tick
+    for nid in (note_ids if note_ids is not None else ix.notes_by_clip.get(clip.id, ())):
+        n = notes[nid]
+        start = c_start + n.start_tick
+        length = n.length_tick
+        vel = n.velocity
+        e = exprs.get(nid)
+        if e is not None:
+            if e.velocity is not None:
+                vel = e.velocity
+            if e.length_scale != 1.0:
+                length = max(1, int(round(length * e.length_scale)))
+            start = max(0, start + _expr_offset_ticks(tm, start, e.timing_offset_ms))
+        end = min(start + length, c_end)
+        if start >= c_end or end <= start:
+            continue
+        # 튜플을 만들지 않고 append(정수는 GC 추적 대상이 아님): 할당이 적어 GC가 덜 돈다
+        ticks.append(start)
+        ticks.append(end)
+        types.append(3)
+        types.append(0)
+        keys.append(n.pitch)
+        keys.append(n.pitch)
+        vels.append(vel)
+        vels.append(0)
+        if len(ticks) % (2 * YIELD_EVERY) == 0:
+            _yield()
+        if len(ticks) >= FLUSH:
+            flush()
+    flush()
+    return concat_all(parts)
+
+
+def concat_all(parts: list[EventArrays]) -> EventArrays:
+    import numpy as np
+
+    if not parts:
+        return EventArrays([], [], [], [], [], [])
+    if len(parts) == 1:
+        return parts[0]
+    return EventArrays(*(np.concatenate(cols) for cols in zip(*(p.cols() for p in parts))))
+
+
+def compile_note_events(doc, track_index: dict[str, int], index: Index | None = None) -> EventArrays:
+    """음표 → (tick, 엔진 트랙, on/off, 채널 0, 음높이, velocity) 열 배열. track_index에 없는 트랙은 건너뛴다."""
+    ix = index or Index(doc)
+    tm = ix.tempo_map()
+    parts = [compile_clip_events(doc, c, track_index[c.track_id], ix, tm) for c in doc.clips.values()
+             if c.track_id in track_index]
+    return concat_all(parts)
+
+
+def metronome_events(doc, click_track: int, end_tick: int) -> EventArrays:
+    """박마다 클릭(채널 0, 강박 key 1, 약박 key 0). 엔진 메트로놈 스위치가 꺼져 있으면 엔진이 보내지 않는다."""
+    mm = MeterMap(list(doc.timing.meter), PPQ)
+    ticks, types, keys, vels = [], [], [], []
+    bar = 1
+    while True:
+        bs = mm.bar_start_tick(bar)
+        if bs > end_tick or bar > 5000:
+            break
+        p = mm.at(bs)
+        tpb = mm.ticks_per_beat(p)
+        for k in range(p.numerator):
+            tick = bs + k * tpb
+            key = 1 if k == 0 else 0
+            ticks += (tick, tick + 10)
+            types += (3, 0)
+            keys += (key, key)
+            vels += (100, 0)
+        bar += 1
+    return EventArrays(ticks, [click_track] * len(ticks), types, [0] * len(ticks), keys, vels)
+
+
+def count_in_params(doc, start_tick: int, bars: int, sample_rate: int) -> tuple[int, float, int]:
+    """(박 수, 박 길이 샘플, 마디당 박 수). 시작 위치의 템포·박자를 쓴다."""
+    if bars <= 0:
+        return 0, 0.0, 4
+    mm = MeterMap(list(doc.timing.meter), PPQ)
+    tm = TempoMap(list(doc.timing.tempo), sample_rate, PPQ)
+    p = mm.at(start_tick)
+    bpm = tm.bpm_at(start_tick)
+    beat_samples = 60.0 / bpm * (4.0 / p.denominator) * sample_rate
+    return bars * p.numerator, beat_samples, p.numerator
+
+
+def mix_states(doc) -> dict[str, MixState]:
+    """솔로 규칙: 솔로 트랙이 하나라도 있으면 솔로가 아닌 트랙은 뮤트. 뮤트이면서 솔로인 트랙은 뮤트(뮤트가 우선)."""
+    any_solo = any(s.solo for s in doc.mix.values() if s.track_id in doc.tracks)
+    out = {}
+    for tid in doc.track_order:
+        s = doc.mix.get(tid)
+        gain, pan, mute, solo = (s.gain_db, s.pan, s.mute, s.solo) if s else (0.0, 0.0, False, False)
+        eff = mute or (any_solo and not solo)
+        out[tid] = MixState(gain, pan, eff, mute, solo)
+    return out
+
+
+def audio_regions(doc, track_index: dict[str, int], buffer_ids: dict[str, int],
+                  sample_rate: int) -> list[tuple]:
+    """(엔진 트랙, start_tick, 길이 샘플, 원본 시작 프레임, 게인 dB, 버퍼 ID). 버퍼가 없는 클립은 건너뛴다.
+    길이는 클립 길이(tick)를 템포 맵으로 샘플로 바꾼 값이다."""
+    tm = TempoMap(list(doc.timing.tempo), sample_rate, PPQ)
+    out = []
+    for c in doc.clips.values():
+        if c.asset_id is None or c.track_id not in track_index or c.asset_id not in buffer_ids:
+            continue
+        s0 = tm.tick_to_sample(c.start_tick)
+        s1 = tm.tick_to_sample(c.start_tick + c.length_tick)
+        out.append((track_index[c.track_id], c.start_tick, max(1, s1 - s0), int(round(c.source_offset_s * sample_rate)),
+                    float(c.gain_db), buffer_ids[c.asset_id]))
+    return out

@@ -90,6 +90,11 @@ class Clip(Frozen):
     name: str = Field(default="", max_length=128)
     start_tick: int = Field(ge=0)
     length_tick: int = Field(gt=0)
+    # STEP 2 오디오 클립 재생 기반(오디오 트랙 전용). 원본은 프로젝트 자산(assets)이고, 원본 안 시작 위치는 초 단위다.
+    # 기본값이면 기존(STEP 1) 프로젝트와 같은 의미이고, 기존 파일은 그대로 읽힌다.
+    asset_id: Id | None = None
+    source_offset_s: float = Field(default=0.0, ge=0.0, le=86400.0)
+    gain_db: float = Field(default=0.0, ge=-96.0, le=24.0)
 
 
 class Marker(Frozen):

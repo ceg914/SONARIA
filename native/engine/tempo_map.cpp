@@ -61,11 +61,30 @@ double TempoMap::tickToSeconds(int64_t tick) const { return tickToSampleExact(ti
 
 int64_t TempoMap::sampleToTick(int64_t sample) const {
     if (sample < 0) throw std::invalid_argument("음수 샘플 위치는 변환할 수 없습니다");
+    return sampleToTickClamped(sample);
+}
+
+// STEP 2(TD-09): "tickToSample(t) <= sample인 가장 큰 t". 파이썬 시간 모델(sonaria.model.timebase)과 같은 정의다.
+// 실수 나눗셈으로 후보를 구한 뒤 반올림한 tickToSample로 앞뒤를 맞춘다. 할당·예외 없음(오디오 스레드에서도 쓴다).
+int64_t TempoMap::sampleToTickClamped(int64_t sample) const noexcept {
+    if (sample <= 0) return 0;
     const double x = static_cast<double>(sample);
     auto it = std::upper_bound(segments_.begin(), segments_.end(), x,
                                [](double v, const Segment& s) { return v < s.startSample; });
     const Segment& s = *(it - 1);
-    return s.tick + static_cast<int64_t>(std::floor((x - s.startSample) / s.samplesPerTick + 1e-9));
+    int64_t t = s.tick + static_cast<int64_t>(std::floor((x - s.startSample) / s.samplesPerTick));
+    if (t < 0) t = 0;
+    while (tickToSampleClamped(t + 1) <= sample) ++t;
+    while (t > 0 && tickToSampleClamped(t) > sample) --t;
+    return t;
+}
+
+int64_t TempoMap::tickToSampleClamped(int64_t tick) const noexcept {
+    if (tick <= 0) return 0;
+    auto it = std::upper_bound(segments_.begin(), segments_.end(), tick,
+                               [](int64_t t, const Segment& s) { return t < s.tick; });
+    const Segment& s = *(it - 1);
+    return static_cast<int64_t>(std::floor(s.startSample + static_cast<double>(tick - s.tick) * s.samplesPerTick + 0.5));
 }
 
 } // namespace sonaria

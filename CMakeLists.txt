@@ -1,11 +1,14 @@
-# SONARIA STEP 0/0.5 네이티브 PoC 빌드. 제품 빌드 구성이 아니다.
-# 사용 예(Linux 검증 환경):
-#   cmake -S prototypes/step0 -B build/step0 -DCMAKE_BUILD_TYPE=Release \
+# SONARIA 네이티브 오디오 엔진(STEP 2 정식 통합).
+# STEP 0/0.5 PoC(prototypes/step0/native)를 native/로 옮겼다. 같은 엔진 소스로 두 Python 모듈을 만든다.
+#   sonaria_native : 앱이 쓰는 제품 모듈
+#   sonaria_poc    : STEP 0/0.5 회귀 시험용 호환 모듈(같은 소스, 이름만 다름)
+# 사용 예(Linux):
+#   cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release \
 #         -DSONARIA_SFIZZ_SOURCE_DIR=<sfizz-1.2.3> -DSONARIA_LIQUIDSFZ_SOURCE_DIR=<liquidsfz> \
 #         -Dpybind11_DIR=$(python -m pybind11 --cmakedir)
-# Windows(MSVC) 절차는 prototypes/step0/README.md 참고(미검증).
+# Windows(MSVC + vcpkg) 절차는 docs/AUDIO_ENGINE.md와 .github/workflows/sonaria-windows-msvc.yml 참고.
 cmake_minimum_required(VERSION 3.21)
-project(sonaria_poc LANGUAGES C CXX)
+project(sonaria_native LANGUAGES C CXX)
 
 # 우리 코드는 대상별로 C++20을 지정한다. 전역 CMAKE_CXX_STANDARD를 20으로 두면
 # sfizz 1.2.3이 C++20에서 컴파일되지 않는다(u8 리터럴이 char8_t가 됨, Opcode.cpp).
@@ -29,6 +32,18 @@ if(SONARIA_SFIZZ_SOURCE_DIR)
 endif()
 
 find_package(PkgConfig QUIET)
+
+# 엔진·바인딩 소스 해시: 두 Python 모듈이 같은 소스로 빌드됐는지 build_info()로 확인한다(S2-04a).
+file(GLOB SONARIA_HASHED_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/native/engine/*.cpp ${CMAKE_CURRENT_SOURCE_DIR}/native/engine/*.hpp
+     ${CMAKE_CURRENT_SOURCE_DIR}/native/bindings/*.cpp)
+list(SORT SONARIA_HASHED_SOURCES)
+set(_sonaria_cat "")
+foreach(f IN LISTS SONARIA_HASHED_SOURCES)
+  file(SHA256 ${f} _h)
+  string(APPEND _sonaria_cat "${_h}")
+endforeach()
+string(SHA256 SONARIA_SOURCE_HASH "${_sonaria_cat}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${SONARIA_HASHED_SOURCES})
 
 # 백엔드 공용 코드(C++17): C++20 엔진과 C++17 sfizz 백엔드가 함께 쓴다
 add_library(sonaria_backend_common STATIC native/engine/backend_common.cpp)
@@ -85,12 +100,12 @@ endif()
 
 # ---- sfizz (원본 1.2.3 소스를 C++17로 격리한 하위 디렉터리에서 빌드, 정적 링크)
 if(SONARIA_SFIZZ_SOURCE_DIR)
-  add_subdirectory(third_party/sfizz)
+  add_subdirectory(native/third_party/sfizz)
   target_link_libraries(sonaria_engine PRIVATE sonaria_backend_sfizz)
   target_compile_definitions(sonaria_engine PUBLIC SONARIA_WITH_SFIZZ=1)
 endif()
 
-# ---- liquidsfz (lib/*.cc만 직접 컴파일, libsndfile 필요)
+# ---- liquidsfz (lib/*.cc만 직접 컴파일, libsndfile 필요). Windows는 이식하지 않는다(STEP 2 결정).
 if(SONARIA_LIQUIDSFZ_SOURCE_DIR)
   file(GLOB LIQUIDSFZ_SOURCES ${SONARIA_LIQUIDSFZ_SOURCE_DIR}/lib/*.cc)
   add_library(liquidsfz_static STATIC ${LIQUIDSFZ_SOURCES})
@@ -107,16 +122,19 @@ if(SONARIA_LIQUIDSFZ_SOURCE_DIR)
   target_compile_definitions(sonaria_engine PUBLIC SONARIA_WITH_LIQUIDSFZ=1 PRIVATE SONARIA_LIQUIDSFZ_VERSION="0.4.2")
 endif()
 
-# ---- Python 모듈
+# ---- Python 모듈: 제품(sonaria_native)과 STEP 0 호환(sonaria_poc). 바인딩 소스와 엔진 라이브러리를 공유한다.
 if(SONARIA_BUILD_PYTHON)
   find_package(Python 3.10 COMPONENTS Interpreter Development.Module REQUIRED)
   find_package(pybind11 CONFIG REQUIRED)
-  pybind11_add_module(sonaria_poc native/bindings/module.cpp)
-  target_link_libraries(sonaria_poc PRIVATE sonaria_engine)
-  set_target_properties(sonaria_poc PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD} CXX_STANDARD_REQUIRED ON)
-  if(MSVC)
-    target_compile_options(sonaria_poc PRIVATE /utf-8)
-  endif()
+  foreach(mod sonaria_native sonaria_poc)
+    pybind11_add_module(${mod} native/bindings/module.cpp)
+    target_link_libraries(${mod} PRIVATE sonaria_engine)
+    target_compile_definitions(${mod} PRIVATE SONARIA_MODULE_NAME=${mod} SONARIA_SOURCE_HASH="${SONARIA_SOURCE_HASH}")
+    set_target_properties(${mod} PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD} CXX_STANDARD_REQUIRED ON)
+    if(MSVC)
+      target_compile_options(${mod} PRIVATE /utf-8)
+    endif()
+  endforeach()
 endif()
 
 # ---- C++ 시험
@@ -132,22 +150,29 @@ if(SONARIA_BUILD_TESTS)
 
   add_executable(test_compensation native/tests/test_compensation.cpp)
   target_link_libraries(test_compensation PRIVATE sonaria_engine)
-  set_target_properties(test_compensation PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
   add_test(NAME compensation COMMAND test_compensation)
+
+  # STEP 2: 음 소유 해제, 재생 중 편집, 메트로놈·카운트인, 미터, 오디오 클립, 마감 초과 정책
+  add_executable(test_step2_engine native/tests/test_step2_engine.cpp)
+  target_link_libraries(test_step2_engine PRIVATE sonaria_engine)
+  add_test(NAME step2_engine COMMAND test_step2_engine)
+
+  set_target_properties(test_tempo_map test_engine_core test_compensation test_step2_engine
+                        PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
 
   # C++ 표준 격리 확인(compile_commands.json 사용, Makefile/Ninja 생성기에서만)
   if(SONARIA_BUILD_PYTHON AND NOT CMAKE_CONFIGURATION_TYPES)
     add_test(NAME cxx_standard_isolation
-             COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/check_cxx_standards.py
+             COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/check_cxx_standards.py
                      ${CMAKE_BINARY_DIR}/compile_commands.json)
   endif()
-  set_target_properties(test_tempo_map test_engine_core PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
 
   add_executable(sonaria_bench native/tests/sonaria_bench.cpp)
   target_link_libraries(sonaria_bench PRIVATE sonaria_engine)
   set_target_properties(sonaria_bench PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
 
-  # 오디오 콜백 경로의 동적 할당 계측(malloc 가로채기, glibc 전용)
+  # 오디오 콜백 경로의 동적 할당 계측
+  # rt_alloc_probe: malloc 가로채기(glibc 전용, STEP 0.5). rt_alloc_probe_cxx: 전역 operator new/delete 교체(Windows·Linux)
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     add_executable(rt_alloc_probe native/tests/rt_alloc_probe.cpp)
     set_target_properties(rt_alloc_probe PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
@@ -157,5 +182,12 @@ if(SONARIA_BUILD_TESTS)
     elseif(TARGET PkgConfig::FLUIDSYNTH)
       target_link_libraries(rt_alloc_probe PRIVATE PkgConfig::FLUIDSYNTH)
     endif()
+  endif()
+  add_executable(rt_alloc_probe_cxx native/tests/rt_alloc_probe_cxx.cpp)
+  set_target_properties(rt_alloc_probe_cxx PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+  target_link_libraries(rt_alloc_probe_cxx PRIVATE sonaria_engine)
+  if(MSVC)
+    target_compile_options(rt_alloc_probe_cxx PRIVATE /utf-8)
+    target_compile_options(test_step2_engine PRIVATE /utf-8)
   endif()
 endif()

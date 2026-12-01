@@ -22,6 +22,7 @@ class TimelineCanvas(QWidget):
     track_selected = Signal(str)
     clip_selected = Signal(str)
     clip_opened = Signal(str)
+    seek_requested = Signal(int)  # 눈금자 클릭(tick)
 
     def __init__(self, palette: Palette, parent=None):
         super().__init__(parent)
@@ -29,6 +30,9 @@ class TimelineCanvas(QWidget):
         self.doc: ProjectDocument | None = None
         self.sel_track: str | None = None
         self.sel_clip: str | None = None
+        self.playhead: int | None = None
+        self.loop = None
+        self.loop_on = False
         self.setFocusPolicy(Qt.StrongFocus)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.setAccessibleName(tr("panel.timeline"))
@@ -42,6 +46,19 @@ class TimelineCanvas(QWidget):
     def set_palette(self, p: Palette) -> None:
         self.palette_ = p
         self.update()
+
+    def set_playhead(self, tick: int | None) -> None:
+        if tick == self.playhead:
+            return
+        old = self.playhead
+        self.playhead = tick
+        for t in (old, tick):  # 바뀐 세로줄 근처만 다시 그린다
+            if t is not None:
+                self.update(QRect(self._x(t) - 2, 0, 5, self.height()))
+
+    def set_loop(self, loop, on: bool) -> None:
+        self.loop, self.loop_on = loop, on
+        self.update(QRect(0, 0, self.width(), RULER_H + 1))
 
     def length_ticks(self) -> int:
         if not self.doc or not self.doc.clips:
@@ -111,6 +128,15 @@ class TimelineCanvas(QWidget):
                 label = c.name or tr("label.clip")
                 p.drawText(r.adjusted(5, 0, -3, 0), Qt.AlignVCenter | Qt.AlignLeft,
                            f"{label} · {len(self.doc.notes_by_clip.get(c.id, ()))}")
+        if self.loop is not None:  # 반복 구간(눈금자 띠)
+            band = QColor(pal.accent2)
+            band.setAlpha(150 if self.loop_on else 50)
+            p.fillRect(QRect(self._x(self.loop.start_tick), 2, max(2, self._x(self.loop.end_tick) - self._x(self.loop.start_tick)),
+                             6), band)
+        if self.playhead is not None:
+            p.setPen(QPen(pal.accent, 2))
+            x = self._x(self.playhead)
+            p.drawLine(x, 0, x, self.height())
         if self.hasFocus():
             p.setPen(QPen(pal.focus_ring, 2))
             p.drawRect(self.rect().adjusted(1, 1, -2, -2))
@@ -131,7 +157,11 @@ class TimelineCanvas(QWidget):
         return tid, None
 
     def mousePressEvent(self, ev):
-        tid, cid = self._hit(ev.position().toPoint())
+        pos = ev.position().toPoint()
+        if self.doc is not None and pos.y() < RULER_H and pos.x() >= HEADER_W:
+            self.seek_requested.emit(max(0, int((pos.x() - HEADER_W) / PX_PER_TICK)))
+            return
+        tid, cid = self._hit(pos)
         if tid:
             self.sel_track = tid
             self.track_selected.emit(tid)

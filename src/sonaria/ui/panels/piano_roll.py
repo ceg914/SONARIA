@@ -31,6 +31,7 @@ class PianoRollCanvas(QWidget):
     selection_changed = Signal(list)
     # (종류, 값): ("move", (ids, dt, dp)), ("resize", (ids, dl)), ("add", (pitch, start, length)), ("delete", ids)
     edit_requested = Signal(str, object)
+    preview_requested = Signal(int, int)  # (음높이, velocity): 음을 누르거나 추가할 때 미리 듣기
 
     def __init__(self, palette: Palette, parent=None):
         super().__init__(parent)
@@ -39,6 +40,7 @@ class PianoRollCanvas(QWidget):
         self.clip_id: str | None = None
         self.selected: set[str] = set()
         self._drag: dict | None = None
+        self.playhead: int | None = None  # 절대 tick
         self.setFocusPolicy(Qt.StrongFocus)
         self.setMouseTracking(True)
         self.setAccessibleName(tr("panel.piano_roll"))
@@ -108,6 +110,17 @@ class PianoRollCanvas(QWidget):
         return max(0, int((x - KEY_W) / PX_PER_TICK))
 
     # ---- 그리기
+    def set_playhead(self, tick: int | None) -> None:
+        if tick == self.playhead:
+            return
+        c = self.clip()
+        old, self.playhead = self.playhead, tick
+        if c is None:
+            return
+        for t in (old, tick):
+            if t is not None:
+                self.update(QRect(self._x(t - c.start_tick) - 2, 0, 5, self.height()))
+
     def paintEvent(self, ev):
         p = QPainter(self)
         pal = self.palette_
@@ -149,10 +162,15 @@ class PianoRollCanvas(QWidget):
             bar += 1
         track = self.doc.tracks[c.track_id]
         base = QColor(track.color) if track.color else pal.track.get(track.category, pal.accent)
+        # 보이는 영역 밖 음표는 Qt 객체를 만들지 않고 정수 계산으로 먼저 거른다(Qt 호출마다 GIL을 다시 얻어야 해서,
+        # 백그라운드 스레드가 바쁠 때 수천 개 음표의 QRect 생성만으로 수십 ms가 걸렸다: STEP 2 S1-08 재측정)
+        vx0, vx1, vy0, vy1 = vis.left(), vis.right(), vis.top(), vis.bottom()
         for n in self.doc.notes_in_clip(c.id):
-            r = self._note_rect(n)
-            if not r.intersects(vis):
+            x0 = KEY_W + int(n.start_tick * PX_PER_TICK)
+            y0 = (127 - n.pitch) * KEY_H
+            if x0 > vx1 or y0 > vy1 or y0 + KEY_H < vy0 or x0 + max(3, int(n.length_tick * PX_PER_TICK)) < vx0:
                 continue
+            r = self._note_rect(n)
             sel = n.id in self.selected
             fill = QColor(pal.selection_bg if sel else base)
             if not sel:
@@ -163,6 +181,10 @@ class PianoRollCanvas(QWidget):
                 pen.setStyle(Qt.DashLine)
             p.setPen(pen)
             p.drawRect(r.adjusted(0, 0, -1, -1))
+        if self.playhead is not None and c.start_tick <= self.playhead <= c.start_tick + c.length_tick:
+            p.setPen(QPen(pal.accent, 2))
+            x = self._x(self.playhead - c.start_tick)
+            p.drawLine(x, vis.top(), x, vis.bottom())
         self._paint_focus(p)
 
     def _paint_focus(self, p: QPainter) -> None:
@@ -182,6 +204,8 @@ class PianoRollCanvas(QWidget):
                 self.selection_changed.emit([])
             self.update()
             return
+        if part != "edge":
+            self.preview_requested.emit(n.pitch, n.velocity)
         if ev.modifiers() & Qt.ShiftModifier:
             self.selected ^= {n.id}
         elif n.id not in self.selected:
@@ -227,6 +251,7 @@ class PianoRollCanvas(QWidget):
         start = self._tick_at(pos.x()) // SNAP * SNAP
         if 0 <= pitch <= 127 and start < c.length_tick:
             self.edit_requested.emit("add", (int(pitch), int(start), 960))
+            self.preview_requested.emit(int(pitch), 100)
 
     def keyPressEvent(self, ev):
         k = ev.key()

@@ -26,10 +26,13 @@ from ..model.timebase import KeyPoint, MeterPoint, TempoPoint, format_bbt
 from ..storage.session import OpenResult, ProjectSession
 from ..storage.store import MANIFEST
 from .actions import ACTIONS, spec
+from .audio_ui import AudioController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
 from .dialogs.simple import (METERS, HistoryDialog, NewProjectDialog, SettingsDialog, TasksDialog, TextDialog,
                              about_text, mode_label)
+from .panels.keyboard import KeyboardPanel
+from .panels.mixer import MixerPanel
 from .panels.piano_roll import PianoRollPanel
 from .panels.side import AIPanel, InspectorPanel, LibraryPanel
 from .panels.timeline import TimelinePanel
@@ -58,6 +61,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(tr("app.title"))
         self.resize(1440, 900)
         self.actions_: dict[str, QAction] = {}
+        self.audio = AudioController(self)
         self._build_central()
         self._build_docks()
         self._build_actions()
@@ -105,15 +109,23 @@ class MainWindow(QMainWindow):
         tl.clip_opened.connect(self._open_clip)
         pr.selection_changed.connect(self._on_notes_selected)
         pr.edit_requested.connect(self._on_piano_edit)
+        tl.seek_requested.connect(lambda t: self.audio.seek(t))
+        pr.preview_requested.connect(self._preview_note)
 
     def _build_docks(self):
         self.library = LibraryPanel()
         self.inspector = InspectorPanel()
         self.ai = AIPanel()
+        self.mixer = MixerPanel(self.ctx.palette)
+        self.mixer.changed.connect(lambda tid, f, v, c: self.audio.mixer_changed(tid, f, v, c))
+        self.keyboard = KeyboardPanel(self.ctx.palette)
+        self.keyboard.keys.note.connect(lambda p, v, on: self.audio.keyboard_note(p, v, on))
         self.docks = {}
         for key, widget, area in (("library", self.library, Qt.LeftDockWidgetArea),
                                   ("inspector", self.inspector, Qt.RightDockWidgetArea),
-                                  ("ai", self.ai, Qt.RightDockWidgetArea)):
+                                  ("ai", self.ai, Qt.RightDockWidgetArea),
+                                  ("mixer", self.mixer, Qt.BottomDockWidgetArea),
+                                  ("keyboard", self.keyboard, Qt.BottomDockWidgetArea)):
             d = QDockWidget(tr(f"panel.{key}"), self)
             d.setObjectName(f"dock_{key}")
             d.setWidget(widget)
@@ -121,7 +133,9 @@ class MainWindow(QMainWindow):
             self.addDockWidget(area, d)
             self.docks[key] = d
         self.tabifyDockWidget(self.docks["inspector"], self.docks["ai"])
+        self.tabifyDockWidget(self.docks["mixer"], self.docks["keyboard"])
         self.docks["inspector"].raise_()
+        self.docks["mixer"].raise_()
         self._default_state = self.saveState()
 
     def _act(self, aid: str, slot=None, checkable: bool = False) -> QAction:
@@ -149,7 +163,7 @@ class MainWindow(QMainWindow):
         A("file.close", self.close_project)
         A("file.sample", self.sample_dialog)
         A("file.import_midi")
-        A("file.export_audio")
+        A("file.export_audio", lambda: self.audio.export_audio())
         A("file.quit", self.close)
         A("edit.undo", self.undo)
         A("edit.redo", self.redo)
@@ -161,9 +175,14 @@ class MainWindow(QMainWindow):
         A("track.up", lambda: self.move_track(-1))
         A("track.down", lambda: self.move_track(1))
         A("track.add_clip", self.add_clip)
-        A("transport.play")
-        A("transport.stop")
-        A("transport.loop", checkable=True)
+        A("transport.play", lambda: self.audio.play_pause())
+        A("transport.stop", lambda: self.audio.stop())
+        A("transport.rewind", lambda: self.audio.rewind())
+        A("transport.loop", checkable=True).toggled.connect(lambda on: self.audio.set_loop(on))
+        met = A("transport.metronome", checkable=True)
+        met.setChecked(self.ctx.settings.data.metronome)
+        met.toggled.connect(lambda on: self.audio.set_metronome(on))
+        A("transport.panic", lambda: self.audio.panic())
         A("view.reset_layout", self.reset_layout)
         A("view.score")
         A("tools.settings", self.show_settings)
@@ -171,6 +190,7 @@ class MainWindow(QMainWindow):
         A("tools.theme_editor", self.show_theme_editor)
         A("tools.tasks", self.show_tasks)
         A("tools.diagnostics", self.show_diagnostics)
+        A("tools.audio_settings", lambda: self.audio.show_settings())
         A("tools.engine_test", self.engine_test)
         A("tools.engine_timecheck", self.engine_timecheck)
         A("tools.library_manager")
@@ -206,8 +226,10 @@ class MainWindow(QMainWindow):
         for aid in ("track.add", "track.add_clip", "track.delete", "track.up", "track.down"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.transport"))
-        for aid in ("transport.play", "transport.stop", "transport.loop"):
+        for aid in ("transport.play", "transport.stop", "transport.rewind", "transport.loop", "transport.metronome"):
             m.addAction(a[aid])
+        m.addSeparator()
+        m.addAction(a["transport.panic"])
         m = mb.addMenu(tr("menu.view"))
         for d in self.docks.values():
             t = d.toggleViewAction()
@@ -220,7 +242,8 @@ class MainWindow(QMainWindow):
         m.addAction(a["view.reset_layout"])
         m.addAction(a["view.score"])
         m = mb.addMenu(tr("menu.tools"))
-        for aid in ("tools.settings", "tools.shortcuts", "tools.theme_editor", "tools.tasks", "tools.diagnostics"):
+        for aid in ("tools.settings", "tools.audio_settings", "tools.shortcuts", "tools.theme_editor", "tools.tasks",
+                    "tools.diagnostics"):
             m.addAction(a[aid])
         m.addSeparator()
         for aid in ("tools.engine_test", "tools.engine_timecheck", "tools.library_manager", "tools.ai"):
@@ -246,8 +269,16 @@ class MainWindow(QMainWindow):
         tb = QToolBar(tr("toolbar.transport"))
         tb.setObjectName("toolbar_transport")
         tb.setMovable(False)
-        for aid in ("transport.play", "transport.stop", "transport.loop"):
+        for aid in ("transport.rewind", "transport.play", "transport.stop", "transport.loop", "transport.metronome"):
             tb.addAction(self.actions_[aid])
+        self.count_in = QComboBox()
+        for bars in range(0, 3):
+            self.count_in.addItem(tr("transport.count_in_bars", bars=bars) if bars else tr("transport.count_in_off"), bars)
+        self.count_in.setCurrentIndex(max(0, self.count_in.findData(self.ctx.settings.data.count_in_bars)))
+        self.count_in.setAccessibleName(tr("transport.count_in"))
+        self.count_in.setToolTip(tr("transport.count_in"))
+        self.count_in.activated.connect(lambda _i: self.audio.set_count_in(int(self.count_in.currentData())))
+        tb.addWidget(self.count_in)
         tb.addSeparator()
         tb.addWidget(QLabel(tr("transport.position")))
         self.pos_label = QLabel("1:1:000")
@@ -291,8 +322,7 @@ class MainWindow(QMainWindow):
     def _build_status(self):
         sb = self.statusBar()
         self.lbl_engine = QLabel()
-        self.lbl_device = QLabel(tr("status.device_planned"))
-        self.lbl_device.setToolTip(tr("planned.tooltip", step=2))
+        self.lbl_device = QLabel(tr("status.device_none"))
         self.lbl_buffer = QLabel(tr("status.buffer_none"))
         self.lbl_tasks = QLabel(tr("status.tasks", count=0))
         self.lbl_save = QLabel("")
@@ -336,8 +366,14 @@ class MainWindow(QMainWindow):
             s.doc.listeners.append(self._on_doc_changed)
             s.history.listeners.append(self._update_edit_actions)
         self.timeline.canvas.set_document(doc)
+        self.timeline.canvas.set_loop(doc.loop if doc else None, False)
+        self.actions_["transport.loop"].blockSignals(True)
+        self.actions_["transport.loop"].setChecked(False)
+        self.actions_["transport.loop"].blockSignals(False)
         self.piano.canvas.set_document(doc)
         self.library.set_document(doc)
+        self.mixer.set_document(doc)
+        self.audio.on_session(s)
         self.inspector.show_selection(doc, None, None, [])
         self.stack.setCurrentWidget(self.split if s else self.start)
         self.start.set_recent(self.ctx.settings.data.recent_projects)
@@ -393,7 +429,18 @@ class MainWindow(QMainWindow):
         a["edit.redo"].setText(tr("action.edit.redo_label", label=tr(re[0], **re[1])) if re else tr("action.edit.redo"))
         for w in (self.bpm, self.meter, self.key):
             w.setEnabled(has)
+        self.update_audio_actions()
         self._update_title()
+
+    def update_audio_actions(self):
+        ok = self.audio.active and self.session is not None and not self._loading
+        for aid in ("transport.play", "transport.stop", "transport.rewind", "transport.loop", "transport.metronome",
+                    "transport.panic", "file.export_audio"):
+            a = self.actions_[aid]
+            a.setEnabled(ok)
+            a.setToolTip("" if ok else tr("audio.needs_engine"))
+        self.actions_["tools.audio_settings"].setEnabled(self.audio.active)
+        self.count_in.setEnabled(ok)
 
     def _sync_transport(self):
         doc = self.session.doc if self.session else None
@@ -422,6 +469,8 @@ class MainWindow(QMainWindow):
         self._update_position()
 
     def _update_position(self):
+        if self.audio.active and self.session is not None:
+            return  # 재생 서비스가 있으면 위치 표시는 트랜스포트 위치(AudioController._tick)
         doc = self.session.doc if self.session else None
         if doc is None:
             self.pos_label.setText("1:1:000")
@@ -452,6 +501,10 @@ class MainWindow(QMainWindow):
         self.inspector.show_selection(self.session.doc, self.sel_track, self.sel_clip, self.sel_notes)
         if cs.timing:
             self._sync_transport()
+        self.mixer.refresh_values(self.session.doc)
+        if self.session.doc.loop is not None or cs.other:
+            self.timeline.canvas.set_loop(self.session.doc.loop, self.audio.loop_enabled)
+        self.audio.doc_changed(cs)
         self._update_position()
         self._update_edit_actions()
 
@@ -478,8 +531,17 @@ class MainWindow(QMainWindow):
                 self.statusBar().showMessage(tr("status.rejected", reason=e.messages()[0]), 6000)
 
     # ------------------------------------------------------------ 선택
+    def _preview_note(self, pitch: int, velocity: int):
+        doc = self.session.doc if self.session else None
+        c = doc.clips.get(self.sel_clip) if (doc and self.sel_clip) else None
+        if c is not None:
+            self.audio.preview(c.track_id, pitch, velocity)
+
     def _on_track_selected(self, tid: str):
         self.sel_track = tid
+        if self.session is not None and tid in self.session.doc.tracks:
+            self.keyboard.keys.release_all()
+            self.keyboard.set_target(self.session.doc.tracks[tid].name)
         self.inspector.show_selection(self.session.doc if self.session else None, tid, None, [])
         self._update_edit_actions()
 
@@ -855,6 +917,9 @@ class MainWindow(QMainWindow):
         for aid in ("tools.engine_test", "tools.engine_timecheck"):
             self.actions_[aid].setEnabled(ok)
             self.actions_[aid].setToolTip("" if ok else tr("engine.needs_engine"))
+        if ok and self.ctx.engine is not None:
+            self.audio.attach(self.ctx.engine.worker.module)
+        self.update_audio_actions()
 
     def engine_test(self):
         if self.ctx.engine is not None:
@@ -941,6 +1006,8 @@ class MainWindow(QMainWindow):
         self.ctx.palette = apply_theme(self.ctx.app, theme, self.ctx.fonts)
         self.timeline.canvas.set_palette(self.ctx.palette)
         self.piano.canvas.set_palette(self.ctx.palette)
+        self.mixer.set_palette(self.ctx.palette)
+        self.keyboard.keys.set_palette(self.ctx.palette)
         self.ctx.settings.update(theme_id=theme["id"])
         for act in self.theme_group.actions():
             act.setChecked(act.objectName() == f"theme:{theme['id']}")
@@ -960,6 +1027,7 @@ class MainWindow(QMainWindow):
             ev.ignore()
             return
         self.save_layout()
+        self.audio.shutdown()
         if self.session is not None:
             self.session.close()
         ev.accept()

@@ -43,8 +43,17 @@ class AppSettings(BaseModel):
     window_state: str = ""     # base64(QMainWindow.saveState)
     splitter_state: str = ""
     last_open_dir: str = ""
-    engine_build_dir: str = ""  # 비우면 SONARIA_BUILD 또는 build/step0
+    engine_build_dir: str = ""  # 비우면 SONARIA_BUILD 또는 build/native
     show_start_page: bool = True
+    # 오디오(STEP 2). 장치는 번호가 아니라 (호스트 API, 이름)으로 기억한다. 장치 이름 ""은 기본 장치, "null"은 가상 장치
+    audio_host_api: str = ""
+    audio_device: str = ""
+    audio_sample_rate: Literal[44100, 48000, 96000] = 48000
+    audio_buffer: Literal[64, 128, 256, 512, 1024, 2048] = 256
+    metronome: bool = False
+    count_in_bars: int = Field(default=0, ge=0, le=4)
+    last_render_dir: str = ""
+    instrument_dirs: list[str] = []  # 악기 파일 검색 경로(STEP 3 라이브러리 관리자 전까지)
 
 
 class SettingsManager:
