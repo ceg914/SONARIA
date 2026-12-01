@@ -15,7 +15,7 @@ def fc():
     try:
         return C.load_engine_module()
     except ImportError as e:  # 빌드되지 않음
-        pytest.skip(f"fc_step0 모듈을 불러올 수 없습니다: {e}")
+        pytest.skip(f"sonaria_poc 모듈을 불러올 수 없습니다: {e}")
 
 
 def require(path: Path, test_id: str, what: str):

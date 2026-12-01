@@ -12,7 +12,7 @@
 #include <string>
 #include <thread>
 #include <vector>
-#if FC_WITH_FLUIDSYNTH
+#if SONARIA_WITH_FLUIDSYNTH
 #include <fluidsynth.h>
 #endif
 
@@ -80,7 +80,7 @@ int main(int argc, char** argv) {
         delete v;
         g_inAudio = false;
         controlOwn = g_mallocs.exchange(0);
-#if FC_WITH_FLUIDSYNTH
+#if SONARIA_WITH_FLUIDSYNTH
         g_inAudio = true;
         fluid_settings_t* s = new_fluid_settings();
         g_inAudio = false;
@@ -89,24 +89,24 @@ int main(int argc, char** argv) {
 #endif
         g_frees.store(0);
     }
-    fc::Engine e(48000.0, 4096, 960);
-    fc::BackendConfig c;
+    sonaria::Engine e(48000.0, 4096, 960);
+    sonaria::BackendConfig c;
     c.kind = kind;
     c.path = path;
     c.program = program;
     const int t = e.addTrack("probe", c);
-    std::vector<fc::TickEvent> ev;
+    std::vector<sonaria::TickEvent> ev;
     // 8분음표 간격, 화음 3성, 페달·피치 벤드 포함
     for (int i = 0; i < seconds * 4; ++i) {
         const int64_t tick = i * 480;
         for (int k : {0, 4, 7}) {
             const uint8_t key = static_cast<uint8_t>(48 + (i * 5 + k) % 36);
-            ev.push_back({tick, t, fc::EventType::NoteOn, 0, key, static_cast<uint8_t>(40 + (i * 13) % 87), 0});
-            ev.push_back({tick + 600, t, fc::EventType::NoteOff, 0, key, 0, 0});
+            ev.push_back({tick, t, sonaria::EventType::NoteOn, 0, key, static_cast<uint8_t>(40 + (i * 13) % 87), 0});
+            ev.push_back({tick + 600, t, sonaria::EventType::NoteOff, 0, key, 0, 0});
         }
-        if (i % 8 == 0) ev.push_back({tick, t, fc::EventType::Controller, 0, 64, 127, 0});
-        if (i % 8 == 6) ev.push_back({tick, t, fc::EventType::Controller, 0, 64, 0, 0});
-        ev.push_back({tick + 120, t, fc::EventType::PitchBend, 0, 0, 0, (i % 3 - 1) * 2000});
+        if (i % 8 == 0) ev.push_back({tick, t, sonaria::EventType::Controller, 0, 64, 127, 0});
+        if (i % 8 == 6) ev.push_back({tick, t, sonaria::EventType::Controller, 0, 64, 0, 0});
+        ev.push_back({tick + 120, t, sonaria::EventType::PitchBend, 0, 0, 0, (i % 3 - 1) * 2000});
     }
     e.setEvents(ev);
     e.play();

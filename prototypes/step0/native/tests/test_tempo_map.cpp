@@ -15,7 +15,7 @@ static int failures = 0;
     } while (0)
 
 int main() {
-    using fc::TempoMap;
+    using sonaria::TempoMap;
     TempoMap m(960, 48000.0);
     // 120 BPM 한 박 = 24,000 샘플 (STEP_0_SPEC 4.3 예시)
     CHECK(m.tickToSample(960) == 24000);

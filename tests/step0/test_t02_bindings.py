@@ -75,7 +75,7 @@ def test_t02_bindings(fc, tmp_path):
     script = textwrap.dedent(f"""
         import sys, json
         sys.path.insert(0, {str(C.BUILD)!r})
-        import fc_step0 as fc
+        import sonaria_poc as fc
         out = {{}}
         e = fc.Engine(48000.0, 4096, 960)
         for name, kind, path in [("sf2", "fluidsynth", {str(bad_sf2)!r}),

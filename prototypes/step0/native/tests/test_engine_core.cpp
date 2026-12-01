@@ -15,7 +15,7 @@ static int failures = 0;
         }                                                                        \
     } while (0)
 
-using namespace fc;
+using namespace sonaria;
 
 static std::vector<int64_t> pulses(const std::vector<float>& x) {
     std::vector<int64_t> v;

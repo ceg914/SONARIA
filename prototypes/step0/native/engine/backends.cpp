@@ -7,62 +7,111 @@
 #include <filesystem>
 #include <stdexcept>
 
-#if FC_WITH_FLUIDSYNTH
+#if SONARIA_WITH_FLUIDSYNTH
 #include <fluidsynth.h>
 #endif
-#if FC_WITH_SFIZZ
-#include <sfizz.hpp>
+#if SONARIA_WITH_SFIZZ
+#include "backend_sfizz.hpp"
 #endif
-#if FC_WITH_LIQUIDSFZ
+#if SONARIA_WITH_LIQUIDSFZ
 #include <liquidsfz.hh>
 #endif
 
-namespace fc {
+namespace sonaria {
+
 
 namespace {
 
-void requireFile(const std::string& path) {
-    std::error_code ec;
-    if (path.empty() || !std::filesystem::is_regular_file(std::filesystem::path(reinterpret_cast<const char8_t*>(path.c_str())), ec))
-        throw std::invalid_argument("음원 파일을 찾을 수 없습니다: " + path);
-}
-
 // ---------------------------------------------------------------- testpulse
-// note_on 위치에 1샘플 임펄스(진폭 = velocity/127)를 쓴다. 음원 attack 없이 스케줄 오차만 본다.
+// note on마다 1샘플 임펄스(진폭 = velocity/127)를 쓴다. 음원 attack 없이 스케줄 오차만 본다.
+// 지연 시뮬레이션: path에 "latency=480;per_key=2;per_vel=1"을 주면 임펄스가
+// latency + per_key*(key-60) + per_vel*(127-velocity) 샘플 늦게 나온다(실제 악기의 발음 지연 흉내).
 class TestPulseBackend final : public InstrumentBackend {
 public:
+    explicit TestPulseBackend(const std::string& spec) {
+        size_t pos = 0;
+        while (pos < spec.size()) {
+            size_t end = spec.find(';', pos);
+            if (end == std::string::npos) end = spec.size();
+            const std::string kv = spec.substr(pos, end - pos);
+            const size_t eq = kv.find('=');
+            if (eq != std::string::npos) {
+                const std::string k = kv.substr(0, eq);
+                const int v = std::stoi(kv.substr(eq + 1));
+                if (k == "latency") base_ = v;
+                else if (k == "per_key") perKey_ = v;
+                else if (k == "per_vel") perVel_ = v;
+                else throw std::invalid_argument("testpulse 설정 키를 알 수 없습니다: " + k);
+            }
+            pos = end + 1;
+        }
+        if (base_ < 0) throw std::invalid_argument("testpulse latency는 0 이상이어야 합니다");
+        queue_.resize(4096);
+    }
     void prepare(double, int) override {}
     BackendInfo info() const override {
         BackendInfo i;
         i.engine = "testpulse";
-        i.engineVersion = "step0";
+        i.engineVersion = "step0.5";
         i.sampleAccurateEvents = true;
-        i.features = {{"note_on", "yes"}, {"velocity", "yes"}, {"cc", "no"}, {"pitch_bend", "no"}};
+        i.latencySamples = base_;
+        i.features = {{"note_on", "yes"}, {"velocity", "yes"}, {"cc", "no"}, {"pitch_bend", "no"},
+                      {"simulated_latency", std::to_string(base_) + "+" + std::to_string(perKey_) + "*(key-60)+" +
+                                                std::to_string(perVel_) + "*(127-vel)"}};
         return i;
     }
+    int latencyOf(int key, int vel) const { return std::max(0, base_ + perKey_ * (key - 60) + perVel_ * (127 - vel)); }
     int activeVoices() const override { return held_; }
     void process(const BlockEvent* ev, int n, float* const* out, int frames) override {
         std::memset(out[0], 0, sizeof(float) * frames);
         std::memset(out[1], 0, sizeof(float) * frames);
+        // 이전 블록에서 넘어온 임펄스
+        int w = 0;
+        for (int i = 0; i < count_; ++i) {
+            Pulse p = queue_[i];
+            if (p.remaining < frames) {
+                out[0][p.remaining] += p.amp;
+                out[1][p.remaining] += p.amp;
+            } else {
+                p.remaining -= frames;
+                queue_[w++] = p;
+            }
+        }
+        count_ = w;
         for (int i = 0; i < n; ++i) {
             const auto& e = ev[i];
             if (e.type == EventType::NoteOn) {
                 const float a = static_cast<float>(e.data2) / 127.0f;
-                out[0][e.offset] += a;
-                out[1][e.offset] += a;
+                const int at = e.offset + latencyOf(e.data1, e.data2);
+                if (at < frames) {
+                    out[0][at] += a;
+                    out[1][at] += a;
+                } else if (count_ < static_cast<int>(queue_.size())) {
+                    queue_[count_++] = Pulse{at - frames, a};
+                }
                 ++held_;
             } else if (e.type == EventType::NoteOff) {
                 held_ = std::max(0, held_ - 1);
             }
         }
     }
-    void allSoundOff() override { held_ = 0; }
+    void allSoundOff() override {
+        held_ = 0;
+        count_ = 0;
+    }
 
 private:
+    struct Pulse {
+        int remaining;
+        float amp;
+    };
+    int base_ = 0, perKey_ = 0, perVel_ = 0;
     int held_ = 0;
+    std::vector<Pulse> queue_;
+    int count_ = 0;
 };
 
-#if FC_WITH_FLUIDSYNTH
+#if SONARIA_WITH_FLUIDSYNTH
 // ---------------------------------------------------------------- FluidSynth
 class FluidSynthBackend final : public InstrumentBackend {
 public:
@@ -153,60 +202,8 @@ private:
 };
 #endif
 
-#if FC_WITH_SFIZZ
-// ---------------------------------------------------------------- sfizz
-class SfizzBackend final : public InstrumentBackend {
-public:
-    explicit SfizzBackend(const BackendConfig& cfg) : cfg_(cfg) {}
-    void prepare(double sampleRate, int maxBlock) override {
-        requireFile(cfg_.path);
-        synth_.setSampleRate(static_cast<float>(sampleRate));
-        synth_.setSamplesPerBlock(maxBlock);
-        synth_.setNumVoices(cfg_.polyphony);
-        if (cfg_.offline) synth_.enableFreeWheeling();
-        if (!synth_.loadSfzFile(cfg_.path)) throw std::runtime_error("sfizz SFZ 로드 실패: " + cfg_.path);
-        if (synth_.getNumRegions() == 0) throw std::runtime_error("sfizz: 재생 가능한 region이 없습니다: " + cfg_.path);
-    }
-    BackendInfo info() const override {
-        BackendInfo i;
-        i.engine = "sfizz";
-        i.engineVersion = FC_SFIZZ_VERSION;
-        i.sourcePath = cfg_.path;
-        i.sampleAccurateEvents = true;
-        i.features = {{"note_on_off", "yes"}, {"velocity", "yes"}, {"cc", "yes"}, {"pitch_bend", "yes"},
-                      {"regions", std::to_string(synth_.getNumRegions())},
-                      {"groups", std::to_string(synth_.getNumGroups())},
-                      {"preloaded_samples", std::to_string(synth_.getNumPreloadedSamples())}};
-        i.unknownOpcodes = synth_.getUnknownOpcodes();
-        for (const auto& kl : synth_.getKeyLabels()) i.keyLabels.emplace_back(kl.first, kl.second);
-        return i;
-    }
-    int activeVoices() const override { return synth_.getNumActiveVoices(); }
-    void process(const BlockEvent* ev, int n, float* const* out, int frames) override {
-        for (int i = 0; i < n; ++i) {
-            const auto& e = ev[i];
-            switch (e.type) {
-            case EventType::NoteOn: synth_.noteOn(e.offset, e.data1, e.data2); break;
-            case EventType::NoteOff: synth_.noteOff(e.offset, e.data1, 0); break;
-            case EventType::Controller: synth_.cc(e.offset, e.data1, e.data2); break;
-            case EventType::PitchBend: synth_.pitchWheel(e.offset, e.bend); break;
-            }
-        }
-        float* buffers[2] = {out[0], out[1]};
-        synth_.renderBlock(buffers, static_cast<size_t>(frames), 1);
-    }
-    void allSoundOff() override {
-        synth_.allSoundOff();
-        synth_.cc(0, 64, 0);
-    }
 
-private:
-    BackendConfig cfg_;
-    mutable sfz::Sfizz synth_;
-};
-#endif
-
-#if FC_WITH_LIQUIDSFZ
+#if SONARIA_WITH_LIQUIDSFZ
 // ---------------------------------------------------------------- liquidsfz
 class LiquidSfzBackend final : public InstrumentBackend {
 public:
@@ -235,7 +232,7 @@ public:
     BackendInfo info() const override {
         BackendInfo i;
         i.engine = "liquidsfz";
-        i.engineVersion = FC_LIQUIDSFZ_VERSION;
+        i.engineVersion = SONARIA_LIQUIDSFZ_VERSION;
         i.sourcePath = cfg_.path;
         i.sampleAccurateEvents = true;
         i.features = {{"note_on_off", "yes"}, {"velocity", "yes"}, {"cc", "yes"}, {"pitch_bend", "yes"},
@@ -277,13 +274,13 @@ private:
 
 std::vector<std::string> availableBackends() {
     std::vector<std::string> v{"testpulse"};
-#if FC_WITH_FLUIDSYNTH
+#if SONARIA_WITH_FLUIDSYNTH
     v.push_back("fluidsynth");
 #endif
-#if FC_WITH_SFIZZ
+#if SONARIA_WITH_SFIZZ
     v.push_back("sfizz");
 #endif
-#if FC_WITH_LIQUIDSFZ
+#if SONARIA_WITH_LIQUIDSFZ
     v.push_back("liquidsfz");
 #endif
     return v;
@@ -291,14 +288,14 @@ std::vector<std::string> availableBackends() {
 
 std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, double sampleRate, int maxBlock) {
     std::unique_ptr<InstrumentBackend> b;
-    if (cfg.kind == "testpulse") b = std::make_unique<TestPulseBackend>();
-#if FC_WITH_FLUIDSYNTH
+    if (cfg.kind == "testpulse") b = std::make_unique<TestPulseBackend>(cfg.path);
+#if SONARIA_WITH_FLUIDSYNTH
     else if (cfg.kind == "fluidsynth") b = std::make_unique<FluidSynthBackend>(cfg);
 #endif
-#if FC_WITH_SFIZZ
-    else if (cfg.kind == "sfizz") b = std::make_unique<SfizzBackend>(cfg);
+#if SONARIA_WITH_SFIZZ
+    else if (cfg.kind == "sfizz") b = createSfizzBackend(cfg);
 #endif
-#if FC_WITH_LIQUIDSFZ
+#if SONARIA_WITH_LIQUIDSFZ
     else if (cfg.kind == "liquidsfz") b = std::make_unique<LiquidSfzBackend>(cfg);
 #endif
     else throw std::invalid_argument("지원하지 않거나 빌드에 포함되지 않은 백엔드: " + cfg.kind);
@@ -306,4 +303,4 @@ std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, doubl
     return b;
 }
 
-} // namespace fc
+} // namespace sonaria

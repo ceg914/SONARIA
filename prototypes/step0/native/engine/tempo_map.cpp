@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace fc {
+namespace sonaria {
 
 TempoMap::TempoMap(int ppq, double sampleRate) : ppq_(ppq), sampleRate_(sampleRate) {
     if (ppq <= 0) throw std::invalid_argument("ppq는 양수여야 합니다");
@@ -68,4 +68,4 @@ int64_t TempoMap::sampleToTick(int64_t sample) const {
     return s.tick + static_cast<int64_t>(std::floor((x - s.startSample) / s.samplesPerTick + 1e-9));
 }
 
-} // namespace fc
+} // namespace sonaria

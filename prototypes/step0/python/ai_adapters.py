@@ -177,13 +177,13 @@ class AnthropicStreamAssembler:
 # ---------------------------------------------------------------- 자격 증명과 로그
 def get_api_key(provider: str) -> str | None:
     """환경 변수(시험용) → OS 자격 증명 저장소(keyring: Windows는 자격 증명 관리자) 순서. 값은 로그에 쓰지 않는다."""
-    env = os.environ.get(f"FC_{provider.upper()}_API_KEY")
+    env = os.environ.get(f"SONARIA_{provider.upper()}_API_KEY")
     if env:
         return env
     try:
         import keyring
 
-        return keyring.get_password("fantasy-composer", f"{provider}-api-key")
+        return keyring.get_password("sonaria", f"{provider}-api-key")
     except Exception:  # 백엔드 없음(헤드리스 Linux 등)
         return None
 

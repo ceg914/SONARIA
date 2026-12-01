@@ -9,7 +9,7 @@
 #include <fstream>
 #include <stdexcept>
 
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
 #include <portaudio.h>
 #endif
 #if defined(__linux__)
@@ -18,7 +18,7 @@
 #include <time.h>
 #endif
 
-namespace fc {
+namespace sonaria {
 
 namespace {
 constexpr size_t kDurationCapacity = size_t(1) << 21; // 약 200만 콜백(128샘플 기준 1.5시간)
@@ -49,7 +49,7 @@ AudioOutput::~AudioOutput() {
 }
 
 std::string AudioOutput::portAudioVersion() {
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     return Pa_GetVersionText();
 #else
     return "미포함";
@@ -58,7 +58,7 @@ std::string AudioOutput::portAudioVersion() {
 
 std::vector<DeviceInfo> AudioOutput::listDevices() {
     std::vector<DeviceInfo> v;
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     if (Pa_Initialize() != paNoError) return v;
     const int n = Pa_GetDeviceCount();
     const PaDeviceIndex def = Pa_GetDefaultOutputDevice();
@@ -106,7 +106,7 @@ void AudioOutput::open(const StreamConfig& cfg) {
         open_ = true;
         return;
     }
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     PaError err = Pa_Initialize();
     if (err != paNoError) throw std::runtime_error(std::string("PortAudio 초기화 실패: ") + Pa_GetErrorText(err));
     paInitialized_ = true;
@@ -159,7 +159,7 @@ void AudioOutput::start() {
         nullThread_ = std::thread([this] { nullLoop(); });
         return;
     }
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     auto* s = static_cast<PaStream*>(stream_);
     if (Pa_IsStreamActive(s) == 1) return; // 중복 시작 허용
     engine_.attachDevice();
@@ -179,7 +179,7 @@ void AudioOutput::stop() {
         engine_.detachDevice();
         return;
     }
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     auto* s = static_cast<PaStream*>(stream_);
     if (s && Pa_IsStreamStopped(s) == 0) {
         PaError err = Pa_StopStream(s);
@@ -195,7 +195,7 @@ void AudioOutput::stop() {
 void AudioOutput::close() {
     if (!open_) return;
     stop();
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     if (stream_) {
         Pa_CloseStream(static_cast<PaStream*>(stream_));
         stream_ = nullptr;
@@ -212,7 +212,7 @@ int AudioOutput::paCallback(const void*, void* out, unsigned long frames, const 
                             void* user) {
     auto* self = static_cast<AudioOutput*>(user);
     self->render(static_cast<float*>(out), static_cast<int>(frames), statusFlags);
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     return paContinue;
 #else
     return 0;
@@ -223,7 +223,7 @@ void AudioOutput::render(float* interleaved, int frames, unsigned long statusFla
     using clock = std::chrono::steady_clock;
     const auto t0 = clock::now();
     const double c0 = threadCpuUs();
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     if (statusFlags & paOutputUnderflow) underflows_.fetch_add(1, std::memory_order_relaxed);
 #else
     (void)statusFlags;
@@ -305,7 +305,7 @@ DeviceStats AudioOutput::stats() const {
         s.p99CallbackUs = d[static_cast<size_t>(0.99 * (n - 1))];
     }
     s.running = cfg_.null ? nullRun_.load() : false;
-#if FC_WITH_PORTAUDIO
+#if SONARIA_WITH_PORTAUDIO
     if (!cfg_.null && stream_) {
         auto* st = static_cast<PaStream*>(stream_);
         s.streamActive = Pa_IsStreamActive(st) == 1;
@@ -386,4 +386,4 @@ void writeWav(const std::string& path, const std::vector<float>& x, int channels
     if (!f) throw std::runtime_error("WAV 쓰기 실패: " + path);
 }
 
-} // namespace fc
+} // namespace sonaria

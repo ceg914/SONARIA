@@ -1,4 +1,4 @@
-// pybind11 바인딩: fc_step0 모듈. Python 예외로 C++ 오류를 전파하고, 긴 작업은 GIL을 놓는다.
+// pybind11 바인딩: sonaria_poc 모듈. Python 예외로 C++ 오류를 전파하고, 긴 작업은 GIL을 놓는다.
 #include "../engine/device.hpp"
 #include "../engine/engine.hpp"
 
@@ -9,7 +9,7 @@
 #include <memory>
 
 namespace py = pybind11;
-using namespace fc;
+using namespace sonaria;
 
 namespace {
 
@@ -87,8 +87,8 @@ std::vector<TickEvent> parseEvents(const py::list& events) {
 
 } // namespace
 
-PYBIND11_MODULE(fc_step0, m) {
-    m.doc() = "STEP 0 오디오 엔진 PoC (제품 코드 아님)";
+PYBIND11_MODULE(sonaria_poc, m) {
+    m.doc() = "SONARIA 오디오 엔진 PoC(STEP 0/0.5, 제품 코드 아님)";
     m.def("available_backends", &availableBackends);
     m.def("portaudio_version", &AudioOutput::portAudioVersion);
     m.def("list_devices", [] {
@@ -149,6 +149,9 @@ PYBIND11_MODULE(fc_step0, m) {
                      d["mute"] = t.mute;
                      d["peak"] = t.peak;
                      d["active_voices"] = t.activeVoices;
+                     d["compensation_enabled"] = t.compensationEnabled;
+                     d["compensation_max"] = t.compensationMax;
+                     d["controller_shift"] = t.controllerShift;
                      out.append(d);
                  }
                  return out;
@@ -157,6 +160,37 @@ PYBIND11_MODULE(fc_step0, m) {
         .def("set_track_pan", [](PyEngine& p, int id, float pan) { p.e().setTrackPan(id, pan); })
         .def("set_track_mute", [](PyEngine& p, int id, bool m) { p.e().setTrackMute(id, m); })
         .def("set_master_gain_db", [](PyEngine& p, float db) { p.e().setMasterGainDb(db); })
+        .def("set_track_compensation",
+             [](PyEngine& p, int id, const std::vector<int32_t>& table, bool enabled, int32_t controllerShift) {
+                 py::gil_scoped_release r;
+                 p.e().setTrackCompensation(id, table, enabled, controllerShift);
+             },
+             py::arg("track"), py::arg("table"), py::arg("enabled") = true, py::arg("controller_shift") = -1)
+        .def_property_readonly("preroll_samples", [](PyEngine& p) { return p.e().prerollSamples(); })
+        .def("events",
+             [](PyEngine& p) {
+                 py::list out;
+                 for (const auto& e : p.e().events()) {
+                     const char* t = e.type == EventType::NoteOn ? "on" : e.type == EventType::NoteOff ? "off"
+                                     : e.type == EventType::Controller ? "cc" : "bend";
+                     out.append(py::make_tuple(e.tick, e.track, t, e.channel, e.data1, e.data2, e.bend));
+                 }
+                 return out;
+             })
+        .def("set_worker_threads", [](PyEngine& p, int n) { py::gil_scoped_release r; p.e().setWorkerThreads(n); })
+        .def_property_readonly("worker_threads", [](PyEngine& p) { return p.e().workerThreads(); })
+        .def("render_from",
+             [](PyEngine& p, int64_t start, int64_t frames, int block) {
+                 std::vector<float> v;
+                 {
+                     py::gil_scoped_release r;
+                     v = p.e().renderFrom(start, frames, block);
+                 }
+                 py::array_t<float> a({static_cast<py::ssize_t>(v.size() / 2), py::ssize_t(2)});
+                 std::memcpy(a.mutable_data(), v.data(), v.size() * sizeof(float));
+                 return a;
+             },
+             py::arg("start_sample"), py::arg("frames"), py::arg("block") = 512)
         .def("set_tempo_map",
              [](PyEngine& p, const std::vector<std::pair<int64_t, double>>& pts) {
                  std::vector<TempoPoint> v;
@@ -194,6 +228,8 @@ PYBIND11_MODULE(fc_step0, m) {
                  d["retriggers"] = s.retriggers;
                  d["releases_sent"] = s.releasesSent;
                  d["master_peak"] = s.masterPeak;
+                 d["late_dispatches"] = s.lateDispatches;
+                 d["pending_overflow"] = s.pendingOverflow;
                  return d;
              })
         .def("reset_stats", [](PyEngine& p) { p.e().resetStats(); })

@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace fc {
+namespace sonaria {
 
 template <typename T>
 class SpscQueue {
@@ -38,4 +38,4 @@ private:
     alignas(64) std::atomic<size_t> tail_{0};
 };
 
-} // namespace fc
+} // namespace sonaria

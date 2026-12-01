@@ -12,26 +12,26 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
-ARTIFACTS = Path(os.environ.get("FC_STEP0_ARTIFACTS", REPO / "artifacts" / "step0"))
+ARTIFACTS = Path(os.environ.get("SONARIA_ARTIFACTS", REPO / "artifacts" / "step0"))
 RESULTS = ARTIFACTS / "results"
-BUILD = Path(os.environ.get("FC_STEP0_BUILD", REPO / "build" / "step0"))
-SAMPLES = Path(os.environ.get("FC_STEP0_SAMPLES", Path.home() / "step0-samples"))
+BUILD = Path(os.environ.get("SONARIA_BUILD", REPO / "build" / "step0"))
+SAMPLES = Path(os.environ.get("SONARIA_SAMPLES", Path.home() / "step0-samples"))
 
 # 음원 경로는 환경 변수로 바꿀 수 있다. 기본값은 Linux 검증 환경(apt 패키지) 위치.
-SF2_FLUIDR3 = Path(os.environ.get("FC_SF2_FLUIDR3", "/usr/share/sounds/sf2/FluidR3_GM.sf2"))
-SF2_TIMGM6MB = Path(os.environ.get("FC_SF2_TIMGM6MB", "/usr/share/sounds/sf2/TimGM6mb.sf2"))
-SF3_MUSESCORE = Path(os.environ.get("FC_SF3_MUSESCORE", "/usr/share/sounds/sf3/MuseScore_General_Lite.sf3"))
-SFZ_HARP = Path(os.environ.get("FC_SFZ_HARP", SAMPLES / "vsco2ce" / "Harp.sfz"))
-SFZ_FLUTE_KS = Path(os.environ.get("FC_SFZ_FLUTE_KS", SAMPLES / "vsco2ce" / "Flute-KS.sfz"))
+SF2_FLUIDR3 = Path(os.environ.get("SONARIA_SF2_FLUIDR3", "/usr/share/sounds/sf2/FluidR3_GM.sf2"))
+SF2_TIMGM6MB = Path(os.environ.get("SONARIA_SF2_TIMGM6MB", "/usr/share/sounds/sf2/TimGM6mb.sf2"))
+SF3_MUSESCORE = Path(os.environ.get("SONARIA_SF3_MUSESCORE", "/usr/share/sounds/sf3/MuseScore_General_Lite.sf3"))
+SFZ_HARP = Path(os.environ.get("SONARIA_SFZ_HARP", SAMPLES / "vsco2ce" / "Harp.sfz"))
+SFZ_FLUTE_KS = Path(os.environ.get("SONARIA_SFZ_FLUTE_KS", SAMPLES / "vsco2ce" / "Flute-KS.sfz"))
 
 SR = 48000
 
 
 def load_engine_module():
     sys.path.insert(0, str(BUILD))
-    import fc_step0  # noqa: E402
+    import sonaria_poc  # noqa: E402
 
-    return fc_step0
+    return sonaria_poc
 
 
 def environment_summary() -> dict:

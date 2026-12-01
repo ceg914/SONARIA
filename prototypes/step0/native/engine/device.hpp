@@ -9,7 +9,7 @@
 #include <thread>
 #include <vector>
 
-namespace fc {
+namespace sonaria {
 
 struct DeviceInfo {
     int index = -1;
@@ -101,4 +101,4 @@ private:
 void writeWav(const std::string& path, const std::vector<float>& interleaved, int channels, int sampleRate,
               const std::string& format);
 
-} // namespace fc
+} // namespace sonaria

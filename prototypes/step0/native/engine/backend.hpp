@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace fc {
+namespace sonaria {
 
 enum class EventType : uint8_t {
     NoteOff = 0,   // 같은 샘플에서는 NoteOff가 가장 먼저 처리된다
@@ -57,7 +57,7 @@ public:
 
 struct BackendConfig {
     std::string kind;   // fluidsynth / sfizz / liquidsfz / testpulse
-    std::string path;   // 음원 파일
+    std::string path;   // 음원 파일. testpulse는 "latency=480;per_key=2;per_vel=1" 형식의 지연 시뮬레이션 설정
     int bank = 0;
     int program = 0;
     int polyphony = 256;
@@ -65,6 +65,7 @@ struct BackendConfig {
 };
 
 std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, double sampleRate, int maxBlock);
+void requireFile(const std::string& path); // 없으면 std::invalid_argument
 std::vector<std::string> availableBackends();
 
-} // namespace fc
+} // namespace sonaria

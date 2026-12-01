@@ -14,7 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 THEMES_DIR = REPO / "resources" / "themes"
 STRINGS = REPO / "resources" / "strings" / "ko" / "step0_ui.json"
-FONT_DIR = Path(os.environ.get("FC_STEP0_FONTS", Path.home() / "step0-fonts" / "final"))
+FONT_DIR = Path(os.environ.get("SONARIA_FONTS", Path.home() / "step0-fonts" / "final"))
 DEFAULT_THEME = "eclipse_cathedral"
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 REQUIRED = ["background", "panel", "border_selection", "accent_primary", "accent_secondary", "text_primary",

@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace fc {
+namespace sonaria {
 
 struct TempoPoint {
     int64_t tick = 0;   // 이 tick부터 적용
@@ -46,4 +46,4 @@ private:
     std::vector<Segment> segments_;
 };
 
-} // namespace fc
+} // namespace sonaria

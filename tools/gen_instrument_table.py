@@ -2,7 +2,7 @@
 """38종 목표 악기 → 실제 후보 대응표 생성. 손으로 적지 않고 실제 파일 목록에서 확인한다.
 
 입력:
-  - FluidR3 GM / MuseScore General Lite 프리셋 이름(fc_step0 엔진으로 로드해 조회)
+  - FluidR3 GM / MuseScore General Lite 프리셋 이름(sonaria_poc 엔진으로 로드해 조회)
   - VSCO 2 CE SFZ 브랜치 파일 목록, VCSL 파일 목록(git ls-tree 결과 텍스트, 경로는 인자)
 출력: artifacts/step0/instrument_table.json (문서 작성용)
 """
