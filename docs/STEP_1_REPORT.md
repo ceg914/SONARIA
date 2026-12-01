@@ -2,15 +2,15 @@
 
 - 작성일: 2026-12-01
 - 범위: "SONARIA STEP 1 개발 지시서"의 항목. **STEP 2는 시작하지 않았다.**
-- 결론: 지시서 2장의 구현 범위를 모두 만들었고, 실행 전에 고정한 시험 기준(`docs/STEP_1_TEST_PLAN.md`, 커밋 `ccd8ba8`)으로 Linux에서 모든 STEP 1 시험이 PASS다. 표본이 부족하거나 환경 탓에 판정할 수 없는 항목은 BLOCKED·미검증으로 따로 적었다. Windows는 CI(빌드·시험) 결과만 있고 실기기 결과는 없다.
+- 결론: 지시서 2장의 구현 범위를 모두 만들었고, 실행 전에 고정한 시험 기준(`docs/STEP_1_TEST_PLAN.md`, 커밋 `ccd8ba8`)으로 로컬 Linux에서 STEP 1 시험 49개가 모두 PASS다. Linux·Windows CI에서도 빌드·CTest·STEP 1 시험(39개)이 통과했고, 음원이 없는 S1-15a·b만 BLOCKED다. Linux CI의 STEP 0 회귀에서 T17-R1 1건이 환경 탓으로 실패한다(TD-19). Windows 실기기 결과는 없다.
 
 ## 1. 실행 환경
 
 | 환경 | 내용 | 한 일 |
 |---|---|---|
 | Linux 컨테이너 | Ubuntu 24.04, Xeon 2.1 GHz vCPU 4개, RAM 15.7 GB, Python 3.13.18, PySide6 6.12.0, pydantic 2.13.5, GCC 13.3 | 구현, 전체 시험, 화면 캡처(offscreen) |
-| Linux CI | GitHub Actions ubuntu-24.04 | 빌드, CTest, STEP 0·1 pytest, 실행 진입점(4.3절) |
-| Windows CI | GitHub Actions windows-2022, MSVC 19.44 | 빌드, CTest, STEP 1 pytest, 실행 진입점(4.3절) |
+| Linux CI | GitHub Actions ubuntu-24.04 | 빌드, CTest, STEP 0·1 pytest, 실행 진입점(4.2절) |
+| Windows CI | GitHub Actions windows-2022, MSVC 19.44 | 빌드, CTest, STEP 1 pytest, 실행 진입점(4.2절) |
 | Windows 실기기 | — | 실행하지 않음 |
 
 ## 2. 구현 내용
@@ -86,7 +86,7 @@ Workspace, Project(정보), Arrangement(트랙·클립·마커·반복), Track, 
 | ID | 상태 | 결과 |
 |---|---|---|
 | S1-01 회귀 | **PASS** | CTest 4/4, pytest `tests/step0` + `tests/step1` 62개 통과(229.6초). STEP 0 결과 파일 판정이 STEP 0.5 최종과 같음(T08_timing FAIL, T16 BLOCKED, 나머지 PASS) |
-| S1-02 CI | 4.3절 | Linux·Windows CI |
+| S1-02 CI | **PASS** | 4.2절. 두 CI 모두 빌드·CTest·STEP 1 시험 통과. Linux CI의 STEP 0 회귀에 T17-R1 실패 1건(환경 의존, TD-19) |
 | S1-03a | **PASS** | 무작위 템포 맵 200개 × 48·44.1 kHz, 404,147개 지점에서 파이썬 = 네이티브 엔진(불일치 0) |
 | S1-03b~g | **PASS** | 정확값 대비 최대 0.5000000001샘플, 샘플·초 왕복 실패 0, 박자 맵 50개 왕복 실패 0, 템포 지점 추가·삭제 시 앞쪽 위치 변화 0, 잘못된 맵 8종 거부 |
 | S1-04a~c | **PASS** | JSON 왕복 바이트 동일, 잘못된 입력 20종 거부, 표현 변경 시 작곡 데이터 불변 |
@@ -112,7 +112,26 @@ Workspace, Project(정보), Arrangement(트랙·클립·마커·반복), Track, 
 | S1-15b | **PASS** | sfizz 고품질은 표준과 다름(-61.1 dB). FluidSynth·liquidsfz는 두 모드 같음 |
 | S1-15c | **PASS** | 고정 커밋 확인, 1.2.2 소스는 구성 첫머리에서 거부 |
 
-### 4.2 기록 방식
+### 4.2 CI(GitHub Actions)
+
+자세한 실행 기록은 `docs/step1_evidence/ci_runs.md`. 마지막 실행 기준:
+
+| 항목 | Linux(ubuntu-24.04, `fecee8b`) | Windows(windows-2022, `21676a5`) |
+|---|---|---|
+| 구성·빌드(sfizz 1.2.3 고정 확인) | 통과 | 통과 |
+| CTest | 4/4 | 4/4 |
+| STEP 1 pytest | **39개 통과**(S1-15a·b는 음원이 없어 BLOCKED) | **39개 통과**(같음) |
+| S1-07 10만 음표 | 생성 0.68, 저장 0.36, 열기 0.48초, 메모리 448.7 MB | 생성 0.79, 저장 0.36, 열기 0.56초, 메모리 471.1 MB |
+| S1-08 응답성 | 저장 p95 10.3·최대 11.6 ms, 열기 p95 15.0·최대 21.1 ms | 저장 p95 12.9·최대 134.4 ms, 열기 p95 13.0·최대 23.2 ms |
+| 실행 진입점(`--smoke-test`) | 통과, 엔진 연결 | 통과, 엔진 연결 |
+| STEP 0·0.5 회귀 | 16개 통과, 6개 건너뜀(VSCO 음원 없음), **T17-R1 1개 실패** | 바인딩·AI·저장·테마 UI·보정 7개 통과 |
+| liquidsfz | Linux 백엔드로 빌드 | MSVC·clang-cl 모두 여전히 컴파일 실패(기록용 단계) |
+
+T17-R1(STEP 0.5 테마 대비) Linux CI 실패: 선택 배경 색을 목록 글자 근처에서 표본으로 뜨는데, CI 렌더링에서는 글자가 그 위치에 걸려 파랑 채널이 달라진다(기대 #3A3F4B, CI #3A3F52). 같은 실행에서 다른 토큰 픽셀은 모두 맞았고, 로컬에서는 PASS다. 기존 시험과 기록은 바꾸지 않았고, 글자가 없는 위치에서 재는 T17-R2를 제안했다(TD-19, 사용자 승인 필요).
+
+Windows의 S1-07g는 첫 두 실행에서 0.0 MB로 나왔다. 메모리 조회(`GetProcessMemoryInfo`) 호출이 실패해 0을 돌려준 것이었다. `K32GetProcessMemoryInfo`로 고치고 0이 나오면 측정 실패(FAIL)로 처리하도록 시험을 강화한 뒤 471.1 MB를 얻었다.
+
+### 4.3 기록 방식
 
 모든 결과는 `artifacts/step1/results/<ID>.json`에 상태·환경·세부 값으로 남기고, 사본을 `docs/step1_evidence/results/`에 두었다(경로 익명화).
 
@@ -129,6 +148,7 @@ Workspace, Project(정보), Arrangement(트랙·클립·마커·반복), Track, 
 | 조성·박자 상자가 프로젝트 값을 못 찾음(D 도리안인데 C 장조 표시) | 화면 캡처 확인 | 상자 데이터를 문자열로(PySide 튜플 비교 문제) |
 | 프로젝트가 없을 때 재생 컨트롤에 무의미한 기본값(템포 20.00, 2/4) | 화면 캡처 확인 | 빈칸(—) 표시 |
 | sfizz 버전 검사가 의존성 찾기 뒤라 의존성이 없으면 다른 오류로 먼저 멈춤 | S1-15c 준비 중 | 구성 첫머리로 옮김 |
+| Windows 벤치마크 메모리 조회 실패(0.0 MB를 통과로 기록) | Windows CI 결과 | `K32GetProcessMemoryInfo` 사용, 측정값이 0이면 FAIL로 처리 |
 | Ubuntu 24.04에서 `libfluidsynth-dev`만 있고 `fluidsynth` 실행 파일이 없으면 CMake 구성 실패(배포판 CMake 설정이 실행 파일을 요구) | Linux CI 첫 실행 | Linux는 pkg-config를 먼저 쓰도록 빌드 수정, CI에 `fluidsynth`도 설치 |
 | CI 단계가 `| tee`로 출력을 넘겨 실패 종료 코드가 사라짐. Linux CI 첫 실행은 구성·빌드가 실패했는데도 "성공"으로 표시됐다 | Linux CI 로그 확인 | bash 단계에 pipefail 적용, FAIL 결과 내용을 로그에 출력하는 단계 추가 |
 
@@ -161,7 +181,9 @@ Workspace, Project(정보), Arrangement(트랙·클립·마커·반복), Track, 
 | AI 실호출 | 미검증 | TD-07 |
 | 정식 청취 판정 | 하지 않음 | T19-R2d(STEP 6) |
 | 오디오 재생·내보내기 | 미구현(STEP 2) | 엔진 품질 모드만 |
-| 대형 데이터 응답성의 Windows·수십만 음표 규모 | 미검증 | TD-16 |
+| 대형 데이터 응답성의 수십만 음표 규모 | 미검증 | TD-16(10만 음표는 Windows CI에서도 기준 안) |
+| T17-R1의 CI 재현 | Linux CI FAIL(환경 의존) | TD-19, T17-R2 제안 |
+| VSCO 실녹음이 필요한 S1-15a·b의 CI 실행 | CI는 BLOCKED(음원 없음), 로컬 PASS | 음원은 저장소·CI에 넣지 않음 |
 
 ## 8. 재현 절차
 
