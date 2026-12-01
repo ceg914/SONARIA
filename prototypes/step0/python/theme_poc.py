@@ -18,7 +18,29 @@ FONT_DIR = Path(os.environ.get("SONARIA_FONTS", Path.home() / "step0-fonts" / "f
 DEFAULT_THEME = "eclipse_cathedral"
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 REQUIRED = ["background", "panel", "border_selection", "accent_primary", "accent_secondary", "text_primary",
-            "success", "warning", "error", "info", "ai_suggestion"]
+            "success", "warning", "error", "info", "ai_suggestion",
+            "selection_bg", "selection_border", "focus_ring", "interactive_border"]
+
+# 필수 대비(STEP 0.5 확정): (전경, 배경, 목표, 역할). 실패하면 경고로 알린다(사용자 색은 바꾸지 않음).
+REQUIRED_CONTRAST = [
+    ("text_primary", "background", 4.5, "본문 텍스트"), ("text_primary", "panel", 4.5, "본문 텍스트"),
+    ("text_primary", "selection_bg", 4.5, "선택 영역 위 텍스트"),
+    ("selection_border", "panel", 3.0, "선택 표시"), ("selection_border", "background", 3.0, "선택 표시"),
+    ("selection_border", "selection_bg", 3.0, "선택 표시"),
+    ("focus_ring", "panel", 3.0, "포커스 표시"), ("focus_ring", "background", 3.0, "포커스 표시"),
+    ("focus_ring", "selection_bg", 3.0, "포커스 표시(선택 항목 위)"),
+    ("interactive_border", "panel", 3.0, "상호작용 컨트롤 경계"), ("interactive_border", "background", 3.0, "상호작용 컨트롤 경계"),
+]
+
+
+def contrast_failures(theme: dict) -> list[str]:
+    c = theme["colors"]
+    out = []
+    for fg, bg, need, role in REQUIRED_CONTRAST:
+        r = contrast(c[fg], c[bg])
+        if r < need:
+            out.append(f"대비 미달({role}): {fg}/{bg} {r:.2f}:1 < {need}:1")
+    return out
 
 
 def load_strings() -> dict[str, str]:
@@ -56,6 +78,7 @@ def load_theme(data: dict | Path | str, base_id: str = DEFAULT_THEME) -> tuple[d
         for k in base[group]:
             if k not in src:
                 warnings.append(f"누락 토큰은 기본값 사용: {group}.{k}")
+    warnings += contrast_failures(out)  # 사용자 색은 그대로 두고 접근성 경고만 남긴다
     return out, warnings
 
 
@@ -83,9 +106,9 @@ def contrast_report(theme: dict) -> list[dict]:
              ("success", "panel", 4.5, "상태 텍스트"), ("warning", "panel", 4.5, "상태 텍스트"),
              ("error", "panel", 4.5, "상태 텍스트"), ("info", "panel", 4.5, "상태 텍스트"),
              ("ai_suggestion", "panel", 4.5, "상태 텍스트"),
-             ("border_selection", "panel", 3.0, "주요 비텍스트(경계/선택)"),
-             ("border_selection", "background", 3.0, "주요 비텍스트(경계/선택)"),
-             ("accent_primary", "border_selection", 3.0, "포커스 링 vs 선택 영역")]
+             ("border_selection", "panel", 3.0, "장식용 경계(STEP 0.5부터 상호작용 표시에 쓰지 않음)"),
+             ("border_selection", "background", 3.0, "장식용 경계(STEP 0.5부터 상호작용 표시에 쓰지 않음)")]
+    pairs += [(fg, bg, need, role) for fg, bg, need, role in REQUIRED_CONTRAST]
     for fg, bg, need, role in pairs:
         r = contrast(c[fg], c[bg])
         rows.append({"fg": fg, "bg": bg, "role": role, "ratio": round(r, 2), "target": need, "meets": r >= need})
@@ -106,13 +129,13 @@ def build_qss(theme: dict, ui_family: str, mono_family: str) -> str:
     QLabel#title {{ font-size: 18px; font-weight: 600; }}
     QLabel#display {{ font-family: "Cinzel", "{ui_family}"; font-size: 20px; color: {c['accent_primary']}; }}
     QLabel#mono {{ font-family: "{mono_family}"; color: {c['accent_secondary']}; }}
-    QPushButton {{ background: {c['panel']}; border: 1px solid {c['border_selection']}; border-radius: 4px; padding: 4px 12px; }}
-    QPushButton:focus {{ border: 1px solid {c['accent_primary']}; }}
+    QPushButton {{ background: {c['panel']}; border: 1px solid {c['interactive_border']}; border-radius: 4px; padding: 4px 12px; }}
+    QPushButton:focus {{ border: 2px solid {c['focus_ring']}; }}
     QPushButton:disabled {{ color: {c['border_selection']}; }}
     QListWidget {{ background: {c['panel']}; border: 1px solid {c['border_selection']}; }}
-    QListWidget::item:selected {{ background: {c['border_selection']}; color: {c['text_primary']}; }}
-    QLineEdit {{ background: {c['background']}; border: 1px solid {c['border_selection']}; border-radius: 3px; padding: 4px; }}
-    QLineEdit:focus {{ border: 1px solid {c['accent_primary']}; }}
+    QListWidget::item:selected {{ background: {c['selection_bg']}; color: {c['text_primary']}; border: 1px solid {c['selection_border']}; }}
+    QLineEdit {{ background: {c['background']}; border: 1px solid {c['interactive_border']}; border-radius: 3px; padding: 4px; }}
+    QLineEdit:focus {{ border: 2px solid {c['focus_ring']}; }}
     """
 
 
@@ -172,7 +195,7 @@ def make_window(theme: dict, fonts: dict):
                 rect = QRectF(x * w + 1, y * h + 1, ln * w - 2, h - 2)
                 p.fillRect(rect, QColor(tc["strings"]))
                 if i == 3:  # 선택된 음표: 색 외에 굵은 테두리로 구분
-                    p.setPen(QPen(QColor(c["accent_primary"]), 2))
+                    p.setPen(QPen(QColor(c["selection_border"]), 2))
                     p.drawRect(rect)
             ghost = QColor(tc["woodwinds"])
             ghost.setAlpha(90)

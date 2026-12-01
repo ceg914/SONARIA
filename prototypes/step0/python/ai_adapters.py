@@ -5,8 +5,10 @@
   또는 Structured Outputs(text.format json_schema) → output[].content[] type="output_text"의 text
 - Anthropic Messages API: content[] type="tool_use"(id, name, input 객체), stop_reason="tool_use"
   또는 structured outputs(output_config.format) → content[] type="text"의 text, 거부 시 stop_reason="refusal"
-- Gemini generateContent: candidates[0].content.parts[] functionCall{name,args} 또는 JSON 모드 text
-OpenAI·Gemini 형식은 공식 페이지를 이 환경에서 직접 열지 못해 검색 요약 기반이다(실호출 시 재확인 필요).
+- Gemini Interactions API(기본, 2026-12 문서): steps[] 중 type="function_call"(id, name, arguments 객체),
+  status="requires_action", 텍스트는 type="model_output"의 content[] type="text", 사용량 usage.total_input_tokens 등
+- Gemini generateContent(문서상 레거시): candidates[0].content.parts[] functionCall{name,args} 또는 JSON 모드 text
+STEP 0.5(2026-12-01)에 세 공급자 공식 문서를 직접 받아 대조했다(docs/STEP_0_5_REPORT.md 참고).
 """
 from __future__ import annotations
 
@@ -103,7 +105,42 @@ def from_anthropic(resp: dict) -> Normalized:
                       {"input_tokens": u.get("input_tokens"), "output_tokens": u.get("output_tokens")})
 
 
+def from_gemini_interactions(resp: dict) -> Normalized:
+    """Gemini Interactions API(v1beta/interactions) 응답."""
+    steps = resp.get("steps")
+    if not isinstance(steps, list):
+        raise ProviderFormatError("gemini interactions: steps 배열 없음")
+    calls, texts = [], []
+    for st in steps:
+        t = st.get("type")
+        if t == "function_call":
+            if st.get("name") != TOOL_NAME:
+                raise ProviderFormatError(f"gemini: 허용하지 않은 함수 {st.get('name')!r}")
+            args = st.get("arguments")
+            if isinstance(args, str):
+                args = _loads(args)
+            if not isinstance(args, dict):
+                raise ProviderFormatError("gemini: function_call.arguments가 객체가 아닙니다")
+            calls.append(args)
+        elif t == "model_output":
+            for c in st.get("content", []):
+                if c.get("type") == "text":
+                    texts.append(c.get("text", ""))
+    status = resp.get("status")
+    refusal = "모델이 요청을 완료하지 못함" if status in ("failed", "cancelled", "incomplete") else None
+    sug = _single(calls, "gemini")
+    text = "".join(texts)
+    if sug is None and refusal is None and text.strip().startswith("{"):
+        sug = _loads(text)
+        text = ""
+    u = resp.get("usage") or {}
+    return Normalized("gemini", sug, text, refusal, status,
+                      {"input_tokens": u.get("total_input_tokens"), "output_tokens": u.get("total_output_tokens")})
+
+
 def from_gemini(resp: dict) -> Normalized:
+    if "steps" in resp or resp.get("object") == "interaction":
+        return from_gemini_interactions(resp)
     cands = resp.get("candidates")
     if not isinstance(cands, list) or not cands:
         raise ProviderFormatError("gemini: candidates 없음")

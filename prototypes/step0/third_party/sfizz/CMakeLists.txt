@@ -29,3 +29,27 @@ set_target_properties(sonaria_backend_sfizz PROPERTIES CXX_STANDARD 17 CXX_STAND
 if(MSVC)
   target_compile_options(sonaria_backend_sfizz PRIVATE /utf-8 /Zc:__cplusplus)
 endif()
+
+# sfizz 1.2.3 SfizzConfig.cmake는 MSVC에서 정적 C 런타임(/MT)을 강제한다. SONARIA와 vcpkg x64-windows 라이브러리는
+# 동적 런타임(/MD)을 쓰므로 링크 시 RuntimeLibrary 불일치(LNK2038)가 난다(Windows CI에서 확인).
+# sfizz 디렉터리 아래 모든 대상의 런타임만 동적으로 덮어쓴다(sfizz 소스는 고치지 않음).
+function(sonaria_collect_targets dir out)
+  get_property(tg DIRECTORY "${dir}" PROPERTY BUILDSYSTEM_TARGETS)
+  get_property(subs DIRECTORY "${dir}" PROPERTY SUBDIRECTORIES)
+  foreach(s IN LISTS subs)
+    sonaria_collect_targets("${s}" st)
+    list(APPEND tg ${st})
+  endforeach()
+  set(${out} ${tg} PARENT_SCOPE)
+endfunction()
+if(MSVC)
+  sonaria_collect_targets("${SONARIA_SFIZZ_SOURCE_DIR}" sfizz_targets)
+  foreach(tg IN LISTS sfizz_targets)
+    get_target_property(tp ${tg} TYPE)
+    if(NOT tp STREQUAL "INTERFACE_LIBRARY")
+      set_property(TARGET ${tg} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+    endif()
+  endforeach()
+  list(LENGTH sfizz_targets n)
+  message(STATUS "SONARIA: sfizz 대상 ${n}개의 MSVC 런타임을 /MD로 맞춤")
+endif()

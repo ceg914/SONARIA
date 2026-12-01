@@ -1,0 +1,1114 @@
+{
+ "liquidsfz_opcodes_md_version": "OPCODES.md(0.4.1 기준 표기, 소스 0.4.2)",
+ "sfizz_source": "case hash() 분기 추출(1.2.3)",
+ "counts": {
+  "liquidsfz": 215,
+  "sfizz": 322,
+  "both": 64
+ },
+ "only_liquidsfz": [
+  "amp_velcurve_",
+  "amp_veltrack_oncc",
+  "ampeg_attack",
+  "ampeg_attack_curvecc",
+  "ampeg_attack_oncc",
+  "ampeg_attackcc",
+  "ampeg_decay",
+  "ampeg_decay_curvecc",
+  "ampeg_decay_oncc",
+  "ampeg_decaycc",
+  "ampeg_delay",
+  "ampeg_delay_curvecc",
+  "ampeg_delay_oncc",
+  "ampeg_delaycc",
+  "ampeg_hold",
+  "ampeg_hold_curvecc",
+  "ampeg_hold_oncc",
+  "ampeg_holdcc",
+  "ampeg_release",
+  "ampeg_release_curvecc",
+  "ampeg_release_oncc",
+  "ampeg_releasecc",
+  "ampeg_sustain",
+  "ampeg_sustain_curvecc",
+  "ampeg_sustain_oncc",
+  "ampeg_sustaincc",
+  "ampeg_vel2attack",
+  "ampeg_vel2decay",
+  "ampeg_vel2delay",
+  "ampeg_vel2hold",
+  "ampeg_vel2release",
+  "ampeg_vel2sustain",
+  "amplfo_delay",
+  "amplfo_depth",
+  "amplfo_depthcc",
+  "amplfo_fade",
+  "amplfo_freq",
+  "amplfo_freqcc",
+  "amplitude_cc",
+  "amplitude_curvecc",
+  "amplitude_oncc",
+  "cutoff",
+  "cutoff2",
+  "cutoff2_cc",
+  "cutoff2_curvecc",
+  "cutoff2_oncc",
+  "cutoff_cc",
+  "cutoff_curvecc",
+  "cutoff_oncc",
+  "delay_cc",
+  "delay_curvecc",
+  "delay_oncc",
+  "eq",
+  "fil2_keycenter",
+  "fil2_keytrack",
+  "fil2_type",
+  "fil2_veltrack",
+  "fil_keycenter",
+  "fil_keytrack",
+  "fil_type",
+  "fil_veltrack",
+  "fileg_attack",
+  "fileg_attack_curvecc",
+  "fileg_attack_oncc",
+  "fileg_attackcc",
+  "fileg_decay",
+  "fileg_decay_curvecc",
+  "fileg_decay_oncc",
+  "fileg_decaycc",
+  "fileg_delay",
+  "fileg_delay_curvecc",
+  "fileg_delay_oncc",
+  "fileg_delaycc",
+  "fileg_depth_curvecc",
+  "fileg_depth_oncc",
+  "fileg_depthcc",
+  "fileg_hold",
+  "fileg_hold_curvecc",
+  "fileg_hold_oncc",
+  "fileg_holdcc",
+  "fileg_release",
+  "fileg_release_curvecc",
+  "fileg_release_oncc",
+  "fileg_releasecc",
+  "fileg_sustain",
+  "fileg_sustain_curvecc",
+  "fileg_sustain_oncc",
+  "fileg_sustaincc",
+  "fileg_vel2attack",
+  "fileg_vel2decay",
+  "fileg_vel2delay",
+  "fileg_vel2depth",
+  "fileg_vel2hold",
+  "fileg_vel2release",
+  "fileg_vel2sustain",
+  "fillfo_delay",
+  "fillfo_depth",
+  "fillfo_depthcc",
+  "fillfo_fade",
+  "fillfo_freq",
+  "fillfo_freqcc",
+  "gain_cc",
+  "gain_oncc",
+  "hicc",
+  "label_cc",
+  "label_key",
+  "lfo",
+  "locc",
+  "loopend",
+  "loopmode",
+  "loopstart",
+  "offby",
+  "offset_cc",
+  "offset_oncc",
+  "on_hicc",
+  "on_locc",
+  "pan_cc",
+  "pan_curvecc",
+  "pan_oncc",
+  "phase",
+  "pitch_curvecc",
+  "pitch_oncc",
+  "pitchlfo_delay",
+  "pitchlfo_depth",
+  "pitchlfo_depthcc",
+  "pitchlfo_fade",
+  "pitchlfo_freq",
+  "pitchlfo_freqcc",
+  "resonance",
+  "resonance2",
+  "resonance2_cc",
+  "resonance2_curvecc",
+  "resonance2_oncc",
+  "resonance_cc",
+  "resonance_curvecc",
+  "resonance_oncc",
+  "set_cc",
+  "set_hdcc",
+  "set_realcc",
+  "tune",
+  "tune_cc",
+  "tune_curvecc",
+  "tune_oncc",
+  "volume_curvecc",
+  "volume_oncc",
+  "width_curvecc",
+  "width_oncc",
+  "xfin_hicc",
+  "xfin_locc",
+  "xfout_hicc",
+  "xfout_locc"
+ ],
+ "only_sfizz_count": 258,
+ "feature_table": {
+  "velocity_layers": {
+   "lovel": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "hivel": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "keyswitch": {
+   "sw_last": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "sw_lokey": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "sw_hikey": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "sw_default": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "sw_label": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "sw_down": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "sw_up": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "sw_previous": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  },
+  "round_robin": {
+   "seq_length": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "seq_position": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "lorand": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "hirand": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "velocity_crossfade": {
+   "xfin_lovel": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "xfin_hivel": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "xfout_lovel": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "xfout_hivel": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "xf_velcurve": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "cc_crossfade": {
+   "xfin_loccN": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "xfin_hiccN": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "xfout_loccN": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "xfout_hiccN": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  },
+  "cc_volume": {
+   "amplitude_onccN": {
+    "sfizz": false,
+    "liquidsfz": false
+   },
+   "volume_onccN": {
+    "sfizz": false,
+    "liquidsfz": false
+   },
+   "gain_onccN": {
+    "sfizz": false,
+    "liquidsfz": false
+   }
+  },
+  "pitch_bend": {
+   "bend_up": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "bend_down": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "bend_step": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  },
+  "adsr": {
+   "ampeg_attack": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "ampeg_decay": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "ampeg_sustain": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "ampeg_release": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "ampeg_hold": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "ampeg_delay": {
+    "sfizz": false,
+    "liquidsfz": true
+   }
+  },
+  "velocity_response": {
+   "amp_veltrack": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "amp_velcurve_N": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "ampeg_vel2attack": {
+    "sfizz": false,
+    "liquidsfz": true
+   }
+  },
+  "loop": {
+   "loop_mode": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "loop_start": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "loop_end": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "loop_crossfade": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "loopmode": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "loopstart": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "loopend": {
+    "sfizz": false,
+    "liquidsfz": true
+   }
+  },
+  "release_trigger": {
+   "trigger": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "rt_decay": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "legato": {
+   "trigger": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "choke_polyphony": {
+   "group": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "off_by": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "off_mode": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "polyphony": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "note_polyphony": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  },
+  "filter": {
+   "fil_type": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "cutoff": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "resonance": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "fil_veltrack": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "fileg_attack": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "fileg_depth": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "vibrato_lfo_v1": {
+   "pitchlfo_freq": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "pitchlfo_depth": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "amplfo_freq": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "amplfo_depth": {
+    "sfizz": false,
+    "liquidsfz": true
+   }
+  },
+  "lfo_v2": {
+   "lfoN_freq": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "lfoN_pitch": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "lfoN_amplitude": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  },
+  "eg_v2": {
+   "egN_timeN": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "egN_levelN": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "egN_amplitude": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  },
+  "tuning": {
+   "tune": {
+    "sfizz": false,
+    "liquidsfz": true
+   },
+   "transpose": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "pitch_keycenter": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "pitch_keytrack": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "pitch_veltrack": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "pitch_random": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "sample_start": {
+   "offset": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "offset_random": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "delay": {
+    "sfizz": true,
+    "liquidsfz": true
+   }
+  },
+  "sustain_pedal": {
+   "sustain_cc": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "sustain_sw": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "sustain_lo": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  },
+  "labels": {
+   "sw_label": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "label_ccN": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "label_keyN": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "group_label": {
+    "sfizz": false,
+    "liquidsfz": false
+   },
+   "master_label": {
+    "sfizz": false,
+    "liquidsfz": false
+   },
+   "region_label": {
+    "sfizz": false,
+    "liquidsfz": false
+   }
+  },
+  "control_header": {
+   "default_path": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "note_offset": {
+    "sfizz": true,
+    "liquidsfz": false
+   },
+   "octave_offset": {
+    "sfizz": true,
+    "liquidsfz": true
+   },
+   "set_ccN": {
+    "sfizz": true,
+    "liquidsfz": false
+   }
+  }
+ },
+ "liquidsfz": [
+  "amp_random",
+  "amp_velcurve_",
+  "amp_veltrack",
+  "amp_veltrack_oncc",
+  "ampeg_attack",
+  "ampeg_attack_curvecc",
+  "ampeg_attack_oncc",
+  "ampeg_attackcc",
+  "ampeg_decay",
+  "ampeg_decay_curvecc",
+  "ampeg_decay_oncc",
+  "ampeg_decaycc",
+  "ampeg_delay",
+  "ampeg_delay_curvecc",
+  "ampeg_delay_oncc",
+  "ampeg_delaycc",
+  "ampeg_hold",
+  "ampeg_hold_curvecc",
+  "ampeg_hold_oncc",
+  "ampeg_holdcc",
+  "ampeg_release",
+  "ampeg_release_curvecc",
+  "ampeg_release_oncc",
+  "ampeg_releasecc",
+  "ampeg_sustain",
+  "ampeg_sustain_curvecc",
+  "ampeg_sustain_oncc",
+  "ampeg_sustaincc",
+  "ampeg_vel2attack",
+  "ampeg_vel2decay",
+  "ampeg_vel2delay",
+  "ampeg_vel2hold",
+  "ampeg_vel2release",
+  "ampeg_vel2sustain",
+  "amplfo_delay",
+  "amplfo_depth",
+  "amplfo_depthcc",
+  "amplfo_fade",
+  "amplfo_freq",
+  "amplfo_freqcc",
+  "amplitude",
+  "amplitude_cc",
+  "amplitude_curvecc",
+  "amplitude_oncc",
+  "bend_down",
+  "bend_up",
+  "cutoff",
+  "cutoff2",
+  "cutoff2_cc",
+  "cutoff2_curvecc",
+  "cutoff2_oncc",
+  "cutoff_cc",
+  "cutoff_curvecc",
+  "cutoff_oncc",
+  "default_path",
+  "delay",
+  "delay_cc",
+  "delay_curvecc",
+  "delay_oncc",
+  "delay_random",
+  "end",
+  "eq",
+  "fil2_keycenter",
+  "fil2_keytrack",
+  "fil2_type",
+  "fil2_veltrack",
+  "fil_keycenter",
+  "fil_keytrack",
+  "fil_type",
+  "fil_veltrack",
+  "fileg_attack",
+  "fileg_attack_curvecc",
+  "fileg_attack_oncc",
+  "fileg_attackcc",
+  "fileg_decay",
+  "fileg_decay_curvecc",
+  "fileg_decay_oncc",
+  "fileg_decaycc",
+  "fileg_delay",
+  "fileg_delay_curvecc",
+  "fileg_delay_oncc",
+  "fileg_delaycc",
+  "fileg_depth",
+  "fileg_depth_curvecc",
+  "fileg_depth_oncc",
+  "fileg_depthcc",
+  "fileg_hold",
+  "fileg_hold_curvecc",
+  "fileg_hold_oncc",
+  "fileg_holdcc",
+  "fileg_release",
+  "fileg_release_curvecc",
+  "fileg_release_oncc",
+  "fileg_releasecc",
+  "fileg_sustain",
+  "fileg_sustain_curvecc",
+  "fileg_sustain_oncc",
+  "fileg_sustaincc",
+  "fileg_vel2attack",
+  "fileg_vel2decay",
+  "fileg_vel2delay",
+  "fileg_vel2depth",
+  "fileg_vel2hold",
+  "fileg_vel2release",
+  "fileg_vel2sustain",
+  "fillfo_delay",
+  "fillfo_depth",
+  "fillfo_depthcc",
+  "fillfo_fade",
+  "fillfo_freq",
+  "fillfo_freqcc",
+  "gain_cc",
+  "gain_oncc",
+  "global_volume",
+  "group",
+  "group_volume",
+  "hicc",
+  "hikey",
+  "hirand",
+  "hivel",
+  "key",
+  "label_cc",
+  "label_key",
+  "lfo",
+  "locc",
+  "lokey",
+  "loop_count",
+  "loop_end",
+  "loop_mode",
+  "loop_start",
+  "loopend",
+  "loopmode",
+  "loopstart",
+  "lorand",
+  "lovel",
+  "master_volume",
+  "octave_offset",
+  "off_by",
+  "off_mode",
+  "off_time",
+  "offby",
+  "offset",
+  "offset_cc",
+  "offset_oncc",
+  "offset_random",
+  "on_hicc",
+  "on_locc",
+  "pan",
+  "pan_cc",
+  "pan_curvecc",
+  "pan_oncc",
+  "phase",
+  "pitch",
+  "pitch_curvecc",
+  "pitch_keycenter",
+  "pitch_keytrack",
+  "pitch_oncc",
+  "pitch_random",
+  "pitch_veltrack",
+  "pitchlfo_delay",
+  "pitchlfo_depth",
+  "pitchlfo_depthcc",
+  "pitchlfo_fade",
+  "pitchlfo_freq",
+  "pitchlfo_freqcc",
+  "resonance",
+  "resonance2",
+  "resonance2_cc",
+  "resonance2_curvecc",
+  "resonance2_oncc",
+  "resonance_cc",
+  "resonance_curvecc",
+  "resonance_oncc",
+  "rt_decay",
+  "sample",
+  "seq_length",
+  "seq_position",
+  "set_cc",
+  "set_hdcc",
+  "set_realcc",
+  "sustain_cc",
+  "sw_default",
+  "sw_hikey",
+  "sw_hilast",
+  "sw_label",
+  "sw_last",
+  "sw_lokey",
+  "sw_lolast",
+  "transpose",
+  "trigger",
+  "tune",
+  "tune_cc",
+  "tune_curvecc",
+  "tune_oncc",
+  "volume",
+  "volume_curvecc",
+  "volume_oncc",
+  "width",
+  "width_curvecc",
+  "width_oncc",
+  "xf_cccurve",
+  "xf_keycurve",
+  "xf_velcurve",
+  "xfin_hicc",
+  "xfin_hikey",
+  "xfin_hivel",
+  "xfin_locc",
+  "xfin_lokey",
+  "xfin_lovel",
+  "xfout_hicc",
+  "xfout_hikey",
+  "xfout_hivel",
+  "xfout_locc",
+  "xfout_lokey",
+  "xfout_lovel"
+ ],
+ "sfizz": [
+  "amp_keycenter",
+  "amp_keytrack",
+  "amp_random",
+  "amp_velcurve_N",
+  "amp_veltrack",
+  "amp_veltrack_curveccN",
+  "amp_veltrack_onccN",
+  "ampeg_depth",
+  "ampeg_veltodepth",
+  "amplitude",
+  "apan_depth",
+  "apan_dry",
+  "apan_freq",
+  "apan_phase",
+  "apan_waveform",
+  "apan_wet",
+  "apf_1p",
+  "attack",
+  "baseNdata",
+  "bend_down",
+  "bend_smooth",
+  "bend_step",
+  "bend_up",
+  "bitred",
+  "bpf_1p",
+  "bpf_2p",
+  "bpf_2p_sv",
+  "bpk_2p",
+  "brf_1p",
+  "brf_2p",
+  "brf_2p_sv",
+  "bus",
+  "comp_attack",
+  "comp_gain",
+  "comp_ratio",
+  "comp_release",
+  "comp_stlink",
+  "comp_threshold",
+  "control",
+  "count",
+  "current",
+  "curve",
+  "cutoffN",
+  "cutoffN_chanaft",
+  "cutoffN_polyaft",
+  "data",
+  "decay",
+  "decim",
+  "default_path",
+  "delay",
+  "delay_onccN",
+  "delay_random",
+  "direction",
+  "directtomain",
+  "disto_depth",
+  "disto_dry",
+  "disto_stages",
+  "disto_tone",
+  "disto_wet",
+  "effect",
+  "effectN",
+  "egN_ampeg",
+  "egN_amplitude",
+  "egN_cutoffN",
+  "egN_dynamic",
+  "egN_eqNbw",
+  "egN_eqNfreq",
+  "egN_eqNgain",
+  "egN_filNgain",
+  "egN_freq_lfoN",
+  "egN_levelN",
+  "egN_levelN_onccN",
+  "egN_pan",
+  "egN_pitch",
+  "egN_position",
+  "egN_resonanceN",
+  "egN_shapeN",
+  "egN_sustain",
+  "egN_timeN",
+  "egN_timeN_onccN",
+  "egN_volume",
+  "egN_width",
+  "end",
+  "end_onccN",
+  "envelope_and_age",
+  "eqN_bw",
+  "eqN_freq",
+  "eqN_gain",
+  "eqN_type",
+  "eqN_veltofreq",
+  "eqN_veltogain",
+  "eq_bw",
+  "eq_freq",
+  "eq_gain",
+  "eq_type",
+  "fast",
+  "filN_gain",
+  "filN_keycenter",
+  "filN_keytrack",
+  "filN_random",
+  "filN_type",
+  "filN_veltrack",
+  "filN_veltrack_curveccN",
+  "filN_veltrack_onccN",
+  "fileg_depth",
+  "fileg_veltodepth",
+  "filter_cutoff",
+  "filter_resonance",
+  "filter_type",
+  "first",
+  "fxNtomain",
+  "fxNtomix",
+  "gain",
+  "gate_attack",
+  "gate_hold",
+  "gate_release",
+  "gate_stlink",
+  "gate_threshold",
+  "global",
+  "global_amplitude",
+  "global_volume",
+  "group",
+  "group_amplitude",
+  "group_volume",
+  "hibend",
+  "hibpm",
+  "hiccN",
+  "hichan",
+  "hichanaft",
+  "hihdccN",
+  "hikey",
+  "hint_ram_based",
+  "hint_stealing",
+  "hint_sustain_cancels_release",
+  "hipolyaft",
+  "hiprog",
+  "hirand",
+  "hitimer",
+  "hivel",
+  "hpf_1p",
+  "hpf_2p",
+  "hpf_2p_sv",
+  "hpf_4p",
+  "hpf_6p",
+  "hsh",
+  "hshelf",
+  "image",
+  "image_controls",
+  "key",
+  "label_ccN",
+  "label_keyN",
+  "legato",
+  "lfoN_amplitude",
+  "lfoN_beats",
+  "lfoN_count",
+  "lfoN_cutoffN",
+  "lfoN_delay",
+  "lfoN_delay_onccN",
+  "lfoN_eqNbw",
+  "lfoN_eqNfreq",
+  "lfoN_eqNgain",
+  "lfoN_fade",
+  "lfoN_fade_onccN",
+  "lfoN_filNgain",
+  "lfoN_freq",
+  "lfoN_offsetN",
+  "lfoN_pan",
+  "lfoN_phase",
+  "lfoN_pitch",
+  "lfoN_position",
+  "lfoN_ratioN",
+  "lfoN_resonanceN",
+  "lfoN_scaleN",
+  "lfoN_stepN",
+  "lfoN_steps",
+  "lfoN_volume",
+  "lfoN_waveN",
+  "lfoN_width",
+  "lobend",
+  "lobpm",
+  "loccN",
+  "lochan",
+  "lochanaft",
+  "lohdccN",
+  "lokey",
+  "loop_continuous",
+  "loop_count",
+  "loop_crossfade",
+  "loop_end",
+  "loop_end_onccN",
+  "loop_mode",
+  "loop_start",
+  "loop_start_onccN",
+  "loop_sustain",
+  "lopolyaft",
+  "loprog",
+  "lorand",
+  "lotimer",
+  "lovel",
+  "lpf_1p",
+  "lpf_2p",
+  "lpf_2p_sv",
+  "lpf_4p",
+  "lpf_6p",
+  "lsh",
+  "lshelf",
+  "mask",
+  "master",
+  "master_amplitude",
+  "master_volume",
+  "name",
+  "no_loop",
+  "normal",
+  "note_offset",
+  "note_polyphony",
+  "note_selfmask",
+  "octave_offset",
+  "off",
+  "off_by",
+  "off_mode",
+  "off_time",
+  "offset",
+  "offset_onccN",
+  "offset_random",
+  "oldest",
+  "on",
+  "one_shot",
+  "oscillator",
+  "oscillator_detune",
+  "oscillator_mod_depth",
+  "oscillator_mode",
+  "oscillator_multi",
+  "oscillator_phase",
+  "oscillator_quality",
+  "output",
+  "pan",
+  "path",
+  "peak",
+  "peq",
+  "pink",
+  "pitch",
+  "pitch_keycenter",
+  "pitch_keytrack",
+  "pitch_random",
+  "pitch_veltrack",
+  "pitch_veltrack_curveccN",
+  "pitch_veltrack_onccN",
+  "pitcheg_depth",
+  "pitcheg_veltodepth",
+  "pkf_2p",
+  "polyphony",
+  "position",
+  "power",
+  "previous",
+  "rectify",
+  "rectify_mode",
+  "region",
+  "release",
+  "release_key",
+  "resonanceN",
+  "reverb_damp",
+  "reverb_dry",
+  "reverb_input",
+  "reverb_predelay",
+  "reverb_size",
+  "reverb_tone",
+  "reverb_type",
+  "reverb_wet",
+  "rt_dead",
+  "rt_decay",
+  "sample",
+  "sample_quality",
+  "seq_length",
+  "seq_position",
+  "set_ccN",
+  "set_hdccN",
+  "sostenuto_cc",
+  "sostenuto_lo",
+  "sostenuto_sw",
+  "start",
+  "start_hiccN",
+  "start_hihdccN",
+  "start_loccN",
+  "start_lohdccN",
+  "strings_number",
+  "strings_wet",
+  "sustain",
+  "sustain_cc",
+  "sustain_lo",
+  "sustain_sw",
+  "sw_default",
+  "sw_down",
+  "sw_hikey",
+  "sw_hilast",
+  "sw_label",
+  "sw_last",
+  "sw_lokey",
+  "sw_lolast",
+  "sw_previous",
+  "sw_up",
+  "sw_vel",
+  "time",
+  "transpose",
+  "trigger",
+  "tuning",
+  "volume",
+  "width",
+  "xf_cccurve",
+  "xf_keycurve",
+  "xf_velcurve",
+  "xfin_hiccN",
+  "xfin_hikey",
+  "xfin_hivel",
+  "xfin_loccN",
+  "xfin_lokey",
+  "xfin_lovel",
+  "xfout_hiccN",
+  "xfout_hikey",
+  "xfout_hivel",
+  "xfout_loccN",
+  "xfout_lokey",
+  "xfout_lovel"
+ ]
+}

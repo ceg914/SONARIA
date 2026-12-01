@@ -1,0 +1,27 @@
+{
+  "_fixture_note": "STEP 0 fixture. 실제 공급자 응답이 아니라 공식 문서(조사일 2026-11-27)에 맞춰 손으로 만든 형식 시험용 데이터 / strict 모드(선택 필드 null)",
+  "id": "resp_fixture_001",
+  "object": "response",
+  "status": "completed",
+  "model": "fixture-openai-model",
+  "output": [
+    {
+      "type": "reasoning",
+      "id": "rs_fixture",
+      "summary": []
+    },
+    {
+      "type": "function_call",
+      "id": "fc_fixture_001",
+      "call_id": "call_fixture_001",
+      "name": "submit_suggestion",
+      "arguments": "{\"schema_version\": 1, \"base_revision\": \"fixture-r1\", \"mode\": \"performer\", \"scope\": {\"track_ids\": [\"harp-01\"], \"start_tick\": 0, \"end_tick\": 3840}, \"operations\": [{\"type\": \"update_performance\", \"note_id\": \"n-01\", \"velocity\": 72, \"timing_offset_ms\": 8, \"duration_scale\": 1.05, \"articulation\": null}, {\"type\": \"update_performance\", \"note_id\": \"n-03\", \"velocity\": 88, \"timing_offset_ms\": null, \"duration_scale\": null, \"articulation\": null}], \"reason\": \"하프의 강약을 조절합니다.\", \"warnings\": []}",
+      "status": "completed"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1834,
+    "output_tokens": 212,
+    "total_tokens": 2046
+  }
+}

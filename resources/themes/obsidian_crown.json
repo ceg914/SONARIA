@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "obsidian_crown",
   "name": "Obsidian Crown",
   "description": "흑요석 바탕에 금빛 강조",
@@ -15,7 +15,11 @@
     "warning": "#D6A66C",
     "error": "#CC727B",
     "info": "#8DA9CC",
-    "ai_suggestion": "#B29AD6"
+    "ai_suggestion": "#B29AD6",
+    "selection_bg": "#433D31",
+    "selection_border": "#D0B47A",
+    "focus_ring": "#E7E5E0",
+    "interactive_border": "#6F6E6D"
   },
   "track_colors": {
     "keys": "#CDC7BA",
@@ -56,5 +60,6 @@
       100,
       180
     ]
-  }
+  },
+  "interaction_note": "selection_bg/selection_border/focus_ring/interactive_border는 STEP 0.5에서 추가. 기존 색은 바꾸지 않음. border_selection은 장식용 경계로만 쓴다"
 }

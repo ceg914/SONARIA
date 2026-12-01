@@ -1,0 +1,11 @@
+{
+  "_fixture_note": "STEP 0.5 fixture. 2026-12-01 Gemini Interactions API 문서(create-interaction 참조)의 응답 예시 구조를 따른 형식 시험용 데이터",
+  "id": "v1_fixture_failed",
+  "object": "interaction",
+  "status": "failed",
+  "steps": [],
+  "usage": {
+    "total_input_tokens": 90,
+    "total_output_tokens": 0
+  }
+}

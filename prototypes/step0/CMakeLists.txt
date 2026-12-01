@@ -135,6 +135,10 @@ if(SONARIA_BUILD_TESTS)
   endif()
   set_target_properties(test_tempo_map test_engine_core PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
 
+  add_executable(sonaria_bench native/tests/sonaria_bench.cpp)
+  target_link_libraries(sonaria_bench PRIVATE sonaria_engine)
+  set_target_properties(sonaria_bench PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+
   # 오디오 콜백 경로의 동적 할당 계측(malloc 가로채기, glibc 전용)
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     add_executable(rt_alloc_probe native/tests/rt_alloc_probe.cpp)

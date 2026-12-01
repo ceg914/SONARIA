@@ -90,8 +90,106 @@ MODE_PERMISSIONS: dict[str, set[str]] = {
 
 
 def suggestion_json_schema() -> dict:
-    """공급자의 구조화 출력/도구 입력 스키마로 넘길 JSON Schema."""
+    """공통 JSON Schema(Pydantic 생성 원본). 공급자에 넘길 때는 strict_schema(provider)를 쓴다."""
     return Suggestion.model_json_schema()
+
+
+# 공급자 문서(2026-12-01 확인)에 맞춘 strict 스키마 변환. 로컬 검증(validate)은 변환과 무관하게 원본 규칙을 그대로 적용한다.
+_DROP_COMMON = {"default", "title", "discriminator"}
+_DROP = {
+    # OpenAI Structured Outputs/strict: 모든 필드 required, 선택 필드는 null 허용 타입으로, additionalProperties false 필수,
+    # oneOf 대신 anyOf, 문자열은 pattern/format만 지원(minLength/maxLength 미지원)
+    "openai": _DROP_COMMON | {"minLength", "maxLength"},
+    # Gemini: minLength/maxLength/minProperties/maxProperties는 무시된다고 명시, exclusiveMinimum/Maximum은 목록에 없음
+    "gemini": _DROP_COMMON | {"minLength", "maxLength", "exclusiveMinimum", "exclusiveMaximum"},
+    # Anthropic(structured outputs·strict tool use 공통 제한): oneOf·not·재귀 불가, 숫자 제약(minimum/maximum/multipleOf),
+    # 문자열 길이, minItems 0/1 밖의 배열 제약 미지원, additionalProperties는 false만. 선택 필드는 required에서 빼서 표현
+    "anthropic": _DROP_COMMON | {"minLength", "maxLength", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum",
+                                 "multipleOf", "maxItems", "minItems"},
+}
+
+
+def strict_schema(provider: str) -> dict:
+    import copy as _copy
+
+    src = _copy.deepcopy(Suggestion.model_json_schema())
+    drop = _DROP[provider]
+
+    def conv(node):
+        if isinstance(node, list):
+            return [conv(n) for n in node]
+        if not isinstance(node, dict):
+            return node
+        node = {k: conv(v) for k, v in node.items() if k not in drop}
+        if "oneOf" in node:
+            node["anyOf"] = node.pop("oneOf")
+        if provider == "gemini":
+            for k, lo in (("exclusiveMinimum", "minimum"), ("exclusiveMaximum", "maximum")):
+                pass  # 이미 제거됨(로컬 검증이 gt/lt를 강제)
+        if node.get("type") == "object" and "properties" in node:
+            req = set(node.get("required", []))
+            props = {}
+            for name, sch in node["properties"].items():
+                if name not in req and provider == "openai":
+                    # 선택 필드 → null 허용으로 바꾸고 required에 넣는다(OpenAI 문서 권장 방식)
+                    if "anyOf" in sch and not any(x.get("type") == "null" for x in sch["anyOf"]):
+                        sch = {**sch, "anyOf": sch["anyOf"] + [{"type": "null"}]}
+                    elif "type" in sch and sch["type"] != "null" and "anyOf" not in sch:
+                        sch = {**sch, "type": [sch["type"], "null"]} if isinstance(sch["type"], str) else sch
+                props[name] = sch
+            node["properties"] = props
+            if provider == "openai":
+                node["required"] = list(props)
+            node["additionalProperties"] = False
+        return node
+
+    return conv(src)
+
+
+def check_strict_rules(schema: dict, provider: str) -> list[str]:
+    """문서 규칙 위반 목록(빈 목록이면 통과)."""
+    errs = []
+
+    def walk(n, path="$"):
+        if isinstance(n, list):
+            for i, x in enumerate(n):
+                walk(x, f"{path}[{i}]")
+            return
+        if not isinstance(n, dict):
+            return
+        if "oneOf" in n:
+            errs.append(f"{path}: oneOf 사용")
+        if n.get("type") == "object" and "properties" in n:
+            if n.get("additionalProperties") is not False:
+                errs.append(f"{path}: additionalProperties false 아님")
+            if provider == "openai" and set(n.get("required", [])) != set(n["properties"]):
+                errs.append(f"{path}: 모든 필드가 required가 아님")
+        for k in _DROP[provider]:
+            if k in n and k not in ("title",):
+                errs.append(f"{path}: 미지원 키워드 {k}")
+        for k, v in n.items():
+            walk(v, f"{path}.{k}")
+
+    walk(schema)
+    if provider == "anthropic":
+        optional = []
+
+        def count(n):
+            if isinstance(n, dict):
+                if n.get("type") == "object" and "properties" in n:
+                    optional.extend(k for k in n["properties"] if k not in n.get("required", []))
+                for v in n.values():
+                    count(v)
+            elif isinstance(n, list):
+                for v in n:
+                    count(v)
+
+        count(schema)
+        if len(optional) > 24:
+            errs.append(f"$: 선택 파라미터 {len(optional)}개 > 24(Anthropic strict 복잡도 한도)")
+    if schema.get("type") != "object" or "anyOf" in schema:
+        errs.append("$: 최상위는 object여야 하며 anyOf일 수 없음")
+    return errs
 
 
 class Rejected(Exception):
