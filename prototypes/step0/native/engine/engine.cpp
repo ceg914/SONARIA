@@ -795,6 +795,7 @@ void Engine::drainCommands() noexcept {
         case CmdType::Panic:
             for (Track* t : activeSet_->slots) {
                 if (!t) continue;
+                t->numBlockEvents = 0; // 같은 블록에 먼저 쌓인 이벤트(예: note off)가 패닉 뒤에 적용되지 않게 버린다
                 t->backend->allSoundOff();
                 std::memset(t->keyCount, 0, sizeof(t->keyCount));
                 std::memset(t->laOpen, 0, sizeof(t->laOpen));

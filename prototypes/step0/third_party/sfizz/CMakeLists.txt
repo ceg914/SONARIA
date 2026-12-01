@@ -13,6 +13,11 @@ set(SFIZZ_BENCHMARKS OFF CACHE BOOL "" FORCE)
 set(SFIZZ_DEMOS OFF CACHE BOOL "" FORCE)
 set(SFIZZ_DEVTOOLS OFF CACHE BOOL "" FORCE)
 set(ENABLE_LTO OFF CACHE BOOL "" FORCE)
+# sfizz 1.2.3 SfizzDeps.cmake는 SFIZZ_USE_SYSTEM_CXXOPTS=OFF일 때 sfizz::cxxopts ALIAS를 두 번 만든다.
+# 옛 정책(CMP0107 OLD)에서는 조용히 넘어가지만 vcpkg 툴체인의 add_library 래퍼에서는 오류가 된다(Windows CI에서 확인).
+# 소스를 고치지 않고, sfizz에 들어 있는 cxxopts를 "시스템 cxxopts"로 지정해 ALIAS가 한 번만 생기게 한다.
+set(SFIZZ_USE_SYSTEM_CXXOPTS ON CACHE BOOL "" FORCE)
+set(CXXOPTS_INCLUDE_DIR "${SONARIA_SFIZZ_SOURCE_DIR}/external/cxxopts" CACHE PATH "" FORCE)
 add_subdirectory(${SONARIA_SFIZZ_SOURCE_DIR} ${CMAKE_BINARY_DIR}/sfizz EXCLUDE_FROM_ALL)
 
 # SONARIA 쪽 sfizz 백엔드도 C++17로 빌드한다. 엔진과는 backend.hpp(C++17 호환)로만 연결된다.

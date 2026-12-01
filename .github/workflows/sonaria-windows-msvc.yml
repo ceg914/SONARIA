@@ -93,6 +93,20 @@ jobs:
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
           python tools/windows/list_devices.py 2>&1 | Tee-Object -FilePath devices.log
 
+      - name: liquidsfz clang-cl 빌드 시도(실험적, 실패해도 계속)
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $pb = python -m pybind11 --cmakedir
+          cmake -S prototypes/step0 -B build/win-liquidsfz-clang -G Ninja -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows -Dpybind11_DIR="$pb" -DSONARIA_BUILD_PYTHON=OFF -DSONARIA_BUILD_TESTS=OFF `
+            -DSONARIA_LIQUIDSFZ_SOURCE_DIR="$env:GITHUB_WORKSPACE/ext/liquidsfz" 2>&1 | Tee-Object -FilePath liquidsfz-clang-configure.log
+          cmake --build build/win-liquidsfz-clang --target liquidsfz_static 2>&1 | Tee-Object -FilePath liquidsfz-clang-build.log
+          if ($LASTEXITCODE -ne 0) { "LIQUIDSFZ_CLANG_RESULT=FAIL" | Tee-Object -Append liquidsfz-clang-build.log; exit 1 } else { "LIQUIDSFZ_CLANG_RESULT=PASS" | Tee-Object -Append liquidsfz-clang-build.log }
+
       - name: liquidsfz MSVC 빌드 시도(실험적, 실패해도 계속)
         if: always()
         continue-on-error: true
@@ -104,14 +118,14 @@ jobs:
             -DVCPKG_TARGET_TRIPLET=x64-windows -Dpybind11_DIR="$pb" -DSONARIA_BUILD_PYTHON=OFF -DSONARIA_BUILD_TESTS=OFF `
             -DSONARIA_LIQUIDSFZ_SOURCE_DIR="$env:GITHUB_WORKSPACE/ext/liquidsfz" 2>&1 | Tee-Object -FilePath liquidsfz-configure.log
           cmake --build build/win-liquidsfz --target liquidsfz_static 2>&1 | Tee-Object -FilePath liquidsfz-build.log
-          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if ($LASTEXITCODE -ne 0) { "LIQUIDSFZ_MSVC_RESULT=FAIL" | Tee-Object -Append liquidsfz-build.log; exit 1 } else { "LIQUIDSFZ_MSVC_RESULT=PASS" | Tee-Object -Append liquidsfz-build.log }
 
       - name: 결과 요약
         if: always()
         shell: pwsh
         run: |
           "## SONARIA Windows MSVC" | Out-File -Append $env:GITHUB_STEP_SUMMARY
-          foreach ($f in "ctest.log","pytest.log","devices.log","liquidsfz-build.log") {
+          foreach ($f in "ctest.log","pytest.log","devices.log","liquidsfz-build.log","liquidsfz-clang-build.log") {
             if (Test-Path $f) { "### $f" | Out-File -Append $env:GITHUB_STEP_SUMMARY; '```' | Out-File -Append $env:GITHUB_STEP_SUMMARY; Get-Content $f -Tail 40 | Out-File -Append $env:GITHUB_STEP_SUMMARY; '```' | Out-File -Append $env:GITHUB_STEP_SUMMARY }
           }
 
