@@ -1,0 +1,181 @@
+"""타임라인 영역: 트랙 머리와 클립을 그린다. 클릭으로 트랙·클립을 고르고, 두 번 눌러 피아노 롤로 연다.
+
+클립 이동·크기 조절·분할 같은 편곡 편집은 STEP 4 범위라 여기서는 선택과 표시만 한다.
+"""
+from __future__ import annotations
+
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtWidgets import QScrollArea, QSizePolicy, QWidget
+
+from ...core.strings import tr
+from ...model.document import ProjectDocument
+from ..theme_apply import Palette
+
+HEADER_W = 170
+ROW_H = 40
+RULER_H = 24
+PX_PER_TICK = 0.02  # 1박(960 tick) = 19.2 px
+
+
+class TimelineCanvas(QWidget):
+    track_selected = Signal(str)
+    clip_selected = Signal(str)
+    clip_opened = Signal(str)
+
+    def __init__(self, palette: Palette, parent=None):
+        super().__init__(parent)
+        self.palette_ = palette
+        self.doc: ProjectDocument | None = None
+        self.sel_track: str | None = None
+        self.sel_clip: str | None = None
+        self.setFocusPolicy(Qt.StrongFocus)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setAccessibleName(tr("panel.timeline"))
+
+    def set_document(self, doc: ProjectDocument | None) -> None:
+        self.doc = doc
+        self.sel_track = self.sel_clip = None
+        self.updateGeometry()
+        self.update()
+
+    def set_palette(self, p: Palette) -> None:
+        self.palette_ = p
+        self.update()
+
+    def length_ticks(self) -> int:
+        if not self.doc or not self.doc.clips:
+            return 960 * 4 * 16
+        end = max(c.start_tick + c.length_tick for c in self.doc.clips.values())
+        return max(960 * 4 * 16, end + 960 * 4 * 4)
+
+    def sizeHint(self) -> QSize:
+        n = len(self.doc.track_order) if self.doc else 0
+        return QSize(HEADER_W + int(self.length_ticks() * PX_PER_TICK), RULER_H + max(4, n) * ROW_H + 8)
+
+    def minimumSizeHint(self) -> QSize:
+        return self.sizeHint()
+
+    def _x(self, tick: int) -> int:
+        return HEADER_W + int(tick * PX_PER_TICK)
+
+    def paintEvent(self, _ev):
+        p = QPainter(self)
+        pal = self.palette_
+        p.fillRect(self.rect(), pal.panel)
+        if self.doc is None:
+            return
+        meter = self.doc.meter_map
+        total = self.length_ticks()
+        # 눈금자(마디 번호)
+        p.setPen(QPen(pal.border, 1))
+        p.drawLine(0, RULER_H, self.width(), RULER_H)
+        small = QFont(self.font())
+        small.setPixelSize(11)
+        p.setFont(small)
+        bar, tick = 1, 0
+        while tick <= total:
+            x = self._x(tick)
+            p.setPen(QPen(pal.border, 1))
+            p.drawLine(x, RULER_H, x, self.height())
+            p.setPen(pal.text)
+            if bar % 2 == 1:
+                p.drawText(x + 3, RULER_H - 6, str(bar))
+            bar += 1
+            tick = meter.bar_start_tick(bar)
+        # 트랙
+        for row, tid in enumerate(self.doc.track_order):
+            t = self.doc.tracks[tid]
+            y = RULER_H + row * ROW_H
+            head = QRect(0, y, HEADER_W - 2, ROW_H - 1)
+            sel = tid == self.sel_track
+            p.fillRect(head, pal.selection_bg if sel else pal.background)
+            color = QColor(t.color) if t.color else pal.track.get(t.category, pal.accent)
+            p.fillRect(QRect(0, y, 4, ROW_H - 1), color)
+            if sel:
+                p.setPen(QPen(pal.selection_border, 1))
+                p.drawRect(head.adjusted(0, 0, -1, -1))
+            p.setPen(pal.text)
+            name = t.name + ("  " + tr("label.protected") if t.protected else "")
+            p.drawText(head.adjusted(10, 0, -4, 0), Qt.AlignVCenter | Qt.AlignLeft, name)
+            p.setPen(QPen(pal.border, 1))
+            p.drawLine(HEADER_W, y + ROW_H - 1, self.width(), y + ROW_H - 1)
+            for c in self.doc.clips_in_track(tid):
+                r = QRect(self._x(c.start_tick), y + 3, max(4, int(c.length_tick * PX_PER_TICK)), ROW_H - 7)
+                fill = QColor(color)
+                fill.setAlpha(110 if c.id != self.sel_clip else 170)
+                p.fillRect(r, fill)
+                p.setPen(QPen(pal.selection_border if c.id == self.sel_clip else color, 2 if c.id == self.sel_clip else 1))
+                p.drawRect(r.adjusted(0, 0, -1, -1))
+                p.setPen(pal.text)
+                label = c.name or tr("label.clip")
+                p.drawText(r.adjusted(5, 0, -3, 0), Qt.AlignVCenter | Qt.AlignLeft,
+                           f"{label} · {len(self.doc.notes_by_clip.get(c.id, ()))}")
+        if self.hasFocus():
+            p.setPen(QPen(pal.focus_ring, 2))
+            p.drawRect(self.rect().adjusted(1, 1, -2, -2))
+
+    def _hit(self, pos: QPoint) -> tuple[str | None, str | None]:
+        if self.doc is None or pos.y() < RULER_H:
+            return None, None
+        row = (pos.y() - RULER_H) // ROW_H
+        if row >= len(self.doc.track_order):
+            return None, None
+        tid = self.doc.track_order[row]
+        if pos.x() < HEADER_W:
+            return tid, None
+        tick = (pos.x() - HEADER_W) / PX_PER_TICK
+        for c in self.doc.clips_in_track(tid):
+            if c.start_tick <= tick < c.start_tick + c.length_tick:
+                return tid, c.id
+        return tid, None
+
+    def mousePressEvent(self, ev):
+        tid, cid = self._hit(ev.position().toPoint())
+        if tid:
+            self.sel_track = tid
+            self.track_selected.emit(tid)
+        if cid:
+            self.sel_clip = cid
+            self.clip_selected.emit(cid)
+        self.update()
+
+    def mouseDoubleClickEvent(self, ev):
+        _, cid = self._hit(ev.position().toPoint())
+        if cid:
+            self.clip_opened.emit(cid)
+
+    def keyPressEvent(self, ev):
+        if self.doc and self.doc.track_order and ev.key() in (Qt.Key_Up, Qt.Key_Down):
+            order = self.doc.track_order
+            i = order.index(self.sel_track) if self.sel_track in order else -1
+            i = max(0, min(len(order) - 1, i + (1 if ev.key() == Qt.Key_Down else -1)))
+            self.sel_track = order[i]
+            clips = self.doc.clips_in_track(self.sel_track)
+            self.track_selected.emit(self.sel_track)
+            if clips:
+                self.sel_clip = clips[0].id
+                self.clip_selected.emit(self.sel_clip)
+            self.update()
+        elif ev.key() in (Qt.Key_Return, Qt.Key_Enter) and self.sel_clip:
+            self.clip_opened.emit(self.sel_clip)
+        else:
+            super().keyPressEvent(ev)
+
+    def focusInEvent(self, ev):
+        self.update()
+        super().focusInEvent(ev)
+
+    def focusOutEvent(self, ev):
+        self.update()
+        super().focusOutEvent(ev)
+
+
+class TimelinePanel(QScrollArea):
+    def __init__(self, palette: Palette, parent=None):
+        super().__init__(parent)
+        self.setObjectName("timeline")
+        self.canvas = TimelineCanvas(palette)
+        self.setWidget(self.canvas)
+        self.setWidgetResizable(True)
+        self.setFocusPolicy(Qt.NoFocus)

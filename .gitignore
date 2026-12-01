@@ -51,3 +51,11 @@ venv*/
 .idea/
 .DS_Store
 Thumbs.db
+
+# 받은 글꼴(tools/fetch_fonts.py)
+resources/fonts/*.otf
+resources/fonts/*.woff
+resources/fonts/*.ttf
+resources/fonts/*-LICENSE.txt
+# 개발 모드 사용자 데이터
+.sonaria-dev/

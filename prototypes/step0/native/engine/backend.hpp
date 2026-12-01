@@ -62,6 +62,9 @@ struct BackendConfig {
     int program = 0;
     int polyphony = 256;
     bool offline = false; // sfizz freewheeling, liquidsfz non-live 등
+    // 오프라인(내보내기) 품질. false = 표준: 실시간과 같은 보간 품질(들은 소리와 같은 결과).
+    // true = 고품질: 백엔드의 오프라인 기본 품질(sfizz 10). STEP 1 결정(내보내기 표준/고품질 분리)
+    bool highQualityOffline = false;
 };
 
 std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, double sampleRate, int maxBlock);

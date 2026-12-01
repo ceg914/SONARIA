@@ -1,0 +1,276 @@
+"""피아노 롤 영역: 고른 클립의 음표를 그리고 기본 편집을 명령으로 보낸다.
+
+STEP 1 범위: 선택(클릭, Shift+클릭), 이동(끌기, 화살표), 길이 변경(오른쪽 끝 끌기), 추가(빈 곳 두 번 클릭),
+삭제(Delete). 모든 변경은 편집 명령을 거치므로 실행 취소가 된다.
+퀀타이즈·스윙·벨로시티 레인·고스트 노트 등은 STEP 4 범위다.
+"""
+from __future__ import annotations
+
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtWidgets import QScrollArea, QWidget
+
+from ...core.strings import tr
+from ...model.document import ProjectDocument
+from ..theme_apply import Palette
+
+KEY_W = 52
+KEY_H = 12
+PX_PER_TICK = 0.06
+SNAP = 240  # 16분음표
+EDGE = 6
+NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+BLACK = {1, 3, 6, 8, 10}
+
+
+def pitch_name(p: int) -> str:
+    return f"{NAMES[p % 12]}{p // 12 - 1}"
+
+
+class PianoRollCanvas(QWidget):
+    selection_changed = Signal(list)
+    # (종류, 값): ("move", (ids, dt, dp)), ("resize", (ids, dl)), ("add", (pitch, start, length)), ("delete", ids)
+    edit_requested = Signal(str, object)
+
+    def __init__(self, palette: Palette, parent=None):
+        super().__init__(parent)
+        self.palette_ = palette
+        self.doc: ProjectDocument | None = None
+        self.clip_id: str | None = None
+        self.selected: set[str] = set()
+        self._drag: dict | None = None
+        self.setFocusPolicy(Qt.StrongFocus)
+        self.setMouseTracking(True)
+        self.setAccessibleName(tr("panel.piano_roll"))
+
+    # ---- 상태
+    def set_document(self, doc: ProjectDocument | None) -> None:
+        self.doc = doc
+        self.clip_id = None
+        self.selected.clear()
+        self.updateGeometry()
+        self.update()
+
+    def set_clip(self, clip_id: str | None) -> None:
+        self.clip_id = clip_id if (self.doc and clip_id in self.doc.clips) else None
+        self.selected.clear()
+        self.selection_changed.emit([])
+        self.updateGeometry()
+        self.update()
+
+    def set_palette(self, p: Palette) -> None:
+        self.palette_ = p
+        self.update()
+
+    def refresh(self) -> None:
+        if self.doc is None or self.clip_id not in self.doc.clips:
+            self.clip_id = None
+        if self.doc is not None:
+            gone = {i for i in self.selected if i not in self.doc.notes}
+            if gone:
+                self.selected -= gone
+                self.selection_changed.emit(sorted(self.selected))
+        self.updateGeometry()
+        self.update()
+
+    def clip(self):
+        return self.doc.clips.get(self.clip_id) if (self.doc and self.clip_id) else None
+
+    def sizeHint(self) -> QSize:
+        c = self.clip()
+        w = KEY_W + int((c.length_tick if c else 960 * 16) * PX_PER_TICK) + 40
+        return QSize(w, 128 * KEY_H)
+
+    def minimumSizeHint(self) -> QSize:
+        return self.sizeHint()
+
+    # ---- 좌표
+    def _y(self, pitch: int) -> int:
+        return (127 - pitch) * KEY_H
+
+    def _x(self, tick: int) -> int:
+        return KEY_W + int(tick * PX_PER_TICK)
+
+    def _note_rect(self, n) -> QRect:
+        return QRect(self._x(n.start_tick), self._y(n.pitch), max(3, int(n.length_tick * PX_PER_TICK)), KEY_H - 1)
+
+    def _hit(self, pos: QPoint):
+        c = self.clip()
+        if c is None:
+            return None, None
+        for n in self.doc.notes_in_clip(c.id):
+            r = self._note_rect(n)
+            if r.adjusted(0, 0, 1, 0).contains(pos):
+                return n, ("edge" if pos.x() >= r.right() - EDGE else "body")
+        return None, None
+
+    def _tick_at(self, x: int) -> int:
+        return max(0, int((x - KEY_W) / PX_PER_TICK))
+
+    # ---- 그리기
+    def paintEvent(self, ev):
+        p = QPainter(self)
+        pal = self.palette_
+        p.fillRect(self.rect(), pal.panel)
+        c = self.clip()
+        vis = ev.rect()
+        small = QFont(self.font())
+        small.setPixelSize(10)
+        p.setFont(small)
+        for pitch in range(128):
+            y = self._y(pitch)
+            if y > vis.bottom() or y + KEY_H < vis.top():
+                continue
+            black = pitch % 12 in BLACK
+            row = QColor(pal.background) if black else QColor(pal.panel)
+            p.fillRect(QRect(KEY_W, y, self.width() - KEY_W, KEY_H), row)
+            p.fillRect(QRect(0, y, KEY_W - 2, KEY_H - 1), pal.border if black else pal.text.darker(160))
+            if pitch % 12 == 0:
+                p.setPen(pal.text)
+                p.drawText(QRect(2, y, KEY_W - 6, KEY_H), Qt.AlignVCenter | Qt.AlignRight, pitch_name(pitch))
+        if c is None or self.doc is None:
+            p.setPen(pal.text)
+            p.drawText(self.rect().adjusted(KEY_W + 12, 0, 0, 0).intersected(QRect(KEY_W, 40, 600, 40)),
+                       Qt.AlignLeft | Qt.AlignVCenter, tr("pianoroll.no_clip"))
+            self._paint_focus(p)
+            return
+        meter = self.doc.meter_map
+        bar = 1
+        t = 0
+        while t <= c.length_tick:
+            # 박 선(절대 tick 기준 박자표)
+            abs_start = c.start_tick + t
+            mp = meter.at(abs_start)
+            tpb = meter.ticks_per_beat(mp)
+            x = self._x(t)
+            p.setPen(QPen(pal.border, 1))
+            p.drawLine(x, vis.top(), x, vis.bottom())
+            t += tpb
+            bar += 1
+        track = self.doc.tracks[c.track_id]
+        base = QColor(track.color) if track.color else pal.track.get(track.category, pal.accent)
+        for n in self.doc.notes_in_clip(c.id):
+            r = self._note_rect(n)
+            if not r.intersects(vis):
+                continue
+            sel = n.id in self.selected
+            fill = QColor(pal.selection_bg if sel else base)
+            if not sel:
+                fill.setAlpha(200)
+            p.fillRect(r, fill)
+            pen = QPen(pal.selection_border if sel else base.darker(140), 2 if sel else 1)
+            if n.protected:
+                pen.setStyle(Qt.DashLine)
+            p.setPen(pen)
+            p.drawRect(r.adjusted(0, 0, -1, -1))
+        self._paint_focus(p)
+
+    def _paint_focus(self, p: QPainter) -> None:
+        if self.hasFocus():
+            p.setPen(QPen(self.palette_.focus_ring, 2))
+            vr = self.visibleRegion().boundingRect()
+            p.drawRect(vr.adjusted(1, 1, -2, -2))
+
+    # ---- 입력
+    def mousePressEvent(self, ev):
+        self.setFocus()
+        pos = ev.position().toPoint()
+        n, part = self._hit(pos)
+        if n is None:
+            if not (ev.modifiers() & Qt.ShiftModifier):
+                self.selected.clear()
+                self.selection_changed.emit([])
+            self.update()
+            return
+        if ev.modifiers() & Qt.ShiftModifier:
+            self.selected ^= {n.id}
+        elif n.id not in self.selected:
+            self.selected = {n.id}
+        self.selection_changed.emit(sorted(self.selected))
+        self._drag = {"mode": "resize" if part == "edge" else "move", "origin": pos, "dt": 0, "dp": 0, "dl": 0}
+        self.update()
+
+    def mouseMoveEvent(self, ev):
+        pos = ev.position().toPoint()
+        if self._drag is None:
+            n, part = self._hit(pos)
+            self.setCursor(Qt.SizeHorCursor if part == "edge" else (Qt.OpenHandCursor if n else Qt.ArrowCursor))
+            return
+        dx = pos.x() - self._drag["origin"].x()
+        dy = pos.y() - self._drag["origin"].y()
+        dtick = int(round(dx / PX_PER_TICK / SNAP)) * SNAP
+        if self._drag["mode"] == "move":
+            self._drag["dt"] = dtick
+            self._drag["dp"] = -int(round(dy / KEY_H))
+        else:
+            self._drag["dl"] = dtick
+
+    def mouseReleaseEvent(self, ev):
+        d, self._drag = self._drag, None
+        if not d or not self.selected:
+            return
+        ids = sorted(self.selected)
+        if d["mode"] == "move" and (d["dt"] or d["dp"]):
+            self.edit_requested.emit("move", (ids, d["dt"], d["dp"]))
+        elif d["mode"] == "resize" and d["dl"]:
+            self.edit_requested.emit("resize", (ids, d["dl"]))
+
+    def mouseDoubleClickEvent(self, ev):
+        c = self.clip()
+        if c is None:
+            return
+        pos = ev.position().toPoint()
+        n, _ = self._hit(pos)
+        if n is not None or pos.x() < KEY_W:
+            return
+        pitch = 127 - pos.y() // KEY_H
+        start = self._tick_at(pos.x()) // SNAP * SNAP
+        if 0 <= pitch <= 127 and start < c.length_tick:
+            self.edit_requested.emit("add", (int(pitch), int(start), 960))
+
+    def keyPressEvent(self, ev):
+        k = ev.key()
+        ids = sorted(self.selected)
+        if k in (Qt.Key_Delete, Qt.Key_Backspace) and ids:
+            self.edit_requested.emit("delete", ids)
+        elif k in (Qt.Key_Left, Qt.Key_Right) and ids:
+            self.edit_requested.emit("move", (ids, SNAP * (1 if k == Qt.Key_Right else -1), 0))
+        elif k in (Qt.Key_Up, Qt.Key_Down) and ids:
+            step = 12 if ev.modifiers() & Qt.ShiftModifier else 1
+            self.edit_requested.emit("move", (ids, 0, step if k == Qt.Key_Up else -step))
+        else:
+            super().keyPressEvent(ev)
+
+    def select_all(self) -> None:
+        c = self.clip()
+        if c is not None:
+            self.selected = set(self.doc.notes_by_clip.get(c.id, ()))
+            self.selection_changed.emit(sorted(self.selected))
+            self.update()
+
+    def focusInEvent(self, ev):
+        self.update()
+        super().focusInEvent(ev)
+
+    def focusOutEvent(self, ev):
+        self.update()
+        super().focusOutEvent(ev)
+
+
+class PianoRollPanel(QScrollArea):
+    def __init__(self, palette: Palette, parent=None):
+        super().__init__(parent)
+        self.setObjectName("piano_roll")
+        self.canvas = PianoRollCanvas(palette)
+        self.setWidget(self.canvas)
+        self.setWidgetResizable(True)
+        self.setFocusPolicy(Qt.NoFocus)
+
+    def center_on_notes(self) -> None:
+        c = self.canvas
+        if c.doc is None or c.clip() is None:
+            self.verticalScrollBar().setValue((127 - 72) * KEY_H)
+            return
+        notes = c.doc.notes_in_clip(c.clip_id)
+        mid = sorted(n.pitch for n in notes)[len(notes) // 2] if notes else 66
+        self.verticalScrollBar().setValue(max(0, (127 - mid) * KEY_H - self.viewport().height() // 2))

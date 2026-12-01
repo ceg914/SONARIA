@@ -122,7 +122,9 @@ PYBIND11_MODULE(sonaria_poc, m) {
         .def_property_readonly("sample_rate", [](PyEngine& p) { return p.e().sampleRate(); })
         .def("add_track",
              [](PyEngine& p, const std::string& name, const std::string& kind, const std::string& path, int bank,
-                int program, int polyphony, bool offline) {
+                int program, int polyphony, bool offline, const std::string& quality) {
+                 if (quality != "standard" && quality != "high")
+                     throw std::invalid_argument("quality는 standard 또는 high여야 합니다");
                  BackendConfig c;
                  c.kind = kind;
                  c.path = path;
@@ -130,11 +132,12 @@ PYBIND11_MODULE(sonaria_poc, m) {
                  c.program = program;
                  c.polyphony = polyphony;
                  c.offline = offline;
+                 c.highQualityOffline = quality == "high";
                  py::gil_scoped_release r;
                  return p.e().addTrack(name, c);
              },
              py::arg("name"), py::arg("kind"), py::arg("path") = "", py::arg("bank") = 0, py::arg("program") = 0,
-             py::arg("polyphony") = 256, py::arg("offline") = false)
+             py::arg("polyphony") = 256, py::arg("offline") = false, py::arg("quality") = "standard")
         .def("remove_track", [](PyEngine& p, int id) { py::gil_scoped_release r; p.e().removeTrack(id); })
         .def("tracks",
              [](PyEngine& p) {

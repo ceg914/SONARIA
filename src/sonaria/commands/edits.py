@@ -1,0 +1,376 @@
+"""구체 명령: 음표(추가·삭제·이동·길이), 연주 표현, 클립, 트랙(추가·삭제·순서), 시간 맵, 이름."""
+from __future__ import annotations
+
+from ..model.document import ProjectDocument, check_expression
+from ..model.entities import ChannelStrip, Clip, Note, NoteExpression, Timing, Track
+from ..model.timebase import MeterMap, TempoMap, TimeMapError
+from .base import Command, EditPolicy, Problems, Tx
+
+
+def _protected_note(doc: ProjectDocument, note_id: str, policy: EditPolicy) -> Problems:
+    n = doc.notes.get(note_id)
+    if n is None:
+        return [("error.cmd.note_missing", {"id": note_id})]
+    if not policy.allow_protected:
+        if n.protected:
+            return [("error.cmd.note_protected", {"id": note_id})]
+        clip = doc.clips.get(n.clip_id)
+        if clip is not None and doc.tracks.get(clip.track_id) and doc.tracks[clip.track_id].protected:
+            return [("error.cmd.track_protected", {"id": clip.track_id})]
+    return []
+
+
+def _note_fits(doc: ProjectDocument, n: Note) -> Problems:
+    c = doc.clips.get(n.clip_id)
+    if c is None:
+        return [("error.cmd.clip_missing", {"id": n.clip_id})]
+    if n.start_tick >= c.length_tick:
+        return [("error.model.note_outside_clip", {"id": n.id})]
+    e = doc.expressions.get(n.id)
+    if e is not None:
+        return check_expression(doc, n, e)
+    return []
+
+
+# ---------------------------------------------------------------- 음표
+class AddNotes(Command):
+    label_key = "cmd.add_notes"
+
+    def __init__(self, notes: list[Note]):
+        self.notes = list(notes)
+
+    def label_params(self):
+        return {"count": len(self.notes)}
+
+    def validate(self, doc, policy):
+        P: Problems = []
+        seen = set()
+        for n in self.notes:
+            if n.id in doc.notes or n.id in seen or n.id in doc.clips or n.id in doc.tracks:
+                P.append(("error.cmd.id_exists", {"id": n.id}))
+            seen.add(n.id)
+            c = doc.clips.get(n.clip_id)
+            if c is not None and not policy.allow_protected and doc.tracks[c.track_id].protected:
+                P.append(("error.cmd.track_protected", {"id": c.track_id}))
+            P += _note_fits(doc, n)
+            if len(P) > 20:
+                break
+        return P
+
+    def run(self, doc, tx: Tx):
+        for n in self.notes:
+            tx.put_note(n)
+
+    def summary(self):
+        return {"type": "AddNotes", "count": len(self.notes)}
+
+
+class DeleteNotes(Command):
+    label_key = "cmd.delete_notes"
+
+    def __init__(self, note_ids: list[str]):
+        self.note_ids = list(dict.fromkeys(note_ids))
+
+    def label_params(self):
+        return {"count": len(self.note_ids)}
+
+    def validate(self, doc, policy):
+        P: Problems = []
+        for i in self.note_ids:
+            P += _protected_note(doc, i, policy)
+            if len(P) > 20:
+                break
+        return P
+
+    def run(self, doc, tx: Tx):
+        for i in self.note_ids:
+            if i in doc.expressions:
+                tx.set_expression(i, None)  # 표현 레이어도 함께(실행 취소 때 함께 복원)
+            tx.del_note(i)
+
+    def summary(self):
+        return {"type": "DeleteNotes", "count": len(self.note_ids)}
+
+
+class MoveNotes(Command):
+    """음표를 tick·음높이만큼 옮긴다(클립 안에서). 클립을 바꾸지 않는다."""
+    label_key = "cmd.move_notes"
+
+    def __init__(self, note_ids: list[str], delta_tick: int = 0, delta_pitch: int = 0):
+        self.note_ids = list(dict.fromkeys(note_ids))
+        self.delta_tick = int(delta_tick)
+        self.delta_pitch = int(delta_pitch)
+
+    def label_params(self):
+        return {"count": len(self.note_ids)}
+
+    def _moved(self, n: Note) -> Note:
+        return n.model_copy(update={"start_tick": n.start_tick + self.delta_tick, "pitch": n.pitch + self.delta_pitch})
+
+    def validate(self, doc, policy):
+        P: Problems = []
+        for i in self.note_ids:
+            p = _protected_note(doc, i, policy)
+            if p:
+                P += p
+                continue
+            n = doc.notes[i]
+            st, pt = n.start_tick + self.delta_tick, n.pitch + self.delta_pitch
+            if st < 0:
+                P.append(("error.cmd.negative_position", {"id": i}))
+            elif st >= doc.clips[n.clip_id].length_tick:
+                P.append(("error.model.note_outside_clip", {"id": i}))
+            if not 0 <= pt <= 127:
+                P.append(("error.cmd.pitch_range", {"id": i, "pitch": pt}))
+            if not P and i in doc.expressions:
+                P += check_expression(doc, self._moved(n), doc.expressions[i])
+            if len(P) > 20:
+                break
+        return P
+
+    def run(self, doc, tx: Tx):
+        for i in self.note_ids:
+            tx.put_note(self._moved(doc.notes[i]))
+
+    def summary(self):
+        return {"type": "MoveNotes", "count": len(self.note_ids), "dt": self.delta_tick, "dp": self.delta_pitch}
+
+
+class ResizeNotes(Command):
+    """길이 변경. length_tick을 주면 그 값으로, delta_tick을 주면 그만큼 더한다."""
+    label_key = "cmd.resize_notes"
+
+    def __init__(self, note_ids: list[str], *, length_tick: int | None = None, delta_tick: int | None = None):
+        if (length_tick is None) == (delta_tick is None):
+            raise ValueError("length_tick과 delta_tick 중 하나만 지정")
+        self.note_ids = list(dict.fromkeys(note_ids))
+        self.length_tick = length_tick
+        self.delta_tick = delta_tick
+
+    def label_params(self):
+        return {"count": len(self.note_ids)}
+
+    def _new_len(self, n: Note) -> int:
+        return self.length_tick if self.length_tick is not None else n.length_tick + self.delta_tick
+
+    def validate(self, doc, policy):
+        P: Problems = []
+        for i in self.note_ids:
+            p = _protected_note(doc, i, policy)
+            if p:
+                P += p
+                continue
+            n = doc.notes[i]
+            ln = self._new_len(n)
+            if ln < 1:
+                P.append(("error.cmd.length_range", {"id": i}))
+            elif i in doc.expressions:
+                P += check_expression(doc, n.model_copy(update={"length_tick": ln}), doc.expressions[i])
+            if len(P) > 20:
+                break
+        return P
+
+    def run(self, doc, tx: Tx):
+        for i in self.note_ids:
+            n = doc.notes[i]
+            tx.put_note(n.model_copy(update={"length_tick": self._new_len(n)}))
+
+
+class SetExpression(Command):
+    """연주 표현 레이어 변경. 원본 음표(작곡 데이터)는 바꾸지 않는다. expression=None이면 표현 제거."""
+    label_key = "cmd.set_expression"
+
+    def __init__(self, note_id: str, expression: NoteExpression | None):
+        if expression is not None and expression.note_id != note_id:
+            raise ValueError("note_id 불일치")
+        self.note_id = note_id
+        self.expression = expression
+
+    def validate(self, doc, policy):
+        p = _protected_note(doc, self.note_id, policy)
+        if p or self.expression is None:
+            return p
+        return check_expression(doc, doc.notes[self.note_id], self.expression)
+
+    def run(self, doc, tx: Tx):
+        tx.set_expression(self.note_id, self.expression)
+
+
+# ---------------------------------------------------------------- 클립
+class AddClip(Command):
+    label_key = "cmd.add_clip"
+
+    def __init__(self, clip: Clip):
+        self.clip = clip
+
+    def validate(self, doc, policy):
+        c = self.clip
+        P: Problems = []
+        if c.id in doc.clips or c.id in doc.notes or c.id in doc.tracks:
+            P.append(("error.cmd.id_exists", {"id": c.id}))
+        t = doc.tracks.get(c.track_id)
+        if t is None:
+            P.append(("error.cmd.track_missing", {"id": c.track_id}))
+        elif t.protected and not policy.allow_protected:
+            P.append(("error.cmd.track_protected", {"id": t.id}))
+        return P
+
+    def run(self, doc, tx: Tx):
+        tx.put_clip(self.clip)
+
+
+class DeleteClip(Command):
+    label_key = "cmd.delete_clip"
+
+    def __init__(self, clip_id: str):
+        self.clip_id = clip_id
+
+    def validate(self, doc, policy):
+        c = doc.clips.get(self.clip_id)
+        if c is None:
+            return [("error.cmd.clip_missing", {"id": self.clip_id})]
+        if not policy.allow_protected:
+            if doc.tracks[c.track_id].protected:
+                return [("error.cmd.track_protected", {"id": c.track_id})]
+            if any(doc.notes[i].protected for i in doc.notes_by_clip.get(c.id, ())):
+                return [("error.cmd.clip_has_protected", {"id": c.id})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        for nid in sorted(doc.notes_by_clip.get(self.clip_id, ())):
+            if nid in doc.expressions:
+                tx.set_expression(nid, None)
+            tx.del_note(nid)
+        tx.del_clip(self.clip_id)
+
+
+# ---------------------------------------------------------------- 트랙
+class AddTrack(Command):
+    label_key = "cmd.add_track"
+
+    def __init__(self, track: Track, index: int | None = None, strip: ChannelStrip | None = None):
+        self.track = track
+        self.index = index
+        self.strip = strip or ChannelStrip(track_id=track.id)
+
+    def label_params(self):
+        return {"name": self.track.name}
+
+    def validate(self, doc, policy):
+        P: Problems = []
+        t = self.track
+        if t.id in doc.tracks or t.id in doc.clips or t.id in doc.notes:
+            P.append(("error.cmd.id_exists", {"id": t.id}))
+        if t.instrument_id is not None and t.instrument_id not in doc.instruments:
+            P.append(("error.cmd.instrument_missing", {"id": t.instrument_id}))
+        if self.index is not None and not 0 <= self.index <= len(doc.track_order):
+            P.append(("error.cmd.index_range", {"index": self.index}))
+        if self.strip.track_id != t.id:
+            P.append(("error.cmd.strip_mismatch", {}))
+        return P
+
+    def run(self, doc, tx: Tx):
+        tx.insert_track(self.track, len(doc.track_order) if self.index is None else self.index)
+        tx.put_in("mix", self.track.id, self.strip)
+
+
+class DeleteTrack(Command):
+    """트랙과 그 클립·음표·표현·믹스 설정·자동화를 함께 지운다. 다른 트랙에서 이 트랙(리턴)으로 가는 송신도 뗀다."""
+    label_key = "cmd.delete_track"
+
+    def __init__(self, track_id: str):
+        self.track_id = track_id
+
+    def validate(self, doc, policy):
+        t = doc.tracks.get(self.track_id)
+        if t is None:
+            return [("error.cmd.track_missing", {"id": self.track_id})]
+        if not policy.allow_protected:
+            if t.protected:
+                return [("error.cmd.track_protected", {"id": t.id})]
+            for cid in doc.clips_by_track.get(t.id, ()):
+                if any(doc.notes[i].protected for i in doc.notes_by_clip.get(cid, ())):
+                    return [("error.cmd.clip_has_protected", {"id": cid})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        tid = self.track_id
+        for cid in sorted(doc.clips_by_track.get(tid, ())):
+            for nid in sorted(doc.notes_by_clip.get(cid, ())):
+                if nid in doc.expressions:
+                    tx.set_expression(nid, None)
+                tx.del_note(nid)
+            tx.del_clip(cid)
+        for lane_id in sorted(k for k, a in doc.automation.items() if a.track_id == tid):
+            tx.put_in("automation", lane_id, None)
+        for other_id, s in sorted(doc.mix.items()):
+            if other_id != tid and any(snd.target_track_id == tid for snd in s.sends):
+                tx.put_in("mix", other_id, s.model_copy(update={"sends": tuple(x for x in s.sends if x.target_track_id != tid)}))
+        if tid in doc.mix:
+            tx.put_in("mix", tid, None)
+        tx.remove_track(tid)
+
+
+class MoveTrack(Command):
+    label_key = "cmd.move_track"
+
+    def __init__(self, track_id: str, new_index: int):
+        self.track_id = track_id
+        self.new_index = int(new_index)
+
+    def validate(self, doc, policy):
+        if self.track_id not in doc.tracks:
+            return [("error.cmd.track_missing", {"id": self.track_id})]
+        if not 0 <= self.new_index < len(doc.track_order):
+            return [("error.cmd.index_range", {"index": self.new_index})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        if doc.track_order.index(self.track_id) != self.new_index:
+            tx.move_track(self.track_id, self.new_index)
+
+
+class RenameTrack(Command):
+    label_key = "cmd.rename_track"
+
+    def __init__(self, track_id: str, name: str):
+        self.track_id = track_id
+        self.name = name
+
+    def validate(self, doc, policy):
+        t = doc.tracks.get(self.track_id)
+        if t is None:
+            return [("error.cmd.track_missing", {"id": self.track_id})]
+        if not 1 <= len(self.name) <= 128:
+            return [("error.cmd.name_length", {})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        tx.replace_track(doc.tracks[self.track_id].model_copy(update={"name": self.name}))
+
+
+# ---------------------------------------------------------------- 시간 맵
+class SetTiming(Command):
+    """템포·박자·조성 맵 교체. 바꾼 뒤에도 모든 표현 레이어가 유효해야 한다."""
+    label_key = "cmd.set_timing"
+
+    def __init__(self, timing: Timing):
+        self.timing = timing
+
+    def validate(self, doc, policy):
+        try:
+            tm = TempoMap(list(self.timing.tempo), self.timing.sample_rate, self.timing.ppq)
+            MeterMap(list(self.timing.meter), self.timing.ppq)
+        except TimeMapError as e:
+            return [(e.code, e.params)]
+        keys = [k.tick for k in self.timing.key]
+        if not keys or keys[0] != 0 or keys != sorted(set(keys)):
+            return [("error.time.not_increasing", {"tick": "key"})]
+        P: Problems = []
+        for nid, e in doc.expressions.items():
+            if e.timing_offset_ms < 0:  # 앞당기는 표현만 음수 위치 위험이 있다
+                P += check_expression(doc, doc.notes[nid], e, tm)
+        return P
+
+    def run(self, doc, tx: Tx):
+        tx.set_attr("timing", self.timing)

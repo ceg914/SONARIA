@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonaria"
+version = "0.1.0"
+description = "SONARIA(소나리아): 판타지 게임 음악 제작 프로그램"
+requires-python = ">=3.12"
+# 버전 고정은 requirements/app.txt(실행)와 requirements/dev.txt(개발·시험)에서 한다.
+dependencies = [
+    "PySide6>=6.8,<7",
+    "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "numpy>=2"]
+
+[project.gui-scripts]
+sonaria = "sonaria.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sonaria = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "gui: Qt 위젯 시험(offscreen)",
+    "bench: 대형 데이터 벤치마크(S1-07, 시간이 걸림)",
+    "slow: 강제 종료 반복 등 오래 걸리는 시험",
+]

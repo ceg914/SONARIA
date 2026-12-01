@@ -1,0 +1,243 @@
+"""프로젝트 개체(스키마 v1). 모든 개체는 불변(frozen)이다. 바꿀 때는 새 객체로 교체한다.
+
+불변 개체를 쓰는 이유: 백그라운드 저장이 사전(dict)의 얕은 사본만으로 일관된 스냅샷을 얻을 수 있고,
+실행 취소는 바꾸기 전 객체를 그대로 보관하면 된다.
+"""
+from __future__ import annotations
+
+import re
+import time
+import uuid
+from typing import Annotated, Literal
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+
+from .timebase import PPQ, KeyPoint, MeterPoint, TempoPoint
+
+SCHEMA_VERSION = 1
+
+_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_\-.:]{0,63}$")
+_HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
+
+
+def _check_id(v: str) -> str:
+    if not _ID_RE.match(v):
+        raise ValueError("ID 형식 오류(영문·숫자·_-.: 1~64자, 경로 문자 불가)")
+    return v
+
+
+def _check_hex(v: str) -> str:
+    if not _HEX_RE.match(v):
+        raise ValueError("색은 #RRGGBB 형식이어야 합니다")
+    return v.upper()
+
+
+Id = Annotated[str, AfterValidator(_check_id)]
+HexColor = Annotated[str, AfterValidator(_check_hex)]
+Name = Annotated[str, Field(min_length=1, max_length=128)]
+
+
+def new_id() -> str:
+    """새 개체 ID(UUID4). 삭제한 ID는 다시 쓰지 않고, 복제하면 새 ID를 받는다."""
+    return str(uuid.uuid4())
+
+
+class Frozen(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+
+
+# ---------------------------------------------------------------- 작곡(원본)
+class Note(Frozen):
+    id: Id
+    clip_id: Id
+    pitch: int = Field(ge=0, le=127)
+    start_tick: int = Field(ge=0)  # 클립 시작 기준 상대 위치
+    length_tick: int = Field(gt=0)
+    velocity: int = Field(ge=1, le=127)
+    tuning_cents: float = Field(default=0.0, ge=-100.0, le=100.0)
+    protected: bool = False
+
+
+# ---------------------------------------------------------------- 연주 표현(원본과 분리)
+class NoteExpression(Frozen):
+    note_id: Id
+    timing_offset_ms: float = Field(default=0.0, ge=-500.0, le=500.0)
+    length_scale: float = Field(default=1.0, gt=0.0, le=4.0)
+    velocity: int | None = Field(default=None, ge=1, le=127)
+    articulation: str | None = Field(default=None, max_length=64)
+    humanize_seed: int | None = Field(default=None, ge=0, le=2**31 - 1)
+
+
+# ---------------------------------------------------------------- 배치
+TrackKind = Literal["instrument", "audio", "group", "return", "master"]
+TrackCategory = Literal["keys", "strings", "woodwinds", "brass", "music_box", "percussion", "choir", "synth",
+                        "ambience", "source_audio"]
+
+
+class Track(Frozen):
+    id: Id
+    name: Name
+    kind: TrackKind = "instrument"
+    category: TrackCategory = "keys"
+    color: HexColor | None = None  # None이면 테마의 분류 색
+    instrument_id: Id | None = None
+    protected: bool = False
+
+
+class Clip(Frozen):
+    id: Id
+    track_id: Id
+    name: str = Field(default="", max_length=128)
+    start_tick: int = Field(ge=0)
+    length_tick: int = Field(gt=0)
+
+
+class Marker(Frozen):
+    id: Id
+    tick: int = Field(ge=0)
+    name: Name
+
+
+class LoopRange(Frozen):
+    start_tick: int = Field(ge=0)
+    end_tick: int = Field(gt=0)
+
+
+# ---------------------------------------------------------------- 악기
+class LatencySettings(Frozen):
+    """발음 지연 보정 설정(STEP 1 결정: 기본 지표 t10, 패치별 사용자 정의, 연주법별 보정)."""
+    enabled: bool = True
+    metric: Literal["t10", "t01", "attack50", "manual", "off"] = "t10"
+    manual_offset_ms: float = Field(default=0.0, ge=0.0, le=250.0)
+    profile_ref: str | None = Field(default=None, max_length=256)  # 측정 표 위치(STEP 3에서 라이브러리 인덱스로)
+    per_articulation: dict[str, str] = Field(default_factory=dict)  # 연주법 → 표 위치
+
+
+class Instrument(Frozen):
+    id: Id
+    name: Name
+    engine: Literal["fluidsynth", "sfizz", "liquidsfz", "wav", "testpulse"]
+    source_kind: Literal["file", "library"] = "file"
+    source: str = Field(default="", max_length=1024)  # 파일 경로(프로젝트 기준 상대 또는 절대) 또는 라이브러리 ID
+    bank: int = Field(default=0, ge=0, le=16383)
+    program: int = Field(default=0, ge=0, le=127)
+    version: str = Field(default="", max_length=64)
+    sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    latency: LatencySettings = LatencySettings()
+
+
+# ---------------------------------------------------------------- 자동화·믹스·마스터
+class AutomationPoint(Frozen):
+    tick: int = Field(ge=0)
+    value: float
+
+
+class AutomationLane(Frozen):
+    id: Id
+    track_id: Id
+    parameter: Literal["gain_db", "pan"]
+    interpolation: Literal["step", "linear"] = "linear"
+    points: tuple[AutomationPoint, ...] = ()
+
+
+class Send(Frozen):
+    target_track_id: Id
+    level_db: float = Field(default=-6.0, ge=-96.0, le=12.0)
+
+
+class ChannelStrip(Frozen):
+    track_id: Id
+    gain_db: float = Field(default=0.0, ge=-96.0, le=12.0)
+    pan: float = Field(default=0.0, ge=-1.0, le=1.0)
+    mute: bool = False
+    solo: bool = False
+    sends: tuple[Send, ...] = ()
+
+
+class Master(Frozen):
+    gain_db: float = Field(default=0.0, ge=-24.0, le=12.0)
+    loudness_target_lufs: float | None = Field(default=None, ge=-30.0, le=-5.0)
+    export_quality: Literal["standard", "high"] = "standard"  # STEP 1 결정: 표준(실시간과 같음) / 고품질
+    export_sample_rate: Literal[44100, 48000] = 48000
+    export_bit_depth: Literal[16, 24, 32] = 24
+
+
+# ---------------------------------------------------------------- 시간·자산·정보
+class Timing(Frozen):
+    ppq: Literal[960] = PPQ
+    sample_rate: Literal[44100, 48000] = 48000
+    tempo: tuple[TempoPoint, ...] = (TempoPoint(tick=0, bpm=120.0),)
+    meter: tuple[MeterPoint, ...] = (MeterPoint(tick=0, numerator=4, denominator=4),)
+    key: tuple[KeyPoint, ...] = (KeyPoint(tick=0, tonic="C", mode="major"),)
+
+
+class Asset(Frozen):
+    id: Id
+    path: str = Field(min_length=1, max_length=1024)  # 프로젝트 디렉터리 기준 상대 경로
+    kind: Literal["audio", "midi", "image", "other"] = "audio"
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    size: int = Field(ge=0)
+
+
+class ProjectInfo(Frozen):
+    id: Id
+    name: Name
+    description: str = Field(default="", max_length=4000)
+    created_at: float = Field(default_factory=time.time)
+    copied_from: Id | None = None  # 사본이면 원본 프로젝트 ID
+
+
+# ---------------------------------------------------------------- 확장 규격(기능은 해당 STEP에서)
+class Branch(Frozen):
+    """편곡 분기(STEP 7 AI 편곡에서 사용). 분기는 원본 스냅샷 세대와 부모 세대를 보존한다."""
+    id: Id
+    name: Name
+    parent_revision: str | None = None
+    base_revision: str | None = None
+    created_at: float = 0.0
+    origin: Literal["user", "ai"] = "user"
+    description: str = Field(default="", max_length=2000)
+
+
+class AnalysisItem(Frozen):
+    """분석 결과 참조(STEP 6). 결과 본문은 analysis/ 디렉터리에 따로 둔다."""
+    id: Id
+    asset_id: Id | None = None
+    kind: Literal["melody", "tempo", "key", "chords", "reference", "other"]
+    created_at: float = 0.0
+    params: dict[str, str] = Field(default_factory=dict)
+    result_path: str = Field(default="", max_length=1024)
+
+
+class GameMetadata(Frozen):
+    """게임 음악 메타데이터(STEP 10)."""
+    cue_name: str = Field(default="", max_length=128)
+    usage: Literal["bgm", "ambience", "stinger", "jingle", "other"] = "bgm"
+    intro_end_tick: int | None = Field(default=None, ge=0)
+    loop_start_tick: int | None = Field(default=None, ge=0)
+    loop_end_tick: int | None = Field(default=None, gt=0)
+    layers: tuple[str, ...] = ()
+    tags: tuple[str, ...] = ()
+
+
+class Extensions(Frozen):
+    branches: tuple[Branch, ...] = ()
+    active_branch_id: Id | None = None
+    analysis: tuple[AnalysisItem, ...] = ()
+    game: GameMetadata = GameMetadata()
+
+
+# ---------------------------------------------------------------- 작업 공간(STEP 9 확장)
+class WorkspaceProject(Frozen):
+    project_id: Id
+    path: str = Field(min_length=1, max_length=1024)  # workspace.json 기준 상대 경로
+    name: Name
+
+
+class Workspace(Frozen):
+    schema_version: Literal[1] = 1
+    id: Id
+    name: Name
+    projects: tuple[WorkspaceProject, ...] = ()
+    motifs: tuple[str, ...] = ()   # 공유 모티프 파일 경로(STEP 9)
+    presets: tuple[str, ...] = ()  # 공유 프리셋 파일 경로(STEP 9)

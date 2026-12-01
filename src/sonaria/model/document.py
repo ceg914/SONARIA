@@ -1,0 +1,461 @@
+"""프로젝트 문서: 불변 개체를 담는 가변 컨테이너, 색인, 교차 검증, 파일 조각 직렬화, 상태 해시.
+
+파일 조각(한 세대 = 아래 파일 묶음):
+  info · timing · arrangement · composition · performance · instruments · automation · mix · master · assets · extensions
+원본 작곡(composition)과 연주 표현(performance)은 다른 파일이다.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import time
+from dataclasses import dataclass, field
+from typing import Callable, Iterable
+
+from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
+
+from ..core.errors import ValidationFailed
+from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, LoopRange,
+                       Marker, Master, Note, NoteExpression, ProjectInfo, Timing, Track)
+from .timebase import MeterMap, TempoMap, TimeMapError
+
+PART_NAMES = ("info", "timing", "arrangement", "composition", "performance", "instruments", "automation", "mix",
+              "master", "assets", "extensions")
+
+
+# ---------------------------------------------------------------- 파일 조각 스키마
+class _Part(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, frozen=True)
+    part: str
+    schema_version: int
+
+
+class InfoPart(_Part):
+    info: ProjectInfo
+
+
+class TimingPart(_Part):
+    timing: Timing
+
+
+class ArrangementPart(_Part):
+    track_order: list[str]
+    tracks: list[Track]
+    clips: list[Clip]
+    markers: list[Marker] = []
+    loop: LoopRange | None = None
+
+
+class CompositionPart(_Part):
+    notes: list[Note]
+
+
+class PerformancePart(_Part):
+    expressions: list[NoteExpression]
+
+
+class InstrumentsPart(_Part):
+    instruments: list[Instrument]
+
+
+class AutomationPart(_Part):
+    lanes: list[AutomationLane]
+
+
+class MixPart(_Part):
+    strips: list[ChannelStrip]
+
+
+class MasterPart(_Part):
+    master: Master
+
+
+class AssetsPart(_Part):
+    assets: list[Asset]
+
+
+class ExtensionsPart(_Part):
+    extensions: Extensions
+
+
+PART_MODELS: dict[str, type[_Part]] = {
+    "info": InfoPart, "timing": TimingPart, "arrangement": ArrangementPart, "composition": CompositionPart,
+    "performance": PerformancePart, "instruments": InstrumentsPart, "automation": AutomationPart, "mix": MixPart,
+    "master": MasterPart, "assets": AssetsPart, "extensions": ExtensionsPart,
+}
+_PART_ADAPTERS = {k: TypeAdapter(v) for k, v in PART_MODELS.items()}
+_NOTES = TypeAdapter(list[Note])
+_EXPR = TypeAdapter(list[NoteExpression])
+NOTE_CHUNK = 5000  # 백그라운드 직렬화 한 번에 다루는 음표 수(GIL을 오래 잡지 않도록)
+
+
+def _dump_small(obj: dict) -> bytes:
+    return (json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1, allow_nan=False) + "\n").encode("utf-8")
+
+
+def _dump_list_chunked(adapter: TypeAdapter, items: list, yield_fn: Callable[[], None] | None) -> bytes:
+    if not items:
+        return b"[]"
+    out = []
+    for i in range(0, len(items), NOTE_CHUNK):
+        out.append(adapter.dump_json(items[i:i + NOTE_CHUNK])[1:-1])
+        if yield_fn is not None:
+            yield_fn()
+    return b"[\n" + b",\n".join(out) + b"\n]"
+
+
+# ---------------------------------------------------------------- 스냅샷
+@dataclass(frozen=True)
+class Snapshot:
+    """특정 시점 문서의 얕은 사본. 개체가 불변이라 백그라운드 스레드가 안전하게 직렬화할 수 있다."""
+    info: ProjectInfo
+    timing: Timing
+    track_order: tuple[str, ...]
+    tracks: dict
+    clips: dict
+    markers: dict
+    loop: LoopRange | None
+    notes: dict
+    expressions: dict
+    instruments: dict
+    automation: dict
+    mix: dict
+    master: Master
+    assets: dict
+    extensions: Extensions
+    version: int
+
+    def to_parts(self, yield_fn: Callable[[], None] | None = None) -> dict[str, bytes]:
+        sv = SCHEMA_VERSION
+        notes = sorted(self.notes.values(), key=lambda n: n.id)
+        exprs = sorted(self.expressions.values(), key=lambda e: e.note_id)
+        comp = (b'{"notes": ' + _dump_list_chunked(_NOTES, notes, yield_fn)
+                + b', "part": "composition", "schema_version": ' + str(sv).encode() + b"}\n")
+        perf = (b'{"expressions": ' + _dump_list_chunked(_EXPR, exprs, yield_fn)
+                + b', "part": "performance", "schema_version": ' + str(sv).encode() + b"}\n")
+
+        def d(models: Iterable[BaseModel]) -> list:
+            return [m.model_dump(mode="json") for m in models]
+
+        def by_id(dct: dict) -> list:
+            return [dct[k] for k in sorted(dct)]
+
+        return {
+            "info": _dump_small({"part": "info", "schema_version": sv, "info": self.info.model_dump(mode="json")}),
+            "timing": _dump_small({"part": "timing", "schema_version": sv, "timing": self.timing.model_dump(mode="json")}),
+            "arrangement": _dump_small({"part": "arrangement", "schema_version": sv, "track_order": list(self.track_order),
+                                        "tracks": d(by_id(self.tracks)), "clips": d(by_id(self.clips)),
+                                        "markers": d(by_id(self.markers)),
+                                        "loop": self.loop.model_dump(mode="json") if self.loop else None}),
+            "composition": comp,
+            "performance": perf,
+            "instruments": _dump_small({"part": "instruments", "schema_version": sv, "instruments": d(by_id(self.instruments))}),
+            "automation": _dump_small({"part": "automation", "schema_version": sv, "lanes": d(by_id(self.automation))}),
+            "mix": _dump_small({"part": "mix", "schema_version": sv, "strips": d(by_id(self.mix))}),
+            "master": _dump_small({"part": "master", "schema_version": sv, "master": self.master.model_dump(mode="json")}),
+            "assets": _dump_small({"part": "assets", "schema_version": sv, "assets": d(by_id(self.assets))}),
+            "extensions": _dump_small({"part": "extensions", "schema_version": sv,
+                                       "extensions": self.extensions.model_dump(mode="json")}),
+        }
+
+
+def _parse_chunked(raw: bytes, field_name: str, part: str, adapter: TypeAdapter, model: type[_Part],
+                   yield_fn: Callable[[], None] | None) -> _Part:
+    """저장 형식(한 줄에 음표 덩어리 하나)이면 덩어리별로 검증한다. 다른 형식(손으로 고친 파일 등)이면 통째로 검증."""
+    prefix = b'{"' + field_name.encode() + b'": [\n'
+    suffix = b'\n], "part": "' + part.encode() + b'", "schema_version": ' + str(SCHEMA_VERSION).encode() + b"}\n"
+    if not (raw.startswith(prefix) and raw.endswith(suffix)) or len(raw) < len(prefix) + len(suffix):
+        return _PART_ADAPTERS[part].validate_json(raw)
+    items: list = []
+    for line in raw[len(prefix):-len(suffix)].split(b",\n"):
+        items.extend(adapter.validate_json(b"[" + line + b"]"))
+        if yield_fn is not None:
+            yield_fn()
+    return model.model_construct(part=part, schema_version=SCHEMA_VERSION, **{field_name: items})
+
+
+def state_hash(parts: dict[str, bytes], include_info: bool = True) -> str:
+    h = hashlib.sha256()
+    for name in PART_NAMES:
+        if name == "info" and not include_info:
+            continue
+        h.update(name.encode())
+        h.update(b"\0")
+        h.update(parts[name])
+    return h.hexdigest()
+
+
+# ---------------------------------------------------------------- 문서
+@dataclass
+class ChangeSet:
+    notes: set = field(default_factory=set)
+    clips: set = field(default_factory=set)
+    tracks: set = field(default_factory=set)
+    timing: bool = False
+    other: bool = False
+
+    def merge(self, o: "ChangeSet") -> None:
+        self.notes |= o.notes
+        self.clips |= o.clips
+        self.tracks |= o.tracks
+        self.timing |= o.timing
+        self.other |= o.other
+
+
+class ProjectDocument:
+    def __init__(self, info: ProjectInfo, timing: Timing | None = None):
+        self.info = info
+        self.timing = timing or Timing()
+        self.track_order: list[str] = []
+        self.tracks: dict[str, Track] = {}
+        self.clips: dict[str, Clip] = {}
+        self.markers: dict[str, Marker] = {}
+        self.loop: LoopRange | None = None
+        self.notes: dict[str, Note] = {}
+        self.notes_by_clip: dict[str, set[str]] = {}
+        self.clips_by_track: dict[str, set[str]] = {}
+        self.expressions: dict[str, NoteExpression] = {}
+        self.instruments: dict[str, Instrument] = {}
+        self.automation: dict[str, AutomationLane] = {}
+        self.mix: dict[str, ChannelStrip] = {}
+        self.master = Master()
+        self.assets: dict[str, Asset] = {}
+        self.extensions = Extensions()
+        self.version = 0  # 변경할 때마다 증가(저장 여부 판단에 사용)
+        self._tempo_cache: TempoMap | None = None
+        self._meter_cache: MeterMap | None = None
+        self.listeners: list[Callable[[ChangeSet], None]] = []
+
+    # ---- 시간 맵
+    @property
+    def tempo_map(self) -> TempoMap:
+        if self._tempo_cache is None:
+            self._tempo_cache = TempoMap(list(self.timing.tempo), self.timing.sample_rate, self.timing.ppq)
+        return self._tempo_cache
+
+    @property
+    def meter_map(self) -> MeterMap:
+        if self._meter_cache is None:
+            self._meter_cache = MeterMap(list(self.timing.meter), self.timing.ppq)
+        return self._meter_cache
+
+    # ---- 변경 알림
+    def touch(self, cs: ChangeSet) -> None:
+        self.version += 1
+        for fn in list(self.listeners):
+            fn(cs)
+
+    # ---- 기본 조작(검증은 명령 계층이 먼저 한다. 여기서는 색인을 맞춘다)
+    def put_note(self, n: Note) -> Note | None:
+        old = self.notes.get(n.id)
+        if old is not None and old.clip_id != n.clip_id:
+            self.notes_by_clip[old.clip_id].discard(n.id)
+        self.notes[n.id] = n
+        self.notes_by_clip.setdefault(n.clip_id, set()).add(n.id)
+        return old
+
+    def pop_note(self, note_id: str) -> Note:
+        n = self.notes.pop(note_id)
+        self.notes_by_clip[n.clip_id].discard(note_id)
+        return n
+
+    def put_clip(self, c: Clip) -> Clip | None:
+        old = self.clips.get(c.id)
+        if old is not None and old.track_id != c.track_id:
+            self.clips_by_track[old.track_id].discard(c.id)
+        self.clips[c.id] = c
+        self.clips_by_track.setdefault(c.track_id, set()).add(c.id)
+        self.notes_by_clip.setdefault(c.id, set())
+        return old
+
+    def pop_clip(self, clip_id: str) -> Clip:
+        c = self.clips.pop(clip_id)
+        self.clips_by_track[c.track_id].discard(clip_id)
+        if not self.notes_by_clip.get(clip_id):
+            self.notes_by_clip.pop(clip_id, None)
+        return c
+
+    def insert_track(self, t: Track, index: int) -> None:
+        self.tracks[t.id] = t
+        self.track_order.insert(index, t.id)
+        self.clips_by_track.setdefault(t.id, set())
+
+    def remove_track_entry(self, track_id: str) -> tuple[Track, int]:
+        idx = self.track_order.index(track_id)
+        self.track_order.pop(idx)
+        t = self.tracks.pop(track_id)
+        if not self.clips_by_track.get(track_id):
+            self.clips_by_track.pop(track_id, None)
+        return t, idx
+
+    def set_timing(self, timing: Timing) -> Timing:
+        old = self.timing
+        self.timing = timing
+        self._tempo_cache = None
+        self._meter_cache = None
+        return old
+
+    # ---- 조회
+    def notes_in_clip(self, clip_id: str) -> list[Note]:
+        return [self.notes[i] for i in self.notes_by_clip.get(clip_id, ())]
+
+    def clips_in_track(self, track_id: str) -> list[Clip]:
+        return sorted((self.clips[i] for i in self.clips_by_track.get(track_id, ())), key=lambda c: (c.start_tick, c.id))
+
+    def absolute_tick(self, n: Note) -> int:
+        return self.clips[n.clip_id].start_tick + n.start_tick
+
+    # ---- 스냅샷·직렬화
+    def snapshot(self) -> Snapshot:
+        return Snapshot(info=self.info, timing=self.timing, track_order=tuple(self.track_order), tracks=dict(self.tracks),
+                        clips=dict(self.clips), markers=dict(self.markers), loop=self.loop, notes=dict(self.notes),
+                        expressions=dict(self.expressions), instruments=dict(self.instruments),
+                        automation=dict(self.automation), mix=dict(self.mix), master=self.master,
+                        assets=dict(self.assets), extensions=self.extensions, version=self.version)
+
+    def to_parts(self) -> dict[str, bytes]:
+        return self.snapshot().to_parts()
+
+    def state_hash(self) -> str:
+        return state_hash(self.to_parts())
+
+    @classmethod
+    def from_parts(cls, parts: dict[str, bytes], yield_fn: Callable[[], None] | None = None) -> "ProjectDocument":
+        """파일 조각에서 문서를 만든다. 형식·교차 참조를 모두 검증한다(ValidationFailed).
+        yield_fn을 주면 큰 목록을 덩어리로 나눠 읽으면서 사이사이 호출한다(백그라운드 열기 중 GUI 응답성)."""
+        problems: list[tuple[str, dict]] = []
+        loaded = {}
+        for name in PART_NAMES:
+            if name not in parts:
+                problems.append(("error.model.part_missing", {"part": name}))
+                continue
+            try:
+                if name == "composition":
+                    p = _parse_chunked(parts[name], "notes", name, _NOTES, CompositionPart, yield_fn)
+                elif name == "performance":
+                    p = _parse_chunked(parts[name], "expressions", name, _EXPR, PerformancePart, yield_fn)
+                else:
+                    p = _PART_ADAPTERS[name].validate_json(parts[name])
+            except ValidationError as e:
+                err = e.errors()[0]
+                problems.append(("error.model.schema", {"part": name, "where": ".".join(map(str, err["loc"]))[:120],
+                                                        "detail": err["type"]}))
+                continue
+            if p.part != name or p.schema_version != SCHEMA_VERSION:
+                problems.append(("error.model.part_header", {"part": name}))
+                continue
+            loaded[name] = p
+        if problems:
+            raise ValidationFailed(problems)
+        doc = cls(loaded["info"].info, loaded["timing"].timing)
+        arr = loaded["arrangement"]
+        for t in arr.tracks:
+            doc.tracks[t.id] = t
+            doc.clips_by_track.setdefault(t.id, set())
+        doc.track_order = list(arr.track_order)
+        for c in arr.clips:
+            doc.put_clip(c)
+        doc.markers = {m.id: m for m in arr.markers}
+        doc.loop = arr.loop
+        for n in loaded["composition"].notes:
+            doc.put_note(n)
+        doc.expressions = {e.note_id: e for e in loaded["performance"].expressions}
+        doc.instruments = {i.id: i for i in loaded["instruments"].instruments}
+        doc.automation = {a.id: a for a in loaded["automation"].lanes}
+        doc.mix = {s.track_id: s for s in loaded["mix"].strips}
+        doc.master = loaded["master"].master
+        doc.assets = {a.id: a for a in loaded["assets"].assets}
+        doc.extensions = loaded["extensions"].extensions
+        counts = {"tracks": (len(arr.tracks), len(doc.tracks)), "clips": (len(arr.clips), len(doc.clips)),
+                  "notes": (len(loaded["composition"].notes), len(doc.notes)),
+                  "expressions": (len(loaded["performance"].expressions), len(doc.expressions)),
+                  "instruments": (len(loaded["instruments"].instruments), len(doc.instruments)),
+                  "automation": (len(loaded["automation"].lanes), len(doc.automation)),
+                  "mix": (len(loaded["mix"].strips), len(doc.mix)), "markers": (len(arr.markers), len(doc.markers)),
+                  "assets": (len(loaded["assets"].assets), len(doc.assets))}
+        for what, (a, b) in counts.items():
+            if a != b:
+                problems.append(("error.model.duplicate_id", {"what": what}))
+        problems += validate_document(doc)
+        if problems:
+            raise ValidationFailed(problems)
+        return doc
+
+
+def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
+    """문서 전체 교차 검증. 문제 목록(문자열 키, 매개변수)을 돌려준다."""
+    P: list[tuple[str, dict]] = []
+    try:
+        tm = doc.tempo_map
+        doc.meter_map
+        if len({k.tick for k in doc.timing.key}) != len(doc.timing.key) or [k.tick for k in doc.timing.key] != sorted(
+                k.tick for k in doc.timing.key) or doc.timing.key[0].tick != 0:
+            P.append(("error.time.not_increasing", {"tick": "key"}))
+    except TimeMapError as e:
+        P.append((e.code, e.params))
+        tm = None
+    if len(set(doc.track_order)) != len(doc.track_order) or set(doc.track_order) != set(doc.tracks):
+        P.append(("error.model.track_order", {}))
+    if set(doc.notes) & set(doc.clips) or set(doc.tracks) & set(doc.clips):
+        P.append(("error.model.duplicate_id", {"what": "cross"}))
+    for t in doc.tracks.values():
+        if t.instrument_id is not None and t.instrument_id not in doc.instruments:
+            P.append(("error.model.ref_missing", {"what": "instrument", "id": t.instrument_id}))
+    for c in doc.clips.values():
+        if c.track_id not in doc.tracks:
+            P.append(("error.model.ref_missing", {"what": "track", "id": c.track_id}))
+    for n in doc.notes.values():
+        c = doc.clips.get(n.clip_id)
+        if c is None:
+            P.append(("error.model.ref_missing", {"what": "clip", "id": n.clip_id}))
+        elif n.start_tick >= c.length_tick:
+            P.append(("error.model.note_outside_clip", {"id": n.id}))
+    for e in doc.expressions.values():
+        n = doc.notes.get(e.note_id)
+        if n is None:
+            P.append(("error.model.ref_missing", {"what": "note", "id": e.note_id}))
+            continue
+        P += check_expression(doc, n, e, tm)
+    for s in doc.mix.values():
+        if s.track_id not in doc.tracks:
+            P.append(("error.model.ref_missing", {"what": "track", "id": s.track_id}))
+        for snd in s.sends:
+            tgt = doc.tracks.get(snd.target_track_id)
+            if tgt is None or tgt.kind != "return":
+                P.append(("error.model.ref_missing", {"what": "return", "id": snd.target_track_id}))
+    for a in doc.automation.values():
+        if a.track_id not in doc.tracks:
+            P.append(("error.model.ref_missing", {"what": "track", "id": a.track_id}))
+        ticks = [p.tick for p in a.points]
+        if ticks != sorted(set(ticks)):
+            P.append(("error.model.automation_order", {"id": a.id}))
+        lo, hi = (-96.0, 12.0) if a.parameter == "gain_db" else (-1.0, 1.0)
+        if any(not (lo <= p.value <= hi) for p in a.points):
+            P.append(("error.model.automation_range", {"id": a.id}))
+    if doc.loop is not None and doc.loop.end_tick <= doc.loop.start_tick:
+        P.append(("error.model.loop_range", {}))
+    g = doc.extensions.game
+    if g.loop_start_tick is not None and g.loop_end_tick is not None and g.loop_end_tick <= g.loop_start_tick:
+        P.append(("error.model.loop_range", {}))
+    return P
+
+
+def check_expression(doc: ProjectDocument, n: Note, e: NoteExpression, tm: TempoMap | None = None) -> list[tuple[str, dict]]:
+    """표현 레이어를 적용한 실제 위치가 음수가 되거나 길이가 0이 되지 않는지 확인."""
+    tm = tm or doc.tempo_map
+    c = doc.clips.get(n.clip_id)
+    if c is None:
+        return []
+    start = tm.tick_to_sample(c.start_tick + n.start_tick) + e.timing_offset_ms * doc.timing.sample_rate / 1000.0
+    if start < 0 or not math.isfinite(start):
+        return [("error.model.expression_negative", {"id": n.id})]
+    if round(n.length_tick * e.length_scale) < 1:
+        return [("error.model.expression_zero_length", {"id": n.id})]
+    return []
+
+
+def new_document(name: str, *, project_id: str | None = None, timing: Timing | None = None) -> ProjectDocument:
+    from .entities import new_id
+
+    return ProjectDocument(ProjectInfo(id=project_id or new_id(), name=name, created_at=time.time()), timing)

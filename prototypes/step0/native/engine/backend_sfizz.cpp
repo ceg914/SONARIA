@@ -26,7 +26,14 @@ public:
         synth_.setSampleRate(static_cast<float>(sampleRate));
         synth_.setSamplesPerBlock(maxBlock);
         synth_.setNumVoices(cfg_.polyphony);
-        if (cfg_.offline) synth_.enableFreeWheeling();
+        if (cfg_.offline) {
+            synth_.enableFreeWheeling();
+            if (!cfg_.highQualityOffline) { // 표준 모드: 오프라인도 실시간과 같은 품질
+                synth_.setSampleQuality(sfz::Sfizz::ProcessFreewheeling, synth_.getSampleQuality(sfz::Sfizz::ProcessLive));
+                synth_.setOscillatorQuality(sfz::Sfizz::ProcessFreewheeling,
+                                            synth_.getOscillatorQuality(sfz::Sfizz::ProcessLive));
+            }
+        }
         if (!synth_.loadSfzFile(cfg_.path)) throw std::runtime_error("sfizz SFZ 로드 실패: " + cfg_.path);
         if (synth_.getNumRegions() == 0) throw std::runtime_error("sfizz: 재생 가능한 region이 없습니다: " + cfg_.path);
     }
@@ -39,7 +46,10 @@ public:
         i.features = {{"note_on_off", "yes"}, {"velocity", "yes"}, {"cc", "yes"}, {"pitch_bend", "yes"},
                       {"regions", std::to_string(synth_.getNumRegions())},
                       {"groups", std::to_string(synth_.getNumGroups())},
-                      {"preloaded_samples", std::to_string(synth_.getNumPreloadedSamples())}};
+                      {"preloaded_samples", std::to_string(synth_.getNumPreloadedSamples())},
+                      {"offline_quality", cfg_.offline ? (cfg_.highQualityOffline ? "high" : "standard") : "live"},
+                      {"sample_quality", std::to_string(const_cast<sfz::Sfizz&>(synth_).getSampleQuality(
+                                             cfg_.offline ? sfz::Sfizz::ProcessFreewheeling : sfz::Sfizz::ProcessLive))}};
         i.unknownOpcodes = synth_.getUnknownOpcodes();
         for (const auto& kl : synth_.getKeyLabels()) i.keyLabels.emplace_back(kl.first, kl.second);
         return i;

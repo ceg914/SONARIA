@@ -1,0 +1,87 @@
+"""네이티브 엔진(`sonaria_poc`, C++20 PoC 엔진) 찾기와 연결 상태.
+
+찾는 순서: 설정의 엔진 빌드 경로 → 환경 변수 SONARIA_BUILD → 저장소 build/step0 → build/win.
+Windows에서는 SONARIA_DLL_DIRS(예: vcpkg installed\\x64-windows\\bin)를 DLL 검색 경로에 넣는다.
+모듈이 없어도 프로그램은 시작하고, 엔진이 필요한 동작만 비활성이 된다.
+"""
+from __future__ import annotations
+
+import importlib.util
+import logging
+import os
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from ..core.paths import find_repo_root
+
+log = logging.getLogger("sonaria.engine")
+MODULE = "sonaria_poc"
+
+
+@dataclass
+class EngineStatus:
+    available: bool
+    path: str = ""
+    backends: list[str] = field(default_factory=list)
+    portaudio: str = ""
+    error_key: str = ""
+    error_detail: str = ""
+
+
+def candidate_dirs(configured: str = "") -> list[Path]:
+    out: list[Path] = []
+    for p in (configured, os.environ.get("SONARIA_BUILD", "")):
+        if p:
+            out.append(Path(p))
+    repo = find_repo_root()
+    if repo is not None:
+        out += [repo / "build" / "step0", repo / "build" / "win"]
+    return out
+
+
+def _find_file(d: Path) -> Path | None:
+    if not d.is_dir():
+        return None
+    for f in sorted(d.iterdir()):
+        if f.name.startswith(MODULE + ".") and f.suffix in (".so", ".pyd"):
+            return f
+    return None
+
+
+def load(configured: str = ""):
+    """(모듈 또는 None, EngineStatus). 같은 프로세스에서 이미 불러온 모듈이 있으면 그것을 쓴다."""
+    if os.name == "nt":
+        for d in filter(None, os.environ.get("SONARIA_DLL_DIRS", "").split(os.pathsep)):
+            if Path(d).is_dir():
+                try:
+                    os.add_dll_directory(d)
+                except OSError:
+                    pass
+    mod = sys.modules.get(MODULE)
+    path = None
+    if mod is None:
+        for d in candidate_dirs(configured):
+            f = _find_file(d)
+            if f is None:
+                continue
+            try:
+                spec = importlib.util.spec_from_file_location(MODULE, f)
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                sys.modules[MODULE] = mod
+                path = f
+                break
+            except (ImportError, OSError) as e:
+                log.warning("엔진 모듈을 불러오지 못함: %s (%s)", f, e)
+                return None, EngineStatus(False, str(f), error_key="engine.error.import", error_detail=type(e).__name__)
+    else:
+        path = Path(getattr(mod, "__file__", "") or "")
+    if mod is None:
+        return None, EngineStatus(False, error_key="engine.error.not_found")
+    try:
+        backends = list(mod.available_backends())
+        pa = str(mod.portaudio_version()) if hasattr(mod, "portaudio_version") else ""
+    except Exception as e:  # noqa: BLE001 - 모듈 이상은 상태로 보고
+        return None, EngineStatus(False, str(path), error_key="engine.error.query", error_detail=type(e).__name__)
+    return mod, EngineStatus(True, str(path), backends, pa)
