@@ -33,7 +33,7 @@ Linux 결과를 Windows 실기기 결과로 적지 않았다. 네트워크는 �
 
 | ID | 상태 | 내용 | 결과 | 근거 |
 |---|---|---|---|---|
-| W-BUILD | **PASS(Windows CI)** | MSVC로 엔진·sfizz·바인딩 빌드 | 세 번째 시도에서 성공. CTest 4/4, pytest 7개 통과 | `docs/step0_5_evidence/windows_ci.md` |
+| W-BUILD | **PASS(Windows CI)** | MSVC로 엔진·sfizz·바인딩 빌드 | 세 번째 시도에서 성공, 최종 커밋으로 다시 실행해도 성공. CTest 4/4, pytest 7개 통과 | `docs/step0_5_evidence/windows_ci.md` |
 | W-DEVICE | **BLOCKED** | WASAPI 실제 장치 T07·T09 | 러너에 장치 없음. 사용자 PC 스크립트 제공 | `tools/windows/` |
 | W-LIQUIDSFZ | **FAIL(Windows CI)** | liquidsfz MSVC·clang-cl 빌드 | 두 컴파일러 모두 컴파일 오류 | `ENGINE_COMPARISON.md` 2장 |
 | CXX_ISOLATION | PASS(Linux·Windows) | 파일별 C++ 표준 | 엔진 C++20, sfizz·어댑터 C++17 | CTest `cxx_standard_isolation` |

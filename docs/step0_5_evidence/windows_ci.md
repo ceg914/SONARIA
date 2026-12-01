@@ -7,6 +7,7 @@
 | 1 | 실패 | CMake 구성: sfizz 1.2.3의 `sfizz::cxxopts` ALIAS 중복(vcpkg 툴체인의 `add_library` 래퍼) | `SFIZZ_USE_SYSTEM_CXXOPTS=ON` + sfizz 내장 cxxopts 헤더 경로 |
 | 2 | 실패 | 링크 LNK2038: sfizz 정적 런타임(/MT)과 엔진·Python 모듈(/MD) 불일치 | sfizz 대상 206개의 `MSVC_RUNTIME_LIBRARY`를 /MD로 |
 | 3 (46560920148) | **성공** | — | — |
+| 4 (46565491138, 커밋 675f037) | **성공** | — | 최종 코드(작업 스레드 계측 hook, 벤치마크 대체 처리 포함)로 다시 확인. CTest 4/4, pytest `7 passed in 4.97s`, liquidsfz 두 컴파일러 모두 FAIL로 같음 |
 
 실행 3 요약:
 
