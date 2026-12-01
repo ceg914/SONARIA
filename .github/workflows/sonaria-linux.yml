@@ -26,6 +26,9 @@ jobs:
     env:
       PYTHONUTF8: "1"
       QT_QPA_PLATFORM: offscreen
+      # STEP 0 테마 시험(T17-R1)이 로컬과 같은 글꼴(Pretendard)을 쓰게 한다. 글꼴이 없으면 대체 글꼴의 글자가
+      # 선택 배경 표본 위치에 걸려 픽셀이 달라진다(첫 CI 실행에서 확인).
+      SONARIA_FONTS: ${{ github.workspace }}/resources/fonts
     defaults:
       run:
         shell: bash  # bash -eo pipefail: tee로 넘겨도 pytest 실패가 단계 실패가 된다
