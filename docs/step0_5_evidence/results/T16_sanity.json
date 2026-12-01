@@ -1,0 +1,308 @@
+{
+  "id": "T16_sanity",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:49+0000"
+  },
+  "versions": {
+    "libebur128": "1.2.6",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "pyloudnorm": "0.2.0"
+  },
+  "signals": {
+    "3341_case1_-23dBFS_20s": {
+      "expected": {
+        "I": -23.0,
+        "M_max": -23.0,
+        "S_max": -23.0
+      },
+      "libebur128": {
+        "I": -22.99329710168593,
+        "M_max": -22.99329558036455,
+        "S_max": -22.993295580364773,
+        "LRA": 2.6290081223123707e-13,
+        "true_peak_dbtp": -23.000000432125567,
+        "sample_peak_dbfs": -23.000000432125567
+      },
+      "pyloudnorm": {
+        "I": -23.034706340615237
+      },
+      "ffmpeg": {
+        "I": -23.0,
+        "LRA": 0.0,
+        "true_peak_dbtp": -23.0,
+        "sample_peak_dbfs": -23.0
+      },
+      "checks": {
+        "libebur128.I": true,
+        "libebur128.M_max": true,
+        "libebur128.S_max": true,
+        "pyloudnorm.I_vs_libebur128": true,
+        "ffmpeg.I_vs_libebur128": true
+      },
+      "info": {}
+    },
+    "3341_case2_-33dBFS_20s": {
+      "expected": {
+        "I": -33.0,
+        "M_max": -33.0,
+        "S_max": -33.0
+      },
+      "libebur128": {
+        "I": -32.99329704068596,
+        "M_max": -32.99329551936446,
+        "S_max": -32.99329551936427,
+        "LRA": 5.542233338928781e-13,
+        "true_peak_dbtp": -32.999999706425804,
+        "sample_peak_dbfs": -32.999999706425804
+      },
+      "pyloudnorm": {
+        "I": -33.034706340615244
+      },
+      "ffmpeg": {
+        "I": -33.0,
+        "LRA": 0.0,
+        "true_peak_dbtp": -33.0,
+        "sample_peak_dbfs": -33.0
+      },
+      "checks": {
+        "libebur128.I": true,
+        "libebur128.M_max": true,
+        "libebur128.S_max": true,
+        "pyloudnorm.I_vs_libebur128": true,
+        "ffmpeg.I_vs_libebur128": true
+      },
+      "info": {}
+    },
+    "3341_case3_gating_-36_-23_-36": {
+      "expected": {
+        "I": -23.0
+      },
+      "libebur128": {
+        "I": -23.01386867447287,
+        "M_max": -22.993295580364514,
+        "S_max": -22.993295580364716,
+        "LRA": 12.99999997748517,
+        "true_peak_dbtp": -23.000000432125567,
+        "sample_peak_dbfs": -23.000000432125567
+      },
+      "pyloudnorm": {
+        "I": -23.055277914478065
+      },
+      "ffmpeg": {
+        "I": -23.0,
+        "LRA": 13.0,
+        "true_peak_dbtp": -23.0,
+        "sample_peak_dbfs": -23.0
+      },
+      "checks": {
+        "libebur128.I": true,
+        "pyloudnorm.I_vs_libebur128": true,
+        "ffmpeg.I_vs_libebur128": true
+      },
+      "info": {}
+    },
+    "3341_case4_gating_-72_-36_-23_-36_-72": {
+      "expected": {
+        "I": -23.0
+      },
+      "libebur128": {
+        "I": -23.013868674472885,
+        "M_max": -22.993295580364514,
+        "S_max": -22.993295580364784,
+        "LRA": 12.999999977485228,
+        "true_peak_dbtp": -23.000000432125567,
+        "sample_peak_dbfs": -23.000000432125567
+      },
+      "pyloudnorm": {
+        "I": -23.055277914478065
+      },
+      "ffmpeg": {
+        "I": -23.0,
+        "LRA": 13.0,
+        "true_peak_dbtp": -23.0,
+        "sample_peak_dbfs": -23.0
+      },
+      "checks": {
+        "libebur128.I": true,
+        "pyloudnorm.I_vs_libebur128": true,
+        "ffmpeg.I_vs_libebur128": true
+      },
+      "info": {}
+    },
+    "3341_case5_-26_-20_-26": {
+      "expected": {
+        "I": -23.0
+      },
+      "libebur128": {
+        "I": -22.978657436581837,
+        "M_max": -19.993295586603725,
+        "S_max": -19.993295586602397,
+        "LRA": 5.999999945640617,
+        "true_peak_dbtp": -19.99999987057016,
+        "sample_peak_dbfs": -19.99999987057016
+      },
+      "pyloudnorm": {
+        "I": -23.020066688600068
+      },
+      "ffmpeg": {
+        "I": -23.0,
+        "LRA": 6.0,
+        "true_peak_dbtp": -20.0,
+        "sample_peak_dbfs": -20.0
+      },
+      "checks": {
+        "libebur128.I": true,
+        "pyloudnorm.I_vs_libebur128": true,
+        "ffmpeg.I_vs_libebur128": true
+      },
+      "info": {}
+    },
+    "mono_-23dBFS_single_channel": {
+      "expected": {
+        "I": -26.0
+      },
+      "libebur128": {
+        "I": -26.00359705832574,
+        "M_max": -26.00359553700436,
+        "S_max": -26.003595537004582,
+        "LRA": 2.6290081223123707e-13,
+        "true_peak_dbtp": -23.000000432125567,
+        "sample_peak_dbfs": -23.000000432125567
+      },
+      "pyloudnorm": {
+        "I": -26.04500629725505
+      },
+      "ffmpeg": {
+        "I": -26.0,
+        "LRA": 0.0,
+        "true_peak_dbtp": -23.0,
+        "sample_peak_dbfs": -23.0
+      },
+      "checks": {
+        "libebur128.I": true,
+        "pyloudnorm.I_vs_libebur128": true,
+        "ffmpeg.I_vs_libebur128": true
+      },
+      "info": {}
+    },
+    "tp_fs4_45deg_-6dBFS": {
+      "expected": {
+        "true_peak_dbtp": -6.02,
+        "sample_peak_dbfs": -9.03
+      },
+      "libebur128": {
+        "I": -2.6689367157392296,
+        "M_max": -2.6689361129277422,
+        "S_max": -2.6689361129255555,
+        "LRA": 3.7776200447758868e-06,
+        "true_peak_dbtp": -5.917074888824398,
+        "sample_peak_dbfs": -9.030900018572105
+      },
+      "pyloudnorm": {
+        "I": -2.712044138790092
+      },
+      "ffmpeg": {
+        "I": -2.7,
+        "LRA": 0.0,
+        "true_peak_dbtp": -5.4,
+        "sample_peak_dbfs": -9.0
+      },
+      "checks": {
+        "libebur128.true_peak_dbtp": true,
+        "libebur128.sample_peak_dbfs": true
+      },
+      "info": {
+        "ffmpeg_tp_error_db": 0.62,
+        "libebur128_tp_error_db": 0.103,
+        "ffmpeg_within_3341_tp_tolerance": false
+      }
+    },
+    "tp_997Hz_-1dBFS": {
+      "expected": {
+        "true_peak_dbtp": -1.0
+      },
+      "libebur128": {
+        "I": -0.9999736501423966,
+        "M_max": -0.9985705968604527,
+        "S_max": -0.9999859087934758,
+        "LRA": 3.982603881724778e-05,
+        "true_peak_dbtp": -0.994525378320438,
+        "sample_peak_dbfs": -1.0000002900227403
+      },
+      "pyloudnorm": {
+        "I": -1.041389816046729
+      },
+      "ffmpeg": {
+        "I": -1.0,
+        "LRA": 0.0,
+        "true_peak_dbtp": -1.0,
+        "sample_peak_dbfs": -1.0
+      },
+      "checks": {
+        "libebur128.true_peak_dbtp": true
+      },
+      "info": {
+        "ffmpeg_tp_error_db": 0.0,
+        "libebur128_tp_error_db": 0.005,
+        "ffmpeg_within_3341_tp_tolerance": true
+      }
+    },
+    "silence_10s": {
+      "expected": {
+        "I": -Infinity
+      },
+      "libebur128": {
+        "I": -Infinity,
+        "M_max": -Infinity,
+        "S_max": -Infinity,
+        "LRA": 0.0,
+        "true_peak_dbtp": -Infinity,
+        "sample_peak_dbfs": -Infinity
+      },
+      "pyloudnorm": {
+        "I": -Infinity
+      },
+      "ffmpeg": {
+        "I": -70.0,
+        "LRA": 0.0,
+        "true_peak_dbtp": null,
+        "sample_peak_dbfs": null
+      },
+      "checks": {
+        "libebur128.I": true
+      },
+      "info": {}
+    }
+  },
+  "music_mix": {
+    "file": "<repo>/artifacts/step0/wav/T06_mix_8tracks_float32.wav",
+    "libebur128": {
+      "I": -21.41034095664976,
+      "M_max": -17.864235385703036,
+      "S_max": -21.678053616655472,
+      "LRA": 0.0305859156700663,
+      "true_peak_dbtp": -8.40340995451638,
+      "sample_peak_dbfs": -8.448745387254043
+    },
+    "pyloudnorm": {
+      "I": -21.4525084095455
+    },
+    "ffmpeg": {
+      "I": -21.4,
+      "LRA": 0.2,
+      "true_peak_dbtp": -8.4,
+      "sample_peak_dbfs": -8.4
+    },
+    "I_spread": 0.05250840954550284,
+    "TP_diff_ffmpeg": 0.0034099545163801537
+  },
+  "note": "EBU Tech 3341 정의에 따라 자체 생성한 신호. 공식 시험 파일이 아니다",
+  "command": "pytest tests/step0/test_t16_loudness.py"
+}

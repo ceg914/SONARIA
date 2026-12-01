@@ -1,0 +1,174 @@
+{
+  "id": "T14",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:40+0000"
+  },
+  "rejection_cases": {
+    "unknown_type": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "missing_id": {
+      "result": "거부",
+      "codes": [
+        "unknown_note"
+      ],
+      "original_unchanged": true
+    },
+    "out_of_scope": {
+      "result": "거부",
+      "codes": [
+        "out_of_scope"
+      ],
+      "original_unchanged": true
+    },
+    "protected_note": {
+      "result": "거부",
+      "codes": [
+        "protected_note"
+      ],
+      "original_unchanged": true
+    },
+    "bad_midi_velocity": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "bad_midi_pitch": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "negative_length": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "zero_duration_scale": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "negative_position_after_offset": {
+      "result": "거부",
+      "codes": [
+        "negative_position_after_offset"
+      ],
+      "original_unchanged": true
+    },
+    "nan_value": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "inf_value": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "nan_in_json_text": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "stale_revision": {
+      "result": "거부",
+      "codes": [
+        "stale_revision"
+      ],
+      "original_unchanged": true
+    },
+    "unsupported_expression": {
+      "result": "거부",
+      "codes": [
+        "unsupported_expression"
+      ],
+      "original_unchanged": true
+    },
+    "too_many_operations": {
+      "result": "거부",
+      "codes": [
+        "too_many_operations"
+      ],
+      "original_unchanged": true
+    },
+    "mode_not_allowed_teacher": {
+      "result": "거부",
+      "codes": [
+        "operation_not_allowed_for_mode"
+      ],
+      "original_unchanged": true
+    },
+    "mode_not_allowed_gain": {
+      "result": "거부",
+      "codes": [
+        "operation_not_allowed_for_mode"
+      ],
+      "original_unchanged": true
+    },
+    "extra_field": {
+      "result": "거부",
+      "codes": [
+        "schema"
+      ],
+      "original_unchanged": true
+    },
+    "pitch_outside_patch": {
+      "result": "거부",
+      "codes": [
+        "pitch_outside_patch_range"
+      ],
+      "original_unchanged": true
+    }
+  },
+  "normal_flow": {
+    "diff": {
+      "added_notes": [],
+      "removed_notes": [],
+      "changed_notes": [],
+      "changed_performance": [
+        "n-03"
+      ],
+      "changed_tracks": []
+    },
+    "original_after_propose_unchanged": true,
+    "committed_n01": {
+      "note_id": "n-01",
+      "timing_offset_ms": 8.0,
+      "duration_scale": 1.05,
+      "velocity": 72,
+      "articulation": null,
+      "humanize_seed": 42
+    },
+    "pending_dropped_after_commit": true,
+    "stale_after_commit": [
+      "stale_revision"
+    ],
+    "original_object_unchanged": true
+  },
+  "command": "pytest tests/step0/test_t13_t14_ai.py -k t14"
+}

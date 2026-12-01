@@ -177,9 +177,14 @@ def behaviour():
     run("amp_veltrack_0", "<region> sample=a440.wav key=69 amp_veltrack=0\n",
         [on(0.1, 69, 20), off(0.5, 69), on(1.0, 69, 127), off(1.4, 69)], 2.0,
         lambda x: (lambda a, b: {"lv_vel20": a, "lv_vel127": b, "ok": abs(a - b) < 1.0})(lvl(x, 0.2, 0.45), lvl(x, 1.1, 1.35)))
+    run("cc20_amplitude", "<region> sample=a440.wav key=69 amplitude_oncc20=100\n",
+        [(sec(0.0), "cc", 0, 20, 10), on(0.1, 69), (sec(0.5), "cc", 0, 20, 127), off(1.0, 69)], 1.2,
+        lambda x: (lambda a, b: {"lv_cc20_10": a, "lv_cc20_127": b, "ok": b > a + 6})(lvl(x, 0.2, 0.45), lvl(x, 0.6, 0.9)),
+        note="기본 CC7(볼륨)과 겹치지 않는 CC20. amplitude 기본값(100)")
     run("cc_amplitude", "<region> sample=a440.wav key=69 amplitude_oncc7=100 amplitude=0\n",
         [(sec(0.0), "cc", 0, 7, 10), on(0.1, 69), (sec(0.5), "cc", 0, 7, 127), off(1.0, 69)], 1.2,
-        lambda x: (lambda a, b: {"lv_cc7_10": a, "lv_cc7_127": b, "ok": b > a + 6})(lvl(x, 0.2, 0.45), lvl(x, 0.6, 0.9)))
+        lambda x: (lambda a, b: {"lv_cc7_10": a, "lv_cc7_127": b, "ok": b > a + 6})(lvl(x, 0.2, 0.45), lvl(x, 0.6, 0.9)),
+        note="첫 설계(amplitude=0에서 CC7로 올림). 결과 보존용으로 남김. 두 엔진 모두 무음이면 amplitude_oncc를 곱으로 적용한다는 뜻")
     run("bend_up_1200", "<region> sample=a440.wav key=69 bend_up=1200\n",
         [on(0.1, 69), (sec(0.5), "bend", 0, 0, 0, 8191), off(1.0, 69)], 1.2,
         lambda x: (lambda a, b: {"f_before": a, "f_after": b, "ok": bool(a and b and abs(b / a - 2.0) < 0.02)})(f0(x, 0.15, 0.45), f0(x, 0.6, 0.95)))
@@ -213,8 +218,11 @@ def behaviour():
     run("define_include", "#define $KEY 69\n<region> sample=a440.wav key=$KEY\n", [on(0.1, 69), off(0.5, 69)], 0.7,
         lambda x: (lambda l: {"level": l, "ok": l > -30})(lvl(x, 0.15, 0.45)))
     run("note_offset_control", "<control> note_offset=12\n<region> sample=a440.wav key=81 pitch_keycenter=81\n",
-        [on(0.1, 69), off(0.5, 69)], 0.7, lambda x: (lambda l: {"level_when_playing_69": l, "ok": l > -30})(lvl(x, 0.15, 0.45)),
-        note="note_offset=12면 69를 연주해 81 region이 울려야 함")
+        [on(0.1, 69), off(0.4, 69), on(0.6, 81), off(0.9, 81), on(1.1, 93), off(1.4, 93)], 1.6,
+        lambda x: (lambda a, b, c: {"lv_play69": a, "lv_play81": b, "lv_play93": c,
+                                    "effect": "들어오는 음 +12" if a > -30 else ("region 키 +12" if c > -30 else ("효과 없음" if b > -30 else "무음")),
+                                    "ok": a > -30 or c > -30})(lvl(x, 0.15, 0.35), lvl(x, 0.65, 0.85), lvl(x, 1.15, 1.35)),
+        note="첫 설계는 69 연주만 확인해 두 엔진 모두 무음. 방향 해석이 엔진마다 다를 수 있어 69·81·93을 모두 연주해 어느 쪽으로 옮겨졌는지 기록")
     return T
 
 

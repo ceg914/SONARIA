@@ -1,4 +1,4 @@
-# STEP 0 검증 PoC
+# SONARIA STEP 0/0.5 검증 PoC
 
 제품 코드가 아니다. 기술 선택과 위험 확인용이며 STEP 1에서 그대로 쓰지 않는다.
 
@@ -75,29 +75,61 @@ python3 -m venv ~/venv-analysis && ~/venv-analysis/bin/pip install librosa mir_e
 
 결과 JSON은 `artifacts/step0/results/`, WAV·스크린샷·로그는 `artifacts/step0/`에 생긴다(Git 제외).
 
-## Windows(MSVC) 절차 — 미검증
-
-이번 작업 환경에 Windows가 없어 **한 번도 실행하지 않았다**. 아래는 실제 Windows PC에서 T01을 실행할 때의 출발점이다.
-
-1. Visual Studio 2022 Build Tools(MSVC v143, Windows 11 SDK), CMake 3.21 이상, Git, Python 3.12 또는 3.13 x64.
-2. vcpkg로 의존성 설치: `vcpkg install fluidsynth:x64-windows portaudio:x64-windows libsndfile:x64-windows libebur128:x64-windows` (포트 이름과 WASAPI 활성 여부는 설치 시 확인).
-3. `python -m pip install pybind11==3.1.0` 후 구성:
+## STEP 0.5 추가 시험 실행
 
 ```bash
-cmake -S prototypes/step0 -B build/step0 -G "Visual Studio 17 2022" -A x64 -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%/scripts/buildsystems/vcpkg.cmake -Dpybind11_DIR=<python -m pybind11 --cmakedir 결과> -DSONARIA_SFIZZ_SOURCE_DIR=<sfizz-1.2.3>
+python3 tools/measure_latency.py
 ```
 
 ```bash
-cmake --build build/step0 --config Release
+PYTHONPATH=~/venv-analysis/lib/python3.13/site-packages python3 tools/run_t19_r1.py
 ```
 
 ```bash
-ctest --test-dir build/step0 -C Release --output-on-failure
+python3 tools/run_benchmarks.py
 ```
 
-확인할 위험:
+```bash
+python3 tools/sfz_compat.py
+```
 
-- Python 3.8 이후 Windows는 확장 모듈의 의존 DLL(fluidsynth, portaudio, sndfile)을 PATH에서 찾지 않는다. `os.add_dll_directory()`로 vcpkg `bin`을 추가하거나 DLL을 모듈 옆에 두어야 한다.
-- sfizz는 C++17로 빌드해야 한다(이 CMake가 강제). liquidsfz는 Windows 빌드가 "실험적"이라고 저장소 README에 적혀 있어 `SONARIA_LIQUIDSFZ_SOURCE_DIR`를 비우고 먼저 시험한다.
-- `rt_alloc_probe`는 glibc 전용이다. Windows에서는 다른 계측 방법(예: 사용자 정의 할당자 후킹)이 필요하다.
-- PortAudio 기본 호스트 API가 MME일 수 있다. WASAPI 장치를 명시적으로 골라 T07/T09를 실행해야 한다.
+```bash
+python3 tools/make_listening_wavs.py
+```
+
+```bash
+python3 tools/run_rt_alloc_probe.py
+```
+
+```bash
+python3 -m pytest -q tests/step0/test_t08_r1_timing.py
+```
+
+```bash
+python3 tools/check_cxx_standards.py build/step0/compile_commands.json
+```
+
+## Windows(MSVC)
+
+GitHub Actions `windows-2022` 러너에서 `.github/workflows/sonaria-windows-msvc.yml`로 빌드한다(vcpkg FluidSynth·PortAudio·libsndfile, Ninja + MSVC, sfizz 포함). 러너에는 오디오 장치가 없으므로 실제 장치 시험은 사용자 PC에서 한다.
+
+사용자 PC 절차(“x64 Native Tools Command Prompt for VS 2022”에서):
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\windows\verify_windows.ps1
+```
+
+```bash
+python tools\windows\run_device_tests.py t07 --device <WASAPI 장치 번호> --minutes 10 --block 256
+```
+
+```bash
+python tools\windows\run_device_tests.py t09 --device <WASAPI 장치 번호> --fallback <다른 장치 번호>
+```
+
+Windows에서 확인한 빌드 사항(자세한 내용은 `docs/ENGINE_COMPARISON.md`):
+
+- Python 3.8 이후 Windows는 확장 모듈의 의존 DLL을 PATH에서 찾지 않는다. `SONARIA_DLL_DIRS`에 vcpkg `installed\x64-windows\bin`을 넣으면 `step0_common.load_engine_module()`이 `os.add_dll_directory()`로 추가한다.
+- sfizz 1.2.3의 `sfizz::cxxopts` 중복 ALIAS와 MSVC 정적 런타임(/MT) 강제는 `third_party/sfizz/CMakeLists.txt`에서 우회한다(sfizz 소스는 고치지 않음).
+- liquidsfz는 MSVC(`#error "unsupported compiler"`)와 clang-cl(`sys/time.h` 없음) 모두에서 컴파일되지 않는다.
+- `rt_alloc_probe`는 glibc 전용이다.

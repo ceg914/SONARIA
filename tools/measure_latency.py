@@ -12,6 +12,10 @@
   peak_ms         : 첫 300 ms 안 최대값 위치
 소리가 나지 않으면(피크 < -90 dBFS) silent=True, 보정 0.
 
+키스위치 패치: 키스위치 건반 범위(KS_RANGE)는 측정하지 않고(누르면 연주법이 바뀜), 매 음 앞에서 패치의 키스위치를
+다시 눌러 연주법을 고정한다. 첫 STEP 0.5 측정은 이 처리가 없어 플루트 39번 건반 이후가 스타카토(무작위
+라운드로빈)로 측정됐다(결과는 artifacts/step0/latency/superseded_keyswitch_bug/에 보존).
+
   python tools/measure_latency.py --out artifacts/step0/latency            # 기본 패치 전부
   python tools/measure_latency.py --patch vsco_harp_sfizz --keys 21-108   # 일부
 """
@@ -36,6 +40,7 @@ FRAME = 24                   # 0.5 ms
 BAND_VEL = [16, 32, 48, 64, 80, 96, 112, 127]  # velocity 대역 대표값(대역 = (vel-1)//16)
 METRIC = "t10_ms"  # 근거: docs/INSTRUMENT_LATENCY_REPORT.md 2장
 MAX_COMP_MS = 250.0
+KS_RANGE = {C.SFZ_FLUTE_KS: (36, 39)}  # Flute-KS.sfz sw_lokey=c2 sw_hikey=d#2
 
 PATCHES = {
     "vsco_harp_sfizz": ("sfizz", C.SFZ_HARP, 0, None),
@@ -91,8 +96,17 @@ def measure(fc, label, keys, vels):
         e.render(GAP_FRAMES, 512)
     rows = []
     t0 = time.time()
+    ks_lo, ks_hi = KS_RANGE.get(path, (-1, -1))
     for key in keys:
+        if ks_lo <= key <= ks_hi:
+            rows += [{"key": key, "vel": vel, "silent": True, "keyswitch_key": True, "peak_dbfs": None} for vel in vels]
+            continue
         for vel in vels:
+            if ks is not None:  # 매 음 앞에서 연주법 고정
+                e.live_note(t, ks, 100, True)
+                e.render(64, 64)
+                e.live_note(t, ks, 0, False)
+                e.render(64, 64)
             e.live_note(t, key, vel, True)
             x = e.render(NOTE_FRAMES, 512)
             e.live_note(t, key, 0, False)

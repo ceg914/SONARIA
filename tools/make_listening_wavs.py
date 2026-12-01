@@ -7,6 +7,7 @@
   ensemble_after_ilc.wav            같은 곡, 보정 켬(원본 음표 동일)
   *_with_click.wav                  정확한 박 위치의 1 kHz 클릭을 얹은 비교용
 PCM 24-bit, 48 kHz, 스테레오. 판정은 사람이 듣고 한다(자동 합격 판정 없음).
+엔진 출력이 작아(합주 피크 약 -19 dBFS) 모든 파일에 같은 +12 dB를 곱한다. 보정 전후 비교에는 영향이 없다.
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ BPM = 96.0
 Q = 960
 OUT = C.ARTIFACTS / "listening"
 LAT = C.ARTIFACTS / "latency"
+OUTPUT_GAIN_DB = 12.0
 
 # (이름, 엔진, 파일, 프로그램, 키스위치, 지연 프로파일, 게인 dB, 팬)
 INSTR = {
@@ -92,7 +94,7 @@ def render(names, ilc):
         for n in names:
             e.set_track_compensation(ids[n], table(INSTR[n][4]), True, -1)
     frames = e.tick_to_sample(lead + 16 * 4 * Q) + 4 * SR
-    x = e.render_from(0, frames, 512)
+    x = e.render_from(0, frames, 512) * np.float32(10 ** (OUTPUT_GAIN_DB / 20))
     info = {"preroll_samples": e.preroll_samples, "stats": e.stats(), "lead_s": e.tick_to_sample(lead) / SR}
     e.shutdown()
     return x, info
@@ -101,7 +103,7 @@ def render(names, ilc):
 def click(n, lead_s):
     y = np.zeros(n, dtype=np.float32)
     t = np.arange(int(0.01 * SR)) / SR
-    c = (0.1 * np.sin(2 * np.pi * 1000 * t) * np.exp(-t / 0.003)).astype(np.float32)
+    c = (0.25 * np.sin(2 * np.pi * 1000 * t) * np.exp(-t / 0.003)).astype(np.float32)
     for b in range(16 * 4):
         s = int(round((lead_s + b * 60 / BPM) * SR))
         if s + len(c) < n:
@@ -132,7 +134,7 @@ def main():
         write(f"ensemble_{tag}_with_click.wav", x + click(len(x), info["lead_s"]))
         files[f"ensemble_{tag}.wav"] = {"peak_dbfs": round(C.db(float(np.abs(x).max())), 1), "preroll_ms": round(info["preroll_samples"] / 48, 1),
                                         "clipped": info["stats"]["clipped_samples"], "nonfinite": info["stats"]["non_finite_samples"]}
-    (OUT / "listening_manifest.json").write_text(json.dumps({"bpm": BPM, "bars": 16, "files": files,
+    (OUT / "listening_manifest.json").write_text(json.dumps({"bpm": BPM, "bars": 16, "files": files, "output_gain_db": OUTPUT_GAIN_DB,
                                                              "guide": "ensemble_before/after_ilc_with_click을 번갈아 들으며 하프·플루트가 클릭(박)보다 늦게 들리는지 비교"},
                                                             ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(files, ensure_ascii=False, indent=1))

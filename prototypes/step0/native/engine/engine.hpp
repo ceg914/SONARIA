@@ -119,6 +119,9 @@ public:
     // 트랙 병렬 처리. n = 전체 처리 스레드 수(오디오 스레드 포함). 1이면 단일 스레드.
     void setWorkerThreads(int n);
     int workerThreads() const { return static_cast<int>(workers_.size()) + 1; }
+    // 계측 전용: 작업 스레드가 시작할 때 hook(true), 끝나기 직전 hook(false)을 부른다(rt_alloc_probe가 사용).
+    // 함수 포인터라 할당이 없다. setWorkerThreads 전에 설정한다.
+    static void setWorkerThreadHook(void (*hook)(bool started)) noexcept;
 
     int64_t positionSamples() const { return posPublished_.load(std::memory_order_acquire); }
     bool isPlaying() const { return playingPublished_.load(std::memory_order_acquire); }

@@ -1,0 +1,37 @@
+{
+  "id": "T_ILC_engine",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:55+0000"
+  },
+  "results": {
+    "offline_pulses_equal_nominal": true,
+    "original_events_unchanged": true,
+    "preroll_samples": 1097,
+    "realtime_capture_frames": 145097,
+    "realtime_pulses_equal_nominal": true,
+    "realtime_equals_offline": true,
+    "late_dispatches_realtime": 0,
+    "live_note_pulse": [
+      700
+    ],
+    "live_note_expected_uncompensated": [
+      700
+    ],
+    "without_compensation_late_by_latency": true
+  },
+  "simulated_latency": "latency=700;per_key=4;per_vel=3",
+  "policy": {
+    "scheduled": "보정량만큼 앞당겨 디스패치, 시작·탐색 시 최대 보정량만큼 pre-roll",
+    "live": "보정하지 않음(누른 순간 즉시 발음)",
+    "note_off": "짝 note on과 같은 보정량(길이 보존)",
+    "controllers": "트랙 보정 표의 중앙값만큼 앞당김"
+  },
+  "command": "pytest tests/step0/test_t21_r1_compensation.py"
+}

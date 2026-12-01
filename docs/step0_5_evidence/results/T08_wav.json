@@ -1,0 +1,27 @@
+{
+  "id": "T08_wav",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:39+0000"
+  },
+  "result": {
+    "path": "<repo>/artifacts/step0/wav/T08_tail_piano_float32.wav",
+    "frames": 168000,
+    "seconds": 3.5,
+    "channels": 2,
+    "samplerate": 48000,
+    "subtype": "FLOAT",
+    "peak_dbfs": -17.29022029062917,
+    "nan_inf": 0,
+    "identical_to_render": true,
+    "tail_rule": "마지막 note off 이후 활성 발음 0 + 최근 블록 피크 < -90 dBFS 상태가 0.5초 지속되면 종료",
+    "tail_seconds_after_last_off": 1.5
+  },
+  "command": "pytest tests/step0/test_t08_timing.py"
+}

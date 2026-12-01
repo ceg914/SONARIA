@@ -1,0 +1,75 @@
+{
+  "id": "T18",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:50+0000"
+  },
+  "string_count": 28,
+  "english_only_keys": [],
+  "strings_locales": [
+    "ko"
+  ],
+  "fonts": {
+    "dir": "~/step0-fonts/final",
+    "loaded": {
+      "Pretendard-Bold.otf": [
+        "Pretendard"
+      ],
+      "Pretendard-Regular.otf": [
+        "Pretendard"
+      ],
+      "Pretendard-SemiBold.otf": [
+        "Pretendard",
+        "Pretendard SemiBold"
+      ],
+      "cinzel-latin-400-normal.woff": [
+        "Cinzel"
+      ],
+      "cinzel-latin-700-normal.woff": [
+        "Cinzel"
+      ],
+      "jetbrains-mono-latin-400-normal.woff": [
+        "JetBrains Mono"
+      ],
+      "jetbrains-mono-latin-700-normal.woff": [
+        "JetBrains Mono"
+      ]
+    },
+    "families": [
+      "Cinzel",
+      "JetBrains Mono",
+      "Pretendard",
+      "Pretendard SemiBold"
+    ],
+    "ui_family": "Pretendard",
+    "mono_family": "JetBrains Mono",
+    "fallback_korean": "WenQuanYi Zen Hei",
+    "hangul_supported": {
+      "가": true,
+      "힣": true,
+      "한": true,
+      "글": true,
+      "악": true,
+      "보": true
+    },
+    "qt_writing_systems": [
+      "Latin",
+      "Greek",
+      "Cyrillic",
+      "Vietnamese"
+    ],
+    "cinzel_has_hangul": false
+  },
+  "window_title": "소나리아(SONARIA) — STEP 0.5 화면 시험",
+  "user_text_roundtrip": true,
+  "device_pixel_ratio": 1.0,
+  "screenshot": "<repo>/artifacts/step0/ui/korean_ui.png",
+  "limits": "헤드리스 offscreen 렌더. 실제 Windows DPI 배율(125/150/200%)과 사람의 가독성 확인은 미검증",
+  "command": "pytest tests/step0/test_t17_t18_theme_ui.py"
+}

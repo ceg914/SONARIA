@@ -493,17 +493,26 @@ void Engine::stopWorkers() {
     workers_.clear();
 }
 
+namespace {
+std::atomic<void (*)(bool)> g_workerHook{nullptr};
+}
+
+void Engine::setWorkerThreadHook(void (*hook)(bool started)) noexcept { g_workerHook.store(hook); }
+
 void Engine::workerLoop() {
 #if SONARIA_HAS_MXCSR
     _mm_setcsr(_mm_getcsr() | 0x8040u);
 #endif
+    auto* hook = g_workerHook.load();
+    if (hook) hook(true);
     uint32_t seen = workGen_.load(std::memory_order_acquire);
     while (true) {
         workGen_.wait(seen, std::memory_order_acquire);
         seen = workGen_.load(std::memory_order_acquire);
-        if (workerStop_.load(std::memory_order_acquire)) return;
+        if (workerStop_.load(std::memory_order_acquire)) break;
         runTasks();
     }
+    if (hook) hook(false);
 }
 
 void Engine::runTasks() noexcept {

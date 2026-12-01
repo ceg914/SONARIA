@@ -1,0 +1,254 @@
+{
+  "id": "T05_sfizz",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:49:03+0000"
+  },
+  "patches": [
+    {
+      "patch": "vsco_harp_sfizz",
+      "engine": "sfizz",
+      "file": "~/step0-samples/vsco2ce/Harp.sfz",
+      "program": 0,
+      "info": {
+        "engine": "sfizz",
+        "engine_version": "1.2.3",
+        "unknown_opcodes": [],
+        "key_labels": [],
+        "features": {
+          "cc": "yes",
+          "groups": "1",
+          "note_on_off": "yes",
+          "pitch_bend": "yes",
+          "preloaded_samples": "23",
+          "regions": "23",
+          "velocity": "yes"
+        }
+      },
+      "peak_dbfs": -30.06858049392333,
+      "onset_sample": 12000,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -41.88575169248472,
+      "rms_after_off_db": [
+        -52.4,
+        -62.4,
+        -70.3,
+        -77.3,
+        -97.7
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -69.35,
+          -53.44,
+          -45.27,
+          -39.74,
+          -37.24
+        ],
+        "centroid_hz": [
+          854.8,
+          854.8,
+          854.8,
+          854.8,
+          854.8
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -240.0,
+        "10": -240.0,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -50.1,
+        "rms_db_without": -54.5,
+        "difference_db": 4.4
+      },
+      "pitch_bend": {
+        "f_before": 259.52,
+        "f_after": 292.11,
+        "ratio": 1.12559,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": 4.8
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T05_sfizz_vsco_harp_sfizz_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T05_sfizz_vsco_harp_sfizz_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_24",
+          "max_abs_error": 6.146728992462158e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T05_sfizz_vsco_harp_sfizz_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.5992671251296997e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    },
+    {
+      "patch": "vsco_flute_ks_sfizz",
+      "engine": "sfizz",
+      "file": "~/step0-samples/vsco2ce/Flute-KS.sfz",
+      "program": 0,
+      "info": {
+        "engine": "sfizz",
+        "engine_version": "1.2.3",
+        "unknown_opcodes": [
+          "group_label"
+        ],
+        "key_labels": [],
+        "features": {
+          "cc": "yes",
+          "groups": "5",
+          "note_on_off": "yes",
+          "pitch_bend": "yes",
+          "preloaded_samples": "94",
+          "regions": "94",
+          "velocity": "yes"
+        }
+      },
+      "peak_dbfs": -25.866570442889994,
+      "onset_sample": 12001,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -33.33756761267269,
+      "rms_after_off_db": [
+        -40.4,
+        -95.9,
+        -240.0,
+        -240.0,
+        -240.0
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -63.6,
+          -47.68,
+          -37.61,
+          -32.07,
+          -29.58
+        ],
+        "centroid_hz": [
+          1137.9,
+          1137.9,
+          1465.9,
+          1465.9,
+          1465.9
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -240.0,
+        "10": -240.0,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -32.4,
+        "rms_db_without": -99.7,
+        "difference_db": 67.3
+      },
+      "pitch_bend": {
+        "f_before": 523.22,
+        "f_after": 587.32,
+        "ratio": 1.12252,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": 0.1
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T05_sfizz_vsco_flute_ks_sfizz_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T05_sfizz_vsco_flute_ks_sfizz_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_24",
+          "max_abs_error": 6.332993507385254e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T05_sfizz_vsco_flute_ks_sfizz_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 732000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.6748905181884766e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    }
+  ],
+  "fail_reasons": [],
+  "command": "pytest tests/step0/test_t03_t05_synthesis.py -k t05_sfizz",
+  "listening": "청취 미검증(헤드리스 환경, 사람이 듣지 않음)",
+  "keyswitch": {
+    "rms_db_sustain_sw36": -32.8,
+    "rms_db_staccato_sw39": -92.1,
+    "staccato_minus_sustain_db": -59.3,
+    "works": true
+  },
+  "long_hold_rms_db": {
+    "1s": -32.4,
+    "5s": -33.3,
+    "9s": -37.2,
+    "11s": -240.0,
+    "13s": -240.0
+  },
+  "note": "VSCO 플루트 지속 샘플은 약 10~13초이며 루프 지점이 없으면 그 뒤 무음이 정상"
+}

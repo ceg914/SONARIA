@@ -1,0 +1,86 @@
+{
+  "id": "T15",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:40+0000"
+  },
+  "results": {
+    "roundtrip_equal": true,
+    "roundtrip_report": {
+      "requested": "20261201T025040-7a82c87a",
+      "loaded": "20261201T025040-7a82c87a",
+      "skipped": []
+    },
+    "second_equal": true,
+    "failure_injection": {
+      "after_first_part": {
+        "loaded_previous": true,
+        "loaded_revision": "20261201T025040-1616aa5e",
+        "temp_cleaned": [
+          ".tmp-20261201T025040-a909fd57"
+        ]
+      },
+      "before_revision_rename": {
+        "loaded_previous": true,
+        "loaded_revision": "20261201T025040-1616aa5e",
+        "temp_cleaned": [
+          ".tmp-20261201T025040-5bd77030"
+        ]
+      },
+      "before_manifest_replace": {
+        "loaded_previous": true,
+        "loaded_revision": "20261201T025040-1616aa5e",
+        "temp_cleaned": []
+      },
+      "before_manifest_rename": {
+        "loaded_previous": true,
+        "loaded_revision": "20261201T025040-1616aa5e",
+        "temp_cleaned": [
+          "project.json.tmp"
+        ]
+      }
+    },
+    "corruption": {
+      "fell_back_to": "20261201T025040-1616aa5e",
+      "expected": "20261201T025040-1616aa5e",
+      "equal_previous": true,
+      "skipped": [
+        {
+          "revision": "20261201T025040-74fdcbeb",
+          "error": "리비전 20261201T025040-74fdcbeb의 composition.json 해시 불일치"
+        }
+      ],
+      "quarantined": true,
+      "corrupt_original_kept": true
+    },
+    "locks": {
+      "same_path_other_session": "거부: 다른 세션이 이 프로젝트를 열고 있습니다(PID 21601)",
+      "copied_lock_file_present": true,
+      "copy_opened": true,
+      "stale_lock_taken_over": true,
+      "released": true
+    },
+    "migration_v0_to_v1": true,
+    "newer_schema_rejected": true,
+    "validation": {
+      "pitch_128": "거부",
+      "length_0": "거부",
+      "nan_gain": "거부",
+      "dangling_track": "거부",
+      "duplicate_note_id": "거부"
+    }
+  },
+  "revisions": [
+    "20261201T025040-7a82c87a",
+    "20261201T025040-1616aa5e",
+    "20261201T025040-74fdcbeb"
+  ],
+  "scope": "Linux ext4/overlay 파일 시스템. Windows NTFS의 os.replace·잠금은 미검증",
+  "command": "pytest tests/step0/test_t15_storage.py"
+}

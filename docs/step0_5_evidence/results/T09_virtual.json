@@ -1,0 +1,32 @@
+{
+  "id": "T09_virtual",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:52:45+0000"
+  },
+  "steps": [
+    {
+      "step": "null 장치로 전환, 정지 명령 반영 후",
+      "active_voices_0.5s": 0,
+      "active_voices_13.5s": 0,
+      "playing": false
+    },
+    {
+      "step": "null 장치에서 재개 3초 후 정지",
+      "callbacks": 3094,
+      "active_voices_playing": 135,
+      "active_voices_13s_after_stop": 0,
+      "underflows": 1
+    }
+  ],
+  "portaudio": "가상 장치(pulse) 없음 — PortAudio 실패 주입 단계 BLOCKED",
+  "stuck_notes": false,
+  "scope": "가상 장치(PulseAudio null sink via ALSA) 실패 주입 + null 장치 전환. 실제 USB/WASAPI 장치 분리는 BLOCKED",
+  "command": "python tools/run_realtime_step0.py t09"
+}

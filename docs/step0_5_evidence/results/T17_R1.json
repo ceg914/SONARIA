@@ -1,0 +1,172 @@
+{
+  "id": "T17_R1",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:50+0000"
+  },
+  "builtin": {
+    "lunar_cathedral": {
+      "original_colors_unchanged": true,
+      "new_tokens": {
+        "selection_bg": "#3A3F4B",
+        "selection_border": "#A5B4CF",
+        "focus_ring": "#EBEDF4",
+        "interactive_border": "#6D6F76"
+      },
+      "required_contrast": {
+        "text_primary/background": 16.12,
+        "text_primary/panel": 14.21,
+        "text_primary/selection_bg": 9.01,
+        "selection_border/panel": 7.94,
+        "selection_border/background": 9.0,
+        "selection_border/selection_bg": 5.03,
+        "focus_ring/panel": 14.21,
+        "focus_ring/background": 16.12,
+        "focus_ring/selection_bg": 9.01,
+        "interactive_border/panel": 3.31,
+        "interactive_border/background": 3.76
+      },
+      "failures": []
+    },
+    "obsidian_crown": {
+      "original_colors_unchanged": true,
+      "new_tokens": {
+        "selection_bg": "#433D31",
+        "selection_border": "#D0B47A",
+        "focus_ring": "#E7E5E0",
+        "interactive_border": "#6F6E6D"
+      },
+      "required_contrast": {
+        "text_primary/background": 15.12,
+        "text_primary/panel": 13.66,
+        "text_primary/selection_bg": 8.55,
+        "selection_border/panel": 8.59,
+        "selection_border/background": 9.51,
+        "selection_border/selection_bg": 5.38,
+        "focus_ring/panel": 13.66,
+        "focus_ring/background": 15.12,
+        "focus_ring/selection_bg": 8.55,
+        "interactive_border/panel": 3.38,
+        "interactive_border/background": 3.74
+      },
+      "failures": []
+    },
+    "eclipse_cathedral": {
+      "original_colors_unchanged": true,
+      "new_tokens": {
+        "selection_bg": "#3A3F4B",
+        "selection_border": "#A5B4CF",
+        "focus_ring": "#D0B47A",
+        "interactive_border": "#6D6F76"
+      },
+      "required_contrast": {
+        "text_primary/background": 16.12,
+        "text_primary/panel": 14.21,
+        "text_primary/selection_bg": 9.01,
+        "selection_border/panel": 7.94,
+        "selection_border/background": 9.0,
+        "selection_border/selection_bg": 5.03,
+        "focus_ring/panel": 8.31,
+        "focus_ring/background": 9.42,
+        "focus_ring/selection_bg": 5.27,
+        "interactive_border/panel": 3.31,
+        "interactive_border/background": 3.76
+      },
+      "failures": []
+    }
+  },
+  "pixels": {
+    "lunar_cathedral": {
+      "got": {
+        "interactive_border": "#6D6F76",
+        "focus_ring": "#EBEDF4",
+        "selection_border": "#A5B4CF",
+        "selection_bg": "#3A3F4B"
+      },
+      "expected": {
+        "interactive_border": "#6D6F76",
+        "focus_ring": "#EBEDF4",
+        "selection_border": "#A5B4CF",
+        "selection_bg": "#3A3F4B"
+      },
+      "match": {
+        "interactive_border": true,
+        "focus_ring": true,
+        "selection_border": true,
+        "selection_bg": true
+      }
+    },
+    "obsidian_crown": {
+      "got": {
+        "interactive_border": "#6F6E6D",
+        "focus_ring": "#E7E5E0",
+        "selection_border": "#D0B47A",
+        "selection_bg": "#433D31"
+      },
+      "expected": {
+        "interactive_border": "#6F6E6D",
+        "focus_ring": "#E7E5E0",
+        "selection_border": "#D0B47A",
+        "selection_bg": "#433D31"
+      },
+      "match": {
+        "interactive_border": true,
+        "focus_ring": true,
+        "selection_border": true,
+        "selection_bg": true
+      }
+    },
+    "eclipse_cathedral": {
+      "got": {
+        "interactive_border": "#6D6F76",
+        "focus_ring": "#D0B47A",
+        "selection_border": "#A5B4CF",
+        "selection_bg": "#3A3F4B"
+      },
+      "expected": {
+        "interactive_border": "#6D6F76",
+        "focus_ring": "#D0B47A",
+        "selection_border": "#A5B4CF",
+        "selection_bg": "#3A3F4B"
+      },
+      "match": {
+        "interactive_border": true,
+        "focus_ring": true,
+        "selection_border": true,
+        "selection_bg": true
+      }
+    }
+  },
+  "user_themes": {
+    "low_contrast_focus": {
+      "contrast_warnings": [
+        "대비 미달(포커스 표시): focus_ring/panel 1.19:1 < 3.0:1",
+        "대비 미달(포커스 표시): focus_ring/background 1.35:1 < 3.0:1",
+        "대비 미달(포커스 표시(선택 항목 위)): focus_ring/selection_bg 1.32:1 < 3.0:1"
+      ],
+      "user_colors_kept": true
+    },
+    "old_format_no_new_tokens": {
+      "contrast_warnings": [],
+      "user_colors_kept": true
+    },
+    "light_panel_with_default_interaction": {
+      "contrast_warnings": [
+        "대비 미달(선택 영역 위 텍스트): text_primary/selection_bg 1.65:1 < 4.5:1",
+        "대비 미달(선택 표시): selection_border/panel 2.09:1 < 3.0:1",
+        "대비 미달(선택 표시): selection_border/background 1.91:1 < 3.0:1",
+        "대비 미달(포커스 표시): focus_ring/panel 2.00:1 < 3.0:1",
+        "대비 미달(포커스 표시): focus_ring/background 1.82:1 < 3.0:1"
+      ],
+      "user_colors_kept": true
+    }
+  },
+  "command": "pytest tests/step0/test_t17_r1_theme_contrast.py",
+  "note": "offscreen 렌더. 실제 Windows DPI·사람의 식별성은 미검증"
+}

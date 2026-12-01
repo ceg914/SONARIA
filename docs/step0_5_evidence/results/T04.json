@@ -1,0 +1,238 @@
+{
+  "id": "T04",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:49:03+0000"
+  },
+  "patches": [
+    {
+      "patch": "musescore_piano_sf3",
+      "engine": "fluidsynth",
+      "file": "/usr/share/sounds/sf3/MuseScore_General_Lite.sf3",
+      "program": 0,
+      "info": {
+        "engine": "fluidsynth",
+        "engine_version": "2.3.4",
+        "unknown_opcodes": [],
+        "key_labels": [],
+        "features": {
+          "cc": "yes",
+          "key_range": "unknown(공개 API에서 zone 조회 불가)",
+          "note_on_off": "yes",
+          "pitch_bend": "yes(기본 ±2반음)",
+          "sustain_cc64": "yes",
+          "velocity": "yes",
+          "velocity_layers": "unknown"
+        }
+      },
+      "peak_dbfs": -21.809051177288023,
+      "onset_sample": 12040,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -37.13037811342987,
+      "rms_after_off_db": [
+        -62.1,
+        -111.2,
+        -180.6,
+        -240.0,
+        -240.0
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -58.37,
+          -45.79,
+          -38.38,
+          -34.75,
+          -32.63
+        ],
+        "centroid_hz": [
+          453.1,
+          604.4,
+          748.1,
+          973.3,
+          1213.3
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -240.0,
+        "10": -240.0,
+        "120": -240.0,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -53.6,
+        "rms_db_without": -109.6,
+        "difference_db": 56.0
+      },
+      "pitch_bend": {
+        "f_before": 523.33,
+        "f_after": 586.78,
+        "ratio": 1.12124,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": -1.9
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T04_musescore_piano_sf3_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T04_musescore_piano_sf3_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_24",
+          "max_abs_error": 6.705522537231445e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T04_musescore_piano_sf3_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.7389655113220215e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    },
+    {
+      "patch": "musescore_musicbox_sf3",
+      "engine": "fluidsynth",
+      "file": "/usr/share/sounds/sf3/MuseScore_General_Lite.sf3",
+      "program": 10,
+      "info": {
+        "engine": "fluidsynth",
+        "engine_version": "2.3.4",
+        "unknown_opcodes": [],
+        "key_labels": [],
+        "features": {
+          "cc": "yes",
+          "key_range": "unknown(공개 API에서 zone 조회 불가)",
+          "note_on_off": "yes",
+          "pitch_bend": "yes(기본 ±2반음)",
+          "sustain_cc64": "yes",
+          "velocity": "yes",
+          "velocity_layers": "unknown"
+        }
+      },
+      "peak_dbfs": -25.651294081081165,
+      "onset_sample": 12035,
+      "scheduled_sample": 12000,
+      "rms_hold_db": -44.000248094921346,
+      "rms_after_off_db": [
+        -70.3,
+        -84.2,
+        -98.0,
+        -125.6,
+        -240.0
+      ],
+      "voices_end": 0,
+      "non_finite": 0,
+      "velocity": {
+        "velocities": [
+          20,
+          50,
+          80,
+          110,
+          127
+        ],
+        "rms_db": [
+          -65.21,
+          -52.01,
+          -45.21,
+          -40.61,
+          -38.51
+        ],
+        "centroid_hz": [
+          1094.9,
+          1094.9,
+          1094.9,
+          1094.9,
+          1094.9
+        ],
+        "monotonic": true
+      },
+      "out_of_range_peak_dbfs": {
+        "0": -33.6,
+        "10": -32.0,
+        "120": -27.4,
+        "127": -240.0
+      },
+      "sustain_cc64": {
+        "rms_db_with": -66.7,
+        "rms_db_without": -64.5,
+        "difference_db": -2.2
+      },
+      "pitch_bend": {
+        "f_before": 521.12,
+        "f_after": 584.26,
+        "ratio": 1.12117,
+        "expected_ratio_2st": 1.12245,
+        "error_cents": -2.0
+      },
+      "panic": {
+        "voices_after": 0,
+        "peak_after_dbfs": -240.0
+      },
+      "wav": {
+        "float32": {
+          "path": "<repo>/artifacts/step0/wav/T04_musescore_musicbox_sf3_float32.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "FLOAT",
+          "max_abs_error": 0.0,
+          "ok": true
+        },
+        "pcm24": {
+          "path": "<repo>/artifacts/step0/wav/T04_musescore_musicbox_sf3_pcm24.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_24",
+          "max_abs_error": 6.332993507385254e-08,
+          "ok": true
+        },
+        "pcm16": {
+          "path": "<repo>/artifacts/step0/wav/T04_musescore_musicbox_sf3_pcm16.wav",
+          "samplerate": 48000,
+          "channels": 2,
+          "frames": 252000,
+          "subtype": "PCM_16",
+          "max_abs_error": 1.6167759895324707e-05,
+          "ok": true
+        }
+      },
+      "fail_reasons": []
+    }
+  ],
+  "fail_reasons": [],
+  "command": "pytest tests/step0/test_t03_t05_synthesis.py -k t04",
+  "listening": "청취 미검증(헤드리스 환경, 사람이 듣지 않음)"
+}

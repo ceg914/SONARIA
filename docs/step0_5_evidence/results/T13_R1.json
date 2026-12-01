@@ -1,0 +1,76 @@
+{
+  "id": "T13_R1",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:40+0000"
+  },
+  "fixtures": {
+    "gemini_interactions_function_call.json": {
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1840,
+        "output_tokens": 205
+      },
+      "stop": "requires_action"
+    },
+    "gemini_interactions_json.json": {
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1830,
+        "output_tokens": 200
+      },
+      "stop": "completed"
+    },
+    "openai_function_call_strict_nulls.json": {
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1834,
+        "output_tokens": 212
+      },
+      "stop": "completed"
+    },
+    "gemini_function_call.json": {
+      "equal_to_common": true,
+      "usage": {
+        "input_tokens": 1850,
+        "output_tokens": 220
+      },
+      "stop": "STOP"
+    },
+    "gemini_interactions_failed.json": {
+      "suggestion": null,
+      "refusal": "모델이 요청을 완료하지 못함"
+    },
+    "wrong_function": "거부: gemini: 허용하지 않은 함수 'run_shell'"
+  },
+  "strict_schema_rules": {
+    "openai": {
+      "violations": [],
+      "size_bytes": 3016
+    },
+    "anthropic": {
+      "violations": [],
+      "size_bytes": 2577
+    },
+    "gemini": {
+      "violations": [],
+      "size_bytes": 2836
+    }
+  },
+  "real_calls": "BLOCKED: API 키 없음, 비용 승인 없음",
+  "doc_sources": [
+    "https://developers.openai.com/api/docs/guides/function-calling.md",
+    "https://developers.openai.com/api/docs/guides/structured-outputs.md",
+    "https://aistudio.google.com/docs/function-calling.md",
+    "https://aistudio.google.com/api-reference/interactions-api/create-interaction.md",
+    "https://aistudio.google.com/docs/structured-output.md",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+  ],
+  "command": "pytest tests/step0/test_t13_r1_api_specs.py"
+}

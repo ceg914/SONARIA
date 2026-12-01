@@ -1,0 +1,40 @@
+{
+  "id": "T21",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:52:14+0000"
+  },
+  "scope": "동일 코어(Engine::process) 사용 확인 + null 장치 콜백 캡처와 오프라인 렌더 비교. 실제 장치 출력 캡처(루프백)는 BLOCKED",
+  "results": {
+    "rt_same_config": {
+      "frames_compared": 384000,
+      "bit_identical": true,
+      "max_abs_diff": 0.0,
+      "diff_rms_db": -240.0,
+      "first_diff_sample": null,
+      "device": "null",
+      "callbacks": 1592
+    },
+    "rt_live_streaming": {
+      "frames_compared": 384000,
+      "bit_identical": false,
+      "max_abs_diff": 0.00020204484462738037,
+      "diff_rms_db": -92.0424258894285,
+      "first_diff_sample": 700,
+      "device": "null",
+      "callbacks": 1591
+    },
+    "offline_block_256_vs_1000": {
+      "bit_identical": false,
+      "max_abs_diff": 0.0008238926529884338,
+      "diff_rms_db": -80.3476815654189
+    }
+  },
+  "command": "python tools/run_realtime_step0.py t21"
+}

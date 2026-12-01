@@ -1,0 +1,340 @@
+{
+ "id": "T19_R1",
+ "status": "FAIL",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpu_count": 4,
+  "ram_gb": 15.7,
+  "time": "2026-12-01T02:41:07+0000"
+ },
+ "criteria": "- fixture: tests/step0/fixtures/melody_mono.mid (22음)\n  - 대상: VSCO 하프(sfizz), VSCO 플루트 지속 키스위치 36(liquidsfz)\n  - 검출: librosa.onset.onset_detect 기본값(22,050 Hz 재표본), mir_eval.onset.f_measure, 창 ±50 ms\n  - 통과: 악기별 onset F1 >= 0.9\n  - 바뀐 것: 보정 표(tools/measure_latency.py, 지표 t10_ms)로 ILC를 켜고 render_from(0)으로 곡 위치에 맞춰 렌더\n참고 분석(판정에 쓰지 않음): attack50 표로 보정했을 때의 F1, 검출 onset 분류(일치/음 끝 근처/음 중간)",
+ "instruments": {
+  "harp": {
+   "before_ilc": {
+    "f1": 0.5,
+    "precision": 0.5,
+    "recall": 0.5,
+    "detected": 22,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 49.4,
+     "min": 36.8,
+     "max": 62.9
+    },
+    "detected_classification": {
+     "matched": 11,
+     "near_note_end": 0,
+     "mid_note_or_other": 11
+    },
+    "mid_note_fp_ms_after_note_start": [
+     50,
+     50,
+     51,
+     52,
+     52,
+     53,
+     54,
+     54,
+     56,
+     58,
+     63
+    ],
+    "missed_reference_notes": [
+     {
+      "index": 1,
+      "nearest_ms": 50.3
+     },
+     {
+      "index": 3,
+      "nearest_ms": 52.3
+     },
+     {
+      "index": 4,
+      "nearest_ms": 54.2
+     },
+     {
+      "index": 6,
+      "nearest_ms": 58.1
+     },
+     {
+      "index": 9,
+      "nearest_ms": 51.3
+     },
+     {
+      "index": 11,
+      "nearest_ms": 53.2
+     },
+     {
+      "index": 17,
+      "nearest_ms": 50.4
+     },
+     {
+      "index": 18,
+      "nearest_ms": 62.9
+     },
+     {
+      "index": 19,
+      "nearest_ms": 52.3
+     },
+     {
+      "index": 20,
+      "nearest_ms": 54.2
+     },
+     {
+      "index": 21,
+      "nearest_ms": 56.2
+     }
+    ],
+    "original_notes_unchanged": true,
+    "preroll_samples": 0,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_harp_before_ilc.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_harp_before_ilc_with_click.wav"
+   },
+   "after_ilc_t10": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "detected": 22,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 25.2,
+     "min": 13.6,
+     "max": 34.9
+    },
+    "detected_classification": {
+     "matched": 22,
+     "near_note_end": 0,
+     "mid_note_or_other": 0
+    },
+    "mid_note_fp_ms_after_note_start": [],
+    "missed_reference_notes": [],
+    "original_notes_unchanged": true,
+    "preroll_samples": 1369,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_harp_after_ilc_t10.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_harp_after_ilc_t10_with_click.wav"
+   },
+   "after_ilc_attack50_reference": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "detected": 22,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 20.8,
+     "min": 1.9,
+     "max": 31.0
+    },
+    "detected_classification": {
+     "matched": 22,
+     "near_note_end": 0,
+     "mid_note_or_other": 0
+    },
+    "mid_note_fp_ms_after_note_start": [],
+    "missed_reference_notes": [],
+    "original_notes_unchanged": true,
+    "preroll_samples": 1709,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_harp_after_ilc_attack50_reference.wav"
+   },
+   "T19_R1_pass": true
+  },
+  "flute": {
+   "before_ilc": {
+    "f1": 0.348,
+    "precision": 0.255,
+    "recall": 0.545,
+    "detected": 47,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 46.8,
+     "min": -134.5,
+     "max": 132.6
+    },
+    "detected_classification": {
+     "matched": 12,
+     "near_note_end": 5,
+     "mid_note_or_other": 30
+    },
+    "mid_note_fp_ms_after_note_start": [
+     50,
+     50,
+     52,
+     53,
+     63,
+     94,
+     95,
+     97,
+     101,
+     105,
+     106,
+     109,
+     122,
+     132,
+     133,
+     143,
+     144,
+     149,
+     157,
+     162,
+     164,
+     169,
+     178,
+     179,
+     191,
+     219,
+     221,
+     385,
+     443,
+     495
+    ],
+    "missed_reference_notes": [
+     {
+      "index": 1,
+      "nearest_ms": 50.3
+     },
+     {
+      "index": 2,
+      "nearest_ms": 132.6
+     },
+     {
+      "index": 6,
+      "nearest_ms": 104.5
+     },
+     {
+      "index": 9,
+      "nearest_ms": -134.5
+     },
+     {
+      "index": 10,
+      "nearest_ms": -121.9
+     },
+     {
+      "index": 11,
+      "nearest_ms": 53.2
+     },
+     {
+      "index": 17,
+      "nearest_ms": 50.4
+     },
+     {
+      "index": 18,
+      "nearest_ms": 62.9
+     },
+     {
+      "index": 19,
+      "nearest_ms": 52.3
+     },
+     {
+      "index": 21,
+      "nearest_ms": -59.9
+     }
+    ],
+    "original_notes_unchanged": true,
+    "preroll_samples": 0,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_flute_before_ilc.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_flute_before_ilc_with_click.wav"
+   },
+   "after_ilc_t10": {
+    "f1": 0.576,
+    "precision": 0.432,
+    "recall": 0.864,
+    "detected": 44,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 15.0,
+     "min": -9.6,
+     "max": 81.3
+    },
+    "detected_classification": {
+     "matched": 19,
+     "near_note_end": 7,
+     "mid_note_or_other": 18
+    },
+    "mid_note_fp_ms_after_note_start": [
+     51,
+     54,
+     63,
+     70,
+     72,
+     75,
+     76,
+     79,
+     81,
+     83,
+     86,
+     89,
+     98,
+     420,
+     443,
+     472,
+     1031
+    ],
+    "missed_reference_notes": [
+     {
+      "index": 6,
+      "nearest_ms": 81.3
+     },
+     {
+      "index": 9,
+      "nearest_ms": 51.3
+     },
+     {
+      "index": 21,
+      "nearest_ms": 79.4
+     }
+    ],
+    "original_notes_unchanged": true,
+    "preroll_samples": 5899,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_flute_after_ilc_t10.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_flute_after_ilc_t10_with_click.wav"
+   },
+   "after_ilc_attack50_reference": {
+    "f1": 0.629,
+    "precision": 0.458,
+    "recall": 1.0,
+    "detected": 48,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": -11.6,
+     "min": -29.9,
+     "max": 36.8
+    },
+    "detected_classification": {
+     "matched": 29,
+     "near_note_end": 7,
+     "mid_note_or_other": 12
+    },
+    "mid_note_fp_ms_after_note_start": [
+     51,
+     56,
+     115,
+     180,
+     333,
+     397,
+     397,
+     447,
+     449,
+     449,
+     985
+    ],
+    "missed_reference_notes": [],
+    "original_notes_unchanged": true,
+    "preroll_samples": 8012,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_flute_after_ilc_attack50_reference.wav"
+   },
+   "T19_R1_pass": false
+  }
+ },
+ "previous_T19": "FAIL(보존, docs/step0_evidence/results/T19.json)",
+ "listening": "청취 미검증(사용자 확인용 WAV 제공)",
+ "command": "python tools/run_t19_r1.py",
+ "history": "첫 T19-R1 실행(플루트 F1 0.486)은 플루트 지연 표가 키스위치 처리 오류로 스타카토를 측정한 상태였다. 기록은 artifacts/step0/results/T19_R1_superseded_keyswitch_bug.json에 보존"
+}

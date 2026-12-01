@@ -1,0 +1,2796 @@
+{
+  "id": "SFZ_COMPAT",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:38:14+0000"
+  },
+  "engines": [
+    "sfizz",
+    "liquidsfz"
+  ],
+  "summary": {
+    "sfizz": {
+      "parser_accepted": 348,
+      "parser_total": 475,
+      "behaviour_ok": [
+        "amp_veltrack_0",
+        "ampeg_attack_release",
+        "bend_up_1200",
+        "cc20_amplitude",
+        "define_include",
+        "filter_lpf",
+        "group_off_by_choke",
+        "keyswitch_sw_last",
+        "loop_continuous",
+        "note_offset_control",
+        "offset_24000",
+        "pitch_keytrack_0",
+        "round_robin_seq",
+        "sustain_pedal_cc64",
+        "transpose_12",
+        "trigger_legato",
+        "trigger_release",
+        "tune_100",
+        "velocity_layers",
+        "xfade_velocity"
+      ],
+      "behaviour_fail": [
+        "cc_amplitude"
+      ]
+    },
+    "liquidsfz": {
+      "parser_accepted": 233,
+      "parser_total": 475,
+      "behaviour_ok": [
+        "amp_veltrack_0",
+        "ampeg_attack_release",
+        "bend_up_1200",
+        "cc20_amplitude",
+        "define_include",
+        "filter_lpf",
+        "group_off_by_choke",
+        "keyswitch_sw_last",
+        "loop_continuous",
+        "offset_24000",
+        "pitch_keytrack_0",
+        "round_robin_seq",
+        "sustain_pedal_cc64",
+        "transpose_12",
+        "trigger_legato",
+        "trigger_release",
+        "tune_100",
+        "velocity_layers",
+        "xfade_velocity"
+      ],
+      "behaviour_fail": [
+        "cc_amplitude",
+        "note_offset_control"
+      ]
+    }
+  },
+  "parser_differences": {
+    "amp_keycenter": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "amp_keytrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "amp_veltrack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "ampeg_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "ampeg_veltodepth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "bend_smooth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "bend_step": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "count": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "cutoff1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "cutoff1_chanaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "cutoff1_polyaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "delay_curvecc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "direction": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "effect1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_ampeg": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_cutoff1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_dynamic": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_eq1bw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_eq1freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_eq1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_fil1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_freq_lfo1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_level1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_level1_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_pan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_pitch": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_position": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_resonance1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_shape1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_sustain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_time1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_time1_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_volume": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_width": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "end_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eq1_type": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eq1_veltofreq": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eq1_veltogain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_keycenter": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_keytrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_random": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_type": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_veltrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_veltrack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_veltrack_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fileg_depthcc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "fileg_veltodepth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "global_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "group_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hibend": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hibpm": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hichan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hichanaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hihdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hipolyaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hiprog": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hitimer": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_beats": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_count": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_cutoff1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_eq1bw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_eq1freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_eq1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_fil1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_freq_lfo1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_freq_lfo1_oncc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_offset1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_pan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_position": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_ratio1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_resonance1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_scale1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_step1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_steps": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_wave1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_width": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lobend": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lobpm": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lochan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lochanaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lohdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loop_crossfade": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loop_end_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loop_start_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lopolyaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loprog": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lotimer": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "master_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "note_polyphony": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "note_selfmask": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_detune": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_mod_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_mode": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_multi": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_phase": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_quality": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "output": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "phase": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "pitch_veltrack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pitch_veltrack_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pitcheg_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pitcheg_veltodepth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "polyphony": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "position": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "resonance1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "rt_dead": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sample_quality": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sostenuto_cc": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sostenuto_lo": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sostenuto_sw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start_hicc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start_hihdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start_locc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start_lohdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sustain_lo": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sustain_sw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_down": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_previous": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_up": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_vel": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    }
+  },
+  "parser_probe": {
+    "amp_keycenter": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "amp_keytrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "amp_random": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amp_velcurve_1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amp_veltrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amp_veltrack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "amp_veltrack_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_attack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_attack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_attack_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_attackcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_decay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_decay_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_decay_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_decaycc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_delay_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_delay_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_delaycc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "ampeg_hold": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_hold_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_hold_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_holdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_release": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_release_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_release_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_releasecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_sustain": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_sustain_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_sustain_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_sustaincc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_vel2attack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_vel2decay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_vel2delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_vel2hold": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_vel2release": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_vel2sustain": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "ampeg_veltodepth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "amplfo_delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplfo_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplfo_depthcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplfo_fade": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplfo_freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplfo_freqcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplitude_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplitude_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "amplitude_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "apan_depth": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "apan_dry": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "apan_freq": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "apan_phase": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "apan_waveform": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "apan_wet": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "apf_1p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "attack": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "base1data": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "bend_down": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "bend_smooth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "bend_step": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "bend_up": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "bitred": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "bpf_1p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "bpf_2p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "bpf_2p_sv": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "bpk_2p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "brf_1p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "brf_2p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "brf_2p_sv": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "bus": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "comp_attack": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "comp_gain": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "comp_ratio": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "comp_release": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "comp_stlink": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "comp_threshold": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "control": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "count": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "current": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "curve": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "cutoff": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "cutoff1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "cutoff1_chanaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "cutoff1_polyaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "cutoff2": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "cutoff2_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "cutoff2_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "cutoff2_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "cutoff_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "cutoff_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "cutoff_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "data": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "decay": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "decim": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "delay_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "delay_curvecc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "delay_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "delay_random": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "direction": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "directtomain": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "disto_depth": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "disto_dry": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "disto_stages": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "disto_tone": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "disto_wet": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "effect": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "effect1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_ampeg": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_cutoff1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_dynamic": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_eq1bw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_eq1freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_eq1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_fil1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_freq_lfo1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_level1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_level1_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_pan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_pitch": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_position": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_resonance1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_shape1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_sustain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_time1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_time1_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_volume": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eg1_width": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "end": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "end_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "envelope_and_age": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "eq1_bw": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_bw_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_bwcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_freq_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_freqcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_gain_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_gaincc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_type": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eq1_vel2gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "eq1_veltofreq": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eq1_veltogain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "eq_bw": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "eq_freq": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "eq_gain": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "eq_type": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "fast": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "fil1_gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_keycenter": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_keytrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_random": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_type": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_veltrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_veltrack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil1_veltrack_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fil2_keycenter": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fil2_keytrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fil2_type": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fil2_veltrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fil_keycenter": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fil_keytrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fil_type": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fil_veltrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_attack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_attack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_attack_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_attackcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_decay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_decay_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_decay_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_decaycc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_delay_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_delay_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_delaycc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_depth_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_depth_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_depthcc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "fileg_hold": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_hold_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_hold_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_holdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_release": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_release_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_release_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_releasecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_sustain": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_sustain_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_sustain_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_sustaincc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_vel2attack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_vel2decay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_vel2delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_vel2depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_vel2hold": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_vel2release": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_vel2sustain": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fileg_veltodepth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "fillfo_delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fillfo_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fillfo_depthcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fillfo_fade": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fillfo_freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "fillfo_freqcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "filter_cutoff": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "filter_resonance": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "filter_type": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "first": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "fx1tomain": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "fx1tomix": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "gain_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "gain_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "gate_attack": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "gate_hold": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "gate_release": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "gate_stlink": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "gate_threshold": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "global": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "global_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "global_volume": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "group": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "group_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "group_label": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "group_volume": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "hibend": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hibpm": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hicc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "hichan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hichanaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hihdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hikey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "hint_ram_based": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hint_stealing": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hint_sustain_cancels_release": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hipolyaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hiprog": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hirand": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "hitimer": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "hivel": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "hpf_1p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hpf_2p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hpf_2p_sv": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hpf_4p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hpf_6p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hsh": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "hshelf": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "image": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "image_controls": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "key": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "label_cc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "label_key1": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "legato": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_beats": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_count": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_cutoff": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_cutoff1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_cutoff_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_delay_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_eq1bw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_eq1freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_eq1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_fade": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_fade_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_fil1gain": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_freq_lfo1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_freq_lfo1_oncc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_freq_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_offset1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_pan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_phase": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_phase_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_pitch": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_pitch_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_pitch_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_position": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_ratio1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_resonance1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_scale1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_step1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_steps": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_volume": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_volume_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_wave": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lfo1_wave1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lfo1_width": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lobend": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lobpm": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "locc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lochan": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lochanaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lohdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lokey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "loop_continuous": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "loop_count": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "loop_crossfade": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loop_end": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "loop_end_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loop_mode": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "loop_start": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "loop_start_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loop_sustain": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "loopend": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "loopmode": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "loopstart": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lopolyaft": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "loprog": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lorand": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lotimer": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "lovel": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "lpf_1p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "lpf_2p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "lpf_2p_sv": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "lpf_4p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "lpf_6p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "lsh": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "lshelf": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "mask": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "master": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "master_amplitude": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "master_label": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "master_volume": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "name": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "no_loop": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "normal": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "note_offset": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "note_polyphony": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "note_selfmask": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "octave_offset": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "off": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "off_by": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "off_mode": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "off_time": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "offby": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "offset": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "offset_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "offset_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "offset_random": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "oldest": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "on": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "on_hicc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "on_locc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "one_shot": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "oscillator": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_detune": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_mod_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_mode": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_multi": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_phase": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "oscillator_quality": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "output": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pan": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pan_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pan_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pan_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "path": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "peak": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "peq": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "phase": {
+      "sfizz": "unknown",
+      "liquidsfz": "accepted"
+    },
+    "pink": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "pitch": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitch_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitch_keycenter": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitch_keytrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitch_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitch_random": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitch_veltrack": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitch_veltrack_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pitch_veltrack_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pitcheg_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pitcheg_veltodepth": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "pitchlfo_delay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitchlfo_depth": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitchlfo_depthcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitchlfo_fade": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitchlfo_freq": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pitchlfo_freqcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "pkf_2p": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "polyphony": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "position": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "power": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "previous": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "rectify": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "rectify_mode": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "region": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "region_label": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "release": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "release_key": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "resonance": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "resonance1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "resonance2": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "resonance2_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "resonance2_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "resonance2_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "resonance_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "resonance_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "resonance_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "reverb_damp": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "reverb_dry": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "reverb_input": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "reverb_predelay": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "reverb_size": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "reverb_tone": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "reverb_type": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "reverb_wet": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "rt_dead": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "rt_decay": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sample_quality": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "seq_length": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "seq_position": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "set_cc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "set_hdcc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "set_realcc1": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "sostenuto_cc": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sostenuto_lo": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sostenuto_sw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "start_hicc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start_hihdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start_locc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "start_lohdcc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "strings_number": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "strings_wet": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "sustain": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "sustain_cc": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sustain_lo": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sustain_sw": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_default": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sw_down": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_hikey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sw_hilast": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sw_label": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sw_last": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sw_lokey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sw_lolast": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "sw_previous": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_up": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "sw_vel": {
+      "sfizz": "accepted",
+      "liquidsfz": "unknown"
+    },
+    "time": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "transpose": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "trigger": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "tune": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "tune_cc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "tune_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "tune_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "tuning": {
+      "sfizz": "unknown",
+      "liquidsfz": "unknown"
+    },
+    "volume": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "volume_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "volume_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "width": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "width_curvecc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "width_oncc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xf_cccurve": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xf_keycurve": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xf_velcurve": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfin_hicc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfin_hikey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfin_hivel": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfin_locc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfin_lokey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfin_lovel": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfout_hicc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfout_hikey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfout_hivel": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfout_locc1": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfout_lokey": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    },
+    "xfout_lovel": {
+      "sfizz": "accepted",
+      "liquidsfz": "accepted"
+    }
+  },
+  "behaviour": {
+    "velocity_layers": {
+      "note": "",
+      "sfizz": {
+        "centroid_soft": 440.1,
+        "centroid_loud": 1295.2,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "centroid_soft": 440.0,
+        "centroid_loud": 1292.4,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "keyswitch_sw_last": {
+      "note": "",
+      "sfizz": {
+        "f_after_sw25": 660.0,
+        "f_after_sw24": 440.0,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f_after_sw25": 660.0,
+        "f_after_sw24": 440.0,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "round_robin_seq": {
+      "note": "",
+      "sfizz": {
+        "f": [
+          440.0,
+          466.2,
+          440.0
+        ],
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f": [
+          440.0,
+          466.2,
+          440.0
+        ],
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "loop_continuous": {
+      "note": "0.3초 샘플을 0.1~0.2초 구간 반복. 반복이 없으면 0.3초 뒤 무음",
+      "sfizz": {
+        "level_at_1_2s_db": -24.7,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "level_at_1_2s_db": -20.3,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "ampeg_attack_release": {
+      "note": "0.2초 attack: 시작이 작아야 함, 0.5초 release: note off 0.2초 뒤에도 소리 남음",
+      "sfizz": {
+        "level_0_02s": -43.5,
+        "level_0_5s": -24.7,
+        "level_1_2s": -53.8,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "level_0_02s": -39.1,
+        "level_0_5s": -20.3,
+        "level_1_2s": -43.2,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "amp_veltrack_0": {
+      "note": "",
+      "sfizz": {
+        "lv_vel20": -20.5,
+        "lv_vel127": -20.5,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "lv_vel20": -16.2,
+        "lv_vel127": -16.2,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "cc20_amplitude": {
+      "note": "기본 CC7(볼륨)과 겹치지 않는 CC20. amplitude 기본값(100)",
+      "sfizz": {
+        "lv_cc20_10": -46.8,
+        "lv_cc20_127": -24.7,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "lv_cc20_10": -42.4,
+        "lv_cc20_127": -20.3,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "cc_amplitude": {
+      "note": "첫 설계(amplitude=0에서 CC7로 올림). 결과 보존용으로 남김. 두 엔진 모두 무음이면 amplitude_oncc를 곱으로 적용한다는 뜻",
+      "sfizz": {
+        "lv_cc7_10": -240.0,
+        "lv_cc7_127": -240.0,
+        "ok": false,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "lv_cc7_10": -240.0,
+        "lv_cc7_127": -240.0,
+        "ok": false,
+        "unknown_opcodes": []
+      }
+    },
+    "bend_up_1200": {
+      "note": "",
+      "sfizz": {
+        "f_before": 440.0,
+        "f_after": 880.0,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f_before": 440.0,
+        "f_after": 879.9,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "trigger_release": {
+      "note": "",
+      "sfizz": {
+        "f_after_off": 880.0,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f_after_off": 880.0,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "group_off_by_choke": {
+      "note": "key 71 연주 시 group 1(440 Hz)이 끊겨 660 Hz만 남아야 함",
+      "sfizz": {
+        "f_after_choke": 660.0,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f_after_choke": 660.0,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "tune_100": {
+      "note": "",
+      "sfizz": {
+        "f": 466.2,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f": 466.2,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "transpose_12": {
+      "note": "",
+      "sfizz": {
+        "f": 880.0,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f": 880.0,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "pitch_keytrack_0": {
+      "note": "",
+      "sfizz": {
+        "f": 440.0,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f": 440.0,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "offset_24000": {
+      "note": "0.5초 무음 뒤 소리 샘플, offset으로 무음 건너뜀",
+      "sfizz": {
+        "level_first_0_2s": -24.7,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "level_first_0_2s": -20.3,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "filter_lpf": {
+      "note": "필터 없음 기준 중심 주파수는 약 1,200 Hz",
+      "sfizz": {
+        "centroid": 629.1,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "centroid": 628.7,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "xfade_velocity": {
+      "note": "",
+      "sfizz": {
+        "lv_vel20": -60.8,
+        "lv_vel127": -20.5,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "lv_vel20": -56.5,
+        "lv_vel127": -16.2,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "sustain_pedal_cc64": {
+      "note": "",
+      "sfizz": {
+        "lv_pedal_held_0_6s": -24.7,
+        "lv_after_pedal_up_1_1s": -240.0,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "lv_pedal_held_0_6s": -20.3,
+        "lv_after_pedal_up_1_1s": -240.0,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "trigger_legato": {
+      "note": "",
+      "sfizz": {
+        "f_alone": 440.0,
+        "f_while_other_held_contains_660": true,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "f_alone": 440.0,
+        "f_while_other_held_contains_660": true,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "define_include": {
+      "note": "",
+      "sfizz": {
+        "level": -24.7,
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "level": -20.3,
+        "ok": true,
+        "unknown_opcodes": []
+      }
+    },
+    "note_offset_control": {
+      "note": "첫 설계는 69 연주만 확인해 두 엔진 모두 무음. 방향 해석이 엔진마다 다를 수 있어 69·81·93을 모두 연주해 어느 쪽으로 옮겨졌는지 기록",
+      "sfizz": {
+        "lv_play69": -240.0,
+        "lv_play81": -240.0,
+        "lv_play93": -24.7,
+        "effect": "region 키 +12",
+        "ok": true,
+        "unknown_opcodes": []
+      },
+      "liquidsfz": {
+        "lv_play69": -240.0,
+        "lv_play81": -20.3,
+        "lv_play93": -240.0,
+        "effect": "효과 없음",
+        "ok": false,
+        "unknown_opcodes": [
+          "note_offset"
+        ]
+      }
+    }
+  },
+  "status_meaning": "측정을 수행하고 기록함(엔진 합격 판정 아님)",
+  "command": "python tools/sfz_compat.py"
+}

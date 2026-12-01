@@ -1,0 +1,167 @@
+{
+ "id": "T19_R1",
+ "status": "FAIL",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpu_count": 4,
+  "ram_gb": 15.7,
+  "time": "2026-12-01T02:11:42+0000"
+ },
+ "criteria": "- fixture: tests/step0/fixtures/melody_mono.mid (22음)\n  - 대상: VSCO 하프(sfizz), VSCO 플루트 지속 키스위치 36(liquidsfz)\n  - 검출: librosa.onset.onset_detect 기본값(22,050 Hz 재표본), mir_eval.onset.f_measure, 창 ±50 ms\n  - 통과: 악기별 onset F1 >= 0.9\n  - 바뀐 것: 보정 표(tools/measure_latency.py, 지표 t10_ms)로 ILC를 켜고 render_from(0)으로 곡 위치에 맞춰 렌더\n참고 분석(판정에 쓰지 않음): attack50 표로 보정했을 때의 F1, 검출 onset 분류(일치/음 끝 근처/음 중간)",
+ "instruments": {
+  "harp": {
+   "before_ilc": {
+    "f1": 0.5,
+    "precision": 0.5,
+    "recall": 0.5,
+    "detected": 22,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 49.4,
+     "min": 36.8,
+     "max": 62.9
+    },
+    "detected_classification": {
+     "matched": 11,
+     "near_note_end": 0,
+     "mid_note_or_other": 11
+    },
+    "original_notes_unchanged": true,
+    "preroll_samples": 0,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_harp_before_ilc.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_harp_before_ilc_with_click.wav"
+   },
+   "after_ilc_t10": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "detected": 22,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 25.2,
+     "min": 13.6,
+     "max": 34.9
+    },
+    "detected_classification": {
+     "matched": 22,
+     "near_note_end": 0,
+     "mid_note_or_other": 0
+    },
+    "original_notes_unchanged": true,
+    "preroll_samples": 1369,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_harp_after_ilc_t10.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_harp_after_ilc_t10_with_click.wav"
+   },
+   "after_ilc_attack50_reference": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "detected": 22,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 20.8,
+     "min": 1.9,
+     "max": 31.0
+    },
+    "detected_classification": {
+     "matched": 22,
+     "near_note_end": 0,
+     "mid_note_or_other": 0
+    },
+    "original_notes_unchanged": true,
+    "preroll_samples": 1709,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_harp_after_ilc_attack50_reference.wav"
+   },
+   "T19_R1_pass": true
+  },
+  "flute": {
+   "before_ilc": {
+    "f1": 0.348,
+    "precision": 0.255,
+    "recall": 0.545,
+    "detected": 47,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 46.8,
+     "min": -134.5,
+     "max": 132.6
+    },
+    "detected_classification": {
+     "matched": 12,
+     "near_note_end": 5,
+     "mid_note_or_other": 30
+    },
+    "original_notes_unchanged": true,
+    "preroll_samples": 0,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_flute_before_ilc.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_flute_before_ilc_with_click.wav"
+   },
+   "after_ilc_t10": {
+    "f1": 0.486,
+    "precision": 0.354,
+    "recall": 0.773,
+    "detected": 48,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 19.4,
+     "min": -143.2,
+     "max": 104.5
+    },
+    "detected_classification": {
+     "matched": 20,
+     "near_note_end": 3,
+     "mid_note_or_other": 25
+    },
+    "original_notes_unchanged": true,
+    "preroll_samples": 3364,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_flute_after_ilc_t10.wav",
+    "wav_with_click": "<repo>/artifacts/step0/listening/T19R1_flute_after_ilc_t10_with_click.wav"
+   },
+   "after_ilc_attack50_reference": {
+    "f1": 0.537,
+    "precision": 0.4,
+    "recall": 0.818,
+    "detected": 45,
+    "reference": 22,
+    "nearest_error_ms": {
+     "median": 24.2,
+     "min": -143.2,
+     "max": 53.2
+    },
+    "detected_classification": {
+     "matched": 23,
+     "near_note_end": 5,
+     "mid_note_or_other": 17
+    },
+    "original_notes_unchanged": true,
+    "preroll_samples": 4732,
+    "late_dispatches": 0,
+    "wav": "<repo>/artifacts/step0/listening/T19R1_flute_after_ilc_attack50_reference.wav"
+   },
+   "T19_R1_pass": false
+  }
+ },
+ "previous_T19": "FAIL(보존, docs/step0_evidence/results/T19.json)",
+ "listening": "청취 미검증(사용자 확인용 WAV 제공)",
+ "command": "python tools/run_t19_r1.py",
+ "flute_failure_analysis": {
+  "latency_part": "보정 전 검출 위치 중앙 오차 +46.8 ms → 보정 후 +19.4 ms, 일치 12→20개. 지연 요인은 보정으로 줄었다",
+  "false_positive_part": "보정 후 검출 48개 중 음 중간 25개·음 끝 근처 3개가 오탐. 오탐은 음 시작 후 50~1,171 ms에 분포, 음 안 RMS 요동 최대 11.6 dB(숨 섞인 지속음의 진폭·스펙트럼 변화)",
+  "detector_control": "같은 librosa 기본 검출기를 깨끗한 사인 선율(22음)에 적용하면 41개 검출(기준 ±50 ms 30개=중복 포함, 음 끝 ±80 ms 10개, 기타 1개). 플루트는 48개 중 음 중간 25개 → 플루트 오탐은 샘플 안의 진폭·음색 변화가 원인, 사인 오탐은 음 끝 변화가 원인",
+  "conclusion": "플루트 T19-R1 실패는 발음 지연이 아니라 판정용 onset 검출기의 오탐이 주원인. ILC로 해결할 수 없는 부분이며 기준은 변경하지 않음",
+  "proposal_needs_user_approval": "지속음 악기용 오디오 판정을 (a) 정답 음 위치별 에너지 상승 검사 또는 (b) 음 단위 채보(Basic Pitch) onset F1로 바꾸는 기준 개정안"
+ },
+ "harp_failure_analysis": {
+  "cause": "VSCO 하프 샘플의 느린 상승(-20 dB 도달 중앙값 27.3 ms, -40 dB 도달 19.2 ms) 때문에 들리는 시작점이 note on보다 늦었음",
+  "after": "t10 보정 후 22/22 일치, 오탐 0, 중앙 오차 +25.2 ms(검출기 지연 포함) → F1 1.0"
+ },
+ "superseded": "플루트 지연 표 측정 오류(키스위치 건반 36~39를 측정 중 눌러 39번 이후 스타카토로 측정). 하프 결과는 영향 없음. 현재 결과는 T19_R1.json"
+}

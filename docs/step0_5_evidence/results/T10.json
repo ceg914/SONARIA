@@ -1,0 +1,391 @@
+{
+  "id": "T10",
+  "status": "PASS",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 4,
+    "ram_gb": 15.7,
+    "time": "2026-12-01T02:50:40+0000"
+  },
+  "registered": [
+    {
+      "path": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+      "sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+      "size": 148398306
+    },
+    {
+      "path": "/usr/share/sounds/sf3/MuseScore_General_Lite.sf3",
+      "sha256": "916aaca6b0eb9f9083eb42399614acb2ff4ec72ce28dffff1814592a9696b479",
+      "size": 39978561
+    },
+    {
+      "path": "~/step0-samples/vsco2ce/Harp.sfz",
+      "sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
+      "size": 2475
+    }
+  ],
+  "duplicate_groups": 5,
+  "missing_detected": 5,
+  "relinked": 5,
+  "unresolved": [],
+  "missing_after_relink": [],
+  "hash_mismatch_after_relink": [],
+  "corruption_detected": true,
+  "originals_checked": 27,
+  "originals_unchanged": true,
+  "capabilities": {
+    "vsco2ce.harp": {
+      "source": "sfz 파일 정적 분석(엔진 지원 여부는 엔진 로드 결과로 별도 확인)",
+      "regions": 23,
+      "key_range": [
+        28,
+        101
+      ],
+      "velocity_layers": [
+        [
+          0,
+          127
+        ]
+      ],
+      "keyswitches": {},
+      "articulations": [],
+      "loop_opcodes": "없음(샘플 파일 내부 루프 여부는 미확인)",
+      "cc_opcodes": [],
+      "round_robin": false,
+      "legato": "unknown",
+      "vibrato_control": "unknown",
+      "adsr_editable": "unknown",
+      "opcodes_used": [
+        "ampeg_attack",
+        "ampeg_dynamic",
+        "ampeg_release",
+        "default_path",
+        "hikey",
+        "hivel",
+        "lokey",
+        "lovel",
+        "pitch_keycenter",
+        "sample",
+        "volume"
+      ]
+    },
+    "vsco2ce.flute_ks": {
+      "source": "sfz 파일 정적 분석(엔진 지원 여부는 엔진 로드 결과로 별도 확인)",
+      "regions": 94,
+      "key_range": [
+        60,
+        96
+      ],
+      "velocity_layers": [
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          62
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          31,
+          62
+        ],
+        [
+          42,
+          83
+        ],
+        [
+          63,
+          94
+        ],
+        [
+          63,
+          127
+        ],
+        [
+          84,
+          127
+        ],
+        [
+          95,
+          127
+        ]
+      ],
+      "keyswitches": {
+        "36": "C2 Sustain Non-Vibrato",
+        "37": "C#2 Sustain Vibrato",
+        "38": "D2 Expression Vibrato",
+        "39": "D#2 Staccato"
+      },
+      "articulations": [
+        "C#2 Sustain Vibrato",
+        "C2 Sustain Non-Vibrato",
+        "D#2 Staccato",
+        "D2 Expression Vibrato"
+      ],
+      "loop_opcodes": "없음(샘플 파일 내부 루프 여부는 미확인)",
+      "cc_opcodes": [],
+      "round_robin": true,
+      "legato": "unknown",
+      "vibrato_control": "unknown",
+      "adsr_editable": "unknown",
+      "opcodes_used": [
+        "ampeg_attack",
+        "ampeg_dynamic",
+        "ampeg_release",
+        "default_path",
+        "group_label",
+        "hikey",
+        "hirand",
+        "hivel",
+        "lokey",
+        "lorand",
+        "lovel",
+        "pitch_keycenter",
+        "sample",
+        "sw_default",
+        "sw_hikey",
+        "sw_label",
+        "sw_last",
+        "sw_lokey",
+        "volume"
+      ]
+    },
+    "fluidr3.piano": {
+      "preset_name": "Yamaha Grand Piano",
+      "key_range": [
+        0,
+        108
+      ],
+      "velocity_layers": [
+        [
+          0,
+          64
+        ],
+        [
+          65,
+          72
+        ],
+        [
+          73,
+          80
+        ],
+        [
+          81,
+          88
+        ],
+        [
+          89,
+          96
+        ],
+        [
+          97,
+          104
+        ],
+        [
+          105,
+          112
+        ],
+        [
+          113,
+          120
+        ],
+        [
+          121,
+          127
+        ]
+      ],
+      "sample_zones": 360,
+      "distinct_sample_sets_at_key60": 1,
+      "source": "SF2/SF3 pdta 정적 분석(자체 파서)"
+    },
+    "fluidr3.musicbox": {
+      "preset_name": "Music Box",
+      "key_range": [
+        0,
+        108
+      ],
+      "velocity_layers": [
+        [
+          0,
+          64
+        ],
+        [
+          65,
+          72
+        ],
+        [
+          73,
+          80
+        ],
+        [
+          81,
+          88
+        ],
+        [
+          89,
+          96
+        ],
+        [
+          97,
+          104
+        ],
+        [
+          105,
+          112
+        ],
+        [
+          113,
+          120
+        ],
+        [
+          121,
+          127
+        ]
+      ],
+      "sample_zones": 99,
+      "distinct_sample_sets_at_key60": 1,
+      "source": "SF2/SF3 pdta 정적 분석(자체 파서)"
+    },
+    "fluidr3.organ": {
+      "preset_name": "Church Organ",
+      "key_range": [
+        0,
+        96
+      ],
+      "velocity_layers": [
+        [
+          0,
+          64
+        ],
+        [
+          65,
+          72
+        ],
+        [
+          73,
+          80
+        ],
+        [
+          81,
+          88
+        ],
+        [
+          89,
+          96
+        ],
+        [
+          97,
+          104
+        ],
+        [
+          105,
+          112
+        ],
+        [
+          113,
+          120
+        ],
+        [
+          121,
+          127
+        ]
+      ],
+      "sample_zones": 189,
+      "distinct_sample_sets_at_key60": 1,
+      "source": "SF2/SF3 pdta 정적 분석(자체 파서)"
+    },
+    "musescore.piano_sf3": {
+      "preset_name": "Grand Piano",
+      "key_range": [
+        12,
+        108
+      ],
+      "velocity_layers": [
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          74
+        ],
+        [
+          9,
+          63
+        ],
+        [
+          64,
+          107
+        ],
+        [
+          75,
+          107
+        ],
+        [
+          108,
+          127
+        ]
+      ],
+      "sample_zones": 492,
+      "distinct_sample_sets_at_key60": 2,
+      "source": "SF2/SF3 pdta 정적 분석(자체 파서)"
+    }
+  },
+  "ai_context_flute": {
+    "instrument": "플루트",
+    "patch_key_range": [
+      60,
+      96
+    ],
+    "supported_articulations": [
+      "staccato",
+      "vibrato"
+    ],
+    "profile_only_needs_approximation": [
+      "legato",
+      "flutter_tongue",
+      "double_tongue",
+      "harmonics",
+      "breath_phrasing"
+    ],
+    "unknown_capabilities": [
+      "legato",
+      "vibrato_control",
+      "adsr_editable"
+    ]
+  },
+  "ai_context_harp": {
+    "instrument": "콘서트 하프",
+    "patch_key_range": [
+      28,
+      101
+    ],
+    "supported_articulations": [],
+    "profile_only_needs_approximation": [
+      "arpeggio",
+      "glissando",
+      "harmonics",
+      "pres_de_la_table",
+      "string_resonance",
+      "damping"
+    ],
+    "unknown_capabilities": [
+      "legato",
+      "vibrato_control",
+      "adsr_editable"
+    ]
+  },
+  "profile_patch_separation": true,
+  "command": "pytest tests/step0/test_t10_library.py"
+}

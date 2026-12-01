@@ -95,6 +95,7 @@ def onset_eval(x, ref_onsets, ref_offsets):
     nearest = [float((det[np.argmin(np.abs(det - o))] - o) * 1000) for o in ref] if len(det) else []
     # 검출 onset 분류: 기준 onset ±50 ms / 음 끝(off) ±80 ms / 그 밖(음 중간)
     cls = {"matched": 0, "near_note_end": 0, "mid_note_or_other": 0}
+    fp_after_start = []  # 음 중간 오탐이 직전 기준 음 시작에서 몇 ms 뒤인가(이중 검출 진단용)
     for d in det:
         if np.min(np.abs(ref - d)) <= 0.05:
             cls["matched"] += 1
@@ -102,11 +103,16 @@ def onset_eval(x, ref_onsets, ref_offsets):
             cls["near_note_end"] += 1
         else:
             cls["mid_note_or_other"] += 1
+            prev = ref[ref <= d]
+            if len(prev):
+                fp_after_start.append(round(float(d - prev.max()) * 1000))
+    missed = [{"index": i, "nearest_ms": round(e, 1)} for i, e in enumerate(nearest) if abs(e) > 50.0]
     return {"f1": round(f, 3), "precision": round(p, 3), "recall": round(r, 3), "detected": int(len(det)),
             "reference": int(len(ref)), "nearest_error_ms": {"median": round(float(np.median(nearest)), 1) if nearest else None,
                                                               "min": round(min(nearest), 1) if nearest else None,
                                                               "max": round(max(nearest), 1) if nearest else None},
-            "detected_classification": cls}
+            "detected_classification": cls, "mid_note_fp_ms_after_note_start": sorted(fp_after_start),
+            "missed_reference_notes": missed}
 
 
 def click_track(n_frames, bpm, lead_s, beats):
@@ -161,6 +167,8 @@ def main():
                      for k, v in out.items() if isinstance(v, dict)})
     C.record("T19_R1", "PASS" if ok else "FAIL", {**res, "previous_T19": "FAIL(보존, docs/step0_evidence/results/T19.json)",
                                                   "listening": "청취 미검증(사용자 확인용 WAV 제공)",
+                                                  "history": "첫 T19-R1 실행(플루트 F1 0.486)은 플루트 지연 표가 키스위치 처리 오류로 스타카토를 측정한 상태였다. "
+                                                             "기록은 artifacts/step0/results/T19_R1_superseded_keyswitch_bug.json에 보존",
                                                   "command": "python tools/run_t19_r1.py"})
 
 

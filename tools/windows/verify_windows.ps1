@@ -32,4 +32,6 @@ python tools/windows/run_device_tests.py --list
 Write-Host "`n다음 명령으로 실제 장치 시험을 실행하세요(번호는 위 목록에서):"
 Write-Host "  python tools/windows/run_device_tests.py t07 --device <WASAPI 번호> --minutes 10 --block 256"
 Write-Host "  python tools/windows/run_device_tests.py t09 --device <WASAPI 번호> --fallback <다른 장치 번호>"
+Write-Host "음원 경로 환경 변수를 설정했다면 성능 비교(약 15분, liquidsfz 트랙은 sfizz로 대체):"
+Write-Host "  python tools/run_benchmarks.py"
 Write-Host "결과: artifacts\step0\results\*.json"

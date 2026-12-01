@@ -75,10 +75,18 @@ int main(int argc, char** argv) {
     if (threads > 1) e.setWorkerThreads(threads);
     std::vector<TickEvent> ev;
     const int loopTicks = 960 * 4 * 8; // 8마디(16초 @120BPM) 반복
+    // liquidsfz를 빌드하지 못한 환경(Windows MSVC)에서는 같은 SFZ를 sfizz로 대신 올리고 결과에 표시한다
+    const auto avail = availableBackends();
+    const bool hasLiquid = std::find(avail.begin(), avail.end(), "liquidsfz") != avail.end();
+    int substituted = 0;
     for (int k = 0; k < tracks; ++k) {
         const Patch& p = kPatches[k % 8];
         BackendConfig c;
         c.kind = p.kind;
+        if (c.kind == "liquidsfz" && !hasLiquid) {
+            c.kind = "sfizz";
+            ++substituted;
+        }
         c.path = paths[p.pathIndex];
         c.program = p.program;
         c.polyphony = 256;
@@ -160,12 +168,12 @@ int main(int argc, char** argv) {
                 "\"load_seconds\":%.2f,\"blocks\":%zu,\"budget_us\":%.1f,\"mean_us\":%.1f,\"p50_us\":%.1f,\"p95_us\":%.1f,"
                 "\"p99_us\":%.1f,\"max_us\":%.1f,\"over_budget_blocks\":%llu,\"realtime_factor\":%.3f,"
                 "\"cpu_seconds\":%.2f,\"cpu_percent_one_core\":%.1f,\"max_voices\":%d,\"mean_voices\":%.1f,"
-                "\"rss_start_mb\":%.1f,\"max_rss_mb\":%.1f,\"late_wakeups\":%llu,\"nonfinite\":%llu,\"dropped\":%llu}\n",
+                "\"rss_start_mb\":%.1f,\"max_rss_mb\":%.1f,\"late_wakeups\":%llu,\"nonfinite\":%llu,\"dropped\":%llu,\"liquidsfz_tracks_as_sfizz\":%d}\n",
                 mode.c_str(), tracks, block, density, threads, seconds, loadSec, us.size(), budgetUs,
                 us.empty() ? 0.0 : sum / us.size(), pct(us, 0.5), pct(us, 0.95), pct(us, 0.99), pct(us, 1.0),
                 static_cast<unsigned long long>(over), mode == "offline" ? (sum / 1e6) / audioSec : -1.0, cpu,
                 100.0 * cpu / wall, maxVoices, voiceSamples ? sumVoices / voiceSamples : 0.0, rss0, maxRssMb(),
                 static_cast<unsigned long long>(ds.underflowFlags), static_cast<unsigned long long>(st.nonFiniteSamples),
-                static_cast<unsigned long long>(st.droppedEvents));
+                static_cast<unsigned long long>(st.droppedEvents), substituted);
     return 0;
 }
