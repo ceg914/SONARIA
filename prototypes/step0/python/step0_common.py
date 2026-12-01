@@ -29,6 +29,11 @@ SR = 48000
 
 def load_engine_module():
     sys.path.insert(0, str(BUILD))
+    if os.name == "nt":
+        # Windows(Python 3.8+)는 확장 모듈의 의존 DLL을 PATH에서 찾지 않는다. vcpkg bin 등을 명시적으로 추가한다.
+        for d in filter(None, os.environ.get("SONARIA_DLL_DIRS", "").split(os.pathsep)):
+            if Path(d).is_dir():
+                os.add_dll_directory(d)
     import sonaria_poc  # noqa: E402
 
     return sonaria_poc

@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def std_of(cmd: str) -> str | None:
-    m = re.search(r"-std=(?:gnu|c)\+\+(\d+)|/std:c\+\+(\d+|latest)", cmd)
+    m = re.search(r"-std=(?:gnu|c)\+\+(\d+)|[/-]std:c\+\+(\d+|latest)", cmd)
     return (m.group(1) or m.group(2)) if m else None
 
 
