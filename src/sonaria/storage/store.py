@@ -199,7 +199,7 @@ class ProjectStore:
         found = [p.name for p in d.iterdir() if p.is_dir() and not p.name.startswith(".") and (p / "meta.json").is_file()]
         return sorted(found, key=self._seq, reverse=True)
 
-    def load(self) -> tuple[ProjectDocument, dict, OpenReport]:
+    def load(self, yield_fn=None) -> tuple[ProjectDocument, dict, OpenReport]:
         report = OpenReport()
         report.temp_removed = self.cleanup_temp()
         try:
@@ -222,7 +222,7 @@ class ProjectStore:
         for rev in candidates:
             try:
                 parts, meta = self.read_revision(self.root / "revisions", rev)
-                doc = ProjectDocument.from_parts(parts)
+                doc = ProjectDocument.from_parts(parts, yield_fn)
                 report.loaded_revision = rev
                 return doc, meta, report
             except SchemaTooNew:

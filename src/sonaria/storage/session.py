@@ -70,7 +70,7 @@ class ProjectSession:
 
     @classmethod
     def open(cls, root: Path, *, force: bool = False, revisions_keep: int = 10, undo_limit: int = 1000,
-             verify_resources: bool = True) -> OpenResult:
+             verify_resources: bool = True, yield_fn=None) -> OpenResult:
         root = Path(root)
         if root.is_file():  # project.sonaria 파일을 골랐을 때
             root = root.parent
@@ -92,7 +92,7 @@ class ProjectSession:
             raise StorageError("error.storage.not_project", path=str(root))
         lres = lock.acquire(force=force)
         try:
-            doc, meta, report = store.load()
+            doc, meta, report = store.load(yield_fn)
         except BaseException:
             lock.release()
             raise

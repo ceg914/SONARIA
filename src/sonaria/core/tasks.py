@@ -44,6 +44,7 @@ class TaskHandle:
     progress: float = 0.0
     message_key: str = ""
     error: str = ""
+    exception: BaseException | None = field(default=None, repr=False)
     result: Any = None
     created: float = field(default_factory=time.time)
     finished: float = 0.0
@@ -90,6 +91,7 @@ class TaskManager:
                     h.state = "cancelled"
                 except Exception as e:  # noqa: BLE001 - 작업 실패는 기록하고 GUI에 알린다
                     h.state = "failed"
+                    h.exception = e
                     h.error = f"{type(e).__name__}: {e}"
                     log.error("작업 실패 %s: %s\n%s", h.name_key, h.error, traceback.format_exc())
             h.finished = time.time()
