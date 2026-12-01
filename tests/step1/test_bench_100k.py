@@ -25,8 +25,10 @@ def test_s1_07_large_project():
     for k, lim in LIMITS.items():
         per_id.setdefault(IDS[k], {})[k] = {"median_s": med[k], "limit_s": lim, "pass": med[k] <= lim, "all_s": r["all_s"][k]}
     per_id["S1-07e"]["undo_hash_equal"] = {"pass": r["undo_hash_equal"]}
+    valid = r["rss_start_mb"] > 0 and r["rss_peak_mb"] > r["rss_start_mb"]  # 측정 실패(0 등)는 통과로 치지 않는다
     per_id["S1-07g"] = {"rss_increase_mb": {"value": r["rss_increase_mb"], "limit_mb": RSS_LIMIT_MB,
-                                            "pass": r["rss_increase_mb"] <= RSS_LIMIT_MB}}
+                                            "start_mb": r["rss_start_mb"], "peak_mb": r["rss_peak_mb"], "valid_measurement": valid,
+                                            "pass": valid and r["rss_increase_mb"] <= RSS_LIMIT_MB}}
     ok_all = True
     for tid, items in per_id.items():
         ok = all(v["pass"] for v in items.values())
