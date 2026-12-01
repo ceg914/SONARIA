@@ -30,10 +30,13 @@ class EngineStatus:
 
 
 def candidate_dirs(configured: str = "") -> list[Path]:
+    """경로를 지정했으면(설정 또는 SONARIA_BUILD) 그곳만 찾는다. 지정이 없을 때만 저장소 빌드 디렉터리를 찾는다."""
     out: list[Path] = []
     for p in (configured, os.environ.get("SONARIA_BUILD", "")):
         if p:
             out.append(Path(p))
+    if out:
+        return out
     repo = find_repo_root()
     if repo is not None:
         out += [repo / "build" / "step0", repo / "build" / "win"]

@@ -45,7 +45,7 @@ class AppContext:
         engine = EngineBridge(settings.data.engine_build_dir) if start_engine else None
         theme = themes.get(settings.data.theme_id)
         palette = apply_theme(app, theme, fonts)
-        log.info("시작: 데이터 %s, 개발 모드 %s", paths.data, paths.dev_mode)
+        log.info(strings.tr("log.started", data=str(paths.data), dev=paths.dev_mode))
         return AppContext(app, paths, settings, themes, fonts, shortcuts, tasks, engine, palette, str(log_file))
 
     def shutdown(self) -> None:

@@ -87,7 +87,7 @@ PART_MODELS: dict[str, type[_Part]] = {
 _PART_ADAPTERS = {k: TypeAdapter(v) for k, v in PART_MODELS.items()}
 _NOTES = TypeAdapter(list[Note])
 _EXPR = TypeAdapter(list[NoteExpression])
-NOTE_CHUNK = 5000  # 백그라운드 직렬화 한 번에 다루는 음표 수(GIL을 오래 잡지 않도록)
+NOTE_CHUNK = 1000  # 한 줄(덩어리)에 담는 음표 수. 읽고 쓸 때 GIL을 한 번에 몇 ms 이상 잡지 않도록(S1-08)
 
 
 def _dump_small(obj: dict) -> bytes:
@@ -168,8 +168,12 @@ def _parse_chunked(raw: bytes, field_name: str, part: str, adapter: TypeAdapter,
     if not (raw.startswith(prefix) and raw.endswith(suffix)) or len(raw) < len(prefix) + len(suffix):
         return _PART_ADAPTERS[part].validate_json(raw)
     items: list = []
-    for line in raw[len(prefix):-len(suffix)].split(b",\n"):
-        items.extend(adapter.validate_json(b"[" + line + b"]"))
+    pos, end = len(prefix), len(raw) - len(suffix)
+    while pos < end:  # 파일 전체를 한 번에 split하면 그 동안 GIL을 잡으므로 줄을 하나씩 찾는다
+        j = raw.find(b",\n", pos, end)
+        j = end if j < 0 else j
+        items.extend(adapter.validate_json(b"[" + raw[pos:j] + b"]"))
+        pos = j + 2
         if yield_fn is not None:
             yield_fn()
     return model.model_construct(part=part, schema_version=SCHEMA_VERSION, **{field_name: items})
@@ -295,6 +299,20 @@ class ProjectDocument:
         self._tempo_cache = None
         self._meter_cache = None
         return old
+
+    def dispose(self, yield_fn: Callable[[], None] | None = None, chunk: int = 2000) -> None:
+        """큰 문서를 조금씩 비운다. 한 번에 버리면 객체 10만 개의 해제가 GIL을 오래 잡아 GUI가 멈춘다."""
+        self.listeners.clear()
+        for name in ("notes", "expressions", "notes_by_clip", "clips", "clips_by_track", "tracks", "automation", "mix",
+                     "instruments", "assets", "markers"):
+            d = getattr(self, name)
+            keys = list(d)
+            for i in range(0, len(keys), chunk):
+                for k in keys[i:i + chunk]:
+                    d.pop(k, None)
+                if yield_fn is not None:
+                    yield_fn()
+        self.track_order.clear()
 
     # ---- 조회
     def notes_in_clip(self, clip_id: str) -> list[Note]:

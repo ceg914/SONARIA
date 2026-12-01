@@ -1,13 +1,17 @@
-# SONARIA STEP 0.5: Windows MSVC 빌드 검증(GitHub 호스팅 러너). 실제 오디오 장치 시험은 하지 않는다(러너에 장치 없음).
-name: SONARIA Windows MSVC (STEP 0.5)
+# SONARIA Windows MSVC 빌드·시험(GitHub 호스팅 러너). 실제 오디오 장치 시험은 하지 않는다(러너에 장치 없음).
+name: SONARIA Windows MSVC
 
 on:
   push:
     branches: [claude/great-goodall-dmc1fl]
     paths:
       - "prototypes/**"
+      - "src/**"
       - "tools/**"
-      - "tests/step0/**"
+      - "tests/**"
+      - "resources/**"
+      - "requirements/**"
+      - "pyproject.toml"
       - ".github/workflows/sonaria-windows-msvc.yml"
   workflow_dispatch:
 
@@ -55,7 +59,7 @@ jobs:
           git -C ext/liquidsfz checkout 4cc901d18b316cd377276f7eb6b8c325329b9860
 
       - name: Python 패키지
-        run: python -m pip install pybind11==3.1.0 ninja numpy pydantic pytest soundfile mido PySide6 pyloudnorm keyring
+        run: python -m pip install -r requirements/dev.txt ninja
 
       - name: 구성(MSVC + Ninja, sfizz 포함)
         shell: pwsh
@@ -83,6 +87,31 @@ jobs:
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
           python -m pytest -q -p no:cacheprovider tests/step0/test_t02_bindings.py tests/step0/test_t13_t14_ai.py `
             tests/step0/test_t15_storage.py tests/step0/test_t17_t18_theme_ui.py tests/step0/test_t21_r1_compensation.py 2>&1 | Tee-Object -FilePath pytest.log
+
+      - name: 글꼴(고정 버전, 해시 확인)
+        if: always()
+        shell: pwsh
+        run: python tools/fetch_fonts.py 2>&1 | Tee-Object -FilePath fonts.log
+
+      - name: STEP 1 pytest(앱 코어·GUI offscreen·엔진 연결)
+        if: always()
+        shell: pwsh
+        env:
+          SONARIA_BUILD: ${{ github.workspace }}\build\win
+        run: |
+          $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
+          python -m pip install -e . --no-deps
+          python -m pytest -q -p no:cacheprovider tests/step1 2>&1 | Tee-Object -FilePath pytest-step1.log
+
+      - name: 실행 진입점
+        if: always()
+        shell: pwsh
+        env:
+          SONARIA_BUILD: ${{ github.workspace }}\build\win
+        run: |
+          $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
+          python -m sonaria --version 2>&1 | Tee-Object -FilePath entry.log
+          python -m sonaria --smoke-test 2>&1 | Tee-Object -Append -FilePath entry.log
 
       - name: PortAudio 호스트 API·장치 목록
         if: always()
@@ -125,7 +154,8 @@ jobs:
         shell: pwsh
         run: |
           "## SONARIA Windows MSVC" | Out-File -Append $env:GITHUB_STEP_SUMMARY
-          foreach ($f in "ctest.log","pytest.log","devices.log","liquidsfz-build.log","liquidsfz-clang-build.log") {
+          Select-String -Path configure.log -Pattern "SONARIA: sfizz" | ForEach-Object { $_.Line } | Out-File -Append $env:GITHUB_STEP_SUMMARY
+          foreach ($f in "ctest.log","pytest.log","pytest-step1.log","entry.log","devices.log","liquidsfz-build.log","liquidsfz-clang-build.log") {
             if (Test-Path $f) { "### $f" | Out-File -Append $env:GITHUB_STEP_SUMMARY; '```' | Out-File -Append $env:GITHUB_STEP_SUMMARY; Get-Content $f -Tail 40 | Out-File -Append $env:GITHUB_STEP_SUMMARY; '```' | Out-File -Append $env:GITHUB_STEP_SUMMARY }
           }
 
@@ -138,4 +168,5 @@ jobs:
             *.log
             vcpkg-list.txt
             artifacts/step0/results/*.json
+            artifacts/step1/results/*.json
             build/win/compile_commands.json

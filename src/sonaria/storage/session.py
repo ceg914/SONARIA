@@ -190,6 +190,12 @@ class ProjectSession:
     def close(self) -> None:
         self.lock.release()
 
+    def dispose(self, yield_fn=None) -> None:
+        """닫은 뒤 메모리 정리(작업 스레드에서 호출). 실행 취소 기록과 문서를 조금씩 비운다."""
+        self.history.clear()
+        self.history.entries.clear()
+        self.doc.dispose(yield_fn)
+
     @property
     def manifest_file(self) -> Path:
         return self.root / MANIFEST

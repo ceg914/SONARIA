@@ -3,29 +3,7 @@
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# ---- 버전 고정(STEP 1 결정): sfizz 1.2.3, 커밋 4e70dc0. 다른 소스면 구성 단계에서 멈춘다.
-set(SONARIA_SFIZZ_PINNED_VERSION "1.2.3")
-set(SONARIA_SFIZZ_PINNED_COMMIT "4e70dc0bef53b41f2853ed46e26f5911114c92d0")
-file(READ "${SONARIA_SFIZZ_SOURCE_DIR}/CMakeLists.txt" _sfizz_top)
-string(REGEX REPLACE "[ \t\r\n]+" " " _sfizz_top "${_sfizz_top}")
-string(REGEX MATCH "project\\(libsfizz [^)]*VERSION ([0-9]+[.][0-9]+[.][0-9]+)" _m "${_sfizz_top}")
-set(_sfizz_ver "${CMAKE_MATCH_1}")
-if(NOT _sfizz_ver STREQUAL SONARIA_SFIZZ_PINNED_VERSION)
-  message(FATAL_ERROR "sfizz 버전이 고정 버전과 다릅니다: '${_sfizz_ver}' (필요: ${SONARIA_SFIZZ_PINNED_VERSION})")
-endif()
-set(_sfizz_commit "")
-find_package(Git QUIET)
-if(GIT_FOUND AND EXISTS "${SONARIA_SFIZZ_SOURCE_DIR}/.git")
-  execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${SONARIA_SFIZZ_SOURCE_DIR}" rev-parse HEAD
-                  OUTPUT_VARIABLE _sfizz_commit OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
-  if(NOT _sfizz_commit STREQUAL SONARIA_SFIZZ_PINNED_COMMIT)
-    message(FATAL_ERROR "sfizz 커밋이 고정 커밋과 다릅니다: '${_sfizz_commit}' (필요: ${SONARIA_SFIZZ_PINNED_COMMIT})")
-  endif()
-  message(STATUS "SONARIA: sfizz ${_sfizz_ver} 커밋 ${_sfizz_commit} 확인(고정 버전 일치)")
-else()
-  message(STATUS "SONARIA: sfizz ${_sfizz_ver} 확인(.git이 없어 커밋은 확인하지 못함)")
-endif()
-set(SONARIA_SFIZZ_COMMIT "${_sfizz_commit}" CACHE INTERNAL "확인한 sfizz 커밋")
+# 버전 고정 검사는 최상위 CMakeLists.txt(의존성 찾기 전)에서 한다(cmake/SonariaSfizzPin.cmake).
 # sfizz의 SfizzConfig.cmake는 set(CMAKE_CXX_STANDARD 14 CACHE ...)를 호출한다. sfizz가 선언한 최소 버전(3.13)에서는
 # CMP0126이 OLD라 이 캐시 설정이 위의 일반 변수를 지워 C++14로 빌드된다. 이 디렉터리 범위에서만 NEW로 두어 17을 유지한다.
 set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)

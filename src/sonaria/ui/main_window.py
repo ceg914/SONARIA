@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import gc
 import logging
 import time
 from pathlib import Path
@@ -398,7 +399,13 @@ class MainWindow(QMainWindow):
         doc = self.session.doc if self.session else None
         for w in (self.bpm, self.meter, self.key):
             w.blockSignals(True)
-        if doc is not None:
+        if doc is None:  # 프로젝트가 없으면 값 대신 빈칸(—)을 보인다
+            self.bpm.setSpecialValueText("—")
+            self.bpm.setValue(self.bpm.minimum())
+            self.meter.setCurrentIndex(-1)
+            self.key.setCurrentIndex(-1)
+        else:
+            self.bpm.setSpecialValueText("")
             self.bpm.setValue(doc.timing.tempo[0].bpm)
             m = doc.timing.meter[0]
             i = self.meter.findData(f"{m.numerator}/{m.denominator}")
@@ -456,7 +463,7 @@ class MainWindow(QMainWindow):
             return True
         except ValidationFailed as e:
             self.statusBar().showMessage(tr("status.rejected", reason=e.messages()[0]), 6000)
-            log.info("명령 거부: %s", e.problems[:3])
+            log.info(tr("log.command_rejected", problems=str(e.problems[:3])))
             return False
 
     def undo(self):
@@ -613,9 +620,12 @@ class MainWindow(QMainWindow):
         return True
 
     def _release_session(self):
-        if self.session is not None:
-            self.session.close()
-        self._set_session(None)
+        old = self.session
+        self._set_session(None)  # 화면이 옛 문서를 놓게 한 뒤
+        if old is not None:
+            old.close()  # 잠금은 바로 풀고
+            # 메모리는 작업 스레드에서 조금씩 정리(큰 프로젝트를 닫을 때 GUI 멈춤 방지)
+            self.ctx.tasks.submit("task.release", lambda tok, prog: old.dispose(_yield))
 
     def close_project(self):
         if self._confirm_discard():
@@ -682,8 +692,16 @@ class MainWindow(QMainWindow):
         s = self.ctx.settings.data
 
         def work(token, progress):
-            return ProjectSession.open(Path(path), force=force, revisions_keep=s.revisions_keep, undo_limit=s.undo_limit,
-                                       yield_fn=_yield)
+            # 읽는 동안 순환 GC를 멈추고(10만 개 객체를 만드는 중 전체 수집이 GIL을 수십~수백 ms 잡음),
+            # 다 읽은 뒤 freeze로 문서 객체를 이후 수집 대상에서 뺀다. 프로젝트 객체에는 순환 참조가 없다.
+            gc.disable()
+            try:
+                res = ProjectSession.open(Path(path), force=force, revisions_keep=s.revisions_keep,
+                                          undo_limit=s.undo_limit, yield_fn=_yield)
+            finally:
+                gc.enable()
+            gc.freeze()
+            return res
 
         self.ctx.tasks.submit("task.open", work, on_done=lambda h: self._open_done(h, path))
 
@@ -695,8 +713,8 @@ class MainWindow(QMainWindow):
             return
         res: OpenResult = h.result
         s = res.session
-        self.ctx.settings.update(last_open_dir=str(Path(path).parent))
-        self.ctx.settings.add_recent(str(s.root), s.doc.info.name)
+        self.ctx.settings.data.last_open_dir = str(Path(path).parent)
+        self.ctx.settings.add_recent(str(s.root), s.doc.info.name)  # 설정 파일은 한 번만 쓴다
         if res.autosave_available or res.crash_detected:
             when = res.autosave_available.get("saved_at") if res.autosave_available else None
             if res.autosave_available:
@@ -827,7 +845,7 @@ class MainWindow(QMainWindow):
             ok = False
         elif st.available:
             self.lbl_engine.setText(tr("status.engine.ok", backends=", ".join(st.backends)))
-            self.lbl_engine.setToolTip(st.path)
+            self.lbl_engine.setToolTip(tr("status.engine.path", path=st.path))
             ok = True
         else:
             self.lbl_engine.setText(tr("status.engine.missing") if st.error_key != "engine.status.loading"
@@ -840,6 +858,7 @@ class MainWindow(QMainWindow):
 
     def engine_test(self):
         if self.ctx.engine is not None:
+            self._render_pending = True
             self.statusBar().showMessage(tr("engine.test_running"), 3000)
             self.ctx.engine.render_test(2.0)
 
@@ -849,9 +868,15 @@ class MainWindow(QMainWindow):
         doc = self.session.doc
         ticks = sorted({p.tick for p in doc.timing.tempo} | {doc.absolute_tick(n) for n in list(doc.notes.values())[:2000]})
         self._timecheck_expect = {t: doc.tempo_map.tick_to_sample(t) for t in ticks}
+        self._timecheck_pending = True
         self.ctx.engine.time_check(doc.timing.tempo, doc.timing.sample_rate, ticks)
 
     def _on_engine_result(self, kind: str, r: dict):
+        """이 창이 요청한 엔진 작업의 결과만 표시한다(다른 곳에서 부른 엔진 작업에는 반응하지 않음)."""
+        flag = {"render_test": "_render_pending", "time_check": "_timecheck_pending"}.get(kind)
+        if not flag or not getattr(self, flag, False):
+            return
+        setattr(self, flag, False)
         if not r.get("ok"):
             self.statusBar().showMessage(tr(r.get("error_key", "engine.error.call")), 6000)
             return
@@ -922,7 +947,7 @@ class MainWindow(QMainWindow):
 
     def _error(self, title: str, e: Exception):
         msg = e.message if isinstance(e, SonariaError) else tr("error.os", detail=f"{type(e).__name__}")
-        log.warning("%s: %s", title, e)
+        log.warning(tr("log.error_dialog", title=title, detail=repr(e)))
         QMessageBox.warning(self, title, msg)
 
     # ------------------------------------------------------------ 종료

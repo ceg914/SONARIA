@@ -24,6 +24,10 @@ set(SONARIA_LIQUIDSFZ_SOURCE_DIR "" CACHE PATH "liquidsfz 소스 경로. 비우�
 option(SONARIA_BUILD_PYTHON "pybind11 모듈" ON)
 option(SONARIA_BUILD_TESTS "C++ 시험 실행 파일" ON)
 
+if(SONARIA_SFIZZ_SOURCE_DIR)
+  include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/SonariaSfizzPin.cmake)
+endif()
+
 find_package(PkgConfig QUIET)
 
 # 백엔드 공용 코드(C++17): C++20 엔진과 C++17 sfizz 백엔드가 함께 쓴다

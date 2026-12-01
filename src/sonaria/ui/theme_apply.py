@@ -8,6 +8,8 @@ from pathlib import Path
 from PySide6.QtGui import QColor, QFont, QFontDatabase
 from PySide6.QtWidgets import QApplication
 
+from ..core.strings import tr
+
 log = logging.getLogger("sonaria.ui.theme")
 
 FALLBACK_UI = ["Pretendard", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", "Sans Serif"]
@@ -45,7 +47,7 @@ def load_fonts(font_dir: Path) -> FontReport:
         if want != got:
             rep.missing.append(want)
     if rep.missing:
-        log.warning("글꼴 없음(대체 글꼴 사용): %s — tools/fetch_fonts.py로 받을 수 있습니다", rep.missing)
+        log.warning(tr("log.fonts_missing", fonts=", ".join(rep.missing)))
     return rep
 
 

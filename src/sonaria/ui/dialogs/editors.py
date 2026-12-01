@@ -34,6 +34,9 @@ class ShortcutsDialog(QDialog):
             self.table.setItem(r, 0, it)
             ed = QKeySequenceEdit(QKeySequence(manager.get(a.id)))
             ed.setObjectName(f"shortcut:{a.id}")
+            inner = ed.findChild(QLineEdit)
+            if inner is not None:
+                inner.setPlaceholderText(tr("shortcuts.placeholder"))  # Qt 기본 문구("Press shortcut")를 한국어로
             self.edits[a.id] = ed
             self.table.setCellWidget(r, 1, ed)
         lay.addWidget(self.table, 1)
