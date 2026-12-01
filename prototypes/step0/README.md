@@ -133,3 +133,10 @@ Windows에서 확인한 빌드 사항(자세한 내용은 `docs/ENGINE_COMPARISO
 - sfizz 1.2.3의 `sfizz::cxxopts` 중복 ALIAS와 MSVC 정적 런타임(/MT) 강제는 `third_party/sfizz/CMakeLists.txt`에서 우회한다(sfizz 소스는 고치지 않음).
 - liquidsfz는 MSVC(`#error "unsupported compiler"`)와 clang-cl(`sys/time.h` 없음) 모두에서 컴파일되지 않는다.
 - `rt_alloc_probe`는 glibc 전용이다.
+
+## STEP 1에서 바뀐 점
+
+- 내보내기 품질: 바인딩 `add_track(..., offline=True, quality="standard"|"high")`. 표준은 실시간과 같은 보간 품질(sfizz도 실시간 모드와 비트 동일), 고품질은 sfizz 오프라인 기본 품질(10). 시험 `tests/step1/test_engine_decisions.py`.
+- sfizz 버전 고정: `cmake/SonariaSfizzPin.cmake`가 구성 첫머리에서 sfizz 1.2.3(커밋 4e70dc0)인지 확인하고 아니면 멈춘다.
+- 엔진 찾기: 앱(`src/sonaria/engine/native.py`)은 설정의 엔진 경로나 `SONARIA_BUILD`를 지정하면 그 경로만, 지정이 없으면 `build/step0`·`build/win`을 찾는다.
+- `Engine.setWorkerThreadHook`(계측 전용)은 STEP 0.5에서 추가한 것 그대로다.

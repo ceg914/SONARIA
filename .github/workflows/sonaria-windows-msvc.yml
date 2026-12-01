@@ -149,6 +149,11 @@ jobs:
           cmake --build build/win-liquidsfz --target liquidsfz_static 2>&1 | Tee-Object -FilePath liquidsfz-build.log
           if ($LASTEXITCODE -ne 0) { "LIQUIDSFZ_MSVC_RESULT=FAIL" | Tee-Object -Append liquidsfz-build.log; exit 1 } else { "LIQUIDSFZ_MSVC_RESULT=PASS" | Tee-Object -Append liquidsfz-build.log }
 
+      - name: FAIL 결과 내용 출력(산출물을 받을 수 없을 때 로그로 확인)
+        if: always()
+        shell: pwsh
+        run: python tools/print_failed_results.py
+
       - name: 결과 요약
         if: always()
         shell: pwsh

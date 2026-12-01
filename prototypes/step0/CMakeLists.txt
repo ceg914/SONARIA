@@ -55,12 +55,16 @@ target_link_libraries(sonaria_engine PUBLIC Threads::Threads sonaria_backend_com
 
 # ---- FluidSynth
 if(SONARIA_WITH_FLUIDSYNTH)
-  find_package(FluidSynth CONFIG QUIET)
-  if(TARGET FluidSynth::libfluidsynth)
-    target_link_libraries(sonaria_engine PRIVATE FluidSynth::libfluidsynth)
-  else()
-    pkg_check_modules(FLUIDSYNTH REQUIRED IMPORTED_TARGET fluidsynth)
+  # Linux는 pkg-config를 먼저 쓴다. Ubuntu 24.04의 FluidSynth CMake 설정은 fluidsynth 실행 파일이 없으면
+  # (libfluidsynth-dev만 설치한 경우) 구성 오류를 낸다. Windows(vcpkg)는 CMake 설정을 쓴다.
+  if(NOT WIN32 AND PkgConfig_FOUND)
+    pkg_check_modules(FLUIDSYNTH IMPORTED_TARGET fluidsynth)
+  endif()
+  if(TARGET PkgConfig::FLUIDSYNTH)
     target_link_libraries(sonaria_engine PRIVATE PkgConfig::FLUIDSYNTH)
+  else()
+    find_package(FluidSynth CONFIG REQUIRED)
+    target_link_libraries(sonaria_engine PRIVATE FluidSynth::libfluidsynth)
   endif()
   target_compile_definitions(sonaria_engine PUBLIC SONARIA_WITH_FLUIDSYNTH=1)
 endif()

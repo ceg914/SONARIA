@@ -37,9 +37,23 @@ def peak_rss_mb() -> float:
         pmc.cb = ctypes.sizeof(PMC)
         ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(pmc), pmc.cb)
         return pmc.PeakWorkingSetSize / 1e6
+    # ru_maxrss는 exec 전(부모 프로세스에서 fork한 상태)의 최대값을 이어받으므로 쓰지 않는다.
+    # /proc/self/status의 VmHWM은 exec 뒤 이 프로세스 메모리의 최대값이다.
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith("VmHWM:"):
+            return int(line.split()[1]) / 1024.0
     import resource
 
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+
+
+def current_rss_mb() -> float:
+    if os.name == "nt":
+        return peak_rss_mb()
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith("VmRSS:"):
+            return int(line.split()[1]) / 1024.0
+    return 0.0
 
 
 def timed(fn):
@@ -53,7 +67,7 @@ def main() -> int:
     ap.add_argument("--notes", type=int, default=100_000)
     ap.add_argument("--repeat", type=int, default=3)
     a = ap.parse_args()
-    rss0 = peak_rss_mb()
+    rss0 = current_rss_mb() if os.name != "nt" else peak_rss_mb()  # 시작 시점 사용량(모듈을 불러온 뒤)
     runs: dict[str, list[float]] = {k: [] for k in ("build", "save", "open", "move_apply", "move_undo", "move_redo",
                                                     "single_1000", "undo_1000", "snapshot")}
     hash_ok = []
