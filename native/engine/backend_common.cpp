@@ -15,4 +15,8 @@ void requireFile(const std::string& path) {
         throw std::invalid_argument("음원 파일을 찾을 수 없습니다: " + path);
 }
 
+void finalizeBackendInfo(BackendInfo& i) {
+    i.features["drum_key_labels"] = i.keyLabels.empty() ? "no" : "yes";
+}
+
 } // namespace sonaria

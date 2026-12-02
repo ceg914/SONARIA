@@ -71,4 +71,8 @@ std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, doubl
 void requireFile(const std::string& path); // 없으면 std::invalid_argument
 std::vector<std::string> availableBackends();
 
+// STEP 2 ADDENDUM: 드럼 키 매핑 계약은 새 구조를 만들지 않고 기존 keyLabels(SFZ label_key)를 그대로 쓴다.
+// 각 백엔드의 info()가 keyLabels를 채운 뒤 호출한다. 실제로 확인한 사실만 적는다(비어 있으면 "no").
+void finalizeBackendInfo(BackendInfo& i);
+
 } // namespace sonaria

@@ -52,6 +52,7 @@ public:
                                              cfg_.offline ? sfz::Sfizz::ProcessFreewheeling : sfz::Sfizz::ProcessLive))}};
         i.unknownOpcodes = synth_.getUnknownOpcodes();
         for (const auto& kl : synth_.getKeyLabels()) i.keyLabels.emplace_back(kl.first, kl.second);
+        finalizeBackendInfo(i);
         return i;
     }
     int activeVoices() const override { return synth_.getNumActiveVoices(); }

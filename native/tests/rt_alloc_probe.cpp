@@ -1,8 +1,10 @@
 // 오디오 처리 경로(Engine::process)에서 발생하는 동적 메모리 할당을 센다.
 // glibc의 malloc 계열을 실행 파일에서 가로챈다(Linux 전용 계측 도구, 제품 코드 아님).
-// 사용: rt_alloc_probe <kind> <path> [program] [seconds] [block] [ilc 0|1|2] [threads] [tracks]
+// 사용: rt_alloc_probe <kind> <path> [program] [seconds] [block] [ilc 0|1|2|3] [threads] [tracks]
 //   ilc=2(STEP 2): 보정·반복 + 메트로놈·카운트인, 오디오 클립, 재생 중 타임라인 교체, 믹서 명령, 실시간 음표,
 //   패닉, 마감 정책(강제), 미터 읽기, 재생 중 트랙 추가·제거
+//   ilc=3(ADDENDUM S2A-09): ilc=2와 같은 설정(ilc=2 자체는 바꾸지 않음) + 재생 중 트랙·마스터 이펙터 체인
+//   추가·제거·순서바꿈·파라미터 변경·바이패스를 믹서 명령과 섞음
 //   kind = testpulse | fluidsynth | sfizz | liquidsfz
 //   ilc=1: 트랙마다 보정 표(0~4,800샘플)를 켜고 루프(2마디)와 재생 중 탐색을 섞는다(STEP 0.5)
 //   threads>1: 트랙 병렬 처리. 작업 스레드의 할당도 함께 센다(Engine::setWorkerThreadHook)
@@ -138,7 +140,10 @@ int main(int argc, char** argv) {
     }
     e.setEvents(ev);
     int32_t preroll = 0;
-    const bool step2 = ilc == 2;
+    // ilc==3: step2_chain(ADDENDUM S2A-09). step2(ilc==2)가 하던 설정을 전부 그대로 하고(기존 S2-08a
+    // 커버리지를 바꾸지 않음), 재생 중 루프에만 체인 편집 case를 더 추가한다(withChainEdits, 아래).
+    const bool step2 = ilc == 2 || ilc == 3;
+    const bool withChainEdits = ilc == 3;
     int click = -1, audioTrack = -1;
     if (step2) {
         sonaria::BackendConfig cc;
@@ -180,6 +185,20 @@ int main(int argc, char** argv) {
     const int64_t warm = 48000; // 첫 1초는 별도 집계(초기화성 할당 구분)
     uint64_t warmMallocs = 0;
     std::atomic<bool> audioDone{false};
+    // S2A-09: 트랙·마스터 체인 구조 변경(추가·제거·순서바꿈)을 돌려 쓸 스펙 목록(rt_alloc_probe_cxx와 같은 목록)
+    const std::vector<sonaria::EffectSpec> trackChainSpecs[5] = {
+        {},
+        {{"builtin.gain", "g1"}},
+        {{"builtin.gain", "g1"}, {"builtin.soft_clip", "s1"}},
+        {{"builtin.soft_clip", "s1"}, {"builtin.gain", "g1"}}, // 순서바꿈
+        {{"builtin.soft_clip", "s1"}},                          // g1 제거
+    };
+    const std::vector<sonaria::EffectSpec> masterChainSpecs[4] = {
+        {},
+        {{"builtin.soft_clip", "ms1"}},
+        {{"builtin.gain", "mg1"}, {"builtin.soft_clip", "ms1"}},
+        {{"builtin.gain", "mg1"}},
+    };
     std::thread control([&] { // 재생 중 탐색(ILC: 미디스패치 이벤트 폐기·pre-roll 재계산 경로)
         if (!ilc) return;
         int64_t tick = 960;
@@ -191,13 +210,14 @@ int main(int argc, char** argv) {
                 tick = (tick + 1440) % (960 * 16);
                 continue;
             }
-            switch (k++ % 9) { // STEP 2: 제어 스레드의 여러 동작(할당은 제어 스레드에서만 일어나야 한다)
+            const int mod = withChainEdits ? 15 : 9;
+            switch (k++ % mod) { // STEP 2: 제어 스레드의 여러 동작(할당은 제어 스레드에서만 일어나야 한다)
             case 0: e.setEvents(ev); break;                                  // 재생 중 타임라인 교체
             case 1: e.setTrackGainDb(ids[0], -3.0f - static_cast<float>(k % 5)); break;
-            case 2: e.setTrackMute(ids.back(), (k / 9) % 2 == 0); break;
+            case 2: e.setTrackMute(ids.back(), (k / mod) % 2 == 0); break;
             case 3: e.liveNote(ids[0], 72, 90, true, 2400); break;
             case 4: e.seekTick(tick); tick = (tick + 1440) % (960 * 16); break;
-            case 5: e.setMetronome(click, (k / 9) % 2 == 0); break;
+            case 5: e.setMetronome(click, (k / mod) % 2 == 0); break;
             case 6: { auto m = e.meters(); (void)m; e.setTrackPan(ids[0], -0.5f); break; }
             case 7: { // 재생 중 트랙 추가·제거(악기 로딩은 제어 스레드)
                 sonaria::BackendConfig tc;
@@ -207,6 +227,28 @@ int main(int argc, char** argv) {
                 break;
             }
             case 8: if (k % 27 == 8) e.panic(); break;
+            // 이 아래는 withChainEdits(ilc==3)일 때만 온다(mod=15라 case 0~8은 기존 step2와 같다, S2A-09)
+            // S2A-09: 체인 추가·제거·순서바꿈(트랙)
+            case 9: e.setTrackEffectChain(ids[0], trackChainSpecs[k % 5]); break;
+            // S2A-09: 파라미터 변경(트랙, 재생성 없이 기존 인스턴스의 원자값만 바꿈)
+            case 10:
+                e.setTrackEffectParam(ids[0], "g1", "gain_db", -6.0f + static_cast<float>(k % 9));
+                e.setTrackEffectParam(ids[0], "s1", "drive_db", static_cast<float>(k % 25));
+                break;
+            // S2A-09: 바이패스 켜짐/꺼짐(트랙)
+            case 11:
+                e.setTrackEffectEnabled(ids[0], "g1", (k / mod) % 2 == 0);
+                e.setTrackEffectEnabled(ids[0], "s1", (k / mod) % 2 != 0);
+                break;
+            // S2A-09: 체인 추가·제거·순서바꿈(마스터)
+            case 12: e.setMasterEffectChain(masterChainSpecs[k % 4]); break;
+            // S2A-09: 파라미터 변경(마스터)
+            case 13:
+                e.setMasterEffectParam("mg1", "gain_db", -4.0f + static_cast<float>(k % 7));
+                e.setMasterEffectParam("ms1", "drive_db", static_cast<float>(k % 20));
+                break;
+            // S2A-09: 바이패스 켜짐/꺼짐(마스터)
+            case 14: e.setMasterEffectEnabled("ms1", (k / mod) % 2 == 0); break;
             }
         }
     });
@@ -230,6 +272,10 @@ int main(int argc, char** argv) {
     audio.join();
     audioDone.store(true);
     control.join();
+    if (withChainEdits) {
+        e.setTrackEffectChain(ids[0], {});
+        e.setMasterEffectChain({});
+    }
     e.detachDevice();
     const uint64_t m = g_mallocs.load(), f = g_frees.load();
     const auto st = e.stats();
@@ -244,7 +290,7 @@ int main(int argc, char** argv) {
                 static_cast<unsigned long long>(warmMallocs ? warmMallocs - 1 : 0),
                 static_cast<unsigned long long>(afterWarm), e.tracks()[0].activeVoices,
                 static_cast<unsigned long long>(controlOwn), static_cast<unsigned long long>(controlShared),
-                step2 ? "\"step2\"" : (ilc ? "true" : "false"), preroll, e.workerThreads(), numTracks,
+                withChainEdits ? "\"step2_chain\"" : (step2 ? "\"step2\"" : (ilc ? "true" : "false")), preroll, e.workerThreads(), numTracks,
                 static_cast<unsigned long long>(st.lateDispatches), static_cast<unsigned long long>(st.pendingOverflow),
                 static_cast<unsigned long long>(g_workerStarts.load()), static_cast<unsigned long long>(g_workerControl.load()));
     return 0;

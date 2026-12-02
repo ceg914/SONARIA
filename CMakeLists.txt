@@ -57,6 +57,7 @@ add_library(sonaria_engine STATIC
   native/engine/tempo_map.cpp
   native/engine/backends.cpp
   native/engine/engine.cpp
+  native/engine/effects.cpp
   native/engine/device.cpp)
 target_include_directories(sonaria_engine PUBLIC native/engine)
 set_target_properties(sonaria_engine PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD} CXX_STANDARD_REQUIRED ON)
@@ -157,8 +158,25 @@ if(SONARIA_BUILD_TESTS)
   target_link_libraries(test_step2_engine PRIVATE sonaria_engine)
   add_test(NAME step2_engine COMMAND test_step2_engine)
 
-  set_target_properties(test_tempo_map test_engine_core test_compensation test_step2_engine
+  # STEP 2 ADDENDUM: 인서트 이펙터 체인(DSP 정확성, 바이패스, 독립성, 용량·지연 거부, 구조 변경 스트레스)
+  add_executable(test_effects native/tests/test_effects.cpp)
+  target_link_libraries(test_effects PRIVATE sonaria_engine)
+  add_test(NAME effects COMMAND test_effects)
+
+  set_target_properties(test_tempo_map test_engine_core test_compensation test_step2_engine test_effects
                         PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+
+  # ASan 스트레스(S2A-10): 같은 체인 교체 시나리오를 AddressSanitizer로 빌드해 UAF·이중 해제를 잡는다.
+  # Linux + GCC/Clang 전용(MSVC ASan은 CI 환경이 달라 범위 밖). 느릴 수 있어 다른 타깃과 분리한다.
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT MSVC)
+    add_executable(test_effects_asan native/tests/test_effects.cpp)
+    target_link_libraries(test_effects_asan PRIVATE sonaria_engine)
+    target_compile_options(test_effects_asan PRIVATE -fsanitize=address -fno-omit-frame-pointer -g -O1)
+    target_link_options(test_effects_asan PRIVATE -fsanitize=address)
+    set_target_properties(test_effects_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+    add_test(NAME effects_asan COMMAND test_effects_asan)
+    set_tests_properties(effects_asan PROPERTIES ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1")
+  endif()
 
   # C++ 표준 격리 확인(compile_commands.json 사용, Makefile/Ninja 생성기에서만)
   if(SONARIA_BUILD_PYTHON AND NOT CMAKE_CONFIGURATION_TYPES)

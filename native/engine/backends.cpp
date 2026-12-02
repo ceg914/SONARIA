@@ -68,6 +68,7 @@ public:
         i.features = {{"note_on", "yes"}, {"velocity", "yes"}, {"cc", "no"}, {"pitch_bend", "no"},
                       {"simulated_latency", std::to_string(base_) + "+" + std::to_string(perKey_) + "*(key-60)+" +
                                                 std::to_string(perVel_) + "*(127-vel)"}};
+        finalizeBackendInfo(i);
         return i;
     }
     int latencyOf(int key, int vel) const { return std::max(0, base_ + perKey_ * (key - 60) + perVel_ * (127 - vel)); }
@@ -150,6 +151,7 @@ public:
         i.engineVersion = "step2";
         i.sampleAccurateEvents = true;
         i.features = {{"note_on", "yes"}, {"accent_key", "1"}};
+        finalizeBackendInfo(i);
         return i;
     }
     int activeVoices() const override { return pos_ < len_ ? 1 : 0; }
@@ -194,6 +196,7 @@ public:
         i.engineVersion = "step2";
         i.sampleAccurateEvents = true;
         i.features = {{"audio_regions", "yes"}};
+        finalizeBackendInfo(i);
         return i;
     }
     int activeVoices() const override { return 0; }
@@ -256,6 +259,7 @@ public:
                 }
             }
         }
+        finalizeBackendInfo(i);
         return i;
     }
 
@@ -333,6 +337,7 @@ public:
         i.unknownOpcodes = unknown_;
         for (const auto& k : synth_.list_keys())
             i.keyLabels.emplace_back(k.key(), (k.is_switch() ? "[switch] " : "") + k.label());
+        finalizeBackendInfo(i);
         return i;
     }
     int activeVoices() const override { return static_cast<int>(synth_.active_voice_count()); }

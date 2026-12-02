@@ -177,6 +177,7 @@ py::array_t<float> toArray2(const std::vector<float>& v) {
 
 PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
     m.doc() = "SONARIA 네이티브 오디오 엔진(STEP 2). sonaria_poc는 STEP 0 회귀 시험용 같은 소스 호환 모듈";
+    registerBuiltinEffects(); // 모듈을 불러올 때 한 번(이펙터 타입 레지스트리, STEP 2 ADDENDUM)
     m.def("build_info", [] {
         py::dict d;
         d["module"] = SONARIA_STR(SONARIA_MODULE_NAME);
@@ -193,6 +194,35 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
         return d;
     });
     m.def("available_backends", &availableBackends);
+    // ---- 이펙터 타입 레지스트리(STEP 2 ADDENDUM). 파이썬 쪽 레지스트리(core)와 이 목록이 일치하는지는
+    // S2A 시험이 확인한다(엔진이 실제로 인식하는 타입만 known_effect_types에 나온다).
+    m.def("known_effect_types", [] { return knownEffectTypes(); });
+    m.def("effect_capabilities", [](const std::string& typeId) {
+        const EffectCapabilities c = effectCapabilities(typeId);
+        py::dict d;
+        d["type_id"] = c.typeId;
+        d["latency_samples"] = c.latencySamples;
+        d["tail_policy"] = c.tail == TailPolicy::None ? "none" : c.tail == TailPolicy::Fixed ? "fixed" : "infinite";
+        d["tail_samples"] = c.tailSamples;
+        d["rt_safe"] = c.rtSafe;
+        d["deterministic"] = c.deterministic;
+        d["min_channels"] = c.minChannels;
+        d["max_channels"] = c.maxChannels;
+        d["known"] = hasEffectType(typeId);
+        return d;
+    });
+    m.def("effect_param_decls", [](const std::string& typeId) {
+        py::list out;
+        for (const auto& p : effectParamDecls(typeId)) {
+            py::dict d;
+            d["name"] = p.name;
+            d["default"] = p.defaultValue;
+            d["min"] = p.minValue;
+            d["max"] = p.maxValue;
+            out.append(d);
+        }
+        return out;
+    });
     m.def("portaudio_version", &AudioOutput::portAudioVersion);
     m.def("list_devices", [] {
         py::list out;
@@ -306,6 +336,65 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  p.e().setTrackCompensation(id, table, enabled, controllerShift);
              },
              py::arg("track"), py::arg("table"), py::arg("enabled") = true, py::arg("controller_shift") = -1)
+        // ---- 인서트 이펙터 체인(STEP 2 ADDENDUM). spec: [(type_id, instance_id), ...] 순서가 처리 순서.
+        .def("set_track_effect_chain",
+             [](PyEngine& p, int id, const std::vector<std::pair<std::string, std::string>>& spec) {
+                 std::vector<EffectSpec> v;
+                 v.reserve(spec.size());
+                 for (const auto& s : spec) v.push_back(EffectSpec{s.first, s.second});
+                 py::gil_scoped_release r;
+                 p.e().setTrackEffectChain(id, v);
+             })
+        .def("set_master_effect_chain",
+             [](PyEngine& p, const std::vector<std::pair<std::string, std::string>>& spec) {
+                 std::vector<EffectSpec> v;
+                 v.reserve(spec.size());
+                 for (const auto& s : spec) v.push_back(EffectSpec{s.first, s.second});
+                 py::gil_scoped_release r;
+                 p.e().setMasterEffectChain(v);
+             })
+        .def("set_track_effect_param",
+             [](PyEngine& p, int id, const std::string& inst, const std::string& param, float value) {
+                 py::gil_scoped_release r;
+                 return p.e().setTrackEffectParam(id, inst, param, value);
+             })
+        .def("set_master_effect_param",
+             [](PyEngine& p, const std::string& inst, const std::string& param, float value) {
+                 py::gil_scoped_release r;
+                 return p.e().setMasterEffectParam(inst, param, value);
+             })
+        .def("set_track_effect_enabled",
+             [](PyEngine& p, int id, const std::string& inst, bool on) {
+                 py::gil_scoped_release r;
+                 return p.e().setTrackEffectEnabled(id, inst, on);
+             })
+        .def("set_master_effect_enabled",
+             [](PyEngine& p, const std::string& inst, bool on) {
+                 py::gil_scoped_release r;
+                 return p.e().setMasterEffectEnabled(inst, on);
+             })
+        .def("track_effect_chain",
+             [](PyEngine& p, int id) {
+                 py::list out;
+                 for (const auto& s : p.e().trackEffectChain(id)) out.append(py::make_tuple(s.typeId, s.instanceId));
+                 return out;
+             })
+        .def("master_effect_chain",
+             [](PyEngine& p) {
+                 py::list out;
+                 for (const auto& s : p.e().masterEffectChain()) out.append(py::make_tuple(s.typeId, s.instanceId));
+                 return out;
+             })
+        .def("track_effect_param",
+             [](PyEngine& p, int id, const std::string& inst, const std::string& param) {
+                 return p.e().trackEffectParam(id, inst, param);
+             })
+        .def("master_effect_param",
+             [](PyEngine& p, const std::string& inst, const std::string& param) {
+                 return p.e().masterEffectParam(inst, param);
+             })
+        .def("track_effect_enabled", [](PyEngine& p, int id, const std::string& inst) { return p.e().trackEffectEnabled(id, inst); })
+        .def("master_effect_enabled", [](PyEngine& p, const std::string& inst) { return p.e().masterEffectEnabled(inst); })
         .def_property_readonly("preroll_samples", [](PyEngine& p) { return p.e().prerollSamples(); })
         .def("events",
              [](PyEngine& p) {

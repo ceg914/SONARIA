@@ -317,6 +317,24 @@ S2-09g 첫 실행에서 10만 음표 프로젝트를 열고 닫을 때마다 메
 
 다시 실행한 결과 10회 증가는 +1.6 MB였다. 자세한 내용은 `docs/MEMORY_ANALYSIS.md` 8장.
 
+## AD-36 이펙터 체인 인스턴스 재사용 — 채택: shared_ptr 복사, prev 불변
+
+구조 변경(추가·삭제·순서바꿈)마다 `buildEffectChain()`이 새 `EffectChain` 스냅샷을 만든다. 기존 instance_id는 파라미터·스무딩 상태를 이어야 해서 `EffectProcessor` 객체를 재사용해야 한다. 첫 구현은 `unique_ptr<EffectProcessor>`를 **move**해 재사용했다. 문제는 `prev`(지금 활성 체인)가 그 순간 작업 스레드가 `process()` 중일 수 있는 살아있는 객체라는 점이다. move는 `prev->items[i].proc`를 그 자리에서 비우므로, 다른 스레드가 읽고 있는 포인터를 끊는 경쟁이 된다.
+
+발견 경위: 실제 `AudioOutput`(null 장치)으로 작업 스레드를 띄우고 메인 스레드에서 구조 편집 3,000회를 반복하는 `test_structural_edit_stress_realtime`을 ASan으로 돌리던 중 heap-use-after-free로 죽는 것을 처음 봤다(그 실행의 로그는 보존하지 못했다 — 아래 ASan 한계 참고). 같은(수정 전) 코드를 GCC 13.3 `-fsanitize=thread`로 독립 빌드해 돌리자, 단 한 번 실행에서 같은 경쟁이 6회 결정적으로 잡혔다 — `effects.cpp:213`(move 대입, 메인 스레드) 쓰기와 `effects.hpp:120`의 `EffectChain::process()`(작업 스레드) 읽기 사이. 이 TSan 로그는 `docs/step2_evidence/first_runs/ADDENDUM_buildEffectChain_uaf_tsan_repro.log`에 남겼다(수정 전 코드로 일부러 다시 되돌려 재현한 것이며, 커밋에 들어가는 코드에는 이 버그가 없다).
+
+고친 내용:
+
+| 조치 | 내용 |
+|---|---|
+| 자료형 변경 | `EffectInstance::proc`를 `unique_ptr`에서 `shared_ptr`로 |
+| 함수 시그니처 | `buildEffectChain`의 `prev`를 `EffectChain*`에서 `const EffectChain*`로(읽기 전용임을 타입으로 못박음) |
+| 재사용 방식 | move 대신 `shared_ptr` **복사**. 복사는 원본을 전혀 건드리지 않는 const 연산이라 `prev`를 쓰는 다른 스레드와 경쟁하지 않는다 |
+
+확인: 같은 독립 TSan 빌드로 5회 재실행, 이 경쟁은 전부 사라졌다(engine.cpp:1623의 `tasks_[]` 관련 경쟁은 남음 — ADDENDUM 이전부터 있던 별개 코드, TD-32에서 코드 추적으로 따라가 봄). `test_effects_asan` CTest 타겟을 (고친 코드로) 합쳐 14회 실행해 전부 0 실패(이 작업 중 10회 + 복원 뒤 재확인 3회 + CTest 실행 1회, 추적 가능한 범위로만 센다). Python 바인딩을 통한 스모크 시험과 ADDENDUM 기준선 재확인(S2A-01, 빈 체인 오프라인·실시간 렌더 SHA-256)도 수정 전후로 값이 바뀌지 않아, 관찰 가능한 동작 차이는 없다.
+
+**ASan의 한계(중요)**: 이 문서를 바로잡으면서 수정 전 코드를 다시 되돌려 같은 ASan 빌드로 25회 돌려 봤는데, **이번에는 한 번도 걸리지 않았다**(처음 봤던 간헐적인 죽음과 달리, 타이밍이 그때그때 다르다는 뜻 — 지금 재현을 시도해도 보장되지 않는다). 같은 수정 전 코드가 TSan으로는 매번(이번 25회 시도와 같은 조건에서 돌린 한 번의 TSan 실행에서 6회) 결정적으로 잡힌다는 점과 대조된다. 즉 **ASan이 클린이라는 것은 이 종류의 경쟁이 없다는 증거가 되지 못한다** — 이번 사례를 실제로, 반복 가능하게 밝혀낸 것은 TSan이었다. S2A-10(ASan CTest 게이트)은 계획대로 유지하지만, 이 한계를 그대로 적어 둔다: ASan 클린은 "이번 실행에서 이 패턴의 에러를 못 만났다"일 뿐, 이런 타이밍에 민감한 경쟁이 전혀 없다는 보장은 아니다.
+
 ## 미확정 항목
 
 - Windows 실기기: WASAPI 장치 시험(T07·T09, S2-05h), 실제 음원 재생, FluidSynth 2.6.3 타이밍, 기본 스레드 수, MMCSS 효과, WASAPI 자동 샘플레이트 변환

@@ -11,6 +11,7 @@
 #pragma once
 
 #include "backend.hpp"
+#include "effects.hpp"
 #include "spsc_queue.hpp"
 #include "tempo_map.hpp"
 
@@ -158,6 +159,25 @@ public:
     // 보정 표 설정 후 현재 원본 이벤트로 타임라인을 다시 컴파일한다. controllerShift < 0이면 표의 중앙값.
     void setTrackCompensation(int id, const std::vector<int32_t>& noteShift, bool enabled, int32_t controllerShift);
 
+    // ---- 인서트 이펙터 체인(STEP 2 ADDENDUM). 구조 변경(추가·삭제·순서바꿈)은 이 메서드로.
+    // 파라미터·바이패스만 바꿀 때는 setTrackEffectParam/setTrackEffectEnabled를 써서 체인을 다시 만들지 않는다
+    // (재생성하면 스무딩 상태가 끊긴다). 알 수 없는 type_id는 예외를 던지지 않고 조용히 바이패스된다.
+    // kMaxChainEffects(8)를 넘거나 지연 있는 이펙터를 넣으려 하면 std::invalid_argument.
+    void setTrackEffectChain(int id, const std::vector<EffectSpec>& spec);
+    void setMasterEffectChain(const std::vector<EffectSpec>& spec);
+    // 반환: 그런 instance_id/파라미터 이름이 없으면 거짓(체인이 없어도 거짓)
+    bool setTrackEffectParam(int id, const std::string& instanceId, const std::string& param, float value);
+    bool setMasterEffectParam(const std::string& instanceId, const std::string& param, float value);
+    bool setTrackEffectEnabled(int id, const std::string& instanceId, bool on);
+    bool setMasterEffectEnabled(const std::string& instanceId, bool on);
+    // 읽기(제어 스레드에서 언제나 안전: ownedChain은 제어 스레드만 바꾼다)
+    std::vector<EffectSpec> trackEffectChain(int id) const;
+    std::vector<EffectSpec> masterEffectChain() const;
+    float trackEffectParam(int id, const std::string& instanceId, const std::string& param) const;
+    float masterEffectParam(const std::string& instanceId, const std::string& param) const;
+    bool trackEffectEnabled(int id, const std::string& instanceId) const;
+    bool masterEffectEnabled(const std::string& instanceId) const;
+
     void setTempoMap(const std::vector<TempoPoint>& points);
     const TempoMap& tempoMap() const { return tempo_; }
     void setEvents(const std::vector<TickEvent>& events); // 검증 실패 시 기존 타임라인 유지
@@ -261,6 +281,15 @@ private:
         std::atomic<uint32_t> lateGen{0};
         bool abandonedThisBlock = false;
         bool pendingPanic = false;
+
+        // 인서트 이펙터 체인(STEP 2 ADDENDUM). 이 트랙을 렌더하는 스레드(오디오 스레드 또는 이 트랙을
+        // claim한 작업 스레드)만 activeChain을 갱신·사용한다. 구조 변경은 제어 스레드가 pendingChain에
+        // 올리고, 기존 그래비야드와 같은 규칙(이 트랙이 late가 아닐 때만)으로 옛 체인을 해제한다.
+        std::atomic<EffectChain*> pendingChain{nullptr};
+        std::atomic<uint64_t> chainAck{0};
+        EffectChain* activeChain = nullptr;
+        std::unique_ptr<EffectChain> ownedChain;   // 제어 스레드 전용(현재 게시한 체인의 유일한 소유자)
+        std::vector<std::pair<uint64_t, std::unique_ptr<EffectChain>>> chainGraveyard; // 제어 스레드 전용
     };
     struct TrackSet {
         std::array<Track*, kMaxTracks> slots{};
@@ -322,6 +351,15 @@ private:
     void sendCommand(const Command& c);
     void ensureAlive() const;
     void requireTrack(int id) const;
+    Track& trackRef(int id); // requireTrack 통과 뒤 owned_에서 찾는다. 없으면 논리 오류(호출자가 미리 확인)
+    const Track& trackRef(int id) const;
+
+    // ---- 인서트 이펙터 체인(제어 스레드 전용 헬퍼)
+    void waitForTrackChainAck(Track& t, uint64_t gen);
+    void collectTrackChainGarbage(Track& t);
+    void waitForMasterChainAck(uint64_t gen);
+    void collectMasterChainGarbage();
+    static std::vector<EffectSpec> chainToSpec(const EffectChain* c);
 
     double sampleRate_;
     int maxBlock_;
@@ -377,6 +415,14 @@ private:
     int64_t loopStart_ = 0, loopEnd_ = 0;
     float masterCur_ = 1.0f;
     std::atomic<float> masterGain_{1.0f};
+
+    // 마스터 인서트 체인(STEP 2 ADDENDUM). 트랙 합산 뒤·마스터 게인 램프 앞에서 적용한다(processChunk).
+    // 항상 오디오 스레드만 읽고 쓴다(마스터 합산은 작업 스레드에 나누지 않는다) — late 걱정이 없다.
+    std::atomic<EffectChain*> pendingMasterChain_{nullptr};
+    std::atomic<uint64_t> masterChainAck_{0};
+    EffectChain* activeMasterChain_ = nullptr;
+    std::unique_ptr<EffectChain> ownedMasterChain_;   // 제어 스레드 전용
+    std::vector<std::pair<uint64_t, std::unique_ptr<EffectChain>>> masterChainGraveyard_; // 제어 스레드 전용
     std::vector<PendingEvent> pending_;  // 미리 할당한 힙(타임라인 이벤트, 교체 시 비움)
     size_t pendingSize_ = 0;
     std::vector<PendingEvent> releases_; // 미리 할당한 힙(발음한 음의 해제 예약, 교체해도 유지)

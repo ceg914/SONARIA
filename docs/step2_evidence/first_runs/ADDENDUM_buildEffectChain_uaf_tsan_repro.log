@@ -1,0 +1,480 @@
+-- test_registry
+   ok
+-- test_unknown_type_silently_bypassed
+   ok
+-- test_chain_capacity_and_latency_rejection
+   ok
+-- test_instance_reuse_preserves_state
+   ok
+-- test_gain_dsp
+   ok
+-- test_gain_zero_db_is_bit_identical_bypass
+   ok
+-- test_soft_clip_dsp
+   ok
+-- test_chain_order_matters
+   ok
+-- test_bypass
+   ok
+-- test_track_master_independence
+   ok
+-- test_structural_edit_stress_realtime
+==================
+WARNING: ThreadSanitizer: data race (pid=4709)
+  Write of size 8 at 0x7ffe38d91ec8 by thread T4:
+    #0 sonaria::Engine::processChunk(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1623 (test_effects_tsan_repro+0x1c471) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 sonaria::Engine::process(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1466 (test_effects_tsan_repro+0x1d5af) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 sonaria::AudioOutput::render(float*, int, unsigned long) /home/user/SONARIA/native/engine/device.cpp:333 (test_effects_tsan_repro+0x4152f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 sonaria::AudioOutput::nullLoop() /home/user/SONARIA/native/engine/device.cpp:375 (test_effects_tsan_repro+0x41f29) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #4 operator() /home/user/SONARIA/native/engine/device.cpp:243 (test_effects_tsan_repro+0x4204f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 __invoke_impl<void, sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x4204f)
+    #6 __invoke<sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x4204f)
+    #7 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x4204f)
+    #8 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x4204f)
+    #9 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x4204f)
+    #10 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Previous read of size 8 at 0x7ffe38d91ec8 by thread T2:
+    #0 sonaria::Engine::runTasks() /home/user/SONARIA/native/engine/engine.cpp:1039 (test_effects_tsan_repro+0x15268) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 sonaria::Engine::workerLoop(int) /home/user/SONARIA/native/engine/engine.cpp:1028 (test_effects_tsan_repro+0x1fc98) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 operator() /home/user/SONARIA/native/engine/engine.cpp:980 (test_effects_tsan_repro+0x1fda7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 __invoke_impl<void, sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x1fda7)
+    #4 __invoke<sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x1fda7)
+    #5 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x1fda7)
+    #6 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x1fda7)
+    #7 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x1fda7)
+    #8 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000000000l> >(std::chrono::duration<long, std::ratio<1l, 1000000000l> > const&) /usr/include/c++/13/bits/this_thread_sleep.h:80 (test_effects_tsan_repro+0x41f93) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 void std::this_thread::sleep_until<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > >(std::chrono::time_point<std::chrono::_V2::steady_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > > const&) /usr/include/c++/13/bits/this_thread_sleep.h:99 (test_effects_tsan_repro+0x41f93)
+    #3 sonaria::AudioOutput::nullLoop() /home/user/SONARIA/native/engine/device.cpp:383 (test_effects_tsan_repro+0x41f93)
+    #4 operator() /home/user/SONARIA/native/engine/device.cpp:243 (test_effects_tsan_repro+0x4204f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 __invoke_impl<void, sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x4204f)
+    #6 __invoke<sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x4204f)
+    #7 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x4204f)
+    #8 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x4204f)
+    #9 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x4204f)
+    #10 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  Location is stack of main thread.
+
+  Location is global '<null>' at 0x000000000000 ([stack]+0x1eec8)
+
+  Thread T4 (tid=4714, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:280 (test_effects_tsan_repro+0x4cf2f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Thread T2 (tid=4712, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:270 (test_effects_tsan_repro+0x4ccd8) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+SUMMARY: ThreadSanitizer: data race /home/user/SONARIA/native/engine/engine.cpp:1623 in sonaria::Engine::processChunk(float*, float*, int)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=4709)
+  Write of size 8 at 0x721400001300 by main thread (mutexes: write M0):
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release() /usr/include/c++/13/bits/unique_ptr.h:218 (test_effects_tsan_repro+0x3dbc7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:191 (test_effects_tsan_repro+0x3dbc7)
+    #2 std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>::operator=(std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>&&) /usr/include/c++/13/bits/unique_ptr.h:243 (test_effects_tsan_repro+0x3dbc7)
+    #3 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:414 (test_effects_tsan_repro+0x3dbc7)
+    #4 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:213 (test_effects_tsan_repro+0x3dbc7)
+    #5 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Previous read of size 8 at 0x721400001300 by thread T2:
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::_M_ptr() const /usr/include/c++/13/bits/unique_ptr.h:199 (test_effects_tsan_repro+0x14dc0) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::get() const /usr/include/c++/13/bits/unique_ptr.h:470 (test_effects_tsan_repro+0x14dc0)
+    #2 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator bool() const /usr/include/c++/13/bits/unique_ptr.h:487 (test_effects_tsan_repro+0x14dc0)
+    #3 sonaria::EffectChain::process(sonaria::ProcessBlock&) const /home/user/SONARIA/native/engine/effects.hpp:120 (test_effects_tsan_repro+0x14dc0)
+    #4 sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) /home/user/SONARIA/native/engine/engine.cpp:1528 (test_effects_tsan_repro+0x14dc0)
+    #5 sonaria::Engine::runTasks() /home/user/SONARIA/native/engine/engine.cpp:1042 (test_effects_tsan_repro+0x152bc) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 sonaria::Engine::workerLoop(int) /home/user/SONARIA/native/engine/engine.cpp:1028 (test_effects_tsan_repro+0x1fc98) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 operator() /home/user/SONARIA/native/engine/engine.cpp:980 (test_effects_tsan_repro+0x1fda7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 __invoke_impl<void, sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x1fda7)
+    #9 __invoke<sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x1fda7)
+    #10 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x1fda7)
+    #11 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x1fda7)
+    #12 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x1fda7)
+    #13 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000l> >(std::chrono::duration<long, std::ratio<1l, 1000l> > const&) /usr/include/c++/13/bits/this_thread_sleep.h:80 (test_effects_tsan_repro+0xf75f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 sonaria::Engine::waitForTrackChainAck(sonaria::Engine::Track&, unsigned long) /home/user/SONARIA/native/engine/engine.cpp:415 (test_effects_tsan_repro+0xf75f)
+    #3 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:481 (test_effects_tsan_repro+0x2185b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #4 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Location is heap block of size 72 at 0x7214000012c0 allocated by main thread:
+    #0 operator new(unsigned long) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:64 (libtsan.so.2+0xa6fae) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::__new_allocator<sonaria::EffectInstance>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151 (test_effects_tsan_repro+0x3d3e4) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::allocator<sonaria::EffectInstance>::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198 (test_effects_tsan_repro+0x3d3e4)
+    #3 std::allocator_traits<std::allocator<sonaria::EffectInstance> >::allocate(std::allocator<sonaria::EffectInstance>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482 (test_effects_tsan_repro+0x3d3e4)
+    #4 std::_Vector_base<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381 (test_effects_tsan_repro+0x3d3e4)
+    #5 std::vector<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::reserve(unsigned long) /usr/include/c++/13/bits/vector.tcc:79 (test_effects_tsan_repro+0x3d3e4)
+    #6 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:198 (test_effects_tsan_repro+0x3d3e4)
+    #7 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Mutex M0 (0x7ffe38d90430) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (test_effects_tsan_repro+0x1a445) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (test_effects_tsan_repro+0x1a445)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (test_effects_tsan_repro+0x1a445)
+    #4 sonaria::Engine::addTrack(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, sonaria::BackendConfig const&) /home/user/SONARIA/native/engine/engine.cpp:247 (test_effects_tsan_repro+0x1a445)
+    #5 test_gain_dsp /home/user/SONARIA/native/tests/test_effects.cpp:108 (test_effects_tsan_repro+0x4800b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 main /home/user/SONARIA/native/tests/test_effects.cpp:337 (test_effects_tsan_repro+0x4f7b5) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Thread T2 (tid=4712, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:270 (test_effects_tsan_repro+0x4ccd8) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/unique_ptr.h:218 in std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release()
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=4709)
+  Write of size 8 at 0x7224000001f0 by main thread (mutexes: write M0):
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release() /usr/include/c++/13/bits/unique_ptr.h:218 (test_effects_tsan_repro+0x3dbc7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:191 (test_effects_tsan_repro+0x3dbc7)
+    #2 std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>::operator=(std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>&&) /usr/include/c++/13/bits/unique_ptr.h:243 (test_effects_tsan_repro+0x3dbc7)
+    #3 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:414 (test_effects_tsan_repro+0x3dbc7)
+    #4 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:213 (test_effects_tsan_repro+0x3dbc7)
+    #5 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:296 (test_effects_tsan_repro+0x4d686) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Previous read of size 8 at 0x7224000001f0 by thread T1:
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::_M_ptr() const /usr/include/c++/13/bits/unique_ptr.h:199 (test_effects_tsan_repro+0x14dc0) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::get() const /usr/include/c++/13/bits/unique_ptr.h:470 (test_effects_tsan_repro+0x14dc0)
+    #2 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator bool() const /usr/include/c++/13/bits/unique_ptr.h:487 (test_effects_tsan_repro+0x14dc0)
+    #3 sonaria::EffectChain::process(sonaria::ProcessBlock&) const /home/user/SONARIA/native/engine/effects.hpp:120 (test_effects_tsan_repro+0x14dc0)
+    #4 sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) /home/user/SONARIA/native/engine/engine.cpp:1528 (test_effects_tsan_repro+0x14dc0)
+    #5 sonaria::Engine::runTasks() /home/user/SONARIA/native/engine/engine.cpp:1042 (test_effects_tsan_repro+0x152bc) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 sonaria::Engine::workerLoop(int) /home/user/SONARIA/native/engine/engine.cpp:1028 (test_effects_tsan_repro+0x1fc98) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 operator() /home/user/SONARIA/native/engine/engine.cpp:980 (test_effects_tsan_repro+0x1fda7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 __invoke_impl<void, sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x1fda7)
+    #9 __invoke<sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x1fda7)
+    #10 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x1fda7)
+    #11 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x1fda7)
+    #12 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x1fda7)
+    #13 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000l> >(std::chrono::duration<long, std::ratio<1l, 1000l> > const&) /usr/include/c++/13/bits/this_thread_sleep.h:80 (test_effects_tsan_repro+0xf75f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 sonaria::Engine::waitForTrackChainAck(sonaria::Engine::Track&, unsigned long) /home/user/SONARIA/native/engine/engine.cpp:415 (test_effects_tsan_repro+0xf75f)
+    #3 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:481 (test_effects_tsan_repro+0x2185b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #4 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Location is heap block of size 144 at 0x7224000001b0 allocated by main thread:
+    #0 operator new(unsigned long) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:64 (libtsan.so.2+0xa6fae) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::__new_allocator<sonaria::EffectInstance>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151 (test_effects_tsan_repro+0x3d3e4) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::allocator<sonaria::EffectInstance>::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198 (test_effects_tsan_repro+0x3d3e4)
+    #3 std::allocator_traits<std::allocator<sonaria::EffectInstance> >::allocate(std::allocator<sonaria::EffectInstance>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482 (test_effects_tsan_repro+0x3d3e4)
+    #4 std::_Vector_base<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381 (test_effects_tsan_repro+0x3d3e4)
+    #5 std::vector<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::reserve(unsigned long) /usr/include/c++/13/bits/vector.tcc:79 (test_effects_tsan_repro+0x3d3e4)
+    #6 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:198 (test_effects_tsan_repro+0x3d3e4)
+    #7 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Mutex M0 (0x7ffe38d90430) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (test_effects_tsan_repro+0x1a445) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (test_effects_tsan_repro+0x1a445)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (test_effects_tsan_repro+0x1a445)
+    #4 sonaria::Engine::addTrack(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, sonaria::BackendConfig const&) /home/user/SONARIA/native/engine/engine.cpp:247 (test_effects_tsan_repro+0x1a445)
+    #5 test_gain_dsp /home/user/SONARIA/native/tests/test_effects.cpp:108 (test_effects_tsan_repro+0x4800b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 main /home/user/SONARIA/native/tests/test_effects.cpp:337 (test_effects_tsan_repro+0x4f7b5) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Thread T1 (tid=4711, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:270 (test_effects_tsan_repro+0x4ccd8) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/unique_ptr.h:218 in std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release()
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=4709)
+  Write of size 8 at 0x7214000013a0 by main thread (mutexes: write M0):
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release() /usr/include/c++/13/bits/unique_ptr.h:218 (test_effects_tsan_repro+0x3dbc7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:191 (test_effects_tsan_repro+0x3dbc7)
+    #2 std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>::operator=(std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>&&) /usr/include/c++/13/bits/unique_ptr.h:243 (test_effects_tsan_repro+0x3dbc7)
+    #3 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:414 (test_effects_tsan_repro+0x3dbc7)
+    #4 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:213 (test_effects_tsan_repro+0x3dbc7)
+    #5 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Previous read of size 8 at 0x7214000013a0 by thread T4:
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::_M_ptr() const /usr/include/c++/13/bits/unique_ptr.h:199 (test_effects_tsan_repro+0x14dc0) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::get() const /usr/include/c++/13/bits/unique_ptr.h:470 (test_effects_tsan_repro+0x14dc0)
+    #2 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator bool() const /usr/include/c++/13/bits/unique_ptr.h:487 (test_effects_tsan_repro+0x14dc0)
+    #3 sonaria::EffectChain::process(sonaria::ProcessBlock&) const /home/user/SONARIA/native/engine/effects.hpp:120 (test_effects_tsan_repro+0x14dc0)
+    #4 sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) /home/user/SONARIA/native/engine/engine.cpp:1528 (test_effects_tsan_repro+0x14dc0)
+    #5 sonaria::Engine::runTasks() /home/user/SONARIA/native/engine/engine.cpp:1042 (test_effects_tsan_repro+0x152bc) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 sonaria::Engine::processChunk(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1631 (test_effects_tsan_repro+0x1c657) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 sonaria::Engine::process(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1466 (test_effects_tsan_repro+0x1d5af) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 sonaria::AudioOutput::render(float*, int, unsigned long) /home/user/SONARIA/native/engine/device.cpp:333 (test_effects_tsan_repro+0x4152f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 sonaria::AudioOutput::nullLoop() /home/user/SONARIA/native/engine/device.cpp:375 (test_effects_tsan_repro+0x41f29) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #10 operator() /home/user/SONARIA/native/engine/device.cpp:243 (test_effects_tsan_repro+0x4204f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #11 __invoke_impl<void, sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x4204f)
+    #12 __invoke<sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x4204f)
+    #13 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x4204f)
+    #14 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x4204f)
+    #15 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x4204f)
+    #16 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000l> >(std::chrono::duration<long, std::ratio<1l, 1000l> > const&) /usr/include/c++/13/bits/this_thread_sleep.h:80 (test_effects_tsan_repro+0xf75f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 sonaria::Engine::waitForTrackChainAck(sonaria::Engine::Track&, unsigned long) /home/user/SONARIA/native/engine/engine.cpp:415 (test_effects_tsan_repro+0xf75f)
+    #3 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:481 (test_effects_tsan_repro+0x2185b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #4 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:296 (test_effects_tsan_repro+0x4d686) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Location is heap block of size 72 at 0x721400001360 allocated by main thread:
+    #0 operator new(unsigned long) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:64 (libtsan.so.2+0xa6fae) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::__new_allocator<sonaria::EffectInstance>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151 (test_effects_tsan_repro+0x3d3e4) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::allocator<sonaria::EffectInstance>::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198 (test_effects_tsan_repro+0x3d3e4)
+    #3 std::allocator_traits<std::allocator<sonaria::EffectInstance> >::allocate(std::allocator<sonaria::EffectInstance>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482 (test_effects_tsan_repro+0x3d3e4)
+    #4 std::_Vector_base<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381 (test_effects_tsan_repro+0x3d3e4)
+    #5 std::vector<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::reserve(unsigned long) /usr/include/c++/13/bits/vector.tcc:79 (test_effects_tsan_repro+0x3d3e4)
+    #6 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:198 (test_effects_tsan_repro+0x3d3e4)
+    #7 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:296 (test_effects_tsan_repro+0x4d686) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Mutex M0 (0x7ffe38d90430) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (test_effects_tsan_repro+0x1a445) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (test_effects_tsan_repro+0x1a445)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (test_effects_tsan_repro+0x1a445)
+    #4 sonaria::Engine::addTrack(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, sonaria::BackendConfig const&) /home/user/SONARIA/native/engine/engine.cpp:247 (test_effects_tsan_repro+0x1a445)
+    #5 test_gain_dsp /home/user/SONARIA/native/tests/test_effects.cpp:108 (test_effects_tsan_repro+0x4800b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 main /home/user/SONARIA/native/tests/test_effects.cpp:337 (test_effects_tsan_repro+0x4f7b5) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Thread T4 (tid=4714, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:280 (test_effects_tsan_repro+0x4cf2f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/unique_ptr.h:218 in std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release()
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=4709)
+  Write of size 8 at 0x722400000238 by main thread (mutexes: write M0):
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release() /usr/include/c++/13/bits/unique_ptr.h:218 (test_effects_tsan_repro+0x3dbc7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:191 (test_effects_tsan_repro+0x3dbc7)
+    #2 std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>::operator=(std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>&&) /usr/include/c++/13/bits/unique_ptr.h:243 (test_effects_tsan_repro+0x3dbc7)
+    #3 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:414 (test_effects_tsan_repro+0x3dbc7)
+    #4 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:213 (test_effects_tsan_repro+0x3dbc7)
+    #5 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:299 (test_effects_tsan_repro+0x4e5c2) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Previous read of size 8 at 0x722400000238 by thread T4:
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::_M_ptr() const /usr/include/c++/13/bits/unique_ptr.h:199 (test_effects_tsan_repro+0x14dc0) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::get() const /usr/include/c++/13/bits/unique_ptr.h:470 (test_effects_tsan_repro+0x14dc0)
+    #2 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator bool() const /usr/include/c++/13/bits/unique_ptr.h:487 (test_effects_tsan_repro+0x14dc0)
+    #3 sonaria::EffectChain::process(sonaria::ProcessBlock&) const /home/user/SONARIA/native/engine/effects.hpp:120 (test_effects_tsan_repro+0x14dc0)
+    #4 sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) /home/user/SONARIA/native/engine/engine.cpp:1528 (test_effects_tsan_repro+0x14dc0)
+    #5 sonaria::Engine::runTasks() /home/user/SONARIA/native/engine/engine.cpp:1042 (test_effects_tsan_repro+0x152bc) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 sonaria::Engine::processChunk(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1631 (test_effects_tsan_repro+0x1c657) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 sonaria::Engine::process(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1466 (test_effects_tsan_repro+0x1d5af) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 sonaria::AudioOutput::render(float*, int, unsigned long) /home/user/SONARIA/native/engine/device.cpp:333 (test_effects_tsan_repro+0x4152f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 sonaria::AudioOutput::nullLoop() /home/user/SONARIA/native/engine/device.cpp:375 (test_effects_tsan_repro+0x41f29) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #10 operator() /home/user/SONARIA/native/engine/device.cpp:243 (test_effects_tsan_repro+0x4204f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #11 __invoke_impl<void, sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x4204f)
+    #12 __invoke<sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x4204f)
+    #13 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x4204f)
+    #14 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x4204f)
+    #15 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x4204f)
+    #16 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000l> >(std::chrono::duration<long, std::ratio<1l, 1000l> > const&) /usr/include/c++/13/bits/this_thread_sleep.h:80 (test_effects_tsan_repro+0xf75f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 sonaria::Engine::waitForTrackChainAck(sonaria::Engine::Track&, unsigned long) /home/user/SONARIA/native/engine/engine.cpp:415 (test_effects_tsan_repro+0xf75f)
+    #3 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:481 (test_effects_tsan_repro+0x2185b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #4 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:296 (test_effects_tsan_repro+0x4d686) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Location is heap block of size 144 at 0x7224000001b0 allocated by main thread:
+    #0 operator new(unsigned long) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:64 (libtsan.so.2+0xa6fae) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::__new_allocator<sonaria::EffectInstance>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151 (test_effects_tsan_repro+0x3d3e4) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::allocator<sonaria::EffectInstance>::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198 (test_effects_tsan_repro+0x3d3e4)
+    #3 std::allocator_traits<std::allocator<sonaria::EffectInstance> >::allocate(std::allocator<sonaria::EffectInstance>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482 (test_effects_tsan_repro+0x3d3e4)
+    #4 std::_Vector_base<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381 (test_effects_tsan_repro+0x3d3e4)
+    #5 std::vector<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::reserve(unsigned long) /usr/include/c++/13/bits/vector.tcc:79 (test_effects_tsan_repro+0x3d3e4)
+    #6 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:198 (test_effects_tsan_repro+0x3d3e4)
+    #7 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:296 (test_effects_tsan_repro+0x4d686) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Mutex M0 (0x7ffe38d90430) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (test_effects_tsan_repro+0x1a445) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (test_effects_tsan_repro+0x1a445)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (test_effects_tsan_repro+0x1a445)
+    #4 sonaria::Engine::addTrack(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, sonaria::BackendConfig const&) /home/user/SONARIA/native/engine/engine.cpp:247 (test_effects_tsan_repro+0x1a445)
+    #5 test_gain_dsp /home/user/SONARIA/native/tests/test_effects.cpp:108 (test_effects_tsan_repro+0x4800b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 main /home/user/SONARIA/native/tests/test_effects.cpp:337 (test_effects_tsan_repro+0x4f7b5) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Thread T4 (tid=4714, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:280 (test_effects_tsan_repro+0x4cf2f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/unique_ptr.h:218 in std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release()
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=4709)
+  Write of size 8 at 0x722400000310 by main thread (mutexes: write M0):
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release() /usr/include/c++/13/bits/unique_ptr.h:218 (test_effects_tsan_repro+0x3dbc7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:191 (test_effects_tsan_repro+0x3dbc7)
+    #2 std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>::operator=(std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>&&) /usr/include/c++/13/bits/unique_ptr.h:243 (test_effects_tsan_repro+0x3dbc7)
+    #3 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:414 (test_effects_tsan_repro+0x3dbc7)
+    #4 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:213 (test_effects_tsan_repro+0x3dbc7)
+    #5 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:296 (test_effects_tsan_repro+0x4d686) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Previous read of size 8 at 0x722400000310 by thread T4:
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::_M_ptr() const /usr/include/c++/13/bits/unique_ptr.h:199 (test_effects_tsan_repro+0x14dc0) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::get() const /usr/include/c++/13/bits/unique_ptr.h:470 (test_effects_tsan_repro+0x14dc0)
+    #2 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator bool() const /usr/include/c++/13/bits/unique_ptr.h:487 (test_effects_tsan_repro+0x14dc0)
+    #3 sonaria::EffectChain::process(sonaria::ProcessBlock&) const /home/user/SONARIA/native/engine/effects.hpp:120 (test_effects_tsan_repro+0x14dc0)
+    #4 sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) /home/user/SONARIA/native/engine/engine.cpp:1528 (test_effects_tsan_repro+0x14dc0)
+    #5 sonaria::Engine::runTasks() /home/user/SONARIA/native/engine/engine.cpp:1042 (test_effects_tsan_repro+0x152bc) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 sonaria::Engine::processChunk(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1631 (test_effects_tsan_repro+0x1c657) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 sonaria::Engine::process(float*, float*, int) /home/user/SONARIA/native/engine/engine.cpp:1466 (test_effects_tsan_repro+0x1d5af) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 sonaria::AudioOutput::render(float*, int, unsigned long) /home/user/SONARIA/native/engine/device.cpp:333 (test_effects_tsan_repro+0x4152f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 sonaria::AudioOutput::nullLoop() /home/user/SONARIA/native/engine/device.cpp:375 (test_effects_tsan_repro+0x41f29) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #10 operator() /home/user/SONARIA/native/engine/device.cpp:243 (test_effects_tsan_repro+0x4204f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #11 __invoke_impl<void, sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x4204f)
+    #12 __invoke<sonaria::AudioOutput::start()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x4204f)
+    #13 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x4204f)
+    #14 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x4204f)
+    #15 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x4204f)
+    #16 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000l> >(std::chrono::duration<long, std::ratio<1l, 1000l> > const&) /usr/include/c++/13/bits/this_thread_sleep.h:80 (test_effects_tsan_repro+0xf75f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 sonaria::Engine::waitForTrackChainAck(sonaria::Engine::Track&, unsigned long) /home/user/SONARIA/native/engine/engine.cpp:415 (test_effects_tsan_repro+0xf75f)
+    #3 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:481 (test_effects_tsan_repro+0x2185b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #4 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Location is heap block of size 144 at 0x7224000002d0 allocated by main thread:
+    #0 operator new(unsigned long) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:64 (libtsan.so.2+0xa6fae) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::__new_allocator<sonaria::EffectInstance>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151 (test_effects_tsan_repro+0x3d3e4) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::allocator<sonaria::EffectInstance>::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198 (test_effects_tsan_repro+0x3d3e4)
+    #3 std::allocator_traits<std::allocator<sonaria::EffectInstance> >::allocate(std::allocator<sonaria::EffectInstance>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482 (test_effects_tsan_repro+0x3d3e4)
+    #4 std::_Vector_base<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381 (test_effects_tsan_repro+0x3d3e4)
+    #5 std::vector<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::reserve(unsigned long) /usr/include/c++/13/bits/vector.tcc:79 (test_effects_tsan_repro+0x3d3e4)
+    #6 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:198 (test_effects_tsan_repro+0x3d3e4)
+    #7 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:293 (test_effects_tsan_repro+0x4d59f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Mutex M0 (0x7ffe38d90430) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (test_effects_tsan_repro+0x1a445) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (test_effects_tsan_repro+0x1a445)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (test_effects_tsan_repro+0x1a445)
+    #4 sonaria::Engine::addTrack(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, sonaria::BackendConfig const&) /home/user/SONARIA/native/engine/engine.cpp:247 (test_effects_tsan_repro+0x1a445)
+    #5 test_gain_dsp /home/user/SONARIA/native/tests/test_effects.cpp:108 (test_effects_tsan_repro+0x4800b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 main /home/user/SONARIA/native/tests/test_effects.cpp:337 (test_effects_tsan_repro+0x4f7b5) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Thread T4 (tid=4714, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:280 (test_effects_tsan_repro+0x4cf2f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/unique_ptr.h:218 in std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release()
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=4709)
+  Write of size 8 at 0x7224000003e8 by main thread (mutexes: write M0):
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release() /usr/include/c++/13/bits/unique_ptr.h:218 (test_effects_tsan_repro+0x3dbc7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:191 (test_effects_tsan_repro+0x3dbc7)
+    #2 std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>::operator=(std::__uniq_ptr_data<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor>, true, true>&&) /usr/include/c++/13/bits/unique_ptr.h:243 (test_effects_tsan_repro+0x3dbc7)
+    #3 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator=(std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >&&) /usr/include/c++/13/bits/unique_ptr.h:414 (test_effects_tsan_repro+0x3dbc7)
+    #4 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:213 (test_effects_tsan_repro+0x3dbc7)
+    #5 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:299 (test_effects_tsan_repro+0x4e5c2) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Previous read of size 8 at 0x7224000003e8 by thread T1:
+    #0 std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::_M_ptr() const /usr/include/c++/13/bits/unique_ptr.h:199 (test_effects_tsan_repro+0x14dc0) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #1 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::get() const /usr/include/c++/13/bits/unique_ptr.h:470 (test_effects_tsan_repro+0x14dc0)
+    #2 std::unique_ptr<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::operator bool() const /usr/include/c++/13/bits/unique_ptr.h:487 (test_effects_tsan_repro+0x14dc0)
+    #3 sonaria::EffectChain::process(sonaria::ProcessBlock&) const /home/user/SONARIA/native/engine/effects.hpp:120 (test_effects_tsan_repro+0x14dc0)
+    #4 sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) /home/user/SONARIA/native/engine/engine.cpp:1528 (test_effects_tsan_repro+0x14dc0)
+    #5 sonaria::Engine::runTasks() /home/user/SONARIA/native/engine/engine.cpp:1042 (test_effects_tsan_repro+0x152bc) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 sonaria::Engine::workerLoop(int) /home/user/SONARIA/native/engine/engine.cpp:1028 (test_effects_tsan_repro+0x1fc98) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #7 operator() /home/user/SONARIA/native/engine/engine.cpp:980 (test_effects_tsan_repro+0x1fda7) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 __invoke_impl<void, sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (test_effects_tsan_repro+0x1fda7)
+    #9 __invoke<sonaria::Engine::setWorkerThreads(int)::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (test_effects_tsan_repro+0x1fda7)
+    #10 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (test_effects_tsan_repro+0x1fda7)
+    #11 operator() /usr/include/c++/13/bits/std_thread.h:299 (test_effects_tsan_repro+0x1fda7)
+    #12 _M_run /usr/include/c++/13/bits/std_thread.h:244 (test_effects_tsan_repro+0x1fda7)
+    #13 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 void std::this_thread::sleep_for<long, std::ratio<1l, 1000l> >(std::chrono::duration<long, std::ratio<1l, 1000l> > const&) /usr/include/c++/13/bits/this_thread_sleep.h:80 (test_effects_tsan_repro+0xf75f) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 sonaria::Engine::waitForTrackChainAck(sonaria::Engine::Track&, unsigned long) /home/user/SONARIA/native/engine/engine.cpp:415 (test_effects_tsan_repro+0xf75f)
+    #3 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:481 (test_effects_tsan_repro+0x2185b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #4 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:299 (test_effects_tsan_repro+0x4e5c2) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #5 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Location is heap block of size 144 at 0x722400000360 allocated by main thread:
+    #0 operator new(unsigned long) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:64 (libtsan.so.2+0xa6fae) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::__new_allocator<sonaria::EffectInstance>::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151 (test_effects_tsan_repro+0x3d3e4) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::allocator<sonaria::EffectInstance>::allocate(unsigned long) /usr/include/c++/13/bits/allocator.h:198 (test_effects_tsan_repro+0x3d3e4)
+    #3 std::allocator_traits<std::allocator<sonaria::EffectInstance> >::allocate(std::allocator<sonaria::EffectInstance>&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482 (test_effects_tsan_repro+0x3d3e4)
+    #4 std::_Vector_base<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::_M_allocate(unsigned long) /usr/include/c++/13/bits/stl_vector.h:381 (test_effects_tsan_repro+0x3d3e4)
+    #5 std::vector<sonaria::EffectInstance, std::allocator<sonaria::EffectInstance> >::reserve(unsigned long) /usr/include/c++/13/bits/vector.tcc:79 (test_effects_tsan_repro+0x3d3e4)
+    #6 sonaria::buildEffectChain(std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&, sonaria::EffectChain*, sonaria::ProcessSpec const&) /home/user/SONARIA/native/engine/effects.cpp:198 (test_effects_tsan_repro+0x3d3e4)
+    #7 sonaria::Engine::setTrackEffectChain(int, std::vector<sonaria::EffectSpec, std::allocator<sonaria::EffectSpec> > const&) /home/user/SONARIA/native/engine/engine.cpp:474 (test_effects_tsan_repro+0x21715) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #8 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:299 (test_effects_tsan_repro+0x4e5c2) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #9 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Mutex M0 (0x7ffe38d90430) created at:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x59a13) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 __gthread_mutex_lock /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:749 (test_effects_tsan_repro+0x1a445) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #2 std::mutex::lock() /usr/include/c++/13/bits/std_mutex.h:113 (test_effects_tsan_repro+0x1a445)
+    #3 std::lock_guard<std::mutex>::lock_guard(std::mutex&) /usr/include/c++/13/bits/std_mutex.h:249 (test_effects_tsan_repro+0x1a445)
+    #4 sonaria::Engine::addTrack(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, sonaria::BackendConfig const&) /home/user/SONARIA/native/engine/engine.cpp:247 (test_effects_tsan_repro+0x1a445)
+    #5 test_gain_dsp /home/user/SONARIA/native/tests/test_effects.cpp:108 (test_effects_tsan_repro+0x4800b) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #6 main /home/user/SONARIA/native/tests/test_effects.cpp:337 (test_effects_tsan_repro+0x4f7b5) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+  Thread T1 (tid=4711, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 2a13a7710e361d06f7babbea53065ca2be93f738)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 753c6c8608b61d4e67be8f0c890e03e0aa046b8b)
+    #2 test_structural_edit_stress_realtime /home/user/SONARIA/native/tests/test_effects.cpp:270 (test_effects_tsan_repro+0x4ccd8) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+    #3 main /home/user/SONARIA/native/tests/test_effects.cpp:343 (test_effects_tsan_repro+0x4fa25) (BuildId: c434183d6ee399c8536ecaa6608357b1f0e3f114)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/unique_ptr.h:218 in std::__uniq_ptr_impl<sonaria::EffectProcessor, std::default_delete<sonaria::EffectProcessor> >::release()
+==================
+   ok
+test_effects: PASS (0 failures)
+ThreadSanitizer: reported 7 warnings

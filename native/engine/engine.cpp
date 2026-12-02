@@ -1,4 +1,5 @@
 #include "engine.hpp"
+#include "dsp_util.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -39,8 +40,6 @@ constexpr int kBlockEventCapacity = 4096;
 constexpr size_t kPendingCapacity = 16384;
 constexpr size_t kReleaseCapacity = 65536;
 constexpr int kOfflineWatchdogMs = 10000;
-inline float dbToLin(float db) { return std::pow(10.0f, db / 20.0f); }
-inline float linToDb(float lin) { return lin <= 0.0f ? -144.0f : 20.0f * std::log10(lin); }
 inline bool eventLess(const SeqEvent& a, const SeqEvent& b) {
     if (a.sample != b.sample) return a.sample < b.sample;
     if (a.ev.type != b.ev.type) return static_cast<int>(a.ev.type) < static_cast<int>(b.ev.type);
@@ -107,6 +106,7 @@ bool applyThreadRealtime() {
 Engine::Engine(double sampleRate, int maxBlock, int ppq)
     : sampleRate_(sampleRate), maxBlock_(maxBlock), ppq_(ppq), tempo_(ppq, sampleRate) {
     if (maxBlock < 16 || maxBlock > 16384) throw std::invalid_argument("maxBlock은 16~16384 범위여야 합니다");
+    registerBuiltinEffects(); // 프로세스 전역 레지스트리, 여러 번 불러도 안전(같은 내용으로 덮어씀)
     ownedSet_ = std::make_unique<TrackSet>();
     ownedTimeline_ = std::make_unique<Timeline>(ppq, sampleRate);
     activeSet_ = ownedSet_.get();
@@ -172,6 +172,10 @@ void Engine::adoptPending() noexcept {
                 transportSong_ = t->tempo.tickToSampleClamped(old->tempo.sampleToTickClamped(transportSong_));
         }
         timelineAck_.store(t->generation, std::memory_order_release);
+    }
+    if (EffectChain* mc = pendingMasterChain_.exchange(nullptr, std::memory_order_acq_rel)) {
+        activeMasterChain_ = mc;
+        masterChainAck_.store(mc->generation, std::memory_order_release);
     }
 }
 
@@ -333,7 +337,7 @@ void Engine::setTrackGainDb(int id, float db) {
     ctl_[id].gainDb.store(db <= -144.0f ? -144.0f : db);
     Command c{CmdType::Gain};
     c.track = id;
-    c.f = db <= -144.0f ? 0.0f : dbToLin(db);
+    c.f = dbToLin(db);
     sendCommand(c);
 }
 void Engine::setTrackPan(int id, float pan) {
@@ -355,7 +359,7 @@ void Engine::setTrackMute(int id, bool mute) {
 }
 void Engine::setMasterGainDb(float db) {
     if (!std::isfinite(db) || db > 24.0f) throw std::invalid_argument("마스터 게인 값이 올바르지 않습니다");
-    masterGain_.store(db <= -144.0f ? 0.0f : dbToLin(db));
+    masterGain_.store(dbToLin(db));
 }
 
 void Engine::setTrackCompensation(int id, const std::vector<int32_t>& noteShift, bool enabled, int32_t controllerShift) {
@@ -383,6 +387,205 @@ void Engine::setTrackCompensation(int id, const std::vector<int32_t>& noteShift,
         throw std::out_of_range("없는 트랙 ID: " + std::to_string(id));
     comp_[id] = table;
     publishTimeline(compile(tickEvents_));
+}
+
+// ------------------------------------------------------------------ 제어 스레드: 인서트 이펙터 체인(STEP 2 ADDENDUM)
+// controlMutex_를 거는 쪽에서만 owned_를 건드리므로, trackRef는 그 잠금이 걸린 채로만 부른다.
+Engine::Track& Engine::trackRef(int id) {
+    auto it = std::find_if(owned_.begin(), owned_.end(), [&](auto& t) { return t->id == id; });
+    if (it == owned_.end()) throw std::out_of_range("없는 트랙 ID: " + std::to_string(id));
+    return **it;
+}
+const Engine::Track& Engine::trackRef(int id) const {
+    auto it = std::find_if(owned_.begin(), owned_.end(), [&](auto& t) { return t->id == id; });
+    if (it == owned_.end()) throw std::out_of_range("없는 트랙 ID: " + std::to_string(id));
+    return **it;
+}
+
+// 장치가 돌고 있으면(deviceActive_) 오디오 스레드가 controlMutex_ 없이 renderTrack을 부르므로 ack를
+// 기다린다(기존 waitForAudioAck와 같은 방식). 장치가 없으면(유휴 또는 controlMutex_를 쥔 오프라인 렌더 중)
+// 아무도 동시에 renderTrack을 부르지 않으므로 바로 받아간다.
+void Engine::waitForTrackChainAck(Track& t, uint64_t gen) {
+    using namespace std::chrono;
+    const auto deadline = steady_clock::now() + milliseconds(2000);
+    while (deviceActive_.load()) {
+        if (t.chainAck.load(std::memory_order_acquire) >= gen) return;
+        if (steady_clock::now() > deadline) return;
+        std::this_thread::sleep_for(milliseconds(1));
+    }
+    if (EffectChain* nc = t.pendingChain.exchange(nullptr, std::memory_order_acq_rel)) {
+        t.activeChain = nc;
+        t.chainAck.store(nc->generation, std::memory_order_release);
+    }
+}
+
+// 기존 Track 그레이브야드와 같은 규칙: 이 트랙이 아직 "late"(작업 스레드가 옛 체인으로 렌더 중일 수 있음)면
+// 지우지 않고 다음 기회로 미룬다.
+void Engine::collectTrackChainGarbage(Track& t) {
+    const bool idle = !deviceActive_.load();
+    if (idle) { // 안전망: wait 쪽에서 이미 받아갔겠지만, 장치 없이 바로 이 함수만 불렸을 경우를 대비
+        if (EffectChain* nc = t.pendingChain.exchange(nullptr, std::memory_order_acq_rel)) {
+            t.activeChain = nc;
+            t.chainAck.store(nc->generation, std::memory_order_release);
+        }
+    }
+    const uint64_t ack = t.chainAck.load(std::memory_order_acquire);
+    const bool busy = t.late.load(std::memory_order_acquire) &&
+                      t.doneGen.load(std::memory_order_acquire) != t.lateGen.load(std::memory_order_acquire);
+    if (busy) return;
+    t.chainGraveyard.erase(std::remove_if(t.chainGraveyard.begin(), t.chainGraveyard.end(),
+                                          [&](auto& g) { return idle || g.first <= ack; }),
+                           t.chainGraveyard.end());
+}
+
+void Engine::waitForMasterChainAck(uint64_t gen) {
+    using namespace std::chrono;
+    const auto deadline = steady_clock::now() + milliseconds(2000);
+    while (deviceActive_.load()) {
+        if (masterChainAck_.load(std::memory_order_acquire) >= gen) return;
+        if (steady_clock::now() > deadline) return;
+        std::this_thread::sleep_for(milliseconds(1));
+    }
+    adoptPending(); // 마스터 체인은 항상 오디오 스레드 쪽(adoptPending)에서만 교체한다. 유휴면 여기서 받아간다
+}
+
+void Engine::collectMasterChainGarbage() {
+    const uint64_t ack = masterChainAck_.load(std::memory_order_acquire);
+    const bool idle = !deviceActive_.load();
+    masterChainGraveyard_.erase(std::remove_if(masterChainGraveyard_.begin(), masterChainGraveyard_.end(),
+                                               [&](auto& g) { return idle || g.first <= ack; }),
+                               masterChainGraveyard_.end());
+}
+
+std::vector<EffectSpec> Engine::chainToSpec(const EffectChain* c) {
+    std::vector<EffectSpec> out;
+    if (!c) return out;
+    out.reserve(c->items.size());
+    for (const auto& it : c->items) out.push_back(EffectSpec{it.typeId, it.instanceId});
+    return out;
+}
+
+void Engine::setTrackEffectChain(int id, const std::vector<EffectSpec>& spec) {
+    ensureAlive();
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    Track& t = trackRef(id);
+    ProcessSpec ps{sampleRate_, maxBlock_};
+    auto chain = buildEffectChain(spec, t.ownedChain.get(), ps); // 검증 실패 시 예외, t는 바뀌지 않음
+    chain->generation = nextGeneration_++;
+    const uint64_t gen = chain->generation;
+    EffectChain* raw = chain.get();
+    t.chainGraveyard.emplace_back(gen, std::move(t.ownedChain));
+    t.ownedChain = std::move(chain);
+    t.pendingChain.exchange(raw, std::memory_order_acq_rel);
+    waitForTrackChainAck(t, gen);
+    collectTrackChainGarbage(t);
+}
+
+void Engine::setMasterEffectChain(const std::vector<EffectSpec>& spec) {
+    ensureAlive();
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    ProcessSpec ps{sampleRate_, maxBlock_};
+    auto chain = buildEffectChain(spec, ownedMasterChain_.get(), ps);
+    chain->generation = nextGeneration_++;
+    const uint64_t gen = chain->generation;
+    EffectChain* raw = chain.get();
+    masterChainGraveyard_.emplace_back(gen, std::move(ownedMasterChain_));
+    ownedMasterChain_ = std::move(chain);
+    pendingMasterChain_.exchange(raw, std::memory_order_acq_rel);
+    waitForMasterChainAck(gen);
+    collectMasterChainGarbage();
+}
+
+bool Engine::setTrackEffectParam(int id, const std::string& instanceId, const std::string& param, float value) {
+    if (!std::isfinite(value)) throw std::invalid_argument("이펙터 파라미터는 유한값이어야 합니다");
+    ensureAlive();
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    Track& t = trackRef(id);
+    if (!t.ownedChain) return false;
+    for (auto& it : t.ownedChain->items)
+        if (it.instanceId == instanceId) return it.proc && it.proc->setParam(param, value);
+    return false;
+}
+
+bool Engine::setMasterEffectParam(const std::string& instanceId, const std::string& param, float value) {
+    if (!std::isfinite(value)) throw std::invalid_argument("이펙터 파라미터는 유한값이어야 합니다");
+    ensureAlive();
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    if (!ownedMasterChain_) return false;
+    for (auto& it : ownedMasterChain_->items)
+        if (it.instanceId == instanceId) return it.proc && it.proc->setParam(param, value);
+    return false;
+}
+
+bool Engine::setTrackEffectEnabled(int id, const std::string& instanceId, bool on) {
+    ensureAlive();
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    Track& t = trackRef(id);
+    if (!t.ownedChain) return false;
+    for (auto& it : t.ownedChain->items) {
+        if (it.instanceId != instanceId) continue;
+        if (!it.proc) return false;
+        it.proc->setEnabled(on);
+        return true;
+    }
+    return false;
+}
+
+bool Engine::setMasterEffectEnabled(const std::string& instanceId, bool on) {
+    ensureAlive();
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    if (!ownedMasterChain_) return false;
+    for (auto& it : ownedMasterChain_->items) {
+        if (it.instanceId != instanceId) continue;
+        if (!it.proc) return false;
+        it.proc->setEnabled(on);
+        return true;
+    }
+    return false;
+}
+
+std::vector<EffectSpec> Engine::trackEffectChain(int id) const {
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    return chainToSpec(trackRef(id).ownedChain.get());
+}
+
+std::vector<EffectSpec> Engine::masterEffectChain() const {
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    return chainToSpec(ownedMasterChain_.get());
+}
+
+float Engine::trackEffectParam(int id, const std::string& instanceId, const std::string& param) const {
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    const Track& t = trackRef(id);
+    if (!t.ownedChain) return 0.0f;
+    for (auto& it : t.ownedChain->items)
+        if (it.instanceId == instanceId) return it.proc ? it.proc->getParam(param) : 0.0f;
+    return 0.0f;
+}
+
+float Engine::masterEffectParam(const std::string& instanceId, const std::string& param) const {
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    if (!ownedMasterChain_) return 0.0f;
+    for (auto& it : ownedMasterChain_->items)
+        if (it.instanceId == instanceId) return it.proc ? it.proc->getParam(param) : 0.0f;
+    return 0.0f;
+}
+
+bool Engine::trackEffectEnabled(int id, const std::string& instanceId) const {
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    const Track& t = trackRef(id);
+    if (!t.ownedChain) return false;
+    for (auto& it : t.ownedChain->items)
+        if (it.instanceId == instanceId) return it.proc && it.proc->enabled();
+    return false;
+}
+
+bool Engine::masterEffectEnabled(const std::string& instanceId) const {
+    std::lock_guard<std::mutex> lk(controlMutex_);
+    if (!ownedMasterChain_) return false;
+    for (auto& it : ownedMasterChain_->items)
+        if (it.instanceId == instanceId) return it.proc && it.proc->enabled();
+    return false;
 }
 
 // ------------------------------------------------------------------ 제어 스레드: 시퀀스
@@ -494,7 +697,7 @@ std::unique_ptr<Timeline> Engine::compile(const std::vector<TickEvent>& events) 
         a.startSample = tempo_.tickToSample(r.startTick);
         a.sourceOffset = std::clamp<int64_t>(r.sourceOffset, 0, buf->frames);
         a.length = std::min<int64_t>(r.length, buf->frames - a.sourceOffset);
-        a.gain = r.gainDb <= -144.0f ? 0.0f : dbToLin(r.gainDb);
+        a.gain = dbToLin(r.gainDb);
         a.bufferId = r.bufferId;
         a.buf = buf;
         if (a.length <= 0) continue;
@@ -1312,6 +1515,17 @@ void Engine::renderTrack(Track& t, int frames, uint32_t gen) noexcept {
     float* bufs[2] = {t.bufL.data(), t.bufR.data()};
     t.backend->process(t.blockEvents.data(), t.numBlockEvents, bufs, frames);
     if (t.isAudio) mixRegions(t, frames);
+    // STEP 2 ADDENDUM: 트랙 인서트 체인. mixRegions 뒤·게인/팬 램프 앞(프리페이더)에서 적용한다.
+    // 이 트랙을 렌더하는 스레드(오디오 스레드 또는 이 트랙을 claim한 작업 스레드)만 이 블록을 실행하므로
+    // pendingChain 교체·activeChain 사용에 추가 동기화가 필요 없다(한 트랙을 동시에 두 스레드가 렌더하지 않음).
+    if (EffectChain* nc = t.pendingChain.exchange(nullptr, std::memory_order_acq_rel)) {
+        t.activeChain = nc;
+        t.chainAck.store(nc->generation, std::memory_order_release);
+    }
+    if (t.activeChain && !t.activeChain->items.empty()) {
+        ProcessBlock pb{bufs[0], bufs[1], frames};
+        t.activeChain->process(pb);
+    }
     const float g = t.mute.load(std::memory_order_relaxed) ? 0.0f : t.gainLin.load(std::memory_order_relaxed);
     const float p = t.pan.load(std::memory_order_relaxed);
     const float tl = g * std::min(1.0f, 1.0f - p);
@@ -1478,6 +1692,14 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
             outL[i] += l[i];
             outR[i] += r[i];
         }
+    }
+
+    // STEP 2 ADDENDUM: 마스터 인서트 체인. 트랙 합산 뒤·마스터 게인 램프 앞에서 적용한다. 마스터 처리는
+    // 언제나 이 오디오 스레드 안에서만 일어나(작업 스레드에 나누지 않음) activeMasterChain_에 추가 동기화가
+    // 필요 없다. adoptPending()이 pendingMasterChain_ 교체를 이미 맡는다(이 함수 맨 위에서 호출됨).
+    if (activeMasterChain_ && !activeMasterChain_->items.empty()) {
+        ProcessBlock pb{outL, outR, frames};
+        activeMasterChain_->process(pb);
     }
 
     const float mg = masterGain_.load(std::memory_order_relaxed);
