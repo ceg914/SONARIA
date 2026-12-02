@@ -305,3 +305,83 @@ python tools/windows/step2_device_test.py --minutes 10
 ## 11. 다음 단계
 
 STEP 3(악기 라이브러리)은 지시가 있을 때 시작한다. 그 전에 7장 결정과 Windows 실기기 시험(9장)이 있으면 STEP 2 판정을 보완할 수 있다.
+
+## 12. STEP 2 ADDENDUM — 트랙·마스터 인서트 이펙터 체인(2026-12-02)
+
+`STEP_2_ADDENDUM.md`(사용자 업로드)의 요구를 구현했다. 기존 1~11장의 구현·시험·수치는 하나도 바꾸지 않았다. 기준: `docs/STEP_2_TEST_PLAN.md` 12장. 근거 커밋: `c1cbcc3`(계획·기준선) ~ `f0c88eb`(S2A 시험), 결과 커밋 `5bf4d42`.
+
+### 12.1 구현 내용
+
+| 구성 | 내용 |
+|---|---|
+| DSP 모듈 | Gain/Trim(`gain_db`, −24~+24dB), Soft Clip(`drive_db`, 0~+24dB, 다항식 1.5x−0.5x³, tanh 등 초월함수 금지) — `native/engine/effects.hpp/cpp` |
+| 체인 위치 | 트랙: `mixRegions` 뒤·게인·팬 램프 앞(프리페이더). 마스터: 트랙 합산 뒤·마스터 게인 램프 앞 |
+| 인스턴스 재사용 | 구조 변경 시 같은 instance_id는 shared_ptr 복사로 재사용(파라미터·스무딩 상태 유지), 기존 세대+graveyard 패턴 |
+| 엔진 API | `set/get_track_effect_chain·param·enabled`, 마스터 대응, `known_effect_types`·`effect_capabilities`·`effect_param_decls` — `native/bindings/module.cpp` |
+| 모델 | `EffectInstance`, `ChannelStrip`/`Master.insert_effects`(최대 8개, 비어 있으면 저장 생략) — `src/sonaria/model/entities.py` |
+| 레지스트리 | `src/sonaria/model/effects_registry.py`(C++과 값까지 대조 확인), `audio/effects.py`는 재내보내기 |
+| 명령 | `AddEffect`/`RemoveEffect`/`ReorderEffect`/`SetEffectParam`/`SetEffectEnabled`(트랙·마스터 공용) |
+| 서비스 | `_apply_mix`가 체인 구조 변경이 있을 때만 `set_*_effect_chain`을 부름(diff), 렌더(`render.py`)에도 체인 적용 |
+| UI | 도구 메뉴 "이펙터 체인(검증용)" 대화상자. Soft Clip은 "구조 검증용"으로 표시, 레지스트리에 없는 효과는 화면에 나타나지 않음 |
+
+### 12.2 S2A 시험 결과
+
+전부 공식 길이로 실행, 결과 원본 `docs/step2_evidence/results/S2A-*.json`.
+
+| 시험 | 결과 | 주요 수치 |
+|---|---|---|
+| S2A-01 빈 체인 회귀 | PASS | 기준선(`bfd3d35`) 오프라인·실시간 해시 재현 |
+| S2A-02 Gain DSP | PASS | 0/−6/+6/+24dB, 독립 계산 대비 최대 오차 1e-5 이하(실측 수준 1e-7) |
+| S2A-03 Soft Clip DSP | PASS | 0/12/24dB, 오차 ~1e-7, `|y|≤1`, 유한값. 3차/2차 고조파 비율 468→2161→2322(drive와 함께 증가) |
+| S2A-04 체인 순서 | PASS | Gain→Clip, Clip→Gain 각각 독립 계산과 일치하면서 서로 다름 |
+| S2A-05 바이패스 | PASS | 안정된 바이패스 = 체인 없음, 비트 동일 |
+| S2A-06 트랙·마스터 독립성 | PASS | 트랙 체인은 그 트랙만, 마스터 체인은 모든 stem을 그대로 두고 마스터만 변경 |
+| S2A-07 파라미터·능력 검증 | PASS | 엔진 NaN/Inf 거부(원본 유지), 명령 계층 범위 밖 거부, 용량·가짜 지연 거부(C++ 단위 시험) |
+| S2A-08 저장·복구 | PASS | 왕복 동일, 빈 체인 바이트 동일, 모르는 type_id 보존·바이패스, 실행 취소/다시 실행 |
+| S2A-09 실시간 안전 | PASS | 재생 중 체인 추가·제거·순서바꿈·파라미터·바이패스 섞은 새 시나리오(`step2_chain`/`ilc=3`)에서 오디오·작업 스레드 할당 0, 양성 대조군 검출 |
+| S2A-10 체인 교체·수명 | PASS | 구조 편집 3,000회(C++ `test_structural_edit_stress_realtime`), ASan 클린(제대로 계측된 `sonaria_engine_asan`) |
+| S2A-11 결정성 | PASS | 체인이 있을 때도 testpulse·FluidSynth·sfizz **전부** 오프라인=실시간 비트 동일(sfizz 요구 허용치는 −80dBFS인데 완전히 일치) |
+| S2A-12 샘플레이트/블록 | PASS | 44.1/48/96kHz × 블록 64·256·512·1024·2048·333 전부 오류 없음 |
+| S2A-13 성능 | PASS | 8·16·32·64트랙 × 빈 체인/Gain/Gain+SoftClip, 늦은 콜백 최대 0.16%(기준 0.5%), 콜백 p99 110~256us |
+| S2A-14 UI/명령 | PASS | 실제 qapp로 대화상자 조작(추가·파라미터·바이패스) → 명령 → 엔진까지 반영, 실행 취소도 엔진까지 반영 확인 |
+| S2A-15 확장 계약 | PASS | testpulse 이벤트 계약, SFZ `label_key<n>`(`<control>` 헤더 opcode) 있음/없음에 따른 `features.drum_key_labels`, FluidSynth GM 타악기 뱅크(128) 조회 |
+| S2A-16 내보내기 | PASS | 마스터 체인 있으면 stem 합 ≠ 마스터(차이 존재), 비어 있으면 기존 S2-10e(stem 합 = 마스터) 유지 |
+
+### 12.3 기존 게이트 재확인(12.4, 새 시험 아님)
+
+체인 코드를 넣은 뒤 다시 돌렸다. 전부 PASS, 수치는 11장 이전 결과와 같은 범위다.
+
+| 시험 | 결과 | 비교 |
+|---|---|---|
+| S2-07e 결정적 합산 | PASS | 스레드 1·2·4 출력 비트 동일(변화 없음) |
+| S2-07g 성능(스레드 4) | PASS | 8·16·32트랙 늦은 콜백 0.036~0.071%(기존 범위 안, 기준 0.5%) |
+| S2-10a 표준=실시간 | PASS | testpulse·FluidSynth·sfizz 전부 비트 동일(변화 없음) |
+| S2-10d/e/f | PASS | stem 합 = 마스터(마스터 체인 비움, 변화 없음) |
+| S2-06a~m 트랜스포트 전체 | PASS(13개) | S2-06g 재생 헤드 차 최대 38.0 ms — 11장에 기록된 값과 정확히 같음 |
+
+### 12.4 이 작업 중 찾아 고친 결함(ADDENDUM이 아니라 기존 코드)
+
+| 결함 | 내용 | 조치 |
+|---|---|---|
+| `buildEffectChain` UAF | 구조 변경 시 move 기반 재사용이 다른 스레드가 쓰는 이전 체인을 직접 고침. ASan 간헐적 재현, TSan으로 결정적 재현(로그 보존) | `shared_ptr` 복사로 변경(AD-36) |
+| `tasks_[]` 데이터 경쟁 | `runTasks()`의 CAS 전 추측 읽기가 평범한 포인터라 UB. 처음엔 거짓 경보로 오판했다가 CAS 실패 경로를 다시 봐서 바로잡음 | `std::array<std::atomic<Track*>>`로 변경(AD-37) |
+| 새 이펙터 인스턴스 첫 블록 비결정성 | 생성 뒤 첫 처리의 1.0→목표값 램프가 "조용한 콜백이 먼저 있었는지"에 따라 달라짐(S2A-11 실패 위험, 실측으로 재현) | `primed_` 플래그로 생성 뒤 첫 처리는 램프 없이 스냅(AD-38) |
+| `Engine::clearAll()`이 마스터 체인을 안 비움 | 트랙·이벤트는 비우지만 마스터 인서트 체인은 그대로 남아, 다음 프로젝트에 옛 체인이 남을 수 있음 | 빈 체인으로 교체하도록 추가(AD-39) |
+| ASan 타깃이 엔진 코드를 계측 안 함 | `test_effects_asan`이 테스트 파일만 계측하고 계측 안 된 `sonaria_engine`에 링크 | 전용 `sonaria_engine_asan` 라이브러리 분리(AD-40) |
+
+자세한 내용과 증거: `docs/ARCHITECTURE_DECISIONS.md` AD-36~AD-40, `docs/TECHNICAL_DEBT.md` TD-32.
+
+### 12.5 후속 단계 계획(반영)
+
+이 ADDENDUM이 구축한 인터페이스(`InstrumentBackend`/`BackendInfo`, 이펙터 레지스트리·체인)를 바탕으로 한 후속 계획은 `MASTER_SPEC.md` 18장, `docs/EFFECT_CHAIN_ARCHITECTURE.md`, `docs/INSTRUMENT_EXTENSION_ARCHITECTURE.md`에 반영했다(STEP 3 신규 악기·드럼 키트, STEP 4 피아노 롤에서 이펙터 접근, STEP 5 추가 DSP 모듈, STEP 7 AI 제안의 이펙터 조작, STEP 8 폭넓은 믹싱 UI·고급 이펙터, STEP 13 게임 오디오 믹스).
+
+### 12.6 산출물(추가)
+
+| 종류 | 위치 |
+|---|---|
+| 근거 문서 | `STEP_2_ADDENDUM.md`, `docs/STEP_2_TEST_PLAN.md` 12장 |
+| 구현 | `native/engine/effects.hpp/cpp`, `native/engine/dsp_util.hpp`, `src/sonaria/model/effects_registry.py`, `src/sonaria/commands/edits.py`(효과 명령), `src/sonaria/audio/service.py`(`_apply_mix` diff), `src/sonaria/ui/dialogs/effects.py` |
+| 시험 | `tests/step2/test_s2a_effects.py`, `tests/step2/test_s2_alloc.py`(S2A-09), `native/tests/test_effects.cpp` |
+| 증거 | `docs/step2_evidence/results/S2A-*.json`, `docs/step2_evidence/first_runs/ADDENDUM_buildEffectChain_uaf_tsan_repro.log` |
+
+STEP 3으로 넘어가지 않는다(추가 지시가 있을 때).

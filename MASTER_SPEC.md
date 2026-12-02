@@ -337,3 +337,17 @@ STEP 2에서 새로 정한 요구:
 - 프로젝트를 닫으면 문서와 작업 결과가 쥔 메모리를 놓는다(AD-35).
 - 고급 믹싱(버스·센드·FX·자동화 재생·마스터링·음압 정규화)은 STEP 8이다. UI에는 "개발 예정(STEP 8)"으로 표시한다.
 - STEP 2 시험 계획(`docs/STEP_2_TEST_PLAN.md`)은 시험 실행 전에 커밋했다. 첫 실행 FAIL은 `docs/step2_evidence/first_runs/`에 남긴다.
+
+## 18. STEP 2 ADDENDUM 확정 결정과 반영된 요구(2026-12-02)
+
+`STEP_2_ADDENDUM.md`의 요구로 트랙·마스터 인서트 이펙터 체인과 기본 DSP 모듈(Gain/Trim, Soft Clip)을 추가했다. 자세한 구현·시험 결과는 `docs/STEP_2_REPORT.md` 12장, 설계는 `docs/EFFECT_CHAIN_ARCHITECTURE.md`·`docs/INSTRUMENT_EXTENSION_ARCHITECTURE.md`.
+
+ADDENDUM에서 새로 정한 요구:
+
+- 이펙터 타입은 레지스트리(엔진 `native/engine/effects.cpp`의 등록 함수, 파이썬 `src/sonaria/model/effects_registry.py`)로 관리한다. 둘은 타입 ID·파라미터 이름·범위·기본값까지 값이 같아야 한다(S2A-07·파리티 확인).
+- 인서트 체인(트랙·마스터 각 최대 8개)의 구조 변경(추가·삭제·순서바꿈)은 제어 스레드에서 새 스냅샷을 원자적으로 게시한다. 파라미터·바이패스 변경은 기존 인스턴스의 값만 바꾸고 다시 만들지 않는다(재생성하면 스무딩이 끊겨 클릭이 난다).
+- 서비스가 체인을 엔진에 반영할 때, 구조가 실제로 바뀌었을 때만 체인을 다시 게시한다(구조 재게시는 재생 중이면 작업 스레드 확인을 기다릴 수 있는 무거운 호출이라, 매번 부르면 GUI가 멈출 위험이 있다. `AudioEngineService._sync_effect_chain`).
+- 저장 형식은 체인이 비어 있으면 필드를 쓰지 않아 이 ADDENDUM 이전 파일과 바이트 단위로 같다. 모르는(미래 버전의) 이펙터 타입은 그대로 보존하고 엔진은 조용히 바이패스한다(`docs/PROJECT_SCHEMA.md`).
+- 이번 단계에 새로 추가한 악기 엔진·VST3·실제 드럼 키트 매핑 UI는 없다. `InstrumentBackend`/`BackendInfo` 계약은 이미 STEP 0부터 있던 것을 확인·문서화했을 뿐이다(STEP 3·4·13에서 더 쓴다).
+- Soft Clip은 실제 음색을 다듬는 이펙터가 아니라 체인 구조(추가·제거·순서바꿈·바이패스)를 검증하기 위한 모듈이다. UI에도 "구조 검증용"으로 표시한다. 레지스트리에 없는 효과는 자동으로 "개발 예정(STEP 8)" 취급(화면에 나타나지 않음).
+- STEP 2 ADDENDUM 시험 계획(`docs/STEP_2_TEST_PLAN.md` 12장)은 구현 전에 커밋했다. 기존 STEP 2(1~11장) 요구·시험 기준은 하나도 바꾸지 않았다.

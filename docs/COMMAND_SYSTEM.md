@@ -51,6 +51,11 @@
 | `RenameTrack(ID, 이름)` | 존재, 1~128자 | |
 | `SetTiming(Timing)` | 템포·박자·조성 맵 규칙, 앞당기는 표현이 음수 위치가 되지 않는지 | 재생 컨트롤 영역의 템포·박자·조성 편집 |
 | `CompositeCommand(하위 명령들)` | 개수 한도(정책). 하위 명령은 앞 명령이 적용된 상태에서 하나씩 검증 | 하나라도 실패하면 전체를 되돌림(S1-05d) |
+| `AddEffect(track_id, EffectInstance)` | 트랙 존재(`track_id=None`이면 마스터), ID 중복, 알려진 `type_id`, 체인 용량(8) | STEP 2 ADDENDUM. `instance_id`는 호출자가 미리 정한다(`new_id()`, `AddTrack`/`AddClip`과 같은 원칙) |
+| `RemoveEffect(track_id, instance_id)` | 트랙 존재, 이펙터 존재 | STEP 2 ADDENDUM |
+| `ReorderEffect(track_id, instance_id, new_index)` | 트랙 존재, 이펙터 존재, 인덱스 범위 | STEP 2 ADDENDUM |
+| `SetEffectParam(track_id, instance_id, name, value)` | 트랙 존재, 이펙터 존재, 유한값, 알려진 타입이면 파라미터 범위(모르는 타입은 범위를 모르니 통과) | STEP 2 ADDENDUM. 엔진은 인스턴스를 다시 만들지 않고 원자값만 바꾼다(스무딩 유지) |
+| `SetEffectEnabled(track_id, instance_id, enabled)` | 트랙 존재, 이펙터 존재 | STEP 2 ADDENDUM(바이패스) |
 
 보호(`protected`): 보호한 음표·트랙은 기본 정책에서 수정·삭제할 수 없다. 사용자가 보호를 풀거나 정책이 허용할 때만 바뀐다. AI 제안(STEP 7)은 이 보호를 넘지 못한다.
 

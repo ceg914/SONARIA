@@ -2,14 +2,14 @@
  "id": "S2-11e",
  "status": "PASS",
  "environment": {
-  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
   "python": "3.13.18",
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:40:54+0000"
+  "time": "2026-12-02T12:22:59+0000"
  },
- "done_text": "완료: 파일 4개, /tmp/pytest-of-root/pytest-105/test_s2_11e_render_dialog0/내보내기.wav · 길이 20.5초 · 최대 피크 6.2 dBFS\n경고: 0 dBFS를 넘는 샘플이 있습니다(16개). 볼륨을 낮추세요",
+ "done_text": "완료: 파일 4개, /tmp/pytest-of-root/pytest-107/test_s2_11e_render_dialog0/내보내기.wav · 길이 20.5초 · 최대 피크 6.2 dBFS\n경고: 0 dBFS를 넘는 샘플이 있습니다(16개). 볼륨을 낮추세요",
  "files": [
   "내보내기.wav",
   "내보내기_플루트.wav",

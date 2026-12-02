@@ -79,8 +79,9 @@
 | `Instrument` | `id`, `name`, `engine`(fluidsynth·sfizz·liquidsfz·wav·testpulse), `source_kind`(file·library), `source`, `bank`, `program`, `version`, `sha256`, `latency` |
 | `LatencySettings` | `enabled`, `metric`(t10 기본·t01·attack50·manual·off), `manual_offset_ms`(0~250), `profile_ref`(측정 표 위치), `per_articulation`(연주법 → 표 위치) |
 | `AutomationLane` | `id`, `track_id`, `parameter`(gain_db·pan), `interpolation`(step·linear), `points`(tick 오름차순, 중복 없음) |
-| `ChannelStrip` | `track_id`, `gain_db`(−96~12), `pan`(−1~1), `mute`, `solo`, `sends`(리턴 트랙으로만) |
-| `Master` | `gain_db`(−24~12), `loudness_target_lufs`(−30~−5 또는 없음), `export_quality`(**standard**·high), `export_sample_rate`(44100·48000), `export_bit_depth`(16·24·32) |
+| `EffectInstance` | `instance_id`, `type_id`, `enabled`, `params`(이름→값 dict) — STEP 2 ADDENDUM에서 추가 |
+| `ChannelStrip` | `track_id`, `gain_db`(−96~12), `pan`(−1~1), `mute`, `solo`, `sends`(리턴 트랙으로만), `insert_effects`(`EffectInstance` 튜플, 최대 8개) — 마지막 필드는 STEP 2 ADDENDUM에서 추가 |
+| `Master` | `gain_db`(−24~12), `loudness_target_lufs`(−30~−5 또는 없음), `export_quality`(**standard**·high), `export_sample_rate`(44100·48000), `export_bit_depth`(16·24·32), `insert_effects`(`EffectInstance` 튜플, 최대 8개) — 마지막 필드는 STEP 2 ADDENDUM에서 추가 |
 | `Timing` | `ppq`(960 고정), `sample_rate`(44100·48000), `tempo`, `meter`, `key` |
 | `Asset` | `id`, `path`(프로젝트 기준 상대 경로), `kind`, `sha256`, `size` |
 | `ProjectInfo` | `id`, `name`, `description`, `created_at`, `copied_from`(사본이면 원본 프로젝트 ID) |
@@ -92,6 +93,13 @@ STEP 2에서 `Clip`에 오디오 클립 필드 세 개를 더했다. 스키마 �
 - STEP 1 프로그램은 이 필드가 든 파일을 `extra="forbid"` 때문에 열지 못한다. 오디오 클립을 쓴 프로젝트만 해당한다.
 - 검증: `asset_id`는 있는 자산을 가리켜야 하고(`error.model.ref_missing`), 오디오 클립은 `kind=audio` 트랙에만 둔다(`error.model.audio_clip_track`).
 - 재생: 원본 파일을 서비스 제어 스레드에서 디코드해 엔진에 올린다. 샘플레이트가 엔진과 다르면 FFmpeg로 바꾸고, FFmpeg가 없으면 그 클립은 한국어 문제 알림과 함께 빠진다. 3채널 이상은 앞 두 채널만 쓴다. 클립 길이를 넘는 원본은 자르고, 반복 경계에서도 샘플 단위로 맞는다(S2-07d). 오디오 클립을 만드는 편집 UI는 STEP 4 범위다.
+
+STEP 2 ADDENDUM에서 `ChannelStrip`·`Master`에 `insert_effects`를 더했다(자세한 동작은 [EFFECT_CHAIN_ARCHITECTURE.md](EFFECT_CHAIN_ARCHITECTURE.md)).
+
+- 비어 있으면(기본값, 빈 튜플) 파일에 쓰지 않는다. 체인을 쓰지 않는 프로젝트는 이 ADDENDUM 이전 형식과 바이트 단위로 같다(S2A-08).
+- ADDENDUM 이전 프로젝트는 그대로 열린다(필드가 없으면 빈 튜플).
+- 모르는(미래 버전의) `type_id`는 검증에서 거부하지 않고 그대로 보존한다. 엔진은 조용히 바이패스한다(12.2).
+- 검증: 같은 체인 안에서 `instance_id` 중복은 거부한다(`error.model.effect_duplicate_instance`, 두 슬롯이 같은 처리기를 가리켜 게인이 제곱되는 등 잘못된 결과를 막기 위해). 알려진 `type_id`의 파라미터 범위는 검사하고(`error.model.effect_param_range`), 모르는 타입은 범위를 모르니 검사하지 않는다.
 
 ID 규칙:
 
