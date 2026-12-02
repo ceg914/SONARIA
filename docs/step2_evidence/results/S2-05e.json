@@ -7,14 +7,30 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:02+0000"
+  "time": "2026-12-02T00:40:14+0000"
  },
  "trials": [
   {
    "kind": "stall",
    "recovered": true,
-   "detect_and_recover_s": 0.526,
-   "position_jump_s": 0.0,
+   "detect_and_recover_s": 0.523,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.051,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.557,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "stall"
   },
@@ -22,15 +38,15 @@
    "kind": "error",
    "recovered": true,
    "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "finished"
   },
   {
    "kind": "stall",
    "recovered": true,
-   "detect_and_recover_s": 0.558,
-   "position_jump_s": 0.0,
+   "detect_and_recover_s": 0.552,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "stall"
   },
@@ -38,87 +54,7 @@
    "kind": "error",
    "recovered": true,
    "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "finished"
-  },
-  {
-   "kind": "stall",
-   "recovered": true,
-   "detect_and_recover_s": 0.554,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "stall"
-  },
-  {
-   "kind": "error",
-   "recovered": true,
-   "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "finished"
-  },
-  {
-   "kind": "stall",
-   "recovered": true,
-   "detect_and_recover_s": 0.558,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "stall"
-  },
-  {
-   "kind": "error",
-   "recovered": true,
-   "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "finished"
-  },
-  {
-   "kind": "stall",
-   "recovered": true,
-   "detect_and_recover_s": 0.558,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "stall"
-  },
-  {
-   "kind": "error",
-   "recovered": true,
-   "detect_and_recover_s": 0.041,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "finished"
-  },
-  {
-   "kind": "stall",
-   "recovered": true,
-   "detect_and_recover_s": 0.559,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "stall"
-  },
-  {
-   "kind": "error",
-   "recovered": true,
-   "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "finished"
-  },
-  {
-   "kind": "stall",
-   "recovered": true,
-   "detect_and_recover_s": 0.555,
-   "position_jump_s": 0.0,
-   "playing_after": true,
-   "reason": "stall"
-  },
-  {
-   "kind": "error",
-   "recovered": true,
-   "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "finished"
   },
@@ -126,23 +62,23 @@
    "kind": "stall",
    "recovered": true,
    "detect_and_recover_s": 0.556,
-   "position_jump_s": 0.0,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "stall"
   },
   {
    "kind": "error",
    "recovered": true,
-   "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
+   "detect_and_recover_s": 0.051,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "finished"
   },
   {
    "kind": "stall",
    "recovered": true,
-   "detect_and_recover_s": 0.558,
-   "position_jump_s": 0.0,
+   "detect_and_recover_s": 0.553,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "stall"
   },
@@ -150,15 +86,47 @@
    "kind": "error",
    "recovered": true,
    "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "finished"
   },
   {
    "kind": "stall",
    "recovered": true,
-   "detect_and_recover_s": 0.558,
-   "position_jump_s": 0.0,
+   "detect_and_recover_s": 0.552,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.051,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.551,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.051,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.553,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "stall"
   },
@@ -166,7 +134,39 @@
    "kind": "error",
    "recovered": true,
    "detect_and_recover_s": 0.046,
-   "position_jump_s": 0.0,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.556,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.554,
+   "position_jump_s": 0.005,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.005,
    "playing_after": true,
    "reason": "finished"
   }

@@ -7,9 +7,9 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:43+0000"
+  "time": "2026-12-02T00:40:54+0000"
  },
- "done_text": "완료: 파일 4개, /tmp/pytest-of-root/pytest-99/test_s2_11e_render_dialog0/내보내기.wav · 길이 20.5초 · 최대 피크 6.2 dBFS\n경고: 0 dBFS를 넘는 샘플이 있습니다(16개). 볼륨을 낮추세요",
+ "done_text": "완료: 파일 4개, /tmp/pytest-of-root/pytest-105/test_s2_11e_render_dialog0/내보내기.wav · 길이 20.5초 · 최대 피크 6.2 dBFS\n경고: 0 dBFS를 넘는 샘플이 있습니다(16개). 볼륨을 낮추세요",
  "files": [
   "내보내기.wav",
   "내보내기_플루트.wav",

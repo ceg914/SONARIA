@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:14:03+0000"
+  "time": "2026-12-02T00:42:13+0000"
  },
  "progress_monotonic": true,
  "progress_points": 55,
@@ -21,55 +21,55 @@
   {
    "at": 0.41,
    "status": "cancelled",
-   "return_s": 0.02,
+   "return_s": 0.015,
    "leftovers": []
   },
   {
    "at": 0.54,
    "status": "cancelled",
-   "return_s": 0.022,
+   "return_s": 0.02,
    "leftovers": []
   },
   {
    "at": 0.23,
    "status": "cancelled",
-   "return_s": 0.011,
+   "return_s": 0.01,
    "leftovers": []
   },
   {
    "at": 0.74,
    "status": "cancelled",
-   "return_s": 0.027,
+   "return_s": 0.022,
    "leftovers": []
   },
   {
    "at": 0.75,
    "status": "cancelled",
-   "return_s": 0.025,
+   "return_s": 0.022,
    "leftovers": []
   },
   {
    "at": 0.61,
    "status": "cancelled",
-   "return_s": 0.022,
+   "return_s": 0.021,
    "leftovers": []
   },
   {
    "at": 0.19,
    "status": "cancelled",
-   "return_s": 0.01,
+   "return_s": 0.009,
    "leftovers": []
   },
   {
    "at": 0.49,
    "status": "cancelled",
-   "return_s": 0.017,
+   "return_s": 0.018,
    "leftovers": []
   },
   {
    "at": 0.33,
    "status": "cancelled",
-   "return_s": 0.014,
+   "return_s": 0.015,
    "leftovers": []
   }
  ],

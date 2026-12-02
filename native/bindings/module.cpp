@@ -250,7 +250,9 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
         writeWav(path, v, 2, sampleRate, format);
     });
 
-    py::class_<PyEngine>(m, "Engine")
+    // module_local: 같은 소스로 만든 두 모듈(sonaria_native·sonaria_poc)을 한 프로세스에서 불러와도 타입 등록이 겹치지 않게
+    // (MSVC는 "type Engine is already registered" ImportError, STEP 2 Windows CI S2-04a)
+    py::class_<PyEngine>(m, "Engine", py::module_local())
         .def(py::init<double, int, int>(), py::arg("sample_rate") = 48000.0, py::arg("max_block") = 4096,
              py::arg("ppq") = 960)
         .def_property_readonly("alive", &PyEngine::alive)

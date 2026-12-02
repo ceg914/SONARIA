@@ -7,18 +7,18 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:08+0000"
+  "time": "2026-12-02T00:40:19+0000"
  },
  "cycles": 100,
  "threads_before": 1,
  "threads_after": 1,
- "rss_before_mb": 120.5,
- "rss_after_mb": 129.8,
- "rss_increase_mb": 9.3,
+ "rss_before_mb": 120.1,
+ "rss_after_mb": 129.6,
+ "rss_increase_mb": 9.4,
  "rss_checkpoints_mb": [
-  129.8,
-  129.8,
-  129.8
+  129.6,
+  129.6,
+  129.6
  ],
  "thread_count_method": "/proc/self/task",
  "criterion": "충돌 0, 스레드 수 복귀, RSS 증가 ≤ 30 MB"

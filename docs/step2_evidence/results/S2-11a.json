@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:32+0000"
+  "time": "2026-12-02T00:40:43+0000"
  },
  "no_engine_enabled": {
   "transport.play": false,
@@ -37,7 +37,7 @@
   "transport.panic": true,
   "file.export_audio": true
  },
- "play_reaction_ms": 5.2,
- "stop_reaction_ms": 9.0,
+ "play_reaction_ms": 5.5,
+ "stop_reaction_ms": 11.2,
  "criterion": "프로젝트·엔진이 있으면 활성이고 100 ms 안에 엔진 상태가 바뀜, 엔진이 없으면 비활성 + 이유"
 }

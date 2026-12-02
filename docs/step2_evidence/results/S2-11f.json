@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:44+0000"
+  "time": "2026-12-02T00:40:55+0000"
  },
  "status_messages": [
   "오디오 장치가 멈췄습니다(finished). 다시 연결합니다",

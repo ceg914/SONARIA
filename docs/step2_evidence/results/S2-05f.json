@@ -7,21 +7,21 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:04+0000"
+  "time": "2026-12-02T00:40:15+0000"
  },
  "results": {
   "buffer_512": {
    "playing": true,
-   "reopen_s": 0.001,
-   "moved_s": 0.011,
-   "error_vs_elapsed_ms": 9.6,
+   "reopen_s": 0.007,
+   "moved_s": 0.01,
+   "error_vs_elapsed_ms": 3.4,
    "sample_rate": 48000.0,
    "buffer": 512,
    "limit_ms": 60.7
   },
   "rate_44100": {
    "playing": true,
-   "reopen_s": 0.043,
+   "reopen_s": 0.042,
    "moved_s": 0.011,
    "error_vs_elapsed_ms": 0.0,
    "sample_rate": 44100.0,

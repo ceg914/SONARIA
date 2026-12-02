@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:34+0000"
+  "time": "2026-12-02T00:40:45+0000"
  },
  "x_first": [
   170
@@ -15,7 +15,7 @@
  "x_last": [
   215
  ],
- "samples": 134,
+ "samples": 133,
  "after_stop_tick": 0,
  "criterion": "재생 중 x 증가, 정지하면 시작 위치로"
 }

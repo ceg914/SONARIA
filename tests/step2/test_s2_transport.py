@@ -410,9 +410,12 @@ def test_s2_06l_ilc_regression(native):
     t21 = ROOT / "artifacts" / "step0" / "results" / "T21.json"  # T21-R1 시험이 기록하는 ID
     t21_status = json.loads(t21.read_text(encoding="utf-8"))["status"] if t21.is_file() else "없음(STEP 0 시험을 먼저 실행)"
     ok = p.returncode == 0 and t21_status == "PASS"
-    record("S2-06l", "PASS" if ok else ("BLOCKED" if not t21.is_file() else "FAIL"),
+    blocked = p.returncode == 0 and not t21.is_file()
+    record("S2-06l", "PASS" if ok else ("BLOCKED" if blocked else "FAIL"),
            {"ctest_returncode": p.returncode, "ctest_tail": p.stdout.strip().splitlines()[-6:], "T21_status": t21_status,
             "criterion": "STEP 0.5 T21-R1 PASS 유지, CTest compensation·step2_engine 통과"})
+    if blocked:  # T21-R1은 VSCO 음원이 있어야 돈다(CI). BLOCKED로 기록하고 pytest 실패로 세지 않는다
+        pytest.skip("T21-R1 결과 없음(음원 없음): S2-06l BLOCKED")
     assert ok, (p.stdout[-800:], t21_status)
 
 

@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:30+0000"
+  "time": "2026-12-02T00:40:42+0000"
  },
  "results": {
   "returncode": 0,
@@ -20,13 +20,13 @@
    "worker_deadline_misses": 20,
    "track_blocks_dropped": 200,
    "worst_callback_all_blocks_ms": 4.0,
-   "worst_callback_late_blocks_ms": 4.01,
+   "worst_callback_late_blocks_ms": 4.0,
    "callbacks_over_40ms": 0,
    "budget_ms": 5.33
   },
   "stuck_worker_3s": {
-   "worst_callback_all_blocks_ms": 4.0,
-   "worst_callback_late_blocks_ms": 4.0,
+   "worst_callback_all_blocks_ms": 4.9,
+   "worst_callback_late_blocks_ms": 4.95,
    "misses": 33,
    "shutdown_clean": false,
    "shutdown_ms": 500

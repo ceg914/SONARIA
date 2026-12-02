@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:13:47+0000"
+  "time": "2026-12-02T00:41:57+0000"
  },
  "rows": [
   {
@@ -617,5 +617,6 @@
  "new_fail": [],
  "missing_or_stale": [],
  "ci": false,
+ "not_run_in_windows_ci": [],
  "criterion": "결과 판정이 STEP 1 최종 기록과 환경별로 같고 새로 생긴 FAIL 0"
 }

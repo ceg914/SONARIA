@@ -33,7 +33,10 @@ def _status(path: Path) -> str | None:
 
 def test_s2_01_regression_summary():
     ci = os.environ.get("GITHUB_ACTIONS") == "true"
-    rows, new_fail, missing = [], [], []
+    # Windows CI는 STEP 1 때부터 음원이 필요 없는 STEP 0 시험 일부만 돌린다(워크플로 참고). 계획의 S2-01 기준은 로컬과
+    # Linux CI만 정하므로, Windows CI에서 돌리지 않은 STEP 0 시험은 "이 환경에서 실행 안 함"으로 따로 적는다.
+    win_ci = ci and os.name == "nt"
+    rows, new_fail, missing, not_run = [], [], [], []
     fresh_after = time.time() - 6 * 3600  # 이번 실행에서 새로 만든 기록만 본다
     for step, tests, base_dir, cur_dir, pat in (
             ("STEP 0·0.5", ROOT / "tests" / "step0", ROOT / "docs" / "step0_5_evidence" / "results",
@@ -50,7 +53,7 @@ def test_s2_01_regression_summary():
             base = _status(base_dir / f"{tid}.json")
             fresh = cur_p.is_file() and cur_p.stat().st_mtime >= fresh_after
             if cur is None or not fresh:
-                missing.append(tid)
+                (not_run if (win_ci and step == "STEP 0·0.5") else missing).append(tid)
             known = ci and tid in KNOWN_CI_FAIL
             regress = cur == "FAIL" and base not in ("FAIL", None) and not known
             if regress:
@@ -59,6 +62,7 @@ def test_s2_01_regression_summary():
                          "known_ci_fail": KNOWN_CI_FAIL.get(tid) if known else None})
     ok = not new_fail and not missing
     record("S2-01", "PASS" if ok else "FAIL", {"rows": rows, "new_fail": new_fail, "missing_or_stale": missing, "ci": ci,
+                                               "not_run_in_windows_ci": not_run,
                                                "criterion": "결과 판정이 STEP 1 최종 기록과 환경별로 같고 새로 생긴 FAIL 0"})
     assert ok, (new_fail, missing)
 

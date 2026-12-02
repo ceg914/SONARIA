@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:04+0000"
+  "time": "2026-12-02T00:40:15+0000"
  },
  "restored_same": true,
  "missing_device_fallback": "Speakers",

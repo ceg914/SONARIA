@@ -134,8 +134,9 @@ def test_s2_09c_idle_reclaim(native):
 def test_s2_09d_loading_off_rt(native):
     inst = {**synth_instruments(), **real_instruments()}
     path = inst.get("fluidr3", inst["sf2"])
+    real = "fluidr3" in inst  # 합성 사인 SF2(CI)에는 프로그램 0만 있다(Windows CI에서 프로그램 8을 찾다 오류)
     e = native.Engine(48000.0, 4096, 960)
-    ids = [e.add_track(f"t{i}", "fluidsynth", path, 0, i * 8, 256, False, "standard") for i in range(8)]
+    ids = [e.add_track(f"t{i}", "fluidsynth", path, 0, i * 8 if real else 0, 256, False, "standard") for i in range(8)]
     ev = []
     for t in ids:
         for b in range(400):

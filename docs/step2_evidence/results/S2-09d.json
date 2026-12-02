@@ -7,7 +7,7 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:13:31+0000"
+  "time": "2026-12-02T00:41:42+0000"
  },
  "quiet_window": {
   "callbacks": 563,
@@ -15,7 +15,7 @@
   "late": 0
  },
  "loading_window": {
-  "callbacks": 74,
+  "callbacks": 77,
   "deadline_misses": 0,
   "late": 0
  },

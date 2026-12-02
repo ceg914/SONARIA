@@ -7,12 +7,12 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:11:47+0000"
+  "time": "2026-12-02T00:39:59+0000"
  },
  "injected": 5,
  "deadline_misses_added": 5,
  "underflow_flags": 5,
- "max_callback_us": 9197,
+ "max_callback_us": 9123,
  "budget_us": 5333,
  "criterion": "처리 지연 N회 주입 → 마감 초과 ≥ N(상태 표시줄 숫자 일치는 S2-11f에서)"
 }

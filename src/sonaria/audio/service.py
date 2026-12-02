@@ -568,6 +568,11 @@ class AudioEngineService:
         e = self.engine
         e.open_device(choice.index, float(settings.sample_rate), int(settings.buffer_frames), choice.null, 0.0, False, True)
         e.start_device()
+        # 새로 만든 엔진(샘플레이트 변경)에 넣은 탐색·재생 명령은 첫 콜백에서 처리된다. 첫 콜백이 지나기 전에 돌아가면
+        # 위치·재생 여부를 옛 값(0, 정지)으로 읽는다. Windows는 첫 콜백이 늦어 S2-05f가 그 순간을 봤다(STEP 2 Windows CI).
+        deadline = time.monotonic() + 0.5
+        while e.device_stats(False).get("callbacks", 0) == 0 and time.monotonic() < deadline:
+            time.sleep(0.002)
         self.device = settings
         self.device_choice = choice
         self._device_open = True

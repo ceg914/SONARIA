@@ -170,6 +170,9 @@ class MainWindow(QMainWindow):
 
     def showEvent(self, ev):
         super().showEvent(ev)
+        # 창이 보이는 순간 바로 한 번 정리한다(이때는 배치가 끝나 있다). 타이머로만 하면 창을 띄운 직후
+        # 초점 순서를 세는 시험(S1-09d)이 숨겨지기 전의 탭 줄을 후보로 세었다(STEP 2 Linux CI).
+        self._hide_stale_tabbars()
         self._tabbar_timer.start()
 
     def resizeEvent(self, ev):

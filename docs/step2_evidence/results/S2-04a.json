@@ -7,18 +7,18 @@
   "machine": "x86_64",
   "cpu_count": 4,
   "ci": false,
-  "time": "2026-12-02T00:12:04+0000"
+  "time": "2026-12-02T00:40:15+0000"
  },
  "sonaria_native": {
   "module": "sonaria_native",
-  "source_hash": "4c919b8c568cc131b755f1d40cba19ee108d777cfbc3d825a85b7ae10481b1dc",
+  "source_hash": "b778bf88b4794e5015aeb0ae2b616afdc953c89a08fc27be776bd5544d2c54f5",
   "engine_api": 2,
   "compiler": "gcc 13.3.0",
   "leaked_engines": 0
  },
  "sonaria_poc": {
   "module": "sonaria_poc",
-  "source_hash": "4c919b8c568cc131b755f1d40cba19ee108d777cfbc3d825a85b7ae10481b1dc",
+  "source_hash": "b778bf88b4794e5015aeb0ae2b616afdc953c89a08fc27be776bd5544d2c54f5",
   "engine_api": 2,
   "compiler": "gcc 13.3.0",
   "leaked_engines": 0
