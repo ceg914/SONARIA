@@ -84,6 +84,7 @@ STEP 2 시험 결과 사본(Linux 컨테이너). 원본은 `artifacts/step2/resu
 | S2-11g.json | S2-11g | PASS | 2026-12-02T00:40:55+0000 |
 | S2-11h.json | S2-11h | PASS | 2026-12-01T23:41:18+0000 |
 | S2-11i.json | S2-11i | PASS | 2026-12-01T23:57:38+0000 |
+| S2A-01_baseline.json | S2A-01_baseline | - | - |
 
 ## 첫 실행 기록(보존)
 
