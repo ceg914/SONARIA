@@ -1,0 +1,45 @@
+{
+ "id": "S2-03",
+ "status": "FAIL",
+ "environment": {
+  "platform": "GitHub Actions(ubuntu-24.04, windows-2022)",
+  "ci": true,
+  "time": "2026-12-02T05:29:07+0000"
+ },
+ "runs": {
+  "linux": {
+   "run_id": 46781190109,
+   "attempt": 2,
+   "commit": "6c7d81f",
+   "build": "PASS",
+   "ctest": "5/5",
+   "step1": "39 passed",
+   "step0": "17 passed, 6 skipped(VSCO 없음), T17-R1 FAIL(알려진 CI 실패, TD-19)",
+   "step2": "55 passed, 1 skipped, 1 failed",
+   "step2_not_pass": {
+    "S2-09a": "FAIL",
+    "S2-05h": "BLOCKED",
+    "S2-06l": "BLOCKED"
+   }
+  },
+  "windows": {
+   "run_id": 46781190136,
+   "attempt": 1,
+   "commit": "6c7d81f",
+   "build": "PASS",
+   "ctest": "5/5",
+   "step1": "39 passed",
+   "step0_subset": "9 passed(T17-R1·T17-R2 PASS)",
+   "step2": "53 passed, 2 skipped, 2 failed",
+   "step2_not_pass": {
+    "S2-09a": "FAIL",
+    "S2-09d": "FAIL",
+    "S2-05h": "BLOCKED",
+    "S2-06l": "BLOCKED"
+   }
+  }
+ },
+ "reading": "두 CI 모두 네이티브 빌드와 CTest는 통과했다. STEP 2 비장치 시험 중 S2-09a(두 CI, 로컬 판정도 FAIL)와 S2-09d(Windows: S2-08a 미실행 + 가상 장치 타이머로 늦은 콜백 49%)가 실패해 '모두 통과' 기준을 넘지 못했다",
+ "source": "작업 로그(gh api jobs/{id}/logs)의 결과 요약·FAIL 내용 출력. 산출물 zip은 이 환경에서 받을 수 없음",
+ "criterion": "Linux·Windows 워크플로에서 네이티브 빌드, CTest, STEP 2 비장치 시험이 모두 통과"
+}

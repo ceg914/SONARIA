@@ -2,7 +2,7 @@
 
 판타지 게임 OST 제작용 오프라인 우선 DAW. 장기 요구 사항은 `MASTER_SPEC.md`(0.3.0)에 있다.
 
-현재 상태: **STEP 2(네이티브 오디오 엔진) 구현 보고 완료, STEP 3 미착수.** 사용자 지시 없이 STEP 3으로 넘어가지 않는다. STEP 2 판정: FAIL 2건(S2-09a, S2-05i), Windows 실기기 BLOCKED. 자세한 내용은 `docs/STEP_2_REPORT.md`.
+현재 상태: **STEP 2(네이티브 오디오 엔진) 구현 보고 완료, STEP 3 미착수.** 사용자 지시 없이 STEP 3으로 넘어가지 않는다. STEP 2 판정: FAIL 3건(S2-09a, S2-05i, S2-03 CI), Windows 실기기 BLOCKED. 자세한 내용은 `docs/STEP_2_REPORT.md`.
 
 | 문서 | 내용 |
 |---|---|
