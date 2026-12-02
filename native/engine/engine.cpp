@@ -1035,7 +1035,7 @@ void Engine::runTasks() noexcept {
     while (true) {
         const int n = claimN(c), i = claimIdx(c);
         if (i >= n) return;
-        Track* t = tasks_[i];
+        Track* t = tasks_[i].load(std::memory_order_relaxed); // 추측 읽기(아래 CAS가 성공해야 유효, engine.hpp 참고)
         // 청구 값의 세대까지 같아야 성공한다. 그 사이 오디오 스레드가 다음 블록으로 넘어갔으면 실패하고 다시 읽는다.
         if (!claim_.compare_exchange_weak(c, c + 1, std::memory_order_acq_rel, std::memory_order_acquire)) continue;
         renderTrack(*t, claimFrames(c), claimGen(c));
@@ -1619,7 +1619,7 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
     // 트랙 렌더(병렬 가능) → 고정 순서로 합산. 오디오 클립 트랙은 오디오 스레드에서 직접 렌더한다.
     int nTasks = 0;
     for (Track* t : activeSet_->slots)
-        if (t && !t->late.load(std::memory_order_relaxed) && !t->isAudio) tasks_[nTasks++] = t;
+        if (t && !t->late.load(std::memory_order_relaxed) && !t->isAudio) tasks_[nTasks++].store(t, std::memory_order_relaxed);
     if (++blockGen_ > 0x0FFFFFFFu) blockGen_ = 1;
     const uint32_t gen = blockGen_;
     const bool helps = audioHelps_.load(std::memory_order_relaxed);
@@ -1639,7 +1639,7 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
         while (true) {
             bool all = true;
             for (int k = 0; k < nTasks; ++k)
-                if (tasks_[k]->doneGen.load(std::memory_order_acquire) != gen) { all = false; break; }
+                if (tasks_[k].load(std::memory_order_relaxed)->doneGen.load(std::memory_order_acquire) != gen) { all = false; break; }
             if (all) break;
             if ((++spins & 63u) == 0 && clock::now() > deadline) {
                 // 아직 아무도 가져가지 않은 작업은 청구를 닫아(인덱스 = n) 이번 블록에서 빼고, 이벤트는 다음 블록으로 넘긴다.
@@ -1654,7 +1654,7 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
                     }
                 }
                 for (int k = 0; k < nTasks; ++k) {
-                    Track* t = tasks_[k];
+                    Track* t = tasks_[k].load(std::memory_order_relaxed);
                     if (t->doneGen.load(std::memory_order_acquire) == gen) continue;
                     t->abandonedThisBlock = true;
                     (deadlineMode ? stDeadline_ : stTimeouts_).fetch_add(1, std::memory_order_relaxed);
@@ -1674,7 +1674,7 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
             cpuRelax();
         }
     } else {
-        for (int i = 0; i < nTasks; ++i) renderTrack(*tasks_[i], frames, gen);
+        for (int i = 0; i < nTasks; ++i) renderTrack(*tasks_[i].load(std::memory_order_relaxed), frames, gen);
         for (Track* t : activeSet_->slots)
             if (t && t->isAudio && !t->late.load(std::memory_order_relaxed)) renderTrack(*t, frames, gen);
     }

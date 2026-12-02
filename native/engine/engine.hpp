@@ -466,7 +466,13 @@ private:
     std::atomic<bool> workerStop_{false};
     std::atomic<bool> workerRealtime_{false};
     std::atomic<int> workerRtApplied_{0};
-    std::array<Track*, kMaxTracks> tasks_{};
+    // atomic<Track*>: runTasks()는 CAS로 청구를 확정하기 전에 tasks_[i]를 추측해서 먼저 읽는다(아래 참고).
+    // CAS가 실패하면 그 읽기는 버려지는데, 버려지더라도 같은 자리를 다른 스레드가 다음 세대로 동시에 덮어쓸 수
+    // 있어 평범한 포인터로는 데이터 경쟁(UB)이다. relaxed atomic으로 읽고 쓰면 그 경쟁이 사라지고(대부분의
+    // ABI에서 평범한 포인터 적재·저장과 같은 기계어), 실제 올바름은 그 뒤에 성공하는 claim_의 획득·해제 CAS가
+    // 보장한다(성공한 CAS는 그 사이 아무도 claim_을 바꾸지 않았다는 뜻이고, tasks_[]는 claim_을 바꾸기 전에
+    // 세대마다 한 번만 쓰이므로 성공했을 때 읽은 값은 항상 그 세대의 값이다).
+    std::array<std::atomic<Track*>, kMaxTracks> tasks_{};
     std::atomic<uint64_t> claim_{0};
     uint32_t blockGen_ = 0;
     std::atomic<bool> forceDeadline_{false};
