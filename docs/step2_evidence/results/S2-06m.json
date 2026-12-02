@@ -1,0 +1,251 @@
+{
+ "id": "S2-06m",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:11+0000"
+ },
+ "results": {
+  "testpulse": {
+   "pause": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 2,
+    "stuck": false
+   },
+   "seek": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 1,
+    "stuck": false
+   },
+   "loop": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 3,
+    "stuck": false
+   },
+   "overlap": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 4,
+    "stuck": false
+   },
+   "duplicates": {
+    "overlap_note_ons": 4,
+    "overlap_want": 4,
+    "loop_note_ons": 3,
+    "loop_want": 3
+   }
+  },
+  "fluidsynth_test_sine": {
+   "pause": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 2,
+    "stuck": false
+   },
+   "seek": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 1,
+    "stuck": false
+   },
+   "loop": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 3,
+    "stuck": false
+   },
+   "overlap": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 4,
+    "stuck": false
+   },
+   "duplicates": {
+    "overlap_note_ons": 4,
+    "overlap_want": 4,
+    "loop_note_ons": 3,
+    "loop_want": 3
+   }
+  },
+  "sfizz_test_sine": {
+   "pause": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 2,
+    "stuck": false
+   },
+   "seek": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 1,
+    "stuck": false
+   },
+   "loop": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 3,
+    "stuck": false
+   },
+   "overlap": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 4,
+    "stuck": false
+   },
+   "duplicates": {
+    "overlap_note_ons": 4,
+    "overlap_want": 4,
+    "loop_note_ons": 3,
+    "loop_want": 3
+   }
+  },
+  "liquidsfz_test_sine": {
+   "pause": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 2,
+    "stuck": false
+   },
+   "seek": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 1,
+    "stuck": false
+   },
+   "loop": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 3,
+    "stuck": false
+   },
+   "overlap": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 4,
+    "stuck": false
+   },
+   "duplicates": {
+    "overlap_note_ons": 4,
+    "overlap_want": 4,
+    "loop_note_ons": 3,
+    "loop_want": 3
+   }
+  },
+  "fluidsynth_fluidr3_piano": {
+   "pause": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 2,
+    "stuck": false
+   },
+   "seek": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 1,
+    "stuck": false
+   },
+   "loop": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 3,
+    "stuck": false
+   },
+   "overlap": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 4,
+    "stuck": false
+   },
+   "duplicates": {
+    "overlap_note_ons": 4,
+    "overlap_want": 4,
+    "loop_note_ons": 3,
+    "loop_want": 3
+   }
+  },
+  "sfizz_vsco_flute": {
+   "pause": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 2,
+    "stuck": false
+   },
+   "seek": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 1,
+    "stuck": false
+   },
+   "loop": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 3,
+    "stuck": false
+   },
+   "overlap": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 4,
+    "stuck": false
+   },
+   "duplicates": {
+    "overlap_note_ons": 4,
+    "overlap_want": 4,
+    "loop_note_ons": 3,
+    "loop_want": 3
+   }
+  },
+  "liquidsfz_vsco_flute": {
+   "pause": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 2,
+    "stuck": false
+   },
+   "seek": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 1,
+    "stuck": false
+   },
+   "loop": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 3,
+    "stuck": false
+   },
+   "overlap": {
+    "voices_end": 0,
+    "tail_db": -144.0,
+    "note_ons": 4,
+    "stuck": false
+   },
+   "duplicates": {
+    "overlap_note_ons": 4,
+    "overlap_want": 4,
+    "loop_note_ons": 3,
+    "loop_want": 3
+   }
+  }
+ },
+ "stuck": {
+  "testpulse": [],
+  "fluidsynth_test_sine": [],
+  "sfizz_test_sine": [],
+  "liquidsfz_test_sine": [],
+  "fluidsynth_fluidr3_piano": [],
+  "sfizz_vsco_flute": [],
+  "liquidsfz_vsco_flute": []
+ },
+ "duplicates_mismatch": {},
+ "blocked_cells": [],
+ "criterion": "모든 칸 남은 음 0, 중복 음 0(VSCO 없으면 해당 칸 BLOCKED)",
+ "note": "중복 기대값: 겹침 시나리오 note on 4(같은 음 재발음 포함), 반복 시나리오 3(0~1초 반복을 3.2초 재생: 0.5·1.5·2.5초. 3.2초에 해제한 뒤 3.3초 정지 전에는 곡 위치 0.3초까지만 감)"
+}

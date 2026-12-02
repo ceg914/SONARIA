@@ -1,0 +1,68 @@
+{
+ "id": "S2-05i",
+ "status": "FAIL",
+ "environment": {
+  "platform": "linux",
+  "cpu_count": 4,
+  "time": "2026-12-01T23:51:47+0000"
+ },
+ "minutes": 10.0,
+ "device": "null(벽시계 구동)",
+ "buffer": 256,
+ "worker_threads": 4,
+ "patches": [
+  [
+   "피아노",
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   0
+  ],
+  [
+   "현악",
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   48
+  ],
+  [
+   "오르간",
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   19
+  ],
+  [
+   "오르골",
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   10
+  ],
+  [
+   "현악 SF3",
+   "fluidsynth",
+   "MuseScore_General_Lite.sf3",
+   48
+  ],
+  [
+   "하프",
+   "sfizz",
+   "Harp.sfz",
+   0
+  ],
+  [
+   "플루트",
+   "sfizz",
+   "Flute-KS.sfz",
+   0
+  ]
+ ],
+ "tracks": 9,
+ "callbacks": 112493,
+ "late_callbacks": 26,
+ "late_ratio": 0.00023,
+ "deadline_misses": 15,
+ "p99_callback_us": 721,
+ "max_callback_us": 42082,
+ "budget_us": 5333,
+ "held_notes_after_stop": 0,
+ "active_voices_after_stop": 29,
+ "criterion": "늦은 콜백 ≤ 0.2%, 남은 음 0, 1분 이후 RSS 증가 ≤ 10 MB(S2-05h를 대신하지 않음)"
+}

@@ -123,20 +123,29 @@ int main(int argc, char** argv) {
     std::vector<float> l(block), r(block);
     std::atomic<bool> audioDone{false};
     std::atomic<uint64_t> afterWarm{0}, warm{0};
+    e.attachDevice(); // 오디오 스레드가 따로 돈다(장치와 같게): 스냅샷 게시는 오디오 스레드의 적용을 기다린다
+    const int workerThreads = e.workerThreads();
     std::thread audioThread([&] {
         const int64_t total = static_cast<int64_t>(seconds * 48000.0);
         int64_t done = 0;
         g_inAudio = true;
-        // 양성 대조군: 오디오 스레드에서 new 한 번(계측이 꺼져 있지 않음을 확인)
-        const uint64_t before = g_news.load();
+        // 양성 대조군: 오디오 스레드에서 new 한 번(계측이 꺼져 있지 않음을 확인). 전역 계수기 앞뒤 차로 세면 같은 순간
+        // 작업 스레드의 대조군 할당이 섞인다(STEP 2 첫 실행에서 확인). 이 스레드의 계수기(g_local)로만 센다.
+        const uint64_t before = g_local;
         auto* v = new std::vector<int>(32);
         std::atomic_signal_fence(std::memory_order_seq_cst);
         delete v;
-        g_audioControl.store(g_news.load() - before);
-        g_news.store(before);
+        const uint64_t got = g_local - before;
+        g_news.fetch_sub(got);
+        g_audioControl.store(got);
+        const auto period = std::chrono::microseconds(1000000LL * block / 48000);
+        auto next = std::chrono::steady_clock::now();
         while (done < total) {
             e.process(l.data(), r.data(), block);
             done += block;
+            // 실제 장치처럼 블록 길이마다 처리해 제어 스레드 동작이 재생 중에 섞이게 한다
+            next += period;
+            std::this_thread::sleep_until(next);
             if (done >= 48000 && warm.load() == 0) warm.store(g_news.load() + 1);
         }
         g_inAudio = false;
@@ -161,6 +170,7 @@ int main(int argc, char** argv) {
         ++k;
     }
     audioThread.join();
+    e.detachDevice();
     const uint64_t w = warm.load();
     afterWarm = w ? g_news.load() - (w - 1) : 0;
     const auto st = e.stats();
@@ -169,7 +179,7 @@ int main(int argc, char** argv) {
                 "\"news_total\": %llu, \"news_after_first_second\": %llu, \"audio_positive_control\": %llu, "
                 "\"worker_positive_control\": %llu, \"worker_starts\": %llu, \"timeline_swaps_playing\": %llu, "
                 "\"worker_deadline_misses\": %llu, \"clean_shutdown\": %s}\n",
-                kind.c_str(), scenario.c_str(), e.workerThreads(), numTracks, seconds,
+                kind.c_str(), scenario.c_str(), workerThreads, numTracks, seconds,
                 static_cast<unsigned long long>(g_news.load()), static_cast<unsigned long long>(afterWarm.load()),
                 static_cast<unsigned long long>(g_audioControl.load()), static_cast<unsigned long long>(g_workerControl.load()),
                 static_cast<unsigned long long>(g_workerStarts.load()), static_cast<unsigned long long>(st.timelineSwapsPlaying),

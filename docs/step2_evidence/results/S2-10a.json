@@ -1,0 +1,37 @@
+{
+ "id": "S2-10a",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:00+0000"
+ },
+ "results": {
+  "testpulse": {
+   "frames": 144000,
+   "bit_identical": true,
+   "max_diff_dbfs": -144.0,
+   "peak_dbfs": -5.2
+  },
+  "fluidsynth": {
+   "frames": 144000,
+   "bit_identical": true,
+   "max_diff_dbfs": -144.0,
+   "peak_dbfs": -25.9
+  },
+  "sfizz": {
+   "frames": 144000,
+   "bit_identical": true,
+   "max_diff_dbfs": -144.0,
+   "peak_dbfs": -28.8
+  }
+ },
+ "instruments": {
+  "fluidsynth": "FluidR3_GM.sf2",
+  "sfizz": "Harp.sfz"
+ },
+ "criterion": "같은 블록 크기에서 null 장치 캡처 = 표준 오프라인 렌더: testpulse·FluidSynth 비트 동일, sfizz 최대 차 ≤ -80 dBFS"
+}

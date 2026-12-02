@@ -1,0 +1,25 @@
+{
+ "id": "L-03",
+ "title": "플루트 독주",
+ "numeric_status": "PASS",
+ "status": "미판정(청취 전)",
+ "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+ "numeric": {
+  "file": "L-03_flute_solo.wav",
+  "seconds": 21.0,
+  "sample_rate": 48000,
+  "finite": true,
+  "peak_dbfs": -31.5,
+  "clipped_samples": 0,
+  "sounding_seconds": 20.18,
+  "sha256": "196044a9887b2c3a",
+  "expected_min_sounding_seconds": 16.0,
+  "render_status": "done",
+  "instrument": "Flute-KS.sfz",
+  "program": 0
+ },
+ "environment": {
+  "platform": "linux",
+  "time": "2026-12-01T23:10:01+0000"
+ }
+}

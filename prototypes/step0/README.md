@@ -2,6 +2,8 @@
 
 제품 코드가 아니다. 기술 선택과 위험 확인용이며 STEP 1에서 그대로 쓰지 않는다.
 
+> **STEP 2 변경**: 네이티브 엔진(`native/`)과 sfizz 격리 빌드(`third_party/sfizz`), `cmake/SonariaSfizzPin.cmake`를 저장소 최상위로 옮겼다(`docs/AUDIO_ENGINE.md`). 빌드 진입점은 루트 `CMakeLists.txt`이고 기본 빌드 경로는 `build/native`다. 같은 빌드가 앱 모듈 `sonaria_native`와 이 PoC 시험용 `sonaria_poc`를 함께 만든다(같은 소스, `build_info()`의 소스 해시로 확인). 아래 표의 `native/…` 경로는 이제 저장소 최상위 기준이다. `tools/build_step0_linux.sh`도 새 위치로 바꿨다. 이전 빌드 `build/step0`가 남아 있으면 `python/step0_common.py`가 그것도 찾는다.
+
 ## 구성
 
 | 경로 | 내용 |

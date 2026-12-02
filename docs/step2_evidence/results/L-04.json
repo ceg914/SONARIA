@@ -1,0 +1,25 @@
+{
+ "id": "L-04",
+ "title": "오르골 독주",
+ "numeric_status": "PASS",
+ "status": "미판정(청취 전)",
+ "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+ "numeric": {
+  "file": "L-04_music_box_solo.wav",
+  "seconds": 20.5,
+  "sample_rate": 48000,
+  "finite": true,
+  "peak_dbfs": -24.4,
+  "clipped_samples": 0,
+  "sounding_seconds": 19.46,
+  "sha256": "1c36f63d4d2b608d",
+  "expected_min_sounding_seconds": 16.0,
+  "render_status": "done",
+  "instrument": "FluidR3_GM.sf2",
+  "program": 10
+ },
+ "environment": {
+  "platform": "linux",
+  "time": "2026-12-01T23:10:01+0000"
+ }
+}

@@ -1,6 +1,8 @@
 // 오디오 처리 경로(Engine::process)에서 발생하는 동적 메모리 할당을 센다.
 // glibc의 malloc 계열을 실행 파일에서 가로챈다(Linux 전용 계측 도구, 제품 코드 아님).
-// 사용: rt_alloc_probe <kind> <path> [program] [seconds] [block] [ilc 0|1] [threads] [tracks]
+// 사용: rt_alloc_probe <kind> <path> [program] [seconds] [block] [ilc 0|1|2] [threads] [tracks]
+//   ilc=2(STEP 2): 보정·반복 + 메트로놈·카운트인, 오디오 클립, 재생 중 타임라인 교체, 믹서 명령, 실시간 음표,
+//   패닉, 마감 정책(강제), 미터 읽기, 재생 중 트랙 추가·제거
 //   kind = testpulse | fluidsynth | sfizz | liquidsfz
 //   ilc=1: 트랙마다 보정 표(0~4,800샘플)를 켜고 루프(2마디)와 재생 중 탐색을 섞는다(STEP 0.5)
 //   threads>1: 트랙 병렬 처리. 작업 스레드의 할당도 함께 센다(Engine::setWorkerThreadHook)
@@ -90,7 +92,7 @@ int main(int argc, char** argv) {
     const int program = argc > 3 ? std::atoi(argv[3]) : 0;
     const int seconds = argc > 4 ? std::atoi(argv[4]) : 20;
     const int block = argc > 5 ? std::atoi(argv[5]) : 256;
-    const bool ilc = argc > 6 && std::atoi(argv[6]) != 0;
+    const int ilc = argc > 6 ? std::atoi(argv[6]) : 0; // 0 = 끔, 1 = 보정·반복·탐색, 2 = STEP 2 시나리오
     const int threads = argc > 7 ? std::atoi(argv[7]) : 1;
     const int numTracks = argc > 8 ? std::atoi(argv[8]) : 1;
 
@@ -136,6 +138,27 @@ int main(int argc, char** argv) {
     }
     e.setEvents(ev);
     int32_t preroll = 0;
+    const bool step2 = ilc == 2;
+    int click = -1, audioTrack = -1;
+    if (step2) {
+        sonaria::BackendConfig cc;
+        cc.kind = "click";
+        click = e.addTrack("click", cc);
+        sonaria::BackendConfig ac;
+        ac.kind = "audio";
+        audioTrack = e.addTrack("audio", ac);
+        std::vector<float> buf(48000 * 2);
+        for (size_t i = 0; i < buf.size(); ++i) buf[i] = 0.05f * static_cast<float>((i * 7919) % 1000) / 1000.0f;
+        e.loadAudioBuffer(1, buf, 2);
+        e.setAudioRegions({{audioTrack, 0, 48000, 0, -6.0f, 1}, {audioTrack, 7680, 48000, 0, -6.0f, 1}});
+        for (int b = 0; b < seconds * 2; ++b) {
+            ev.push_back({b * 960, click, sonaria::EventType::NoteOn, 0, static_cast<uint8_t>(b % 4 == 0 ? 1 : 0), 100, 0});
+            ev.push_back({b * 960 + 10, click, sonaria::EventType::NoteOff, 0, static_cast<uint8_t>(b % 4 == 0 ? 1 : 0), 0, 0});
+        }
+        e.setEvents(ev);
+        e.setDeadlinePolicy(true, 0.75);
+        e.setMetronome(click, true);
+    }
     if (ilc) {
         std::vector<int32_t> table(128 * 8);
         for (int k = 0; k < 128; ++k)
@@ -145,7 +168,12 @@ int main(int argc, char** argv) {
         preroll = e.prerollSamples();
     }
     if (threads > 1) e.setWorkerThreads(threads);
-    e.play();
+    if (step2) {
+        sonaria::Engine::CountIn ci{1, 24000.0, 4, click};
+        e.play(ci);
+    } else {
+        e.play();
+    }
 
     std::vector<float> l(block), r(block);
     const int64_t total = int64_t(seconds) * 48000;
@@ -155,12 +183,36 @@ int main(int argc, char** argv) {
     std::thread control([&] { // 재생 중 탐색(ILC: 미디스패치 이벤트 폐기·pre-roll 재계산 경로)
         if (!ilc) return;
         int64_t tick = 960;
+        int k = 0;
         while (!audioDone.load()) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(700));
-            e.seekTick(tick);
-            tick = (tick + 1440) % (960 * 16);
+            std::this_thread::sleep_for(std::chrono::milliseconds(step2 ? 90 : 700));
+            if (!step2) {
+                e.seekTick(tick);
+                tick = (tick + 1440) % (960 * 16);
+                continue;
+            }
+            switch (k++ % 9) { // STEP 2: 제어 스레드의 여러 동작(할당은 제어 스레드에서만 일어나야 한다)
+            case 0: e.setEvents(ev); break;                                  // 재생 중 타임라인 교체
+            case 1: e.setTrackGainDb(ids[0], -3.0f - static_cast<float>(k % 5)); break;
+            case 2: e.setTrackMute(ids.back(), (k / 9) % 2 == 0); break;
+            case 3: e.liveNote(ids[0], 72, 90, true, 2400); break;
+            case 4: e.seekTick(tick); tick = (tick + 1440) % (960 * 16); break;
+            case 5: e.setMetronome(click, (k / 9) % 2 == 0); break;
+            case 6: { auto m = e.meters(); (void)m; e.setTrackPan(ids[0], -0.5f); break; }
+            case 7: { // 재생 중 트랙 추가·제거(악기 로딩은 제어 스레드)
+                sonaria::BackendConfig tc;
+                tc.kind = "testpulse";
+                const int id = e.addTrack("temp", tc);
+                e.removeTrack(id);
+                break;
+            }
+            case 8: if (k % 27 == 8) e.panic(); break;
+            }
         }
     });
+    // 오디오 스레드가 따로 돈다는 것을 엔진에 알린다(장치가 붙은 것과 같게). 그러지 않으면 제어 스레드의 스냅샷 게시가
+    // 오디오 스레드를 기다리지 않고 직접 적용해 경쟁 상태가 된다(STEP 2에서 재생 중 교체를 넣으며 계측기를 고침).
+    e.attachDevice();
     std::thread audio([&] {
         int64_t done = 0;
         while (done < total) {
@@ -169,13 +221,16 @@ int main(int argc, char** argv) {
             g_inAudio = false;
             done += block;
             if (done >= warm && warmMallocs == 0) warmMallocs = g_mallocs.load() + 1; // +1: 0과 구분
-            // 실시간 장치처럼 블록 사이에 쉬어 sfizz/liquidsfz 백그라운드 로더가 동작하게 한다
-            std::this_thread::sleep_for(std::chrono::microseconds(200));
+            // 실시간 장치처럼 블록 사이에 쉬어 sfizz/liquidsfz 백그라운드 로더가 동작하게 한다.
+            // STEP 2 시나리오는 제어 스레드 동작이 재생 중에 충분히 섞이도록 실제 블록 길이마다 처리한다.
+            if (step2) std::this_thread::sleep_for(std::chrono::microseconds(1000000LL * block / 48000));
+            else std::this_thread::sleep_for(std::chrono::microseconds(200));
         }
     });
     audio.join();
     audioDone.store(true);
     control.join();
+    e.detachDevice();
     const uint64_t m = g_mallocs.load(), f = g_frees.load();
     const auto st = e.stats();
     const uint64_t afterWarm = m - (warmMallocs ? warmMallocs - 1 : 0);
@@ -189,7 +244,7 @@ int main(int argc, char** argv) {
                 static_cast<unsigned long long>(warmMallocs ? warmMallocs - 1 : 0),
                 static_cast<unsigned long long>(afterWarm), e.tracks()[0].activeVoices,
                 static_cast<unsigned long long>(controlOwn), static_cast<unsigned long long>(controlShared),
-                ilc ? "true" : "false", preroll, e.workerThreads(), numTracks,
+                step2 ? "\"step2\"" : (ilc ? "true" : "false"), preroll, e.workerThreads(), numTracks,
                 static_cast<unsigned long long>(st.lateDispatches), static_cast<unsigned long long>(st.pendingOverflow),
                 static_cast<unsigned long long>(g_workerStarts.load()), static_cast<unsigned long long>(g_workerControl.load()));
     return 0;

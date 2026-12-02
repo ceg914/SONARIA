@@ -1,0 +1,19 @@
+{
+ "id": "S2-11d",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:42+0000"
+ },
+ "gain_ok": true,
+ "mute_ok": true,
+ "solo_ok": true,
+ "meter_max_while_playing_db": 0.1,
+ "meter_after_stop_db": -144.0,
+ "advanced_planned_label": true,
+ "criterion": "컨트롤 값 = 엔진 상태, 재생 중 미터 > -60 dBFS, 끝나면 아래로, 고급 믹싱 '개발 예정(STEP 8)'"
+}

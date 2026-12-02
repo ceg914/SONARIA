@@ -1,0 +1,119 @@
+{
+ "id": "S2-07b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:17+0000"
+ },
+ "results": {
+  "gain_-6.0": -6.0,
+  "gain_-12.0": -12.0,
+  "gain_3.0": 3.0,
+  "pan": {
+   "-1.0": [
+    0.5,
+    0.0
+   ],
+   "0.0": [
+    0.5,
+    0.5
+   ],
+   "1.0": [
+    0.0,
+    0.5
+   ]
+  },
+  "mute_peak": 0.0,
+  "solo_table": [
+   {
+    "solo": [],
+    "mute": [],
+    "effective_mute": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "solo": [
+     0
+    ],
+    "mute": [],
+    "effective_mute": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "solo": [
+     0,
+     2
+    ],
+    "mute": [],
+    "effective_mute": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "solo": [],
+    "mute": [
+     1
+    ],
+    "effective_mute": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "ok": true
+   },
+   {
+    "solo": [
+     0
+    ],
+    "mute": [
+     0
+    ],
+    "effective_mute": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "ok": true
+   },
+   {
+    "solo": [
+     1
+    ],
+    "mute": [
+     3
+    ],
+    "effective_mute": [
+     true,
+     false,
+     true,
+     true
+    ],
+    "ok": true
+   }
+  ],
+  "ramp_max_adjacent_diff": 0.00176,
+  "instant_step": 0.45
+ },
+ "pan_law": "왼쪽 = g·min(1, 1-p), 오른쪽 = g·min(1, 1+p)",
+ "criterion": "게인 ±0.1 dB, 팬 규칙 일치, 뮤트 0, 솔로 진리표 일치, 램프가 계단보다 작음"
+}

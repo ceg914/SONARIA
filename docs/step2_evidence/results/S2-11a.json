@@ -1,0 +1,43 @@
+{
+ "id": "S2-11a",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:32+0000"
+ },
+ "no_engine_enabled": {
+  "transport.play": false,
+  "transport.stop": false,
+  "transport.rewind": false,
+  "transport.loop": false,
+  "transport.metronome": false,
+  "transport.panic": false,
+  "file.export_audio": false
+ },
+ "no_engine_tooltip": "엔진과 열린 프로젝트가 있어야 합니다",
+ "no_project_enabled": {
+  "transport.play": false,
+  "transport.stop": false,
+  "transport.rewind": false,
+  "transport.loop": false,
+  "transport.metronome": false,
+  "transport.panic": false,
+  "file.export_audio": false
+ },
+ "with_project_enabled": {
+  "transport.play": true,
+  "transport.stop": true,
+  "transport.rewind": true,
+  "transport.loop": true,
+  "transport.metronome": true,
+  "transport.panic": true,
+  "file.export_audio": true
+ },
+ "play_reaction_ms": 5.2,
+ "stop_reaction_ms": 9.0,
+ "criterion": "프로젝트·엔진이 있으면 활성이고 100 ms 안에 엔진 상태가 바뀜, 엔진이 없으면 비활성 + 이유"
+}

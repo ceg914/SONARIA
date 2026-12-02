@@ -1,0 +1,181 @@
+{
+ "id": "S2-05e",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:02+0000"
+ },
+ "trials": [
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.526,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.558,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.554,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.558,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.558,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.041,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.559,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.555,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.556,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.558,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  },
+  {
+   "kind": "stall",
+   "recovered": true,
+   "detect_and_recover_s": 0.558,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "stall"
+  },
+  {
+   "kind": "error",
+   "recovered": true,
+   "detect_and_recover_s": 0.046,
+   "position_jump_s": 0.0,
+   "playing_after": true,
+   "reason": "finished"
+  }
+ ],
+ "held_notes_end": 0,
+ "notice_keys": [
+  "audio.notice.device_lost",
+  "audio.notice.device_recovered"
+ ],
+ "criterion": "정지·오류 각 10회: 1초 안 감지·다시 열기, 재생 계속(위치 차 ≤ 0.25초), 남은 음 0, 한국어 알림",
+ "note": "detect_and_recover_s = 주입부터 복구 완료까지(감지만이 아니라 다시 열기까지 포함)"
+}

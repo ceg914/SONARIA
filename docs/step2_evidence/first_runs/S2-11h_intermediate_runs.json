@@ -1,0 +1,17 @@
+{
+  "id": "S2-11h 중간 실행 기록",
+  "status": "기록",
+  "date": "2026-12-01",
+  "note": "첫 실행 JSON은 S2-11h_first_run_FAIL_render_gil.json. 아래는 고치는 동안 결과 파일이 덮어써진 실행들을 콘솔 출력에서 옮겨 적은 값(p95_ms, max_ms)이다.",
+  "runs": [
+    {"order": 0, "change": "시험 코드: 다시 열기 전 '저장하지 않은 변경' 대화 상자에서 멈춤(결과 기록 전). mark_saved 순서와 대화 상자 자동 응답을 고침", "status": "기록 없음"},
+    {"order": 1, "change": "없음(첫 실행)", "status": "FAIL", "edit_100k": [28.9, 33.4], "background_render": [30.7, 116.8], "open_100k": [14.8, 33.4]},
+    {"order": 2, "change": "엔진 shutdown의 백엔드 해제를 GIL 밖으로", "status": "FAIL", "edit_100k": [32.8, 52.3], "background_render": [26.1, 41.0], "open_100k": [14.1, 32.2]},
+    {"order": 3, "change": "+ 그리기 영역 밖 Qt 호출 생략, 이벤트 배열 잇기 양보·바뀐 클립만 비교", "status": "FAIL", "edit_100k": [31.9, 54.9], "background_render": [20.4, 28.9], "open_100k": [14.4, 55.4]},
+    {"order": 4, "change": "같은 코드 다시 실행", "status": "PASS", "edit_100k": [23.2, 33.3], "background_render": [19.0, 27.9], "open_100k": [14.2, 24.4]},
+    {"order": 5, "change": "같은 코드 다시 실행", "status": "PASS", "edit_100k": [25.6, 35.3], "background_render": [19.5, 24.4], "open_100k": [14.8, 27.5]},
+    {"order": 6, "change": "+ 음표별 span 캐시, 피아노 롤 이진 탐색, 보이는 클립과 무관한 편집은 피아노 롤을 다시 그리지 않음", "status": "PASS", "edit_100k": [20.0, 29.2], "background_render": [15.3, 23.3], "open_100k": [15.4, 34.2]},
+    {"order": 7, "change": "같은 코드 다시 실행", "status": "PASS", "edit_100k": [22.9, 32.9], "background_render": [15.4, 29.6], "open_100k": [14.9, 38.2]},
+    {"order": 8, "change": "같은 코드 다시 실행(results/S2-11h.json)", "status": "PASS", "edit_100k": [23.1, 48.8], "background_render": [15.3, 26.2], "open_100k": [14.9, 39.3]}
+  ]
+}

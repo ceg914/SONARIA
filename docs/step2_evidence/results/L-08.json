@@ -1,0 +1,36 @@
+{
+ "id": "L-08",
+ "title": "sfizz 표준/고품질 비교",
+ "numeric_status": "PASS",
+ "status": "미판정(청취 전)",
+ "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+ "numeric": {
+  "diff_rms_dbfs": -104.6,
+  "diff_max_dbfs": -77.0,
+  "identical": false,
+  "standard": {
+   "file": "L-08_sfizz_standard.wav",
+   "seconds": 23.4,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -27.7,
+   "clipped_samples": 0,
+   "sounding_seconds": 20.77,
+   "sha256": "becf10016bf37e96"
+  },
+  "high": {
+   "file": "L-08_sfizz_high.wav",
+   "seconds": 23.4,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -27.7,
+   "clipped_samples": 0,
+   "sounding_seconds": 20.77,
+   "sha256": "b511a17941e48443"
+  }
+ },
+ "environment": {
+  "platform": "linux",
+  "time": "2026-12-01T23:10:07+0000"
+ }
+}

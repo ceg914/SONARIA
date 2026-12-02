@@ -63,18 +63,15 @@ public:
         return *out_;
     }
     // 반환: 깨끗하게 종료했으면 True, 작업 스레드가 응답하지 않아 엔진을 남겼으면 False
+    // 엔진·백엔드 해제(악기 수십 개면 100 ms 이상)도 GIL 밖에서 한다. 엔진은 파이썬 객체를 갖지 않는다.
+    // STEP 2 S2-11h 첫 실행: 렌더가 끝날 때 GIL을 잡은 채 117 ms 동안 해제해 GUI 타이머 간격이 116.8 ms까지 벌어졌다.
     bool shutdown(int timeoutMs) {
         bool clean = true;
-        if (out_) {
-            py::gil_scoped_release r;
-            out_->close();
-        }
+        py::gil_scoped_release r;
+        if (out_) out_->close();
         out_.reset();
         if (engine_) {
-            {
-                py::gil_scoped_release r;
-                clean = engine_->shutdown(timeoutMs);
-            }
+            clean = engine_->shutdown(timeoutMs);
             if (clean) engine_.reset();
             else {
                 (void)engine_.release(); // 의도적 누수: 렌더 중인 작업 스레드가 엔진 메모리를 쓰고 있다

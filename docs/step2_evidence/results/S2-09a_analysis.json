@@ -1,0 +1,10 @@
+{
+  "id": "S2-09a 보충 측정(판정 아님)",
+  "date": "2026-12-01",
+  "purpose": "S2-09a FAIL 뒤 트랙당 증가분이 샘플 데이터인지 인스턴스 고정 비용인지 가르기",
+  "method": "S2-09a와 같은 _measure(새 프로세스, VmRSS 증가), 합성 사인 SF2(87,750바이트, 프리셋 1개)",
+  "fluidsynth_test_sine_rss_increase_mb": {"1": 5.0, "16": 51.6},
+  "fluidsynth_test_sine_per_extra_track_mb": 3.11,
+  "compare_from_S2-09a": {"fluidr3_sf2_per_extra_track_mb": 12.97, "fluidr3_file_mb": 148.4, "musescore_sf3_per_extra_track_mb": 12.23, "musescore_sf3_file_mb": 40.0},
+  "reading": "트랙당 증가분은 음원 파일 크기와 비례하지 않는다(148 MB SF2 12.97 MB, 40 MB SF3 12.23 MB, 0.09 MB SF2 3.11 MB). 샘플 데이터는 공유되고, 증가분은 신스 인스턴스 고정 비용(약 3 MB)과 인스턴스마다 다시 파싱하는 프리셋·존 구조(GM 사운드폰트 약 9~10 MB)로 본다. 판정은 FAIL 그대로다."
+}

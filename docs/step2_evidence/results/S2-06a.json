@@ -1,0 +1,22 @@
+{
+ "id": "S2-06a",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:04+0000"
+ },
+ "results": {
+  "pause_resume_identical": true,
+  "pause_output_silent": true,
+  "held_after_pause": 0,
+  "position_kept_at_pause": 31200,
+  "expected_pause_position": 31200,
+  "stop_returns_to_start_tick": true,
+  "stop_position_tick": 1920
+ },
+ "criterion": "일시정지 뒤 이어서 재생한 출력 = 끊지 않은 출력(차 0샘플), 정지 = 시작 위치로, 보유 음 0"
+}

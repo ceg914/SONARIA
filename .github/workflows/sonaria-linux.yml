@@ -1,4 +1,5 @@
-# SONARIA Linux 빌드·시험(GitHub 호스팅 러너, ubuntu-24.04). 네이티브 엔진 빌드, CTest, STEP 0·STEP 1 pytest.
+# SONARIA Linux 빌드·시험(GitHub 호스팅 러너, ubuntu-24.04). 네이티브 엔진 빌드, CTest, STEP 0·1·2 pytest.
+# 실제 오디오 장치는 없다(null 장치로 시험). CI 성공은 Windows 실기기 시험(S2-05h)을 대신하지 않는다.
 # VSCO 실녹음 음원은 받지 않는다(그 음원이 필요한 시험은 BLOCKED/skip으로 남는다). FluidR3·MuseScore 사운드폰트는 apt로 설치.
 name: SONARIA Linux
 
@@ -6,6 +7,9 @@ on:
   push:
     branches: [claude/great-goodall-dmc1fl]
     paths:
+      - "native/**"
+      - "cmake/**"
+      - "CMakeLists.txt"
       - "prototypes/**"
       - "src/**"
       - "tests/**"
@@ -29,6 +33,9 @@ jobs:
       # STEP 0 테마 시험(T17-R1)이 로컬과 같은 글꼴(Pretendard)을 쓰게 한다. 글꼴이 없으면 대체 글꼴의 글자가
       # 선택 배경 표본 위치에 걸려 픽셀이 달라진다(첫 CI 실행에서 확인).
       SONARIA_FONTS: ${{ github.workspace }}/resources/fonts
+      SONARIA_AUDIO_DEVICE: "null"
+      SONARIA_BUILD: ${{ github.workspace }}/build/native
+      OMP_NUM_THREADS: "1"
     defaults:
       run:
         shell: bash  # bash -eo pipefail: tee로 넘겨도 pytest 실패가 단계 실패가 된다
@@ -57,13 +64,13 @@ jobs:
 
       - name: 구성·빌드
         run: |
-          cmake -S prototypes/step0 -B build/step0 -G Ninja -DCMAKE_BUILD_TYPE=Release \
+          cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release \
             -DSONARIA_SFIZZ_SOURCE_DIR=$GITHUB_WORKSPACE/ext/sfizz-1.2.3 -DSONARIA_LIQUIDSFZ_SOURCE_DIR=$GITHUB_WORKSPACE/ext/liquidsfz \
             -Dpybind11_DIR=$(python -m pybind11 --cmakedir) -DPython_EXECUTABLE=$(which python) 2>&1 | tee configure.log
-          cmake --build build/step0 --parallel 2>&1 | tee build.log
+          cmake --build build/native --parallel 2>&1 | tee build.log
 
       - name: CTest
-        run: ctest --test-dir build/step0 --output-on-failure 2>&1 | tee ctest.log
+        run: ctest --test-dir build/native --output-on-failure 2>&1 | tee ctest.log
 
       - name: 글꼴(고정 버전, 해시 확인)
         run: python tools/fetch_fonts.py 2>&1 | tee fonts.log
@@ -77,6 +84,13 @@ jobs:
       - name: STEP 0·0.5 회귀 pytest
         if: always()
         run: python -m pytest -q -p no:cacheprovider tests/step0 2>&1 | tee pytest-step0.log
+
+      - name: STEP 2 pytest(성능 측정 제외)
+        if: always()
+        env:
+          SONARIA_PROBE_SECONDS: "8"
+          SONARIA_PROBE_STEP2_SECONDS: "8"
+        run: python -m pytest -q -p no:cacheprovider tests/step2 -m "not bench" 2>&1 | tee pytest-step2.log
 
       - name: 실행 진입점
         if: always()
@@ -93,7 +107,7 @@ jobs:
         run: |
           echo "## SONARIA Linux" >> $GITHUB_STEP_SUMMARY
           grep -h "SONARIA: sfizz" configure.log >> $GITHUB_STEP_SUMMARY || true
-          for f in ctest.log pytest-step1.log pytest-step0.log entry.log; do
+          for f in ctest.log pytest-step1.log pytest-step0.log pytest-step2.log entry.log; do
             [ -f $f ] && { echo "### $f" >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; tail -25 $f >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; }
           done
 
@@ -106,3 +120,4 @@ jobs:
             *.log
             artifacts/step0/results/*.json
             artifacts/step1/results/*.json
+            artifacts/step2/results/*.json

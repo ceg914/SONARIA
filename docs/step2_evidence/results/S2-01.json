@@ -1,0 +1,621 @@
+{
+ "id": "S2-01",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:13:47+0000"
+ },
+ "rows": [
+  {
+   "step": "STEP 0·0.5",
+   "id": "T02",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T06",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T08_R1",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T08_timing",
+   "baseline": "FAIL",
+   "now": "FAIL",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T08_wav",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T10",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T13",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T13_R1",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T14",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T15",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T16",
+   "baseline": "BLOCKED",
+   "now": "BLOCKED",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T16_sanity",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T17",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T17_R1",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T17_R2",
+   "baseline": null,
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T18",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T20",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 0·0.5",
+   "id": "T_ILC_engine",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-03a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-03b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-03c",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-03d",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-03e",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-03f",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-03g",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-04a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-04b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-04c",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-05a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-05b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-05c",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-05d",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-05e",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-05f",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06c",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06d",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06e",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06f",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06g",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06h",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06i",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06j",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-06k",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-07a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-07b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-07c",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-07d",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-07e",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-07f",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-07g",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-08",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-09a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-09b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-09c",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-09d",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-10a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-10b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-11a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-11b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-12",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-13",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-14",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-15a",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-15b",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  },
+  {
+   "step": "STEP 1",
+   "id": "S1-15c",
+   "baseline": "PASS",
+   "now": "PASS",
+   "fresh": true,
+   "new_fail": false,
+   "known_ci_fail": null
+  }
+ ],
+ "new_fail": [],
+ "missing_or_stale": [],
+ "ci": false,
+ "criterion": "결과 판정이 STEP 1 최종 기록과 환경별로 같고 새로 생긴 FAIL 0"
+}

@@ -1,0 +1,82 @@
+{
+ "id": "S2-02",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:13:47+0000"
+ },
+ "T17_R2": {
+  "status": "PASS",
+  "pixels": {
+   "lunar_cathedral": {
+    "got": {
+     "interactive_border": "#6D6F76",
+     "focus_ring": "#EBEDF4",
+     "selection_border": "#A5B4CF",
+     "selection_bg": "#3A3F4B"
+    },
+    "expected": {
+     "interactive_border": "#6D6F76",
+     "focus_ring": "#EBEDF4",
+     "selection_border": "#A5B4CF",
+     "selection_bg": "#3A3F4B"
+    },
+    "match": {
+     "interactive_border": true,
+     "focus_ring": true,
+     "selection_border": true,
+     "selection_bg": true
+    }
+   },
+   "obsidian_crown": {
+    "got": {
+     "interactive_border": "#6F6E6D",
+     "focus_ring": "#E7E5E0",
+     "selection_border": "#D0B47A",
+     "selection_bg": "#433D31"
+    },
+    "expected": {
+     "interactive_border": "#6F6E6D",
+     "focus_ring": "#E7E5E0",
+     "selection_border": "#D0B47A",
+     "selection_bg": "#433D31"
+    },
+    "match": {
+     "interactive_border": true,
+     "focus_ring": true,
+     "selection_border": true,
+     "selection_bg": true
+    }
+   },
+   "eclipse_cathedral": {
+    "got": {
+     "interactive_border": "#6D6F76",
+     "focus_ring": "#D0B47A",
+     "selection_border": "#A5B4CF",
+     "selection_bg": "#3A3F4B"
+    },
+    "expected": {
+     "interactive_border": "#6D6F76",
+     "focus_ring": "#D0B47A",
+     "selection_border": "#A5B4CF",
+     "selection_bg": "#3A3F4B"
+    },
+    "match": {
+     "interactive_border": true,
+     "focus_ring": true,
+     "selection_border": true,
+     "selection_bg": true
+    }
+   }
+  },
+  "sample_position": {
+   "selection_bg": "항목 사각형 오른쪽 끝 - 4픽셀, 세로 중앙(T17-R1: 왼쪽 + 3픽셀)"
+  }
+ },
+ "T17_R1_kept": true,
+ "criterion": "테마 3종 × 4토큰 픽셀 = 토큰 색(완전 일치). 표본 위치만 글자가 없는 곳으로"
+}

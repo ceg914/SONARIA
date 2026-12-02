@@ -1,0 +1,18 @@
+{
+ "id": "S2-06c",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:04+0000"
+ },
+ "passes": 20,
+ "pulses_match": true,
+ "pulse_count": 100,
+ "releases_at_boundary": 20,
+ "held_after": 0,
+ "criterion": "매 회차 위치 일치(±0), 경계를 넘는 음은 경계에서 해제, 끝에 보유 0"
+}

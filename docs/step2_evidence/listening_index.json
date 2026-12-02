@@ -1,0 +1,311 @@
+[
+ {
+  "id": "L-01",
+  "title": "피아노 독주",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "file": "L-01_piano_solo.wav",
+   "seconds": 20.7,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -23.5,
+   "clipped_samples": 0,
+   "sounding_seconds": 20.07,
+   "sha256": "8364b446c5630184",
+   "expected_min_sounding_seconds": 16.0,
+   "render_status": "done",
+   "instrument": "FluidR3_GM.sf2",
+   "program": 0
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:00+0000"
+  }
+ },
+ {
+  "id": "L-02",
+  "title": "하프 독주",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "file": "L-02_harp_solo.wav",
+   "seconds": 23.4,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -27.7,
+   "clipped_samples": 0,
+   "sounding_seconds": 20.77,
+   "sha256": "455dff39b7d5276d",
+   "expected_min_sounding_seconds": 16.0,
+   "render_status": "done",
+   "instrument": "Harp.sfz",
+   "program": 0
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:00+0000"
+  }
+ },
+ {
+  "id": "L-03",
+  "title": "플루트 독주",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "file": "L-03_flute_solo.wav",
+   "seconds": 21.0,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -31.5,
+   "clipped_samples": 0,
+   "sounding_seconds": 20.18,
+   "sha256": "196044a9887b2c3a",
+   "expected_min_sounding_seconds": 16.0,
+   "render_status": "done",
+   "instrument": "Flute-KS.sfz",
+   "program": 0
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:01+0000"
+  }
+ },
+ {
+  "id": "L-04",
+  "title": "오르골 독주",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "file": "L-04_music_box_solo.wav",
+   "seconds": 20.5,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -24.4,
+   "clipped_samples": 0,
+   "sounding_seconds": 19.46,
+   "sha256": "1c36f63d4d2b608d",
+   "expected_min_sounding_seconds": 16.0,
+   "render_status": "done",
+   "instrument": "FluidR3_GM.sf2",
+   "program": 10
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:01+0000"
+  }
+ },
+ {
+  "id": "L-05",
+  "title": "합주",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "file": "L-05_ensemble.wav",
+   "seconds": 23.0,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -27.1,
+   "clipped_samples": 0,
+   "sounding_seconds": 20.58,
+   "sha256": "a639f0a53db68dc2",
+   "expected_min_sounding_seconds": 16.0,
+   "tracks": [
+    "피아노",
+    "현악",
+    "오르골",
+    "하프",
+    "플루트"
+   ],
+   "stems": 5,
+   "stem_sum_max_diff": 4.76837158203125e-07,
+   "stem_sum_limit_24bit": 8.152557373046875e-07
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:02+0000"
+  }
+ },
+ {
+  "id": "L-06",
+  "title": "반복 구간 3회",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "file": "L-06_loop_x3.wav",
+   "seconds": 18.0,
+   "sample_rate": 48000,
+   "finite": true,
+   "peak_dbfs": -23.8,
+   "clipped_samples": 0,
+   "sounding_seconds": 15.09,
+   "sha256": "6e5e6bd91aa99a39",
+   "loop_bars": [
+    5,
+    6
+   ],
+   "loop_samples": 240000,
+   "pass_start_correlation": [
+    0.996830268227342,
+    0.996830268227342
+   ]
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:02+0000"
+  }
+ },
+ {
+  "id": "L-07",
+  "title": "ILC 끄기/켜기 비교",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "per_note": {
+    "off": {
+     "t10_ms": [
+      46.2,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0
+     ],
+     "file": "L-07_ilc_off.wav",
+     "seconds": 21.0,
+     "sample_rate": 48000,
+     "finite": true,
+     "peak_dbfs": -31.5,
+     "clipped_samples": 0,
+     "sounding_seconds": 20.18,
+     "sha256": "196044a9887b2c3a"
+    },
+    "on": {
+     "t10_ms": [
+      0.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0,
+      -30.0
+     ],
+     "file": "L-07_ilc_on.wav",
+     "seconds": 21.0,
+     "sample_rate": 48000,
+     "finite": true,
+     "peak_dbfs": -31.6,
+     "clipped_samples": 0,
+     "sounding_seconds": 20.16,
+     "sha256": "568f169e3f19d9f9"
+    }
+   },
+   "summary": {
+    "median_abs_off_ms": 30.0,
+    "median_abs_on_ms": 30.0,
+    "within_20ms_on_ratio": 0.03
+   },
+   "note": "t10 = 창(-30~+300 ms) 안 포락선이 최대 대비 -20 dB에 처음 닿는 시각(명목 시작 기준). 측정값"
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:03+0000"
+  }
+ },
+ {
+  "id": "L-08",
+  "title": "sfizz 표준/고품질 비교",
+  "numeric_status": "PASS",
+  "status": "미판정(청취 전)",
+  "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+  "numeric": {
+   "diff_rms_dbfs": -104.6,
+   "diff_max_dbfs": -77.0,
+   "identical": false,
+   "standard": {
+    "file": "L-08_sfizz_standard.wav",
+    "seconds": 23.4,
+    "sample_rate": 48000,
+    "finite": true,
+    "peak_dbfs": -27.7,
+    "clipped_samples": 0,
+    "sounding_seconds": 20.77,
+    "sha256": "becf10016bf37e96"
+   },
+   "high": {
+    "file": "L-08_sfizz_high.wav",
+    "seconds": 23.4,
+    "sample_rate": 48000,
+    "finite": true,
+    "peak_dbfs": -27.7,
+    "clipped_samples": 0,
+    "sounding_seconds": 20.77,
+    "sha256": "b511a17941e48443"
+   }
+  },
+  "environment": {
+   "platform": "linux",
+   "time": "2026-12-01T23:10:07+0000"
+  }
+ }
+]

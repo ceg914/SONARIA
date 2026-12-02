@@ -1,0 +1,23 @@
+{
+ "id": "S2-06l",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:10+0000"
+ },
+ "ctest_returncode": 0,
+ "ctest_tail": [
+  "    Start 4: step2_engine",
+  "2/2 Test #4: step2_engine .....................   Passed    6.11 sec",
+  "",
+  "100% tests passed, 0 tests failed out of 2",
+  "",
+  "Total Test time (real) =   6.17 sec"
+ ],
+ "T21_status": "PASS",
+ "criterion": "STEP 0.5 T21-R1 PASS 유지, CTest compensation·step2_engine 통과"
+}

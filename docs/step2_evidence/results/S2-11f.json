@@ -1,0 +1,20 @@
+{
+ "id": "S2-11f",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:44+0000"
+ },
+ "status_messages": [
+  "오디오 장치가 멈췄습니다(finished). 다시 연결합니다",
+  "오디오 장치를 다시 열었습니다(null)"
+ ],
+ "perf_label": "부하 - · 끊김 4 · 마감 초과 4 · 빠진 트랙 블록 0",
+ "device_label": "장치: null(벽시계 구동) · 48000 Hz · 256샘플",
+ "device_stats_misses": 4,
+ "criterion": "장치 오류 시 한국어 알림, 상태 표시줄에 부하·끊김·마감 초과 수"
+}

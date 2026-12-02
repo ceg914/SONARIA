@@ -1,6 +1,6 @@
 """시간 모델: 960 PPQ 정수 tick, 템포 맵, 박자 맵, 조성 맵, tick ↔ 초 ↔ 샘플 변환.
 
-tick → 샘플 계산은 네이티브 엔진(`prototypes/step0/native/engine/tempo_map.cpp`)과 같은 배정밀도 연산 순서를 쓴다.
+tick → 샘플 계산은 네이티브 엔진(`native/engine/tempo_map.cpp`)과 같은 배정밀도 연산 순서를 쓴다.
 그래야 GUI·프로젝트 코어가 계산한 위치와 엔진이 재생하는 위치가 같다(시험 S1-03a).
 
 샘플 → tick은 "그 샘플보다 늦지 않게 시작하는 마지막 tick"이다. tick → 샘플이 반올림하므로 단순 내림으로 구하면

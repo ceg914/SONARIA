@@ -53,8 +53,17 @@ def _find_file(d: Path) -> Path | None:
     return None
 
 
+def limit_openmp() -> None:
+    """FluidSynth(Ubuntu 등 OpenMP로 빌드한 판)는 처음 쓸 때 OpenMP 작업 스레드를 코어 수만큼 만들고 남겨 둔다.
+    SONARIA는 FluidSynth를 단일 코어(synth.cpu-cores=1)로 쓰고 트랙 병렬 처리는 엔진이 하므로 필요 없다.
+    라이브러리가 올라가기 전에 지정해야 해서 모듈을 불러오기 전에 부른다(사용자가 정한 값이 있으면 그대로 둔다).
+    STEP 2 S2-04b 첫 실행에서 찾음(스레드 4 → 7)."""
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+
+
 def load(configured: str = ""):
     """(모듈 또는 None, EngineStatus). 같은 프로세스에서 이미 불러온 모듈이 있으면 그것을 쓴다."""
+    limit_openmp()
     if os.name == "nt":
         for d in filter(None, os.environ.get("SONARIA_DLL_DIRS", "").split(os.pathsep)):
             if Path(d).is_dir():

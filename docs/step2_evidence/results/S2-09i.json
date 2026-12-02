@@ -1,0 +1,67 @@
+{
+ "id": "S2-09i",
+ "status": "PASS",
+ "environment": {
+  "platform": "linux",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:32+0000"
+ },
+ "from": "STEP 2 최종 회귀의 STEP 1 시험(S1-07a~g, tools/bench_step1.py)",
+ "s1_07": {
+  "S1-07a": {
+   "status": "PASS",
+   "time": "2026-12-02T00:04:53+0000",
+   "items": {
+    "build": 0.8906
+   }
+  },
+  "S1-07b": {
+   "status": "PASS",
+   "time": "2026-12-02T00:04:53+0000",
+   "items": {
+    "save": 0.2526
+   }
+  },
+  "S1-07c": {
+   "status": "PASS",
+   "time": "2026-12-02T00:04:53+0000",
+   "items": {
+    "open": 0.5531
+   }
+  },
+  "S1-07d": {
+   "status": "PASS",
+   "time": "2026-12-02T00:04:53+0000",
+   "items": {
+    "move_apply": 0.7175,
+    "move_undo": 0.1531,
+    "move_redo": 0.7816
+   }
+  },
+  "S1-07e": {
+   "status": "PASS",
+   "time": "2026-12-02T00:04:53+0000",
+   "items": {
+    "single_1000": 0.0079,
+    "undo_1000": 0.0032,
+    "undo_hash_equal": null
+   }
+  },
+  "S1-07f": {
+   "status": "PASS",
+   "time": "2026-12-02T00:04:53+0000",
+   "items": {
+    "snapshot": 0.006
+   }
+  },
+  "S1-07g": {
+   "status": "PASS",
+   "time": "2026-12-02T00:04:53+0000",
+   "items": {
+    "rss_increase_mb": 433.7
+   }
+  }
+ },
+ "criterion": "STEP 1 S1-07 기준을 그대로 통과(S2-01에 포함)"
+}

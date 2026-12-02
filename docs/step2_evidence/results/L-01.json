@@ -1,0 +1,25 @@
+{
+ "id": "L-01",
+ "title": "피아노 독주",
+ "numeric_status": "PASS",
+ "status": "미판정(청취 전)",
+ "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+ "numeric": {
+  "file": "L-01_piano_solo.wav",
+  "seconds": 20.7,
+  "sample_rate": 48000,
+  "finite": true,
+  "peak_dbfs": -23.5,
+  "clipped_samples": 0,
+  "sounding_seconds": 20.07,
+  "sha256": "8364b446c5630184",
+  "expected_min_sounding_seconds": 16.0,
+  "render_status": "done",
+  "instrument": "FluidR3_GM.sf2",
+  "program": 0
+ },
+ "environment": {
+  "platform": "linux",
+  "time": "2026-12-01T23:10:00+0000"
+ }
+}

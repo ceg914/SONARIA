@@ -1,0 +1,86 @@
+{
+ "id": "S2-10c",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:01+0000"
+ },
+ "results": {
+  "wav16": {
+   "status": "done",
+   "error": "",
+   "samplerate": 48000,
+   "channels": 2,
+   "frames": 220800,
+   "ref_frames": 220800,
+   "max_diff_lsb": 1.977,
+   "ok": true
+  },
+  "wav24": {
+   "status": "done",
+   "error": "",
+   "samplerate": 48000,
+   "channels": 2,
+   "frames": 220800,
+   "ref_frames": 220800,
+   "max_diff_lsb": 0.998,
+   "ok": true
+  },
+  "wav32": {
+   "status": "done",
+   "error": "",
+   "samplerate": 48000,
+   "channels": 2,
+   "frames": 220800,
+   "ref_frames": 220800,
+   "max_diff_lsb": 0.0,
+   "ok": true
+  },
+  "flac16": {
+   "status": "done",
+   "error": "",
+   "samplerate": 48000,
+   "channels": 2,
+   "frames": 220800,
+   "ref_frames": 220800,
+   "max_diff_lsb": 1.493,
+   "ok": true
+  },
+  "flac24": {
+   "status": "done",
+   "error": "",
+   "samplerate": 48000,
+   "channels": 2,
+   "frames": 220800,
+   "ref_frames": 220800,
+   "max_diff_lsb": 0.5,
+   "ok": true
+  },
+  "mp324": {
+   "status": "done",
+   "error": "",
+   "samplerate": 48000,
+   "channels": 2,
+   "frames": 220800,
+   "ref_frames": 220800,
+   "duration_error_ms": 0.0,
+   "ok": true
+  },
+  "ogg24": {
+   "status": "done",
+   "error": "",
+   "samplerate": 48000,
+   "channels": 2,
+   "frames": 220800,
+   "ref_frames": 220800,
+   "duration_error_ms": 0.0,
+   "ok": true
+  }
+ },
+ "ffmpeg": true,
+ "criterion": "읽기 가능, 샘플레이트·채널, PCM 길이 ±0·손실 ±50 ms, float 비트 동일, 24비트 ≤1 LSB, 16비트 ≤3 LSB(디더 포함)"
+}

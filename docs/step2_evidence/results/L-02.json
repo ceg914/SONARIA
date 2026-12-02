@@ -1,0 +1,25 @@
+{
+ "id": "L-02",
+ "title": "하프 독주",
+ "numeric_status": "PASS",
+ "status": "미판정(청취 전)",
+ "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+ "numeric": {
+  "file": "L-02_harp_solo.wav",
+  "seconds": 23.4,
+  "sample_rate": 48000,
+  "finite": true,
+  "peak_dbfs": -27.7,
+  "clipped_samples": 0,
+  "sounding_seconds": 20.77,
+  "sha256": "455dff39b7d5276d",
+  "expected_min_sounding_seconds": 16.0,
+  "render_status": "done",
+  "instrument": "Harp.sfz",
+  "program": 0
+ },
+ "environment": {
+  "platform": "linux",
+  "time": "2026-12-01T23:10:00+0000"
+ }
+}

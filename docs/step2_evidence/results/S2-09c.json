@@ -1,0 +1,23 @@
+{
+ "id": "S2-09c",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:13:27+0000"
+ },
+ "empty_track_loaded": false,
+ "loaded_after_delete_before_idle": true,
+ "unloaded_after_idle": true,
+ "idle_unload_s": 0.5,
+ "engine_tracks_end": [
+  "click",
+  "플루트",
+  "피아노"
+ ],
+ "criterion": "음표 없는 트랙은 악기를 올리지 않음, 음표가 사라지면 유휴 시간 뒤 내림(엔진 트랙 수로 확인)",
+ "note": "RSS 변화는 S2-09a·e에서 측정(백엔드 해제 뒤 할당자가 OS에 돌려주는지는 플랫폼마다 다름)"
+}

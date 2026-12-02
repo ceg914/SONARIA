@@ -1,0 +1,38 @@
+{
+ "id": "S2-05c",
+ "status": "FAIL",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-01T23:17:57+0000"
+ },
+ "device_stats": {
+  "device_name": "null(벽시계 구동)",
+  "actual_sample_rate": 48000,
+  "buffer": 256,
+  "host_api": "-",
+  "reported_latency_ms": "0.0"
+ },
+ "status_bar": "장치: null(벽시계 구동) · 48000 Hz · 256샘플",
+ "status_tooltip": "호스트 API: none · 보고 지연 0.0 ms",
+ "dialog_actual": "null(벽시계 구동) · 호스트 API - · 48000 Hz · 버퍼 256샘플 · 보고 지연 0.0 ms",
+ "format_table": [
+  [
+   "44100 Hz",
+   "지원함"
+  ],
+  [
+   "48000 Hz",
+   "지원함"
+  ],
+  [
+   "96000 Hz",
+   "지원함"
+  ]
+ ],
+ "device_kind": "가상(null) 장치",
+ "criterion": "실제 샘플레이트·버퍼·보고 지연·호스트 API가 대화 상자·상태 표시에 장치 통계와 같은 값, 샘플레이트별 지원 여부 표"
+}

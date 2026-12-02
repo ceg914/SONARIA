@@ -1,0 +1,56 @@
+{
+ "id": "S2-07e",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:24+0000"
+ },
+ "identical": {
+  "2_vs_1": true,
+  "4_vs_1": true
+ },
+ "tracks": 32,
+ "real_instruments": true,
+ "patches": [
+  [
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   0
+  ],
+  [
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   40
+  ],
+  [
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   48
+  ],
+  [
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   73
+  ],
+  [
+   "fluidsynth",
+   "FluidR3_GM.sf2",
+   10
+  ],
+  [
+   "sfizz",
+   "Harp.sfz",
+   0
+  ],
+  [
+   "sfizz",
+   "Flute-KS.sfz",
+   0
+  ]
+ ],
+ "criterion": "32트랙, 처리 스레드 1·2·4 오프라인 출력 비트 동일"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "S2-05i 보충 측정(판정 아님)",
+  "date": "2026-12-01",
+  "purpose": "S2-05i 첫 실행 FAIL(멈춘 뒤 4초에 활성 보이스 29, 보유 음 0)의 보이스가 걸린 음인지, note off 뒤 자연스럽게 울리는 꼬리인지 가르기",
+  "method": "S2-05i와 같은 프로젝트·설정(tools/run_long_playback.py의 build_doc, null 장치, 블록 256, 처리 스레드 4, 반복 재생)으로 40초 재생 뒤 일시정지. 0.5·4·8·15·30초에 트랙별 활성 보이스와 보유 음 수를 읽음. 10분 실행과는 별도 실행이다",
+  "timeline": [
+    {"after_stop_s": 0.5, "held_notes": 0, "active_voices": 52, "by_track": {"현악 2": 8, "오르간 3": 4, "현악 SF3 5": 6, "하프 6": 34}},
+    {"after_stop_s": 4.0, "held_notes": 0, "active_voices": 26, "by_track": {"하프 6": 26}},
+    {"after_stop_s": 8.0, "held_notes": 0, "active_voices": 6, "by_track": {"하프 6": 6}},
+    {"after_stop_s": 15.0, "held_notes": 0, "active_voices": 0, "by_track": {}},
+    {"after_stop_s": 30.0, "held_notes": 0, "active_voices": 0, "by_track": {}}
+  ],
+  "reading": "멈춘 직후 보유 음은 0이다(note off를 모두 보냄). 4초 뒤 남은 보이스는 모두 VSCO 하프(sfizz) 트랙이고 15초 안에 0이 됐다. note off 뒤 하프 샘플이 끝까지 울리는 꼬리로 보인다. 판정은 실행 전에 정한 도구 규칙(멈추고 4초 뒤 활성 보이스 0)대로 FAIL 그대로다. 규칙을 바꾼 재시험(S2-05i-R2)은 사용자 승인이 필요하다(STEP_2_REPORT 7장)."
+}

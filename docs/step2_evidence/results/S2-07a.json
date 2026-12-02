@@ -1,0 +1,23 @@
+{
+ "id": "S2-07a",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:17+0000"
+ },
+ "results": {
+  "fluidsynth": {
+   "identical": true,
+   "peak": 0.0771
+  },
+  "sfizz": {
+   "identical": true,
+   "peak": 0.0824
+  }
+ },
+ "criterion": "A에 벤드·CC64를 보내도 B 출력 비트 동일"
+}

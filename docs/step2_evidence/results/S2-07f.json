@@ -1,0 +1,37 @@
+{
+ "id": "S2-07f",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:30+0000"
+ },
+ "results": {
+  "returncode": 0,
+  "summary": "test_step2_engine: PASS (0 failures)",
+  "audio_thread_realtime_priority": [
+   true,
+   true
+  ],
+  "injected_50ms_x20": {
+   "worker_deadline_misses": 20,
+   "track_blocks_dropped": 200,
+   "worst_callback_all_blocks_ms": 4.0,
+   "worst_callback_late_blocks_ms": 4.01,
+   "callbacks_over_40ms": 0,
+   "budget_ms": 5.33
+  },
+  "stuck_worker_3s": {
+   "worst_callback_all_blocks_ms": 4.0,
+   "worst_callback_late_blocks_ms": 4.0,
+   "misses": 33,
+   "shutdown_clean": false,
+   "shutdown_ms": 500
+  }
+ },
+ "method": "C++ test_step2_engine 13·14번(실시간처럼 블록 길이마다 처리, 느린 트랙이 작업 스레드에 걸리도록 오디오 스레드 렌더 끔). 판정은 마감 초과가 생긴 블록의 콜백 시간(계획의 기준), 전체 블록 최대는 참고",
+ "criterion": "멈춤·충돌 0, 늦은 트랙만 빠지고 콜백은 예산 안, 정상화 뒤 남은 음 0, 응답 없는 작업 스레드가 있어도 종료 1초 안"
+}

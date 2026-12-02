@@ -1,0 +1,22 @@
+{
+ "id": "S2-11i",
+ "status": "PASS",
+ "environment": {
+  "platform": "linux",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-01T23:57:38+0000"
+ },
+ "files": [
+  "audio_settings_eclipse_cathedral.png",
+  "keyboard_eclipse_cathedral.png",
+  "playing_eclipse_cathedral.png",
+  "playing_lunar_cathedral.png",
+  "playing_obsidian_crown.png",
+  "render_done_eclipse_cathedral.png"
+ ],
+ "tool": "tools/collect_step2_screens.py(offscreen, 가상 장치, 재생 중 캡처)",
+ "review": "Claude가 6장을 모두 열어 봄. 첫 캡처의 가상 건반 화면에서 쓰지 않는 도크 탭 줄이 안내 문구 위에 겹쳐 그려진 결함을 찾아 고친 뒤 다시 캡처함(STEP_2_REPORT 5장). 사람(사용자)의 화면 확인은 아직 없음",
+ "first_capture_defect": "도크 탭 줄 중복(Qt QMainWindow, 같은 영역 도크를 탭으로 묶을 때)",
+ "criterion": "테마 3종: 재생 중 메인 창(트랜스포트·재생 헤드·믹서), 오디오 설정, 렌더 대화 상자 스크린샷"
+}

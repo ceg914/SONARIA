@@ -1,0 +1,30 @@
+{
+ "id": "L-06",
+ "title": "반복 구간 3회",
+ "numeric_status": "PASS",
+ "status": "미판정(청취 전)",
+ "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+ "numeric": {
+  "file": "L-06_loop_x3.wav",
+  "seconds": 18.0,
+  "sample_rate": 48000,
+  "finite": true,
+  "peak_dbfs": -23.8,
+  "clipped_samples": 0,
+  "sounding_seconds": 15.09,
+  "sha256": "6e5e6bd91aa99a39",
+  "loop_bars": [
+   5,
+   6
+  ],
+  "loop_samples": 240000,
+  "pass_start_correlation": [
+   0.996830268227342,
+   0.996830268227342
+  ]
+ },
+ "environment": {
+  "platform": "linux",
+  "time": "2026-12-01T23:10:02+0000"
+ }
+}

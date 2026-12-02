@@ -1,0 +1,31 @@
+{
+ "id": "S2-06e",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:04+0000"
+ },
+ "results": {
+  "1bar": {
+   "clicks": true,
+   "first_note_at": [
+    96000
+   ],
+   "want_first_note": 96000,
+   "position_negative_during_count_in": true
+  },
+  "2bar": {
+   "clicks": true,
+   "first_note_at": [
+    192000
+   ],
+   "want_first_note": 192000,
+   "position_negative_during_count_in": true
+  }
+ },
+ "criterion": "카운트인 클릭 위치 ±0, 첫 음 = 카운트인 끝(±0), 카운트인 중 위치 음수"
+}

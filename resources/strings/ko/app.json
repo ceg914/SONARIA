@@ -504,6 +504,7 @@
   "render.error.permission": "파일을 쓸 권한이 없습니다({detail})",
   "render.error.write": "파일을 쓰지 못했습니다({detail})",
   "task.render": "오디오 내보내기",
-  "cmd.set_master": "마스터 값 변경"
+  "cmd.set_master": "마스터 값 변경",
+  "log.audio_start_failed": "재생 서비스를 시작하지 못함: {detail}"
  }
 }

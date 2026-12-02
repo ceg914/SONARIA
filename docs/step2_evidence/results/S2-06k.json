@@ -1,0 +1,30 @@
+{
+ "id": "S2-06k",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:04+0000"
+ },
+ "results": {
+  "testpulse": {
+   "held_before": 2,
+   "held_after_one_block": 0,
+   "continues_after_panic": true
+  },
+  "fluidsynth": {
+   "voices_before": 8,
+   "voices_after_100ms": 0,
+   "peak_last_ms_db": -144.0
+  },
+  "sfizz": {
+   "voices_before": 4,
+   "voices_after_100ms": 0,
+   "peak_last_ms_db": -144.0
+  }
+ },
+ "criterion": "다음 블록 보유 0(testpulse), 실제 음원 100 ms 안 활성 발음 0, 이후 재생 계속"
+}

@@ -353,6 +353,7 @@ class ProjectDocument:
                     d.pop(k, None)
                 if yield_fn is not None:
                     yield_fn()
+            d.clear()  # pop은 해시 테이블을 줄이지 않는다. 빈 dict의 큰 테이블(10만 칸이면 수 MB)도 놓는다
         self.track_order.clear()
 
     # ---- 조회

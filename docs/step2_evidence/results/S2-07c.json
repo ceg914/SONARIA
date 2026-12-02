@@ -1,0 +1,22 @@
+{
+ "id": "S2-07c",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:17+0000"
+ },
+ "track_db": [
+  -6.0,
+  -6.0
+ ],
+ "master_db": [
+  -6.0,
+  -6.0
+ ],
+ "after_silence_db": -144.0,
+ "criterion": "-6 dBFS 사인에서 트랙·마스터 미터 -6.0 ± 0.1 dB, 소리가 끝나면 -60 dB 아래"
+}

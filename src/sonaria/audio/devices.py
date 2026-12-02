@@ -109,3 +109,9 @@ def select(devices: list[dict], host_apis: list[dict], saved_host: str, saved_na
     if c is None:
         return DeviceChoice(-1, NULL_DEVICE, "", True), "audio.notice.no_device"
     return c, ("audio.notice.saved_missing" if saved_name else "")
+
+
+def host_label(stats: dict | None) -> str:
+    """화면에 보일 호스트 API 이름. 가상 장치처럼 호스트 API가 없으면 "-"(상태 표시줄·설정 대화 상자 공통, S2-05c)."""
+    host = str((stats or {}).get("host_api", "") or "")
+    return "-" if host in ("", "none") else host

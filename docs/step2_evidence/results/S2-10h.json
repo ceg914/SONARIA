@@ -1,0 +1,31 @@
+{
+ "id": "S2-10h",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:03+0000"
+ },
+ "results": {
+  "clipping": {
+   "status": "done_with_warnings",
+   "warnings": [
+    "render.warn.clipped"
+   ],
+   "clipped": 7,
+   "peak_dbfs": 4.35,
+   "file_exists": true
+  },
+  "nan": {
+   "status": "failed",
+   "error": "render.error.non_finite",
+   "detail": "422000",
+   "file_exists": false,
+   "temp_left": []
+  }
+ },
+ "criterion": "클리핑은 경고와 함께 완료(수·피크 보고), NaN은 실패·결과 파일 없음"
+}

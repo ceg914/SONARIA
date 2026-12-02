@@ -95,9 +95,11 @@ class AudioEngineService:
         self._loaded: dict[str, tuple[int, tuple]] = {}  # 트랙 ID → (엔진 트랙, 백엔드 키)
         self._last_active: dict[str, float] = {}
         self._live_tracks: set[str] = set()
+        self._active: set[str] = set()
         self._click: int | None = None
         self._tempo_cache = None
         self._events_cache = None
+        self._events_end: int | None = None
         self._regions_cache = None
         self._buffers: dict[str, tuple[int, str, float]] = {}  # 자산 ID → (버퍼 ID, 경로, 수정 시각)
         self._next_buffer = 1
@@ -116,6 +118,8 @@ class AudioEngineService:
         self._pending_notes = None
         self._pending_full = False
         self._clip_cache: dict[str, object] | None = None   # 클립 ID → EventArrays
+        # 클립 ID → (계산에 쓴 Clip, {음표 ID: span}). 재생 중 편집 때 바뀐 음표만 다시 계산한다(S2-11h)
+        self._span_cache: dict[str, tuple[object, dict]] = {}
         self._clip_track: dict[str, int] = {}               # 클립 ID → 컴파일할 때의 엔진 트랙
         self._note_clip: dict[str, str] = {}                # 음표 ID → 클립 ID(삭제된 음표의 클립 찾기)
         self._compiled_index: dict[str, int] = {}
@@ -214,26 +218,42 @@ class AudioEngineService:
         self._mark("sync_light")
         t0 = time.perf_counter()
         tm = C.TempoMap(list(src.timing.tempo), src.timing.sample_rate, C.PPQ)
+        changed = False
         for cid in dirty:
-            self._clip_cache.pop(cid, None)
+            old = self._clip_cache.pop(cid, None)
             c = src.clips.get(cid)
             if c is None or c.track_id not in self.track_index:
+                self._span_cache.pop(cid, None)
+                changed = changed or old is not None
                 continue
             ti = self.track_index[c.track_id]
             ids = clip_notes[cid]
-            self._clip_cache[cid] = C.compile_clip_events(src, c, ti, None, tm, ids)
+            entry = self._span_cache.get(cid)
+            if entry is None or entry[0] != c or len(entry[1]) > 2 * len(ids) + 64:
+                entry = (c, {})  # 클립이 옮겨졌거나 길이가 바뀌면 모든 음표를 다시 계산
+                self._span_cache[cid] = entry
+                recompute = None
+            else:
+                recompute = cs.notes
+            new = C.compile_clip_events(src, c, ti, None, tm, ids, cache=entry[1], recompute=recompute)
+            self._clip_cache[cid] = new
             self._clip_track[cid] = ti
             for nid in ids:
                 self._note_clip[nid] = cid
+            changed = changed or not new.equals(old)  # 바뀐 클립만 비교한다(전체 배열 비교는 GIL을 수 ms 잡음)
         end = C.song_end_tick(src) + 4 * 3840
         if src.loop is not None:
             end = max(end, src.loop.end_tick + 4 * 3840)
-        evs = C.concat_all([self._clip_cache[c] for c in sorted(self._clip_cache)]).concat(
-            C.metronome_events(src, self._click, end))
         e = self.engine
-        if not evs.equals(self._events_cache):
+        if changed or end != self._events_end or self._events_cache is None:
+            parts = [self._clip_cache[c] for c in sorted(self._clip_cache)]
+            parts.append(C.metronome_events(src, self._click, end))
+            evs = C.concat_all(parts, C._yield)
             e.set_events_arrays(*evs.cols())
             self._events_cache = evs
+            self._events_end = end
+        else:
+            evs = self._events_cache
         self._src = src
         self.notify(ServiceEvent("synced", params={"problems": self.problems, "tracks": len(self._loaded),
                                                    "events": len(evs), "seconds": time.perf_counter() - t0,
@@ -254,12 +274,14 @@ class AudioEngineService:
         self._loaded.clear()
         self._click = None
         self._tempo_cache = self._events_cache = self._regions_cache = None
+        self._events_end = None
         self._buffers.clear()
         self.track_index = {}
         self._clip_cache = None
         self._clip_track = {}
         self._note_clip = {}
         self._compiled_index = {}
+        self._span_cache = {}
 
     def _compile_events(self, src, ix, changes, end: int):
         """클립별 캐시로 이벤트를 만든다. 템포·트랙 배치가 바뀌었거나 바뀐 범위를 모르면 전체를 다시 만든다."""
@@ -267,6 +289,7 @@ class AudioEngineService:
         full = (changes is None or changes.timing or self._clip_cache is None or self.track_index != self._compiled_index)
         if full:
             self._clip_cache, self._clip_track, self._note_clip = {}, {}, {}
+            self._span_cache = {}  # 템포가 바뀌면 연주 표현의 tick 환산이 달라진다
             dirty = set(src.clips)
         else:
             dirty = set(changes.clips)
@@ -280,13 +303,16 @@ class AudioEngineService:
             if c is None or c.track_id not in self.track_index:
                 continue
             ti = self.track_index[c.track_id]
-            self._clip_cache[cid] = C.compile_clip_events(src, c, ti, ix, tm)
+            entry = (c, {})
+            self._span_cache[cid] = entry
+            self._clip_cache[cid] = C.compile_clip_events(src, c, ti, ix, tm, cache=entry[1])
             self._clip_track[cid] = ti
             for nid in ix.notes_by_clip.get(cid, ()):
                 self._note_clip[nid] = cid
         self._compiled_index = dict(self.track_index)
         parts = [self._clip_cache[c] for c in sorted(self._clip_cache)]
-        return C.concat_all(parts).concat(C.metronome_events(src, self._click, end))
+        parts.append(C.metronome_events(src, self._click, end))
+        return C.concat_all(parts, C._yield)
 
     def _sync(self, src, root: Path | None, reset: bool, changes=None):
         self._mark("sync")
@@ -303,6 +329,7 @@ class AudioEngineService:
         now = time.monotonic()
         problems: list[tuple[str, str, str]] = []
         desired: dict[str, C.TrackPlan] = {}
+        self._active = {tp.track_id for tp in plan.tracks if tp.has_notes}
         for tp in plan.tracks:
             if tp.spec is None:
                 if tp.has_notes:
@@ -352,6 +379,7 @@ class AudioEngineService:
         if not evs.equals(self._events_cache):
             e.set_events_arrays(*evs.cols())
             self._events_cache = evs
+        self._events_end = end
         regions = self._sync_regions(src, root, problems)
         if regions != self._regions_cache:
             e.set_audio_regions(regions)
@@ -575,8 +603,20 @@ class AudioEngineService:
         old.shutdown()
 
     # ------------------------------------------------------------------ 장치 감시·복구
+    def _idle_tracks(self) -> list[str]:
+        """음표가 없어진 지 idle_unload_s가 지난, 아직 올라가 있는 트랙."""
+        now = time.monotonic()
+        return [tid for tid in list(self._loaded) if tid not in self._active and tid not in self._live_tracks
+                and now - self._last_active.get(tid, now) >= self.idle_unload_s]
+
     def _watch_loop(self, interval: float):
+        last_idle_check = time.monotonic()
         while not self._watch_stop.wait(interval):
+            now = time.monotonic()
+            if now - last_idle_check >= min(1.0, max(0.1, self.idle_unload_s / 2)):
+                last_idle_check = now
+                if self._src is not None and self._idle_tracks() and not self._sync_queued:
+                    self.submit(self._sync, self._src, self._root, False, None)  # 유휴 악기 내리기(S2-09c)
             if not self._device_open or self._recovering:
                 continue
             try:

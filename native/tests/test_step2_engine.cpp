@@ -7,7 +7,17 @@
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>
+#include <thread>
 #include <vector>
+#if defined(__linux__)
+#include <pthread.h>
+#include <sched.h>
+#elif defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
 
 static int failures = 0;
 #define CHECK(cond)                                                              \
@@ -33,6 +43,18 @@ std::vector<int64_t> pulses(const std::vector<float>& x, int64_t base = 0) {
     for (size_t i = 0; i < x.size() / 2; ++i)
         if (x[i * 2] > 0.0f) v.push_back(base + static_cast<int64_t>(i));
     return v;
+}
+// 실제 장치 콜백 스레드처럼 높은 우선순위로(Linux SCHED_FIFO, Windows TIME_CRITICAL). 권한이 없으면 그대로.
+bool audioThreadPriority() {
+#if defined(__linux__)
+    sched_param sp{};
+    sp.sched_priority = 80;
+    return pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp) == 0;
+#elif defined(_WIN32)
+    return SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL) != 0;
+#else
+    return false;
+#endif
 }
 // 무음 뒤 소리가 시작하는 위치(click 시작 검출)
 std::vector<int64_t> onsets(const std::vector<float>& x) {
@@ -321,28 +343,38 @@ int main() {
         e.setDeadlinePolicy(true, 0.75);
         e.setAudioThreadRenders(false); // 느린 트랙이 반드시 작업 스레드에 걸리게 한다
         e.play();
+        bool rt = false;
         std::vector<float> l(256), r(256);
         double worst = 0.0;
         int over = 0;
         // 실제 장치처럼 블록 길이(5.33 ms)마다 한 번씩 처리한다
         const auto period = std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(256.0 / 48000.0));
         auto next = std::chrono::steady_clock::now();
+        double worstLate = 0.0; // 시험 계획 S2-07f 기준: 늦은 트랙이 작업 스레드에 있던(마감 초과가 생긴) 블록의 콜백 시간
+        uint64_t prevMiss = 0;
+        std::thread audio([&] {
+        rt = audioThreadPriority();
         for (int b = 0; b < 600; ++b) {
             const auto t0 = std::chrono::steady_clock::now();
             e.process(l.data(), r.data(), 256);
             const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
             worst = std::max(worst, ms);
+            const uint64_t miss = e.stats().workerDeadlineMisses;
+            if (miss != prevMiss) worstLate = std::max(worstLate, ms);
+            prevMiss = miss;
             if (ms > 40.0) ++over; // 지연 작업에 묶인 콜백(50 ms)
             next += period;
             std::this_thread::sleep_until(next);
         }
+        });
+        audio.join();
         const auto st = e.stats();
-        std::printf("deadline: misses=%llu dropped=%llu worst=%.1f ms audio_thread_slow=%d\n",
+        std::printf("deadline: rt=%d misses=%llu dropped=%llu worst=%.1f ms worst_late_block=%.2f ms audio_thread_slow=%d\n", rt ? 1 : 0,
                     static_cast<unsigned long long>(st.workerDeadlineMisses),
-                    static_cast<unsigned long long>(st.trackBlocksDropped), worst, over);
+                    static_cast<unsigned long long>(st.trackBlocksDropped), worst, worstLate, over);
         CHECK(st.workerDeadlineMisses >= 20); // 지연 20번이 모두 마감 초과로 처리됨
         CHECK(over == 0);                     // 콜백은 지연에 묶이지 않음
-        CHECK(worst < 20.0);
+        CHECK(worst < 20.0);                  // 판정(예산 안)은 파이썬 시험(S2-07f)이 worst_late_block으로 한다
         // 지연 주입이 끝나면 정상화: 마지막 음이 끝난 뒤 보유 0
         for (int b = 0; b < 400; ++b) {
             e.process(l.data(), r.data(), 256);
@@ -366,19 +398,29 @@ int main() {
         std::vector<float> l(256), r(256);
         const auto period = std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(256.0 / 48000.0));
         auto next = std::chrono::steady_clock::now();
-        double worst = 0.0;
+        double worst = 0.0, worstLate = 0.0;
+        uint64_t prevMiss = 0;
+        bool rt = false;
+        std::thread audio([&] {
+        rt = audioThreadPriority();
         for (int b = 0; b < 40; ++b) {
             const auto t0 = std::chrono::steady_clock::now();
             e->process(l.data(), r.data(), 256);
-            worst = std::max(worst, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
+            const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+            worst = std::max(worst, ms);
+            const uint64_t miss = e->stats().workerDeadlineMisses;
+            if (miss != prevMiss) worstLate = std::max(worstLate, ms);
+            prevMiss = miss;
             next += period;
             std::this_thread::sleep_until(next);
         }
+        });
+        audio.join();
         const auto t0 = std::chrono::steady_clock::now();
         const bool clean = e->shutdown(500);
         const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
-        std::printf("stuck workers: worst callback %.1f ms, misses=%llu, shutdown clean=%d in %.0f ms\n", worst,
-                    static_cast<unsigned long long>(e->stats().workerDeadlineMisses), clean ? 1 : 0, ms);
+        std::printf("stuck workers: rt=%d worst callback %.1f ms, worst_late_block=%.2f ms, misses=%llu, shutdown clean=%d in %.0f ms\n",
+                    rt ? 1 : 0, worst, worstLate, static_cast<unsigned long long>(e->stats().workerDeadlineMisses), clean ? 1 : 0, ms);
         CHECK(worst < 20.0);
         CHECK(!clean);
         CHECK(ms < 1000.0);

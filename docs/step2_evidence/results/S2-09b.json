@@ -1,0 +1,16 @@
+{
+ "id": "S2-09b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:13:26+0000"
+ },
+ "a_alone_vs_with_b": true,
+ "a_alone_vs_b_removed_mid": true,
+ "instrument": "FluidR3_GM.sf2",
+ "criterion": "공유 트랙 하나를 제거해도 남은 트랙 출력 비트 동일, 충돌 0"
+}

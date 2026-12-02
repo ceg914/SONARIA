@@ -5,6 +5,9 @@ on:
   push:
     branches: [claude/great-goodall-dmc1fl]
     paths:
+      - "native/**"
+      - "cmake/**"
+      - "CMakeLists.txt"
       - "prototypes/**"
       - "src/**"
       - "tools/**"
@@ -26,6 +29,8 @@ jobs:
       VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\vcpkg-bincache
       PYTHONUTF8: "1"
       QT_QPA_PLATFORM: offscreen
+      SONARIA_AUDIO_DEVICE: "null"
+      OMP_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -66,7 +71,7 @@ jobs:
         run: |
           $pb = python -m pybind11 --cmakedir
           $py = (Get-Command python).Source
-          cmake -S prototypes/step0 -B build/win -G Ninja -DCMAKE_BUILD_TYPE=Release `
+          cmake -S . -B build/win -G Ninja -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
             -DVCPKG_TARGET_TRIPLET=x64-windows -Dpybind11_DIR="$pb" -DPython_EXECUTABLE="$py" `
             -DSONARIA_SFIZZ_SOURCE_DIR="$env:GITHUB_WORKSPACE/ext/sfizz-1.2.3" 2>&1 | Tee-Object -FilePath configure.log
@@ -86,7 +91,8 @@ jobs:
         run: |
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
           python -m pytest -q -p no:cacheprovider tests/step0/test_t02_bindings.py tests/step0/test_t13_t14_ai.py `
-            tests/step0/test_t15_storage.py tests/step0/test_t17_t18_theme_ui.py tests/step0/test_t21_r1_compensation.py 2>&1 | Tee-Object -FilePath pytest.log
+            tests/step0/test_t15_storage.py tests/step0/test_t17_t18_theme_ui.py tests/step0/test_t21_r1_compensation.py `
+            tests/step0/test_t17_r1_theme_contrast.py tests/step0/test_t17_r2_theme_contrast.py 2>&1 | Tee-Object -FilePath pytest.log
 
       - name: 글꼴(고정 버전, 해시 확인)
         if: always()
@@ -102,6 +108,17 @@ jobs:
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
           python -m pip install -e . --no-deps
           python -m pytest -q -p no:cacheprovider tests/step1 2>&1 | Tee-Object -FilePath pytest-step1.log
+
+      - name: STEP 2 pytest(장치 없음: null 장치, 성능 측정 제외)
+        if: always()
+        shell: pwsh
+        env:
+          SONARIA_BUILD: ${{ github.workspace }}\build\win
+          SONARIA_PROBE_SECONDS: "8"
+          SONARIA_PROBE_STEP2_SECONDS: "8"
+        run: |
+          $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
+          python -m pytest -q -p no:cacheprovider tests/step2 -m "not bench" 2>&1 | Tee-Object -FilePath pytest-step2.log
 
       - name: 실행 진입점
         if: always()
@@ -128,7 +145,7 @@ jobs:
         shell: pwsh
         run: |
           $pb = python -m pybind11 --cmakedir
-          cmake -S prototypes/step0 -B build/win-liquidsfz-clang -G Ninja -DCMAKE_BUILD_TYPE=Release `
+          cmake -S . -B build/win-liquidsfz-clang -G Ninja -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl `
             -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
             -DVCPKG_TARGET_TRIPLET=x64-windows -Dpybind11_DIR="$pb" -DSONARIA_BUILD_PYTHON=OFF -DSONARIA_BUILD_TESTS=OFF `
@@ -142,7 +159,7 @@ jobs:
         shell: pwsh
         run: |
           $pb = python -m pybind11 --cmakedir
-          cmake -S prototypes/step0 -B build/win-liquidsfz -G Ninja -DCMAKE_BUILD_TYPE=Release `
+          cmake -S . -B build/win-liquidsfz -G Ninja -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
             -DVCPKG_TARGET_TRIPLET=x64-windows -Dpybind11_DIR="$pb" -DSONARIA_BUILD_PYTHON=OFF -DSONARIA_BUILD_TESTS=OFF `
             -DSONARIA_LIQUIDSFZ_SOURCE_DIR="$env:GITHUB_WORKSPACE/ext/liquidsfz" 2>&1 | Tee-Object -FilePath liquidsfz-configure.log
@@ -160,7 +177,7 @@ jobs:
         run: |
           "## SONARIA Windows MSVC" | Out-File -Append $env:GITHUB_STEP_SUMMARY
           Select-String -Path configure.log -Pattern "SONARIA: sfizz" | ForEach-Object { $_.Line } | Out-File -Append $env:GITHUB_STEP_SUMMARY
-          foreach ($f in "ctest.log","pytest.log","pytest-step1.log","entry.log","devices.log","liquidsfz-build.log","liquidsfz-clang-build.log") {
+          foreach ($f in "ctest.log","pytest.log","pytest-step1.log","pytest-step2.log","entry.log","devices.log","liquidsfz-build.log","liquidsfz-clang-build.log") {
             if (Test-Path $f) { "### $f" | Out-File -Append $env:GITHUB_STEP_SUMMARY; '```' | Out-File -Append $env:GITHUB_STEP_SUMMARY; Get-Content $f -Tail 40 | Out-File -Append $env:GITHUB_STEP_SUMMARY; '```' | Out-File -Append $env:GITHUB_STEP_SUMMARY }
           }
 
@@ -174,4 +191,5 @@ jobs:
             vcpkg-list.txt
             artifacts/step0/results/*.json
             artifacts/step1/results/*.json
+            artifacts/step2/results/*.json
             build/win/compile_commands.json

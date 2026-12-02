@@ -1,0 +1,46 @@
+{
+ "id": "S2-09g",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:13:47+0000"
+ },
+ "gc_enabled_after_each_open": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "gc_enabled_after_failed_open": true,
+ "failed_open_error_dialog": true,
+ "dialogs": [
+  "warning"
+ ],
+ "rss_after_each_close_mb": [
+  1032.1,
+  614.8,
+  614.8,
+  615.5,
+  615.6,
+  615.6,
+  614.9,
+  615.6,
+  615.6,
+  615.6
+ ],
+ "rss_growth_mb": -416.5,
+ "seconds_switch_5ms": 0.83,
+ "seconds_switch_1ms": 0.801,
+ "throughput_ratio_1ms_vs_5ms": 1.036,
+ "criterion": "열기 성공·실패 뒤 gc 켜짐, 100,000음표 열기·닫기 10회 RSS 증가 ≤ 50 MB, 전환 간격 1 ms 처리량 ≥ 5 ms의 90%"
+}

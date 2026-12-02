@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""CI 로그용: artifacts/step0·step1/results에서 FAIL인 결과 파일 내용을 출력한다(앞부분 4,000자)."""
+"""CI 로그용: artifacts/step0·step1·step2/results에서 FAIL인 결과 파일 내용을 출력한다(앞부분 4,000자)."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 n = 0
-for d in ("step0", "step1"):
+for d in ("step0", "step1", "step2"):
     for p in sorted((ROOT / "artifacts" / d / "results").glob("*.json")):
         try:
             data = json.loads(p.read_text(encoding="utf-8"))
@@ -32,3 +32,11 @@ for p in sorted((ROOT / "artifacts" / "step1" / "results").glob("*.json")):
         line += " " + json.dumps({k: (v.get("p95_ms"), v.get("max_ms"), v.get("samples")) if isinstance(v, dict) else v
                                   for k, v in data["measurements"].items()}, ensure_ascii=False)
     print(line)
+
+print("===== STEP 2 상태")
+for p in sorted((ROOT / "artifacts" / "step2" / "results").glob("*.json")):
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        continue
+    print(f"{data.get('id')} {data.get('status')}")

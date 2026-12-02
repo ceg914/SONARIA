@@ -1,0 +1,290 @@
+# STEP 2 구현 보고서(네이티브 오디오 엔진)
+
+- 작성일: 2026-12-02
+- 범위: "SONARIA STEP 2: Native Audio Engine" 지시서의 항목. **STEP 3은 시작하지 않았다.**
+- 결론: 지시서 2~8장의 구현 범위를 만들었다. 실행 전에 커밋한 시험 기준(`docs/STEP_2_TEST_PLAN.md`, 커밋 `87c2bc7`)으로 로컬 Linux에서 시험 71개(CI 항목 S2-03 제외)를 돌렸다. PASS 64, 측정 4, **FAIL 2**(S2-09a 같은 음원 트랙의 메모리, S2-05i 10분 재생 뒤 남은 보이스), **BLOCKED 1**(S2-05h Windows 실기기)이다. STEP 0·1 회귀에서 새로 생긴 FAIL은 없다. Windows 실기기 결과는 없다. 청취 품질은 사용자가 듣기 전이라 판정하지 않았다.
+
+## 1. 실행 환경
+
+| 환경 | 내용 | 한 일 |
+|---|---|---|
+| Linux 컨테이너 | Ubuntu 24.04, Xeon 2.1 GHz vCPU 4개, Python 3.13.18, PySide6 6.12.0, GCC 13.3, FluidSynth(apt), sfizz 1.2.3(고정 커밋), liquidsfz, PortAudio(ALSA·OSS, 출력 장치 없음) | 구현, 전체 시험, 청취 WAV, 화면 캡처(offscreen) |
+| Linux CI | GitHub Actions ubuntu-24.04 | 〔CI〕 |
+| Windows CI | GitHub Actions windows-2022, MSVC | 〔CI〕 |
+| Windows 실기기 | — | 실행하지 않음. 사용자 PC용 도구만 만듦(`tools/windows/step2_device_test.py`) |
+
+실제 음원: FluidR3_GM.sf2(148 MB), MuseScore_General_Lite.sf3(40 MB), VSCO 2 CE 하프·플루트(SFZ). 이 컨테이너에는 소리를 내는 장치가 없어 실시간 시험은 모두 가상(null) 장치(벽시계로 콜백을 부르는 스레드)로 했다.
+
+## 2. 구현 내용
+
+### 2.1 네이티브 엔진 정식 통합
+
+| 항목 | 구현 | 문서 |
+|---|---|---|
+| 위치 | PoC(`prototypes/step0/native`)를 최상위 `native/`로, 빌드 진입점은 루트 `CMakeLists.txt` | AD-27 |
+| 모듈 | 같은 바인딩 소스로 `sonaria_native`(앱)·`sonaria_poc`(STEP 0/0.5 회귀), `build_info()` 소스 해시 | `AUDIO_ENGINE.md` 1장 |
+| 스레드 | GUI / 서비스 제어("sonaria-audio") / 오디오 / 작업 스레드 / 장치 감시 | `AUDIO_ENGINE.md` 2장, AD-31 |
+| 명령 큐 | 제어 잠금과 분리. 10만 음표 컴파일 중에도 명령 p99 0.023 ms 이하 | AD-29 |
+| 이벤트 전달 | numpy 열 배열(GIL을 놓고 읽음), 클립·음표 단위 캐시 | AD-32 |
+
+### 2.2 오디오 장치
+
+- PortAudio, Windows 기본은 WASAPI → DirectSound → MME 순서(WDM-KS 제외)다.
+- 허용 값은 44.1/48/96 kHz, 버퍼 64~2048, 기본 48 kHz/256이다. 범위 밖 값이나 장치가 지원하지 않는 값은 가까운 값과 함께 한국어로 거부하고, 열려 있던 장치는 그대로 둔다.
+- 장치 감시(0.1초)로 멈춤(500 ms 콜백 없음)·오류(스트림이 스스로 끝남)를 찾는다. 같은 설정 → 기본 장치 → 가상 장치 순서로 다시 열고 위치를 잇는다.
+- 설정은 (호스트 API 이름, 장치 이름)으로 저장·복원한다. 장치가 없으면 기본 장치로 열고 알린다.
+
+자세한 내용은 `docs/AUDIO_DEVICE_SYSTEM.md`.
+
+### 2.3 트랜스포트·스케줄러
+
+재생·일시정지·정지·탐색·반복·메트로놈·카운트인(1·2마디)·템포·박자 변화·재생 헤드·미리 듣기·가상 건반(마우스·컴퓨터 키보드)·재생 중 편집·패닉·ILC(t10 기본). 울린 note on마다 짝 note off를 예약해, 재생 중 편집해도 남은 음과 중복 음이 생기지 않게 했다(AD-28). 자세한 규칙은 `docs/TRANSPORT_SCHEDULER.md`.
+
+### 2.4 멀티트랙·믹서
+
+- 트랙마다 볼륨·팬·뮤트·솔로를 두고, 트랙·마스터 피크 미터를 단다.
+- 오디오 클립 기반: 자산 원본을 디코드해 곡 위치에 맞춰 섞고, 반복 경계에서도 샘플 단위로 맞춘다. 클립을 만드는 편집 UI는 STEP 4다.
+- 작업 스레드 마감 정책(AD-30): 늦은 트랙만 빠지고 콜백은 기다리지 않는다. 오프라인 렌더는 결정적이다.
+- 실시간 경로는 동적 할당 0이다. 계측기 두 종류로 확인했다(S2-08a·b).
+
+고급 믹싱(이펙트·버스·자동화·마스터링)은 "개발 예정(STEP 8)"으로 표시했다.
+
+### 2.5 메모리
+
+같은 음원 공유 분석, 비활성 트랙 내리기(유휴 30초), 편집 이력 메모리, GC·GIL 전역 설정의 부작용을 쟀다. 시험 중 찾은 메모리 문제 두 건(닫은 프로젝트 결과 참조, 빈 dict의 큰 테이블)을 고쳤다. `docs/MEMORY_ANALYSIS.md`.
+
+### 2.6 렌더
+
+- 형식: WAV 16/24/32f, FLAC 16/24, MP3·OGG(FFmpeg).
+- 범위·꼬리: 전체·선택·반복 구간 범위, 트랙별 stem, 꼬리(-90 dBFS 아래 0.5초, 최대 10초).
+- 진행·검사: 진행률·취소, 클리핑·NaN/Inf 검사.
+- 안전한 쓰기: 임시 파일 + fsync + `os.replace`. 실패·취소에는 최종 파일을 만들지 않고 같은 이름의 기존 파일도 건드리지 않는다.
+- 표준 품질은 실시간 출력과 비트 동일하다.
+
+`docs/RENDERING_SYSTEM.md`.
+
+### 2.7 UI
+
+- 트랜스포트: 처음으로·재생/일시정지·정지·반복·메트로놈·카운트인, 위치(마디:박:tick·시간).
+- 화면 요소: 타임라인·피아노 롤 재생 헤드, 눈금자 클릭 탐색.
+- 패널·대화 상자: 믹서 패널, 가상 건반 패널, 오디오 환경 설정 대화 상자(장치·샘플레이트·버퍼, 실제 값, 지원 형식 표), 오디오 내보내기 대화 상자(진행률·취소·결과).
+- 상태 표시줄: 장치·실제 샘플레이트·버퍼, 부하·끊김·마감 초과·빠진 트랙 블록.
+
+새 문자열은 모두 `resources/strings/ko/app.json`에 있다(키 503개).
+
+## 3. 시험 결과
+
+기준: `docs/STEP_2_TEST_PLAN.md`(실행 전 커밋). 결과 원본: `docs/step2_evidence/results/`(목록 `results_index.md`). 첫 실행 FAIL과 중간 실행 기록: `docs/step2_evidence/first_runs/`.
+
+### 3.1 로컬 Linux(최종 회귀 실행)
+
+최종 회귀(2026-12-02 00:00~00:14 UTC): CTest 5/5, STEP 0 pytest 24개, STEP 1 pytest 39개(성능 포함), STEP 2 pytest 57개(성능 측정 6개 제외) 중 56개 통과·1개 실패(S2-09a). 성능 측정(S2-07g·h·i, S2-09e, S2-10k, S2-11h)과 10분 재생(S2-05i·S2-09h)은 다른 시험과 겹치지 않게 따로 돌렸다. 각 결과 파일에 기록 시각이 있다.
+
+| 묶음 | PASS | 그 밖 |
+|---|---|---|
+| S2-01·02 회귀 | 2 | |
+| S2-04 엔진 통합 | a~g 7 | |
+| S2-05 장치 | a~g 7 | **h BLOCKED**, **i FAIL** |
+| S2-06 트랜스포트·스케줄러 | a~m 13 | |
+| S2-07 멀티트랙·마감 정책·성능 | a~h 8 | i 측정 |
+| S2-08 실시간 경로 할당 | a·b 2 | |
+| S2-09 메모리 | b·c·d·g·h·i 6 | **a FAIL**, e·f 측정 |
+| S2-10 렌더 | a~j 10 | k 측정 |
+| S2-11 UI | a~i 9 | |
+| 합계 | 64 | FAIL 2, BLOCKED 1, 측정 4 |
+
+주요 수치:
+
+| 시험 | 결과 |
+|---|---|
+| S2-04a | 두 모듈 소스 해시 같음 |
+| S2-04b | 엔진 100회 생성·해제 뒤 스레드 수 1 → 1, RSS +23.2 MB |
+| S2-04f | 10만 음표 컴파일 중 명령 p99: 재생 0.023, 정지 0.002, 실시간 음표 0.006 ms |
+| S2-05b | 22,050 Hz·88,200 Hz·버퍼 100·4,096·장치 미지원 96 kHz 모두 거부, 가까운 값 제시 |
+| S2-05e | 멈춤 3회 0.52~0.56초, 오류 3회 0.05초 안에 복구, 위치 차 0, 재생 계속 |
+| S2-05f | 버퍼 512로 바꿈: 위치 차 0.011초, 샘플레이트 44.1 kHz로 바꿈: 재생 유지 |
+| S2-06a | 일시정지 뒤 이어서 재생한 출력 = 끊지 않은 출력(차 0샘플) |
+| S2-06b | 탐색 50회 testpulse 오차 0, FluidSynth 1~52샘플(허용 63) |
+| S2-06c | 반복 20회, 위치 ±0, 경계 해제 20회, 끝 보유 0 |
+| S2-06e | 카운트인 1·2마디, 첫 음 = 96,000·192,000샘플(±0) |
+| S2-06g | 재생 헤드와 엔진 위치 차 최대 37.8 ms(기준 50 ms) |
+| S2-06j | 재생 중 같은 타임라인 교체(보정 끔·켬) note on 24 = 기대 24, 무작위 편집 200회 뒤 남은 음 0, 대기열 넘침 0 |
+| S2-06k | 패닉 뒤 testpulse 다음 블록 보유 0, FluidSynth·sfizz 100 ms 안 보이스 0 |
+| S2-07e | 32트랙(실제 음원) 스레드 1·2·4 출력 비트 동일 |
+| S2-07f | 느린 트랙 주입 50 ms × 20: 늦은 블록 콜백 최대 4.29 ms(예산 5.33). 작업 스레드가 3초 멈춰도 종료 호출은 0.5초에 반환(엔진은 일부러 해제하지 않고 남김) |
+| S2-08a·b | 오디오·작업 스레드 할당 0(glibc 가로채기, operator new 교체 각각) |
+| S2-09g | 10만 음표 열기·닫기 10회 RSS +1.6 MB(첫 실행 +64.6 MB FAIL) |
+| S2-09h | 10분 재생 1분 이후 RSS +3.8 MB, 파이썬 객체 수 변화 없음 |
+| S2-10a | 표준 렌더 = 실시간 출력(testpulse·FluidSynth·sfizz 모두 비트 동일) |
+| S2-10g | 무작위 시점 취소 10회 모두 0.03초 안에 반환, 남은 파일 0 |
+| S2-11h | 실제 음원 32트랙 재생 중 편집 p95 23.1·렌더 15.3·열기 14.9 ms(최종 실행, 기준 30 ms) |
+
+### 3.2 FAIL·BLOCKED
+
+| 시험 | 결과 | 내용 |
+|---|---|---|
+| S2-09a 같은 음원 여러 트랙 메모리 | **FAIL** | FluidSynth 트랙을 더할 때마다 12~13 MB 증가. FluidR3(148 MB)는 기준(10% = 14.8 MB) 안이지만 MuseScore SF3(파일 40 MB → 기준 4 MB)는 12.23 MB로 넘음. 보충 측정(판정 아님): 0.09 MB 사인 SF2도 트랙당 3.11 MB라 샘플은 공유되고, 증가분은 신스 인스턴스와 프리셋 구조 비용으로 본다(`MEMORY_ANALYSIS.md` 2장, TD-25) |
+| S2-05i 10분 연속 재생 | **FAIL** | 늦은 콜백 26/112,493(0.023%, 기준 0.2%), RSS 증가 3.8 MB(기준 10 MB), 멈춘 뒤 보유 음 0은 기준 안. 도구가 실행 전에 정한 "멈추고 4초 뒤 활성 보이스 0"에서 29가 남아 FAIL. 보충 측정(별도 40초 실행, 판정 아님): 4초 뒤 남은 보이스 26개는 모두 VSCO 하프였고 15초 안에 0이 됨(`S2-05i_analysis.json`). 재시험 규칙 제안은 7장 |
+| S2-05h Windows 실기기 | BLOCKED | 이 환경에 Windows 오디오 장치가 없다. 사용자 PC 도구를 만들었다(9장) |
+
+S2-05i는 시험 뒤 도구의 판정 규칙을 "보유 음 0, 30초 안에 보이스 0"으로 바꿔 다시 돌리려 했다. 실패 결과를 보고 기준을 바꾸는 일이라 하지 않았고, 규칙 변경은 사용자 승인 항목으로 남긴다(TD-28).
+
+### 3.3 기존 단계 회귀(S2-01·S2-02)
+
+| 시험 | 결과 | 내용 |
+|---|---|---|
+| S2-01 | PASS | STEP 0·0.5 결과 18개: 16 PASS, T08_timing FAIL, T16 BLOCKED로 기준 기록과 같음. STEP 1 결과 49개 모두 PASS. 새로 생긴 FAIL 0, 오래된 결과 0 |
+| S2-02 | PASS(로컬) | T17-R2: 테마 3종 × 토큰 4개 픽셀이 토큰 색과 완전 일치. T17-R1 시험과 기록은 그대로 둠. CI 결과는 3.4절 |
+| S1-08(STEP 1 응답성) | PASS | 저장 p95 13.6 ms·최대 19.6 ms, 열기 p95 17.3 ms·최대 36.7 ms |
+| S2-09i(= S1-07) | PASS | 10만 음표 생성 0.89초, 저장 0.25초, 열기 0.55초, 전체 이동 0.72초, RSS 증가 433.7 MB |
+
+### 3.4 CI(GitHub Actions)
+
+〔CI〕
+
+### 3.5 측정 항목 요약
+
+| 시험 | 결과 |
+|---|---|
+| S2-07g 트랙 수(30초, 블록 256) | 스레드 4: 8·16·32·64트랙 늦은 콜백 0.02·0.04·0.11·0.14%. 스레드 1: 64트랙 23% |
+| S2-07h 동시 발음 | 512음(보이스 1,000) 블록 처리 중앙값 1.57 ms(예산 5.33 ms) |
+| S2-07i 버퍼 크기(16트랙, 스레드 4) | 64~2048 모두 늦은 콜백 0.15% 이하 |
+| S2-09e 64트랙 최대 RSS | 1,087.5 MB(STEP 0.5 1,489 MB) |
+| S2-09f 편집 이력 | 음표 1개 편집 약 2.9 KB, 10만 음표 전체 이동 97 MB |
+| S2-10k 렌더 속도(16트랙, 34초 곡) | 표준 4스레드 2.52초(0.074배), 고품질 4스레드 9.47초(0.279배) |
+
+자세한 표는 `docs/BENCHMARK_REPORT.md` 10장.
+
+## 4. 확정 결정 반영(지시서 1장)
+
+| 결정 | 반영 |
+|---|---|
+| sfizz 1.2.3(고정 커밋) Windows 기본 SFZ 유지 | `cmake/SonariaSfizzPin.cmake`(루트), S2-10a·b sfizz 경로 |
+| liquidsfz Windows 이식 안 함 | Windows는 sfizz만. TD-22 |
+| FluidSynth 63샘플 허용, 내부 스케줄러·SFZ ±1샘플 | S2-06b(FluidSynth 오차 1~52샘플, testpulse 0), S2-06c·d·e(±0) |
+| ILC 기본 t10 | 서비스가 측정 표를 찾아 적용, S2-06l(T21-R1 유지) |
+| 테마 3종 | 새 패널·대화 상자도 같은 토큰. 재생 화면 3종(S2-11i) |
+| T17-R2 승인(글자 없는 위치, 기준 그대로), T17-R1 실패 기록 보존 | `tests/step0/test_t17_r2_theme_contrast.py`. 결과는 3.3절 |
+| 한국어 UI만 | 새 문자열 모두 리소스, UI 코드 한글 리터럴 0(S1-10b 회귀) |
+
+## 5. 시험 중 찾은 결함
+
+### 5.1 프로그램 결함(고침)
+
+| 결함 | 찾은 곳 | 원인과 조치 |
+|---|---|---|
+| STEP 1 응답성 시험 S1-08 재실패(저장 p95 44~52 ms) | STEP 1 회귀 | 바인딩이 파이썬 이벤트를 하나씩 읽으며 GIL 점유, 편집마다 전체 재컴파일, 백그라운드 파이썬이 GUI의 Qt 호출을 굶김 → numpy 열 배열, 클립 캐시, 양보(AD-32). 5회 연속 PASS로 복귀 |
+| 클립 필드 추가로 저장 바이트가 STEP 1과 달라짐 | STEP 1 회귀 | 기본값 필드는 쓰지 않음. 음표 클립만 있으면 STEP 1과 바이트 동일 |
+| 슬라이더 초점 표시 없음, UI 로그 한글 리터럴, 뮤트·솔로가 toggled에 반응 | S1-09d, S1-10b, S1-14 | QSS 초점 규칙, 문자열 키, clicked로 |
+| FluidSynth OpenMP 스레드 3개가 남음 | S2-04b 첫 실행 FAIL(스레드 1 → 7) | `OMP_NUM_THREADS=1`을 모듈 로드 전에(AD-34) |
+| 10만 음표 프로젝트를 열고 닫을 때마다 약 3.85 MB 남음 | S2-09g 첫 실행 FAIL(10회 +64.6 MB) | 작업 핸들이 결과(문서)를 계속 참조, `pop`한 dict의 테이블이 남음 → 결과 참조 해제·작업 기록 50개 제한·`clear()`·`malloc_trim`(AD-35). 다시 실행 +1.6 MB |
+| 상태 표시줄 툴팁은 호스트 API를 `none`, 설정 대화 상자는 `-`로 표시 | S2-05c 첫 실행 FAIL | 같은 함수(`devices.host_label`)로 표시 |
+| 재생 중 GUI 응답성 | S2-11h 첫 실행 FAIL(렌더 중 p95 30.7 ms, 최대 116.8 ms) | 엔진 해제를 GIL 밖으로, 그리기 영역 밖 Qt 호출 생략, 배열 잇기 양보, 음표별 캐시, 무관한 편집에 피아노 롤 다시 그리지 않음(AD-32). 중간 실행 FAIL 2회 포함 기록 보존, 최종 3회 PASS |
+| 도크 탭 줄이 가상 건반 안내 문구 위에 겹쳐 보임 | S2-11i 화면 검토 | Qt가 남긴 탭 줄을 숨김(TD-29) |
+| `tools/build_step0_linux.sh`가 옮기기 전 경로를 가리킴 | 문서 작성 중 | 루트 CMake와 `build/native`로 |
+
+### 5.2 시험 코드 결함(고침, 기준은 그대로)
+
+| 결함 | 내용 |
+|---|---|
+| S2-08b 계측기의 전역 카운터 경쟁 | 첫 실행 FAIL 기록 보존. 스레드별 카운터로, 계측기가 장치 시작을 기다리도록(`attachDevice`)·실제 블록 길이마다 처리하도록 고침 |
+| S2-07f 측정 대상 | 계획의 기준(마감 초과가 생긴 블록의 콜백 시간) 대신 전체 블록 최대를 보던 것을 고치고, 오디오 스레드를 실시간 우선순위로 돌림. **이전에 한 번 FAIL이 났던 실행의 JSON은 다시 실행하며 덮어써 남아 있지 않다.** 고친 뒤에도 10회 중 1회는 예산을 넘었다(TD-20) |
+| S2-09g, S2-11h가 모달 대화 상자에서 멈춤 | 오프스크린에서 "없는 프로젝트" 오류·"저장하지 않은 변경" 확인 대화 상자가 이벤트 루프를 막음(결과 기록 전). 대화 상자를 기록만 하도록, S2-11h는 다시 열기 전에 저장 표시 |
+| 그 밖 | 도우미 이름이 pytest 시험으로 수집됨, S2-06d 끝부분 클릭, S2-06l이 T21 결과를 읽는 경로, 명령 인자 이름, S2-04d가 보호 음표가 있는 클립을 지우려 함, S2-11f 순서 |
+| 계획에 있던 시험 누락 | S2-04e(GUI 스레드 분리)·S2-05c(실제 설정 표시)를 만들지 않은 채 돌리다 결과 대조 중 찾아 작성·실행 |
+
+### 5.3 고치지 않은 것
+
+- S2-09a FAIL: FluidSynth 인스턴스 비용을 줄이려면 트랙과 신스의 대응을 바꿔야 한다(TD-25).
+- S2-05i FAIL: 판정 규칙 변경에 승인이 필요하다(TD-28).
+- 보이는 클립 안 음표를 고칠 때 피아노 롤 전체 다시 그리기(약 5 ms, TD-30).
+
+## 6. 청취 자료
+
+자체 작곡 선율(D 도리안, 96 BPM)을 제품 렌더 경로로 만들었다(`tools/make_step2_listening.py`). WAV는 커밋하지 않았다(`artifacts/step2/listening/`, 약 96 MB).
+
+| ID | 내용 | 음원 | 길이 | 피크 | 자동 검사 |
+|---|---|---|---|---|---|
+| L-01 | 피아노 독주 | FluidR3 #0 | 20.7초 | -23.5 dBFS | PASS |
+| L-02 | 하프 독주 | VSCO 하프(sfizz) | 23.4초 | -27.7 dBFS | PASS |
+| L-03 | 플루트 독주 | VSCO 플루트(sfizz) | 21.0초 | -31.5 dBFS | PASS |
+| L-04 | 오르골 독주 | FluidR3 #10 | 20.5초 | -24.4 dBFS | PASS |
+| L-05 | 합주 + stem 5개 | 피아노·현악·오르골·하프·플루트 | 23.0초 | -27.1 dBFS | PASS(stem 합 차 4.8e-7) |
+| L-06 | 반복 구간(5~6마디) 3회 | — | 18.0초 | -23.8 dBFS | PASS(회차 시작 상관 0.997) |
+| L-07 | ILC 끄기/켜기 | VSCO 플루트 | 21.0초 ×2 | -31.5 dBFS | PASS(아래 설명) |
+| L-08 | sfizz 표준/고품질 | VSCO 하프 | 23.4초 ×2 | -27.7 dBFS | PASS(차 RMS -104.6, 최대 -77.0 dBFS) |
+
+- 자동 검사는 렌더 성공·유한값·클리핑 0·소리 나는 길이를 본다. **음질은 판정하지 않았다**(`status: 미판정(청취 전)`).
+- 음압 정규화가 없어(STEP 8) 피크가 -23~-32 dBFS로 작다. 들을 때 볼륨을 올려야 한다.
+- L-07의 음별 t10 측정은 레가토 선율에서 앞 음 소리가 남아 대부분 창 시작값(-30 ms)에 걸렸다. 보정 효과를 보여 주지 못하는 측정이다. 앞 음이 없는 첫 음만 끄기 46.2 ms → 켜기 0.0 ms였다.
+
+## 7. 사용자 결정이 필요한 항목
+
+1. **S2-05i-R2 승인 여부**: 남은 음을 "보유 음 0이고 30초 안에 활성 보이스 0"으로 다시 재는 재시험(4초 시점 값도 기록). S2-05i 첫 기록과 규칙은 그대로 둔다(TD-28).
+2. **S2-09a 대응 방향**: 같은 사운드폰트 트랙을 신스 하나로 묶을지(메모리 감소, 트랙별 신스 상태 분리와 리버브 공유 문제), 측정 기록만 두고 갈지(TD-25).
+3. **장치 분리 때 동작**: 지금은 기본 장치로 이어서 재생한다(시험 계획대로). "분리 시 일시정지" 선택을 둘지(TD-23).
+4. **청취 판정**: L-01~L-08을 듣고 의견을 주면 정식 청취 양식이 생길 때까지 의견으로만 기록한다(STEP 1 규칙).
+
+## 8. 미검증 항목
+
+- Windows 실기기 전체(S2-05h): WASAPI 출력, 실제 장치 분리·복구, 10분 끊김, MMCSS 효과, WASAPI 자동 샘플레이트 변환, 실제 장치의 보고 지연 표시(S2-05c는 가상 장치로만 확인).
+- Windows에서 FluidSynth OpenMP 여부(TD-21), 닫은 프로젝트 메모리 반환(TD-27).
+- 실제 장치에서 들리는 끊김. 이 문서의 늦은 콜백 수는 가상 장치 기준이다.
+- 청취 품질(6장).
+- 10분보다 긴 재생, 수십만 음표 규모.
+- S2-10k(렌더 속도)·S2-07g/h/i·S2-09e는 마지막 코드 변경(음표별 캐시·그리기 최적화·엔진 해제) 전에 쟀다. 바뀐 코드는 실시간 처리 경로가 아니지만 다시 재지는 않았다.
+
+## 9. 재현 절차
+
+Linux:
+
+```bash
+cmake -S . -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release -DSONARIA_SFIZZ_SOURCE_DIR=<sfizz-1.2.3> -DSONARIA_LIQUIDSFZ_SOURCE_DIR=<liquidsfz> -Dpybind11_DIR=$(python -m pybind11 --cmakedir)
+```
+
+```bash
+cmake --build build/native --parallel && ctest --test-dir build/native --output-on-failure
+```
+
+```bash
+QT_QPA_PLATFORM=offscreen SONARIA_AUDIO_DEVICE=null OMP_NUM_THREADS=1 python -m pytest -q tests/step2
+```
+
+```bash
+python tools/run_long_playback.py --minutes 10
+```
+
+```bash
+python tools/make_step2_listening.py
+```
+
+```bash
+QT_QPA_PLATFORM=offscreen python tools/collect_step2_screens.py docs/step2_evidence/ui
+```
+
+Windows 실기기(사용자 PC):
+
+```bash
+powershell -ExecutionPolicy Bypass -File tools\windows\verify_windows.ps1
+```
+
+```bash
+python tools/windows/step2_device_test.py --minutes 10
+```
+
+두 번째 도구는 장치 목록·지원 형식, 실제 음원 8트랙 WASAPI 10분 재생, 멈춘 뒤 남은 음, 재생 중 장치 분리·복구(안내에 따라 직접 뽑고 꽂음), 할당 계측을 하고 `artifacts/step2/windows_device/result.json`을 남긴다. 이 파일이 생기면 S2-05h가 그 판정을 기록한다.
+
+## 10. 산출물
+
+| 종류 | 위치 |
+|---|---|
+| 보고서·계획 | `docs/STEP_2_REPORT.md`, `docs/STEP_2_TEST_PLAN.md` |
+| 설계 문서 | `docs/AUDIO_ENGINE.md`, `TRANSPORT_SCHEDULER.md`, `AUDIO_DEVICE_SYSTEM.md`, `RENDERING_SYSTEM.md`, `MEMORY_ANALYSIS.md` |
+| 갱신 | `docs/BENCHMARK_REPORT.md` 10장, `TECHNICAL_DEBT.md`(TD-20~30, 기존 항목 상태), `ARCHITECTURE_DECISIONS.md`(AD-27~35), `MASTER_SPEC.md` 17장, `PROJECT_SCHEMA.md`(Clip 오디오 필드), `README.md`, `prototypes/step0/README.md` |
+| 시험 | `tests/step2/`(S2-04~S2-11), `tests/step0/test_t17_r2_theme_contrast.py`, `native/tests/test_step2_engine.cpp`, 할당 계측기 2종 |
+| 도구 | `tools/make_test_instruments.py`, `make_step2_listening.py`, `run_long_playback.py`, `collect_step2_screens.py`, `collect_step2_evidence.py`, `measure_instrument_memory.py`, `tools/windows/step2_device_test.py` |
+| 증거 | `docs/step2_evidence/`(results, first_runs, ui, listening_index.json, ci_runs.md) |
+
+## 11. 다음 단계
+
+STEP 3(악기 라이브러리)은 지시가 있을 때 시작한다. 그 전에 7장 결정과 Windows 실기기 시험(9장)이 있으면 STEP 2 판정을 보완할 수 있다.

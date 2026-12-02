@@ -1,0 +1,44 @@
+{
+ "id": "S2-05b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:11:46+0000"
+ },
+ "cases": {
+  "22050/256": {
+   "rejected": true,
+   "suggestion": 44100,
+   "message": "지원하지 않는 샘플레이트입니다: 22050 Hz. 허용: 44100, 48000, 96000. 가까운 값: 44100 Hz"
+  },
+  "48000/100": {
+   "rejected": true,
+   "suggestion": 128,
+   "message": "지원하지 않는 버퍼 크기입니다: 100. 허용: 64, 128, 256, 512, 1024, 2048. 가까운 값: 128"
+  },
+  "48000/4096": {
+   "rejected": true,
+   "suggestion": 2048,
+   "message": "지원하지 않는 버퍼 크기입니다: 4096. 허용: 64, 128, 256, 512, 1024, 2048. 가까운 값: 2048"
+  },
+  "88200/256": {
+   "rejected": true,
+   "suggestion": 96000,
+   "message": "지원하지 않는 샘플레이트입니다: 88200 Hz. 허용: 44100, 48000, 96000. 가까운 값: 96000 Hz"
+  },
+  "device_format": {
+   "rejected": true,
+   "suggestion": 48000,
+   "message": "장치가 96000 Hz를 지원하지 않습니다(Invalid sample rate). 지원: 44100, 48000. 가까운 값: 48000 Hz"
+  },
+  "service_reject": {
+   "rejected": true,
+   "device_kept": true
+  }
+ },
+ "criterion": "범위 밖·장치 미지원 값은 한국어 오류와 대안으로 거부, 거부 뒤 기존 장치 유지"
+}

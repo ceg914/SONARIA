@@ -1,0 +1,17 @@
+{
+ "id": "S2-06f",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:04+0000"
+ },
+ "positions_match": true,
+ "note_ons_sent": 32,
+ "expected_note_ons": 32,
+ "held_after": 0,
+ "criterion": "변경 뒤 음 위치가 새 맵 기준, 남은 음 0, 중복 음 0"
+}

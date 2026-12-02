@@ -76,9 +76,13 @@ class TimelineCanvas(QWidget):
     def _x(self, tick: int) -> int:
         return HEADER_W + int(tick * PX_PER_TICK)
 
-    def paintEvent(self, _ev):
+    def paintEvent(self, ev):
+        # 재생 헤드는 5픽셀 띠만 다시 그리게 요청한다(set_playhead). 그리기 영역(ev.rect()) 밖의 마디선·트랙·클립은
+        # Qt 호출을 하지 않는다. 화면 결과는 같고(어차피 잘려 나감), 재생 중 GUI 스레드 부담이 준다(STEP 2 S2-11h).
         p = QPainter(self)
         pal = self.palette_
+        vis = ev.rect()
+        vx0, vx1, vy0, vy1 = vis.left(), vis.right(), vis.top(), vis.bottom()
         p.fillRect(self.rect(), pal.panel)
         if self.doc is None:
             return
@@ -91,19 +95,27 @@ class TimelineCanvas(QWidget):
         small.setPixelSize(11)
         p.setFont(small)
         bar, tick = 1, 0
+        grid = QPen(pal.border, 1)
         while tick <= total:
             x = self._x(tick)
-            p.setPen(QPen(pal.border, 1))
-            p.drawLine(x, RULER_H, x, self.height())
-            p.setPen(pal.text)
-            if bar % 2 == 1:
-                p.drawText(x + 3, RULER_H - 6, str(bar))
+            if x > vx1:
+                break
+            if x + 48 >= vx0:  # 마디 번호 글자는 선 오른쪽으로 이어진다
+                p.setPen(grid)
+                p.drawLine(x, RULER_H, x, self.height())
+                p.setPen(pal.text)
+                if bar % 2 == 1:
+                    p.drawText(x + 3, RULER_H - 6, str(bar))
             bar += 1
             tick = meter.bar_start_tick(bar)
         # 트랙
         for row, tid in enumerate(self.doc.track_order):
             t = self.doc.tracks[tid]
             y = RULER_H + row * ROW_H
+            if y > vy1:
+                break
+            if y + ROW_H < vy0:
+                continue
             head = QRect(0, y, HEADER_W - 2, ROW_H - 1)
             sel = tid == self.sel_track
             p.fillRect(head, pal.selection_bg if sel else pal.background)
@@ -118,7 +130,11 @@ class TimelineCanvas(QWidget):
             p.setPen(QPen(pal.border, 1))
             p.drawLine(HEADER_W, y + ROW_H - 1, self.width(), y + ROW_H - 1)
             for c in self.doc.clips_in_track(tid):
-                r = QRect(self._x(c.start_tick), y + 3, max(4, int(c.length_tick * PX_PER_TICK)), ROW_H - 7)
+                cx = self._x(c.start_tick)
+                cw = max(4, int(c.length_tick * PX_PER_TICK))
+                if cx > vx1 or cx + cw < vx0:
+                    continue
+                r = QRect(cx, y + 3, cw, ROW_H - 7)
                 fill = QColor(color)
                 fill.setAlpha(110 if c.id != self.sel_clip else 170)
                 p.fillRect(r, fill)

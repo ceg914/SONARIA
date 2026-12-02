@@ -1,0 +1,27 @@
+{
+ "id": "S2-06b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:14:04+0000"
+ },
+ "testpulse_cases": 50,
+ "testpulse_failures": [],
+ "fluidsynth_onset_error_samples": [
+  28,
+  1,
+  33,
+  15,
+  41,
+  44,
+  10,
+  52,
+  3,
+  15
+ ],
+ "criterion": "탐색 뒤 첫 음 위치 = tick_to_sample 기준(testpulse ±0, FluidSynth 0~63)"
+}

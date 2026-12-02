@@ -1,0 +1,63 @@
+{
+ "id": "S2-04d",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:08+0000"
+ },
+ "results": {
+  "add_notes": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  },
+  "delete_notes": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  },
+  "move_notes": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  },
+  "resize_notes": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  },
+  "add_clip": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  },
+  "delete_clip": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  },
+  "delete_track": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  },
+  "set_timing_tempo": {
+   "apply": true,
+   "undo": true,
+   "redo": true,
+   "undo2": true
+  }
+ },
+ "criterion": "명령마다 적용·취소·다시 실행 뒤 엔진 이벤트 = 기준 변환(불일치 0)"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "S2-04b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:08+0000"
+ },
+ "cycles": 100,
+ "threads_before": 1,
+ "threads_after": 1,
+ "rss_before_mb": 120.5,
+ "rss_after_mb": 129.8,
+ "rss_increase_mb": 9.3,
+ "rss_checkpoints_mb": [
+  129.8,
+  129.8,
+  129.8
+ ],
+ "thread_count_method": "/proc/self/task",
+ "criterion": "충돌 0, 스레드 수 복귀, RSS 증가 ≤ 30 MB"
+}

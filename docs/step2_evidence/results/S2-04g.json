@@ -1,0 +1,16 @@
+{
+ "id": "S2-04g",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:17+0000"
+ },
+ "switches": 20,
+ "mismatch": [],
+ "held_notes_end": 0,
+ "criterion": "전환 20회 충돌 0, 엔진 트랙 = 새 프로젝트, 이전 프로젝트 남은 음 0"
+}

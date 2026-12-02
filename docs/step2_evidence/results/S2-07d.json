@@ -1,0 +1,18 @@
+{
+ "id": "S2-07d",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:17+0000"
+ },
+ "start_exact": true,
+ "seek_exact": true,
+ "loop_cut_exact": true,
+ "product_render_exact": true,
+ "render_status": "done",
+ "criterion": "시작·탐색 위치 ±0, 반복 경계 잘림, 0 dB 출력 = 원본(비트 동일)"
+}

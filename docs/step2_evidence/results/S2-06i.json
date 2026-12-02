@@ -1,0 +1,18 @@
+{
+ "id": "S2-06i",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:36+0000"
+ },
+ "operations": 200,
+ "held_end": 0,
+ "widget_down_end": [],
+ "note_ons_sent": 102,
+ "note_offs_sent": 102,
+ "criterion": "무작위 누름·뗌 200회(빠른 반복·자동 반복·초점 잃음) 뒤 보유 음 0, 초점을 잃으면 모두 뗌"
+}

@@ -57,6 +57,10 @@ class TaskHandle:
 
 
 class TaskManager:
+    # 끝난 작업은 작업 목록 대화 상자용으로 최근 것만 남긴다. 끝난 핸들은 결과(예: 연 프로젝트)와 예외를 쥐고 있어
+    # 모두 남기면 프로젝트를 열 때마다 메모리가 쌓인다(S2-09g 조사).
+    KEEP_FINISHED = 50
+
     def __init__(self, max_workers: int = 2, notify: Callable[[TaskHandle], None] | None = None):
         self._pool = ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="sonaria-task")
         self._ids = itertools.count(1)
@@ -64,10 +68,16 @@ class TaskManager:
         self._lock = threading.Lock()
         self.notify = notify or (lambda h: None)
 
+    def _prune(self) -> None:
+        finished = [k for k, v in self._tasks.items() if not v.active]
+        for k in finished[:max(0, len(finished) - self.KEEP_FINISHED)]:
+            del self._tasks[k]
+
     def submit(self, name_key: str, fn: Callable[[CancelToken, Callable[[float, str], None]], Any],
                on_done: Callable[[TaskHandle], None] | None = None) -> TaskHandle:
         h = TaskHandle(id=next(self._ids), name_key=name_key)
         with self._lock:
+            self._prune()
             self._tasks[h.id] = h
 
         def progress(value: float, message_key: str = "") -> None:

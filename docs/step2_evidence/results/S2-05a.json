@@ -1,0 +1,27 @@
+{
+ "id": "S2-05a",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:11:46+0000"
+ },
+ "cases": {
+  "windows_default_is_wasapi": true,
+  "fallback_directsound": true,
+  "fallback_mme_not_wdmks": true,
+  "saved_found_by_name": true,
+  "saved_missing_default_notice": true,
+  "no_device_null": true,
+  "real_list_fields": true
+ },
+ "real_devices": [],
+ "host_apis": [
+  "ALSA",
+  "OSS"
+ ],
+ "criterion": "Windows 기본 = WASAPI 기본 출력 → DirectSound → MME(WDM-KS 제외), 저장 장치는 (호스트 API, 이름)으로"
+}

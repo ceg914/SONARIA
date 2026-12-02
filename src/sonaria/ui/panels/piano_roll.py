@@ -6,6 +6,8 @@ STEP 1 범위: 선택(클릭, Shift+클릭), 이동(끌기, 화살표), 길이 �
 """
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
+
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QScrollArea, QWidget
@@ -41,6 +43,8 @@ class PianoRollCanvas(QWidget):
         self.selected: set[str] = set()
         self._drag: dict | None = None
         self.playhead: int | None = None  # 절대 tick
+        self._order: tuple | None = None  # (키, 시작 tick 목록, 음표 목록, 최대 길이): 그리기 범위 찾기용
+        self._rev = 0  # 보이는 클립에 영향이 있는 변경마다 늘린다(_order 무효화)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setMouseTracking(True)
         self.setAccessibleName(tr("panel.piano_roll"))
@@ -48,6 +52,8 @@ class PianoRollCanvas(QWidget):
     # ---- 상태
     def set_document(self, doc: ProjectDocument | None) -> None:
         self.doc = doc
+        self._order = None
+        self._rev += 1
         self.clip_id = None
         self.selected.clear()
         self.updateGeometry()
@@ -64,7 +70,9 @@ class PianoRollCanvas(QWidget):
         self.palette_ = p
         self.update()
 
-    def refresh(self) -> None:
+    def refresh(self, cs=None) -> None:
+        """문서가 바뀐 뒤. cs(ChangeSet)를 주면 보이는 클립과 관계없는 변경일 때 다시 그리지 않는다
+        (10만 음표 프로젝트 재생 중 다른 클립 편집마다 전체를 다시 그리던 비용, STEP 2 S2-11h)."""
         if self.doc is None or self.clip_id not in self.doc.clips:
             self.clip_id = None
         if self.doc is not None:
@@ -72,8 +80,17 @@ class PianoRollCanvas(QWidget):
             if gone:
                 self.selected -= gone
                 self.selection_changed.emit(sorted(self.selected))
+        if cs is not None and self.clip_id is not None and not self._touches(cs):
+            return
+        self._rev += 1
         self.updateGeometry()
         self.update()
+
+    def _touches(self, cs) -> bool:
+        if cs.timing or cs.tracks or cs.other or self.clip_id in cs.clips:
+            return True
+        notes = self.doc.notes
+        return any((n := notes.get(i)) is None or n.clip_id == self.clip_id for i in cs.notes)
 
     def clip(self):
         return self.doc.clips.get(self.clip_id) if (self.doc and self.clip_id) else None
@@ -110,6 +127,14 @@ class PianoRollCanvas(QWidget):
         return max(0, int((x - KEY_W) / PX_PER_TICK))
 
     # ---- 그리기
+    def _notes_by_start(self, c):
+        """클립 음표를 시작 tick 순으로(문서가 바뀔 때만 다시 만든다). 그리기 영역에 걸리는 음표만 이진 탐색으로 고른다."""
+        key = (id(self.doc), self._rev, c.id)
+        if self._order is None or self._order[0] != key:
+            notes = sorted(self.doc.notes_in_clip(c.id), key=lambda n: (n.start_tick, n.pitch, n.id))
+            self._order = (key, [n.start_tick for n in notes], notes, max((n.length_tick for n in notes), default=0))
+        return self._order[1], self._order[2], self._order[3]
+
     def set_playhead(self, tick: int | None) -> None:
         if tick == self.playhead:
             return
@@ -130,17 +155,22 @@ class PianoRollCanvas(QWidget):
         small = QFont(self.font())
         small.setPixelSize(10)
         p.setFont(small)
+        keys = vis.left() < KEY_W  # 건반 열이 그리기 영역에 들 때만(재생 헤드 띠만 다시 그릴 때는 건너뜀, S2-11h)
+        white_key = pal.text.darker(160)
+        row_x = max(KEY_W, vis.left())
+        row_w = vis.right() + 1 - row_x
         for pitch in range(128):
             y = self._y(pitch)
             if y > vis.bottom() or y + KEY_H < vis.top():
                 continue
             black = pitch % 12 in BLACK
-            row = QColor(pal.background) if black else QColor(pal.panel)
-            p.fillRect(QRect(KEY_W, y, self.width() - KEY_W, KEY_H), row)
-            p.fillRect(QRect(0, y, KEY_W - 2, KEY_H - 1), pal.border if black else pal.text.darker(160))
-            if pitch % 12 == 0:
-                p.setPen(pal.text)
-                p.drawText(QRect(2, y, KEY_W - 6, KEY_H), Qt.AlignVCenter | Qt.AlignRight, pitch_name(pitch))
+            if black and row_w > 0:  # 흰 건반 행은 위에서 panel 색으로 이미 채웠다
+                p.fillRect(QRect(row_x, y, row_w, KEY_H), pal.background)
+            if keys:
+                p.fillRect(QRect(0, y, KEY_W - 2, KEY_H - 1), pal.border if black else white_key)
+                if pitch % 12 == 0:
+                    p.setPen(pal.text)
+                    p.drawText(QRect(2, y, KEY_W - 6, KEY_H), Qt.AlignVCenter | Qt.AlignRight, pitch_name(pitch))
         if c is None or self.doc is None:
             p.setPen(pal.text)
             p.drawText(self.rect().adjusted(KEY_W + 12, 0, 0, 0).intersected(QRect(KEY_W, 40, 600, 40)),
@@ -150,14 +180,18 @@ class PianoRollCanvas(QWidget):
         meter = self.doc.meter_map
         bar = 1
         t = 0
+        grid = QPen(pal.border, 1)
         while t <= c.length_tick:
-            # 박 선(절대 tick 기준 박자표)
+            # 박 선(절대 tick 기준 박자표). 그리기 영역 밖은 Qt 호출 없이 넘긴다
             abs_start = c.start_tick + t
             mp = meter.at(abs_start)
             tpb = meter.ticks_per_beat(mp)
             x = self._x(t)
-            p.setPen(QPen(pal.border, 1))
-            p.drawLine(x, vis.top(), x, vis.bottom())
+            if x > vis.right():
+                break
+            if x >= vis.left():
+                p.setPen(grid)
+                p.drawLine(x, vis.top(), x, vis.bottom())
             t += tpb
             bar += 1
         track = self.doc.tracks[c.track_id]
@@ -165,7 +199,10 @@ class PianoRollCanvas(QWidget):
         # 보이는 영역 밖 음표는 Qt 객체를 만들지 않고 정수 계산으로 먼저 거른다(Qt 호출마다 GIL을 다시 얻어야 해서,
         # 백그라운드 스레드가 바쁠 때 수천 개 음표의 QRect 생성만으로 수십 ms가 걸렸다: STEP 2 S1-08 재측정)
         vx0, vx1, vy0, vy1 = vis.left(), vis.right(), vis.top(), vis.bottom()
-        for n in self.doc.notes_in_clip(c.id):
+        starts, ordered, max_len = self._notes_by_start(c)
+        t_lo = int((vx0 - KEY_W) / PX_PER_TICK) - max_len - 1
+        t_hi = int((vx1 - KEY_W) / PX_PER_TICK) + 1
+        for n in ordered[bisect_left(starts, t_lo):bisect_right(starts, t_hi)]:
             x0 = KEY_W + int(n.start_tick * PX_PER_TICK)
             y0 = (127 - n.pitch) * KEY_H
             if x0 > vx1 or y0 > vy1 or y0 + KEY_H < vy0 or x0 + max(3, int(n.length_tick * PX_PER_TICK)) < vx0:

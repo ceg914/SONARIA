@@ -1,0 +1,32 @@
+{
+ "id": "L-05",
+ "title": "합주",
+ "numeric_status": "PASS",
+ "status": "미판정(청취 전)",
+ "subjective": "사용자 청취 전까지 미판정. 숫자 검사와 섞지 않음",
+ "numeric": {
+  "file": "L-05_ensemble.wav",
+  "seconds": 23.0,
+  "sample_rate": 48000,
+  "finite": true,
+  "peak_dbfs": -27.1,
+  "clipped_samples": 0,
+  "sounding_seconds": 20.58,
+  "sha256": "a639f0a53db68dc2",
+  "expected_min_sounding_seconds": 16.0,
+  "tracks": [
+   "피아노",
+   "현악",
+   "오르골",
+   "하프",
+   "플루트"
+  ],
+  "stems": 5,
+  "stem_sum_max_diff": 4.76837158203125e-07,
+  "stem_sum_limit_24bit": 8.152557373046875e-07
+ },
+ "environment": {
+  "platform": "linux",
+  "time": "2026-12-01T23:10:02+0000"
+ }
+}

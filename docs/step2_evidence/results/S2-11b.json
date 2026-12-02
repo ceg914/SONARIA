@@ -1,0 +1,22 @@
+{
+ "id": "S2-11b",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T00:12:32+0000"
+ },
+ "devices": [
+  "기본 장치(Windows는 WASAPI 우선)",
+  "가상 장치(소리 없음, 시험용)"
+ ],
+ "format_rows": 3,
+ "actual_before": "null(벽시계 구동) · 호스트 API - · 48000 Hz · 버퍼 256샘플 · 보고 지연 0.0 ms",
+ "actual_after": "null(벽시계 구동) · 호스트 API - · 48000 Hz · 버퍼 512샘플 · 보고 지연 0.0 ms",
+ "rejection_message": "지원하지 않는 버퍼 크기입니다: 300. 허용: 64, 128, 256, 512, 1024, 2048. 가까운 값: 256",
+ "device_after_rejection": 512,
+ "criterion": "장치·샘플레이트·버퍼 선택과 적용, 실제 값·지원 형식 표시, 지원하지 않는 값 거부 메시지"
+}

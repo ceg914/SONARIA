@@ -19,6 +19,7 @@ import os
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Callable
 
 from ..model.entities import Clip, Instrument, Track
 from ..model.timebase import MeterMap, TempoMap
@@ -283,66 +284,105 @@ class EventArrays:
                 zip(self.tick, self.track, self.type, self.ch, self.d1, self.d2)]
 
 
-FLUSH = 8192  # 이만큼 모이면 numpy 배열로 바꾼다(큰 변환 한 번에 GIL을 오래 잡지 않도록)
 
 
-def compile_clip_events(doc, clip, ti: int, ix: Index | None, tm: TempoMap, note_ids=None) -> EventArrays:
-    """클립 하나의 음표 이벤트. 엔진 트랙 번호 ti. note_ids를 주면 색인 대신 그 목록을 쓴다."""
+def note_span(n, e, c_start: int, c_end: int, tm: TempoMap) -> tuple[int, int, int, int] | None:
+    """음표 하나의 (시작, 끝, 음높이, velocity) 절대 tick. 연주 표현을 적용하고 클립 끝에서 자른다. 소리 없으면 None."""
+    start = c_start + n.start_tick
+    length = n.length_tick
+    vel = n.velocity
+    if e is not None:
+        if e.velocity is not None:
+            vel = e.velocity
+        if e.length_scale != 1.0:
+            length = max(1, int(round(length * e.length_scale)))
+        start = max(0, start + _expr_offset_ticks(tm, start, e.timing_offset_ms))
+    end = min(start + length, c_end)
+    if start >= c_end or end <= start:
+        return None
+    return (start, end, n.pitch, vel)
+
+
+def clip_spans(doc, clip, tm: TempoMap, ids, cache: dict | None = None, recompute=None) -> list:
+    """ids 순서대로 note_span 목록. cache(음표 ID → span)를 주면 recompute에 없는 음표는 캐시를 쓰고,
+    새로 계산한 값은 캐시에 넣는다(재생 중 편집 때 바뀐 음표만 다시 계산, STEP 2 S2-11h)."""
     exprs = doc.expressions
     notes = doc.notes
-    parts: list[EventArrays] = []
-    ticks: list[int] = []
-    types: list[int] = []
-    keys: list[int] = []
-    vels: list[int] = []
-
-    def flush():
-        if ticks:
-            n = len(ticks)
-            parts.append(EventArrays(ticks, [ti] * n, types, [0] * n, keys, vels))
-            ticks.clear(); types.clear(); keys.clear(); vels.clear()
-
     c_start, c_end = clip.start_tick, clip.start_tick + clip.length_tick
-    for nid in (note_ids if note_ids is not None else ix.notes_by_clip.get(clip.id, ())):
-        n = notes[nid]
-        start = c_start + n.start_tick
-        length = n.length_tick
-        vel = n.velocity
-        e = exprs.get(nid)
-        if e is not None:
-            if e.velocity is not None:
-                vel = e.velocity
-            if e.length_scale != 1.0:
-                length = max(1, int(round(length * e.length_scale)))
-            start = max(0, start + _expr_offset_ticks(tm, start, e.timing_offset_ms))
-        end = min(start + length, c_end)
-        if start >= c_end or end <= start:
-            continue
-        # 튜플을 만들지 않고 append(정수는 GC 추적 대상이 아님): 할당이 적어 GC가 덜 돈다
-        ticks.append(start)
-        ticks.append(end)
-        types.append(3)
-        types.append(0)
-        keys.append(n.pitch)
-        keys.append(n.pitch)
-        vels.append(vel)
-        vels.append(0)
-        if len(ticks) % (2 * YIELD_EVERY) == 0:
+    out = []
+    for k, nid in enumerate(ids):
+        if cache is not None and (recompute is None or nid not in recompute):
+            s = cache.get(nid, _MISSING)
+            if s is not _MISSING:
+                out.append(s)
+                continue
+        s = note_span(notes[nid], exprs.get(nid), c_start, c_end, tm)
+        out.append(s)
+        if cache is not None:
+            cache[nid] = s
+        if k % YIELD_EVERY == YIELD_EVERY - 1:
             _yield()
-        if len(ticks) >= FLUSH:
-            flush()
-    flush()
-    return concat_all(parts)
+    return out
 
 
-def concat_all(parts: list[EventArrays]) -> EventArrays:
+_MISSING = object()
+
+
+def spans_to_events(spans: list, ti: int) -> EventArrays:
+    """span 목록 → 음표마다 (note on, note off) 순서의 열 배열. 엔진 트랙 번호 ti, 채널 0."""
+    import numpy as np
+
+    valid = [s for s in spans if s is not None]
+    n = len(valid)
+    if n == 0:
+        return EventArrays([], [], [], [], [], [])
+    a = np.array(valid, dtype=np.int64).reshape(n, 4)
+    tick = np.empty(2 * n, dtype=np.int64)
+    tick[0::2] = a[:, 0]
+    tick[1::2] = a[:, 1]
+    typ = np.empty(2 * n, dtype=np.int8)
+    typ[0::2] = 3
+    typ[1::2] = 0
+    vel = np.zeros(2 * n, dtype=np.uint8)
+    vel[0::2] = a[:, 3]
+    return EventArrays(tick, np.full(2 * n, ti, dtype=np.int32), typ, np.zeros(2 * n, dtype=np.uint8),
+                       np.repeat(a[:, 2], 2).astype(np.uint8), vel)
+
+
+def compile_clip_events(doc, clip, ti: int, ix: Index | None, tm: TempoMap, note_ids=None, cache: dict | None = None,
+                        recompute=None) -> EventArrays:
+    """클립 하나의 음표 이벤트. 엔진 트랙 번호 ti. note_ids를 주면 색인 대신 그 목록을 쓴다.
+    cache·recompute는 clip_spans 참고. 실시간 재생과 내보내기가 같은 함수를 쓴다."""
+    ids = note_ids if note_ids is not None else ix.notes_by_clip.get(clip.id, ())
+    return spans_to_events(clip_spans(doc, clip, tm, ids, cache, recompute), ti)
+
+
+def concat_all(parts: list[EventArrays], yield_fn: Callable[[], None] | None = None) -> EventArrays:
+    """여러 열 배열을 순서대로 잇는다. yield_fn을 주면 미리 만든 배열에 조각 단위로 복사하며 중간에 양보한다.
+    np.concatenate 한 번은 GIL을 잡은 채 수 ms(10만 음표 프로젝트 약 7 ms) 걸려, 재생 중 편집 때 GUI 스레드가
+    그만큼 기다렸다(STEP 2 S2-11h). 결과는 두 방식이 같다."""
     import numpy as np
 
     if not parts:
         return EventArrays([], [], [], [], [], [])
     if len(parts) == 1:
         return parts[0]
-    return EventArrays(*(np.concatenate(cols) for cols in zip(*(p.cols() for p in parts))))
+    if yield_fn is None:
+        return EventArrays(*(np.concatenate(cols) for cols in zip(*(p.cols() for p in parts))))
+    n = sum(len(p) for p in parts)
+    out = [np.empty(n, dtype=a.dtype) for a in parts[0].cols()]
+    pos = copied = 0
+    for part in parts:
+        m = len(part)
+        if m:
+            for dst, src in zip(out, part.cols()):
+                dst[pos:pos + m] = src
+            pos += m
+            copied += m
+        if copied >= 16 * YIELD_EVERY:
+            copied = 0
+            yield_fn()
+    return EventArrays(*out)
 
 
 def compile_note_events(doc, track_index: dict[str, int], index: Index | None = None) -> EventArrays:

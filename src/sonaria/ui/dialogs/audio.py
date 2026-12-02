@@ -110,8 +110,7 @@ class AudioSettingsDialog(QDialog):
         if not st:
             self.actual.setText(tr("audio.actual_none"))
             return
-        host = st.get("host_api", "")
-        self.actual.setText(tr("audio.actual_value", device=st.get("device_name", ""), host=host if host not in ("", "none") else "-",
+        self.actual.setText(tr("audio.actual_value", device=st.get("device_name", ""), host=D.host_label(st),
                                rate=int(st.get("actual_sample_rate", 0)), buffer=int(st.get("requested_frames", 0)),
                                latency=f"{1000.0 * st.get('reported_output_latency', 0.0):.1f}"))
 

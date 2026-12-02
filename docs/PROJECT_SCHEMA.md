@@ -1,6 +1,6 @@
 # 프로젝트 스키마(v1)
 
-- 단계: STEP 1
+- 단계: STEP 1(STEP 2에서 `Clip` 오디오 필드 추가)
 - 코드: `src/sonaria/model/`(개체·문서·시간), `src/sonaria/storage/`(저장·복구·잠금·마이그레이션)
 - 스키마 버전: 프로젝트 v1(`SCHEMA_VERSION = 1`), 설정 v1, 테마 v2
 
@@ -73,7 +73,7 @@
 | `Note` | `id`, `clip_id`, `pitch`(0~127), `start_tick`(≥0, **클립 시작 기준**), `length_tick`(>0), `velocity`(1~127), `tuning_cents`(−100~100), `protected` |
 | `NoteExpression` | `note_id`, `timing_offset_ms`(−500~500), `length_scale`(0 초과~4), `velocity`(1~127 또는 없음), `articulation`(≤64자), `humanize_seed`(0~2³¹−1) |
 | `Track` | `id`, `name`(1~128자), `kind`(instrument·audio·group·return·master), `category`(건반·현악 등 10종, 테마 트랙 색과 같은 이름), `color`(#RRGGBB 또는 없음=분류 색), `instrument_id`, `protected` |
-| `Clip` | `id`, `track_id`, `name`, `start_tick`(≥0), `length_tick`(>0) |
+| `Clip` | `id`, `track_id`, `name`, `start_tick`(≥0), `length_tick`(>0), `asset_id`(오디오 클립의 원본 자산 또는 없음), `source_offset_s`(원본 안 시작 위치 0~86,400초), `gain_db`(−96~24) — 뒤의 세 필드는 STEP 2에서 추가 |
 | `Marker` | `id`, `tick`, `name` |
 | `LoopRange` | `start_tick`, `end_tick`(> start) |
 | `Instrument` | `id`, `name`, `engine`(fluidsynth·sfizz·liquidsfz·wav·testpulse), `source_kind`(file·library), `source`, `bank`, `program`, `version`, `sha256`, `latency` |
@@ -84,6 +84,14 @@
 | `Timing` | `ppq`(960 고정), `sample_rate`(44100·48000), `tempo`, `meter`, `key` |
 | `Asset` | `id`, `path`(프로젝트 기준 상대 경로), `kind`, `sha256`, `size` |
 | `ProjectInfo` | `id`, `name`, `description`, `created_at`, `copied_from`(사본이면 원본 프로젝트 ID) |
+
+STEP 2에서 `Clip`에 오디오 클립 필드 세 개를 더했다. 스키마 버전은 그대로 v1이다.
+
+- 세 필드가 기본값(`asset_id` 없음, 0초, 0 dB)이면 파일에 쓰지 않는다. 음표 클립만 있는 프로젝트는 STEP 1과 바이트 단위로 같은 `arrangement`를 쓴다.
+- STEP 1 프로젝트는 그대로 열린다(필드가 없으면 기본값).
+- STEP 1 프로그램은 이 필드가 든 파일을 `extra="forbid"` 때문에 열지 못한다. 오디오 클립을 쓴 프로젝트만 해당한다.
+- 검증: `asset_id`는 있는 자산을 가리켜야 하고(`error.model.ref_missing`), 오디오 클립은 `kind=audio` 트랙에만 둔다(`error.model.audio_clip_track`).
+- 재생: 원본 파일을 서비스 제어 스레드에서 디코드해 엔진에 올린다. 샘플레이트가 엔진과 다르면 FFmpeg로 바꾸고, FFmpeg가 없으면 그 클립은 한국어 문제 알림과 함께 빠진다. 3채널 이상은 앞 두 채널만 쓴다. 클립 길이를 넘는 원본은 자르고, 반복 경계에서도 샘플 단위로 맞는다(S2-07d). 오디오 클립을 만드는 편집 UI는 STEP 4 범위다.
 
 ID 규칙:
 

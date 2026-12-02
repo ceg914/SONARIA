@@ -131,8 +131,8 @@ class ChannelStripWidget(QFrame):
             lay.addLayout(br)
             self.pan.valueChanged.connect(lambda v: self.changed.emit(self.track_id, "pan", v / 100.0, False))
             self.pan.sliderReleased.connect(lambda: self.changed.emit(self.track_id, "pan", self.pan.value() / 100.0, True))
-            self.mute.toggled.connect(lambda on: self.changed.emit(self.track_id, "mute", on, True))
-            self.solo.toggled.connect(lambda on: self.changed.emit(self.track_id, "solo", on, True))
+            self.mute.clicked.connect(lambda on: self.changed.emit(self.track_id, "mute", bool(on), True))
+            self.solo.clicked.connect(lambda on: self.changed.emit(self.track_id, "solo", bool(on), True))
         self.gain.valueChanged.connect(self._gain_moved)
         self.gain.sliderReleased.connect(lambda: self.changed.emit(self.track_id, "gain_db", self.gain.value() / 10.0, True))
 
@@ -174,6 +174,7 @@ class MixerPanel(QWidget):
         outer.setContentsMargins(4, 4, 4, 4)
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
+        self.scroll.setFocusPolicy(Qt.NoFocus)  # 안쪽 컨트롤이 초점을 받는다
         self.inner = QWidget()
         self.row = QHBoxLayout(self.inner)
         self.row.setContentsMargins(2, 2, 2, 2)

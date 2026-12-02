@@ -115,6 +115,8 @@ QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus, QPlainTe
 QComboBox QAbstractItemView {{ background: {c['panel']}; selection-background-color: {c['selection_bg']}; }}
 QListWidget, QTreeWidget, QTableWidget {{ background: {c['panel']}; border: 1px solid {c['border_selection']}; outline: none; }}
 QListWidget:focus, QTreeWidget:focus, QTableWidget:focus {{ border: 2px solid {c['focus_ring']}; }}
+QSlider {{ border: 2px solid transparent; }}
+QSlider:focus {{ border: 2px solid {c['focus_ring']}; }}
 QListWidget::item:selected, QTreeWidget::item:selected, QTableWidget::item:selected {{
   background: {c['selection_bg']}; color: {c['text_primary']}; border: 1px solid {c['selection_border']}; }}
 QHeaderView::section {{ background: {c['panel']}; border: none; border-bottom: 1px solid {c['border_selection']}; padding: 4px; }}

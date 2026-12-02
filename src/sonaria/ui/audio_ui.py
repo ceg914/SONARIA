@@ -78,7 +78,7 @@ class AudioController(QObject):
                                               search_dirs=library_search_dirs(dirs), profile_dirs=profile_dirs,
                                               notify=self.service_event.emit)
         except Exception as ex:  # noqa: BLE001
-            log.warning("재생 서비스를 시작하지 못함: %s", ex)
+            log.warning(tr("log.audio_start_failed", detail=repr(ex)))
             self.w.statusBar().showMessage(tr("audio.error.start", detail=type(ex).__name__), 8000)
             return
         self.module = module
@@ -281,7 +281,7 @@ class AudioController(QObject):
         if dev:
             self.w.lbl_device.setText(tr("status.device", name=dev.get("device_name", ""), rate=int(dev.get("actual_sample_rate", 0)),
                                          buffer=int(dev.get("requested_frames", 0))))
-            self.w.lbl_device.setToolTip(tr("status.device_tip", host=dev.get("host_api", "") or "-",
+            self.w.lbl_device.setToolTip(tr("status.device_tip", host=D.host_label(dev),
                                             latency=f"{1000.0 * dev.get('reported_output_latency', 0.0):.1f}"))
             load = dev.get("cpu_load", -1.0)
             self.w.lbl_buffer.setText(tr("status.perf", load=(f"{100.0 * load:.0f}%" if load >= 0 else "-"),

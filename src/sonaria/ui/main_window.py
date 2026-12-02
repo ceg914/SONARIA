@@ -9,15 +9,16 @@ import logging
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, Qt, QTimer
+from PySide6.QtCore import QByteArray, QEvent, Qt, QTimer
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence
-from PySide6.QtWidgets import (QComboBox, QDockWidget, QDoubleSpinBox, QFileDialog, QLabel, QMainWindow, QMessageBox,
+from PySide6.QtWidgets import (QComboBox, QDockWidget, QTabBar, QDoubleSpinBox, QFileDialog, QLabel, QMainWindow, QMessageBox,
                                QSplitter, QStackedWidget, QToolBar, QWidget)
 
 from ..commands.base import CompositeCommand
 from ..commands.edits import AddClip, AddNotes, AddTrack, DeleteNotes, DeleteTrack, MoveNotes, MoveTrack, ResizeNotes, SetTiming
 from ..core.diagnostics import as_text, collect
 from ..core.errors import ProjectLocked, SchemaTooNew, SonariaError, ValidationFailed
+from ..core.memtrim import release_free_memory
 from ..core.strings import tr
 from ..model.document import new_document
 from ..model.entities import Clip, Note, Timing, Track, new_id
@@ -137,6 +138,43 @@ class MainWindow(QMainWindow):
         self.docks["inspector"].raise_()
         self.docks["mixer"].raise_()
         self._default_state = self.saveState()
+        self._tabbar_timer = QTimer(self)
+        self._tabbar_timer.setSingleShot(True)
+        self._tabbar_timer.setInterval(30)  # Qt가 배치를 마친 뒤
+        self._tabbar_timer.timeout.connect(self._hide_stale_tabbars)
+        for d in self.docks.values():
+            d.dockLocationChanged.connect(lambda _a: self._tabbar_timer.start())
+            d.topLevelChanged.connect(lambda _f: self._tabbar_timer.start())
+            d.visibilityChanged.connect(lambda _v: self._tabbar_timer.start())
+            d.installEventFilter(self)  # 분할선으로 도크 크기를 바꿀 때도(Resize·Move)
+
+    def eventFilter(self, obj, ev):
+        if ev.type() in (QEvent.Resize, QEvent.Move) and obj in self.docks.values():
+            self._tabbar_timer.start()
+        return super().eventFilter(obj, ev)
+
+    def _hide_stale_tabbars(self) -> None:
+        """Qt(PySide6 6.12)는 같은 영역에 나란히 둔 도크를 탭으로 묶거나 배치를 복원할 때 쓰지 않는 탭 줄을 남기고,
+        창이 보일 때 그것도 함께 보인다. 남은 탭 줄이 도크 내용(가상 건반 안내 문구) 위에 겹쳐 그려졌다(STEP 2 S2-11i 화면).
+        쓰는 탭 줄은 묶인 도크 바로 아래에 같은 너비로 붙어 있으므로, 그 자리에 있지 않은 탭 줄을 숨긴다.
+        Qt가 그 탭 줄을 다시 쓰면 스스로 보이게 한다."""
+        docks = [d for d in self.docks.values() if d.isVisible() and not d.isFloating()]
+        for tb in self.findChildren(QTabBar, options=Qt.FindDirectChildrenOnly):
+            if not tb.isVisible():
+                continue
+            g = tb.geometry()
+            used = any(abs(g.left() - d.geometry().left()) <= 2 and abs(g.width() - d.geometry().width()) <= 2
+                       and abs(g.top() - d.geometry().bottom() - 1) <= 3 for d in docks)
+            if not used:
+                tb.hide()
+
+    def showEvent(self, ev):
+        super().showEvent(ev)
+        self._tabbar_timer.start()
+
+    def resizeEvent(self, ev):
+        super().resizeEvent(ev)
+        self._tabbar_timer.start()
 
     def _act(self, aid: str, slot=None, checkable: bool = False) -> QAction:
         s = spec(aid)
@@ -341,6 +379,7 @@ class MainWindow(QMainWindow):
             self.restoreGeometry(QByteArray.fromBase64(s.window_geometry.encode()))
         if s.window_state:
             self.restoreState(QByteArray.fromBase64(s.window_state.encode()))
+            self._tabbar_timer.start()
         if s.splitter_state:
             self.split.restoreState(QByteArray.fromBase64(s.splitter_state.encode()))
 
@@ -351,6 +390,7 @@ class MainWindow(QMainWindow):
 
     def reset_layout(self):
         self.restoreState(self._default_state)
+        self._tabbar_timer.start()
         for d in self.docks.values():
             d.setFloating(False)
             d.show()
@@ -489,7 +529,7 @@ class MainWindow(QMainWindow):
     def _on_doc_changed(self, cs):
         self.timeline.canvas.updateGeometry()
         self.timeline.canvas.update()
-        self.piano.canvas.refresh()
+        self.piano.canvas.refresh(cs)
         self.sel_notes = sorted(self.piano.canvas.selected)
         if self.sel_track and self.sel_track not in self.session.doc.tracks:
             self.sel_track = None
@@ -687,7 +727,11 @@ class MainWindow(QMainWindow):
         if old is not None:
             old.close()  # 잠금은 바로 풀고
             # 메모리는 작업 스레드에서 조금씩 정리(큰 프로젝트를 닫을 때 GUI 멈춤 방지)
-            self.ctx.tasks.submit("task.release", lambda tok, prog: old.dispose(_yield))
+            def release(tok, prog):
+                old.dispose(_yield)
+                release_free_memory()  # 비운 메모리를 OS에 돌려준다(glibc). core/memtrim.py 참고
+
+            self.ctx.tasks.submit("task.release", release)
 
     def close_project(self):
         if self._confirm_discard():

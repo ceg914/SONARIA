@@ -34,7 +34,13 @@ class TaskBridge(QObject):
 
     @Slot(object, object)
     def _run_done(self, fn, handle):
-        fn(handle)  # GUI 스레드
+        try:
+            fn(handle)  # GUI 스레드
+        finally:
+            # 결과는 완료 콜백에 한 번만 넘긴다. 작업 목록에 남는 핸들이 결과(예: 연 프로젝트 전체)와 예외의
+            # traceback을 계속 쥐면 프로젝트를 열고 닫을 때마다 메모리가 쌓인다(S2-09g 조사). 오류 문자열은 남긴다.
+            handle.result = None
+            handle.exception = None
 
     def shutdown(self) -> None:
         self.manager.shutdown(wait=True, cancel=True)

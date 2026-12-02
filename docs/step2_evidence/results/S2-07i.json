@@ -1,0 +1,100 @@
+{
+ "id": "S2-07i",
+ "status": "측정",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-01T23:17:51+0000"
+ },
+ "rows": [
+  {
+   "tracks": 16,
+   "threads": 4,
+   "block": 64,
+   "callbacks": 11234,
+   "late": 17,
+   "late_ratio": 0.00151,
+   "deadline_misses": 9,
+   "mean_us": 184,
+   "p99_us": 365,
+   "max_us": 6469,
+   "budget_us": 1333,
+   "voices_end": 272
+  },
+  {
+   "tracks": 16,
+   "threads": 4,
+   "block": 128,
+   "callbacks": 5622,
+   "late": 4,
+   "late_ratio": 0.00071,
+   "deadline_misses": 1,
+   "mean_us": 286,
+   "p99_us": 607,
+   "max_us": 5059,
+   "budget_us": 2667,
+   "voices_end": 272
+  },
+  {
+   "tracks": 16,
+   "threads": 4,
+   "block": 256,
+   "callbacks": 2813,
+   "late": 0,
+   "late_ratio": 0.0,
+   "deadline_misses": 0,
+   "mean_us": 454,
+   "p99_us": 969,
+   "max_us": 4018,
+   "budget_us": 5333,
+   "voices_end": 312
+  },
+  {
+   "tracks": 16,
+   "threads": 4,
+   "block": 512,
+   "callbacks": 1406,
+   "late": 2,
+   "late_ratio": 0.00142,
+   "deadline_misses": 2,
+   "mean_us": 849,
+   "p99_us": 2953,
+   "max_us": 17619,
+   "budget_us": 10667,
+   "voices_end": 270
+  },
+  {
+   "tracks": 16,
+   "threads": 4,
+   "block": 1024,
+   "callbacks": 704,
+   "late": 0,
+   "late_ratio": 0.0,
+   "deadline_misses": 0,
+   "mean_us": 1416,
+   "p99_us": 4334,
+   "max_us": 7117,
+   "budget_us": 21333,
+   "voices_end": 310
+  },
+  {
+   "tracks": 16,
+   "threads": 4,
+   "block": 2048,
+   "callbacks": 352,
+   "late": 0,
+   "late_ratio": 0.0,
+   "deadline_misses": 0,
+   "mean_us": 2794,
+   "p99_us": 5989,
+   "max_us": 7824,
+   "budget_us": 42667,
+   "voices_end": 310
+  }
+ ],
+ "tracks": 16,
+ "threads": 4
+}
