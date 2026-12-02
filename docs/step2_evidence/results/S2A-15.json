@@ -1,0 +1,17 @@
+{
+ "id": "S2A-15",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T13:06:31+0000"
+ },
+ "event_contract_finite": true,
+ "labeled_sfz": true,
+ "unlabeled_sfz": true,
+ "fluidsynth_gm_percussion_bank": true,
+ "criterion": "testpulse 이벤트 계약 정상, label_key 있는 SFZ는 keyLabels+features.drum_key_labels=yes, 없으면 no, FluidSynth GM 타악기 뱅크(128) 능력 조회 오류 없음"
+}

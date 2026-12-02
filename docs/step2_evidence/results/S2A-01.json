@@ -1,0 +1,131 @@
+{
+ "id": "S2A-01",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T13:04:04+0000"
+ },
+ "baseline": {
+  "real_instruments": true,
+  "patches": [
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    0
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    40
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    48
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    73
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    10
+   ],
+   [
+    "sfizz",
+    "Harp.sfz",
+    0
+   ],
+   [
+    "sfizz",
+    "Flute-KS.sfz",
+    0
+   ],
+   [
+    "testpulse",
+    "",
+    0
+   ]
+  ],
+  "offline_threads_identical": true,
+  "offline_master_sha256": "add85951f3ebd0c6cae2220f494d7964225a5439f4b47286a470f40ba6f5a6ac",
+  "offline_master_peak_dbfs": 7.47,
+  "offline_stem_sha256": {
+   "track0": "c6364acf1ec38b46cf1a5774b935e9bef17e749b986cdf7f2bccb40b6c09c16f",
+   "track1": "219b3b963b4e99287449734b487ca35ee8b016e18294b19cb42a32695dec1d02",
+   "track2": "de8f869ad407789ac64272b6b80ad56b422b1f5b4fc1650573a5edf80495ceda",
+   "track3": "f6060f64d78c4db3a3e506962fc94855c43be75f398d2fdd0bfaa1f3d0dc2202",
+   "track4": "191eff58f1a8a69bc601bc31eae0031728f08dcd8385e7620bbf892114399413",
+   "track5": "061808e682f3b04ba1f29d19098a4b7867da2a17e6f901f2e3fc02572f1f8be6",
+   "track6": "2cb44cc747313058c02c2ef10751b4f21edd633c540be8403c21702d50c7b147",
+   "track7": "542da5aa299bf56d6712bbae5d4f5a3afa2ac1203d13f460c8d95a6458e05ca0"
+  },
+  "offline_frames": 288000,
+  "realtime_capture_sha256": "f011699c5c3ed119f0f0cb1976826b053689d723673719159fd7747017af62e4",
+  "realtime_capture_frames": 144000,
+  "sample_rate": 48000,
+  "source_commit": "bfd3d35",
+  "captured_at": "2026-12-02T06:57:00+0000"
+ },
+ "now": {
+  "real_instruments": true,
+  "patches": [
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    0
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    40
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    48
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    73
+   ],
+   [
+    "fluidsynth",
+    "FluidR3_GM.sf2",
+    10
+   ],
+   [
+    "sfizz",
+    "Harp.sfz",
+    0
+   ],
+   [
+    "sfizz",
+    "Flute-KS.sfz",
+    0
+   ],
+   [
+    "testpulse",
+    "",
+    0
+   ]
+  ],
+  "offline_threads_identical": true,
+  "offline_master_sha256": "add85951f3ebd0c6cae2220f494d7964225a5439f4b47286a470f40ba6f5a6ac",
+  "offline_master_peak_dbfs": 7.47,
+  "offline_frames": 288000,
+  "realtime_capture_sha256": "f011699c5c3ed119f0f0cb1976826b053689d723673719159fd7747017af62e4",
+  "realtime_capture_frames": 144000,
+  "sample_rate": 48000,
+  "source_commit": "bfd3d35",
+  "captured_at": "2026-12-02T13:04:04+0000"
+ },
+ "criterion": "빈 체인(또는 아직 추가하지 않은 상태)의 오프라인·실시간 해시가 기준선 커밋과 같음"
+}

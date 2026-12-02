@@ -1,0 +1,23 @@
+{
+ "id": "S2A-07",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T13:04:12+0000"
+ },
+ "engine_nan_inf_rejected": [
+  true,
+  true,
+  true
+ ],
+ "engine_value_preserved": true,
+ "command_layer_range_rejected": true,
+ "command_layer_nan_rejected": true,
+ "command_layer_valid_accepted": true,
+ "ctest_capacity_latency": true,
+ "criterion": "엔진은 NaN/Inf를 거부(원본 유지, 한국어 오류), 명령 계층은 범위 밖·NaN도 거부. 용량(8개)·가짜 지연 이펙터 거부는 test_effects의 C++ 단위 시험으로 확인(같이 기록)"
+}

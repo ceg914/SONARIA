@@ -1,0 +1,87 @@
+{
+ "id": "S2A-12",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T13:04:30+0000"
+ },
+ "results": {
+  "44100@64": {
+   "ok": true,
+   "error": null
+  },
+  "44100@256": {
+   "ok": true,
+   "error": null
+  },
+  "44100@512": {
+   "ok": true,
+   "error": null
+  },
+  "44100@1024": {
+   "ok": true,
+   "error": null
+  },
+  "44100@2048": {
+   "ok": true,
+   "error": null
+  },
+  "44100@333": {
+   "ok": true,
+   "error": null
+  },
+  "48000@64": {
+   "ok": true,
+   "error": null
+  },
+  "48000@256": {
+   "ok": true,
+   "error": null
+  },
+  "48000@512": {
+   "ok": true,
+   "error": null
+  },
+  "48000@1024": {
+   "ok": true,
+   "error": null
+  },
+  "48000@2048": {
+   "ok": true,
+   "error": null
+  },
+  "48000@333": {
+   "ok": true,
+   "error": null
+  },
+  "96000@64": {
+   "ok": true,
+   "error": null
+  },
+  "96000@256": {
+   "ok": true,
+   "error": null
+  },
+  "96000@512": {
+   "ok": true,
+   "error": null
+  },
+  "96000@1024": {
+   "ok": true,
+   "error": null
+  },
+  "96000@2048": {
+   "ok": true,
+   "error": null
+  },
+  "96000@333": {
+   "ok": true,
+   "error": null
+  }
+ },
+ "criterion": "44.1/48/96kHz × 블록 64·256·512·1024·2048·333 각각에서 체인 준비·처리·오류 없음"
+}

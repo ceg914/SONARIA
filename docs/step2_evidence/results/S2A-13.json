@@ -1,0 +1,124 @@
+{
+ "id": "S2A-13",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-02T13:06:31+0000"
+ },
+ "results": {
+  "8_empty": {
+   "callbacks": 1873,
+   "late": 3,
+   "late_ratio": 0.0016,
+   "deadline_misses": 0,
+   "mean_us": 54,
+   "p99_us": 113,
+   "max_us": 2494
+  },
+  "8_gain": {
+   "callbacks": 1875,
+   "late": 1,
+   "late_ratio": 0.00053,
+   "deadline_misses": 0,
+   "mean_us": 54,
+   "p99_us": 111,
+   "max_us": 575
+  },
+  "8_gain_softclip": {
+   "callbacks": 1872,
+   "late": 3,
+   "late_ratio": 0.0016,
+   "deadline_misses": 1,
+   "mean_us": 67,
+   "p99_us": 115,
+   "max_us": 6863
+  },
+  "16_empty": {
+   "callbacks": 1875,
+   "late": 1,
+   "late_ratio": 0.00053,
+   "deadline_misses": 0,
+   "mean_us": 66,
+   "p99_us": 134,
+   "max_us": 1927
+  },
+  "16_gain": {
+   "callbacks": 1875,
+   "late": 1,
+   "late_ratio": 0.00053,
+   "deadline_misses": 0,
+   "mean_us": 66,
+   "p99_us": 110,
+   "max_us": 1714
+  },
+  "16_gain_softclip": {
+   "callbacks": 1875,
+   "late": 1,
+   "late_ratio": 0.00053,
+   "deadline_misses": 1,
+   "mean_us": 96,
+   "p99_us": 250,
+   "max_us": 7790
+  },
+  "32_empty": {
+   "callbacks": 1871,
+   "late": 2,
+   "late_ratio": 0.00107,
+   "deadline_misses": 0,
+   "mean_us": 87,
+   "p99_us": 201,
+   "max_us": 1950
+  },
+  "32_gain": {
+   "callbacks": 1874,
+   "late": 2,
+   "late_ratio": 0.00107,
+   "deadline_misses": 0,
+   "mean_us": 86,
+   "p99_us": 159,
+   "max_us": 1028
+  },
+  "32_gain_softclip": {
+   "callbacks": 1874,
+   "late": 2,
+   "late_ratio": 0.00107,
+   "deadline_misses": 1,
+   "mean_us": 115,
+   "p99_us": 181,
+   "max_us": 9047
+  },
+  "64_empty": {
+   "callbacks": 1875,
+   "late": 1,
+   "late_ratio": 0.00053,
+   "deadline_misses": 0,
+   "mean_us": 114,
+   "p99_us": 242,
+   "max_us": 1912
+  },
+  "64_gain": {
+   "callbacks": 1875,
+   "late": 1,
+   "late_ratio": 0.00053,
+   "deadline_misses": 0,
+   "mean_us": 125,
+   "p99_us": 211,
+   "max_us": 2829
+  },
+  "64_gain_softclip": {
+   "callbacks": 1875,
+   "late": 1,
+   "late_ratio": 0.00053,
+   "deadline_misses": 1,
+   "mean_us": 151,
+   "p99_us": 256,
+   "max_us": 6781
+  }
+ },
+ "seconds": 10.0,
+ "criterion": "8·16·32·64트랙 × 빈 체인/Gain/Gain+SoftClip 평균·p99·최대 콜백 기록(null 장치, 실제 콜백). 기존 S2-07g 게이트(8·16·32트랙 늦은 콜백 ≤0.5%)는 체인이 있어도 유지되어야 함"
+}
