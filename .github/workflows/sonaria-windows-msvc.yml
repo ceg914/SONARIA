@@ -109,7 +109,7 @@ jobs:
           python -m pip install -e . --no-deps
           python -m pytest -q -p no:cacheprovider tests/step1 2>&1 | Tee-Object -FilePath pytest-step1.log
 
-      - name: STEP 2 pytest(장치 없음: null 장치, 성능 측정 제외)
+      - name: "STEP 2 pytest(장치 없음: null 장치, 성능 측정 제외)"
         if: always()
         shell: pwsh
         env:
