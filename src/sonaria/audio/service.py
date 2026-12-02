@@ -101,6 +101,10 @@ class AudioEngineService:
         self._events_cache = None
         self._events_end: int | None = None
         self._regions_cache = None
+        # STEP 2 ADDENDUM: 트랙 인서트 체인 중 마지막으로 엔진에 밀어넣은 상태(엔진 트랙 id로 키를 둔다 —
+        # 모델 track_id가 아니라, 트랙이 다시 만들어지면(악기 변경 등) eid가 바뀌어 캐시가 저절로 무효화됨).
+        self._effect_cache: dict[int, tuple] = {}
+        self._master_effect_cache: tuple = ()
         self._buffers: dict[str, tuple[int, str, float]] = {}  # 자산 ID → (버퍼 ID, 경로, 수정 시각)
         self._next_buffer = 1
         self.track_index: dict[str, int] = {}
@@ -277,6 +281,8 @@ class AudioEngineService:
         self._events_end = None
         self._buffers.clear()
         self.track_index = {}
+        self._effect_cache.clear()
+        self._master_effect_cache = ()
         self._clip_cache = None
         self._clip_track = {}
         self._note_clip = {}
@@ -346,6 +352,7 @@ class AudioEngineService:
             if tp is None or tp.spec.key() != key:
                 e.remove_track(eid)   # 비활성·삭제·악기 변경: 백엔드를 내린다(제어 스레드, 실시간 경로 밖)
                 del self._loaded[tid]
+                self._effect_cache.pop(eid, None)  # eid가 나중에 재사용되면 새 트랙 몫이라 체인을 다시 밀어야 함
         loads = 0
         for tid, tp in desired.items():
             if tid in self._loaded:
@@ -424,6 +431,28 @@ class AudioEngineService:
         return C.audio_regions(src, self.track_index, ids, self.sample_rate)
 
     # ------------------------------------------------------------------ 믹서(어느 스레드든, 잠금 대기 없음)
+    @staticmethod
+    def _sync_effect_chain(old_effects: tuple, new_effects: tuple, chain_setter, param_setter, enabled_setter) -> None:
+        """구조(타입·순서·instance_id)가 바뀌었을 때만 chain_setter를 부른다. set_*_effect_chain은
+        controlMutex_를 쥐고, 장치가 재생 중이면 작업 스레드의 ack를 최대 2초까지 기다릴 수 있는 무거운
+        호출이라(engine.hpp의 waitForTrackChainAck), 구조가 그대로인데도 매번 부르면 재생 중 체인 편집이
+        다른 믹서 조작과 섞일 때 이 호출(GUI 스레드에서 직접 부름, apply_mix)이 멈출 수 있다. 파라미터·
+        바이패스는 가볍지만(기다리지 않음) 그래도 바뀐 것만 보낸다."""
+        old_struct = tuple((fx.type_id, fx.instance_id) for fx in old_effects)
+        new_struct = tuple((fx.type_id, fx.instance_id) for fx in new_effects)
+        if old_struct != new_struct:
+            chain_setter([(fx.type_id, fx.instance_id) for fx in new_effects])
+            old_by_id = {}  # 구조가 바뀌면 재사용 여부를 엔진이 판단하므로, 여기서는 모든 값을 다시 보낸다
+        else:
+            old_by_id = {fx.instance_id: fx for fx in old_effects}
+        for fx in new_effects:
+            prev = old_by_id.get(fx.instance_id)
+            if prev is None or prev.params != fx.params:
+                for name, value in fx.params.items():
+                    param_setter(fx.instance_id, name, float(value))
+            if prev is None or prev.enabled != fx.enabled:
+                enabled_setter(fx.instance_id, fx.enabled)
+
     def _apply_mix(self, src) -> None:
         e = self.engine
         states = C.mix_states(src)
@@ -434,7 +463,18 @@ class AudioEngineService:
             e.set_track_gain_db(eid, float(m.gain_db))
             e.set_track_pan(eid, float(m.pan))
             e.set_track_mute(eid, bool(m.mute))
+            strip = src.mix.get(tid)
+            new_effects = strip.insert_effects if strip is not None else ()
+            self._sync_effect_chain(
+                self._effect_cache.get(eid, ()), new_effects,
+                lambda spec, eid=eid: e.set_track_effect_chain(eid, spec),
+                lambda inst, name, val, eid=eid: e.set_track_effect_param(eid, inst, name, val),
+                lambda inst, on, eid=eid: e.set_track_effect_enabled(eid, inst, on))
+            self._effect_cache[eid] = new_effects
         e.set_master_gain_db(float(src.master.gain_db))
+        self._sync_effect_chain(self._master_effect_cache, src.master.insert_effects,
+                               e.set_master_effect_chain, e.set_master_effect_param, e.set_master_effect_enabled)
+        self._master_effect_cache = src.master.insert_effects
 
     def apply_mix(self, snapshot) -> None:
         """믹서 값만 바뀐 경우(GUI 스레드에서 바로). 이벤트를 다시 컴파일하지 않는다."""

@@ -1,8 +1,11 @@
-"""구체 명령: 음표(추가·삭제·이동·길이), 연주 표현, 클립, 트랙(추가·삭제·순서), 시간 맵, 이름."""
+"""구체 명령: 음표(추가·삭제·이동·길이), 연주 표현, 클립, 트랙(추가·삭제·순서), 시간 맵, 이름, 믹서·인서트 체인."""
 from __future__ import annotations
 
+import math
+
 from ..model.document import ProjectDocument, check_expression
-from ..model.entities import ChannelStrip, Clip, Note, NoteExpression, Timing, Track
+from ..model.effects_registry import EFFECT_REGISTRY, MAX_CHAIN_EFFECTS, clamp_range
+from ..model.entities import ChannelStrip, Clip, EffectInstance, Note, NoteExpression, Timing, Track
 from ..model.timebase import MeterMap, TempoMap, TimeMapError
 from .base import Command, EditPolicy, Problems, Tx
 
@@ -440,3 +443,161 @@ class SetMaster(Command):
 
     def run(self, doc, tx: Tx):
         tx.set_attr("master", self._new(doc))
+
+
+# ---------------------------------------------------------------- 인서트 이펙터 체인(STEP 2 ADDENDUM)
+def _effects_owner(doc, track_id: str | None):
+    """(현재 insert_effects, 그대로 두고 복제할 틀 객체). track_id가 None이면 마스터."""
+    if track_id is None:
+        return doc.master.insert_effects, doc.master
+    strip = doc.mix.get(track_id) or ChannelStrip(track_id=track_id)
+    return strip.insert_effects, strip
+
+
+def _put_effects(tx: Tx, track_id: str | None, owner, new_effects: tuple) -> None:
+    new_owner = owner.model_copy(update={"insert_effects": new_effects})
+    if track_id is None:
+        tx.set_attr("master", new_owner)
+    else:
+        tx.put_in("mix", track_id, new_owner)
+
+
+def _track_problem(doc, track_id: str | None) -> Problems:
+    if track_id is not None and track_id not in doc.tracks:
+        return [("error.cmd.track_missing", {"id": track_id})]
+    return []
+
+
+class AddEffect(Command):
+    """체인 끝에 effect를 추가한다(track_id=None이면 마스터). instance_id는 호출자가 미리 정한다
+    (new_id(), AddTrack/AddClip과 같은 원칙: 명령은 만들 때 모든 값이 정해져 있어야 다시 실행이 정확하다)."""
+    label_key = "cmd.effect_add"
+
+    def __init__(self, track_id: str | None, effect: EffectInstance):
+        self.track_id = track_id
+        self.effect = effect
+
+    def validate(self, doc, policy):
+        P = _track_problem(doc, self.track_id)
+        if P:
+            return P
+        effects, _ = _effects_owner(doc, self.track_id)
+        if self.effect.instance_id in {fx.instance_id for fx in effects}:
+            return [("error.cmd.id_exists", {"id": self.effect.instance_id})]
+        if self.effect.type_id not in EFFECT_REGISTRY:
+            return [("error.cmd.effect_unknown_type", {"type_id": self.effect.type_id})]
+        if len(effects) >= MAX_CHAIN_EFFECTS:
+            return [("error.cmd.effect_chain_full", {"max": MAX_CHAIN_EFFECTS})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        effects, owner = _effects_owner(doc, self.track_id)
+        _put_effects(tx, self.track_id, owner, effects + (self.effect,))
+
+
+class RemoveEffect(Command):
+    label_key = "cmd.effect_remove"
+
+    def __init__(self, track_id: str | None, instance_id: str):
+        self.track_id = track_id
+        self.instance_id = instance_id
+
+    def validate(self, doc, policy):
+        P = _track_problem(doc, self.track_id)
+        if P:
+            return P
+        effects, _ = _effects_owner(doc, self.track_id)
+        if not any(fx.instance_id == self.instance_id for fx in effects):
+            return [("error.cmd.effect_missing", {"id": self.instance_id})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        effects, owner = _effects_owner(doc, self.track_id)
+        _put_effects(tx, self.track_id, owner, tuple(fx for fx in effects if fx.instance_id != self.instance_id))
+
+
+class ReorderEffect(Command):
+    """instance_id를 체인에서 new_index 위치로 옮긴다(0 = 맨 앞)."""
+    label_key = "cmd.effect_reorder"
+
+    def __init__(self, track_id: str | None, instance_id: str, new_index: int):
+        self.track_id = track_id
+        self.instance_id = instance_id
+        self.new_index = new_index
+
+    def validate(self, doc, policy):
+        P = _track_problem(doc, self.track_id)
+        if P:
+            return P
+        effects, _ = _effects_owner(doc, self.track_id)
+        if not any(fx.instance_id == self.instance_id for fx in effects):
+            return [("error.cmd.effect_missing", {"id": self.instance_id})]
+        if not (0 <= self.new_index < len(effects)):
+            return [("error.cmd.effect_index", {})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        effects, owner = _effects_owner(doc, self.track_id)
+        lst = list(effects)
+        i = next(k for k, fx in enumerate(lst) if fx.instance_id == self.instance_id)
+        lst.insert(self.new_index, lst.pop(i))
+        _put_effects(tx, self.track_id, owner, tuple(lst))
+
+
+class SetEffectParam(Command):
+    """파라미터 값 변경(엔진은 인스턴스를 다시 만들지 않고 원자값만 바꾼다, 12.1). 모르는 type_id의
+    파라미터는 범위를 모르므로 유한값이면 통과시킨다(엔진이 바이패스하므로 값은 그대로 보존될 뿐)."""
+    label_key = "cmd.effect_param"
+
+    def __init__(self, track_id: str | None, instance_id: str, name: str, value: float):
+        self.track_id = track_id
+        self.instance_id = instance_id
+        self.name = name
+        self.value = value
+
+    def validate(self, doc, policy):
+        P = _track_problem(doc, self.track_id)
+        if P:
+            return P
+        if not math.isfinite(self.value):
+            return [("error.cmd.mix_value", {})]
+        effects, _ = _effects_owner(doc, self.track_id)
+        fx = next((f for f in effects if f.instance_id == self.instance_id), None)
+        if fx is None:
+            return [("error.cmd.effect_missing", {"id": self.instance_id})]
+        ok, _ = clamp_range(fx.type_id, self.name, self.value)
+        if not ok:
+            return [("error.cmd.effect_param_range", {"name": self.name})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        effects, owner = _effects_owner(doc, self.track_id)
+        new_effects = tuple(
+            fx.model_copy(update={"params": {**fx.params, self.name: self.value}}) if fx.instance_id == self.instance_id
+            else fx for fx in effects)
+        _put_effects(tx, self.track_id, owner, new_effects)
+
+
+class SetEffectEnabled(Command):
+    label_key = "cmd.effect_enabled"
+
+    def __init__(self, track_id: str | None, instance_id: str, enabled: bool):
+        self.track_id = track_id
+        self.instance_id = instance_id
+        self.enabled = enabled
+
+    def validate(self, doc, policy):
+        P = _track_problem(doc, self.track_id)
+        if P:
+            return P
+        effects, _ = _effects_owner(doc, self.track_id)
+        if not any(fx.instance_id == self.instance_id for fx in effects):
+            return [("error.cmd.effect_missing", {"id": self.instance_id})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        effects, owner = _effects_owner(doc, self.track_id)
+        new_effects = tuple(
+            fx.model_copy(update={"enabled": self.enabled}) if fx.instance_id == self.instance_id else fx
+            for fx in effects)
+        _put_effects(tx, self.track_id, owner, new_effects)

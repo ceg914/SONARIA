@@ -363,6 +363,62 @@ class AudioController(QObject):
         dlg.finished.connect(lambda _r: setattr(self, "settings_dialog", None))
         dlg.open()
 
+    def show_effect_chain(self) -> None:
+        """트랙·마스터 인서트 이펙터 체인 진단 대화 상자(STEP 2 ADDENDUM, 구조 검증용)."""
+        from ..audio.effects import default_params
+        from ..commands.edits import AddEffect, RemoveEffect, ReorderEffect, SetEffectEnabled, SetEffectParam
+        from ..model.entities import EffectInstance, new_id
+        from .dialogs.effects import MASTER, EffectChainDialog
+
+        s = self.w.session
+        if s is None:
+            return
+        names = {tid: s.doc.tracks[tid].name for tid in s.doc.track_order if tid in s.doc.tracks}
+        dlg = EffectChainDialog(names, self.w)
+
+        def owner_effects(track_id: str):
+            doc = self.w.session.doc
+            owner = doc.master if track_id == MASTER else doc.mix.get(track_id)
+            return owner.insert_effects if owner is not None else ()
+
+        def refresh(track_id: str) -> None:
+            dlg.set_chain([{"instance_id": fx.instance_id, "type_id": fx.type_id, "enabled": fx.enabled,
+                           "params": dict(fx.params)} for fx in owner_effects(track_id)])
+
+        def apply_cmd(cmd) -> None:
+            if self.w.run_command(cmd) and self.service is not None:
+                self.service.apply_mix(self.w.session.doc)
+
+        def on_add(track_id: str, type_id: str) -> None:
+            tid = None if track_id == MASTER else track_id
+            fx = EffectInstance(instance_id=new_id(), type_id=type_id, enabled=True, params=default_params(type_id))
+            apply_cmd(AddEffect(tid, fx))
+            refresh(track_id)
+
+        def on_remove(track_id: str, instance_id: str) -> None:
+            apply_cmd(RemoveEffect(None if track_id == MASTER else track_id, instance_id))
+            refresh(track_id)
+
+        def on_reorder(track_id: str, instance_id: str, new_index: int) -> None:
+            apply_cmd(ReorderEffect(None if track_id == MASTER else track_id, instance_id, new_index))
+            refresh(track_id)
+
+        def on_param(track_id: str, instance_id: str, name: str, value: float) -> None:
+            apply_cmd(SetEffectParam(None if track_id == MASTER else track_id, instance_id, name, value))
+
+        def on_enabled(track_id: str, instance_id: str, enabled: bool) -> None:
+            apply_cmd(SetEffectEnabled(None if track_id == MASTER else track_id, instance_id, enabled))
+            refresh(track_id)
+
+        dlg.target_changed.connect(refresh)
+        dlg.add_requested.connect(on_add)
+        dlg.remove_requested.connect(on_remove)
+        dlg.reorder_requested.connect(on_reorder)
+        dlg.param_requested.connect(on_param)
+        dlg.enabled_requested.connect(on_enabled)
+        refresh(dlg.current_target())
+        dlg.open()
+
     def export_audio(self) -> None:
         from .dialogs.audio import RenderDialog
 

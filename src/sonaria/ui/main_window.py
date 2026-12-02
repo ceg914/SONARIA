@@ -232,6 +232,7 @@ class MainWindow(QMainWindow):
         A("tools.tasks", self.show_tasks)
         A("tools.diagnostics", self.show_diagnostics)
         A("tools.audio_settings", lambda: self.audio.show_settings())
+        A("tools.effect_chain", lambda: self.audio.show_effect_chain())
         A("tools.engine_test", self.engine_test)
         A("tools.engine_timecheck", self.engine_timecheck)
         A("tools.library_manager")
@@ -287,7 +288,8 @@ class MainWindow(QMainWindow):
                     "tools.diagnostics"):
             m.addAction(a[aid])
         m.addSeparator()
-        for aid in ("tools.engine_test", "tools.engine_timecheck", "tools.library_manager", "tools.ai"):
+        for aid in ("tools.engine_test", "tools.engine_timecheck", "tools.effect_chain", "tools.library_manager",
+                    "tools.ai"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.help"))
         m.addAction(a["help.about"])
@@ -483,6 +485,7 @@ class MainWindow(QMainWindow):
             a.setEnabled(ok)
             a.setToolTip("" if ok else tr("audio.needs_engine"))
         self.actions_["tools.audio_settings"].setEnabled(self.audio.active)
+        self.actions_["tools.effect_chain"].setEnabled(self.session is not None)
         self.count_in.setEnabled(ok)
 
     def _sync_transport(self):

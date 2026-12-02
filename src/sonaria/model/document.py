@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
 from ..core.errors import ValidationFailed
 from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, LoopRange,
                        Marker, Master, Note, NoteExpression, ProjectInfo, Timing, Track)
+from .effects_registry import clamp_range
 from .timebase import MeterMap, TempoMap, TimeMapError
 
 PART_NAMES = ("info", "timing", "arrangement", "composition", "performance", "instruments", "automation", "mix",
@@ -146,6 +147,16 @@ def _clip_json(c) -> dict:
     return d
 
 
+# STEP 2 ADDENDUM에서 ChannelStrip·Master에 더한 인서트 체인 필드. 비어 있으면 파일에 쓰지 않아, 체인을
+# 쓰지 않는 프로젝트는 ADDENDUM 이전 형식과 바이트 단위로 같다(S2A-08). 읽을 때는 빠진 필드가 기본값(빈
+# 튜플)으로 채워진다(pydantic 기본값, 별도 코드 없음).
+def _strip_or_master_json(m) -> dict:
+    d = m.model_dump(mode="json")
+    if not d.get("insert_effects"):
+        d.pop("insert_effects", None)
+    return d
+
+
 # ---------------------------------------------------------------- 스냅샷
 @dataclass(frozen=True)
 class Snapshot:
@@ -193,8 +204,9 @@ class Snapshot:
             "performance": perf,
             "instruments": _dump_small({"part": "instruments", "schema_version": sv, "instruments": d(by_id(self.instruments))}),
             "automation": _dump_small({"part": "automation", "schema_version": sv, "lanes": d(by_id(self.automation))}),
-            "mix": _dump_small({"part": "mix", "schema_version": sv, "strips": d(by_id(self.mix))}),
-            "master": _dump_small({"part": "master", "schema_version": sv, "master": self.master.model_dump(mode="json")}),
+            "mix": _dump_small({"part": "mix", "schema_version": sv,
+                               "strips": [_strip_or_master_json(s) for s in by_id(self.mix)]}),
+            "master": _dump_small({"part": "master", "schema_version": sv, "master": _strip_or_master_json(self.master)}),
             "assets": _dump_small({"part": "assets", "schema_version": sv, "assets": d(by_id(self.assets))}),
             "extensions": _dump_small({"part": "extensions", "schema_version": sv,
                                        "extensions": self.extensions.model_dump(mode="json")}),
@@ -443,6 +455,24 @@ class ProjectDocument:
         return doc
 
 
+# STEP 2 ADDENDUM: instance_id 중복은 엔진에서 두 슬롯이 같은 EffectProcessor를 가리키게 해 블록마다
+# process()가 두 번 돌아 게인이 제곱되는 등 잘못된 결과를 낳으므로 반드시 거부한다. 파라미터 범위는 알려진
+# 타입(effects_registry.EFFECT_REGISTRY)에 대해서만 검사한다 — 모르는 타입은 엔진이 바이패스할 뿐이라
+# 범위를 모르고, 미래 버전이 쓴 더 넓은 범위를 이 버전이 거부해 파일을 못 열게 하면 안 되기 때문이다.
+def _check_insert_effects(effects) -> list[tuple[str, dict]]:
+    P: list[tuple[str, dict]] = []
+    seen: set[str] = set()
+    for fx in effects:
+        if fx.instance_id in seen:
+            P.append(("error.model.effect_duplicate_instance", {"id": fx.instance_id}))
+        seen.add(fx.instance_id)
+        for name, value in fx.params.items():
+            ok, _ = clamp_range(fx.type_id, name, value)
+            if not ok:
+                P.append(("error.model.effect_param_range", {"id": fx.instance_id, "name": name}))
+    return P
+
+
 def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
     """문서 전체 교차 검증. 문제 목록(문자열 키, 매개변수)을 돌려준다."""
     P: list[tuple[str, dict]] = []
@@ -490,6 +520,8 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
             tgt = doc.tracks.get(snd.target_track_id)
             if tgt is None or tgt.kind != "return":
                 P.append(("error.model.ref_missing", {"what": "return", "id": snd.target_track_id}))
+        P += _check_insert_effects(s.insert_effects)
+    P += _check_insert_effects(doc.master.insert_effects)
     for a in doc.automation.values():
         if a.track_id not in doc.tracks:
             P.append(("error.model.ref_missing", {"what": "track", "id": a.track_id}))

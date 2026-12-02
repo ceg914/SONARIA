@@ -240,6 +240,24 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
             e.set_track_pan(eid, float(m.pan))
             e.set_track_mute(eid, bool(m.mute))
     e.set_master_gain_db(float(src.master.gain_db))
+    # STEP 2 ADDENDUM: 렌더 전용 엔진은 매번 새로 만들어지므로(캐시·diff 없음) 체인을 그대로 한 번에 민다.
+    # 트랙 인서트가 비어 있지 않으면 실시간과 같은 결과가 나와야 하고(S2A-11), 마스터 인서트가 있으면
+    # stem 합과 마스터가 다를 수 있다(12.1 stem 정책, S2A-16).
+    for tid, strip in src.mix.items():
+        if tid not in track_index or not strip.insert_effects:
+            continue
+        eid = track_index[tid]
+        e.set_track_effect_chain(eid, [(fx.type_id, fx.instance_id) for fx in strip.insert_effects])
+        for fx in strip.insert_effects:
+            for name, value in fx.params.items():
+                e.set_track_effect_param(eid, fx.instance_id, name, float(value))
+            e.set_track_effect_enabled(eid, fx.instance_id, fx.enabled)
+    if src.master.insert_effects:
+        e.set_master_effect_chain([(fx.type_id, fx.instance_id) for fx in src.master.insert_effects])
+        for fx in src.master.insert_effects:
+            for name, value in fx.params.items():
+                e.set_master_effect_param(fx.instance_id, name, float(value))
+            e.set_master_effect_enabled(fx.instance_id, fx.enabled)
     return e, track_index, names, problems
 
 

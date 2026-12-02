@@ -150,6 +150,18 @@ class Send(Frozen):
     level_db: float = Field(default=-6.0, ge=-96.0, le=12.0)
 
 
+class EffectInstance(Frozen):
+    """트랙·마스터 인서트 이펙터 한 개(STEP 2 ADDENDUM). instance_id가 같으면 엔진이 같은 처리기 객체를
+    재사용해 파라미터·스무딩 상태를 이어간다(재생성하면 클릭이 날 수 있음, 12.1). type_id가 지금 빌드의
+    레지스트리(audio.effects.EFFECT_REGISTRY)에 없으면 엔진은 조용히 바이패스하고, 저장·열기 왕복에서는
+    그대로 보존한다(12.2) — 그래서 type_id를 알려진 값으로 제한하지 않는다. params의 값 범위는 알려진
+    타입에 대해서만 validate_document가 검사한다(모르는 타입은 건너뜀)."""
+    instance_id: Id
+    type_id: Id
+    enabled: bool = True
+    params: dict[str, float] = Field(default_factory=dict)
+
+
 class ChannelStrip(Frozen):
     track_id: Id
     gain_db: float = Field(default=0.0, ge=-96.0, le=12.0)
@@ -157,6 +169,7 @@ class ChannelStrip(Frozen):
     mute: bool = False
     solo: bool = False
     sends: tuple[Send, ...] = ()
+    insert_effects: tuple[EffectInstance, ...] = Field(default_factory=tuple, max_length=8)  # kMaxChainEffects
 
 
 class Master(Frozen):
@@ -165,6 +178,7 @@ class Master(Frozen):
     export_quality: Literal["standard", "high"] = "standard"  # STEP 1 결정: 표준(실시간과 같음) / 고품질
     export_sample_rate: Literal[44100, 48000] = 48000
     export_bit_depth: Literal[16, 24, 32] = 24
+    insert_effects: tuple[EffectInstance, ...] = Field(default_factory=tuple, max_length=8)
 
 
 # ---------------------------------------------------------------- 시간·자산·정보
