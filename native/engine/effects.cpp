@@ -17,6 +17,15 @@ public:
 
     void process(ProcessBlock& blk) noexcept override {
         const float target = targetLin_.load(std::memory_order_relaxed);
+        // 생성 뒤 이 인스턴스가 처음 맞는 process(): 1.0(항등)에서 목표값으로 램프하지 않고 바로 스냅한다.
+        // 그렇게 하지 않으면, 재생 전 idle 콜백이 process()를 먼저 불러 램프를 소비시키는 경우(실시간)와
+        // 바로 실제 오디오 블록에서 처음 불리는 경우(오프라인 렌더)의 첫 블록이 서로 달라져 S2A-11(오프라인=
+        // 실시간) 결정성이 깨진다(실측으로 확인). "새로 넣은 이펙터"는 넣는 순간부터 그 목표값이어야 한다는
+        // 의미로도 이게 맞다 — 스무딩은 "값이 바뀔 때" 클릭을 막는 것이고, 생성 자체는 값 변경이 아니다.
+        if (!primed_) {
+            curL_ = target;
+            primed_ = true;
+        }
         if (curL_ == target && target == 1.0f) return; // 0 dB에서 안정된 경우: 곱하기조차 하지 않는다(S2A-01 바이패스 동치)
         const float d = (target - curL_) / static_cast<float>(blk.frames > 0 ? blk.frames : 1);
         float c = curL_;
@@ -58,7 +67,8 @@ public:
 private:
     std::atomic<float> gainDb_{0.0f};
     std::atomic<float> targetLin_{1.0f};
-    float curL_ = 1.0f; // 오디오/작업 스레드(이 트랙을 맡은 스레드) 전용, 블록 사이에 이어짐
+    float curL_ = 1.0f;      // 오디오/작업 스레드(이 트랙을 맡은 스레드) 전용, 블록 사이에 이어짐
+    bool primed_ = false;    // 위와 같음: 첫 process() 여부
 };
 
 // ---------------------------------------------------------------- Soft Clip
@@ -74,6 +84,10 @@ public:
         // 바이패스(enabled=false)뿐이다(STEP_2_TEST_PLAN 12.1). ADDENDUM도 Soft Clip의 원신호 동일성은
         // 요구하지 않는다고 명시한다.
         const float target = targetLin_.load(std::memory_order_relaxed);
+        if (!primed_) { // GainEffect::process 쪽 주석 참고(S2A-11 결정성: 생성 뒤 첫 호출은 램프 없이 스냅)
+            curDrive_ = target;
+            primed_ = true;
+        }
         const float d = (target - curDrive_) / static_cast<float>(blk.frames > 0 ? blk.frames : 1);
         float c = curDrive_;
         for (int i = 0; i < blk.frames; ++i) {
@@ -121,6 +135,7 @@ private:
     std::atomic<float> driveDb_{0.0f};
     std::atomic<float> targetLin_{1.0f};
     float curDrive_ = 1.0f;
+    bool primed_ = false;
 };
 
 // ---------------------------------------------------------------- 레지스트리

@@ -107,3 +107,41 @@ def test_s2_08b_cxx_probe(native):
                                                          "FluidSynth DLL·CRT 안의 malloc은 이 도구로 셀 수 없다(Linux는 S2-08a가 malloc까지 셈)",
                                                 "criterion": "오디오·작업 스레드 C++ 할당 0, 양성 대조군(콜백 안 new, 작업 스레드 new) 검출"})
     assert ok, [r for r in runs if not r.get("pass")][:3]
+
+
+# ---------------------------------------------------------------- S2A-09(ADDENDUM)
+# step2(ilc=2 / scenario="step2") 자체는 바꾸지 않는다. 체인 추가·제거·순서바꿈·파라미터 변경·바이패스는
+# 새 시나리오(glibc: ilc=3, cxx: "step2_chain")로만 추가해, 기존 S2-08a·b가 재는 것과 뒤섞이지 않게 한다.
+# 두 계측기 결과를 한 record() 호출에 같이 담는다(record는 파일을 통째로 덮어써서, test_id가 같은 두 번째
+# 호출이 첫 번째 결과를 지워 버리기 때문).
+def test_s2a_09_chain_alloc(native):
+    runs, ok, blocked = [], True, []
+    probe = build_dir() / "rt_alloc_probe"
+    if sys.platform.startswith("linux") and probe.is_file():
+        r = _run([str(probe), "testpulse", "-", "0", str(STEP2_SECONDS), "256", "3", "4", "8"])
+        r.update(tool="rt_alloc_probe(ilc=3)")
+        r["pass"] = ("error" not in r and r["mallocs_after_first_second"] == 0 and r["mallocs_first_second"] == 0
+                     and r["control_mallocs_own"] > 0 and r["worker_hook_starts"] == 3 and r["control_mallocs_worker"] >= 3)
+        ok &= r["pass"]
+        runs.append(r)
+    elif sys.platform.startswith("linux"):
+        blocked.append("rt_alloc_probe 없음")
+    exe = build_dir() / ("rt_alloc_probe_cxx.exe" if os.name == "nt" else "rt_alloc_probe_cxx")
+    if exe.is_file():
+        r = _run([str(exe), "testpulse", "-", "0", str(STEP2_SECONDS), "256", "4", "8", "step2_chain"])
+        r.update(tool="rt_alloc_probe_cxx(step2_chain)")
+        r["pass"] = ("error" not in r and r["news_total"] == 0 and r["audio_positive_control"] >= 1
+                     and r["worker_positive_control"] >= 3 and r["clean_shutdown"])
+        ok &= r["pass"]
+        runs.append(r)
+    else:
+        blocked.append("rt_alloc_probe_cxx 없음")
+    if not runs:
+        record("S2A-09", "BLOCKED", {"reason": "; ".join(blocked)})
+        pytest.skip("계측기 없음")
+    record("S2A-09", "PASS" if ok else "FAIL",
+          {"runs": runs, "blocked": blocked, "platform": sys.platform,
+           "criterion": "재생 중 트랙·마스터 체인 추가·제거·순서바꿈·파라미터 변경·바이패스를 기존 step2 믹서 "
+                        "명령과 섞어도 오디오·작업 스레드 할당 0, 양성 대조군은 검출됨(12.3). rt_alloc_probe는 "
+                        "Linux(glibc)만, rt_alloc_probe_cxx는 Linux·Windows 모두"})
+    assert ok, [r for r in runs if not r.get("pass")]

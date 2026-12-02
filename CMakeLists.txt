@@ -168,9 +168,38 @@ if(SONARIA_BUILD_TESTS)
 
   # ASan 스트레스(S2A-10): 같은 체인 교체 시나리오를 AddressSanitizer로 빌드해 UAF·이중 해제를 잡는다.
   # Linux + GCC/Clang 전용(MSVC ASan은 CI 환경이 달라 범위 밖). 느릴 수 있어 다른 타깃과 분리한다.
+  #
+  # sonaria_engine 자체가 아니라 sonaria_engine_asan(아래)에 링크한다: test_effects.cpp 하나만
+  # -fsanitize=address로 컴파일해 계측 안 된 sonaria_engine.a(effects.cpp·engine.cpp 등, 실제 경쟁이
+  # 일어나는 곳)에 링크하면 ASan이 그 안의 메모리 접근을 전혀 검사하지 못한다(검토 중 찾음: 이 상태로는
+  # "ASan 클린"이 이름이 말하는 것을 확인하지 못한다). test_effects.cpp는 testpulse 백엔드만 쓰므로
+  # FluidSynth·sfizz·liquidsfz 없이 엔진 소스만 다시 컴파일해도 된다(PortAudio는 null 장치 경로에 필요).
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT MSVC)
+    add_library(sonaria_engine_asan STATIC
+      native/engine/tempo_map.cpp
+      native/engine/backends.cpp
+      native/engine/engine.cpp
+      native/engine/effects.cpp
+      native/engine/device.cpp)
+    target_include_directories(sonaria_engine_asan PUBLIC native/engine)
+    set_target_properties(sonaria_engine_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD} CXX_STANDARD_REQUIRED ON)
+    target_compile_options(sonaria_engine_asan PRIVATE -Wall -Wextra -Wno-unused-parameter
+                           -fsanitize=address -fno-omit-frame-pointer -g -O1)
+    target_link_options(sonaria_engine_asan PUBLIC -fsanitize=address)
+    target_link_libraries(sonaria_engine_asan PUBLIC Threads::Threads sonaria_backend_common)
+    if(SONARIA_WITH_PORTAUDIO)
+      if(TARGET portaudio)
+        target_link_libraries(sonaria_engine_asan PRIVATE portaudio)
+      elseif(TARGET portaudio_static)
+        target_link_libraries(sonaria_engine_asan PRIVATE portaudio_static)
+      elseif(TARGET PkgConfig::PORTAUDIO)
+        target_link_libraries(sonaria_engine_asan PRIVATE PkgConfig::PORTAUDIO)
+      endif()
+      target_compile_definitions(sonaria_engine_asan PUBLIC SONARIA_WITH_PORTAUDIO=1)
+    endif()
+
     add_executable(test_effects_asan native/tests/test_effects.cpp)
-    target_link_libraries(test_effects_asan PRIVATE sonaria_engine)
+    target_link_libraries(test_effects_asan PRIVATE sonaria_engine_asan)
     target_compile_options(test_effects_asan PRIVATE -fsanitize=address -fno-omit-frame-pointer -g -O1)
     target_link_options(test_effects_asan PRIVATE -fsanitize=address)
     set_target_properties(test_effects_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})

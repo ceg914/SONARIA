@@ -304,6 +304,17 @@ void Engine::clearAll() {
     regionSpecs_.clear();
     audioBuffers_.clear();
     tempo_.setPoints({TempoPoint{0, 120.0}});
+    // STEP 2 ADDENDUM: 마스터 인서트 체인도 비운다. 트랙 체인은 Track 객체가 소유자라 graveyard로 가면서
+    // 같이 사라지지만, 마스터 체인은 트랙과 무관한 엔진 레벨 상태라 여기서 직접 비워야 한다(비우지 않으면
+    // 새 프로젝트를 열 때 — 또는 아무 프로젝트도 없을 때 — 옛 마스터 체인이 그대로 남는다).
+    {
+        auto chain = std::make_unique<EffectChain>();
+        chain->generation = nextGeneration_++;
+        EffectChain* raw = chain.get();
+        masterChainGraveyard_.emplace_back(chain->generation, std::move(ownedMasterChain_));
+        ownedMasterChain_ = std::move(chain);
+        pendingMasterChain_.exchange(raw, std::memory_order_acq_rel);
+    }
     publishTrackSet();
     publishTimeline(compile({}));
 }
