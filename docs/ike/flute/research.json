@@ -1,0 +1,1796 @@
+{
+  "schema": "ike.research.v1",
+  "instrument": "flute",
+  "profile_id": "profile.flute.concert",
+  "generated": "2026-12-15",
+  "produced_by": "claude (single model, 조사 세션)",
+  "protocol": "docs/ike/IKE_VALIDATION_PROTOCOL.md",
+  "source_acquisition": {
+    "method": "curl through session proxy, html→text with python stdlib html.parser; 각 sources[].snapshot_sha256은 내려받은 HTML 파일의 SHA-256. 모든 excerpt는 변환한 본문에 그대로 있음을 빌드 스크립트가 자동 확인(공백 정규화 후 부분 문자열 비교)",
+    "not_read": [
+      {
+        "url": "https://www.philharmonia.co.uk/explore/instruments/flute",
+        "reason": "www 없는 philharmonia.co.uk로 이동하는데 이 환경에서 허용되지 않아 읽지 못함(read=failed). 근거에 쓰지 않음"
+      },
+      {
+        "url": "https://www.vsl.co.at/academy/woodwinds/concert-flute",
+        "reason": "자바스크립트로 그리는 페이지라 내려받은 본문이 비어 있음(read=failed). 근거에 쓰지 않음"
+      }
+    ],
+    "web_fetch_agent_note": "웹 읽기 에이전트 도구는 DNS 해석 실패로 쓸 수 없었다. 허용 목록 변경 뒤에도 같았고 curl만 프록시를 통과했다"
+  },
+  "claims": [
+    {
+      "id": "FLT-I-001",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "family",
+      "statement": "플루트(서양 콘서트 플루트)는 목관악기 계열로 분류된다.",
+      "scope": "서양 콘서트 플루트(C 플루트). 금속제여도 목관악기 분류",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Western concert flute — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+          "accessed": "2026-12-15",
+          "locator": "Infobox 및 본문 첫 절",
+          "excerpt": "The flute is a transverse (or side-blown) woodwind instrument that is closed at the blown end.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "ac59208ad45285b658798c12d40448a4ee9ab29263bc55f3168dec6c332128f9"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "문서 제목·분류(Woodwinds)",
+          "excerpt": "Woodwinds | The Flute Family",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        },
+        {
+          "origin_group": "wikipedia",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute 절 첫 문단(위키백과 문장과 거의 같음 → 같은 원천으로 센다)",
+          "excerpt": "The flute is a transverse (or side-blown) woodwind instrument that is closed at the blown end.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "note": "위키백과 문장을 옮긴 것으로 보여 독립 근거로 세지 않음",
+          "derived_from": "wiki_flute"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "woodwinds",
+      "status_rationale": "독립 원천 그룹 2(wikipedia, freund_cutler), 비백과 1 이상",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-002",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "transposition_semitones",
+      "statement": "표준 C 플루트는 이조하지 않는 악기다(기보음 = 실음).",
+      "scope": "표준 C 플루트. 피콜로(기보보다 1옥타브 위로 소리남)·알토 플루트(G조, 기보보다 완전4도 아래)·베이스 플루트는 해당하지 않음",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Construction",
+          "excerpt": "The flute (or C flute) does not transpose.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41"
+        },
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Transposing instrument — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Transposing_instrument",
+          "accessed": "2026-12-15",
+          "locator": "본문, 크기별 악기 예시 문단",
+          "excerpt": "flutes (the piccolo, transposing at the octave, the standard concert-pitch flute, and the alto flute in G)",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "d6d69d7a1cc3ce9a77bf22fe8a7b5e4dffebbd684f83a1d22dd1915940ec2c91",
+          "note": "'standard concert-pitch flute'로 표준 플루트를 콘서트 피치 악기로 구분함"
+        },
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Western concert flute — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+          "accessed": "2026-12-15",
+          "locator": "Flute family 절(기기 크기)",
+          "excerpt": "The piccolo reads music in C (like the standard flute), but sounds one octave higher.",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "ac59208ad45285b658798c12d40448a4ee9ab29263bc55f3168dec6c332128f9",
+          "note": "표준 플루트가 기보 그대로 소리남을 간접적으로 뒷받침"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": 0,
+      "status_rationale": "독립 원천 그룹 2(stevens_abrick, wikipedia)가 yes, stevens는 비백과",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-003",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "notation",
+      "statement": "플루트는 높은음자리표(G 음자리표)로 기보한다.",
+      "scope": "표준 C 플루트",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Clef — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Clef",
+          "accessed": "2026-12-15",
+          "locator": "Clef > Treble clef 절",
+          "excerpt": "Instruments that use the treble clef include violin, flute, oboe, cor anglais, all clarinets, all saxophones, horn, trumpet, cornet, vibraphone, xylophone, mandolin, recorder, bagpipe and guitar.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "80556cdad2f2070ba8f035749cf0fc19f35199f3d12c4e8c9e15df75ebbd774d"
+        }
+      ],
+      "conflicts": [],
+      "status": "held",
+      "approved_value": null,
+      "status_rationale": "독립 원천 그룹 1개(백과사전류뿐). 다른 그룹에서 이 사실을 직접 말하는 문장을 읽지 못함",
+      "notes": "사소한 사실이지만 프로토콜 4장 기준(독립 2그룹, 비백과 1 이상)을 적용해 보류. 허용된 사이트 안에서 두 번째 그룹 문장을 찾지 못함",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "held",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 1
+    },
+    {
+      "id": "FLT-I-004",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "range_general_midi[0]",
+      "statement": "C 풋 조인트가 달린 표준 플루트의 최저음은 C4(MIDI 60)다.",
+      "scope": "C 풋 조인트. 옥타브 표기는 scientific(C4=가운데 도, MIDI 60)",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Western concert flute — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+          "accessed": "2026-12-15",
+          "locator": "Playing range 및 Foot joint 절",
+          "excerpt": "C foot – a foot joint with a lowest note of middle C (C4); typical on student flutes.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "ac59208ad45285b658798c12d40448a4ee9ab29263bc55f3168dec6c332128f9",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Instrument essentials, 피콜로 단락",
+          "excerpt": "The piccolo’s lowest written note is D4, not C4 as in the flute.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Range",
+          "excerpt": "Range = (B2)C3-C6(G6)",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+          "note": "원문 표기 C3 = scientific C4(60)"
+        },
+        {
+          "origin_group": "unsw_wolfe",
+          "kind": "secondary",
+          "title": "Acoustic measurements of a modern flute C foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+          "url": "https://phys.unsw.edu.au/music/flute/modernC/results.html",
+          "accessed": "2026-12-15",
+          "locator": "첫 설명 문단",
+          "excerpt": "The C foot flute, as illustrated, is shorter than one with a B foot and so does not play B3.",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "51835a3335b3ff1734525f8e9ed51ae96788919521b21aac57aa383a52fc1967",
+          "note": "C 풋은 B3을 못 낸다는 진술(최저음이 C4라는 값은 직접 적지 않음)"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": {
+        "midi": 60,
+        "note": "C4",
+        "condition": "C 풋 조인트"
+      },
+      "status_rationale": "독립 원천 그룹 3 이상(wikipedia, freund_cutler, stevens_abrick), 비백과 포함",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 3
+    },
+    {
+      "id": "FLT-I-005",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "range_general_midi[0]",
+      "statement": "B3(MIDI 59)은 B 풋 조인트가 달린 플루트에서만 나온다. B 풋은 선택 사양이다.",
+      "scope": "B 풋 조인트가 있는 플루트. 중급·전문가용 선택 사양이며 유럽에서는 덜 흔함. scientific 표기",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "unsw_wolfe",
+          "kind": "secondary",
+          "title": "Acoustic measurements of a modern flute B foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+          "url": "https://phys.unsw.edu.au/music/flute/modernB/results.html",
+          "accessed": "2026-12-15",
+          "locator": "첫 설명 문단",
+          "excerpt": "The B foot flute, as illustrated, is longer than one with a C foot. Its lowest note is B3.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "8164254d504779e7bddf908987747a44081d1bbd52cd7d95b5e64cdc93ab8145",
+          "pitch_convention": "unstated(음 이름 체계는 같은 페이지의 A4·C7 표기와 일관, 별도 명시 없음)"
+        },
+        {
+          "origin_group": "unsw_wolfe",
+          "kind": "secondary",
+          "title": "Acoustic measurements of a modern flute C foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+          "url": "https://phys.unsw.edu.au/music/flute/modernC/results.html",
+          "accessed": "2026-12-15",
+          "locator": "첫 설명 문단",
+          "excerpt": "The C foot flute, as illustrated, is shorter than one with a B foot and so does not play B3.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "51835a3335b3ff1734525f8e9ed51ae96788919521b21aac57aa383a52fc1967"
+        },
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Western concert flute — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+          "accessed": "2026-12-15",
+          "locator": "Foot joint 절",
+          "excerpt": "B foot – a foot joint with a lowest note of B below middle C (B3), which is an option for intermediate and professional flutes.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "ac59208ad45285b658798c12d40448a4ee9ab29263bc55f3168dec6c332128f9",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락",
+          "excerpt": "Most American flutists at the advanced high-school level and beyond have instruments with the additional low B3 foot",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+          "note": "같은 단락에 '유럽에서는 B 풋이 덜 흔하고 일부 연주자는 음색이 미묘하게 바뀐다는 이유로 쓰지 않는다'는 문장이 있음"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Construction",
+          "excerpt": "with an alternate low B foot that allows an extra 1/2 step lower.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": {
+        "midi": 59,
+        "note": "B3",
+        "condition": "B 풋 조인트 필요(선택 사양)"
+      },
+      "status_rationale": "독립 원천 그룹 4(unsw_wolfe, wikipedia, freund_cutler, stevens_abrick)",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 4
+    },
+    {
+      "id": "FLT-I-006",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "range_general_midi[1]",
+      "statement": "표준 플루트 음역의 관례적 윗한계는 C7(MIDI 96)이다.",
+      "scope": "표준 C 플루트의 관례적 음역. D7 이상은 007·008로 따로 다룸. scientific 표기",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Western concert flute — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+          "accessed": "2026-12-15",
+          "locator": "Playing range",
+          "excerpt": "The range of the standard C concert flute is C4 to C7, although higher notes are possible. Some professional models may have a key for low B3.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "ac59208ad45285b658798c12d40448a4ee9ab29263bc55f3168dec6c332128f9",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Range",
+          "excerpt": "Range = (B2)C3-C6(G6)",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+          "note": "C6 = scientific C7(96). 괄호 안은 극단 음(005·008과 연결)"
+        }
+      ],
+      "conflicts": [
+        {
+          "value": "D7",
+          "source": "wiki_flute",
+          "statement": "The flute's highest pitch is usually given as C7 or (in more modern flute literature) D7.",
+          "reason": "범위 차이: 관례적 한계 C7 대 현대 문헌의 D7. 007로 분리"
+        }
+      ],
+      "status": "approved",
+      "approved_value": {
+        "midi": 96,
+        "note": "C7",
+        "condition": "관례적 윗한계"
+      },
+      "status_rationale": "독립 원천 그룹 2(wikipedia, stevens_abrick). 상충은 범위 차이로 풀림(007로 분리)",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-007",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "range_general_midi[1]",
+      "statement": "D7(MIDI 98)은 연주할 수 있고 20세기 악보에 나오지만, 지판·음정·셈여림 조절이 매우 어렵다.",
+      "scope": "현대 문헌·숙련 연주자. 표준 음역의 안전한 범위가 아님. scientific 표기",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Western concert flute — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+          "accessed": "2026-12-15",
+          "locator": "Playing range",
+          "excerpt": "The flute's highest pitch is usually given as C7 or (in more modern flute literature) D7. More experienced flautists are able to reach up to F♯7, but notes above D7 are difficult to produce.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "ac59208ad45285b658798c12d40448a4ee9ab29263bc55f3168dec6c332128f9",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락",
+          "excerpt": "D7 appears in many 20th-century scores, but should be used with an awareness of difficulty since fingering patterns, intonation, and especially dynamic control this high are extremely demanding.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": {
+        "midi": 98,
+        "note": "D7",
+        "condition": "연주 가능, 매우 어려움. 현대 문헌에서 윗한계로 적기도 함"
+      },
+      "status_rationale": "독립 원천 그룹 2(wikipedia, freund_cutler)",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-008",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "range_general_midi[1]",
+      "statement": "D7을 넘는 극단 음(E7~F♯7)은 숙련 연주자가 낼 수 있다고 보고되지만 윗한계 값이 자료마다 다르다.",
+      "scope": "극단 음역. 숙련 연주자 한정. 프로필의 안전 음역에는 쓰지 않음. scientific 표기",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Western concert flute — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+          "accessed": "2026-12-15",
+          "locator": "Playing range",
+          "excerpt": "More experienced flautists are able to reach up to F♯7, but notes above D7 are difficult to produce.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "ac59208ad45285b658798c12d40448a4ee9ab29263bc55f3168dec6c332128f9",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락",
+          "excerpt": "The high E7, when possible, is more dramatically stunning than lucidly musical.",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+          "note": "E7을 '가능할 때'라고만 함"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Range",
+          "excerpt": "Range = (B2)C3-C6(G6)",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+          "note": "괄호 안 (G6) = scientific G7(103). 극단 윗음으로 적음"
+        },
+        {
+          "origin_group": "unsw_wolfe",
+          "kind": "secondary",
+          "title": "Acoustic measurements of a modern flute B foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+          "url": "https://phys.unsw.edu.au/music/flute/modernB/results.html",
+          "accessed": "2026-12-15",
+          "locator": "Non-standard fingerings 목록",
+          "excerpt": "C7 C#7 D#7 F#7",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "8164254d504779e7bddf908987747a44081d1bbd52cd7d95b5e64cdc93ab8145",
+          "note": "F#7까지 대체 지법 목록에 있음. 최고음을 직접 진술하지는 않음"
+        }
+      ],
+      "conflicts": [
+        {
+          "value": "E7",
+          "source": "timbre",
+          "reason": "최고음 표현이 '가능할 때'라는 조건부"
+        },
+        {
+          "value": "G7",
+          "source": "stev06b",
+          "reason": "Adler 계열 극단 음역 표기. 옥타브 환산 필요"
+        }
+      ],
+      "status": "conditional",
+      "approved_value": {
+        "midi": 102,
+        "note": "F♯7",
+        "condition": "극단 음. 숙련 연주자. 자료별 최고음: E7(timbre, '가능할 때') / F♯7(wikipedia) / G7(stevens 환산)"
+      },
+      "status_rationale": "윗한계 값이 E7·F♯7·G7로 갈려 확정 불가. '최소 F♯7까지 보고됨'만 조건부로 채택",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "conditional",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 1
+    },
+    {
+      "id": "FLT-I-009",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "range_recommended_midi[1]",
+      "statement": "A6(MIDI 93) 위부터는 음색이 날카로워지고 조절이 급격히 어려워진다. 다만 경계가 자료마다 G6~A6로 다르다.",
+      "scope": "오케스트레이션 관점의 '편안한 윗음역'. 제품의 권장 음역(range_recommended)은 이 사실에서 정하는 설계값이지 사실이 아님. scientific 표기",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락",
+          "excerpt": "Notes above the staff are clear, powerful, and expressive up to A6, becoming much more difficult to control as the range moves to C7 and beyond.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락(셋째 문단)",
+          "excerpt": "From A6 upward, it is very difficult to play the flute without some shrillness",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Range characteristics 6항",
+          "excerpt": "The notes above G5 are brilliant and become loud and even shrill in the very highest register",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+          "note": "G5 = scientific G6(91)"
+        }
+      ],
+      "conflicts": [
+        {
+          "value": "G6(91)",
+          "source": "stev06b",
+          "reason": "'brilliant … shrill'의 시작을 G 위로 적음. A6와 온음 차이. 같은 현상에 대한 다른 표현일 수 있음"
+        }
+      ],
+      "status": "conditional",
+      "approved_value": {
+        "midi_upper_edge": [
+          91,
+          93
+        ],
+        "note": "G6~A6",
+        "condition": "경계는 G6(stevens 환산)~A6(freund_cutler). 권장 음역 상한 93은 이 범위의 위쪽 끝과 일치"
+      },
+      "status_rationale": "두 그룹이 같은 방향이지만 경계가 온음 다르다 → 조건부",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "conditional",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-010",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "polyphony",
+      "statement": "표준 연주에서 플루트는 한 번에 한 음만 낸다(단선율). 두 음 이상은 멀티포닉(특수 운지·앙부슈어)으로만 나온다.",
+      "scope": "표준 연주. 멀티포닉은 011에서 예외로 다룸",
+      "basis": "inference",
+      "premises": [
+        "FLT-I-011"
+      ],
+      "sources": [
+        {
+          "origin_group": "unsw_wolfe",
+          "kind": "secondary",
+          "title": "Acoustic measurements of a modern flute B foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+          "url": "https://phys.unsw.edu.au/music/flute/modernB/results.html",
+          "accessed": "2026-12-15",
+          "locator": "Multiphonics 절",
+          "excerpt": "For normal fingerings (table above) and for low notes, the frequencies of the minima are in harmonic ratios (f, 2f, 3f ...). For the note with frequency f, its harmonics are supported by these minima (giving it a bright timbre).",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "8164254d504779e7bddf908987747a44081d1bbd52cd7d95b5e64cdc93ab8145",
+          "note": "정상 운지는 기본음 f 하나의 배음 구조로 설명하고, 두 음은 멀티포닉 운지로 구분함. '단선율'이라는 문장은 없음"
+        }
+      ],
+      "conflicts": [],
+      "status": "conditional",
+      "approved_value": "표준 연주=단선율. 예외: 멀티포닉(011)",
+      "status_rationale": "'한 번에 한 음'을 직접 말하는 문장이 없다. 011(승인)을 전제로 한 추론이며 조건부",
+      "notes": "직접 근거 문장을 못 찾음. 추론임을 표시",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "conditional",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 0
+    },
+    {
+      "id": "FLT-I-011",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "polyphony",
+      "statement": "플루트로 두 음 이상을 동시에 내는 멀티포닉이 가능하며 특수 운지와 앙부슈어가 필요하다(확장 기법).",
+      "scope": "확장 기법. 재현성이 낮고 연주자·악기별로 다름",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Multiphonic — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Multiphonic",
+          "accessed": "2026-12-15",
+          "locator": "첫 문단",
+          "excerpt": "On woodwind instruments—e.g., saxophone, clarinet, oboe, bassoon, flute, and recorder—multiphonics can be produced either with new fingerings, by using different embouchures, or voicing the throat with conventional fingerings.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "fa826a09c9df337f8fd547315f33cd4bd5d8e366bf81ae0da8d82c3031cb56d2"
+        },
+        {
+          "origin_group": "unsw_wolfe",
+          "kind": "secondary",
+          "title": "Acoustic measurements of a modern flute B foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+          "url": "https://phys.unsw.edu.au/music/flute/modernB/results.html",
+          "accessed": "2026-12-15",
+          "locator": "Multiphonics 절",
+          "excerpt": "With suitable embouchure, it is often possible to sound the two notes with frequencies g and f simultaneously.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "8164254d504779e7bddf908987747a44081d1bbd52cd7d95b5e64cdc93ab8145"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "가능. 특수 운지·앙부슈어 필요",
+      "status_rationale": "독립 원천 그룹 2(wikipedia, unsw_wolfe), 비백과 1",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-012",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "physical_limits",
+      "statement": "플루트는 다른 관악기보다 공기를 많이 써서 긴 지속 악구가 호흡으로 제한된다.",
+      "scope": "표준 연주. 호흡 계획·플루트 교대 연주로 보완",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락(호흡)",
+          "excerpt": "Flutes require more air (and more breaths) than other wind instruments. Overlapping two flutes is a useful solution when an endless stream of music is desired",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Range characteristics 2항",
+          "excerpt": "The Flute requires a lot of breath so very long sustained passages can be difficult especially in the extreme registers.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "호흡에 따른 프레이즈·지속 길이 제한",
+      "status_rationale": "독립 원천 그룹 2(freund_cutler, stevens_abrick), 둘 다 비백과",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-013",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "envelope",
+      "statement": "플루트 음은 호흡이 이어지는 동안 일정한 세기로 지속되고, 타악기·발현악기와 달리 고유한 감쇠가 없다. 시작은 텅잉 또는 호흡으로 한다.",
+      "scope": "표준 연주",
+      "basis": "inference",
+      "premises": [
+        "FLT-I-012"
+      ],
+      "sources": [
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락(호흡)",
+          "excerpt": "Flutes require more air (and more breaths) than other wind instruments. Overlapping two flutes is a useful solution when an endless stream of music is desired",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "note": "호흡이 지속을 좌우한다는 점만 뒷받침. '고유 감쇠 없음'과 시작 방식은 직접 진술이 없음"
+        }
+      ],
+      "conflicts": [],
+      "status": "held",
+      "approved_value": null,
+      "status_rationale": "'고유 감쇠 없음'·시작 방식(텅잉/호흡)을 직접 말하는 읽은 문장이 없다. 012가 승인이어도 추론이 전제 밖으로 나간다",
+      "notes": "기존 flute.json의 envelope 문구('호흡 시작(텅잉)', '호흡 유지 동안 지속')에 해당. 패치 층 FLT-P-004(루프 없음)와 구분",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "held",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 0
+    },
+    {
+      "id": "FLT-I-014",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "physical_limits",
+      "statement": "플루트의 저음역은 음량이 작다.",
+      "scope": "저음역(하위 절반 이하, 특히 가장 아래 4도). 다른 소리에 쉽게 덮인다는 문장(freund_cutler)은 보조 근거로만 쓰고 주장 범위에 넣지 않음. scientific 표기",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락",
+          "excerpt": "The flute’s volume is weaker in the lower half of its range; any note written in the staff or below will contribute little to a full orchestral tutti.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Register Colors 단락",
+          "excerpt": "The lowest octave is the register where the greatest degree of color variation is possible, but it is a register that can be easily covered by competing textures above a p dynamic level.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6",
+          "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Range characteristics 4항",
+          "excerpt": "The lowest 4th from C to F are very soft but lush and wonderful.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+          "note": "최저 4도(C~F)가 매우 여리다는 진술"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "저음역은 음량이 작음",
+      "status_rationale": "독립 원천 그룹 2(freund_cutler, stevens_abrick), 둘 다 비백과. 두 자료의 '저음역' 범위 표현은 다르지만 방향이 같음",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-015",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "techniques",
+      "statement": "플루트로 레가토(이음줄, 텅잉 없는 연결) 연주가 가능하다.",
+      "scope": "표준 연주",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Passages 단락(발췌 해설)",
+          "excerpt": "double-tongued legato in the Rimsky-Korsakov and Saint-Saëns",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Passages 단락(Stravinsky 발췌)",
+          "excerpt": "slurred arpeggio sweeps",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Articulation 소제목 목록",
+          "excerpt": "Articulation Legato Non-Legato (default) Staccato Staccatissimo Soft Tongue Tenuto Flutter Tongue",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "note": "문장이 아니라 소제목과 음원 링크 목록"
+        }
+      ],
+      "conflicts": [],
+      "status": "held",
+      "approved_value": null,
+      "status_rationale": "yes인 독립 그룹이 freund_cutler 하나뿐이고 stevens는 소제목 목록(partial)이다",
+      "notes": "두 번째 그룹의 문장 하나만 확보하면 승인 가능한 사소한 주장",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "held",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 1
+    },
+    {
+      "id": "FLT-I-016",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "techniques",
+      "statement": "플루트로 스타카토(떼어서 연주) 연주가 가능하다.",
+      "scope": "표준 연주",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Passages 단락(발췌 해설)",
+          "excerpt": "single-tongued staccato in the Rossini",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Articulation 소제목 목록",
+          "excerpt": "Articulation Legato Non-Legato (default) Staccato Staccatissimo Soft Tongue Tenuto Flutter Tongue",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "note": "문장이 아니라 소제목 목록"
+        }
+      ],
+      "conflicts": [],
+      "status": "held",
+      "approved_value": null,
+      "status_rationale": "yes인 독립 그룹이 freund_cutler 하나뿐이다",
+      "notes": "015와 같은 사유",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "held",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 1
+    },
+    {
+      "id": "FLT-I-017",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "techniques",
+      "statement": "플루트는 비브라토를 쓰고, 비브라토 세기의 변화가 다른 관악기보다 효과적이다.",
+      "scope": "표준 연주. 비브라토를 어떻게 만드는지(횡격막·목)는 이 조사의 범위 밖",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락(기법)",
+          "excerpt": "Variations in the intensity of vibrato (including non-vibrato) are more effective for the flute than for any other wind instrument.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Coloristic effects 2항",
+          "excerpt": "Wide vibrato",
+          "read": "full",
+          "supports": "partial",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41",
+          "note": "'넓은 비브라토'가 색채 효과로 나열됨. 일반 비브라토 사용을 말하는 문장은 아님"
+        }
+      ],
+      "conflicts": [],
+      "status": "held",
+      "approved_value": null,
+      "status_rationale": "yes인 독립 그룹이 freund_cutler 하나뿐이다",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "held",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 1
+    },
+    {
+      "id": "FLT-I-018",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "techniques",
+      "statement": "플루트로 플러터 텅잉(프룰라토)이 가능하다.",
+      "scope": "확장 기법으로 분류하는 자료가 있음(stevens의 'Coloristic effects'). 표기: Flz./Flt.",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Coloristic effects 1항",
+          "excerpt": "1. Fluttertongue (Adler CD 2-42). As described in chapter 6 Rolling the R produces a tremolo effect.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 15 (Andy Brick, Stevens Institute of Technology)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_15.html",
+          "accessed": "2026-12-15",
+          "locator": "관악 기법 표(Flutter Tongue 항)",
+          "excerpt": "Flutter Tongue Best = Flute = Nothing in the mouth.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "444d151f5ce9ba244d6eff1a407a61277d117017199e4adc32f2736e95dd4736",
+          "note": "같은 저자의 다른 페이지. 같은 원천 그룹으로 센다"
+        },
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Flutter-tonguing — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Flutter-tonguing",
+          "accessed": "2026-12-15",
+          "locator": "History 단락",
+          "excerpt": "Tchaikovsky makes the flutes flutter-tongue to depict the cascading river of rose-oil",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "a3f683d89d0629c5f2e540213e59ca56484e2b091050f73f286b18d9ddcfc3ce"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "가능",
+      "status_rationale": "독립 원천 그룹 2(stevens_abrick, wikipedia), stevens는 비백과",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-019",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "techniques",
+      "statement": "플루트는 더블 텅잉·트리플 텅잉을 쉽게 한다.",
+      "scope": "표준 기법",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Articulation 1항",
+          "excerpt": "the flutes easily handle double and triple tonguing.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Passages 단락(발췌 해설)",
+          "excerpt": "double-tongued legato in the Rimsky-Korsakov and Saint-Saëns",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        },
+        {
+          "origin_group": "wikipedia",
+          "kind": "tertiary",
+          "title": "Tonguing (redirect from Double-tonguing) — Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Double-tonguing",
+          "accessed": "2026-12-15",
+          "locator": "Tonguing 문서, 플루트 단락",
+          "excerpt": "With this roof articulation the flutist thinks of the words dah-dah and for double tonguing it is dah-gah-dah-gah.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "8ec055e292865af666e1dd12e0648cdcd7b71f10e9c459f10fe2f5cb99658e79"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "가능",
+      "status_rationale": "독립 원천 그룹 3(stevens_abrick, freund_cutler, wikipedia)",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 3
+    },
+    {
+      "id": "FLT-I-020",
+      "layer": "instrument",
+      "claim_type": "fact",
+      "profile_field": "techniques",
+      "statement": "플루트 하모닉스(낮은 음 운지에서 배음으로 올려 부는 기법)가 가능하며 플루트 악보에서 가장 흔한 관악 하모닉스다.",
+      "scope": "여기서 '하모닉스'는 현악의 자연·인공 하모닉이 아니라 같은 운지로 윗배음(3배음부터)을 부는 플루트 기법",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+          "accessed": "2026-12-15",
+          "locator": "Flute > Coloristic effects 3항",
+          "excerpt": "Since the flute family produces the middle register by overblowing the same fingering as the lowest register, the first effective harmonic is the 3nd partial (2nd harmonic above the fundamental) at 8va+5th.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "999a418028acb0237682c2e723e5de5678bfc1f4bafcf948aed70c23f77e2e41"
+        },
+        {
+          "origin_group": "stevens_abrick",
+          "kind": "secondary",
+          "title": "HMU 397A Orchestration, Class Notes 15 (Andy Brick, Stevens Institute of Technology)",
+          "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_15.html",
+          "accessed": "2026-12-15",
+          "locator": "관악 기법 표(Harmonics 항)",
+          "excerpt": "Harmonics Best = Flute = natural manner of producing first 1+1/2 octaves.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "444d151f5ce9ba244d6eff1a407a61277d117017199e4adc32f2736e95dd4736",
+          "note": "같은 저자의 다른 페이지. 같은 원천 그룹으로 센다"
+        },
+        {
+          "origin_group": "freund_cutler",
+          "kind": "secondary",
+          "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+          "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+          "accessed": "2026-12-15",
+          "locator": "Ranges, Registers & Tremolos 단락(기법)",
+          "excerpt": "Harmonics are more commonly found in flute parts than any other wind instrument.",
+          "read": "full",
+          "supports": "yes",
+          "snapshot_sha256": "676b474210c7665277be9d7d36fb41fb7c4d4fbac05dbefd555e004b00b8c6c6"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "가능(같은 운지로 3배음부터)",
+      "status_rationale": "독립 원천 그룹 2(stevens_abrick, freund_cutler), 둘 다 비백과",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 2
+    },
+    {
+      "id": "FLT-I-021",
+      "layer": "instrument",
+      "claim_type": "design",
+      "profile_field": "techniques",
+      "statement": "'breath_phrasing'은 플루트의 연주 기법이다.",
+      "scope": "해당 없음",
+      "basis": "direct",
+      "premises": [],
+      "sources": [],
+      "conflicts": [],
+      "status": "held",
+      "approved_value": null,
+      "status_rationale": "이 이름의 기법을 다룬 문헌을 찾지 못했다. 기존 flute.json의 'breath_phrasing'은 SONARIA의 모델링 개념(호흡 단위 프레이즈 분할)으로 보인다. 사실 주장이 아니라 설계 항목",
+      "notes": "호흡에 따른 프레이즈 길이 제한은 FLT-I-012로 승인된 사실이다. 제품 쪽에서 breath_phrasing을 유지할지는 STEP 3의 설계 결정",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "held",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ],
+      "independent_groups_supporting": 0
+    },
+    {
+      "id": "FLT-P-001",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.key_range",
+      "statement": "VSCO Flute-KS 패치의 샘플 영역은 MIDI 60~96(C4~C7) 37키를 빈틈없이 덮는다. 악기 음역(FLT-I-005·007·008)보다 좁다.",
+      "scope": "Flute-KS.sfz(sha256 50efda1b…)",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "<region> 94개의 lokey/hikey",
+          "method": "python3 정규식으로 94개 영역의 lokey·hikey를 모아 합집합 계산: 최소 60, 최대 96, 37개 키"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": {
+        "midi_min": 60,
+        "midi_max": 96,
+        "instrument_notes_not_covered": {
+          "below": [
+            59
+          ],
+          "above": [
+            97,
+            98,
+            99,
+            100,
+            101,
+            102
+          ]
+        }
+      },
+      "status_rationale": "저장소 측정 1건(해시·방법 명시)",
+      "notes": "B3(59)·D7(98) 등 악기 음역 밖 키는 이 패치에서 소리가 나지 않는 쪽으로 처리됨(SFZ 영역 없음)",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-002",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.articulations",
+      "statement": "패치는 키스위치 4종을 가진다: C2 지속(비브라토 없음), C#2 지속(비브라토), D2 표현(비브라토), D#2 스타카토.",
+      "scope": "Flute-KS.sfz",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "sw_last / sw_label 헤더",
+          "method": "grep으로 sw_label=·sw_last= 추출: C2 Sustain Non-Vibrato(c2), C#2 Sustain Vibrato(c#2), D2 Expression Vibrato(d2), D#2 Staccato(d#2, 그룹 2개)"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": [
+        "C2 Sustain Non-Vibrato",
+        "C#2 Sustain Vibrato",
+        "D2 Expression Vibrato",
+        "D#2 Staccato"
+      ],
+      "status_rationale": "저장소 측정 1건. STEP 0 기록과 일치",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-003",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.vibrato",
+      "statement": "비브라토는 키스위치로 고르는 두 샘플 세트(C#2, D2)뿐이다. 연속 컨트롤러로 비브라토 깊이·속도를 바꾸는 규정은 없다.",
+      "scope": "Flute-KS.sfz",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "전체 opcode",
+          "method": "opcode 이름 집합을 추출해 locc·hicc·on_locc·on_hicc·lfo·pitcheg 등이 0건임을 확인(대소문자 무시 검색)"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "키스위치 선택식(연속 제어 없음)",
+      "status_rationale": "저장소 측정 1건(부재 확인)",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-004",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.sustain_loop",
+      "statement": "패치에는 샘플 루프 opcode가 없어 지속음은 샘플이 끝나면 멈춘다(STEP 0 측정: 약 10초 뒤 무음).",
+      "scope": "Flute-KS.sfz + STEP 0 렌더 측정",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "전체 opcode",
+          "method": "loop·loopmode·loop_mode·loop_start·loop_end 검색 결과 0건"
+        },
+        {
+          "origin_group": "repo_step0_doc",
+          "kind": "repo_measurement",
+          "title": "docs/research/INSTRUMENT_SOURCES.md 3장 플루트 행",
+          "url": "docs/research/INSTRUMENT_SOURCES.md",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "supports": "yes",
+          "locator": "3장 표 '플루트' 행",
+          "excerpt": "샘플 루프 없음 → 약 10초 뒤 무음",
+          "method": "STEP 0에서 sfizz·liquidsfz로 렌더해 측정(측정 파일은 docs/step0_evidence 아래)"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": "루프 없음. 지속 길이 ≈ 샘플 길이(약 10초)",
+      "status_rationale": "저장소 측정 2건(파일 검사 + STEP 0 렌더)",
+      "notes": "악기 층의 '호흡이 있으면 계속 지속'(FLT-I-012·013)과 다른 성질. 패치 한계다",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-005",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.flutter_tongue",
+      "statement": "패치는 플러터 텅잉을 지원하지 않는다.",
+      "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-018)",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "sw_label 4종·샘플 이름 접두 4종(LDFlute_susNV/susvib/expvib/stac)",
+          "method": "키스위치 라벨과 샘플 이름에 flutter·frull·flz 0건. 해당 기법용 샘플 그룹 없음"
+        }
+      ],
+      "conflicts": [],
+      "status": "unsupported",
+      "approved_value": null,
+      "status_rationale": "악기는 가능하지만 패치에 해당 샘플·키스위치가 없음을 파일 검사로 확인",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "unsupported",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-006",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.double_tongue",
+      "statement": "패치는 더블·트리플 텅잉 전용 샘플을 갖지 않는다. 스타카토 샘플을 반복해 흉내 낼 수는 있다.",
+      "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-019)",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "sw_label·샘플 이름",
+          "method": "double·tongue 관련 라벨·샘플 0건. 스타카토 그룹 2개가 lorand 0.0~0.5 / 0.5~1.0으로 라운드 로빈 교대"
+        }
+      ],
+      "conflicts": [],
+      "status": "unsupported",
+      "approved_value": null,
+      "status_rationale": "전용 샘플 없음 확인. '흉내 가능'은 라운드 로빈 구조에서 추론이며 승인 대상 아님",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "unsupported",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-007",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.harmonics",
+      "statement": "패치는 플루트 하모닉스를 지원하지 않는다.",
+      "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-020)",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "sw_label·샘플 이름",
+          "method": "harmon 0건, 해당 샘플 그룹 없음"
+        }
+      ],
+      "conflicts": [],
+      "status": "unsupported",
+      "approved_value": null,
+      "status_rationale": "파일 검사로 확인",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "unsupported",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-008",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.multiphonics",
+      "statement": "패치는 멀티포닉을 지원하지 않는다.",
+      "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-011)",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "sw_label·샘플 이름",
+          "method": "multiphon 0건, 해당 샘플 그룹 없음"
+        }
+      ],
+      "conflicts": [],
+      "status": "unsupported",
+      "approved_value": null,
+      "status_rationale": "파일 검사로 확인",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "unsupported",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-009",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.legato",
+      "statement": "패치는 레가토 전환 전용 샘플이나 trigger=legato 규정이 없다. 이음줄 연주는 지속 샘플을 겹치는 방식으로만 가능하다.",
+      "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-015는 held)",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "전체 opcode",
+          "method": "trigger opcode 0건, 레가토 라벨·샘플 0건. 지속 샘플이 키 겹침으로 재생된다는 점은 SFZ 기본 동작에서 오는 추론이라 이 주장에 넣지 않음"
+        }
+      ],
+      "conflicts": [],
+      "status": "unsupported",
+      "approved_value": null,
+      "status_rationale": "전용 레가토 전환 기능 없음을 파일 검사로 확인",
+      "notes": "'이음줄처럼 들리는가'는 청취가 필요한 별개 문제. 청취는 이번 범위 밖",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "unsupported",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-010",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.staccato",
+      "statement": "패치는 D#2 키스위치로 스타카토를 지원하고 라운드 로빈 2교대를 가지며, 대부분의 키에서 속도층 3단(0~41, 42~83, 84~127)이다. 가장자리 두 키는 2단 또는 4단이다.",
+      "scope": "Flute-KS.sfz 스타카토 그룹 2개",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "Staccato Group 1·2",
+          "method": "lorand/hirand 값과 lovel/hivel 쌍을 영역별로 집계: lorand {0.0, 0.5}, 속도 분할 41/42·83/84가 키마다 반복"
+        }
+      ],
+      "conflicts": [],
+      "status": "approved",
+      "approved_value": {
+        "keyswitch": "D#2",
+        "round_robin": 2,
+        "velocity_layers_typical": 3,
+        "velocity_layer_exceptions": "키 2개: (0~30/31~62/63~94/95~127) 4단, (0~62/63~127) 2단"
+      },
+      "status_rationale": "저장소 측정 1건",
+      "notes": "영역별 (lovel,hivel) 집계: (0,41)6 (42,83)6 (84,127)6, 예외 (0,30)(31,62)(63,94)(95,127)각1 (0,62)(63,127)각1. 그룹 1·2가 같은 집계. 위 파일 구조에서 직접 읽은 값",
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    },
+    {
+      "id": "FLT-P-011",
+      "layer": "patch",
+      "claim_type": "fact",
+      "profile_field": "patch.sustain_velocity",
+      "statement": "지속음(C2) 그룹의 속도층은 2단이며 63에서 나뉜다(0~62, 63~127). STEP 0 기록의 '80 부근에서 음색 변화'는 파일 구조와 맞지 않아 부정확하다.",
+      "scope": "Flute-KS.sfz C2 그룹",
+      "basis": "direct",
+      "premises": [],
+      "sources": [
+        {
+          "origin_group": "repo_measurement",
+          "kind": "repo_measurement",
+          "title": "VSCO 2 CE Flute-KS.sfz (SFZ 브랜치)",
+          "url": "resources: ~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖 STEP 0 내려받기)",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "snapshot_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+          "supports": "yes",
+          "note": "해시는 docs/research/INSTRUMENT_SOURCES.md 4장의 기록과 일치함을 2026-12-15에 sha256sum으로 확인",
+          "locator": "Sustain Non-Vibrato Group lovel/hivel",
+          "method": "lovel/hivel 쌍 집계: (0,62) 9, (63,127) 9, (0,127) 1"
+        },
+        {
+          "origin_group": "repo_step0_doc",
+          "kind": "repo_measurement",
+          "title": "docs/research/INSTRUMENT_SOURCES.md 3장 플루트 행",
+          "url": "docs/research/INSTRUMENT_SOURCES.md",
+          "accessed": "2026-12-15",
+          "read": "full",
+          "supports": "partial",
+          "locator": "3장 표 '플루트' 행",
+          "excerpt": "velocity 레이어 전환(80 부근에서 음색 변화)",
+          "method": "STEP 0 측정 문구. 측정 간격이 성기면 '80 부근'으로 읽힐 수 있어 파일 값과 반드시 모순은 아님"
+        }
+      ],
+      "conflicts": [
+        {
+          "value": "80 부근",
+          "source": "docs/research/INSTRUMENT_SOURCES.md",
+          "reason": "STEP 0 측정 문구. 파일 구조(63)가 직접 근거라 파일 값을 채택. 문구는 정정 대상(후속 계획에 기록)"
+        }
+      ],
+      "status": "approved",
+      "approved_value": {
+        "layers": 2,
+        "split_at": 63
+      },
+      "status_rationale": "파일이 직접 근거. 상충은 직접 근거 우선으로 해결",
+      "notes": null,
+      "history": [
+        {
+          "date": "2026-12-15",
+          "from": null,
+          "to": "approved",
+          "reason": "P0 단일 모델 1차 조사 결과",
+          "by": "claude-research"
+        }
+      ]
+    }
+  ]
+}
