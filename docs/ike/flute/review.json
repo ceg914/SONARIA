@@ -1,0 +1,1033 @@
+{
+ "schema": "ike.review.v1",
+ "reviewer": "독립 Claude 세션",
+ "date": "2026-12-15",
+ "blind_derivation": [
+  {
+   "item": "B1",
+   "not_found": false,
+   "confidence": "high",
+   "value": "표준 C 플루트는 이조하지 않는다(기보음=실음, 이조 0반음). 피콜로는 기보보다 1옥타브 위로 소리나고 알토 플루트는 G조(완전4도 아래)로 따로 취급한다.",
+   "sources": [
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Construction",
+     "excerpt": "The flute (or C flute) does not transpose.",
+     "pitch_convention": "음 높이 값이 아니라 이조 여부라 환산 불필요",
+     "origin_group": "stevens_abrick"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+     "locator": "Flute family 절(크기별 악기)",
+     "excerpt": "The piccolo reads music in C (like the standard flute), but sounds one octave higher.",
+     "pitch_convention": "환산 불필요",
+     "origin_group": "wikipedia",
+     "note": "표준 플루트가 기보 그대로 소리남을 간접적으로 뒷받침(partial)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Transposing_instrument",
+     "locator": "크기별 악기 예시 문단",
+     "excerpt": "flutes (the piccolo, transposing at the octave, the standard concert-pitch flute, and the alto flute in G)",
+     "pitch_convention": "환산 불필요",
+     "origin_group": "wikipedia",
+     "note": "같은 wikipedia 그룹. concert-pitch 플루트로 구분함"
+    }
+   ]
+  },
+  {
+   "item": "B2",
+   "not_found": false,
+   "confidence": "high",
+   "value": "C 풋 조인트 표준 플루트의 최저음은 C4(MIDI 60). B3(MIDI 59)을 내려면 B 풋 조인트(풋 조인트가 더 길고 톤홀이 하나 더 있음)가 필요하며 B 풋은 중급·전문가용 선택 사양(유럽에서는 덜 흔함).",
+   "sources": [
+    {
+     "url": "https://phys.unsw.edu.au/music/flute/anatomy.html",
+     "locator": "Flute anatomy and evolution, 풋 조인트 문단",
+     "excerpt": "the C foot has three tone holes (all operated by the right little finger) and permits a lowest note of C4. The longer B foot has an extra tone hole and allows B3 to be played.",
+     "pitch_convention": "scientific으로 판단: 같은 사이트 C4.html이 C 풋의 가장 낮은 음을 C4로 적고 배음열을 C4, C5, G5, C6...으로 나열함. 같은 사이트 woodwind.html 본문이 \"B3 or C4 (262 Hz) on the flute\"로 적어 C4=262 Hz(scientific, C4=261.6 Hz)와 일치함(아래 항목).",
+     "origin_group": "unsw_wolfe"
+    },
+    {
+     "url": "https://phys.unsw.edu.au/jw/woodwind.html",
+     "locator": "The woodwind family of instruments 절, 음역 그림 설명",
+     "excerpt": "B3 or C4 (262 Hz) on the flute.",
+     "pitch_convention": "scientific 확인: 같은 문장에 Bb1 (58 Hz), Bb3 (233 Hz) 등 Hz 값이 함께 있고 모두 scientific 표기(C4=261.6 Hz, A4=440 Hz)와 일치함. 같은 UNSW 그룹이라 1그룹으로 셈",
+     "origin_group": "unsw_wolfe"
+    },
+    {
+     "url": "https://phys.unsw.edu.au/music/flute/modernC/C4.html",
+     "locator": "modern C flute acoustics - C4 설명 문단",
+     "excerpt": "This is the lowest note on this flute.",
+     "pitch_convention": "위와 같음. 같은 UNSW 그룹이라 1그룹으로 셈",
+     "origin_group": "unsw_wolfe"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+     "locator": "Foot joint 절",
+     "excerpt": "B foot – a foot joint with a lowest note of B below middle C (B3), which is an option for intermediate and professional flutes.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+     "locator": "Foot joint 절",
+     "excerpt": "C foot – a foot joint with a lowest note of middle C (C4); typical on student flutes.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "wikipedia"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "Most American flutists at the advanced high-school level and beyond have instruments with the additional low B3 foot",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "freund_cutler",
+     "note": "같은 단락에 유럽에서는 B 풋이 덜 흔하다는 문장이 있음"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Construction과 Range",
+     "excerpt": "alternate low B foot that allows an extra 1/2 step lower",
+     "pitch_convention": "Stevens: 이 페이지가 'C3= Middle C'로 적고(Range Characteristics 머리) 숙제 안내문에 \"Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.\"라고 밝힘. 원문 표기에 +1옥타브를 더하면 scientific(C4=가운데 도=MIDI 60). 같은 쪽 Range = (B2)C3-C6(G6)의 (B2)는 scientific B3.",
+     "origin_group": "stevens_abrick"
+    }
+   ]
+  },
+  {
+   "item": "B3",
+   "not_found": false,
+   "confidence": "high",
+   "value": "표준 음역의 관례적 윗한계는 C7(MIDI 96). 위키백과는 \"C4 to C7\"로 적고 Stevens도 C6(scientific C7)까지를 기본으로 하며 괄호로 극단 음을 따로 둔다. 현대 문헌에서는 D7까지 적기도 한다(B4).",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+     "locator": "Playing range",
+     "excerpt": "The range of the standard C concert flute is C4 to C7, although higher notes are possible.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "wikipedia"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Range",
+     "excerpt": "Range = (B2)C3-C6(G6)",
+     "pitch_convention": "Stevens: 이 페이지가 'C3= Middle C'로 적고(Range Characteristics 머리) 숙제 안내문에 \"Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.\"라고 밝힘. 원문 표기에 +1옥타브를 더하면 scientific(C4=가운데 도=MIDI 60). 따라서 (B3)C4-C7(G7).",
+     "origin_group": "stevens_abrick"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Range Characteristics 머리",
+     "excerpt": "C3= Middle C",
+     "pitch_convention": "Stevens 표기 C3=가운데 도의 근거 문장",
+     "origin_group": "stevens_abrick"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "Notes above the staff are clear, powerful, and expressive up to A6, becoming much more difficult to control as the range moves to C7 and beyond.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "freund_cutler",
+     "note": "C7을 경계로 쓰지만 윗한계를 직접 정의하는 문장은 아님(partial)"
+    },
+    {
+     "url": "https://timbreandorchestration.org/treatises/figures/prout/volume-1/chapter-vi",
+     "locator": "Chapter 6 그림 설명(Prout 1899, p.93)",
+     "excerpt": "The note C7, which is the upper limit of the flute's high register.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "prout_1899_via_tao",
+     "note": "TAO 편집자의 그림 요약. 악기 전체가 아니라 high register의 상한이라 partial"
+    }
+   ]
+  },
+  {
+   "item": "B4",
+   "not_found": false,
+   "confidence": "medium",
+   "value": "D7 이상 윗음은 자료마다 최고음이 다르다: 위키백과 F♯7까지 숙련 연주자(D7 넘으면 어려움), TAO는 D7이 20세기 악보에 나오고 E7은 \"가능할 때\", Stevens는 극단 음을 (G6)=scientific G7로 적음. 불일치는 있으며 관례 윗한계(C7)·현대 문헌 윗한계(D7)·극단 음(E7~G7)으로 범위가 갈린다. 위키백과 변환 본문에는 \"(B3) C4–C7 (F7)\"과 \"(B3) C4–C7 (F♯7)\" 두 줄이 모두 있다(원인 요소는 확인하지 못함).",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+     "locator": "Playing range",
+     "excerpt": "The flute's highest pitch is usually given as C7 or (in more modern flute literature) D7. More experienced flautists are able to reach up to F♯7, but notes above D7 are difficult to produce.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "wikipedia"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "D7 appears in many 20th-century scores, but should be used with an awareness of difficulty",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "freund_cutler"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "The high E7, when possible, is more dramatically stunning than lucidly musical.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "freund_cutler"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Range",
+     "excerpt": "Range = (B2)C3-C6(G6)",
+     "pitch_convention": "Stevens: 이 페이지가 'C3= Middle C'로 적고(Range Characteristics 머리) 숙제 안내문에 \"Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.\"라고 밝힘. 원문 표기에 +1옥타브를 더하면 scientific(C4=가운데 도=MIDI 60). (G6)=G7(MIDI 103). 괄호의 뜻은 원문이 설명하지 않아 \"극단 음\"으로 해석한 것임.",
+     "origin_group": "stevens_abrick"
+    }
+   ]
+  },
+  {
+   "item": "B5",
+   "not_found": false,
+   "confidence": "medium",
+   "value": "음색 날카로움: TAO는 A6(MIDI 93) 위부터 \"some shrillness\"를 피하기 어렵다고 하고, 조절의 급격한 어려움은 C7 이상에서 말한다. Stevens는 G5(scientific G6, 91) 위가 brilliant하고 \"very highest register\"에서 loud·shrill해진다고 하며 upper register C5–D6(scientific C6–D7)을 \"penetrating and shrill\"로 묘사한다. 경계는 자료마다 G6~A6로 다르고, \"날카로움\"과 \"조절 곤란\"은 서로 다른 경계(A6 대 C7)다.",
+   "sources": [
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락(셋째 문단)",
+     "excerpt": "From A6 upward, it is very difficult to play the flute without some shrillness, which may be welcome in loud tuttis, but is better avoided in singing passages.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "freund_cutler"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "becoming much more difficult to control as the range moves to C7 and beyond",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "freund_cutler",
+     "note": "조절 곤란은 C7 이상"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Range Characteristics 6항",
+     "excerpt": "The notes above G5 are brilliant and become loud and even shrill in the very highest register",
+     "pitch_convention": "Stevens: 이 페이지가 'C3= Middle C'로 적고(Range Characteristics 머리) 숙제 안내문에 \"Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.\"라고 밝힘. 원문 표기에 +1옥타브를 더하면 scientific(C4=가운데 도=MIDI 60). G5=G6(91).",
+     "origin_group": "stevens_abrick"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Range Characteristics > Upper register",
+     "excerpt": "The higher notes possess great brilliance and can sound penetrating and shrill.",
+     "pitch_convention": "Stevens: 이 페이지가 'C3= Middle C'로 적고(Range Characteristics 머리) 숙제 안내문에 \"Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.\"라고 밝힘. 원문 표기에 +1옥타브를 더하면 scientific(C4=가운데 도=MIDI 60). 이 절의 범위 표기 C5–D6은 scientific C6–D7(원문 줄에 깨진 문자가 있어 범위 표기는 인용하지 않음).",
+     "origin_group": "stevens_abrick"
+    }
+   ]
+  },
+  {
+   "item": "B6",
+   "not_found": false,
+   "confidence": "medium",
+   "value": "표준 연주에서는 한 번에 한 음(단선율). 두 음 이상은 멀티포닉(새 운지, 다른 앙부슈어, 또는 목 발성+기존 운지 중 하나 이상)으로 낼 수 있다. 플루트 전용으로 \"한 번에 한 음만 낸다\"고 쓴 문장은 못 찾았고, 위키백과 멀티포닉 문서가 관악기를 \"monophonic ... generally produces only one note at a time\"으로 분류한다.",
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Multiphonic",
+     "locator": "첫 문단 정의",
+     "excerpt": "A multiphonic is an extended technique on a monophonic musical instrument (one that generally produces only one note at a time) in which several notes are produced at once.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "wikipedia",
+     "note": "플루트를 지명하지 않은 일반 정의(partial)"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Multiphonic",
+     "locator": "목관 멀티포닉 문단",
+     "excerpt": "On woodwind instruments—e.g., saxophone, clarinet, oboe, bassoon, flute, and recorder—multiphonics can be produced either with new fingerings, by using different embouchures, or voicing the throat with conventional fingerings.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "wikipedia",
+     "note": "\"either ... or ...\"이라 운지와 앙부슈어를 둘 다 요구하는 문장이 아님"
+    },
+    {
+     "url": "https://phys.unsw.edu.au/music/flute/modernC/multiphonics/Asharp4withE5.html",
+     "locator": "modern C flute acoustics - multiphonic A#4 & E5",
+     "excerpt": "A two-note multiphonic requires the superposition of two standing waves (whose frequencies, which are not in harmonic ratios, determine the pitches).",
+     "pitch_convention": "scientific(페이지 제목 A#4 & E5)로 보이며 환산 불필요",
+     "origin_group": "unsw_wolfe"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "특수 효과 3항 Multiphonics",
+     "excerpt": "There are many multiphonics on both oboe and cor anglais.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "note": "이 문장은 오보에·잉글리시호른 얘기이며 플루트 근거가 아님(supports=no)"
+    }
+   ]
+  },
+  {
+   "item": "B7",
+   "not_found": true,
+   "confidence": "low",
+   "value": "높은음자리표 기보를 플루트에 대해 직접 말하는 문장을 허용 사이트(블라인드 단계에서 읽은 범위)에서 찾지 못했다. TAO와 Stevens는 플루트 음역을 보표 기준(staff, 겹줄 등)으로 서술하지만 음자리표 이름을 말하지 않는다. 위키백과 Clef 문서는 블라인드 단계에서 읽지 않았다(2단계에서 research.json을 연 뒤에 읽음).",
+   "sources": [
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/effective-instrumental-writing",
+     "locator": "Clefs 절",
+     "excerpt": "Standard Clefs. Read by most instruments: Treble, Bass, Alto, Tenor.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "freund_cutler",
+     "note": "플루트를 지명하지 않음(supports=no)"
+    },
+    {
+     "url": "https://timbreandorchestration.org/treatises/figures/prout/volume-1/chapter-vi",
+     "locator": "Chapter 6 그림 설명(Prout 1899, p.105)",
+     "excerpt": "The note D5 in treble clef.",
+     "pitch_convention": "표기 D5는 scientific과 같은 쪽으로 보임(미확인)",
+     "origin_group": "prout_1899_via_tao",
+     "note": "그림 분류가 \"transposing flutes\"이며 표준 플루트가 높은음자리표라고 말하는 문장이 아님(supports=no)"
+    }
+   ]
+  },
+  {
+   "item": "B8",
+   "not_found": false,
+   "confidence": "medium",
+   "value": "레가토·스타카토·비브라토 모두 플루트가 쓴다. 허용 사이트의 위키백과 이외 출처는 TAO(Freund & Cutler 및 그 페이지가 따온 VSL 인용문)와 Stevens 두 곳이다. 레가토·스타카토를 플루트를 지명해 직접 말하는 것은 TAO 페이지가 따온 VSL 인용문이고, 비브라토는 TAO 직접 문장이다. Stevens는 목록·일반 관악 서술이 대부분이다.",
+   "sources": [
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락(기법)",
+     "excerpt": "Variations in the intensity of vibrato (including non-vibrato) are more effective for the flute than for any other wind instrument.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "freund_cutler"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Flute: Playing Techniques — Vienna Symphonic Library 링크 요약",
+     "excerpt": "The flute is an extremely agile instrument which allows staccato and legato playing at the fastest tempi.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "vsl_academy",
+     "derived_from": "https://www.vsl.co.at/en/Concert_flute/Playing_Techniques",
+     "note": "TAO 페이지가 VSL 글을 따옴(링크 제목 \"Flute: Playing Techniques — Vienna Symphonic Library\"의 href로 원문 주소를 추정했고 열어 대조하지 못함: 허용 호스트가 아님). 그룹 판단이 불확실하면 보수적으로 freund_cutler와 같은 그룹으로 세야 함"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Brahms 교향곡 4번 발췌 해설",
+     "excerpt": "The staccato marks under the slur in the first three measures of this excerpt may be interpreted as indicating tongued legato",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "freund_cutler"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "Playing Techniques > Articulation, Tonguing & Phrasing 1항",
+     "excerpt": "If many notes are to be played before the tongue returns to the roof of the mouth, the phrase is slurred and the player is said to be playing \"legato\".",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "note": "항목 제목이 \"Legato 2 (flute)\"지만 문장은 관악 일반 서술"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "Articulation 4항 Staccato",
+     "excerpt": "Short and separated notes (all tongued).",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "note": "관악 일반 서술"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "Playing Techniques 1항 Vibrato",
+     "excerpt": "On a wind instrument is the rapid pulsation of air.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "note": "관악 일반 서술"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Coloristic effects 2항",
+     "excerpt": "Wide vibrato",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "note": "소제목 수준(partial)"
+    }
+   ]
+  },
+  {
+   "item": "B9",
+   "not_found": true,
+   "confidence": "medium",
+   "value": "\"호흡이 이어지는 동안 일정하게 지속되고 고유한 감쇠가 없다\"를 직접 말하는 문장은 찾지 못했다. 가장 가까운 것은 UNSW의 \"플레이어가 동력을 연속 공급하고 지속음에서 손실 에너지를 연주자가 보충한다\"는 서술(partial)과 TAO·Stevens의 \"지속 길이는 호흡에 제한된다\"(지속의 한계만 말함)이다.",
+   "sources": [
+    {
+     "url": "https://phys.unsw.edu.au/jw/fluteacoustics.html",
+     "locator": "Overview 절",
+     "excerpt": "In a sustained note, this energy is replaced by energy put in by the player.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "unsw_wolfe",
+     "note": "partial: 지속음이 연주자의 에너지 공급으로 유지된다는 뜻이며 \"고유 감쇠 없음\"을 직접 쓰진 않음"
+    },
+    {
+     "url": "https://phys.unsw.edu.au/jw/fluteacoustics.html",
+     "locator": "Overview 절",
+     "excerpt": "The player provides power continuously: in a useful analogy with electricity, it is like DC electrical power.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "unsw_wolfe"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "Flutes require more air (and more breaths) than other wind instruments.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "freund_cutler"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Range Characteristics 2항",
+     "excerpt": "The Flute requires a lot of breath so very long sustained passages can be difficult especially in the extreme registers.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick"
+    }
+   ]
+  }
+ ],
+ "claim_reviews": [
+  {
+   "id": "FLT-I-001",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "값(목관악기)은 맞다. excerpt 3건이 본문에 그대로 있음을 스크립트로 대조했고, 내가 따로 읽은 TAO(\"A flute can mix well with any other woodwind\")와 Stevens 06a의 Woodwind Classification 목록과도 일치한다. 다만 freund_cutler 출처의 excerpt는 문서 제목 \"Woodwinds | The Flute Family\"뿐이라 3장 기준(제목·목록=partial)으로는 supports=yes가 과하다. 같은 페이지의 아래 문장으로 바꾸면 yes가 되어 approved가 유지된다(바꾸지 않으면 conditional). Stevens 06b 첫 문장이 위키백과 문장과 같아 wikipedia 그룹으로 센 처리는 맞다. 반증: 읽은 본문 어디에도 플루트를 목관이 아니라고 하는 문장은 없었다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": false,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": [
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "A flute can mix well with any other woodwind, adding strength and warmth, although somewhat neutralizing the color.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "freund_cutler",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "yes"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "Woodwind Classification 1항 By Family",
+     "excerpt": "Woodwind Classification 1. By Family a. Flutes: (No Reed) Piccolo, Flute (C, Alto, Bass)",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial",
+     "note": "목록 형식이라 partial"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-002",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "내가 블라인드로 구한 값(이조 0, 피콜로·알토는 별도)과 같고, Stevens 06b의 \"The flute (or C flute) does not transpose.\"와 위키백과 Transposing instrument의 \"standard concert-pitch flute\" 문장이 본문에 그대로 있음을 대조했다. 위키백과 두 문서는 같은 그룹 1개로 센 처리가 맞고 scope에 피콜로·알토·베이스 제외도 적혀 있다. 참고: Transposing instrument 문장은 크기별 목록 속에서 concert-pitch라는 이름을 붙인 것이라 엄밀히는 yes보다 partial에 가깝지만, Stevens가 직접 yes라 approved는 유지된다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-003",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "held에 동의한다. 위키백과 Clef 문서의 excerpt(Instruments that use the treble clef include violin, flute, ...)가 본문에 있음은 확인했지만, 블라인드 검색과 TAO·Stevens·UNSW 본문 대조에서 플루트를 지명해 높은음자리표라고 말하는 두 번째 그룹 문장을 찾지 못했다(TAO Clefs 절은 플루트를 지명하지 않고, Prout 그림 설명 \"D5 in treble clef\"는 transposing flutes 분류의 그림이라 근거가 못 된다). 그룹 1개(tertiary)뿐이라 4장상 held가 맞다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-004",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "내 값(C 풋 최저음 C4=MIDI 60)과 같고 조건(C 풋)도 있다. Wikipedia \"C foot – ... lowest note of middle C (C4)\", Stevens \"(B2)C3-C6(G6)\"+페이지 안의 C3=Middle C 표기(scientific은 +1옥타브) 환산, UNSW anatomy \"permits a lowest note of C4\"를 대조했다. 옥타브 환산은 맞다. 보완: freund_cutler excerpt는 피콜로의 최저 기보음이 D4라는 문장이라 플루트 최저음을 직접 말하지 않아 partial 이하이고, unsw_wolfe 항목은 partial로 적혔지만 anatomy 페이지가 직접(yes) 말한다. 직접 yes 그룹이 wikipedia·stevens 2개이고 stevens가 비백과라 approved는 유지된다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": false,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": [
+    {
+     "url": "https://phys.unsw.edu.au/music/flute/anatomy.html",
+     "locator": "Flute anatomy and evolution, 풋 조인트 문단",
+     "excerpt": "the C foot has three tone holes (all operated by the right little finger) and permits a lowest note of C4.",
+     "pitch_convention": "scientific. C4.html이 같은 음을 C 풋의 최저음으로 적고 배음열 C4, C5, G5, C6...을 나열함",
+     "origin_group": "unsw_wolfe",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "yes"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-005",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "내 값(B3은 B 풋 조인트가 있어야 나오며 B 풋은 선택 사양)과 같고 조건도 있다. UNSW modernB/modernC results.html의 excerpt 2건, Wikipedia B foot 문장, TAO \"additional low B3 foot\", Stevens \"alternate low B foot\"를 본문 대조했다(UNSW anatomy도 \"The longer B foot ... allows B3 to be played\"로 일치). unsw 두 페이지는 같은 그룹 1개로 센 처리가 맞다. \"B3은 B 풋에서만\"의 \"만\"은 UNSW \"so does not play B3\"와 맞는다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-006",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "값(관례적 윗한계 C7=96)은 내가 구한 것과 같다. Wikipedia \"C4 to C7\"과 Stevens C6(+1옥타브=C7) 환산(원문 안에 Adler C4/C3 안내문 있음)을 대조했다. 위키백과 같은 문서가 \"usually given as C7 or ... D7\"이라 상충이 있으나 scope에 D7 이상은 007·008로 분리한다고 적혀 있어 범위 차이로 해결된 것이 맞다. 조건을 명시한다면 \"관례·전통 표기 기준, 현대 문헌은 D7\"을 approved_value에 함께 쓰는 것이 안전하다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": [
+    {
+     "url": "https://timbreandorchestration.org/treatises/figures/prout/volume-1/chapter-vi",
+     "locator": "Chapter 6 그림 설명(Prout 1899, p.93)",
+     "excerpt": "The note C7, which is the upper limit of the flute's high register.",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "prout_1899_via_tao",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial",
+     "note": "high register의 상한이라 partial"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Ranges, Registers 단락",
+     "excerpt": "becoming much more difficult to control as the range moves to C7 and beyond",
+     "pitch_convention": "scientific (C4=가운데 도=MIDI 60), 환산 불필요",
+     "origin_group": "freund_cutler",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-007",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "값(D7=98, 연주 가능하나 매우 어려움, 현대 문헌)은 내가 구한 것과 같고 scope에 조건이 있다. Wikipedia와 TAO excerpt를 본문 대조했다. 다만 Wikipedia 문장은 \"D7이 현대 문헌의 윗음\"과 \"D7을 넘으면 어렵다\"를 말할 뿐 D7 자체가 매우 어렵다고는 하지 않아 \"매우 어렵다\" 부분은 TAO 한 그룹만 yes다. 그래서 supports=yes 두 그룹으로 보기는 과하고 4장 기준으로는 conditional이 맞다. 값은 동의하나 상태는 한 단계 낮춰야 한다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": false,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "conditional",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-008",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "조건부 값(F♯7까지 보고됨, 자료별 E7/F♯7/G7)은 내 블라인드 결과와 같다. Wikipedia, TAO, Stevens(G6=scientific G7), UNSW \"C7 C#7 D#7 F#7\"의 excerpt를 본문 대조했다. 개선점 둘: (1) approved_value midi=102(F♯7)는 최고 보고값이 아니다. Stevens 환산값 G7(103)이 더 높으므로 midi 하나만 적으면 상한처럼 읽힌다. 범위 [100, 103]과 출처별 값을 함께 쓰는 편이 정확하다. (2) 위키백과 변환 본문에 \"(B3) C4–C7 (F7)\"과 \"(B3) C4–C7 (F♯7)\"이 바로 이어진 두 줄로 있는데(범위 정보 항목으로 보이나 원인 요소는 확인 못 함) conflicts에 없다. 위키백과 안에서도 F7과 F♯7이 갈릴 수 있으니 조사자가 원인을 확인해 conflicts에 올려야 한다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-009",
+   "tier": "A",
+   "verdict": "disagree",
+   "reason": "주장 문장이 출처보다 넓다. (1) \"조절이 급격히 어려워진다\"는 TAO에서 C7 이상에 붙는 말이다(\"up to A6, becoming much more difficult to control as the range moves to C7 and beyond\"). A6에 붙는 것은 shrillness뿐이다. (2) Stevens \"notes above G5(=G6) are brilliant and become loud and even shrill in the very highest register\"는 G6 위가 brilliant하다는 뜻이고 shrill은 \"매우 높은 음역\"에서 시작한다고 해서 G6을 날카로움의 하한으로 읽으면 과하다(partial). 그래서 [91,93] 범위는 근거가 약하다. (3) freund_cutler 항목 2건은 같은 그룹이라 두 그룹은 맞다. 권고: 날카로움(A6, TAO yes + Stevens partial)과 조절 곤란(C7 이상, TAO + Wikipedia \"notes above D7 are difficult\" partial)으로 나눈다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": false,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "held",
+   "new_sources": [
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "locator": "Flute > Range Characteristics > Upper register",
+     "excerpt": "The higher notes possess great brilliance and can sound penetrating and shrill.",
+     "pitch_convention": "Stevens: 이 페이지가 'C3= Middle C'로 적고(Range Characteristics 머리) 숙제 안내문에 \"Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.\"라고 밝힘. 원문 표기에 +1옥타브를 더하면 scientific(C4=가운데 도=MIDI 60). 원문 범위 C5–D6은 scientific C6–D7로 보이며, 이 문장은 G6보다 낮은 C6부터 shrill 가능을 말해 경계 정의와 맞지 않음",
+     "origin_group": "stevens_abrick",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-010",
+   "tier": "A",
+   "verdict": "disagree",
+   "reason": "basis=inference인데 전제 011(멀티포닉이 가능하다)은 \"표준 연주는 한 번에 한 음\"을 함의하지 않는다. 인용된 UNSW 문장(정상 운지는 기본음 f의 배음 구조)도 단선율을 직접 말하지 않는다. 내가 찾은 가장 가까운 문장은 위키백과 Multiphonic 정의 \"a monophonic musical instrument (one that generally produces only one note at a time)\"인데 관악기 일반을 말하는 tertiary 한 그룹이다. 노래하며 불기를 반례로 보려 해도 위키백과는 그것도 멀티포닉(브라스 중심)으로 분류하고 플루트 반례는 읽은 본문에서 찾지 못했다. 근거가 이 수준이면 conditional(전제 승인 조건)이 아니라 held가 맞다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": false,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "held",
+   "new_sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Multiphonic",
+     "locator": "첫 문단 정의",
+     "excerpt": "A multiphonic is an extended technique on a monophonic musical instrument (one that generally produces only one note at a time) in which several notes are produced at once.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "wikipedia",
+     "kind": "tertiary",
+     "read": "full",
+     "supports": "partial",
+     "note": "관악기 일반 정의. 플루트 지명 없음"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-011",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "추가 검토(010의 전제). 값(멀티포닉 가능)은 맞다: Wikipedia와 UNSW 멀티포닉 페이지(\"A two-note multiphonic requires the superposition of two standing waves\")를 본문 대조했다. 다만 주장 문장의 \"특수 운지와 앙부슈어가 필요하다\"는 Wikipedia가 \"either with new fingerings, by using different embouchures, or voicing the throat with conventional fingerings\"로 or 관계로 적은 것보다 좁다(UNSW는 운지와 앙부슈어를 함께 말함). \"특수 운지·앙부슈어·목 발성 중 하나 이상\"으로 고치길 권한다. 이 표현 문제를 010이 이어받았다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": [
+    {
+     "url": "https://phys.unsw.edu.au/music/flute/modernC/multiphonics/Asharp4withE5.html",
+     "locator": "modern C flute acoustics - multiphonic A#4 & E5",
+     "excerpt": "A two-note multiphonic requires the superposition of two standing waves (whose frequencies, which are not in harmonic ratios, determine the pitches).",
+     "pitch_convention": "scientific(페이지 제목 A#4 & E5)로 보임",
+     "origin_group": "unsw_wolfe",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "yes"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-012",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "excerpt 2건(TAO \"Flutes require more air (and more breaths) than other wind instruments\", Stevens \"very long sustained passages can be difficult\")이 본문에 그대로 있고 둘 다 비백과 독립 그룹이며 주장 범위(호흡 제한)를 넘지 않는다. 반증으로 읽은 본문에서 플루트가 호흡 부담이 적다는 문장은 보지 못했다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-013",
+   "tier": "A",
+   "verdict": "agree",
+   "reason": "held에 동의한다. 블라인드 단계에서도 \"고유 감쇠 없음\"이나 시작 방식(텅잉/호흡)을 직접 말하는 문장을 찾지 못했다. 새로 읽은 UNSW fluteacoustics의 \"In a sustained note, this energy is replaced by energy put in by the player\"는 지속이 연주자 에너지 공급으로 유지된다는 partial 근거일 뿐 감쇠 부재를 직접 말하지 않는다. 합성 문장이라 지속(호흡 한계)·감쇠 없음·시작 방식으로 나누는 것을 권한다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": [
+    {
+     "url": "https://phys.unsw.edu.au/jw/fluteacoustics.html",
+     "locator": "Overview 절",
+     "excerpt": "In a sustained note, this energy is replaced by energy put in by the player.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "unsw_wolfe",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial"
+    },
+    {
+     "url": "https://phys.unsw.edu.au/jw/fluteacoustics.html",
+     "locator": "Overview 절",
+     "excerpt": "The player provides power continuously: in a useful analogy with electricity, it is like DC electrical power.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "unsw_wolfe",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-014",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "TAO \"weaker in the lower half of its range\"와 Stevens \"The lowest 4th from C to F are very soft\"를 본문 대조했다(Stevens 범위는 C3=Middle C 표기라 scientific C4~F4로 환산, 환산 근거 문장도 같은 페이지에 있음). scope가 저음역 하위 절반 이하와 최저 4도로 출처 범위와 맞고, TAO 두 항목은 같은 그룹이라 두 그룹 계산도 맞다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-015",
+   "tier": "A",
+   "verdict": "disagree",
+   "reason": "held가 과하다. 3장·4장 문언상 conditional 조건(read=full, yes 또는 partial인 서로 다른 그룹 2개 이상, yes 1개 이상)을 기록된 출처만으로도 이미 충족한다(freund_cutler yes + stevens partial). 게다가 허용 사이트에서 두 번째 그룹 문장을 찾았다: TAO 페이지가 따온 VSL 문장 \"allows staccato and legato playing at the fastest tempi\"(원문 VSL 페이지는 열지 못했고 그룹 귀속은 불확실하니 보수적으로는 freund_cutler와 같은 그룹), Stevens 06a의 legato 설명(관악 일반 서술). 권고: conditional(VSL을 독립 그룹으로 인정하면 approved 가능). 반증은 읽은 본문에 없었다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "conditional",
+   "new_sources": [
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Flute: Playing Techniques — Vienna Symphonic Library 링크 요약",
+     "excerpt": "The flute is an extremely agile instrument which allows staccato and legato playing at the fastest tempi.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "vsl_academy",
+     "kind": "vendor_library",
+     "read": "full",
+     "supports": "yes",
+     "derived_from": "https://www.vsl.co.at/en/Concert_flute/Playing_Techniques",
+     "note": "TAO 페이지가 인용한 VSL 문장. derived_from은 TAO 페이지의 링크 href로 추정한 원문 주소이고 열어 대조하지 못함(허용 호스트 아님). url은 내가 실제로 읽은 TAO 페이지"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "Playing Techniques > Articulation 1항",
+     "excerpt": "If many notes are to be played before the tongue returns to the roof of the mouth, the phrase is slurred and the player is said to be playing \"legato\".",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial",
+     "note": "항목 제목이 \"Legato 2 (flute)\"인 관악 일반 서술"
+    },
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Brahms 교향곡 4번 발췌 해설",
+     "excerpt": "The staccato marks under the slur in the first three measures of this excerpt may be interpreted as indicating tongued legato",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "freund_cutler",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-016",
+   "tier": "A",
+   "verdict": "disagree",
+   "reason": "015와 같은 이유로 held가 과하다. 기록된 freund_cutler(yes)와 stevens(partial)로 이미 4장 문언상 conditional이다. 새 근거: VSL 인용문 \"allows staccato and legato playing at the fastest tempi\"(TAO 페이지, 그룹 귀속 불확실)와 Stevens 06a \"Staccato ... Short and separated notes (all tongued)\"(관악 일반 서술). 권고: conditional.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "conditional",
+   "new_sources": [
+    {
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "locator": "Flute: Playing Techniques — Vienna Symphonic Library 링크 요약",
+     "excerpt": "The flute is an extremely agile instrument which allows staccato and legato playing at the fastest tempi.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "vsl_academy",
+     "kind": "vendor_library",
+     "read": "full",
+     "supports": "yes",
+     "derived_from": "https://www.vsl.co.at/en/Concert_flute/Playing_Techniques",
+     "note": "TAO 페이지가 인용한 VSL 문장. derived_from은 TAO 페이지의 링크 href로 추정한 원문 주소이고 열어 대조하지 못함(허용 호스트 아님). url은 내가 실제로 읽은 TAO 페이지"
+    },
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "Articulation 4항 Staccato",
+     "excerpt": "Short and separated notes (all tongued).",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial",
+     "note": "관악 일반 서술"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-017",
+   "tier": "A",
+   "verdict": "disagree",
+   "reason": "015·016과 같은 사유로 held가 과하다: 기록된 TAO yes(\"Variations in the intensity of vibrato ... more effective for the flute than for any other wind instrument\")와 Stevens partial(\"Wide vibrato\")로 이미 conditional 문언을 충족하고, Stevens 06a의 \"On a wind instrument is the rapid pulsation of air\"(관악 일반 서술)를 더하면 비브라토 사용 자체는 두 그룹이 뒷받침한다. \"다른 관악기보다 효과적\" 부분은 TAO 한 그룹뿐이므로 conditional(조건: 강도 변화의 우위는 TAO 단독)이 맞다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "conditional",
+   "new_sources": [
+    {
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+     "locator": "Playing Techniques 1항 Vibrato",
+     "excerpt": "On a wind instrument is the rapid pulsation of air.",
+     "pitch_convention": "음 높이 값 아님",
+     "origin_group": "stevens_abrick",
+     "kind": "secondary",
+     "read": "full",
+     "supports": "partial",
+     "note": "관악 일반 서술. \"Its very normal and need not be specified\" 문장이 이어짐"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-018",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "Stevens 06b·15, Wikipedia Flutter-tonguing excerpt가 본문에 그대로 있다. scope의 표기 \"Flz./Flt.\"도 위키백과 본문 \"often abbreviated to 'Flz.' or 'Flt.'\"로 확인했다. Stevens 두 페이지는 같은 그룹 1개, 위키백과 1개로 두 그룹이며 비백과 포함. 반증(플러터 텅잉이 플루트에서 불가하다는 문장)은 읽은 본문에서 못 봤다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-019",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "값(플루트에서 더블·트리플 텅잉 가능, approved_value는 \"가능\")은 내가 읽은 본문과 맞고 scope도 맞다. Stevens 06b·TAO·Wikipedia Double-tonguing excerpt가 본문에 그대로 있음을 대조했다. 다만 supports 등급이 과하다: \"트리플\"과 \"쉽게\"를 직접 말하는 것은 Stevens(\"the flutes easily handle double and triple tonguing\") 한 그룹뿐이다. TAO excerpt(\"double-tongued legato in the Rimsky-Korsakov and Saint-Saëns\")는 더블 텅잉 사용례만 말하고(같은 페이지 Firebird 발췌 해설에 \"triple-tongues staccatos\"가 있어 트리플 사용례는 있으나 피콜로·플루트 합주 발췌라 partial) 위키백과 Double-tonguing 문장(\"dah-gah-dah-gah\")은 더블 텅잉 설명만 한다. 따라서 4장 기준으로는 yes 1그룹 + partial 2그룹이라 approved가 아니라 conditional이 맞다(상태 하향 권고).",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": false,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "conditional",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-020",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "Stevens 06b(\"the first effective harmonic is the 3nd partial ... at 8va+5th\"), Stevens 15(같은 그룹), TAO(\"Harmonics are more commonly found in flute parts than any other wind instrument\") excerpt를 본문 대조했다. scope가 현악 하모닉과 구분되어 있고 두 그룹 모두 비백과다. \"가장 흔한 관악 하모닉스\"는 TAO 한 문장에 의존하지만 문장이 정확히 그 말이다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-I-021",
+   "tier": "B",
+   "verdict": "agree",
+   "reason": "추가 검토. held가 맞다. 이 이름의 기법을 다룬 문헌은 읽은 본문에서 못 봤고 claim_type=design이므로 사실로 승인하지 않는 것이 4장·3장 규칙과 같다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-001",
+   "tier": "P",
+   "verdict": "disagree",
+   "reason": "SHA-256이 research.json 값(50efda1b...)과 같고 python3 -I로 직접 세어 합집합 60~96(37키, 빈틈 없음), 영역 94개가 맞다. 그러나 \"빈틈없이 덮는다\"는 키스위치를 무시한 합집합이다. 스타카토 그룹 2개(D#2)는 키 65~96(32키)만 덮어 60~64(C4~E4)는 D#2에서 소리가 나지 않는다. 비브라토 그룹(C#2, D2)과 C2 지속은 각각 60~96이다. 합집합 방법은 이 빈틈을 숨긴다. approved_value에 키스위치별 범위를 넣어야 한다. 부가: 샘플 파일명 옥타브(예 A3 샘플의 pitch_keycenter=69)는 scientific보다 1옥타브 낮게 붙어 있어 이름이 아니라 숫자 lokey/hikey로 판단한 방법은 옳다. 키스위치별 범위를 넣어 고친 값으로 approved 재승인이 가능하다(7장에 따라 그때까지 held).",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "held",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-002",
+   "tier": "P",
+   "verdict": "agree",
+   "reason": "파일에서 sw_last=c2/c#2/d2/d#2와 sw_label 4종(C2 Sustain Non-Vibrato, C#2 Sustain Vibrato, D2 Expression Vibrato, D#2 Staccato), sw_lokey=c2·sw_hikey=d#2, 첫 그룹만 sw_default=c2임을 직접 확인했다. 보완: SFZ 음 이름(c2 등)에 pitch_convention이 없다. sfizz의 c4=60 규약이면 c2=36, d#2=39이나 이 환경에서 플레이어를 실행해 확인하지 못했다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-003",
+   "tier": "P",
+   "verdict": "agree",
+   "reason": "파일 opcode 이름 전체가 19종(ampeg_attack, ampeg_dynamic, ampeg_release, default_path, group_label, hikey, hirand, hivel, lokey, lorand, lovel, pitch_keycenter, sample, sw_default, sw_hikey, sw_label, sw_last, sw_lokey, volume)이며 locc/hicc/on_locc/lfo/pitcheg/fileg는 0건임을 확인했다. 비브라토는 C#2·D2 두 그룹뿐이다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-004",
+   "tier": "P",
+   "verdict": "agree",
+   "reason": "loop 관련 opcode 0건을 재확인했다. 다만 SFZ는 opcode가 없어도 WAV의 smpl 청크 루프를 쓸 수 있어 opcode 검색만으로는 부족하다. 그래서 WAV 94개를 직접 파싱했고 smpl 청크 루프가 있는 파일은 0개다. 지속 샘플 길이: susNV 19개 6.11~13.08초(중앙값 9.98), susvib 13개 4.76~10.59초(7.34), expvib 14개 4.12~12.40초(10.52), 스타카토 48개 0.60~1.27초. 따라서 \"약 10초\"는 susNV 중앙값이고 일반화하면 안 된다(4~13초). INSTRUMENT_SOURCES.md 3장 행의 문구는 확인했으나 STEP 0 렌더 측정 자체는 재현하지 못했다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-005",
+   "tier": "P",
+   "verdict": "agree",
+   "reason": "샘플 파일 접두 4종(LDFlute_stac 48, sus 19, expvib 14, susvib 13 = 94)과 sw_label 4종만 있고 flutter/frull/flz 0건을 직접 확인했다. 악기 쪽 018은 approved라 unsupported의 전제도 맞다. 샘플 오디오 내용은 듣지 않았다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-006",
+   "tier": "P",
+   "verdict": "disagree",
+   "reason": "\"전용 샘플 없음\"은 맞다: double/tongue 0건, 접두 4종뿐. 그러나 주장 문장에 증거 없는 추론이 들어 있다. 두 번째 문장 \"스타카토 샘플을 반복해 흉내 낼 수는 있다\"는 method가 스스로 \"추론이며 승인 대상 아님\"이라 한 내용이다. 또 lorand/hirand(0.0~0.5/0.5~1.0)는 무작위 선택이며 순차 교대(라운드 로빈)가 아니다(seq_ opcode 0건). 문장에서 추론을 빼고 \"교대\"를 \"무작위 2변주\"로 고치면 unsupported로 재승인할 수 있다(7장에 따라 그때까지 held).",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "held",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-007",
+   "tier": "P",
+   "verdict": "agree",
+   "reason": "harmon 0건, sw_label·샘플 접두에 하모닉스 그룹이 없음을 직접 확인했다. 악기 쪽 020은 approved라 unsupported 전제도 맞다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-008",
+   "tier": "P",
+   "verdict": "agree",
+   "reason": "multiphon 0건, 해당 샘플 그룹 없음을 직접 확인했다. 악기 쪽 011은 approved(내 검토도 값 동의)라 unsupported 전제도 맞다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": true,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "unchanged",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-009",
+   "tier": "P",
+   "verdict": "disagree",
+   "reason": "trigger opcode 0건과 legato 라벨·샘플 0건은 재확인했다. 그러나 (1) 주장 문장의 \"이음줄 연주는 지속 샘플을 겹치는 방식으로만 가능\"은 method가 \"이 주장에 넣지 않음\"이라고 한 추론인데 문장에 들어가 있다. (2) 4장에서 unsupported는 악기가 그 기법을 할 수 있다고 확인된 경우에만 쓰는데 짝이 되는 FLT-I-015는 held다(내 검토로는 conditional로 오를 수 있음). 015가 정리되기 전에는 held가 맞고, 정리되면 추론 문장을 뺀 채 unsupported로 올릴 수 있다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "held",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-010",
+   "tier": "P",
+   "verdict": "disagree",
+   "reason": "확인한 사실: D#2 키스위치(그룹 2개), lorand 0.0~0.5/0.5~1.0, 속도층 3단(0~41/42~83/84~127) 영역 6개 존재. 틀린 점: (1) \"가장자리 두 키는 2단 또는 4단\"이 아니다. 4단(0~30/31~62/63~94/95~127)은 키 71~73(B4~C#5, 가운데)이고 2단(0~62/63~127)은 키 95~96(윗 가장자리)이다. 둘 다 영역(키 범위)이지 \"키 2개\"가 아니다(research의 집계는 영역 수를 키 수로 읽음). 키 수로는 3단 27키, 4단 3키, 2단 2키다. (2) lorand/hirand는 무작위 선택이라 \"라운드 로빈 2교대\"는 부정확하고 seq_ opcode가 0건이다. (3) 스타카토는 키 65~96만 덮는다(P-001 참조). 값을 고쳐 다시 승인해야 한다.",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "held",
+   "new_sources": []
+  },
+  {
+   "id": "FLT-P-011",
+   "tier": "P",
+   "verdict": "disagree",
+   "reason": "확인한 사실: C2 지속 그룹 영역 19개에서 (0,62) 9, (63,127) 9, (0,127) 1이고 분할점 63이 맞다. 그러나 approved_value {\"layers\":2}는 키 95~96(0~127 한 층)을 빼서 완전하지 않다(method에는 있으나 값·문장에는 없음). 또 문장의 \"80 부근 ... 부정확하다\"는 notes가 스스로 \"반드시 모순은 아님\"이라 한 것과 어긋나 근거보다 센 서술이다. STEP 0 렌더는 재현하지 못했다. 권고: 값을 \"키 60~94는 2단(63 분할), 키 95~96은 1단\"으로, \"부정확\" 단정은 notes로 옮긴다. 고친 값으로 approved 재승인이 가능하다(7장에 따라 그때까지 held).",
+   "checks": {
+    "excerpt_found": true,
+    "supports_ok": true,
+    "scope_ok": false,
+    "origin_dependence_ok": true
+   },
+   "suggested_status": "held",
+   "new_sources": []
+  }
+ ],
+ "protocol_issues": [
+  "4장 conditional과 held의 경계가 모호하다. 문언상 \"yes 또는 partial인 서로 다른 그룹 2개 + yes 1개 이상\"이면 conditional인데 FLT-I-015~017은 이를 충족하면서도 held이고, FLT-I-008은 tertiary yes 1개 + partial 3개로 conditional이다. \"조건\"이 무엇인지 정의가 없어 같은 근거 패턴이 다르게 처리된다.",
+  "4장 conditional은 유일한 yes가 tertiary여도 된다(approved와 달리 \"tertiary가 아닌 것 1개\" 조건이 없음). FLT-I-008이 이 경우다. conditional에도 비백과 yes 하나를 요구할지 정해야 한다.",
+  "basis=inference는 \"전제가 모두 approved\"만 확인하고 추론이 타당한지는 보지 않는다. FLT-I-010은 전제(011: 멀티포닉 가능)가 결론(표준 연주는 단선율)을 함의하지 않는데 conditional이 되었다. 추론 타당성 점검 항목이 필요하다.",
+  "5장의 \"같은지 모르겠으면 같은 그룹\" 규칙에 조작적 판정 기준이 없다. (a) 위키백과와 Stevens 둘 다 Adler 계열일 수 있다. (b) TAO 페이지가 VSL 문장을 따온 경우(이번 015·016)처럼 제3자 인용문이 2차 페이지에 박힌 경우 귀속 규칙이 없다. 인용된 원문을 열지 못했을 때 별도 그룹으로 셀 수 있는지 정해야 한다.",
+  "3장은 제목·목록만 나온 것을 partial로 보지만 스크립트가 강제하지 않아 FLT-I-001의 문서 제목 excerpt가 yes로 기록됐다. excerpt가 제목·헤딩인지 검사하는 규칙(또는 excerpt에 문장 부호 요구)이 필요하다.",
+  "판정 enum에 \"근거는 충분한데 현재 상태가 너무 낮다\"에 해당하는 칸이 없고 7장은 disagree를 held로 내리는 규칙만 있다. 015~017처럼 상향 의견이 disagree로 쓰이면 7장 규칙이 방향을 거꾸로 적용할 수 있다. 상향용 verdict(예: upgrade)나 규칙이 필요하다.",
+  "3장 snapshot_sha256이 위키백과 원본 HTML에서는 재현되지 않는다(내 재다운로드에서 위키백과 5건이 모두 해시 불일치이고 TAO·Stevens·UNSW는 일치). 위키백과는 oldid(판 번호)를 기록하거나 변환 본문의 정규화 해시를 쓰는 것이 낫다.",
+  "패치 층 방법이 부족하다. (a) 키스위치(아티큘레이션)별 키 범위를 따로 보지 않아 P-001의 합집합 결론이 스타카토 빈틈을 숨겼다. (b) \"루프 없음\"은 opcode뿐 아니라 WAV smpl 청크까지 확인해야 한다. (c) \"영역/키/구역\"과 \"라운드 로빈/무작위 변주\" 용어 정의가 없어 P-010에서 영역 수를 키 수로 읽었다. (d) SFZ 음 이름의 옥타브 규약(c4=60 등)을 pitch_convention처럼 적게 해야 한다.",
+  "4장은 unsupported를 \"악기는 할 수 있지만 패치가 지원하지 않는 것\"으로 정의하지만 짝이 되는 악기 층 주장이 approved/conditional인지 강제하지 않는다(P-009는 짝 015가 held). 짝 주장의 최소 상태를 규칙으로 두거나 그 경우 held로 두도록 해야 한다.",
+  "한 주장이 값 여러 개를 합친 문장(009 날카로움+조절 곤란, 013 지속+감쇠+시작 방식, 019 더블+트리플+쉽게, 011 운지+앙부슈어)이면 일부만 뒷받침돼도 전체 문장이 승인되거나 보류된다. \"한 주장 = 한 값\" 규칙이 필요하다.",
+  "6장 검토 범위: 과제의 A/B 분할이 FLT-I-011(010의 전제)과 021을 빠뜨렸다. 프로토콜은 \"다른 주장의 전제가 되는 것\"을 블라인드 대상으로 하므로 전제 주장 목록을 자동으로 뽑아 포함해야 한다.",
+  "허용 사이트가 4곳뿐이라 사소한 분류 사실(높은음자리표 등)에 두 번째 비백과 그룹이 없으면 영구 held가 된다. 엄격함 자체는 원칙에 맞지만, 이런 저위험 사실에 한해 \"일반 관악 서술이 플루트를 포함하는 경우\"를 partial로 인정할지 정하면 불필요한 보류가 준다."
+ ],
+ "limitations": [
+  "블라인드 단계 절차 위반: 1단계 결과를 파일이나 별도 메시지로 먼저 남기지 않고 research.json을 열었다. blind_derivation은 research.json을 열기 전에 내려받아 읽은 본문(위키백과 Flute·Western concert flute·Multiphonic·Transposing instrument·Woodwind instrument, TAO, Stevens 06a·06b·07b, UNSW anatomy·C4·fluteacoustics·multiphonic·woodwind)만으로 만들었고 열고 난 뒤에 읽은 modernB/modernC results.html, Clef, Flutter-tonguing, Double-tonguing, Stevens 15는 인용하지 않았다. 그래도 값을 정한 기록이 사후 정리이므로 독립성은 완전하지 않다(특히 B7·B9의 not_found 판정과 B5·B8의 정리 방식은 research.json을 본 뒤 다듬었을 수 있음).",
+  "같은 Claude 모델 계열이라 같은 방향의 오류(예: Stevens의 옥타브 환산, Wikipedia 문장 해석)를 놓칠 수 있다.",
+  "UNSW는 phys.unsw.edu.au 한 호스트만 열렸다(newt.·www. 호스트는 403). 읽은 페이지는 anatomy, C4, fluteacoustics, woodwind, multiphonic A#4&E5이고 Wolfe 논문 PDF는 열지 못했다. B3 247 Hz 같은 수치는 WebSearch 요약에서만 봐서 근거로 세지 않았다.",
+  "WebSearch는 URL 찾는 용도로만 썼고 요약은 근거로 세지 않았다. VSL 원문 페이지는 열지 못해 TAO 페이지에 인용된 문장만 읽었다.",
+  "반증 탐색은 읽은 본문 전체를 눈으로 훑고, 플루트 줄에서 cannot/unable/impossible/never 등 부정어를 grep한 것에 그쳤다(해당 없음). 체계적 반증 검색은 하지 않았다.",
+  "위키백과 변환 본문(234~235행)에 \"(B3) C4–C7 (F7)\"과 \"(B3) C4–C7 (F♯7)\"이 연속한 두 줄로 있으나 어느 요소(인포박스, 이미지 캡션 등)에서 나온 것인지 확인하지 못했다. 위키백과가 자기모순인지 판단 보류.",
+  "FLT-I-019: TAO의 triple 언급은 Firebird 발췌 해설 1곳(피콜로·플루트 합주)뿐이라 플루트 단독 근거로는 partial로 봤다.",
+  "패치 층: sfizz·liquidsfz를 실행하지 않았고 STEP 0 렌더 측정(약 10초 무음)과 INSTRUMENT_SOURCES.md의 나머지 값은 재현하지 않았다. SFZ 음 이름 규약(c4=60)은 확인하지 못했다. WAV 오디오 내용(스타카토 샘플에 더블 텅잉이 섞였는지, 샘플 이름 옥타브와 실제 음 높이)은 듣거나 분석하지 않았다.",
+  "이번 범위는 research.json의 32개 주장과 프로토콜이며 resources/instrument_profiles 코드·기존 profile 값은 보지 않았다.",
+  "Stevens 06b에는 깨진 문자(�)가 있어 범위 표기 일부(\"B2 � B3\", \"C5 � D6\")는 인용하지 않았고, (B2)·(G6) 괄호의 뜻은 원문이 설명하지 않아 내가 해석했다(B 풋, 극단 음)."
+ ]
+}
