@@ -1,0 +1,416 @@
+{
+ "schema": "ike.source_pool.v1",
+ "date": "2026-12-23",
+ "note": "블라인드 세션에 준 자료. 이 목록을 만들 때 본문은 읽지 않았다(크기와 제목, 낱말이 나온 횟수만 봄)",
+ "given": [
+  {
+   "stem": "cl_wiki_Clarinet",
+   "url": "https://en.wikipedia.org/wiki/Clarinet",
+   "title": "Clarinet — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "e397acf8eeb1d296ead669def08f4367440868e59e8f7a73898b8d0169019386",
+   "chars": 57636,
+   "given": "참고문헌을 뺀 본문"
+  },
+  {
+   "stem": "cl_wiki_Soprano",
+   "url": "https://en.wikipedia.org/wiki/Soprano_clarinet",
+   "title": "Soprano clarinet — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "b233beaeccaddc7431201628173ee66e89bb7ae817123e0edde596e1f040432c",
+   "chars": 3659,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_wiki_Bass",
+   "url": "https://en.wikipedia.org/wiki/Bass_clarinet",
+   "title": "Bass clarinet — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "e70603ef54fd032e78562986b391f79754eb389530d9f57b3755dc04937e2702",
+   "chars": 33043,
+   "given": "참고문헌을 뺀 본문"
+  },
+  {
+   "stem": "cl_unsw_acoustics",
+   "url": "https://phys.unsw.edu.au/jw/clarinetacoustics.html",
+   "title": "Clarinet acoustics: an introduction — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "7e2cd086ec78d8c228e0898a376d61d8ea02d9d8c3c62453473977013c725e64",
+   "chars": 50069,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_unsw_index",
+   "url": "https://phys.unsw.edu.au/music/clarinet/index.html",
+   "title": "Clarinet acoustics (index) — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "507ae874e8b1ae8009de21c53762486e31e9afb5ebd455b50ab670b9d728a99a",
+   "chars": 4592,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_unsw_flutes_v_clarinets",
+   "url": "https://phys.unsw.edu.au/jw/flutes.v.clarinets.html",
+   "title": "Flutes vs clarinets — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "19575d2843006c5f1efbe48005ddb24c09660c388cc9e7b207d397a8308a386a",
+   "chars": 18620,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_tor_clarinet_family",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/clarinet-family",
+   "title": "Woodwinds | The Clarinet Family — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "c5189fef1aa5d9955c0f7e8edc4eb7863aa308be0ecb4a170366a858c30a9952",
+   "chars": 32105,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_tor_woodwinds",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+   "title": "Woodwinds — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "0076d25a4d0d2060be839126da969f44812838c63877de582cd911c9c21fe63f",
+   "chars": 19839,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_stevens_07a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_07a.html",
+   "title": "HMU 397 Orchestration notes 07a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "8a5fcb718be34d80f6f141a9173b215d7f02a64d8c31f91fcc9d6ff2d69e3bc0",
+   "chars": 17436,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_stevens_07b",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_07b.html",
+   "title": "HMU 397 Orchestration notes 07b (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "74b7aa024b676cabbd1b54412c98374082bdda9103da71ec304a0c2f916720a2",
+   "chars": 13726,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_phil",
+   "url": "https://philharmonia.co.uk/resources/instruments/clarinet/",
+   "title": "Clarinet — Philharmonia Orchestra instrument guide",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "f9a550398fa4e4b93cc82eca4b3d3954ff630f0142b55e5e3affc8f0930aa615",
+   "chars": 2110,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_play",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/play/",
+   "title": "Clarinet play — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "4cf43b2e4e53b102cf26944de042f9d9795f6478e1e8e27cda974056b880db02",
+   "chars": 4335,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_play002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/play/play002.html",
+   "title": "Clarinet play — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "e85eda28eac2d6409c2918700aeccbc4587f2322a639cb28f0b26e4861b9a70e",
+   "chars": 2177,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_play003",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/play/play003.html",
+   "title": "Clarinet play — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "a3070420e76a255f8fd2e4cc67d6b6311faec5075ffd1a35a7b513dd644cd172",
+   "chars": 2957,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_mechanism",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/",
+   "title": "Clarinet mechanism — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "a3d9bab2a65ee5d25d3865269a5e9696b64ef2bd9407e9b0c6dbe1c31791af56",
+   "chars": 1633,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_mechanism002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism002.html",
+   "title": "Clarinet mechanism — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "0d3df0e5eb29069189370d81c0204b5e2aeeac6acfefaec2f9a5beb82dbf03a2",
+   "chars": 2893,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_mechanism003",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism003.html",
+   "title": "Clarinet mechanism — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "f312023ca02a1e2b2b3a6c9639d2a4c2c5d6df3744e1ac1325341b64891a2c7a",
+   "chars": 3367,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_mechanism004",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism004.html",
+   "title": "Clarinet mechanism — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "234e188eda83e665274cf61f321a9a1a6217e2d0c460fa475b2c733efee6249c",
+   "chars": 3424,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_mechanism005",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism005.html",
+   "title": "Clarinet mechanism — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "7969ab41821f204b469d65d5d383c7e17a9b0361c97748bf78928451602e9018",
+   "chars": 4181,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_mechanism006",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism006.html",
+   "title": "Clarinet mechanism — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "685851bf7100694e380503546d4aa79e976bd69435b99f912685cb1b734116fb",
+   "chars": 3082,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_mechanism007",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism007.html",
+   "title": "Clarinet mechanism — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "f7b7177c5ee1830a1e594e15f49d66ed2c40982ed0ef6e1141dc408ace50caf7",
+   "chars": 3545,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_structure",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/structure/",
+   "title": "Clarinet structure — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "da1a65681bae88188430b804d716734d7621b42412069c91a26b176806b33195",
+   "chars": 5618,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_structure002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/structure/structure002.html",
+   "title": "Clarinet structure — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "8aebfa4c5a6d2506373b6e8ba0ff4beb58c1773c83464b879f03fbd91775e71f",
+   "chars": 3873,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_selection",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/selection/",
+   "title": "Clarinet selection — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "83deee0c4cc2cccec8beed4493703565d46956b72fd50412aba94c359d542952",
+   "chars": 2931,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_selection002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/selection/selection002.html",
+   "title": "Clarinet selection — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "951b2e3b269b678fd9bedadecdb9318e3395e7188a4495031157b20e3f6d0481",
+   "chars": 1962,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_trivia",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/",
+   "title": "Clarinet trivia — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "e607f787957b615d2d8968cee726a1bd76e53ea5256519e7e63ff589cb16cc88",
+   "chars": 2187,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_trivia002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia002.html",
+   "title": "Clarinet trivia — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "19a599513f2bf2055f026363555a4cdfe8b8d1a87f55d06b2974338463691c83",
+   "chars": 2379,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_trivia003",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia003.html",
+   "title": "Clarinet trivia — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "051b9aaa69176a99028fc3a1075bc547d09e96e541b77c910d5c5ecffc382ef1",
+   "chars": 2243,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_trivia004",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia004.html",
+   "title": "Clarinet trivia — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "486e31ad8cdf2ade1707debeaf4a7f56c2d01ec501ddc159935cc908c958720a",
+   "chars": 1906,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_trivia005",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia005.html",
+   "title": "Clarinet trivia — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "ef757fb656fbe9eec938e8e83d3c0868fed4dd48576a97b18f1601c0ce2ef846",
+   "chars": 2187,
+   "given": "전체"
+  },
+  {
+   "stem": "cl_yam_trivia006",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/trivia/trivia006.html",
+   "title": "Clarinet trivia — Yamaha Musical Instrument Guide",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "71b2ee7009b0c2a8ba545d3ff7cd31b5f69d4c45d89e8b4582de29931138a4fb",
+   "chars": 2472,
+   "given": "전체"
+  },
+  {
+   "stem": "tor_prout1",
+   "url": "https://timbreandorchestration.org/treatises/prout/volume-1",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 2줄",
+   "chars": 26827
+  },
+  {
+   "stem": "stevens_HMU397_06a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 3줄",
+   "chars": 1797
+  },
+  {
+   "stem": "stevens_HMU397_06b",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 3줄",
+   "chars": 525
+  },
+  {
+   "stem": "stevens_HMU397_15",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_15.html",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 3줄",
+   "chars": 814
+  },
+  {
+   "stem": "intmus_transp",
+   "url": "https://intmus.github.io/inttheory/12-reading-scores/a1-insttransandrange.html",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 2줄",
+   "chars": 6479
+  },
+  {
+   "stem": "mymusictheory_transp",
+   "url": "https://mymusictheory.com/instruments-transposition-and-clefs/",
+   "cached_before": true,
+   "given": "전체",
+   "chars": 2425
+  },
+  {
+   "stem": "wiki_Transposing_instrument",
+   "url": "https://en.wikipedia.org/wiki/Transposing_instrument",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 1줄",
+   "chars": 4931
+  },
+  {
+   "stem": "wiki_Double-tonguing",
+   "url": "https://en.wikipedia.org/wiki/Double-tonguing",
+   "cached_before": true,
+   "given": "전체",
+   "chars": 7020
+  },
+  {
+   "stem": "wiki_Multiphonic",
+   "url": "https://en.wikipedia.org/wiki/Multiphonic",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 2줄",
+   "chars": 1584
+  },
+  {
+   "stem": "wiki_Flutter-tonguing",
+   "url": "https://en.wikipedia.org/wiki/Flutter-tonguing",
+   "cached_before": true,
+   "given": "클라리넷과 음역 이름이 나오는 줄과 앞뒤 2줄",
+   "chars": 1941
+  },
+  {
+   "stem": "ms_instruments",
+   "url": "https://raw.githubusercontent.com/musescore/MuseScore/3.x/share/instruments/instruments.xml",
+   "cached_before": true,
+   "given": "clarinet이 이름에 든 악기 항목 19개",
+   "chars": 15687
+  }
+ ],
+ "not_given": [
+  {
+   "site": "andrewhugill.com",
+   "why": "모든 쪽이 403으로 거절됨. 다시 시도하지 않음"
+  },
+  {
+   "site": "www.vsl.co.at",
+   "why": "본문이 스크립트로만 그려져 글이 없음"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/E-flat_clarinet",
+   "why": "429(요청이 많음). 다시 시도하지 않음"
+  },
+  {
+   "url": "https://phys.unsw.edu.au/jw/reprints/AAclarinet.pdf",
+   "why": "임피던스 측정 논문 5.4만 글자. 질문과 거리가 멀고 길어 블라인드에는 주지 않음"
+  },
+  {
+   "site": "Yamaha 정비·제작 쪽",
+   "why": "질문과 관계없음"
+  }
+ ]
+}

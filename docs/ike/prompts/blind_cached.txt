@@ -1,0 +1,10 @@
+`blind_questions.json`의 질문에 답한다. 폴더의 .txt가 네가 읽을 수 있는 자료 전부다. 다른 사람이 같은 악기를 조사하지만 너는 그 결과를 볼 수 없고, 그 사람도 네 답을 바꿀 수 없다. 둘을 견주려고 따로 묻는 것이다.
+
+- 규칙은 질문 파일의 rules를 따른다.
+- 파일 이름의 앞부분이 자료의 출처다: cl_wiki·wiki, cl_unsw, cl_tor·tor, cl_stevens·stevens, cl_yam, cl_phil, intmus, mymusictheory, ms_instruments. 같은 출처의 파일 여러 개는 한 단체다.
+- `[…]`는 뺀 줄이 있다는 표시다.
+- 인용문은 파일에 있는 글자 그대로 한 문장 안팎으로 옮긴다. 줄임표로 잇지 않는다. 표는 필요한 칸이 든 줄을 그대로 옮긴다.
+- 답은 짧게 쓴다. 자료가 서로 다르게 말하면 conflicts에 둘 다 적는다.
+
+답 형식(JSON 하나)
+{"answers": [{"question": "K01", "status": "answered|partial|not_found", "answer": "", "evidence": [{"file": "", "excerpt": "", "clarinet_type": "bb|a|eb|bass|other|unspecified", "pitch_form": "written|sounding|unspecified|not_pitch", "says": "이 문장이 말하는 것"}], "conflicts": "", "not_directly_stated": ""}], "wanted_urls": ["더 보고 싶은 자료가 있으면 이름이나 주소와 이유"]}
