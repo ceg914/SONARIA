@@ -3,7 +3,7 @@
 - **2026-12-23, 사용자가 1단계(하프 한 종)를 승인했다.** 하프의 시험 계획은 [harp/HARP_P1_TEST_PLAN.md](harp/HARP_P1_TEST_PLAN.md). 2단계부터는 승인 전이다.
 - P0.5.1 때의 계획은 [archive/IKE_P1_PLAN_p051.md](archive/IKE_P1_PLAN_p051.md). P0.5 때의 계획은 [archive/IKE_P1_PLAN_p05.md](archive/IKE_P1_PLAN_p05.md), 1판은 [IKE_FOLLOWUP_PLAN.md](IKE_FOLLOWUP_PLAN.md).
 - 바뀐 점: 다섯 악기를 이어서 하지 않는다. **하프 한 종을 끝내고 멈춰 보고한 뒤**, 나머지 네 종을 할지 사용자가 정한다.
-- **2단계 가운데 클라리넷은 P1.5에서 했다(부분 완료).** 결과는 [IKE_P15_REPORT.md](IKE_P15_REPORT.md), 다음 악기의 순서와 비용은 [IKE_EXPANSION_PLAN.md](IKE_EXPANSION_PLAN.md)가 이 문서의 1장과 3장을 대신한다. 나머지 악기는 승인 전이다.
+- **2단계 가운데 클라리넷은 P1.5에서 했다(부분 완료. 2026-12-23에 사용자가 이 상태로 승인).** 결과는 [IKE_P15_REPORT.md](IKE_P15_REPORT.md), 다음 악기의 순서와 비용은 [IKE_EXPANSION_PLAN.md](IKE_EXPANSION_PLAN.md)가 이 문서의 1장과 3장을 대신한다. 나머지 악기는 승인 전이다.
 - 목적: 플루트 하나에서 만든 절차가 성질이 다른 악기에도 통하는지 확인하고, 악기 한 종의 비용을 다시 잰다. 악기 수를 늘리는 것은 P2부터다.
 
 ## 0. 1단계: 하프 한 종

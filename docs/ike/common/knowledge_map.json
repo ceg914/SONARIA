@@ -17,7 +17,7 @@
   {
    "profile_id": "profile.clarinet.bb_soprano",
    "data": "docs/ike/clarinet/clarinet_approved.json",
-   "status": "partial"
+   "status": "partial_accepted"
   }
  ],
  "patches": [
