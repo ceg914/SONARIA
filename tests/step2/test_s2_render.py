@@ -373,3 +373,82 @@ def test_s2_10k_render_speed(native, tmp_path):
                                        "realtime_factor": round(el / (r.frames / SR), 3)}
     record("S2-10k", "측정", {"results": res, "tracks": 16, "patches": [Path(p).name for _, p in patches],
                              "note": "실시간 배수 = 렌더 시간 / 곡 길이(1보다 작으면 실시간보다 빠름)"})
+
+
+# ---------------------------------------------------------------- S2-10l
+def _long_sine_sfz(folder: Path) -> tuple[str, dict[int, float]]:
+    """sfizz가 미리 읽는 길이(8192표본)보다 긴 음원. 반환: SFZ 경로, 건반별 진폭."""
+    folder.mkdir(parents=True, exist_ok=True)
+    text, amps = "", {}
+    for i, key in enumerate((60, 62, 64, 67, 69, 72)):
+        amps[key] = 0.2 + 0.03 * i
+        t = np.arange(3 * 44100) / 44100
+        sf.write(folder / f"s{key}.wav", (amps[key] * np.sin(2 * np.pi * 440 * 2 ** ((key - 69) / 12) * t)).astype(np.float32), 44100, subtype="FLOAT")
+        text += f"<region> sample=s{key}.wav key={key} pitch_keycenter={key} amp_veltrack=0 ampeg_release=0.05\n"
+    (folder / "long.sfz").write_text(text, encoding="utf-8")
+    return str(folder / "long.sfz"), amps
+
+
+def test_s2_10l_export_under_load(native, tmp_path):
+    """CPU가 바쁠 때도 내보낸 소리가 같고 잘리지 않아야 한다. 기준: STEP_2_TEST_PLAN 13장."""
+    if "sfizz" not in native.available_backends():
+        record("S2-10l", "SKIPPED", {"reason": "이 빌드에 sfizz가 없음"})
+        pytest.skip("sfizz 없음")
+    from sonaria.audio.render import render_project
+    from sonaria.model.entities import Note, new_id
+
+    path, amps = _long_sine_sfz(tmp_path / "instr")
+    doc = _project({"a": ("sfizz", path)}, bars=4)
+    for nid in list(doc.notes):
+        doc.pop_note(nid)
+    clip = next(iter(doc.clips.values()))
+    keys = list(amps)
+    for i in range(8):  # 1초마다 한 음, 0.75초 동안 누름
+        doc.put_note(Note(id=new_id(), clip_id=clip.id, pitch=keys[(i * 5) % 6], start_tick=i * 1920, length_tick=1440, velocity=100))
+    src, notes = doc.snapshot(), [(i * SR, keys[(i * 5) % 6]) for i in range(8)]
+
+    def export(source, name):
+        f = tmp_path / f"{name}.wav"
+        r = render_project(native, source, None, _settings(f, bit_depth=32))
+        assert r.status == "done", r
+        x, _ = sf.read(f, dtype="float32")
+        f.unlink()
+        return x
+
+    def loaded(fn):
+        busy = [subprocess.Popen([sys.executable, "-c", "while True: pass"]) for _ in range(2 * (os.cpu_count() or 2))]
+        try:
+            time.sleep(0.5)
+            return fn()
+        finally:
+            for p in busy:
+                p.kill()
+                p.wait()
+
+    idle = [export(src, f"i{k}") for k in range(4)]
+    load = loaded(lambda: [export(src, f"l{k}") for k in range(24)])
+    ref = idle[0]
+    levels = []
+    for x in idle + load:
+        for start, key in notes:
+            seg = x[start + int(0.45 * SR):start + int(0.70 * SR)]
+            level = db(float(np.sqrt((seg ** 2).mean()))) - db(amps[key] / np.sqrt(2))
+            levels.append(level)
+    gain = float(np.median(levels[: 4 * len(notes)]))  # 트랙 게인·팬은 모든 음에 같다
+    cut = int(sum(abs(v - gain) > 0.5 for v in levels))
+    different = sum(not np.array_equal(ref, x) for x in idle + load)
+    real = {}
+    for name in ("vsco_harp", "vsco_flute"):
+        p = real_instruments().get(name)
+        if not p:
+            real[name] = "음원 없음"
+            continue
+        s2 = _project({"a": ("sfizz", p)}, bars=2).snapshot()
+        base = export(s2, "r")
+        real[name] = {"exports_under_load": 12, "different": sum(not np.array_equal(base, x) for x in loaded(lambda: [export(s2, f"r{k}") for k in range(12)]))}
+    ok = different == 0 and cut == 0 and gain > -12 and all(v == "음원 없음" or v["different"] == 0 for v in real.values())
+    record("S2-10l", "PASS" if ok else "FAIL", {
+        "criterion": "부하 유무와 관계없이 비트 동일, 모든 음의 0.45~0.70초 크기가 기대값과 0.5 dB 이내",
+        "exports": {"idle": 4, "loaded": 24}, "different": different, "notes_checked": len(levels), "notes_cut": cut,
+        "worst_level_error_db": round(max((abs(v - gain) for v in levels)), 2), "real": real})
+    assert ok, (different, cut, gain, real)
