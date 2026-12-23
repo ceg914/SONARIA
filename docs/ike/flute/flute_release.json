@@ -5,7 +5,7 @@
  "criteria_version": "v2",
  "generated_from": {
   "file": "claims.json",
-  "sha256": "4f17a8dfa2a82bd0ce61753d261ad3667ced77344a1affb59a191d3964d94ffd",
+  "sha256": "ddab638b2de5e784f72bdb2555629223c3f312694f65ec748923c4d75ecee3c1",
   "revision": 2
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
@@ -307,7 +307,7 @@
     "value": "전용 샘플·라벨 없음",
     "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-019)",
     "conditions": [],
-    "capability": "absent"
+    "capability": "unknown"
    },
    {
     "claim_id": "FLT-P-007",
@@ -340,7 +340,7 @@
     "value": "전용 규정·라벨·샘플 없음",
     "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-015는 held)",
     "conditions": [],
-    "capability": "absent"
+    "capability": "unknown"
    },
    {
     "claim_id": "FLT-P-010",
@@ -542,7 +542,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -566,7 +566,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -593,7 +593,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -601,7 +601,7 @@
     "field": "engine.velocity",
     "tier": "M",
     "verdict": "approved",
-    "statement": "세게 쳐도 소리가 오히려 작아지는 구간이 네 키스위치 모두에 있다(키스위치마다 건반 3개를 잼).",
+    "statement": "세게 쳐도 소리가 오히려 작아지는 구간이 네 키스위치 모두에 있다(잰 건반 12개 가운데 6개).",
     "value": {
      "result": "FAIL",
      "worst_drop_db_by_key": {
@@ -621,9 +621,9 @@
        "93": 0
       },
       "D#2": {
-       "67": 3.0,
-       "81": 2.99,
-       "93": 3.91
+       "67": 2.42,
+       "81": 2.95,
+       "93": 0
       }
      },
      "step_at_layer_boundary_db_by_key": {
@@ -654,21 +654,21 @@
       },
       "D#2": {
        "67": {
-        "42": -3.0,
-        "84": -3.68
+        "42": -3.29,
+        "84": -3.49
        },
        "81": {
-        "42": -3.33,
-        "84": -4.19
+        "42": -2.55,
+        "84": -4.1
        },
        "93": {
-        "42": 3.5,
-        "84": -2.06
+        "42": -0.41,
+        "84": -1.0
        }
       }
      },
      "limit_db": 1,
-     "note": "C2·C#2·D2에서 작아진 건반은 모두 속도층 경계 63에서 4.3~6.6 dB 내려간다. D#2는 무작위 샘플이 섞여 원인을 정할 수 없다. C2의 62번 건반은 반대로 7.4 dB 커진다"
+     "note": "작아지는 곳은 속도층 경계다. C2·C#2·D2는 velocity 63에서 4.3~6.6 dB, D#2의 67·81번은 42와 84에서 2.6~4.1 dB. D#2는 무작위 샘플이라 8번 평균. C2의 62번 건반은 반대로 7.4 dB 커진다"
     },
     "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
     "conditions": [],
@@ -676,7 +676,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -691,13 +691,13 @@
       "C2": 38.9,
       "C#2": 53.3,
       "D2": 71.8,
-      "D#2": 23.9
+      "D#2": 24.1
      },
      "median_ms_vel40": {
       "C2": 85.7,
       "C#2": 30.6,
       "D2": 80.5,
-      "D#2": 53.0
+      "D#2": 49.5
      },
      "range_ms_vel100": {
       "C2": [
@@ -713,8 +713,8 @@
        115.9
       ],
       "D#2": [
-       11.3,
-       62.5
+       12.0,
+       70.1
       ]
      }
     },
@@ -724,7 +724,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -781,13 +781,13 @@
      },
      "note": "소리가 끝난 시각은 모두 재생된 샘플의 길이와 같다(D#2의 67번은 두 변주 가운데 긴 쪽). FAIL은 -40 dB 시각을 샘플 길이와 비교하는 기준에서 나왔다. 기준의 결함으로 보고 개정을 제안했지만 판정은 고치지 않았다"
     },
-    "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
+    "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100(여린 속도층은 샘플 길이가 달라 재지 않음)",
     "conditions": [],
     "capability": "partial",
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -795,7 +795,7 @@
     "field": "engine.repetition",
     "tier": "M",
     "verdict": "approved",
-    "statement": "125 ms 간격으로 반복하면 지속음 키스위치의 일부 건반에서 음이 -60 dBFS에 못 미친다. D2는 잰 건반 3개 가운데 2개에서 8번 모두 그렇다.",
+    "statement": "125 ms 간격으로 반복하면 지속음 키스위치의 일부 건반에서 음마다 잰 구간 RMS가 -60 dBFS에 못 미친다. D2는 잰 건반 3개 가운데 2개에서 8번 모두, C2와 C#2는 62번 건반에서 8번 가운데 한 번 그렇다.",
     "value": {
      "result": "FAIL",
      "reached_minus_60dbfs_of_8_at_125ms": {
@@ -823,13 +823,13 @@
      "at_500ms": "모두 8/8",
      "tested_keys_per_keyswitch": 3
     },
-    "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
+    "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
     "conditions": [],
     "capability": "partial",
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -844,7 +844,7 @@
       "C2": 14.25,
       "C#2": 6.37,
       "D2": 10.15,
-      "D#2": 13.11
+      "D#2": 10.91
      },
      "jumps_over_4db": {
       "C2": {
@@ -866,16 +866,17 @@
        "94-95": 10.15
       },
       "D#2": {
-       "82-83": 6.93,
-       "90-91": 5.21,
-       "94-95": 13.11
+       "70-71": 4.28,
+       "82-83": 4.55,
+       "90-91": 5.8,
+       "94-95": 10.91
       }
      },
      "total_spread_db": {
       "C2": 37.4,
       "C#2": 24.95,
       "D2": 33.13,
-      "D#2": 21.11
+      "D#2": 20.6
      },
      "limit_db": 6
     },
@@ -885,7 +886,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -893,7 +894,7 @@
     "field": "engine.offline_dropout",
     "tier": "M",
     "verdict": "approved",
-    "statement": "CPU 부하가 있을 때 엔진을 만든 직후 오프라인 렌더하면, 누르고 있는 음이 약 0.2초 뒤부터 사라지는 일이 있다. 제품의 내보내기 함수에서도 결과가 달라진다.",
+    "statement": "CPU 부하가 있을 때 엔진을 만든 직후 오프라인 렌더하면, 누르고 있는 음이 약 0.2초 뒤부터 사라지는 일이 있다. 같은 부하에서는 제품의 내보내기 함수가 저장한 파일도 달라진다.",
     "value": {
      "result": "FAIL",
      "sfizz_16_renders": {
@@ -919,15 +920,15 @@
       "idle_different": 0,
       "status_reported": "done"
      },
-     "note": "어긋난 횟수는 부하와 실행마다 달라진다"
+     "note": "부하가 없으면 모두 같았다. 어긋난 횟수는 측정 조건에 따라 달라질 수 있다"
     },
-    "scope": "sfizz 1.2.3 백엔드. 플루트(건반 5개)와 하프 패치, 이 컨테이너(CPU 4개)에서 확인. 다른 환경은 미확인",
+    "scope": "sfizz 1.2.3 백엔드. 음이 사라지는 것은 플루트 패치(C2, velocity 100, 건반 5개)에서 직접 잼. 하프 패치는 내보낸 파일이 달라지는 것만 확인. 이 컨테이너(CPU 4개)에서만 확인",
     "conditions": [],
     "capability": "partial",
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 엔진을 만든 직후 바로 시작"
     }
    },
    {
@@ -935,7 +936,7 @@
     "field": "engine.engine_difference",
     "tier": "M",
     "verdict": "approved",
-    "statement": "소리 나는 건반은 sfizz와 liquidsfz가 같고, 잰 음에서는 liquidsfz가 4.3~5.1 dB 크게 난다.",
+    "statement": "소리 나는 건반은 sfizz와 liquidsfz가 같고, 지속음 세 키스위치의 잰 음에서는 liquidsfz가 약 4.3~4.4 dB 크게 난다.",
     "value": {
      "result": "WARN",
      "liquidsfz_minus_sfizz_db": {
@@ -952,27 +953,27 @@
        4.32
       ],
       "D#2": [
-       4.35,
-       5.14
+       3.5,
+       5.54
       ]
      },
      "max_t10_diff_ms": {
       "C2": 0.02,
       "C#2": 0.02,
       "D2": 0.02,
-      "D#2": 6.92
+      "D#2": 6.87
      },
      "tested": "키스위치마다 건반 3개, velocity 30·100",
      "liquidsfz_version": "0.4.2",
-     "note": "D#2는 무작위 샘플이라 8번 평균끼리 비교했다"
+     "note": "스타카토(D#2)도 liquidsfz가 크지만 무작위 샘플이라 차이가 실행마다 달라져 값을 정하지 않는다"
     },
-    "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
+    "scope": "VSCO Flute-KS.sfz를 sfizz 1.2.3과 liquidsfz 0.4.2로 재생할 때. 키스위치마다 건반 3개, velocity 30·100",
     "conditions": [],
     "capability": "partial",
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -997,7 +998,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    },
    {
@@ -1022,7 +1023,8 @@
        "PE-08": "FAIL",
        "PE-09": "FAIL"
       }
-     }
+     },
+     "note": "C#2의 PE-07 불합격은 93번 건반 하나이며 기준의 결함으로 본 경우와 같다(FLT-E-006). 이를 빼도 나머지 불합격만으로 사용 가능 표시를 할 수 없다"
     },
     "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
     "conditions": [],
@@ -1030,7 +1032,7 @@
     "engine": {
      "name": "sfizz",
      "version": "1.2.3",
-     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔. VSCO Flute-KS.sfz"
+     "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
     }
    }
   ]
@@ -1067,9 +1069,10 @@
    "patch_claim": "FLT-P-009",
    "engine_claim": null,
    "instrument": "yes",
-   "patch": "absent",
-   "engine": "not_applicable",
-   "usable": false
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "전용 전환 샘플은 없다. 지속음을 이어 치는 방식이 쓸 만한지는 청취(LV-05) 전이라 모른다"
   },
   {
    "technique": "flutter_tongue",
@@ -1089,9 +1092,10 @@
    "patch_claim": "FLT-P-006",
    "engine_claim": null,
    "instrument": "yes",
-   "patch": "absent",
-   "engine": "not_applicable",
-   "usable": false
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "전용 샘플은 없다. 스타카토 반복으로 대신할 수 있는지는 확인하지 않았다"
   },
   {
    "technique": "triple_tongue",
@@ -1100,9 +1104,10 @@
    "patch_claim": "FLT-P-006",
    "engine_claim": null,
    "instrument": "yes",
-   "patch": "absent",
-   "engine": "not_applicable",
-   "usable": false
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "전용 샘플은 없다. 스타카토 반복으로 대신할 수 있는지는 확인하지 않았다"
   },
   {
    "technique": "harmonics",

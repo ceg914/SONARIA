@@ -233,6 +233,16 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         return [ks[2], ks[len(ks) // 2], ks[-4]]
 
     rig = Rig("sfizz")
+
+    def reps(a):  # 기준 1장: 무작위 요소가 있으면 5회 이상 반복
+        return 8 if a["random_ranges"] else 1
+
+    def level(a, key, vel, sec=1.0):
+        return float(np.mean([rms(rig.note(a["keyswitch"], key, vel, sec)[0][int(0.1 * SR):SR]) for _ in range(reps(a))]))
+
+    def onset(a, key, vel):
+        return float(np.median([t_at(rig.note(a["keyswitch"], key, vel, 0.35)[0], 0.1) for _ in range(reps(a))]))
+
     out, raw = {}, {}
     name = lambda a: str(a["keyswitch"])  # noqa: E731
 
@@ -255,8 +265,8 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
                 f = estimate_f0(seg if not short else x[int(0.05 * SR):int(act[-1])])
                 if f:
                     cents[key] = (round(1200 * np.log2(f / (440 * 2 ** ((key - 69) / 12))), 1), short)
-                t10[key] = t_at(x, 0.1)
-                lev[key] = round(rms(x[int(0.1 * SR):SR]), 2)
+                t10[key] = onset(a, key, 100) if reps(a) > 1 else t_at(x, 0.1)
+                lev[key] = round(level(a, key, 100) if reps(a) > 1 else rms(x[int(0.1 * SR):SR]), 2)
             elif p >= -90:
                 loud_bad.append(key)
         p01[name(a)] = {"should_sound_but_silent": silent_bad, "should_be_silent_but_sounds": loud_bad, "sounding": spans(keys - set(silent_bad))}
@@ -266,7 +276,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
                         "keys_judged": len(full), "median_cents": round(float(np.median(list(full.values()))), 1) if full else None,
                         "worst_abs_cents": worst, "over_20": {str(k): c for k, c in full.items() if abs(c) > 20},
                         "short_note_keys": len(cents) - len(full), "short_worst_abs_cents": max((abs(c) for c, s in cents.values() if s), default=None)}
-        soft = [t_at(rig.note(a["keyswitch"], k, 40, 0.35)[0], 0.1) for k in sorted(t10)]
+        soft = [onset(a, k, 40) for k in sorted(t10)]
         md, ms = float(np.median(list(t10.values()))), float(np.median(soft))
         p05[name(a)] = {"grade": "A" if md <= 20 else "B" if md <= 50 else "C", "median_t10_ms_vel100": round(md, 1), "median_t10_ms_vel40": round(ms, 1),
                         "grade_vel40": "A" if ms <= 20 else "B" if ms <= 50 else "C", "range_ms_vel100": [round(min(t10.values()), 1), round(max(t10.values()), 1)],
@@ -310,18 +320,18 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     for a in arts:
         rows = {}
         for key in three(a):
-            lv = [rms(rig.note(a["keyswitch"], key, v, 1.0)[0][int(0.1 * SR):]) for v in vels]
+            lv = [level(a, key, v) for v in vels]
             drop = max((lv[i] - lv[i + 1] for i in range(len(lv) - 1)), default=0)
             layers = next(l["layers"] for l in a["velocity_layers"] if any(lo <= key <= hi for lo, hi in l["key_spans"]))
             steps = {}
             for lo, _ in layers:
                 if lo > 1:
-                    p_, q_ = (rms(rig.note(a["keyswitch"], key, v, 1.0)[0][int(0.1 * SR):]) for v in (lo - 1, lo))
+                    p_, q_ = level(a, key, lo - 1), level(a, key, lo)
                     steps[str(lo)] = round(q_ - p_, 2)
             rows[str(key)] = {"worst_drop_db": round(max(drop, 0), 2), "range_db": round(lv[-1] - lv[0], 1), "layer_step_db": steps}
         bad = any(r["worst_drop_db"] > 1 for r in rows.values())
         warn = any(abs(s) > 6 for r in rows.values() for s in r["layer_step_db"].values()) or any(r["range_db"] < 12 for r in rows.values())
-        p04[name(a)] = {"result": "FAIL" if bad else "WARN" if warn else "PASS", "keys": rows}
+        p04[name(a)] = {"renders_per_point": reps(a), "result": "FAIL" if bad else "WARN" if warn else "PASS", "keys": rows}
     out["PE-04"] = {"result": worst_of([v["result"] for v in p04.values()]), "by_keyswitch": p04}
     out["PE-05"] = {"result": worst_of([v["result"] for v in p05.values()]), "by_keyswitch": p05}
 

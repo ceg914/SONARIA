@@ -62,7 +62,7 @@
 
 | 도구 | 하는 일 |
 |---|---|
-| `tools/ike_validate.py` | 스키마, ID, 인용문, 필드, 판정, 이력, 계층 간 충돌, 배포 데이터 검사(코드 35종) |
+| `tools/ike_validate.py` | 스키마, ID, 인용문, 필드, 판정, 이력, 계층 간 충돌, 배포 데이터 검사(코드 38종) |
 | `tools/ike_release.py` | 배포 데이터 생성. 보류와 미검토 주장은 `not_released`로 |
 | `tools/ike_fetch.py` | 출처를 내려받아 대조용 본문을 만듦. 원문은 저장소에 넣지 않음 |
 | `tools/ike_patch_probe.py` | 음원 시험 기준의 PF·PE 시험 |
