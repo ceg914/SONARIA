@@ -1,0 +1,111 @@
+{
+ "schema": "ike.knowledge_map.v1",
+ "date": "2026-12-23",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "how_to_read": "악기 지식 1개 ← 패치 여러 개 ← 프리셋 여러 개. 문헌 조사와 비교 검토는 악기 지식마다 한 번, 측정은 패치마다 한 번(모델 토큰 없음), 프리셋은 둘 다 없음",
+ "knowledge": [
+  {
+   "profile_id": "profile.flute.concert",
+   "data": "docs/ike/flute/flute_release.json",
+   "status": "released"
+  },
+  {
+   "profile_id": "profile.harp.concert_pedal",
+   "data": "docs/ike/harp/harp_approved.json",
+   "status": "partial_accepted"
+  },
+  {
+   "profile_id": "profile.clarinet.bb_soprano",
+   "data": null,
+   "status": "not_researched"
+  }
+ ],
+ "patches": [
+  {
+   "patch_id": "vsco2ce.flute_ks",
+   "file": "/root/step0-samples/vsco2ce/Flute-KS.sfz",
+   "sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+   "library": "VSCO 2 CE",
+   "license": "CC0-1.0",
+   "knowledge": "profile.flute.concert",
+   "kinship": "same_instrument",
+   "recorded_instrument": "플루트",
+   "measurement": "docs/ike/flute/patch_results.json",
+   "claims": "docs/ike/flute/flute_release.json",
+   "note": "정식 판정은 명세 1판"
+  },
+  {
+   "patch_id": "vsco2ce.flute_susvib",
+   "file": "/root/step0-samples/vsco2ce/FluteSusVib.sfz",
+   "sha256": "26b0dedaa483b6f7f4201d144673b26ab1d0e4585493a97815d03904319a0734",
+   "library": "VSCO 2 CE",
+   "license": "CC0-1.0",
+   "knowledge": "profile.flute.concert",
+   "kinship": "same_instrument",
+   "recorded_instrument": "플루트",
+   "measurement": "docs/ike/flute/patch_results_susvib_spec4.json",
+   "claims": "docs/ike/flute/patch_claims_susvib.json",
+   "note": "재사용 시범. 문헌 조사 0건, 검토 세션 0개. 문장은 모두 틀로 찍음"
+  },
+  {
+   "patch_id": "vsco2ce.harp",
+   "file": "/root/step0-samples/vsco2ce/Harp.sfz",
+   "sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
+   "library": "VSCO 2 CE",
+   "license": "CC0-1.0",
+   "knowledge": "profile.harp.concert_pedal",
+   "kinship": "same_instrument",
+   "recorded_instrument": "하프(종류는 음원 문서에 적혀 있지 않음)",
+   "measurement": "docs/ike/harp/patch_results.json",
+   "claims": "docs/ike/harp/harp_approved.json",
+   "note": "정식 판정은 명세 3판. 청취 전"
+  },
+  {
+   "patch_id": "gm.fluidr3.clarinet",
+   "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+   "sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+   "library": "FluidR3 GM",
+   "license": "MIT",
+   "knowledge": "profile.clarinet.bb_soprano",
+   "kinship": "substitute",
+   "recorded_instrument": null,
+   "measurement": null,
+   "claims": null,
+   "note": "SoundFont의 GM 71번. 무엇을 어떻게 녹음했는지 알 수 없어 실제 클라리넷 녹음으로 세지 않는다"
+  },
+  {
+   "patch_id": "gm.musescore_lite.clarinet",
+   "file": "/usr/share/sounds/sf3/MuseScore_General_Lite.sf3",
+   "sha256": "916aaca6b0eb9f9083eb42399614acb2ff4ec72ce28dffff1814592a9696b479",
+   "library": "MuseScore General Lite",
+   "license": "MIT(일부 PD·CC0)",
+   "knowledge": "profile.clarinet.bb_soprano",
+   "kinship": "substitute",
+   "recorded_instrument": null,
+   "measurement": null,
+   "claims": null,
+   "note": "SoundFont의 GM 71번. 위와 같다"
+  }
+ ],
+ "presets": [
+  {
+   "preset_id": "example.flute_dry",
+   "patch": "vsco2ce.flute_susvib",
+   "settings": {
+    "effects": []
+   },
+   "example": true
+  },
+  {
+   "preset_id": "example.flute_hall",
+   "patch": "vsco2ce.flute_susvib",
+   "settings": {
+    "effects": [
+     "reverb"
+    ]
+   },
+   "example": true
+  }
+ ],
+ "note": "프리셋 두 개는 구조를 보이는 예시이고 제품의 200종에 들지 않는다. 200종의 목록은 저장소에 없다"
+}
