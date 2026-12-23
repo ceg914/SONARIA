@@ -5,7 +5,7 @@
  "patch": "Harp.sfz",
  "patch_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
  "script": "docs/ike/tools/ike_patch_probe.py",
- "script_sha256": "e54412f8616e73697b1e6ce3f1bbd19ae73fd48a5f2d19c52c4f4b9391f3bda5",
+ "script_sha256": "83ed27fa81614b4862e8037d60f89fa08a92156179913eb63f86882e64bc17ec",
  "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
  "file_checks": {
   "PF-01": {
@@ -295,6 +295,16 @@
       "32": -52.1
      },
      "short_note_keys": 12,
+     "short_keys": [
+      [
+       86,
+       87
+      ],
+      [
+       92,
+       101
+      ]
+     ],
      "short_worst_abs_cents": 32.1
     }
    }

@@ -1,0 +1,515 @@
+{
+ "schema": "ike.rule_search.v1",
+ "instrument": "harp",
+ "rules_rev1": "6732404",
+ "rules_rev3": "docs/ike/harp/composition_rules.json",
+ "checks": {
+  "HRP-R-01": {
+   "question": "조율을 바꾸지 않고 나는 음인가",
+   "rev1": {
+    "cases": 82,
+    "judged": 82,
+    "blocks_possible": 1,
+    "passes_impossible": 0,
+    "examples": {
+     "blocks_possible": [
+      102
+     ],
+     "passes_impossible": []
+    }
+   },
+   "rev3": {
+    "cases": 82,
+    "judged": 82,
+    "blocks_possible": 0,
+    "passes_impossible": 0,
+    "examples": {
+     "blocks_possible": [],
+     "passes_impossible": []
+    }
+   }
+  },
+  "HRP-R-04": {
+   "question": "한 순간에 함께 뜯을 수 있는가",
+   "rev1": {
+    "cases": 10251,
+    "judged": 10251,
+    "blocks_possible": 7,
+    "passes_impossible": 484,
+    "examples": {
+     "blocks_possible": [
+      [
+       24,
+       26,
+       37
+      ],
+      [
+       24,
+       37,
+       38
+      ],
+      [
+       92,
+       93,
+       103
+      ],
+      [
+       68,
+       69,
+       103
+      ],
+      [
+       68,
+       81,
+       103
+      ]
+     ],
+     "passes_impossible": [
+      [
+       23,
+       25
+      ],
+      [
+       23,
+       26
+      ],
+      [
+       23,
+       27
+      ],
+      [
+       23,
+       28
+      ],
+      [
+       23,
+       29
+      ]
+     ]
+    }
+   },
+   "rev3": {
+    "cases": 10251,
+    "judged": 10251,
+    "blocks_possible": 0,
+    "passes_impossible": 0,
+    "examples": {
+     "blocks_possible": [],
+     "passes_impossible": []
+    }
+   }
+  },
+  "HRP-R-04 note": {
+   "question": "안 되는 세 음은 솔·솔♯·라뿐인가",
+   "rev1": {
+    "cases": 10251,
+    "judged": 10251,
+    "blocks_possible": 5,
+    "passes_impossible": 532,
+    "examples": {
+     "blocks_possible": [
+      [
+       92,
+       93,
+       103
+      ],
+      [
+       68,
+       69,
+       103
+      ],
+      [
+       68,
+       81,
+       103
+      ],
+      [
+       69,
+       80,
+       103
+      ],
+      [
+       80,
+       81,
+       103
+      ]
+     ],
+     "passes_impossible": [
+      [
+       23,
+       24
+      ],
+      [
+       23,
+       25
+      ],
+      [
+       23,
+       26
+      ],
+      [
+       23,
+       27
+      ],
+      [
+       23,
+       28
+      ]
+     ]
+    }
+   },
+   "rev3": {
+    "cases": 10251,
+    "judged": 8525,
+    "blocks_possible": 0,
+    "passes_impossible": 0,
+    "examples": {
+     "blocks_possible": [],
+     "passes_impossible": []
+    }
+   }
+  },
+  "HRP-R-05": {
+   "question": "막거나 줄이라고 권해야 하는가(True = 그대로 둬도 된다)",
+   "rev1": {
+    "cases": 5562,
+    "judged": 5562,
+    "blocks_possible": 36,
+    "passes_impossible": 95,
+    "examples": {
+     "blocks_possible": [
+      [
+       29,
+       36,
+       42,
+       44,
+       46,
+       56,
+       64
+      ],
+      [
+       31,
+       35,
+       49,
+       51,
+       53,
+       54,
+       55
+      ],
+      [
+       34,
+       39,
+       51,
+       55,
+       61,
+       72
+      ],
+      [
+       43,
+       47,
+       50,
+       61,
+       62,
+       67,
+       70,
+       73
+      ],
+      [
+       44,
+       47,
+       49,
+       50,
+       52,
+       55,
+       68,
+       71
+      ]
+     ],
+     "passes_impossible": [
+      [
+       26,
+       28,
+       29,
+       31,
+       33,
+       35,
+       36
+      ],
+      [
+       26,
+       30,
+       32,
+       35,
+       41
+      ],
+      [
+       26,
+       30,
+       33,
+       35,
+       36,
+       38
+      ],
+      [
+       27,
+       28,
+       32,
+       37,
+       40,
+       43,
+       47
+      ],
+      [
+       27,
+       29,
+       31,
+       33,
+       38,
+       41
+      ]
+     ]
+    }
+   },
+   "rev3": {
+    "cases": 5562,
+    "judged": 5562,
+    "blocks_possible": 0,
+    "passes_impossible": 0,
+    "examples": {
+     "blocks_possible": [],
+     "passes_impossible": []
+    }
+   }
+  },
+  "HRP-R-06": {
+   "question": "낮은 음 묶음을 왼손이 10도 안에서 맡을 수 있는가(True = 알리지 않는다)",
+   "rev1": {
+    "cases": 15369,
+    "judged": 15369,
+    "blocks_possible": 1638,
+    "passes_impossible": 229,
+    "examples": {
+     "blocks_possible": [
+      [
+       24,
+       26,
+       27,
+       28,
+       42
+      ],
+      [
+       24,
+       26,
+       27,
+       29,
+       42
+      ],
+      [
+       24,
+       26,
+       27,
+       30,
+       42
+      ],
+      [
+       24,
+       26,
+       27,
+       32,
+       42
+      ],
+      [
+       24,
+       26,
+       27,
+       33,
+       42
+      ]
+     ],
+     "passes_impossible": [
+      [
+       24,
+       26,
+       27,
+       40
+      ],
+      [
+       24,
+       26,
+       27,
+       41
+      ],
+      [
+       24,
+       26,
+       31,
+       42
+      ],
+      [
+       24,
+       26,
+       40,
+       41
+      ],
+      [
+       24,
+       26,
+       42,
+       43
+      ]
+     ]
+    }
+   },
+   "rev3": {
+    "cases": 15369,
+    "judged": 15369,
+    "blocks_possible": 0,
+    "passes_impossible": 0,
+    "examples": {
+     "blocks_possible": [],
+     "passes_impossible": []
+    }
+   }
+  },
+  "HRP-R-09": {
+   "question": "요청한 음 이름만으로 그 줄들을 훑을 수 있는가",
+   "rev1": {
+    "cases": 33024,
+    "judged": 33024,
+    "blocks_possible": 3728,
+    "passes_impossible": 756,
+    "examples": {
+     "blocks_possible": [
+      [
+       [
+        0,
+        2,
+        5,
+        9
+       ],
+       0,
+       2
+      ],
+      [
+       [
+        0,
+        2,
+        5,
+        9
+       ],
+       0,
+       3
+      ],
+      [
+       [
+        0,
+        2,
+        5,
+        9
+       ],
+       1,
+       2
+      ],
+      [
+       [
+        0,
+        2,
+        5,
+        9
+       ],
+       1,
+       3
+      ],
+      [
+       [
+        0,
+        2,
+        5,
+        9
+       ],
+       2,
+       2
+      ]
+     ],
+     "passes_impossible": [
+      [
+       [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        10
+       ],
+       0,
+       2
+      ],
+      [
+       [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        10
+       ],
+       0,
+       3
+      ],
+      [
+       [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        10
+       ],
+       0,
+       5
+      ],
+      [
+       [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        10
+       ],
+       0,
+       6
+      ],
+      [
+       [
+        0,
+        1,
+        3,
+        5,
+        6,
+        8,
+        10
+       ],
+       0,
+       7
+      ]
+     ]
+    }
+   },
+   "rev3": {
+    "cases": 33024,
+    "judged": 33024,
+    "blocks_possible": 0,
+    "passes_impossible": 0,
+    "examples": {
+     "blocks_possible": [],
+     "passes_impossible": []
+    }
+   }
+  }
+ }
+}

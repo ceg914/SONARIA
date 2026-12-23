@@ -2,7 +2,7 @@
  "schema": "ike.spec_compare.v1",
  "note": "정답을 아는 합성 음원. 표본과 정답은 스크립트 안에 있다",
  "spec3_tool_sha256": "b66a63c2f8119dc2ffcb0f47379963ee06ef6f7236beb14a6f18860edde22c62",
- "spec4_tool_sha256": "e54412f8616e73697b1e6ce3f1bbd19ae73fd48a5f2d19c52c4f4b9391f3bda5",
+ "spec4_tool_sha256": "83ed27fa81614b4862e8037d60f89fa08a92156179913eb63f86882e64bc17ec",
  "cases": 49,
  "spec3_correct": 28,
  "spec4_correct": 49,

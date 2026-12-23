@@ -17,6 +17,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ike_rules import check_rules, level_allowed  # noqa: E402, F401  (여러 악기가 함께 쓰는 검사)
+
 HERE = Path(__file__).resolve().parent.parent
 LETTERS = "CDEFGAB"
 NATURAL = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -108,40 +111,6 @@ def longest_run(allowed: set[int]) -> int:
     """allowed의 음만으로 이어서 훑을 수 있는 줄의 수. 7이면 길이에 제한이 없다."""
     ok = [any((NATURAL[x] + p) % 12 in allowed for p in (-1, 0, 1)) for x in LETTERS]
     return 7 if all(ok) else max(next((n for n in range(7) if not ok[(i + n) % 7]), 7) for i in range(7))
-
-
-LEVELS = ("hard", "conditional", "advisory", "none")
-
-
-def level_allowed(rule: dict, claims: dict) -> str:
-    """근거 주장으로 허용되는 가장 센 강제 수준(시험 계획 5장)."""
-    cs = [claims[i] for i in rule["claims"]]
-    lit = [c for c in cs if c["layer"] in ("physical", "performance")]
-    if not cs:
-        return "none"
-    reviewed = all(c["review"]["state"] in ("reviewed", "script_read") and c["review"]["wording_rev"] == c["wording_rev"] for c in cs)
-    if not lit or rule.get("musical") or not reviewed or any(c["verdict"] not in ("approved", "conditional") for c in cs):
-        return "advisory"
-    return "hard" if all(c["verdict"] == "approved" for c in cs) else "conditional"
-
-
-def check_rules(rules: dict, data: dict) -> list[str]:
-    claims, bad, seen = {c["id"]: c for c in data["claims"]}, [], set()
-    for r in rules["rules"]:
-        if r["id"] in seen:
-            bad.append(f"{r['id']}: ID 중복")
-        seen.add(r["id"])
-        lost = [i for i in r["claims"] if i not in claims]
-        if lost:
-            bad.append(f"{r['id']}: 없는 주장 {lost}")
-            continue
-        top = level_allowed(r, claims)
-        if LEVELS.index(r["enforcement"]) < LEVELS.index(top):
-            bad.append(f"{r['id']}: {r['enforcement']}은 근거보다 세다(허용 {top})")
-        layers = sorted({claims[i]["layer"] for i in r["claims"]})
-        if sorted(r["layers"]) != layers:
-            bad.append(f"{r['id']}: 계층 {r['layers']}가 근거의 계층 {layers}와 다르다")
-    return bad
 
 
 def main():

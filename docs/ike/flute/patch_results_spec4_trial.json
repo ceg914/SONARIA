@@ -5,7 +5,7 @@
  "patch": "Flute-KS.sfz",
  "patch_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
  "script": "docs/ike/tools/ike_patch_probe.py",
- "script_sha256": "e54412f8616e73697b1e6ce3f1bbd19ae73fd48a5f2d19c52c4f4b9391f3bda5",
+ "script_sha256": "83ed27fa81614b4862e8037d60f89fa08a92156179913eb63f86882e64bc17ec",
  "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
  "file_checks": {
   "PF-01": {
@@ -663,6 +663,7 @@
      "worst_abs_cents": 5.0,
      "over_20": {},
      "short_note_keys": 0,
+     "short_keys": [],
      "short_worst_abs_cents": null
     },
     "37": {
@@ -673,6 +674,7 @@
      "worst_abs_cents": 7.4,
      "over_20": {},
      "short_note_keys": 0,
+     "short_keys": [],
      "short_worst_abs_cents": null
     },
     "38": {
@@ -683,6 +685,7 @@
      "worst_abs_cents": 17.5,
      "over_20": {},
      "short_note_keys": 0,
+     "short_keys": [],
      "short_worst_abs_cents": null
     },
     "39": {
@@ -693,6 +696,12 @@
      "worst_abs_cents": null,
      "over_20": {},
      "short_note_keys": 32,
+     "short_keys": [
+      [
+       65,
+       96
+      ]
+     ],
      "short_worst_abs_cents": 22.6
     }
    }

@@ -406,7 +406,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         p02[name(a)] = {"result": "측정" if not full else "FAIL" if worst > 35 else "WARN" if worst > 20 or split else "PASS", "methods_disagree": split,
                         "keys_judged": len(full), "median_cents": round(float(np.median(list(full.values()))), 1) if full else None,
                         "worst_abs_cents": worst, "over_20": {str(k): c for k, c in full.items() if abs(c) > 20},
-                        "short_note_keys": len(cents) - len(full), "short_worst_abs_cents": max((abs(c) for c, s in cents.values() if s), default=None)}
+                        "short_note_keys": len(cents) - len(full), "short_keys": spans(k for k, (_, s) in cents.items() if s), "short_worst_abs_cents": max((abs(c) for c, s in cents.values() if s), default=None)}
         if len(lev) < 2:  # 소리 나는 건반이 없거나 하나뿐: PE-01이 불합격이고, 여기서는 잴 것이 없다
             p05[name(a)] = p09[name(a)] = {"result": "BLOCKED", "reason": f"소리 나는 건반 {len(lev)}개"}
             continue

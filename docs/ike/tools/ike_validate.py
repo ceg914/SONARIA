@@ -21,8 +21,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ike_release  # noqa: E402
+import ike_templates  # noqa: E402
 
 REPO = HERE.parents[2]
+TEMPLATE = "docs/ike/tools/ike_templates.py"
 SCHEMA_DIR = HERE.parent / "schema"
 TIERS = {"transposition_semitones": "T1", "range_general_midi": "T1", "polyphony": "T1",
          "family": "T3", "notation": "T3", "name": "T3"}
@@ -101,6 +103,20 @@ def ms_as_seconds(o, ms=False):
             yield from ms_as_seconds(v, ms)
     elif ms and isinstance(o, float):
         yield o / 1000
+
+
+def script_hashes(script: Path, repo: Path) -> set[str]:
+    """지금 파일과, 도구를 고치면서 archive/에 보관한 이전 판(이름_v3.py 등)의 해시."""
+    return {hashlib.sha256(p.read_bytes()).hexdigest() for p in (script, *(repo / "docs/ike/archive").glob(f"{script.stem}_v*.py"))}
+
+
+def template_mismatch(c, m) -> list[str]:
+    """틀로 찍은 주장은 측정 파일에서 다시 찍어 글자까지 같은지 본다. 손으로 고친 문장은 걸린다."""
+    got = ike_templates.one(m, c["profile_field"])
+    if got is None:
+        return [f"{c['profile_field']}을 측정 파일에서 찍을 수 없음"]
+    _, statement, value, cap = got
+    return [f"{k}이 측정 파일에서 찍은 것과 다름" for k, a, b in (("문장", c["statement"], statement), ("값", c["approved_value"], json.loads(json.dumps(value))), ("능력", c.get("capability"), cap)) if a != b]
 
 
 def measured_mismatch(c, m) -> list[str]:
@@ -358,11 +374,12 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
             for e in c["evidence"]:  # 근거에 적은 스크립트가 그 측정을 만든 바로 그 파일인가
                 p, q = Path(repo) / e.get("measured_in", ""), Path(repo) / e.get("script", "")
                 made = json.loads(p.read_text(encoding="utf-8")).get("script_sha256") if p.is_file() else None
-                if made and q.is_file() and hashlib.sha256(q.read_bytes()).hexdigest() != made:
-                    add("X08", i, f"{e['script']}은 {e['measured_in']}을 만든 스크립트와 해시가 다름")
+                if made and q.is_file() and made not in script_hashes(q, Path(repo)):
+                    add("X08", i, f"{e['script']}은 {e['measured_in']}을 만든 스크립트와 해시가 다르고, 보관한 이전 판에도 없음")
             for f in files:
                 p = Path(repo) / f
-                for msg in measured_mismatch(c, json.loads(p.read_text(encoding="utf-8"))) if p.is_file() else [f"{f}이 없음"]:
+                m = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+                for msg in [f"{f}이 없음"] if m is None else template_mismatch(c, m) if c["review"].get("ref") == TEMPLATE else measured_mismatch(c, m):
                     add("X08", i, msg)
         if c["verdict"] == "conditional" and not c["conditions"]:
             add("F02", i, "조건부인데 조건이 없음")
