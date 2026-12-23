@@ -133,3 +133,14 @@ def test_old_measurements_stay_valid_after_the_tool_changes():
     made = json.loads((IKE / FILES["harp3"]).read_text(encoding="utf-8"))["script_sha256"]
     hashes = V.script_hashes(IKE / "tools" / "ike_patch_probe.py", IKE.parents[1])
     assert made in hashes and "0" * 64 not in hashes
+
+
+def test_mistakes_found_by_the_template_review_stay_fixed():
+    """틀 검토(P1.5)가 찾은 것들: 키스위치마다 다른 것을 합치기, 없는 키스위치 말하기, 떼기 전에 끝난 소리, 비교하지 않은 키스위치 끼워 넣기."""
+    f, h = ({c["profile_field"]: c["statement"] for c in T.claims(M[k], **KW)} for k in ("flute4", "harp4"))
+    assert "D#2 Staccato: 녹음한 음은 8개" in f["patch.sample_map"] and "가장 많게는 4반음" in f["patch.sample_map"]
+    assert "키스위치" not in " ".join(h.values()) and "떼기 전에 이미" in f["engine.envelope"]
+    assert "67·81" not in f["engine.engine_difference"] and "D#2 Staccato은 크기를 비교하지 않았다" in f["engine.engine_difference"]
+    m = copy.deepcopy(M["harp4"])
+    m["file_checks"]["PF-06"].update(loop_opcodes=["loop_mode"], loops=False, looping_regions=0)  # one_shot은 루프가 아니다
+    assert T.one(m, "sustain_loop")[3] == "absent"

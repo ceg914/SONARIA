@@ -76,6 +76,14 @@ def wav_info(p: Path) -> dict:
     return {"seconds": data / align / sr, "loops": loops, "missing_bytes": short}
 
 
+def loops(r: dict, durations: dict) -> bool:
+    """이 영역이 누르는 동안 되풀이되는가. loop_mode가 one_shot·no_loop이면 루프 표시가 있어도 되풀이하지 않는다."""
+    mode = r.get("loop_mode", r.get("loopmode"))
+    if mode:
+        return mode in ("loop_continuous", "loop_sustain")
+    return any(o in r for o in ("loop_start", "loopstart", "loop_end", "loopend")) or bool(durations.get(r["_wav"], {}).get("loops"))
+
+
 def ending(p: Path, seconds: float) -> dict:
     """PF-12: 녹음이 끝날 때 남아 있는 크기(가장 큰 구간 대비 dB)."""
     import numpy as np
@@ -175,8 +183,8 @@ def static_checks(sfz: Path) -> dict:
     union = sorted(playing)
     default = next((note_to_midi(r["sw_default"]) for r in regions if "sw_default" in r), None)
     silent_in_union = {str(a["keyswitch"]): spans(set(union) - {k for lo, hi in a["key_spans"] for k in range(lo, hi + 1)}) for a in out_arts}
-    looped_opcode = any(o in opcodes for o in ("loop_start", "loop_end", "loopstart", "loopend"))
-    ends = {} if looped_opcode else {w: ending(w, d["seconds"]) for w, d in durations.items() if not d["loops"] and not d["missing_bytes"]}
+    in_loop = {r["_wav"] for r in regions if loops(r, durations)}
+    ends = {w: ending(w, d["seconds"]) for w, d in durations.items() if w not in in_loop and not d["missing_bytes"]}
     keys_of = lambda w: spans({k for r in regions if r["_wav"] == w for k in range(r["_lo"], r["_hi"] + 1)})  # noqa: E731
     rel = lambda w: str(w.relative_to(root))  # noqa: E731
     lic = [p.name for p in root.glob("*") if p.name.lower().startswith(("license", "readme"))]
@@ -186,7 +194,8 @@ def static_checks(sfz: Path) -> dict:
         "PF-03": {"result": "FAIL" if ks_zone & playing else ("PASS" if ks_zone else "N/A"), "keyswitch_zone": spans(ks_zone), "default": default},
         "PF-04": {"result": "FAIL" if any(a["velocity_gap_keys"] for a in out_arts) else "PASS"},
         "PF-05": {"result": "측정", "random": {str(a["keyswitch"]): a["random_ranges"] for a in out_arts}, "round_robin": any(a["round_robin"] for a in out_arts)},
-        "PF-06": {"result": "측정", "loop_opcodes": [o for o in opcodes if o.startswith("loop")], "wav_with_smpl_loop": sum(1 for d in durations.values() if d["loops"])},
+        "PF-06": {"result": "측정", "loop_opcodes": [o for o in opcodes if o.startswith("loop")], "wav_with_smpl_loop": sum(1 for d in durations.values() if d["loops"]),
+                  "loops": bool(in_loop), "regions": len(regions), "looping_regions": sum(loops(r, durations) for r in regions)},
         "PF-07": {"result": "측정", "opcodes": opcodes, "cc_opcodes": [o for o in opcodes if re.search(r"cc\d*$|cc\d", o)], "trigger_opcode": "trigger" in opcodes,
                   "choke_opcodes": [o for o in opcodes if o in ("off_by", "offby", "polyphony", "note_polyphony", "group")],
                   "loop_mode": sorted({r[k] for r in regions for k in ("loop_mode", "loopmode") if k in r})},
@@ -499,9 +508,9 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     out["PE-06"] = {"result": worst_of([v["result"] for v in p06.values()]), "by_keyswitch": p06}
 
     # PE-07
-    looped = bool(st["tests"]["PF-06"]["loop_opcodes"]) or st["tests"]["PF-06"]["wav_with_smpl_loop"] > 0
     p07 = {}
     for a in arts:
+        looped = any(loops(r, st["_dur"]) for r in st["_regions"] if r["_ks"] == a["keyswitch"])
         rows = {}
         for key in three(a):
             x, _ = rig.note(a["keyswitch"], key, 100, 30.0)
@@ -522,8 +531,8 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
             # 녹음이 끝나서 조용해진 것은 감쇠가 아니다: 적어도 그만큼이라는 뜻으로만 쓴다
             row["recording_end"] = [k for k, v in row.items() if v is not None and v / 1000 >= stop - max(cause.END_S, cause.END_REL * stop)]
             decay[str(key)] = {**row, "recording_s": round(stop, 2), "db_per_s": decay_rate(x, stop)}
-        p07[name(a)] = {"result": "PASS" if all(r["ok"] for r in rows.values()) else "FAIL", "keys": rows, "decay_ms_by_key": decay}
-    out["PE-07"] = {"result": worst_of([v["result"] for v in p07.values()]), "looped": looped, "by_keyswitch": with_cause("PE-07", p07)}
+        p07[name(a)] = {"result": "PASS" if all(r["ok"] for r in rows.values()) else "FAIL", "looped": looped, "keys": rows, "decay_ms_by_key": decay}
+    out["PE-07"] = {"result": worst_of([v["result"] for v in p07.values()]), "looped": any(v["looped"] for v in p07.values()), "by_keyswitch": with_cause("PE-07", p07)}
 
     # PE-08
     def sequence(a, key, gap, n, r):

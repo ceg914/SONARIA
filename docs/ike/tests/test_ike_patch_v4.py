@@ -28,7 +28,7 @@ def rows():
 
 
 def test_every_known_answer_is_found(rows):
-    assert len(rows) == 49 and [r for r in rows if not r["spec4_ok"]] == []
+    assert len(rows) == 53 and [r for r in rows if not r["spec4_ok"]] == []
 
 
 def test_nothing_that_was_right_became_wrong(rows):

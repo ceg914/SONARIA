@@ -170,7 +170,22 @@ def decay(folder):
     return rows
 
 
-JOBS = {"pitch": (pitch,), "endings": (endings,), "decay": (decay,), **{f"rep{i}": (repetition, c) for i, c in enumerate(
+LOOPS = {"one_shot, 루프 없음": ("loop_mode=one_shot", False, "루프 없음 / PASS"), "루프 표시가 든 WAV에 no_loop": ("loop_mode=no_loop", True, "루프 없음 / PASS"),
+         "루프 표시가 든 WAV": ("", True, "루프 있음 / PASS"), "loop_continuous": ("loop_mode=loop_continuous loop_start=4800 loop_end=90000", False, "루프 있음 / PASS")}
+
+
+def looping(folder, case):
+    """누르고 있는 동안 되풀이되는 샘플인가, 그에 맞는 방법으로 지속음을 쟀는가."""
+    extra, chunk, truth = LOOPS[case]
+    text = keyed(folder, {k: (tone(k, sec=2), chunk) for k in range(60, 68)}, f"ampeg_release=0.3 {extra}")
+    got = []
+    for v in tools():
+        r = probe(v, folder, text)[1]["tests"]["PE-07"]
+        got.append(f"루프 {'있음' if r['looped'] else '없음'} / {r['result']}")
+    return [row("루프", case, truth, *got)]
+
+
+JOBS = {"pitch": (pitch,), "endings": (endings,), "decay": (decay,), **{f"loop{i}": (looping, c) for i, c in enumerate(LOOPS)}, **{f"rep{i}": (repetition, c) for i, c in enumerate(
     ("정상 녹음 하나", "아주 작은 녹음(-70 dBFS)", "빈 녹음", "순환 변주의 빈 순번", "무작위 변주 둘 다 정상", "무작위 변주 하나가 비어 있음", "무작위 변주 둘의 크기가 다름(12 dB)", "변주라고 적혔지만 파형이 같음"))}}
 
 

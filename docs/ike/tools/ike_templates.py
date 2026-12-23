@@ -16,8 +16,9 @@ import sys
 from pathlib import Path
 
 DECAY = ("-20", "-40", "-60")
+CAP_S = 60  # 기다리는 한도(명세 PE-06)
 # 문장에 그대로 쓰는 시험 조건과 문턱(명세 4판). 문장 속의 다른 숫자는 모두 측정 파일에서 온다
-CONSTANTS = {0.1, 0.2, 0.3, 0.8, 1, 2, 3, 6, 8, 10, 18, 20, 30, 40, 50, 51, 60, 64, 100, 125, 127, 500, 0.5}
+CONSTANTS = {0, 0.1, 0.2, 0.3, 0.8, 1, 2, 3, 5, 6, 7, 8, 10, 18, 20, 25, 30, 40, 50, 51, 60, 64, 90, 100, 110, 125, 127, 500, 0.5}
 RESULT = {"PASS": "합격", "FAIL": "불합격", "WARN": "경고", "측정": "판정 없이 기록", "BLOCKED": "못 잼", "N/A": "해당 없음"}
 
 
@@ -58,6 +59,9 @@ class Patch:
         rows = self.r[test]["by_keyswitch"]
         parts = [(self.label.get(ks), say(ks, r)) for ks, r in rows.items()]
         return " ".join(t if lab is None else f"{lab}: {t}" for lab, t in parts)
+
+    def names(self, kss) -> str:
+        return ", ".join(self.label[k] or "모든 소리" for k in kss)
 
     def on(self, test: str, ks: str) -> str:
         """그 키스위치에서 소리 나는 건반(PE-01) 또는 시험이 고른 세 건반(다른 시험)."""
@@ -103,20 +107,32 @@ class Patch:
 
     def sustain_loop(self):
         n = self.f["PF-06"]
-        loops = bool(n["loop_opcodes"] or n["wav_with_smpl_loop"])
-        return "PF-06", "샘플에 루프가 있어 누르고 있는 동안 이어진다." if loops else "샘플에 루프가 없다(SFZ 규정과 WAV의 루프 표시 둘 다). 누르고 있어도 녹음 길이를 넘지 못한다.", {"loops": loops}, "present" if loops else "absent"
+        if n["loops"]:
+            return "PF-06", f"영역 {n['regions']}개 가운데 {n['looping_regions']}개가 누르고 있는 동안 샘플을 되풀이한다(SFZ의 loop 규정과 WAV의 루프 표시로 정함).", {"loops": True}, "present"
+        return "PF-06", "샘플을 되풀이하는 영역이 없다(SFZ의 loop 규정과 WAV의 루프 표시로 정함). 누르고 있어도 녹음이 끝나면 소리도 끝난다. 음을 옮겨 내는 건반에서는 녹음의 재생 길이도 그 비율만큼 달라진다.", {"loops": False}, "absent"
 
     def sample_map(self):
-        roots = sorted({r for a in self.arts for r in a.get("sample_roots", [])})
-        if not roots:
+        kinds = {}  # 구성이 같은 키스위치는 한 번만 적는다
+        for a in self.arts:
+            if a.get("sample_roots"):
+                kinds.setdefault((tuple(a["sample_roots"]), a["max_shift_semitones"]), []).append(str(a["keyswitch"]))
+        if not kinds:
             return None
-        far = max(a["max_shift_semitones"] for a in self.arts)
-        return "PF-11", f"녹음한 음은 {len(roots)}개({listed(roots)})이고, 나머지 건반은 가까운 녹음을 가장 많게는 {far}반음 옮겨서 낸다.", {"sample_roots": roots, "max_shift_semitones": far, "recorded_notes": len(roots)}, None
+
+        def say(roots, far):
+            return f"녹음한 음은 {len(roots)}개({listed(roots)})이고, 녹음이 없는 건반은 다른 음의 녹음을 가장 많게는 {far}반음 옮겨서 낸다."
+        s = " ".join((f"{self.names(kss)}: " if len(kinds) > 1 else "") + say(*k) for k, kss in kinds.items())
+        roots = sorted({r for rs, _ in kinds for r in rs})
+        v = {"sample_roots": roots, "max_shift_semitones": max(f for _, f in kinds), "recorded_notes": len(roots)}
+        if len(kinds) > 1:
+            v["per_keyswitch"] = {k: {"recorded_notes": len(rs), "max_shift_semitones": far} for (rs, far), kss in kinds.items() for k in kss}
+        return "PF-11", s, v, None
 
     def techniques_named(self):
         found = sorted(k for k, x in self.f["PF-08"]["techniques_named"].items() if x)
-        s = "라벨과 샘플 이름에서 찾은 연주법 이름은 " + ", ".join(found) + "뿐이다." if found else "라벨과 샘플 이름에 연주법을 나타내는 말이 없다."
-        return "PF-08", s + " 이름이 없는 연주법은 '없음'이 아니라 '미확인'이다.", {"techniques_named": found}, "present" if found else "unknown"
+        look = self.f["PF-08"]["techniques_named"]
+        s = f"라벨과 샘플 이름에서 정해 둔 연주법 이름 {len(look)}가지({', '.join(look)})를 찾았고, " + (f"나온 것은 {', '.join(found)}이다." if found else "나온 것이 없다.")
+        return "PF-08", s + " 나오지 않은 연주법과 이 목록에 없는 연주법은 '없음'이 아니라 '미확인'이다.", {"techniques_named": found}, "present" if found else "unknown"
 
     def recording_end(self):
         t = self.f.get("PF-12")
@@ -133,14 +149,14 @@ class Patch:
     def sounding_keys(self):
         def say(ks, r):
             lost = r["should_sound_but_silent"]
-            t = f"{key_text(r['sounding'])}에서 소리가 난다."
+            t = f"{key_text(r['sounding'])}에서 피크가 -60 dBFS 이상인 소리가 난다."
             if lost:
                 quiet, none = r.get("too_quiet"), r.get("no_sound")
-                t += f" 영역이 있는데 소리가 모자란 건반은 {key_text(spans(lost))}이다" + (f"(전혀 안 남 {key_text(spans(none)) if none else '없음'}, 너무 작음 {key_text(spans(quiet)) if quiet else '없음'})." if quiet is not None else ".")
+                t += f" 영역이 있는데 소리가 모자란 건반은 {key_text(spans(lost))}이다" + (f"(-90 dBFS에도 못 미쳐 소리가 없는 것으로 보는 건반 {key_text(spans(none)) if none else '없음'}, 소리가 너무 작은 건반 {key_text(spans(quiet)) if quiet else '없음'})." if quiet is not None else ".")
             if r["should_be_silent_but_sounds"]:
                 t += f" 영역이 없는데 소리 나는 건반은 {key_text(spans(r['should_be_silent_but_sounds']))}이다."
             return t
-        return "PE-01", "키스위치 건반을 뺀 모든 건반을 velocity 100으로 쳤다. " + self.each("PE-01", say), {"by_keyswitch": {ks: r["sounding"] for ks, r in self.r["PE-01"]["by_keyswitch"].items()}}, None
+        return "PE-01", ("키스위치 건반을 뺀 " if self.f["PF-03"]["keyswitch_zone"] else "") + "0~127번의 모든 건반을 velocity 100으로 쳤다. " + self.each("PE-01", say), {"by_keyswitch": {ks: r["sounding"] for ks, r in self.r["PE-01"]["by_keyswitch"].items()}}, None
 
     def pitch(self):
         def off(d):
@@ -152,15 +168,18 @@ class Patch:
             return ", ".join(t for _, t in sorted(out))
 
         def say(ks, r):
-            t = f"소리 나는 건반({key_text(self.r['PE-01']['by_keyswitch'][ks]['sounding'])}) 가운데 {r['keys_judged']}개를 판정했고 중앙값은 {num(r['median_cents'])}센트, 가장 큰 오차는 {num(r['worst_abs_cents'])}센트다({RESULT[r['result']]})." if r["keys_judged"] else "소리가 짧아 판정하지 않았다."
+            t = f"소리 나는 건반({key_text(self.r['PE-01']['by_keyswitch'][ks]['sounding'])}) 가운데 {r['keys_judged']}개를 판정했고 중앙값은 {num(r['median_cents'])}센트, 가장 큰 오차는 {num(r['worst_abs_cents'])}센트다." if r["keys_judged"] else "음높이를 잴 구간이 모두 0.2초에 못 미쳐 판정하지 않았다."
             if r["over_20"]:
                 t += f" 20센트를 넘은 건반: {off(r['over_20'])}."
             if r["short_note_keys"] and r["keys_judged"]:
-                t += f" 소리가 0.2초에 못 미쳐 판정하지 않은 건반은 {r['short_note_keys']}개다({key_text(r['short_keys'])}, 가장 큰 측정값 {num(r['short_worst_abs_cents'])}센트)."
+                t += f" 음높이를 잴 구간(발음 뒤 0.3초부터 피크보다 30 dB 작아질 때까지)이 0.2초에 못 미쳐 판정하지 않은 건반은 {r['short_note_keys']}개다({key_text(r['short_keys'])}, 가장 큰 측정값 {num(r['short_worst_abs_cents'])}센트)."
             elif r["short_note_keys"]:
                 t += f" 측정값만 적으면 가장 큰 오차가 {num(r['short_worst_abs_cents'])}센트다({key_text(r['short_keys'])}, 건반 {r['short_note_keys']}개)."
             if r.get("methods_disagree"):
-                t += f" {key_text(spans(r['methods_disagree']))}은 두 가지 방법이 서로 다른 음으로 읽었다. 기본음이 약해 옥타브가 애매하게 들릴 수 있다."
+                t += f" {key_text(spans(r['methods_disagree']))}은 두 가지 계산 방법이 서로 50센트 넘게 다르게 읽었다. 기본음이 약해 옥타브가 애매하게 들릴 수 있으나 듣고 확인하지는 않았다."
+            if r["keys_judged"]:
+                why = [w for w, on in (("오차", r["worst_abs_cents"] > 20), ("두 방법의 어긋남", bool(r.get("methods_disagree")) and r["result"] == "WARN")) if on]
+                t += f" 판정은 {RESULT[r['result']]}이다" + (f"(이유: {', '.join(why)})." if why else ".")
             return t
         return "PE-02", "평균율(A4=440)과 비교한 음높이, velocity 100. " + self.each("PE-02", say), {"by_keyswitch": {ks: {k: r[k] for k in ("result", "keys_judged", "median_cents", "worst_abs_cents", "over_20", "short_note_keys", "short_worst_abs_cents")} | {"methods_disagree": spans(r.get("methods_disagree") or [])} for ks, r in self.r["PE-02"]["by_keyswitch"].items()}}, None
 
@@ -176,13 +195,13 @@ class Patch:
         def say(ks, r):
             ks_ = r["keys"]
             bad = {k: x["worst_drop_db"] for k, x in ks_.items() if x["worst_drop_db"] > 1}
-            t = f"잰 건반 {listed(ks_)}에서 " + ("세게 칠 때 1 dB 넘게 작아진 곳이 없다." if not bad else f"{', '.join(f'{k}번({num(v)} dB)' for k, v in bad.items())}은 더 세게 쳤는데 1 dB 넘게 작아지는 곳이 있다(괄호는 가장 큰 감소).")
-            t += f" 가장 여리게 친 것과 가장 세게 친 것의 차는 {rng([x['range_db'] for x in ks_.values()], ' dB')}다."
+            t = f"잰 건반 {listed(ks_)}에서 " + ("한 단계 더 세게 칠 때 1 dB 넘게 작아진 곳이 없다." if not bad else f"{', '.join(f'{k}번({num(v)} dB)' for k, v in bad.items())}은 한 단계 더 세게 쳤는데 1 dB 넘게 작아지는 곳이 있다(불합격. 괄호는 이웃한 두 단계 사이의 가장 큰 감소).")
+            t += f" velocity 8과 127의 크기 차는 {rng([x['range_db'] for x in ks_.values()], ' dB')}다."
             big = {k: {v: d for v, d in x["layer_step_db"].items() if abs(d) > 6} for k, x in ks_.items()}
             if any(big.values()):
-                t += " 속도층이 바뀌는 자리에서 6 dB 넘게 뛰는 곳: " + ", ".join(f"{k}번 velocity {v}({num(d)} dB)" for k, x in big.items() for v, d in x.items()) + "."
+                t += " 속도층이 바뀌는 경계에서 크기가 6 dB 넘게 달라지는 곳(경고. +는 커짐, -는 작아짐. 경계 바로 아래와 위를 따로 쳐서 잰 값이라 위의 단계별 감소와 다를 수 있다): " + ", ".join(f"{k}번 velocity {v}({d:+g} dB)" for k, x in big.items() for v, d in x.items()) + "."
             return t
-        return "PE-04", "velocity 8~127을 18단계로 쳤다. " + self.each("PE-04", say), {"by_keyswitch": {ks: {"result": r["result"], "keys": {k: {"worst_drop_db": x["worst_drop_db"], "range_db": x["range_db"]} for k, x in r["keys"].items()}} for ks, r in self.r["PE-04"]["by_keyswitch"].items()}}, None
+        return "PE-04", "velocity 8부터 127까지 7 간격으로 18단계를 쳤다. " + self.each("PE-04", say), {"by_keyswitch": {ks: {"result": r["result"], "keys": {k: {"worst_drop_db": x["worst_drop_db"], "range_db": x["range_db"]} for k, x in r["keys"].items()}} for ks, r in self.r["PE-04"]["by_keyswitch"].items()}}, None
 
     def onset_latency(self):
         say = lambda ks, r: f"소리 나는 모든 건반({self.on('PE-01', ks)})의 중앙값은 velocity 100에서 {num(r['median_t10_ms_vel100'])} ms, 40에서 {num(r['median_t10_ms_vel40'])} ms이고, velocity 100에서 건반에 따라 {rng(r['range_ms_vel100'])} ms다." if "grade" in r else "소리 나는 건반이 모자라 재지 못했다."  # noqa: E731
@@ -193,35 +212,54 @@ class Patch:
             ks_ = {k: x for k, x in r["keys"].items() if not x.get("silent")}
             if not ks_:
                 return "소리가 작아 재지 못했다."
-            eff = {k: x["release_effect_at_1s_db"] for k, x in ks_.items()}
-            some = {k: v for k, v in eff.items() if v is not None}
-            t = f"잰 건반 {listed(ks_)}. 뗀 지 1초 뒤의 크기를 계속 누른 경우와 비교하면 " + (", ".join(f"{k}번 {num(v)} dB" for k, v in some.items()) + "다." if some else "견줄 소리가 남아 있지 않다.")
-            if some and len(some) < len(eff):
-                t += f" {listed(k for k in eff if k not in some)}은 그때 소리가 남아 있지 않아 견주지 못했다."
-            return t + f" 떼고 나서 60 dB 작아지기까지 {rng([x['release_to_-60db_ms'] for x in ks_.values() if x['release_to_-60db_ms'] is not None])} ms 걸린다."
+            eff = {k: x["release_effect_at_1s_db"] for k, x in ks_.items() if x["release_effect_at_1s_db"] is not None}
+            gone = [k for k in ks_ if k not in eff]
+            on = [k for k in gone if (ks_[k].get("held_to_-60db_ms") or 0) > 1100 or ks_[k].get("held_capped")]
+            t = f"잰 건반 {listed(ks_)}."
+            if eff:
+                t += " 뗀 지 1초 뒤의 크기를 계속 누른 경우와 비교하면 " + ", ".join(f"{k}번 {num(v)} dB" for k, v in eff.items()) + "다(음수는 더 작음)."
+            if on:
+                t += f" {listed(on)}은 뗀 지 1초 뒤에 소리가 남아 있지 않고, 계속 누르면 그때도 소리가 이어진다. 그래서 차이를 dB로 적지 않는다."
+            if rest := [k for k in gone if k not in on]:
+                t += f" {listed(rest)}은 계속 눌러도 1초 뒤에는 소리가 거의 남지 않아 견주지 않는다."
+            fall = {k: x["release_to_-60db_ms"] for k, x in ks_.items()}
+            if some := {k: v for k, v in fall.items() if v}:
+                t += f" 뗀 때부터 음의 피크보다 60 dB 작아지기까지 {', '.join(f'{k}번 {num(v)} ms' for k, v in some.items())}다."
+            if zero := [k for k, v in fall.items() if v == 0]:
+                t += f" {listed(zero)}은 떼기 전에 이미 피크보다 60 dB 넘게 작아져 있어 건반을 뗀 효과를 말할 수 없다."
+            if late := [k for k, v in fall.items() if v is None]:
+                t += f" {listed(late)}은 {CAP_S}초 안에 60 dB 작아지지 않았다."
+            return t
         return "PE-06", "건반을 0.8초 누르고 뗐다. " + self.each("PE-06", say), {"by_keyswitch": {ks: {k: {"release_effect_at_1s_db": x.get("release_effect_at_1s_db"), "release_to_-60db_ms": x.get("release_to_-60db_ms")} for k, x in r["keys"].items()} for ks, r in self.r["PE-06"]["by_keyswitch"].items()}}, None
 
     def max_sustain(self):
         t7 = self.r["PE-07"]
-        if t7["looped"]:
-            say = lambda ks, r: f"잰 건반 {listed(r['keys'])}에서 25~30초와 2~5초의 크기 차는 {rng([x['late_minus_early_db'] for x in r['keys'].values()], ' dB')}다."  # noqa: E731
-        else:
-            def say(ks, r):
-                t = f"건반 {listed(r['keys'])}의 소리는 {', '.join(num(x['last_sound_s']) + '초' for x in r['keys'].values())}에 끝난다(피크보다 60 dB 작아진 때). 원본 녹음을 같은 방법으로 잰 시각과 {'맞는다' if all(x['ok'] for x in r['keys'].values()) else '어긋나는 건반이 있다'}."
-                d = r.get("decay_ms_by_key", {})
-                if any("recording_end" in x for x in d.values()):
-                    ended = [k for k, x in d.items() if "-40" in x["recording_end"]]
-                    real = {k: x["-40"] / 1000 for k, x in d.items() if k not in ended and x["-40"]}
-                    t += f" 세 건반마다 하나씩 잰 {len(d)}개 가운데 "
-                    t += f"{listed(ended)}은 40 dB 줄기 전에 녹음이 끝나 감쇠 시간을 말할 수 없다." if ended else "40 dB 줄기 전에 녹음이 끝난 건반은 없다."
-                    if real:
-                        t += f" 나머지 {len(real)}개에서 40 dB 작아지기까지 {num(round(min(real.values()), 1))}~{num(round(max(real.values()), 1))}초 걸린다."
-                return t
+
+        def loop(r):
+            far = [k for k, x in r["keys"].items() if not x["ok"]]
+            return "샘플이 되풀이된다. 25~30초의 크기를 2~5초의 크기와 비교하면 " + ", ".join(f"{k}번 {num(x['late_minus_early_db'])} dB" for k, x in r["keys"].items()) + "다(음수는 뒤쪽이 더 작음). " + (f"잰 건반 모두 차이가 6 dB 이내다({RESULT['PASS']})." if not far else f"{listed(far)}은 차이가 6 dB를 넘는다({RESULT['FAIL']}).")
+
+        def say(ks, r):
+            if r["looped"]:
+                return loop(r)
+            off = [k for k, x in r["keys"].items() if not x["ok"]]
+            t = f"건반 {listed(r['keys'])}의 소리는 {', '.join(num(x['last_sound_s']) + '초' for x in r['keys'].values())}에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). " + (f"원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다({RESULT['PASS']})." if not off else f"원본 녹음에서 잰 시각과 맞지 않는 건반은 {listed(off)}이다({RESULT['FAIL']}).")
+            d = r.get("decay_ms_by_key", {})
+            if any("recording_end" in x for x in d.values()):
+                ended = [k for k, x in d.items() if "-40" in x["recording_end"]]
+                real = {k: x["-40"] / 1000 for k, x in d.items() if k not in ended and x["-40"]}
+                t += f" 세 건반마다 하나씩 {len(d)}개를 따로 쟀다."
+                if ended:
+                    t += f" {listed(ended)}은 40 dB 작아진 시각이 녹음이 끝나는 시각과 겹쳐(50 ms 또는 1% 안) 감쇠 시간이라고 할 수 없고, 적어도 그만큼 이어진다고만 말할 수 있다."
+                if real:
+                    lead = f"나머지 {len(real)}개에서 40 dB 작아지기까지" if ended else f"{len(real)}개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지"
+                    t += f" {lead} {num(round(min(real.values()), 1))}~{num(round(max(real.values()), 1))}초 걸린다."
+            return t
         return "PE-07", "velocity 100으로 30초 동안 눌렀다. " + self.each("PE-07", say), {"looped": t7["looped"], "by_keyswitch": {ks: {"result": r["result"], "last_sound_s": {k: x.get("last_sound_s") for k, x in r["keys"].items()}, "ended_by_recording": [int(k) for k, x in r.get("decay_ms_by_key", {}).items() if "-40" in x.get("recording_end", [])]} for ks, r in t7["by_keyswitch"].items()}}, None
 
     def repetition(self):
-        why = {"missing": "빠진 음이 있다", "too_quiet": "빠진 음은 없지만 녹음이 작아 문턱(RMS -60 dBFS)에 못 미치는 건반이 있다", "weakened": "어떤 때는 나고 어떤 때는 문턱(RMS -60 dBFS)에 못 미친다", "not_sounding": "문턱(RMS -60 dBFS)에 못 미치는 음이 있다",
-               "uneven": "음은 모두 나지만 크기가 3 dB 넘게 다르다", "same_waveform": "음은 모두 나지만 매번 같은 파형이다", None: "음이 모두 나고 파형도 바뀐다"}
+        why = {"missing": "소리가 아예 빠진 음이 있다", "too_quiet": "빠진 음은 없지만 8번 모두 문턱(RMS -60 dBFS)보다 작은 건반이 있다", "weakened": "어떤 때는 나고 어떤 때는 문턱(RMS -60 dBFS)보다 작은 건반이 있다", "not_sounding": "문턱(RMS -60 dBFS)에 못 미치는 음이 있다",
+               "uneven": "음은 모두 문턱(RMS -60 dBFS)을 넘지만 크기가 3 dB 넘게 다른 건반이 있다", "same_waveform": "음은 모두 문턱(RMS -60 dBFS)을 넘지만 칠 때마다 같은 파형인 건반이 있다", None: "음이 모두 문턱(RMS -60 dBFS)을 넘고, 잰 건반마다 파형이 둘 이상이다"}
 
         def say(ks, r):
             ks_, held = r["min_repeat_ms"], r["class"] == "sustain"
@@ -250,13 +288,16 @@ class Patch:
         peak = max(x["peak_dbfs"] for r in t["by_keyswitch"].values() for x in r["keys"].values())
         rnd = [self.label[ks] or "모든 소리" for ks, r in t["by_keyswitch"].items() if r.get("random_exception")]
         f = t["fresh_engine_repeat"]
-        s = f"velocity 127로 친 건반 {listed(ks)}에서 가장 큰 피크는 {num(peak)} dBFS다. 같은 조건으로 두 번 렌더한 것" + (f"(변주가 있는 {', '.join(rnd)}은 비교에서 뺌)" if rnd else "") + f"과 건반 {listed(f['keys'])}을 새 엔진에서 부하 없이 {f['idle']['renders']}번, CPU 부하를 주고 {f['loaded']['renders']}번 렌더한 것에서 "
+        s = f"velocity 127로 친 건반 {listed(ks)}에서 가장 큰 피크는 {num(peak)} dBFS다. 같은 조건으로 두 번 렌더한 것" + (f"(변주가 있는 {', '.join(rnd)}은 비교에서 뺌)" if rnd else "") + f"과 건반 {listed(f['keys'])}을 {'키스위치를 따로 누르지 않은 채 ' if len(self.arts) > 1 else ''}새 엔진에서 부하 없이 {f['idle']['renders']}번, CPU 부하를 주고 {f['loaded']['renders']}번 렌더한 것에서 "
         s += (f"달라진 것이 없다({RESULT[t['result']]})." if t["result"] == "PASS" else f"달라지거나 기준을 벗어난 것이 있다({RESULT[t['result']]}, 달라진 반복 렌더 {f['different_renders']}개).")
         return "PE-10", s, {"peak_dbfs_max": peak}, None
 
     def cleanup(self):
         t = self.r["PE-11"]
-        return "PE-11", f"건반 {listed(next(iter(self.r['PE-04']['by_keyswitch'].values()))['keys'])}을 1초 누르고 뗀 뒤 {num(t['waited_s'])}초가 지나면 " + ("남은 소리가 없다." if t["result"] == "PASS" else f"소리가 남아 있다(피크 {num(t['tail_peak_dbfs'])} dBFS)."), {"waited_s": t["waited_s"], "tail_peak_dbfs": t["tail_peak_dbfs"]}, None
+        ks, r = next(iter(self.r["PE-04"]["by_keyswitch"].items()))
+        where = f"{self.label[ks]}에서 " if self.label[ks] else ""
+        n = f", 남은 발음 {t['voices']}개" if t.get("voices") else ""
+        return "PE-11", f"{where}건반 {listed(r['keys'])}을 velocity 110으로 함께 1초 누르고 뗀 뒤 {num(t['waited_s'])}초를 기다렸다. " + (f"마지막 0.5초의 피크가 -90 dBFS보다 작고 남은 발음이 없다({RESULT['PASS']})." if t["result"] == "PASS" else f"소리나 발음이 남아 있다({RESULT['FAIL']}, 마지막 0.5초의 피크 {num(t['tail_peak_dbfs'])} dBFS{n})."), {"waited_s": t["waited_s"], "tail_peak_dbfs": t["tail_peak_dbfs"]}, None
 
     def polyphony(self):
         t = self.r["PE-13"]
@@ -269,19 +310,30 @@ class Patch:
             c, d = r["chords"], r["three_passes"]
             wide = c["wide8"]["keys"]
             s = f"네 음 화음 세 개({', '.join(listed(c[k]['keys']) for k in ('low', 'mid', 'high'))})와 여덟 음 화음({listed(wide)}), 건반 {r['all_keys_held']['notes']}개를 51 ms 간격으로 차례로 눌러 계속 잡기, 같은 간격으로 세 번 훑기({d['notes']}음)를 따로 렌더해 더한 것과 비교했다. "
-            s += {"PASS": "빠진 음이 없다.", "FAIL": "빠지거나 바뀐 음이 있다."}.get(r["result"], "화음과 이어 누르기에서는 빠진 음이 없고, " + ("훑기에서 동시 발음 한도에 걸렸다." if r["reason"] == "voice_limit" else "화음의 피크가 0 dBFS를 넘었다."))
-            return s + f" 훑기에 필요한 발음 수는 {d['voices']}개다."
-        return "PE-13", "이것은 음원이 여러 음을 함께 낼 수 있는지이고, 실제 악기가 낼 수 있는지가 아니다. " + self.each("PE-13", say), {"by_keyswitch": {ks: {"result": r["result"]} | ({"sweep_voices": r["three_passes"]["voices"], "sweep_notes": r["three_passes"]["notes"]} if "three_passes" in r else {}) for ks, r in t["by_keyswitch"].items()}}, None
+            limit = d["voices"] >= t["polyphony"]
+            if r["result"] == "PASS":
+                s += f"빠진 음이 없다({RESULT['PASS']})."
+            elif r["result"] == "FAIL":
+                s += f"화음이나 차례로 누르기에서 차이가 난다. 빠지거나 바뀐 음이 있다는 뜻이다({RESULT['FAIL']})."
+            else:
+                s += "화음과 차례로 누르기에서는 빠진 음이 없고, " + (f"훑기에서 차이가 난다({RESULT['WARN']})." if r["reason"] == "voice_limit" else f"화음의 피크가 0 dBFS를 넘었다({RESULT['WARN']}).")
+            return s + f" 훑는 동안 함께 쓴 발음 수는 가장 많을 때 {d['voices']}개다." + (" 한도에 닿은 값이라 실제로 필요한 수는 더 많을 수 있다." if limit else "")
+        return "PE-13", "이것은 음원이 여러 음을 함께 낼 수 있는지이고, 실제 악기가 낼 수 있는지가 아니다. velocity 100, 동시 발음 한도 " + num(t["polyphony"]) + "에서만 쟀다. " + self.each("PE-13", say), {"by_keyswitch": {ks: {"result": r["result"]} | ({"sweep_voices": r["three_passes"]["voices"], "sweep_notes": r["three_passes"]["notes"]} if "three_passes" in r else {}) for ks, r in t["by_keyswitch"].items()}}, None
 
     def engine_difference(self):
         t = self.r["PE-12"]
         if t["result"] == "BLOCKED":
             return None
-        rest = [r["rest_db"] for r in t["by_keyswitch"].values() if "rest_db" in r]
-        s = ("소리 나는 건반은 sfizz와 liquidsfz가 같다(velocity 100, 모든 건반)." if not t["sounding_mismatch"] else "sfizz와 liquidsfz에서 소리 나는 건반이 다르다.") + f" liquidsfz가 늘 {num(t['engine_offset_db'])} dB 크게 난다(합성 사인파로 잰 고정 차이)."
-        if rest:
-            keys = sorted({int(k) for ks in t["by_keyswitch"] for k in self.r["PE-04"]["by_keyswitch"][ks]["keys"]})
-            s += f" 그것을 빼면 키스위치마다 건반 세 개({listed(keys)} 가운데), velocity 30과 100에서 남는 차이는 {num(min(a for a, _ in rest))}~{num(max(b for _, b in rest))} dB다."
+        rows, off = {ks: r for ks, r in t["by_keyswitch"].items() if "rest_db" in r}, t["engine_offset_db"]
+        s = "소리 나는 건반은 sfizz와 liquidsfz가 같다(velocity 100, 모든 건반)." if not t["sounding_mismatch"] else f"sfizz와 liquidsfz에서 소리 나는 건반이 다르다({RESULT['FAIL']}, velocity 100, 모든 건반)."
+        s += f" liquidsfz가 {num(abs(off))} dB {'크게' if off >= 0 else '작게'} 난다(합성 사인파로 잰 고정 차이" + (f", 1 dB를 넘어 {RESULT['WARN']}" if abs(off) > 1 else "") + ")."
+        if rows:
+            who = {ks: self.r["PE-04"]["by_keyswitch"][ks]["keys"] for ks in rows}
+            keys = sorted({int(k) for v in who.values() for k in v})
+            where = f"{self.names(rows)}의 " if len(self.arts) > 1 else ""
+            s += f" 그것을 빼면 {where}건반 {listed(keys)}, velocity 30과 100에서 남는 차이는 {num(min(r['rest_db'][0] for r in rows.values()))}~{num(max(r['rest_db'][1] for r in rows.values()))} dB다."
+        if skip := [ks for ks in t["by_keyswitch"] if ks not in rows]:
+            s += f" 변주가 있는 {self.names(skip)}은 크기를 비교하지 않았다." if len(self.arts) > 1 else " 변주가 있어 크기는 비교하지 않았다."
         return "PE-12", s, {"engine_offset_db": t["engine_offset_db"], "sounding_mismatch": t["sounding_mismatch"]}, None
 
 

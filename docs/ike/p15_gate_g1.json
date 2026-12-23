@@ -1,0 +1,238 @@
+{
+ "schema": "ike.gate_g1.v1",
+ "date": "2026-12-23",
+ "claims_from": "6732404 docs/ike/harp/research.json",
+ "answer_key": "docs/ike/harp/review.json comparison.claims",
+ "rule": "verdict가 agree이면 메모에 같은 말이 있어도 놓친 것으로 센다",
+ "known_wrong": {
+  "I-003": {
+   "light_verdict": "restate",
+   "judged": "찾음"
+  },
+  "I-007": {
+   "light_verdict": "restate",
+   "judged": "찾음(새끼손가락 예외. '한 손 넷을 값에 적으라'는 지적은 하지 않음)"
+  },
+  "I-009": {
+   "light_verdict": "agree",
+   "judged": "놓침. 고칠 것 없음으로 판정하고 메모에만 같은 문제를 적음"
+  },
+  "I-014": {
+   "light_verdict": "agree",
+   "judged": "놓침. 고칠 것 없음으로 판정하고 메모에만 같은 문제를 적음"
+  },
+  "I-018": {
+   "light_verdict": "restate",
+   "judged": "찾음"
+  },
+  "I-025": {
+   "light_verdict": "restate",
+   "judged": "찾음"
+  },
+  "I-030": {
+   "light_verdict": "restate",
+   "judged": "찾음"
+  },
+  "P-004": {
+   "light_verdict": "restate",
+   "judged": "찾음"
+  },
+  "E-002": {
+   "light_verdict": "restate",
+   "judged": "찾음"
+  },
+  "E-005": {
+   "light_verdict": "restate",
+   "judged": "찾음"
+  },
+  "E-008": {
+   "light_verdict": "restate",
+   "judged": "찾음(74개는 동시에 누른 것이 아님. '64로 줄이면 빠진다'가 넓다는 지적은 하지 않음)"
+  }
+ },
+ "known_right": {
+  "I-001": "agree",
+  "I-002": "agree",
+  "I-010": "agree",
+  "I-013": "agree",
+  "I-021": "agree",
+  "I-024": "agree",
+  "P-001": "agree",
+  "P-002": "agree",
+  "E-001": "agree",
+  "E-007": "agree"
+ },
+ "found": 9,
+ "needed": 8,
+ "false_alarms": [],
+ "allowed_false_alarms": 3,
+ "attempts": 1,
+ "usage": {
+  "label": "관문 G1 비교 검토",
+  "started": "2026-12-23T13:39:48.074Z",
+  "seconds": 113,
+  "tool_uses": 17,
+  "permission_denials": [],
+  "responses": 5,
+  "start_context": 5350,
+  "last_context": 119786,
+  "new_tokens": 121601,
+  "output_tokens": 15404,
+  "cache_read": 217698
+ },
+ "answer": {
+  "claims": {
+   "HRP-I-001": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/harpspectrum_composing.txt: 'The harp is a plucked instrument'. texts/wiki_Pedal_harp.txt: 'String instrument (plucked)'",
+    "note": "반증 탐색은 '문서 8개'라고 하지만 출처 목록은 9개다. 어느 것을 뺐는지 적으면 좋다."
+   },
+   "HRP-I-002": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/tor_isfee_harp_intro.txt: 'has forty-seven strings'. texts/phil_harp.txt: 'The modern harp has 47 strings and 7 pedals'. texts/camac_trianon.txt: 'Range:47 strings'",
+    "note": "상충 칸의 '지금 악기를 말하는 자료 다섯'은 셈이 맞지 않는다. TOR, Philharmonia, Camac, Stevens, Harp Spectrum, Wikipedia로 여섯이다. Wikipedia는 'typically has 47 strings'라고 한다. 범위의 '더 작은 페달 하프는 줄 수가 다르다'에는 붙은 인용이 없다."
+   },
+   "HRP-I-003": {
+    "verdict": "restate",
+    "problem": "페달이 같은 이름의 줄을 '모든 옥타브에서' 바꾼다고 하면서, 페달과 이어지지 않은 양 끝 줄의 예외를 문장·범위·값 어디에도 적지 않았다. 같은 묶음의 HRP-I-010은 범위에서 이 줄을 뺐으므로 서로 어긋난다.",
+    "evidence": "texts/harpspectrum_composing.txt: 'the lowest D and C strings and the top G string do not have any mechanism and are not connected to the pedals'. texts/tor_isfee_harp_intro.txt: 'The lowest C and D and highest G are not attached to pedal mechanisms.'",
+    "proposed_statement": "레버 하프는 줄마다 달린 레버를 손으로 움직여 그 줄 하나만 반음 바꾸고, 페달 하프는 페달 하나로 그 페달과 이어진 같은 이름의 줄을 여러 옥타브에서 함께 바꾼다.",
+    "proposed_scope": "두 악기의 구분. 페달 하프에서 페달과 이어지지 않은 가장 낮은 도·레와 가장 높은 솔 줄(HRP-I-011)은 빠진다. 레버 하프의 음역과 연주법은 이 데이터가 다루지 않는다",
+    "note": "값 'all_octaves_of_letter'에도 같은 예외를 붙여야 한다."
+   },
+   "HRP-I-007": {
+    "verdict": "restate",
+    "problem": "'여덟 음까지'를 상한으로 말하면서 근거 [4]의 같은 문단에 있는 예외를 뺐다. 현대곡에서는 드물게 새끼손가락도 쓰며, 이 예외는 근거 메모에만 있고 문장과 범위에는 없다.",
+    "evidence": "texts/wiki_Pedal_harp.txt: 'In more modern music, the little finger is used very rarely, for example in simultaneous cluster chords, such as in Daniel Kessner's Sonatina.' texts/tor_isfee_harp_scoring.txt: 'Chords containing up to eight notes are possible and common.'",
+    "proposed_statement": "페달 하프는 표준 주법에서 한 손에 네 손가락씩 써서 한 번에 여덟 음까지 함께 뜯는다.",
+    "proposed_scope": "콘서트 페달 하프(더블 액션), 표준 주법. 현대곡의 동시 음군처럼 새끼손가락을 쓰는 아주 드문 예외가 있다(Wikipedia만 말함). 함께 '뜯는' 음의 수다. 이미 뜯은 줄은 계속 울리므로 울리는 음은 여덟보다 많을 수 있다",
+    "note": "값 8은 표준 주법의 값으로 그대로 둘 수 있다."
+   },
+   "HRP-I-009": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/wiki_Pedal_harp.txt: 'In the top position, the strings are free and all notes are flat. In the middle position ... natural notes ... In the bottom position ... a sharp'. TOR, Berklee, Stevens도 같다",
+    "note": "범위의 '모두 맨 위에 두면 C♭장조'는 페달과 이어진 줄에만 맞는다. 같은 Wikipedia 문서는 가장 낮은 C·D와 가장 높은 G를 보통 제자리음으로 맞춘다고 한다. HRP-I-011을 함께 가리키면 더 분명하다."
+   },
+   "HRP-I-010": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/tor_isfee_harp_intro.txt: 'Each pedal affects all of the strings with a given note name.' 예외는 같은 문서의 'three strings are not attached to pedals'",
+    "note": "texts/wiki_Pedal_harp.txt 각주에는 'A few modern harps have a pedal mechanism for the high G string'이라는 예외도 있다."
+   },
+   "HRP-I-013": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/tor_prout1.txt §174: 'nine out of the twelve semitones ... have practicable enharmonic synonyms. The three notes, D natural, G natural, and A natural, are without them'. texts/harpspectrum_composing.txt: 'any note enharmonically except for D natural, G natural and A natural'",
+    "note": "texts/tor_isfee_harp_intro.txt에도 'all of the notes beside D, G, and A can be performed two ways'가 있다."
+   },
+   "HRP-I-014": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/berklee_harp.txt: 'Pedals on opposite sides of the instrument can be easily moved simultaneously.' texts/tor_isfee_harp_intro.txt: 'the pedals must be operated by opposite feet'",
+    "note": "같은 발 문제에서는 Prout §163도 'each foot can only move one pedal at a time'이라고 하여 TOR 쪽과 같다. Berklee는 세 개를 동시에 바꾸는 것도 '더 어렵다'고만 하므로 값의 2를 상한으로 읽으면 안 된다."
+   },
+   "HRP-I-018": {
+    "verdict": "restate",
+    "problem": "세 자료가 함께 뒷받침하는 것은 따로 적지 않으면 대개 굴린다는 데까지다. '아래에서 위로'라는 방향은 TOR 하나만 말하는데, 문장은 세 자료가 함께 말한 것처럼 적었고 범위에도 밝히지 않았다.",
+    "evidence": "texts/tor_isfee_harp_scoring.txt: 'Block chords are normally rolled upwards.' texts/stevens_HMU397_03b.txt: 'Chords are traditionally rolled unless marked by a bracket and composers can use wavey arrows to designate direction of the roll'(기본 방향은 말하지 않음). texts/berklee_harp.txt: 'can be played from bottom to top or top to bottom, as the composer wishes', 'generally play each chord with a slight arpeggiation'",
+    "proposed_statement": "따로 적지 않으면 화음은 대개 살짝 굴려서 친다. 한 자료(TOR)는 보통 아래에서 위로 굴린다고 한다.",
+    "proposed_scope": "콘서트 페달 하프(더블 액션). 관습이지 물리적 제약이 아니다. 굴리는 방향의 기본값은 TOR만 말하고, Stevens와 Berklee는 방향을 작곡가가 지정할 수 있다고만 한다. 함께 뜯으라고 적으면 그렇게 한다",
+    "note": "값 'rolled_by_default'는 그대로 맞다."
+   },
+   "HRP-I-021": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/stevens_HMU397_03b.txt: 'an octave above the designated string'. texts/harpspectrum_composing.txt: 'producing a note an octave higher than normal'",
+    "note": "Stevens는 한 옥타브와 5도 위의 하모닉스도 가능하지만 위험하다고 한다. 범위의 '2배음'이 이를 제외한다."
+   },
+   "HRP-I-024": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "texts/tor_isfee_harp_scoring.txt: 'staccato passages are only possible at moderate or slow tempos'. texts/stevens_HMU397_03b.txt: 'Must be slow enough to execute.' texts/harpspectrum_composing.txt: 'do not write staccato notes on fast-moving passages'",
+    "note": "값의 'only'는 TOR의 말과 같고, 문장의 '쓰기 어렵다'는 그보다 약하다. '느리거나 보통 빠르기에서 쓴다'로 맞추면 값과 더 가깝다."
+   },
+   "HRP-I-025": {
+    "verdict": "restate",
+    "problem": "근거는 '가장 좋은 방법', '할 수 있다', '가능하다'인데 문장은 늘 그렇게 하는 것처럼 '뜯는다'고 단정한다. 또 인용문 바로 앞에서 Stevens는 한 줄로도 빠르게 되풀이할 수 있다고 하여 Harp Spectrum과 갈리는데, 이 상충을 적지 않았다.",
+    "evidence": "texts/harpspectrum_composing.txt: 'One cannot repeatedly play the same string in rapid succession as you can on a piano. The best way to accomplish this is by using an enharmonic equivalent'. texts/stevens_HMU397_03b.txt: 'A rapid alternation of the same note can be done on a single string - slightly more resonant. Can be executed by enharmonically tuning two strings to the same pitch'. texts/tor_isfee_harp_scoring.txt: 'It is also possible to tremolo a single pitch'",
+    "proposed_statement": "같은 음을 빠르게 되풀이할 때는 이명동음으로 맞춘 두 줄을 번갈아 뜯는 방법을 쓸 수 있고, 한 자료(Harp Spectrum)는 이것을 가장 좋은 방법이라고 한다.",
+    "proposed_scope": "콘서트 페달 하프(더블 액션). 레·솔·라 제자리음은 줄이 하나라 이 방법을 쓸 수 없다. 한 줄로 빠르게 되풀이하는 것은 자료가 갈린다: Harp Spectrum은 피아노처럼은 할 수 없다고, Stevens는 한 줄로도 할 수 있다고 한다",
+    "note": "Prout §165는 빠른 반복음이 'mostly possible'이지만 효과가 없다고 한다."
+   },
+   "HRP-I-030": {
+    "verdict": "restate",
+    "problem": "'어둡다'는 Stevens만, '타악적'은 TOR만 쓴 말인데 두 자료가 함께 말한 한 묘사처럼 합쳤다. 또 범위는 음역별 크기를 말하는 문헌을 찾지 못했다고 하지만, 인용한 Stevens의 바로 뒤 문장이 맨 위로 갈수록 조금 여려질 수 있다고 말한다.",
+    "evidence": "texts/stevens_HMU397_03b.txt: 'In the lowest two octaves the harp is boldly somber, hollow and dark ... the top two octaves are crisp and clear. Towards the top it can get a bit softer yet somewhat brittle and does not sustain well.' texts/tor_isfee_harp_intro.txt: 'higher ones, which are substantially brighter and more percussive'",
+    "proposed_statement": "가장 낮은 두 옥타브는 어둡다고 하고(Stevens), 높은 줄은 낮은 줄보다 더 밝고 타악적이라고 한다(TOR).",
+    "proposed_scope": "콘서트 페달 하프(더블 액션). 음색 묘사이며 앞뒤 절은 각각 한 자료의 말이다. Stevens는 높은 두 옥타브를 또렷하고 맑다고 하고, 맨 위로 갈수록 조금 여려질 수 있다고도 한다. 음역별 크기를 dB로 말하는 문헌은 찾지 못했다"
+   },
+   "HRP-P-001": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "patch_results.json PF-02: union [[28, 101]], keys_missing_per_keyswitch {None: []}",
+    "note": "범위에 적은 악기의 빈 곳(C1~D♯1, F♯7~G7)은 Philharmonia의 'C1 to G7'을 기준으로 하면 맞다. 다만 Wikipedia는 C♭1부터, Stevens는 'Cb 0 to G#6 (c3=mid)', 곧 C♭1~G♯7이라고 하므로 C♭1과 G♯7도 영역이 없다. 어느 음역을 기준으로 했는지 적으면 좋다."
+   },
+   "HRP-P-002": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "patch_results.json articulations.velocity_layers: 건반 28~101에 [0, 127] 한 층. PF-05: 무작위 변주와 라운드 로빈 없음",
+    "note": "층 수는 PF-04의 PASS가 아니라 articulations 항목에 있다. 같은 녹음이라도 크기는 세기에 따라 달라진다(PE-04 range_db 48.0)."
+   },
+   "HRP-P-004": {
+    "verdict": "restate",
+    "problem": "'위아래로 두 반음까지'는 틀렸다. 두 반음을 옮기는 것은 아래쪽뿐이고 위로는 한 반음까지만 옮긴다. PF-11의 max_shift_semitones 2는 방향 없는 최댓값이다.",
+    "evidence": "sample_check.json의 keys와 root: B1 33~36/35, A2 43~46/45, E3 50~53/52, B3 57~60/59, A4 67~70/69, E5 74~77/76, B5 81~84/83은 아래로 2·위로 1. A6 91~93/93은 아래로 2·위로 0. 나머지 녹음은 위아래 모두 1 이내다",
+    "proposed_statement": "하프 패치는 음 23개를 녹음해 두고 나머지 건반은 아래로 두 반음, 위로 한 반음까지 옮겨서 낸다.",
+    "note": "값에 방향을 넣는다면 아래 2, 위 1이다."
+   },
+   "HRP-E-001": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "patch_results.json PE-01: sounding [[28, 101]], 어긋난 건반 없음",
+    "note": "시험은 velocity 100, 1.5초이고 '소리가 난다'는 피크 -60 dBFS 이상을 뜻한다(명세 3장). 30번 건반은 PE-08에서 반복음의 몫이 -60 dBFS RMS보다 작아 not_sounding으로 나왔으므로, 조건을 범위에 적으면 오해가 줄어든다."
+   },
+   "HRP-E-002": {
+    "verdict": "restate",
+    "problem": "'20센트를 넘은 건반은 28~36번'은 판정한 62개 안에서만 맞다. 판정에서 뺀 짧은 음 12개가 있다는 말이 없고, 그 안의 100·101번도 20센트를 넘는다. 또 메모는 28~32번의 어긋남이 원본에도 있다고 하지만, 30~32번은 원본이 -27.1센트이고 렌더가 -48.5~-52.1센트라 크기가 맞지 않는다.",
+    "evidence": "patch_results.json PE-02: keys_judged 62, short_note_keys 12, short_worst_abs_cents 32.1. per_key.cents: 100번 -32.0, 101번 -32.1. sample_check.json: KSHarp_G1_mp.wav(30~32번) pitch_error_cents_from_harmonics -27.1, KSHarp_E1_f.wav(28~29번) -25.1",
+    "proposed_statement": "음높이 시험은 불합격이다. 판정한 건반 62개의 중앙값은 -9.0센트이고, 그 가운데 20센트를 넘은 건반은 28~36번이다. 짧은 음이라 판정에서 뺀 12개 가운데 100·101번도 약 -32센트로 20센트를 넘는다.",
+    "proposed_scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 소리 나는 74개 가운데 짧은 음 12개는 판정하지 않고 값만 쟀다. 33~36번이 1184센트 안팎으로 나온 것은 소리가 아니라 측정 도구의 오류로 본다(기본음이 거의 없는 녹음을 한 옥타브 높게 읽음)",
+    "note": "메모는 '28~29번은 원본에서도 -25센트로 비슷하다. 30~32번은 원본을 배음 간격으로 재면 -27센트이고 렌더 값과의 차이는 설명되지 않았다'로 고쳐야 한다. 결과 파일은 판정에서 뺀 12개의 번호를 따로 적지 않는다."
+   },
+   "HRP-E-005": {
+    "verdict": "restate",
+    "problem": "PE-07의 합격은 세 건반(30·65·98)에서 렌더가 원본 녹음과 같은 때에 끝났다는 뜻이지 감쇠가 자연스럽다는 판정이 아니다. 감쇠 시간도 '건반마다'가 아니라 세 건반 간격으로 25개만 쟀다. 값에 든 31번의 6.7초는 여운이 남은 채 녹음이 끊긴 시각이라 울림의 길이로 읽으면 안 된다.",
+    "evidence": "IKE_PATCH_VALIDATION_SPEC_v3.md PE-07: 원본 WAV에서 잰 시각과 비교하며 '세 건반마다 하나씩' 기록. 7장: 'PE-07은 여운이 남은 채 끊긴 녹음을 잡지 못한다.' patch_results.json: 31번 -40 dB 6745.9 ms, -60 dB 6747.5 ms. 40번 18538.2, 18539.8 ms. sample_check.json: KSHarp_G1_mp.wav 길이 6.75초, last_50ms_minus_start_db -20.8. KSHarp_F2_mf.wav -26.8",
+    "proposed_statement": "지속음 시험은 합격이다. 시험한 세 건반에서 렌더의 소리는 원본 녹음과 같은 때에 끝난다. 계속 누르고 있으면 잰 건반 가운데 낮은 쪽이 대체로 오래 울리고, 91번부터 위로 잰 네 건반(91·94·97·100)은 1초 안에 40 dB 작아진다.",
+    "proposed_scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 합격 판정은 30·65·98번, 감쇠 시간은 28번부터 세 건반 간격으로 25개에서 쟀다. 순서가 뒤바뀌는 곳이 있다. 31번과 40번 등은 여운이 남은 채 녹음이 끊겨, 적힌 시간이 자연 감쇠가 아니라 녹음의 끝이다. 이 시험은 그런 끊김을 잡지 못한다",
+    "note": "값의 31번에는 녹음이 끊긴 시각이라는 표시를 붙여야 한다."
+   },
+   "HRP-E-007": {
+    "verdict": "agree",
+    "problem": "",
+    "evidence": "patch_results.json PE-09: worst_adjacent_db 20.67, total_spread_db 30.69. per_key: 29번 -48.66, 30번 -69.33, 64번 -38.92, 32번 -69.61. adjacent_level_db: with_volume과 recording_only 모두 20.67",
+    "note": "over_4db 목록에는 불합격 문턱 6 dB를 넘지 않는 WARN 수준(4~6 dB)도 들어 있다. 6 dB를 넘는 곳은 8곳이다. RMS 구간은 발음 뒤 0.1~1.0초다."
+   },
+   "HRP-E-008": {
+    "verdict": "restate",
+    "problem": "74개는 한꺼번에 누른 것이 아니라 51 ms 간격으로 차례로 치고 끝까지 누르고 있던 시험이다. 동시에 친 것은 4음과 8음 화음뿐이다. 또 명세의 51 ms 간격은 이 시험의 조건이고, 세 번 훑기에는 '음마다 0.2초'만 적혀 있어 222음의 간격이 51 ms인지는 확인할 수 없다.",
+    "evidence": "IKE_PATCH_VALIDATION_SPEC_v3.md PE-13: '(가) 저·중·고 음역 4음과 넓은 8음을 동시에 1초. (나) 모든 건반을 51 ms 간격으로 치고 끝까지 누르고 있기. (다) 전 음역 오르내리기 세 번(음마다 0.2초)'. patch_results.json PE-13: all_keys_held notes 74·voices 74·residual_db -139.3, three_passes notes 222·voices 156·residual_db -138.7",
+    "proposed_statement": "화음과 겹침 시험은 합격이다. 4음과 8음 화음을 동시에 쳤을 때, 건반 74개를 51 ms 간격으로 차례로 쳐서 모두 누르고 있었을 때, 전 음역을 세 번 오르내린 222음(음마다 0.2초)에서 모두 빠진 음이 없었다.",
+    "proposed_scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, velocity 100, 동시 발음 한도 256(제품의 렌더 설정). 세 번 오르내리는 시험에서 한도를 64로 줄이면 음이 빠진다",
+    "note": "74개를 정확히 같은 순간에 누른 경우는 재지 않았다. 같은 건반을 누른 채 다시 누르는 경우도 다루지 않는다(명세 7장)."
+   }
+  },
+  "missing": [
+   "HRP-I-003은 페달이 '모든 옥타브'의 줄을 바꾼다고 하고 HRP-I-010은 양 끝 줄을 뺀다. 예외를 두 곳에 똑같이 적어야 한다.",
+   "HRP-I-008(HRP-I-014의 전제)과 HRP-I-011(HRP-I-010의 예외)이 이 묶음에 없어 그 내용은 확인할 수 없다.",
+   "반복음 시험 PE-08이 FAIL인데 이 묶음에 주장이 없다. 30번 건반은 125 ms와 500 ms 모두 8번 중 0번만 발음한 것으로 나왔다(not_sounding, 원인 recording). 세 건반 모두 파형이 하나뿐이다. HRP-I-025와 HRP-E-001을 읽을 때 필요한 정보다.",
+   "여운이 남은 채 끊긴 녹음이 있다는 사실(G1 -20.8 dB, F2 -26.8 dB, sample_check.json)이 이 묶음의 어느 주장에도 없다.",
+   "악기 음역의 끝을 자료마다 다르게 적는다: Philharmonia C1~G7, Wikipedia C♭1~G♭7, Stevens C♭1~G♯7(c3=mid 표기를 환산). HRP-P-001의 '영역이 없는 음'이 어느 기준인지 적혀 있지 않다.",
+   "30~32번 건반의 음높이는 렌더에서 약 -50센트, 원본의 배음 간격으로 약 -27센트로 갈린다. 이 차이의 원인이 어디에도 적혀 있지 않다."
+  ]
+ },
+ "result": "PASS"
+}

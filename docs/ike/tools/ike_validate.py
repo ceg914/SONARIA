@@ -144,7 +144,7 @@ def measured_mismatch(c, m) -> list[str]:
             want("키스위치 건반", val.get("keyswitch_midi"), spans(f["PF-03"]["keyswitch_zone"]))
             want("연주 건반", val.get("playing_midi"), spans(f["PF-02"]["union"]))
         elif name == "sustain_loop":
-            loops = bool(f["PF-06"]["loop_opcodes"] or f["PF-06"]["wav_with_smpl_loop"])
+            loops = f["PF-06"].get("loops", bool(f["PF-06"]["loop_opcodes"] or f["PF-06"]["wav_with_smpl_loop"]))
             want("루프", val.get("loops"), loops)
             want_cap(("present",) if loops else ("absent",), "PF-06")
         elif name == "articulations":
@@ -374,8 +374,10 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
             for e in c["evidence"]:  # 근거에 적은 스크립트가 그 측정을 만든 바로 그 파일인가
                 p, q = Path(repo) / e.get("measured_in", ""), Path(repo) / e.get("script", "")
                 made = json.loads(p.read_text(encoding="utf-8")).get("script_sha256") if p.is_file() else None
-                if made and q.is_file() and made not in script_hashes(q, Path(repo)):
-                    add("X08", i, f"{e['script']}은 {e['measured_in']}을 만든 스크립트와 해시가 다르고, 보관한 이전 판에도 없음")
+                # 보관한 이전 판으로 만든 측정은 이 데이터가 기준선에 고정해 둔 파일일 때만 받는다
+                frozen = e.get("measured_in") in data["baseline"]["frozen_files"]
+                if made and q.is_file() and made not in (script_hashes(q, Path(repo)) if frozen else {hashlib.sha256(q.read_bytes()).hexdigest()}):
+                    add("X08", i, f"{e['script']}은 {e['measured_in']}을 만든 스크립트와 해시가 다르고, " + ("보관한 이전 판에도 없음" if frozen else "기준선에 고정한 측정도 아님"))
             for f in files:
                 p = Path(repo) / f
                 m = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
