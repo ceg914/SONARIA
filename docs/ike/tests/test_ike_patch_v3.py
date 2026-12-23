@@ -1,4 +1,4 @@
-"""음원 기준 3판의 시험. 여운이 길고 키스위치가 없는 합성 발현 음원(정답을 아는 소리)만 쓴다.
+"""음원 기준 3판(보관본 archive/ike_patch_probe_v3.py)의 시험. 여운이 길고 키스위치가 없는 합성 발현 음원(정답을 아는 소리)만 쓴다.
 
   python -m pytest -q -p no:cacheprovider docs/ike/tests/test_ike_patch_v3.py
 """
@@ -17,12 +17,18 @@ sn = pytest.importorskip("sonaria_native")
 if "sfizz" not in sn.available_backends():
     pytest.skip("sfizz가 없는 빌드", allow_module_level=True)
 import ike_cause as cause  # noqa: E402
-import ike_patch_probe as v3  # noqa: E402
 import ike_render_dropout as drop  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("probe_v2", IKE / "archive" / "ike_patch_probe_v2.py")
-v2 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(v2)
+
+
+def archived(name):
+    spec = importlib.util.spec_from_file_location(name, IKE / "archive" / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+v2, v3 = archived("ike_patch_probe_v2"), archived("ike_patch_probe_v3")
 SR = 48000
 
 

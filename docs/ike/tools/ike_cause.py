@@ -113,11 +113,12 @@ def fixed_gain(native) -> dict:
 
 def one_of(cands, x, f, tol):
     """렌더 값이 고를 수 있는 변주 가운데 하나와 맞는가. (가장 작은 차, 맞음)"""
-    v = f(x)
-    if v is None:  # 소리가 아예 안 났다: 기대값과 다르다
+    v, want = f(x), [f(c) for c in cands]
+    if v is None and None in want:  # 녹음이 비어 있어 소리가 없는 것은 기대한 대로다
+        return 0.0, True
+    ds = [v - w for w in want if w is not None and np.isfinite(v - w)] if v is not None else []
+    if not ds:  # 나야 할 소리가 안 났거나, 없어야 할 소리가 났다
         return 999.0, False
-    ds = [v - f(c) for c in cands]
-    ds = [d for d in ds if np.isfinite(d)]
     best = min(ds, key=abs)
     return best, abs(best) <= tol
 
@@ -141,8 +142,9 @@ def analyse(sfz: Path, st: dict, native, gains: dict | None = None) -> dict:
             x = rig.note(ks, key, 100, 1.0)
             lev_d[key], on_d[key] = one_of(cs, x, lvl, LEVEL_DB)[0], one_of(cs, x, t_at, ONSET_MS)[0]
             exp_lev[key], rec_lev[key] = mean(rs, key, 100, True), mean(rs, key, 100, False)
-            exp_on[key] = float(np.median([t_at(c) for c in cs]))
-            exp_on40[key] = float(np.median([t_at(expected(r, key, 40, 0.35)) for r in picked(regions, ks, key, 40)]))
+            for m, ts in ((exp_on, [t_at(c) for c in cs]), (exp_on40, [t_at(expected(r, key, 40, 0.35)) for r in picked(regions, ks, key, 40)])):
+                if ts := [t for t in ts if t is not None]:  # 빈 녹음에는 시작이 없다
+                    m[key] = float(np.median(ts))
         curve_d, drops, drops_rec, end_d, rep = {}, {}, {}, {}, {}
         for key in three:
             e_, r_ = [], []
@@ -170,7 +172,7 @@ def analyse(sfz: Path, st: dict, native, gains: dict | None = None) -> dict:
             "adjacent_level_db": {"with_volume": round(adj(exp_lev), 2), "recording_only": round(adj(rec_lev), 2),
                                   "over_6db_with_volume": sum(abs(exp_lev[i] - exp_lev[i + 1]) > 6 for i in exp_lev if i + 1 in exp_lev),
                                   "over_6db_recording_only": sum(abs(rec_lev[i] - rec_lev[i + 1]) > 6 for i in rec_lev if i + 1 in rec_lev)},
-            "expected_t10_ms": {"vel100_median": round(float(np.median(list(exp_on.values()))), 1), "vel40_median": round(float(np.median(list(exp_on40.values()))), 1)},
+            "expected_t10_ms": {f"{n}_median": round(float(np.median(list(m.values()))), 1) if m else None for n, m in (("vel100", exp_on), ("vel40", exp_on40))},
             "expected_level_first_87ms_dbfs": {str(k): v for k, v in rep.items()}, "variants_per_note": n_var}
         res[str(ks)]["unmodelled_opcodes"] = sorted({o for r in a_regions for o in r if o[0] != "_" and o not in MODELLED} | ({"ampeg_attack"} if any(float(r.get("ampeg_attack", 0)) > 0.002 for r in a_regions) else set()))
         res[str(ks)]["cause"] = causes(res[str(ks)])

@@ -1,4 +1,4 @@
-"""음원 기준 2판(보관본 archive/ike_patch_probe_v2.py)과 원인 구분의 시험. 정답을 아는 합성 음원만 쓴다. 3판은 test_ike_patch_v3.py.
+"""음원 기준 2판(보관본 archive/ike_patch_probe_v2.py)과 원인 구분의 시험. 정답을 아는 합성 음원만 쓴다. 3판은 test_ike_patch_v3.py, 4판은 test_ike_patch_v4.py.
 
   python -m pytest -q -p no:cacheprovider docs/ike/tests/test_ike_patch_v2.py
 빌드된 sonaria_native가 없으면 건너뛴다. 음원 라이브러리는 필요 없다.

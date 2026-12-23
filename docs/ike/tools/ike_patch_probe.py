@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""SFZ 패치의 파일 검사(PF-*)와 렌더 시험(PE-*). 기준: docs/ike/IKE_PATCH_VALIDATION_SPEC.md 3판.
+"""SFZ 패치의 파일 검사(PF-*)와 렌더 시험(PE-*). 기준: docs/ike/IKE_PATCH_VALIDATION_SPEC.md 4판.
 
-이전 도구는 docs/ike/archive/ike_patch_probe_v1.py, _v2.py에 그대로 있다(플루트의 정식 결과는 1판).
+이전 도구는 docs/ike/archive/ike_patch_probe_v1.py, _v2.py, _v3.py에 그대로 있다(정식 결과: 플루트 1판, 하프 3판).
 음원과 SONARIA 엔진은 읽기만 한다. 렌더에는 이미 빌드된 sonaria_native 모듈이 필요하다.
   python docs/ike/tools/ike_patch_probe.py <패치.sfz> --out 결과.json            # 파일 검사 + 렌더
   python docs/ike/tools/ike_patch_probe.py <패치.sfz> --out 결과.json --static   # 파일 검사만
@@ -15,13 +15,15 @@ import re
 import statistics
 import struct
 import sys
+import tempfile
 from pathlib import Path
 
 SR = 48000
-SPEC = "3"
+SPEC = "4"
 POLY = 256  # 제품 기본값(sonaria.audio.compile). sfizz는 더 크게 요청해도 256에서 멈춘다
 CAP_S = 60.0  # 소리가 사라지기를 기다리는 한도
 SHORT_S = 1.5  # 샘플 길이의 중앙값이 이보다 짧으면 "짧은 음"(기준 1장)
+CUT_DB = -40.0  # PF-12: 녹음 끝이 가장 큰 구간보다 이만큼도 작아지지 않았으면 끊긴 것
 NOTE = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 
 
@@ -72,6 +74,37 @@ def wav_info(p: Path) -> dict:
             short = i + 8 + n - len(b)
         i += 8 + n + (n & 1)
     return {"seconds": data / align / sr, "loops": loops, "missing_bytes": short}
+
+
+def ending(p: Path, seconds: float) -> dict:
+    """PF-12: 녹음이 끝날 때 남아 있는 크기(가장 큰 구간 대비 dB)."""
+    import numpy as np
+    import soundfile as sf
+    x, sr = sf.read(p, always_2d=True, dtype="float64")
+    lv = lambda a, b: 10 * np.log10(max(float((x[max(int(a), 0):int(b)] ** 2).mean()), 1e-24)) if int(b) > max(int(a), 0) else None  # noqa: E731
+    w = int((0.2 if seconds > SHORT_S else 0.05) * sr)
+    n = len(x)
+    head = max((lv(i, i + w) for i in range(0, max(n - w, 1), max(w // 2, 1))), default=None)
+    if head is None or head < -200:
+        return {"end_db": None, "cut": False, "fast_ending": False}
+    end = lv(n - 0.05 * sr, n) - head
+    pre = lv(n - 0.3 * sr, n - 0.2 * sr) - head if n > 0.3 * sr else None
+    return {"end_db": round(end, 1), "cut": end > CUT_DB, "fast_ending": bool(end <= CUT_DB and pre is not None and pre > CUT_DB and pre - end > 20)}
+
+
+def pin_variant(st: dict, u: float, folder: Path, root: Path) -> Path:
+    """무작위 값이 u일 때 고르는 영역만 남긴 임시 패치. 원본은 건드리지 않는다."""
+    lines = []
+    for r in st["_regions"]:
+        if float(r.get("lorand", 0)) <= u < float(r.get("hirand", 1)) or (u >= 1 and float(r.get("hirand", 1)) >= 1):
+            ops = {k: v for k, v in r.items() if k[0] != "_" and k not in ("lorand", "hirand", "sample", "default_path")}
+            lines.append("<region>\n" + "\n".join(f"{k}={v}" for k, v in ops.items()) + f"\nsample={(r['_default_path'] + r['sample']).replace(chr(92), '/')}")
+    for q in root.iterdir():
+        if not (folder / q.name).exists():
+            (folder / q.name).symlink_to(q.resolve())
+    out = folder / f"__variant_{round(u * 1000)}.sfz"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
 
 
 def spans(keys):
@@ -142,6 +175,10 @@ def static_checks(sfz: Path) -> dict:
     union = sorted(playing)
     default = next((note_to_midi(r["sw_default"]) for r in regions if "sw_default" in r), None)
     silent_in_union = {str(a["keyswitch"]): spans(set(union) - {k for lo, hi in a["key_spans"] for k in range(lo, hi + 1)}) for a in out_arts}
+    looped_opcode = any(o in opcodes for o in ("loop_start", "loop_end", "loopstart", "loopend"))
+    ends = {} if looped_opcode else {w: ending(w, d["seconds"]) for w, d in durations.items() if not d["loops"] and not d["missing_bytes"]}
+    keys_of = lambda w: spans({k for r in regions if r["_wav"] == w for k in range(r["_lo"], r["_hi"] + 1)})  # noqa: E731
+    rel = lambda w: str(w.relative_to(root))  # noqa: E731
     lic = [p.name for p in root.glob("*") if p.name.lower().startswith(("license", "readme"))]
     res = {
         "PF-01": {"result": "FAIL" if missing else "PASS", "samples": len(durations), "missing": missing},
@@ -156,6 +193,10 @@ def static_checks(sfz: Path) -> dict:
         "PF-08": {"result": "측정", "techniques_named": tech},
         "PF-09": {"result": "측정", "files": lic},
         "PF-11": {"result": "측정", "by_keyswitch": {str(a["keyswitch"]): {"sample_roots": a["sample_roots"], "max_shift_semitones": a["max_shift_semitones"]} for a in out_arts}},
+        "PF-12": {"result": "N/A" if not ends else "WARN" if any(e["cut"] for e in ends.values()) else "PASS", "threshold_db": CUT_DB,
+                  "cut": {rel(w): {"end_db": e["end_db"], "keys": keys_of(w), "seconds": round(durations[w]["seconds"], 2)} for w, e in ends.items() if e["cut"]},
+                  "fast_ending": {rel(w): e["end_db"] for w, e in ends.items() if e["fast_ending"]},
+                  "end_db_range": [min(v), max(v)] if (v := [e["end_db"] for e in ends.values() if e["end_db"] is not None]) else None},
         "PF-10": {"result": "FAIL" if any(d["missing_bytes"] for d in durations.values()) else "PASS",
                   "truncated": {str(w.relative_to(root)): d["missing_bytes"] for w, d in durations.items() if d["missing_bytes"]}}}
     return {"tests": res, "articulations": out_arts, "_regions": regions, "_dur": durations}
@@ -196,6 +237,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     import numpy as np
     sys.path.insert(0, str(build))
     import ike_cause as cause
+    import ike_pitch as pitch
     import sonaria_native as sn
 
     why = cause.analyse(sfz, st, sn)
@@ -205,7 +247,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         for ks, r in rows.items():
             if r["result"] in ("WARN", "FAIL"):
                 c = why["by_keyswitch"].get(ks, {}).get("cause", {}).get(test, "unknown")
-                r["cause"] = c[r["reason"]] if isinstance(c, dict) else c
+                r["cause"] = c[{"uneven": "uneven", "same_waveform": "same_waveform"}.get(r["reason"], "not_sounding")] if isinstance(c, dict) else c
         return rows
 
     db = lambda v: float(20 * np.log10(max(float(v), 1e-12)))  # noqa: E731
@@ -215,9 +257,9 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     arts = st["articulations"]
 
     class Rig:
-        def __init__(s, kind, poly=POLY):
+        def __init__(s, kind, poly=POLY, path=sfz):
             s.e = sn.Engine(float(SR), 4096, 960)
-            s.t = s.e.add_track("p", kind, str(sfz), 0, 0, poly, True)
+            s.t = s.e.add_track("p", kind, str(path), 0, 0, poly, True)
             s.info = s.e.tracks()[0]["info"]
 
         def r(s, sec):
@@ -284,6 +326,23 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
             g.setdefault(f"C{k // 12 - 1}", []).append(v)
         return {o: round(float(np.median(v)), 2) for o, v in g.items()}
 
+    def recorded_s(r, key):
+        """이 건반으로 옮겨 읽었을 때 녹음이 끝나는 시각(초)."""
+        return st["_dur"][r["_wav"]]["seconds"] * 2 ** ((r["_center"] - key) * float(r.get("pitch_keytrack", 100)) / 1200)
+
+    def decay_rate(x, stop):
+        """감쇠 속도(dB/s). 가장 큰 순간의 0.1초 뒤부터 40 dB 줄거나 녹음이 끝나기 0.1초 전까지. 구간이 0.5초나 6 dB에 못 미치면 None."""
+        w = int(0.05 * SR)
+        e = np.array([rms(x[i:i + w]) for i in range(0, int(min(stop - 0.1, len(x) / SR) * SR) - w, w)])
+        if len(e) < 12:
+            return None
+        i = int(np.argmax(e)) + 2
+        low = np.nonzero(e[i:] <= e.max() - 40)[0]
+        y = e[i: i + int(low[0]) if len(low) else None]
+        if len(y) < 10 or y[0] - y[-1] < 6:
+            return None
+        return round(float(-np.polyfit(np.arange(len(y)) * 0.05, y, 1)[0]), 2)
+
     def level(a, key, vel, sec=1.0):
         return float(np.mean([rms(rig.note(a["keyswitch"], key, vel, sec)[0][int(0.1 * SR):SR]) for _ in range(reps(a))]))
 
@@ -316,7 +375,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     # PE-01·02·05·09를 한 번의 훑기로
     p01, p02, p05, p09 = {}, {}, {}, {}
     for a in arts:
-        keys, silent_bad, loud_bad, cents, t10, lev = set(kset(a)), [], [], {}, {}, {}
+        keys, silent_bad, loud_bad, cents, t10, lev, none, split = set(kset(a)), [], [], {}, {}, {}, [], {}
         for key in range(128):
             if key in zone:
                 continue
@@ -325,21 +384,26 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
             if key in keys:
                 if p < -60:
                     silent_bad.append(key)
+                    if p < -90:
+                        none.append(key)
                     continue
                 act = np.nonzero(np.abs(x).max(axis=1) > 10 ** ((p - 30) / 20))[0]
                 seg = x[int(0.3 * SR): min(int(1.0 * SR), int(act[-1]))]
                 short = len(seg) < 0.2 * SR
-                f = estimate_f0(seg if not short else x[int(0.05 * SR):int(act[-1])])
+                part = seg if not short else x[int(0.05 * SR):int(act[-1])]
+                f, old = pitch.estimate(part, SR), estimate_f0(part)
                 if f:
-                    cents[key] = (round(1200 * np.log2(f / (440 * 2 ** ((key - 69) / 12))), 1), short)
+                    cents[key] = (round(pitch.cents(f["hz"], key), 1), short)
+                    if old and not short and abs(1200 * np.log2(old / f["hz"])) > 50:
+                        split[key] = {"cents": cents[key][0], "cents_spec3_method": round(pitch.cents(old, key), 1), "fundamental_db": f["fundamental_db"], "strongest_harmonic": f["strongest"]}
                 t10[key] = onset(a, key, 100) if reps(a) > 1 else t_at(x, 0.1)
                 lev[key] = round(level(a, key, 100) if reps(a) > 1 else rms(x[int(0.1 * SR):SR]), 2)
             elif p >= -90:
                 loud_bad.append(key)
-        p01[name(a)] = {"should_sound_but_silent": silent_bad, "should_be_silent_but_sounds": loud_bad, "sounding": spans(keys - set(silent_bad))}
+        p01[name(a)] = {"should_sound_but_silent": silent_bad, "no_sound": none, "too_quiet": sorted(set(silent_bad) - set(none)), "should_be_silent_but_sounds": loud_bad, "sounding": spans(keys - set(silent_bad))}
         full = {k: c for k, (c, s) in cents.items() if not s}
         worst = max((abs(c) for c in full.values()), default=None)
-        p02[name(a)] = {"result": "측정" if not full else "PASS" if worst <= 20 else "WARN" if worst <= 35 else "FAIL",
+        p02[name(a)] = {"result": "측정" if not full else "FAIL" if worst > 35 else "WARN" if worst > 20 or split else "PASS", "methods_disagree": split,
                         "keys_judged": len(full), "median_cents": round(float(np.median(list(full.values()))), 1) if full else None,
                         "worst_abs_cents": worst, "over_20": {str(k): c for k, c in full.items() if abs(c) > 20},
                         "short_note_keys": len(cents) - len(full), "short_worst_abs_cents": max((abs(c) for c, s in cents.values() if s), default=None)}
@@ -453,7 +517,11 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         decay = {}
         for key in [] if looped else kset(a)[::3]:
             x, _ = rig.note(a["keyswitch"], key, 100, 30.0)
-            decay[str(key)] = {str(d_): t_below(x, np.abs(x).max(), d_) for d_ in (-20, -40, -60)}
+            row = {str(d_): t_below(x, np.abs(x).max(), d_) for d_ in (-20, -40, -60)}
+            stop = max(recorded_s(r, key) for r in cause.picked(st["_regions"], a["keyswitch"], key, 100))
+            # 녹음이 끝나서 조용해진 것은 감쇠가 아니다: 적어도 그만큼이라는 뜻으로만 쓴다
+            row["recording_end"] = [k for k, v in row.items() if v is not None and v / 1000 >= stop - max(cause.END_S, cause.END_REL * stop)]
+            decay[str(key)] = {**row, "recording_s": round(stop, 2), "db_per_s": decay_rate(x, stop)}
         p07[name(a)] = {"result": "PASS" if all(r["ok"] for r in rows.values()) else "FAIL", "keys": rows, "decay_ms_by_key": decay}
     out["PE-07"] = {"result": worst_of([v["result"] for v in p07.values()]), "looped": looped, "by_keyswitch": with_cause("PE-07", p07)}
 
@@ -471,46 +539,72 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
             segs.append(np.concatenate([x1, r.r(gap * 0.3)]))
         return segs
 
-    def repeat(a, key, gap):
-        """n번째 음의 몫 = (n번 친 렌더) - (n-1번 친 렌더). 앞 음의 여운이 빠진다. 무작위 변주는 빼기를 할 수 없어 구간 전체로 잰다."""
-        if a["random_ranges"]:
+    tmp = tempfile.TemporaryDirectory()
+    choke = bool(st["tests"]["PF-07"]["choke_opcodes"])
+
+    def variants(a):
+        """무작위 변주를 하나씩 고정한 엔진들. 변주가 없거나 고정할 수 없으면 빈 목록."""
+        if not a["random_ranges"] or choke or a["round_robin"]:
+            return []
+        edges = sorted({0.0, 1.0} | {v for r in a["random_ranges"] for v in r})
+        return [Rig("sfizz", path=pin_variant(st, (p + q) / 2, Path(tmp.name), sfz.parent)) for p, q in zip(edges, edges[1:])]
+
+    def own_part(a, key, gap, get):
+        """n번째 음의 몫 = (n번 친 렌더) - (n-1번 친 렌더). 앞 음의 여운이 빠진다."""
+        runs = []
+        for n in range(9):
+            r, close = get()
+            runs.append(sequence(a, key, gap, n, r))
+            if close:
+                r.e.shutdown()
+        return [runs[i + 1][i] - runs[i][i] for i in range(8)]
+
+    def repeat(a, key, gap, pinned):
+        """무작위 변주는 변주를 하나씩 고정해 잰다. 순환 변주는 순번이 이어지므로 새 엔진에서 센다."""
+        if pinned:
+            own, how = [v for r in pinned for v in own_part(a, key, gap, lambda r=r: (r, False))], "pinned_variant"
+        elif a["random_ranges"]:
             own, how = sequence(a, key, gap, 8, rig), "segment"
         else:
-            how, runs = "own_contribution", []
-            for n in range(9):
-                r = Rig("sfizz") if a["round_robin"] else rig  # 순환 변주는 순번이 이어지므로 새 엔진에서 센다
-                runs.append(sequence(a, key, gap, n, r))
-                if r is not rig:
-                    r.e.shutdown()
-            own = [runs[i + 1][i] - runs[i][i] for i in range(8)]
+            own, how = own_part(a, key, gap, lambda: (Rig("sfizz"), True) if a["round_robin"] else (rig, False)), "own_contribution"
         lv = [rms(v) for v in own]
-        return {"sounded": sum(v > -60 for v in lv), "spread_db": round(max(lv) - min(lv), 2), "method": how}
+        # 앞 음의 여운은 16비트보다 정밀하게 빠지지만 0은 아니다. 피크 -90 dBFS 아래를 "소리 없음"으로 본다
+        missing = sum(pk(v) < -90 for v in own)
+        return {"sounded": sum(v > -60 for v in lv), "of": len(lv), "missing": missing, "loudest_dbfs": round(max(lv), 1), "spread_db": round(max(lv) - min(lv), 2), "method": how}
 
-    def distinct(a, key):
-        """따로 떼어 친 8음(0.5초)에서 서로 다른 파형의 수. 앞 음의 여운이 섞이지 않는다."""
+    def distinct(a, key, pinned):
+        """따로 떼어 친 음(0.5초)에서 서로 다른 파형의 수. 앞 음의 여운이 섞이지 않는다. 고정한 변주가 있으면 변주끼리 비교한다."""
         uniq = []
-        for _ in range(8):
-            x = rig.note(a["keyswitch"], key, 100, 0.5)[0]
+        for r in pinned or [rig] * 8:
+            x = r.note(a["keyswitch"], key, 100, 0.5)[0]
             if pk(x) > -60 and all(corr(x, u) < 0.98 for u in uniq):
                 uniq.append(x)
         return len(uniq)
 
+    def why_silent(rows):
+        bad = [r for r in rows if r["sounded"] < r["of"]]
+        return None if not bad else "missing" if any(r["missing"] for r in bad) else "too_quiet" if all(r["loudest_dbfs"] <= -60 for r in bad) else "weakened"
+
     p08 = {}
     for a in arts:
-        rows, shortest, waves = {}, {}, {}
+        rows, shortest, waves, pinned = {}, {}, {}, variants(a)
         for key in three(a):
-            waves[str(key)] = distinct(a, key)
+            waves[str(key)] = distinct(a, key, pinned)
             for gap in (0.125, 0.1875, 0.25, 0.375, 0.5):
-                r = repeat(a, key, gap)
+                r = repeat(a, key, gap, pinned)
                 if gap in (0.125, 0.5):
                     rows[f"{key}@{int(gap * 1000)}ms"] = r
-                if r["sounded"] == 8:
+                if r["sounded"] == r["of"]:
                     shortest.setdefault(str(key), int(gap * 1000))
         judged = [r for k, r in rows.items() if k.endswith("@500ms") or a["class"] == "short"]
-        reason = ("not_sounding" if any(r["sounded"] < 8 for r in judged) else "uneven" if any(r["spread_db"] > 3 for r in judged)
+        silent = why_silent(judged)
+        for r_ in pinned:
+            r_.e.shutdown()
+        reason = (silent if silent else "uneven" if any(r["spread_db"] > 3 for r in judged)
                   else "same_waveform" if any(v <= 1 for v in waves.values()) else None)
-        p08[name(a)] = {"result": "FAIL" if reason == "not_sounding" else "WARN" if reason else "PASS", "reason": reason, "class": a["class"], "distinct_waveforms": waves, "min_repeat_ms": {str(k): shortest.get(str(k)) for k in three(a)}, "notes": rows}
+        p08[name(a)] = {"result": "FAIL" if silent else "WARN" if reason else "PASS", "reason": reason, "class": a["class"], "distinct_waveforms": waves, "min_repeat_ms": {str(k): shortest.get(str(k)) for k in three(a)}, "notes": rows}
     out["PE-08"] = {"result": worst_of([v["result"] for v in p08.values()]), "by_keyswitch": with_cause("PE-08", p08)}
+    tmp.cleanup()
     out["PE-09"] = {"result": worst_of([v["result"] for v in p09.values()]), "by_keyswitch": with_cause("PE-09", p09)}
 
     # PE-10
@@ -648,7 +742,7 @@ def main():
     a = ap.parse_args()
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
     st = static_checks(a.patch)
-    res = {"schema": "ike.patch_results.v3", "patch_spec_version": SPEC, "date": a.date, "patch": a.patch.name, "patch_sha256": sha(a.patch),
+    res = {"schema": "ike.patch_results.v4", "patch_spec_version": SPEC, "date": a.date, "patch": a.patch.name, "patch_sha256": sha(a.patch),
            "script": "docs/ike/tools/ike_patch_probe.py", "script_sha256": sha(__file__),
            "render_conditions": f"offline, {SR} Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
            "file_checks": st["tests"], "articulations": st["articulations"]}

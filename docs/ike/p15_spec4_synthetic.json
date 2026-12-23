@@ -1,0 +1,453 @@
+{
+ "schema": "ike.spec_compare.v1",
+ "note": "정답을 아는 합성 음원. 표본과 정답은 스크립트 안에 있다",
+ "spec3_tool_sha256": "b66a63c2f8119dc2ffcb0f47379963ee06ef6f7236beb14a6f18860edde22c62",
+ "spec4_tool_sha256": "e54412f8616e73697b1e6ce3f1bbd19ae73fd48a5f2d19c52c4f4b9391f3bda5",
+ "cases": 49,
+ "spec3_correct": 28,
+ "spec4_correct": 49,
+ "regressions": [],
+ "rows": [
+  {
+   "group": "음높이",
+   "case": "보통, 낮은 음 (건반 28)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "배음이 벌어진 현 (건반 30)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "기본음이 거의 없음(A1) (건반 33)",
+   "truth": 0,
+   "spec3": 1200.0,
+   "spec4": 0,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "기본음이 거의 없음(B1) (건반 35)",
+   "truth": 0,
+   "spec3": 1200.0,
+   "spec4": 0,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "기본음이 거의 없음(D2) (건반 38)",
+   "truth": 0,
+   "spec3": 1200.0,
+   "spec4": 0,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "정말로 한 옥타브 높은 녹음(낮은 음) (건반 41)",
+   "truth": 1200,
+   "spec3": 1200,
+   "spec4": 1200,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "배음이 벌어진 현 (건반 43)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "홀수 배음만 있고 기본음이 약함 (건반 45)",
+   "truth": 0,
+   "spec3": 1902.0,
+   "spec4": 0,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "저역 울림이 섞임, 낮은 음 (건반 47)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "홀수 배음이 셈, 낮은 음 (건반 50)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "보통, 가운데 음 (건반 52)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "홀수 배음만 있고 기본음이 약함 (건반 53)",
+   "truth": 0,
+   "spec3": 1902.0,
+   "spec4": 0,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "12도 높은 녹음 (건반 55)",
+   "truth": 1900,
+   "spec3": 1900,
+   "spec4": 1900,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "홀수 배음이 셈 (건반 57)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "다른 줄의 공명이 섞임 (건반 59)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "정말로 한 옥타브 높은 녹음 (건반 60)",
+   "truth": 1200,
+   "spec3": 1200,
+   "spec4": 1200,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "정말로 한 옥타브 낮은 녹음 (건반 62)",
+   "truth": -1200,
+   "spec3": -1200,
+   "spec4": -1200,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "홀수 배음이 센 소리가 정말로 한 옥타브 높음 (건반 64)",
+   "truth": 1200,
+   "spec3": 1200,
+   "spec4": 1200,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "잡음이 섞임 (건반 66)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "순음 (건반 69)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "30센트 높음 (건반 71)",
+   "truth": 30,
+   "spec3": 30,
+   "spec4": 30,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "정말로 한 옥타브 낮은 녹음(높은 음) (건반 74)",
+   "truth": -1200,
+   "spec3": -1200,
+   "spec4": -1200,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "다른 줄의 공명이 섞인 순음 (건반 79)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "홀수 배음이 셈, 높은 음 (건반 82)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "저역 울림이 섞인 순음 (건반 84)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "보통, 높은 음 (건반 88)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "잡음이 큰 높은 음 (건반 93)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "음높이",
+   "case": "보통, 아주 높은 음 (건반 100)",
+   "truth": 0,
+   "spec3": 0,
+   "spec4": 0,
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "끝까지 잦아든 음",
+   "truth": false,
+   "spec3": null,
+   "spec4": false,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "울리다 끊긴 음(-20 dB)",
+   "truth": true,
+   "spec3": null,
+   "spec4": true,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "울리다 끊기고 끝 5 ms를 지운 음",
+   "truth": true,
+   "spec3": null,
+   "spec4": true,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "지속음이 자연스럽게 끝남",
+   "truth": false,
+   "spec3": null,
+   "spec4": false,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "지속음이 도중에 끊김",
+   "truth": true,
+   "spec3": null,
+   "spec4": true,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "지속음이 끊기고 끝 5 ms를 지움",
+   "truth": true,
+   "spec3": null,
+   "spec4": true,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "짧은 음이 자연스럽게 끝남",
+   "truth": false,
+   "spec3": null,
+   "spec4": false,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "짧은 음이 도중에 끊김",
+   "truth": true,
+   "spec3": null,
+   "spec4": true,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "끊긴 녹음",
+   "case": "루프가 있는 샘플(끝이 큼)",
+   "truth": false,
+   "spec3": null,
+   "spec4": false,
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "감쇠",
+   "case": "녹음 안에서 40 dB 줄어듦",
+   "truth": "5.7초에 -40 dB",
+   "spec3": "5.7초에 -40 dB",
+   "spec4": "5.7초에 -40 dB",
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "감쇠",
+   "case": "녹음 안에서 40 dB 줄어듦: 감쇠 속도",
+   "truth": "7 dB/s",
+   "spec3": null,
+   "spec4": "7 dB/s",
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "감쇠",
+   "case": "3초에 녹음이 끝남(그때 -21 dB)",
+   "truth": "감쇠 시간 아님(녹음 끝)",
+   "spec3": "3.0초에 -40 dB",
+   "spec4": "감쇠 시간 아님(녹음 끝)",
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "감쇠",
+   "case": "3초에 녹음이 끝남(그때 -21 dB): 감쇠 속도",
+   "truth": "7 dB/s",
+   "spec3": null,
+   "spec4": "7 dB/s",
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "정상 녹음 하나",
+   "truth": "WARN same_waveform",
+   "spec3": "WARN same_waveform",
+   "spec4": "WARN same_waveform",
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "아주 작은 녹음(-70 dBFS)",
+   "truth": "FAIL too_quiet",
+   "spec3": "FAIL not_sounding",
+   "spec4": "FAIL too_quiet",
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "빈 녹음",
+   "truth": "FAIL missing",
+   "spec3": "도구가 멈춤: TypeError",
+   "spec4": "FAIL missing",
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "순환 변주의 빈 순번",
+   "truth": "FAIL missing",
+   "spec3": "FAIL not_sounding",
+   "spec4": "FAIL missing",
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "무작위 변주 둘 다 정상",
+   "truth": "PASS None",
+   "spec3": "PASS None",
+   "spec4": "PASS None",
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "무작위 변주 하나가 비어 있음",
+   "truth": "FAIL missing",
+   "spec3": "도구가 멈춤: TypeError",
+   "spec4": "FAIL missing",
+   "spec3_ok": false,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "무작위 변주 둘의 크기가 다름(12 dB)",
+   "truth": "WARN uneven",
+   "spec3": "WARN uneven",
+   "spec4": "WARN uneven",
+   "spec3_ok": true,
+   "spec4_ok": true
+  },
+  {
+   "group": "무음·작은 음·긴 여운의 변주",
+   "case": "변주라고 적혔지만 파형이 같음",
+   "truth": "WARN same_waveform",
+   "spec3": "WARN same_waveform",
+   "spec4": "WARN same_waveform",
+   "spec3_ok": true,
+   "spec4_ok": true
+  }
+ ]
+}
