@@ -1,0 +1,10 @@
+{
+ "file": "claims.json",
+ "sha256": "4f17a8dfa2a82bd0ce61753d261ad3667ced77344a1affb59a191d3964d94ffd",
+ "counts": {
+  "error": 0,
+  "warning": 0,
+  "unverifiable": 0
+ },
+ "findings": []
+}

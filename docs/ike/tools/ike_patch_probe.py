@@ -358,7 +358,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
             regs = [r for r in st["_regions"] if r["_ks"] == a["keyswitch"] and r["_lo"] <= key <= r["_hi"] and r["_vel"][0] <= 100 <= r["_vel"][1]]
             exp = [st["_dur"][r["_wav"]]["seconds"] / 2 ** ((key - r["_center"]) / 12) for r in regs]
             near = min(exp, key=lambda e: abs(e - last))
-            rows[str(key)] = {"max_sustain_s": round(float(last), 2), "last_nonzero_s": round(float(nz), 2), "expected_sample_end_s": round(near, 2), "ok": abs(last - near) <= 0.1 * near}
+            rows[str(key)] = {"max_sustain_s": round(float(last), 2), "last_nonzero_s": round(float(nz), 2), "expected_sample_end_s": round(near, 2), "sample_ends_s": sorted(round(e, 2) for e in exp), "ok": abs(last - near) <= 0.1 * near}
         p07[name(a)] = {"result": "PASS" if all(r["ok"] for r in rows.values()) else "FAIL", "keys": rows}
     out["PE-07"] = {"result": worst_of([v["result"] for v in p07.values()]), "looped": looped, "by_keyswitch": p07}
 
@@ -435,9 +435,9 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
                     m = 8 if a["random_ranges"] else 1
                     A = [rig.note(a["keyswitch"], key, v, 1.0)[0] for _ in range(m)]
                     B = [lq.note(a["keyswitch"], key, v, 1.0)[0] for _ in range(m)]
-                    dl.append(abs(np.mean([rms(x) for x in A]) - np.mean([rms(x) for x in B])))
+                    dl.append(np.mean([rms(x) for x in B]) - np.mean([rms(x) for x in A]))
                     dt.append(abs(np.mean([t_at(x, .1) for x in A]) - np.mean([t_at(x, .1) for x in B])))
-            rows[name(a)] = {"max_rms_diff_db": round(float(max(dl)), 2), "max_t10_diff_ms": round(float(max(dt)), 2)}
+            rows[name(a)] = {"max_rms_diff_db": round(float(max(map(abs, dl))), 2), "liquidsfz_minus_sfizz_db": [round(float(min(dl)), 2), round(float(max(dl)), 2)], "max_t10_diff_ms": round(float(max(dt)), 2)}
         warn = mism or any(r["max_rms_diff_db"] > 1 or r["max_t10_diff_ms"] > 3 for r in rows.values())
         out["PE-12"] = {"result": "FAIL" if mism else "WARN" if warn else "PASS", "sounding_mismatch": mism, "by_keyswitch": rows}
     except Exception as ex:  # 이 빌드에 liquidsfz가 없으면 비교할 수 없다

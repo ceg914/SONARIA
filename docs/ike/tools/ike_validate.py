@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import re
@@ -35,6 +36,12 @@ def tier_for(layer: str, field: str) -> str:
 
 def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s.replace("\u00a0", " ")).strip()
+
+
+@functools.lru_cache(maxsize=256)
+def _read_text(path: str, mtime_ns: int) -> tuple[str, str]:
+    t = norm(Path(path).read_text(encoding="utf-8", errors="replace"))
+    return t, hashlib.sha256(t.encode()).hexdigest()
 
 
 def note_midi(letter, acc, octave) -> int:
@@ -133,8 +140,8 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
             continue
         p = Path(text_dir) / f"{s['cache_stem']}.txt" if text_dir else None
         if p and p.is_file():
-            texts[sid] = norm(p.read_text(encoding="utf-8", errors="replace"))
-            if s.get("text_sha256") and hashlib.sha256(texts[sid].encode()).hexdigest() != s["text_sha256"]:
+            texts[sid], digest = _read_text(str(p), p.stat().st_mtime_ns)
+            if s.get("text_sha256") and digest != s["text_sha256"]:
                 add("Q03", sid, "본문이 기록할 때와 다르다. 인용문 대조 결과로 판단할 것")
 
     for c in claims:

@@ -331,6 +331,84 @@ def test_pitch_estimator_on_known_tones():
     assert probe.estimate_f0(np.zeros((1000, 2))) is None
 
 
+# ---------------------------------------------------------------- 실제 플루트 데이터
+REAL = IKE / "flute" / "claims.json"
+CACHE = IKE.parents[1] / "build" / "ike_cache" / "txt"
+
+
+def test_real_data_passes():
+    d = json.loads(REAL.read_text(encoding="utf-8"))
+    r = json.loads((IKE / "flute" / "flute_release.json").read_text(encoding="utf-8"))
+    p0 = json.loads((IKE / "flute" / "research.json").read_text(encoding="utf-8"))
+    f = V.validate(d, text_dir=CACHE if CACHE.is_dir() else None, baseline=p0, release=r)
+    assert codes(f) <= (set() if CACHE.is_dir() else {"Q02"}), f
+
+
+def _damage():
+    """주장마다 한 군데씩 망가뜨리는 방법. 조건에 맞지 않으면 None."""
+    rel = lambda c: c["verdict"] in ("approved", "conditional")  # noqa: E731
+    lit = lambda c: c["layer"] in V.LITERATURE  # noqa: E731
+    other = lambda s: s[:-1] + ("다" if not s.endswith("다") else "요")  # noqa: E731
+
+    def yes_to(c, v):
+        es = [e for e in c["evidence"] if e["supports"] == "yes"]
+        if not es or not rel(c):
+            return None
+        for e in es:
+            e["supports"] = v
+        return True
+    return {
+        "근거를 전부 partial로": lambda c, d: yes_to(c, "partial"),
+        "보류를 승인으로": lambda c, d: (c.update(verdict="approved", approved_value="x"), True)[1] if c["verdict"] == "held" else None,
+        "승인을 보류로(이력 없이)": lambda c, d: (c.update(verdict="held", approved_value=None, hold_reason="needs_render"), True)[1] if rel(c) else None,
+        "이력 하나 삭제": lambda c, d: (c["history"].pop(0), True)[1],
+        "이력 사유 수정": lambda c, d: (c["history"][0].update(reason="고침"), True)[1],
+        "문장 수정": lambda c, d: (c.update(statement=other(c["statement"])), True)[1],
+        "범위 비움": lambda c, d: (c.update(scope=""), True)[1],
+        "값 삭제": lambda c, d: (c.update(approved_value=None), True)[1] if rel(c) else None,
+        "조건 삭제": lambda c, d: (c.update(conditions=[]), True)[1] if c["verdict"] == "conditional" else None,
+        "보류 사유 삭제": lambda c, d: (c.pop("hold_reason"), True)[1] if c["verdict"] == "held" else None,
+        "등급 낮춤": lambda c, d: (c.update(tier="T3"), True)[1] if c["tier"] in ("T1", "T2") else None,
+        "미검토로 되돌림": lambda c, d: (c["review"].update(wording_rev=0), True)[1] if rel(c) else None,
+        "없는 출처": lambda c, d: (c["evidence"][0].update(source_id="SRC-X"), True)[1] if c["evidence"] else None,
+        "스크립트 경로 삭제": lambda c, d: (c["evidence"][0].pop("script"), True)[1] if not lit(c) else None,
+        "주장 삭제": lambda c, d: (d["claims"].remove(c), True)[1],
+        "ID 중복": lambda c, d: (d["claims"].append(copy.deepcopy(c)), True)[1],
+        "값의 MIDI 번호": lambda c, d: (c["approved_value"].update(midi=c["approved_value"]["midi"] + 1), True)[1] if isinstance(c["approved_value"], dict) and "midi" in c["approved_value"] else None,
+        "문헌 추론으로 바꿈": lambda c, d: (c.update(basis="inference"), True)[1] if rel(c) and lit(c) else None,
+        "인용문 한 단어 바꿈": lambda c, d: (c["evidence"][0].update(excerpt=c["evidence"][0]["excerpt"].replace(" ", " not ", 1)), True)[1] if CACHE.is_dir() and lit(c) and c["evidence"] else None,
+    }
+
+
+@pytest.mark.parametrize("how", list(_damage()))
+def test_damaging_any_real_claim_is_caught(how):
+    base = json.loads(REAL.read_text(encoding="utf-8"))
+    r = ike_release.build(base, {})
+    text = CACHE if CACHE.is_dir() else None
+    clean = codes(V.validate(base, text_dir=text, baseline=base, release=r, schema=False))
+    fn, tried, missed = _damage()[how], 0, []
+    for i, c in enumerate(base["claims"]):
+        d = copy.deepcopy(base)
+        if fn(d["claims"][i], d) is None:
+            continue
+        tried += 1
+        if codes(V.validate(d, text_dir=text, baseline=base, release=r, schema=False)) <= clean:
+            missed.append(c["id"])
+    assert missed == []
+    assert tried or not CACHE.is_dir()
+
+
+@pytest.mark.parametrize("field,value,code", [("usable", True, {"X01", "X02", "X03"}), ("patch", "present", {"X02"}), ("instrument", "yes", {"X01"}), ("engine", "verified", {"X03"})])
+def test_false_capability_in_real_matrix_is_caught(field, value, code):
+    base = json.loads(REAL.read_text(encoding="utf-8"))
+    for i, row in enumerate(base["capability_matrix"]):
+        if row[field] == value:
+            continue
+        d = copy.deepcopy(base)
+        d["capability_matrix"][i][field] = value
+        assert codes(V.validate(d, schema=False)) & code, row["technique"]
+
+
 def test_frozen_p0_artifacts_unchanged():
     """P0 산출물은 다시 쓰지 않는다."""
     want = {"flute/research.json": "b5e757e4", "flute/review.json": "1105b906", "flute/flute_approved.json": "4880fb97", "IKE_P0_REPORT.md": "31b203dd",

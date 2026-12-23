@@ -5,7 +5,7 @@
  "patch": "Flute-KS.sfz",
  "patch_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
  "script": "docs/ike/tools/ike_patch_probe.py",
- "script_sha256": "5ef73122b246bbf63c52bf6b90c2af2bafcacb29f9df3a68b356fe59f6c3f274",
+ "script_sha256": "41587f058dd904faf2d916aa8aebf6fa308ebcf035729ddfa797f8a5ed71ff72",
  "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
  "file_checks": {
   "PF-01": {
@@ -762,18 +762,27 @@
        "max_sustain_s": 11.76,
        "last_nonzero_s": 11.94,
        "expected_sample_end_s": 11.94,
+       "sample_ends_s": [
+        11.94
+       ],
        "ok": true
       },
       "78": {
        "max_sustain_s": 8.04,
        "last_nonzero_s": 8.24,
        "expected_sample_end_s": 8.24,
+       "sample_ends_s": [
+        8.24
+       ],
        "ok": true
       },
       "93": {
        "max_sustain_s": 7.26,
        "last_nonzero_s": 7.94,
        "expected_sample_end_s": 7.94,
+       "sample_ends_s": [
+        7.94
+       ],
        "ok": true
       }
      }
@@ -785,18 +794,27 @@
        "max_sustain_s": 11.61,
        "last_nonzero_s": 11.88,
        "expected_sample_end_s": 11.88,
+       "sample_ends_s": [
+        11.88
+       ],
        "ok": true
       },
       "78": {
        "max_sustain_s": 5.8,
        "last_nonzero_s": 6.16,
        "expected_sample_end_s": 6.16,
+       "sample_ends_s": [
+        6.16
+       ],
        "ok": true
       },
       "93": {
        "max_sustain_s": 4.92,
        "last_nonzero_s": 5.51,
        "expected_sample_end_s": 5.51,
+       "sample_ends_s": [
+        5.51
+       ],
        "ok": false
       }
      }
@@ -808,18 +826,27 @@
        "max_sustain_s": 11.13,
        "last_nonzero_s": 11.46,
        "expected_sample_end_s": 11.46,
+       "sample_ends_s": [
+        11.46
+       ],
        "ok": true
       },
       "78": {
        "max_sustain_s": 9.24,
        "last_nonzero_s": 9.69,
        "expected_sample_end_s": 9.69,
+       "sample_ends_s": [
+        9.69
+       ],
        "ok": true
       },
       "93": {
        "max_sustain_s": 9.74,
        "last_nonzero_s": 10.45,
        "expected_sample_end_s": 10.45,
+       "sample_ends_s": [
+        10.45
+       ],
        "ok": true
       }
      }
@@ -831,18 +858,30 @@
        "max_sustain_s": 0.47,
        "last_nonzero_s": 0.95,
        "expected_sample_end_s": 0.81,
+       "sample_ends_s": [
+        0.81,
+        0.95
+       ],
        "ok": false
       },
       "81": {
        "max_sustain_s": 0.39,
        "last_nonzero_s": 0.74,
        "expected_sample_end_s": 0.74,
+       "sample_ends_s": [
+        0.74,
+        0.74
+       ],
        "ok": false
       },
       "93": {
        "max_sustain_s": 0.34,
        "last_nonzero_s": 0.81,
        "expected_sample_end_s": 0.81,
+       "sample_ends_s": [
+        0.81,
+        1.02
+       ],
        "ok": false
       }
      }
@@ -1169,30 +1208,34 @@
      "different": 0,
      "variants": 1,
      "first_difference_ms_after_note": [],
-     "level_change_db": []
+     "level_change_db": [],
+     "held_note_level_change_db": []
     },
     "loaded": {
      "renders": 16,
-     "different": 15,
-     "variants": 11,
+     "different": 13,
+     "variants": 10,
      "first_difference_ms_after_note": [
       196.8,
       208.5
      ],
      "level_change_db": [
       -5.3,
-      -5.3,
-      -5.1,
       -4.0,
+      -3.9,
       -3.8,
+      -1.7,
       -1.1,
-      -1.1,
-      -1.0,
-      -1.0,
-      -0.5
+      -0.5,
+      -0.5,
+      -0.1
+     ],
+     "held_note_level_change_db": [
+      -211.6,
+      -0.0
      ]
     },
-    "different_renders": 15
+    "different_renders": 13
    }
   },
   "PE-11": {
@@ -1206,18 +1249,34 @@
    "by_keyswitch": {
     "36": {
      "max_rms_diff_db": 4.39,
+     "liquidsfz_minus_sfizz_db": [
+      4.32,
+      4.39
+     ],
      "max_t10_diff_ms": 0.02
     },
     "37": {
      "max_rms_diff_db": 4.34,
+     "liquidsfz_minus_sfizz_db": [
+      4.31,
+      4.34
+     ],
      "max_t10_diff_ms": 0.02
     },
     "38": {
      "max_rms_diff_db": 4.32,
+     "liquidsfz_minus_sfizz_db": [
+      4.29,
+      4.32
+     ],
      "max_t10_diff_ms": 0.02
     },
     "39": {
-     "max_rms_diff_db": 5.55,
+     "max_rms_diff_db": 5.14,
+     "liquidsfz_minus_sfizz_db": [
+      4.35,
+      5.14
+     ],
      "max_t10_diff_ms": 6.92
     }
    }

@@ -47,14 +47,19 @@ def _renders(sfz, build, kind, ks, keys, n):
     # 소리를 가장 많이 담은 결과를 기준으로 삼는다(부하가 심하면 잘린 쪽이 다수일 수 있다)
     ref = max((g[0] for g in groups.values()), key=lambda x: float((x ** 2).sum()))
     rms = lambda x: float(20 * np.log10(max(np.sqrt((x ** 2).mean()), 1e-12)))  # noqa: E731
-    starts, loss = [], []
+    starts, loss, tail = [], [], []
     for g in groups.values():
         d = np.nonzero(np.abs(g[0] - ref).max(axis=1))[0]
         if len(d):
             starts.append(round((int(d[0]) % gap) / 48.0, 1))
             loss.append(round(rms(g[0]) - rms(ref), 1))
+        for i in range(len(keys)):  # 음마다 0.3~0.45초 구간(아직 누르고 있는 때)이 기준보다 얼마나 작은가
+            a, b = (x[i * gap + 14400: i * gap + 21600] for x in (g[0], ref))
+            if not np.array_equal(a, b):
+                tail.append(round(rms(a) - rms(b), 1))
     return {"renders": n, "different": n - len(groups[ref.tobytes()]), "variants": len(groups),
-            "first_difference_ms_after_note": sorted(set(starts)), "level_change_db": sorted(loss)}
+            "first_difference_ms_after_note": sorted(set(starts)), "level_change_db": sorted(loss),
+            "held_note_level_change_db": [min(tail), max(tail)] if tail else []}
 
 
 def _exports(sfz, build, n):
@@ -115,7 +120,14 @@ if __name__ == "__main__":
     ap.add_argument("--keys", default="62,71,78,88,93")
     ap.add_argument("--build", type=Path, default=BUILD)
     ap.add_argument("--product", action="store_true")
+    ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     r = run_product(a.patch, a.build) if a.product else run(a.patch, a.build, a.engine, a.keyswitch, tuple(int(k) for k in a.keys.split(",")))
     print(json.dumps(r, ensure_ascii=False, indent=1))
+    if a.out:  # 여러 번 돌린 결과를 한 파일에 모은다
+        import hashlib
+        k = f"{a.patch.stem}/{'product' if a.product else a.engine}"
+        d = json.loads(a.out.read_text(encoding="utf-8")) if a.out.is_file() else {"schema": "ike.dropout_results.v1", "script": "docs/ike/tools/ike_render_dropout.py", "runs": {}}
+        d["runs"][k] = {**r, "patch_sha256": hashlib.sha256(a.patch.read_bytes()).hexdigest()}
+        a.out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     sys.exit(1 if r["different_renders"] else 0)
