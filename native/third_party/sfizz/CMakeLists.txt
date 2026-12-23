@@ -21,6 +21,8 @@ set(ENABLE_LTO OFF CACHE BOOL "" FORCE)
 set(SFIZZ_USE_SYSTEM_CXXOPTS ON CACHE BOOL "" FORCE)
 set(CXXOPTS_INCLUDE_DIR "${SONARIA_SFIZZ_SOURCE_DIR}/external/cxxopts" CACHE PATH "" FORCE)
 add_subdirectory(${SONARIA_SFIZZ_SOURCE_DIR} ${CMAKE_BINARY_DIR}/sfizz EXCLUDE_FROM_ALL)
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../../cmake/SonariaSfizzPatch.cmake)
+sonaria_patch_sfizz_filepool()
 
 # SONARIA 쪽 sfizz 백엔드도 C++17로 빌드한다. 엔진과는 backend.hpp(C++17 호환)로만 연결된다.
 add_library(sonaria_backend_sfizz STATIC ${SONARIA_ENGINE_DIR}/backend_sfizz.cpp)

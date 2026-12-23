@@ -12,7 +12,7 @@
 | CMake | 3.28.3 (Ubuntu) | — | BSD-3 | 빌드 | 프로젝트 최소 3.21 |
 | GCC | 13.3.0 (Ubuntu) | — | GPL(컴파일러) | Linux 빌드 | MSVC 미검증 |
 | FluidSynth | 2.3.4 (apt `libfluidsynth-dev`) | 2.6.3(GitHub Releases "Latest", 11월 22일 표기, 연도 미표시) | LGPL-2.1+ (데비안 copyright) | SF2/SF3 합성. 동작 확인 | 64샘플 이벤트 양자화(AD-02). 2.6.x에서 바뀌었는지 미확인 |
-| sfizz | 1.2.3 (GitHub 태그, 커밋 4e70dc0) | 1.2.3이 마지막 태그. 원본 저장소 2026-06-21 보관(archived) | BSD-2-Clause | SFZ 합성. 동작 확인 | C++17 필요. 서브모듈 abseil-cpp(Apache-2.0), dr_libs, simde 등 포함 |
+| sfizz | 1.2.3 (GitHub 태그, 커밋 4e70dc0) | 1.2.3이 마지막 태그. 원본 저장소 2026-06-21 보관(archived) | BSD-2-Clause | SFZ 합성. 동작 확인 | C++17 필요. 서브모듈 abseil-cpp(Apache-2.0), dr_libs, simde 등 포함. 2026-12-23부터 `FilePool.cpp`의 함수 하나를 고친 사본으로 빌드한다(AD-41). 원본 소스는 고치지 않음 |
 | liquidsfz | 0.4.2 (커밋 4cc901d, 2026-10-27) | 0.4.2 (README) | MPL-2.0 | SFZ 합성. 동작 확인 | libsndfile 필요. Windows 빌드 "실험적" |
 | pysfizz | 0.1.3 (PyPI, 설치만) | 0.1.3 | BSD-2-Clause | 참고용. 제품 경로 아님 | sdist에 sfizz 포크(michaelknoch) 포함 |
 | PortAudio | V19.6.0-devel (apt `portaudio19-dev`) | 미확인(검색 결과 없음) | MIT 계열(PortAudio 라이선스) | 장치 출력. 가상 장치로 API 경로 확인 | WASAPI 미검증 |

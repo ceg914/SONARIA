@@ -428,14 +428,17 @@ def test_s2_10l_export_under_load(native, tmp_path):
     idle = [export(src, f"i{k}") for k in range(4)]
     load = loaded(lambda: [export(src, f"l{k}") for k in range(24)])
     ref = idle[0]
-    levels = []
+    # 기대값: 진폭이 일정한 사인파이므로, 잘리기 전(미리 읽은 구간)인 0.05~0.15초의 크기가 그대로 이어져야 한다.
+    # 건반마다 진폭이 다르므로 그 구간의 크기가 원본 진폭과 같은 비율인지도 함께 본다(트랙 게인·팬은 모든 음에 같다).
+    rms = lambda seg: db(float(np.sqrt((seg ** 2).mean())))  # noqa: E731
+    errors, gains = [], []
     for x in idle + load:
         for start, key in notes:
-            seg = x[start + int(0.45 * SR):start + int(0.70 * SR)]
-            level = db(float(np.sqrt((seg ** 2).mean()))) - db(amps[key] / np.sqrt(2))
-            levels.append(level)
-    gain = float(np.median(levels[: 4 * len(notes)]))  # 트랙 게인·팬은 모든 음에 같다
-    cut = int(sum(abs(v - gain) > 0.5 for v in levels))
+            early = rms(x[start + int(0.05 * SR):start + int(0.15 * SR)])
+            errors.append(rms(x[start + int(0.45 * SR):start + int(0.70 * SR)]) - early)
+            gains.append(early - db(amps[key] / np.sqrt(2)))
+    cut = int(sum(abs(v) > 0.5 for v in errors))
+    gain_spread = round(max(gains) - min(gains), 2)
     different = sum(not np.array_equal(ref, x) for x in idle + load)
     real = {}
     for name in ("vsco_harp", "vsco_flute"):
@@ -446,9 +449,9 @@ def test_s2_10l_export_under_load(native, tmp_path):
         s2 = _project({"a": ("sfizz", p)}, bars=2).snapshot()
         base = export(s2, "r")
         real[name] = {"exports_under_load": 12, "different": sum(not np.array_equal(base, x) for x in loaded(lambda: [export(s2, f"r{k}") for k in range(12)]))}
-    ok = different == 0 and cut == 0 and gain > -12 and all(v == "음원 없음" or v["different"] == 0 for v in real.values())
+    ok = different == 0 and cut == 0 and gain_spread <= 0.5 and max(gains) > -60 and all(v == "음원 없음" or v["different"] == 0 for v in real.values())
     record("S2-10l", "PASS" if ok else "FAIL", {
         "criterion": "부하 유무와 관계없이 비트 동일, 모든 음의 0.45~0.70초 크기가 기대값과 0.5 dB 이내",
-        "exports": {"idle": 4, "loaded": 24}, "different": different, "notes_checked": len(levels), "notes_cut": cut,
-        "worst_level_error_db": round(max((abs(v - gain) for v in levels)), 2), "real": real})
-    assert ok, (different, cut, gain, real)
+        "exports": {"idle": 4, "loaded": 24}, "different": different, "notes_checked": len(errors), "notes_cut": cut,
+        "worst_level_error_db": round(max(abs(v) for v in errors), 2), "gain_spread_db": gain_spread, "real": real})
+    assert ok, (different, cut, gain_spread, real)

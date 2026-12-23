@@ -1,0 +1,91 @@
+{
+ "schema": "ike.dropout_results.v1",
+ "script": "docs/ike/tools/ike_render_dropout.py",
+ "runs": {
+  "Flute-KS/sfizz": {
+   "engine": "sfizz",
+   "keys": [
+    62,
+    71,
+    78,
+    88,
+    93
+   ],
+   "busy_processes": 8,
+   "idle": {
+    "renders": 16,
+    "different": 0,
+    "variants": 1,
+    "first_difference_ms_after_note": [],
+    "level_change_db": [],
+    "held_note_level_change_db": []
+   },
+   "loaded": {
+    "renders": 16,
+    "different": 0,
+    "variants": 1,
+    "first_difference_ms_after_note": [],
+    "level_change_db": [],
+    "held_note_level_change_db": []
+   },
+   "different_renders": 0,
+   "patch_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d"
+  },
+  "Flute-KS/product": {
+   "function": "sonaria.audio.render.render_project",
+   "busy_processes": 8,
+   "idle": {
+    "exports": 12,
+    "status": [
+     "done"
+    ],
+    "different": 0,
+    "variants": 1,
+    "rms_db": [
+     -54.09
+    ]
+   },
+   "loaded": {
+    "exports": 12,
+    "status": [
+     "done"
+    ],
+    "different": 0,
+    "variants": 1,
+    "rms_db": [
+     -54.09
+    ]
+   },
+   "different_renders": 0,
+   "patch_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d"
+  },
+  "Harp/product": {
+   "function": "sonaria.audio.render.render_project",
+   "busy_processes": 8,
+   "idle": {
+    "exports": 12,
+    "status": [
+     "done"
+    ],
+    "different": 0,
+    "variants": 1,
+    "rms_db": [
+     -51.71
+    ]
+   },
+   "loaded": {
+    "exports": 12,
+    "status": [
+     "done"
+    ],
+    "different": 0,
+    "variants": 1,
+    "rms_db": [
+     -51.71
+    ]
+   },
+   "different_renders": 0,
+   "patch_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9"
+  }
+ }
+}

@@ -5,8 +5,8 @@
  "criteria_version": "v2",
  "generated_from": {
   "file": "claims.json",
-  "sha256": "ddab638b2de5e784f72bdb2555629223c3f312694f65ec748923c4d75ecee3c1",
-  "revision": 2
+  "sha256": "cab75f53d45909112f198ee0d21d8f3898e5f9766d32e23802e29b46643064d7",
+  "revision": 3
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
  "layers": {
@@ -922,12 +922,12 @@
      },
      "note": "부하가 없으면 모두 같았다. 어긋난 횟수는 측정 조건에 따라 달라질 수 있다"
     },
-    "scope": "sfizz 1.2.3 백엔드. 음이 사라지는 것은 플루트 패치(C2, velocity 100, 건반 5개)에서 직접 잼. 하프 패치는 내보낸 파일이 달라지는 것만 확인. 이 컨테이너(CPU 4개)에서만 확인",
+    "scope": "고치기 전의 sfizz 1.2.3 백엔드(2026-12-23 AD-41 이전). 음이 사라지는 것은 플루트 패치(C2, velocity 100, 건반 5개)에서 직접 잼. 하프 패치는 내보낸 파일이 달라지는 것만 확인. 이 컨테이너(CPU 4개)에서만 확인",
     "conditions": [],
     "capability": "partial",
     "engine": {
      "name": "sfizz",
-     "version": "1.2.3",
+     "version": "1.2.3(AD-41 수정 전)",
      "conditions": "오프라인 렌더, 48 kHz, 엔진을 만든 직후 바로 시작"
     }
    },
@@ -1033,6 +1033,32 @@
      "name": "sfizz",
      "version": "1.2.3",
      "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+    }
+   },
+   {
+    "claim_id": "FLT-E-013",
+    "field": "engine.offline_dropout",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "고친 엔진에서는 CPU 부하가 있어도 오프라인 렌더와 제품의 내보내기 결과가 부하 없을 때와 같다.",
+    "value": {
+     "result": "PASS",
+     "sfizz_16_renders": {
+      "idle_different": 0,
+      "loaded_different": 0
+     },
+     "render_project_12_exports": {
+      "flute_loaded_different": 0,
+      "harp_loaded_different": 0
+     }
+    },
+    "scope": "AD-41 수정을 넣은 sfizz 1.2.3 백엔드. 플루트와 하프 패치, 이 컨테이너(CPU 4개)에서 확인",
+    "conditions": [],
+    "capability": "present",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41",
+     "conditions": "오프라인 렌더, 48 kHz, 엔진을 만든 직후 바로 시작"
     }
    }
   ]
