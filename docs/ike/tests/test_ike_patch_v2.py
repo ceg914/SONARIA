@@ -73,7 +73,7 @@ def test_v1_rejects_a_correct_sound_and_v2_does_not(lab):
     assert files["PF-10"]["result"] == "PASS"
     sus, sta = new["PE-08"]["by_keyswitch"]["24"], new["PE-08"]["by_keyswitch"]["25"]
     assert (sus["class"], sta["class"]) == ("sustain", "short") and sta["result"] == "PASS"
-    # 알려진 한계(명세 7장): 변주가 하나뿐인데 앞 음의 여운이 겹쳐 파형이 둘로 세어지고 "전부 같음" 경고가 안 나온다. PF-05를 함께 본다
+    # 알려진 한계(명세 7장): 변주가 하나뿐인데 앞 음의 긴 여운이 겹쳐 파형이 둘로 세어지고 "전부 같음" 경고가 안 나온다. PF-05를 함께 본다
     assert sus["result"] == "PASS" and sus["notes"]["60@500ms"]["distinct_waveforms"] == 2
     assert new["PE-11"]["waited_s"] == 7.0
 
