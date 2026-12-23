@@ -18,8 +18,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 SR = 48000
+# 순환 변주(seq_*)는 빠진 순번이 있는지 가르지 못해 넣지 않는다.
 # 기대값 계산에 넣었거나 이 시험들의 소리에 영향이 없는 opcode. 이 밖의 것이 있으면 어긋나도 엔진 탓이라고 하지 않는다
-MODELLED = {"sample", "key", "lokey", "hikey", "lovel", "hivel", "lorand", "hirand", "seq_position", "seq_length", "pitch_keycenter", "pitch_keytrack", "transpose", "tune", "volume",
+MODELLED = {"sample", "key", "lokey", "hikey", "lovel", "hivel", "lorand", "hirand", "pitch_keycenter", "pitch_keytrack", "transpose", "tune", "volume",
             "amp_veltrack", "ampeg_attack", "ampeg_release", "ampeg_dynamic", "default_path", "group_label", "region_label", "hint_ram_based",
             "sw_lokey", "sw_hikey", "sw_last", "sw_default", "sw_label"}
 LEVEL_DB, ONSET_MS, END_S, END_REL = 1.0, 3.0, 0.05, 0.01  # 시험 계획 4장. 결과를 보기 전에 정했다
@@ -113,6 +114,8 @@ def fixed_gain(native) -> dict:
 def one_of(cands, x, f, tol):
     """렌더 값이 고를 수 있는 변주 가운데 하나와 맞는가. (가장 작은 차, 맞음)"""
     v = f(x)
+    if v is None:  # 소리가 아예 안 났다: 기대값과 다르다
+        return 999.0, False
     ds = [v - f(c) for c in cands]
     ds = [d for d in ds if np.isfinite(d)]
     best = min(ds, key=abs)

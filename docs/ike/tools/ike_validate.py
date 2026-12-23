@@ -38,7 +38,7 @@ MIDDLE_C_RE = re.compile(r"C(\d)\s*=\s*(?:middle C|가운데 도)|(?:middle C|�
 WIDE_RE = re.compile(r"가장|제일|보다|모든|모두|항상|언제나|반드시|유일|전부|뿐|(?<![지다])(?<=[가-힣)])만(?=[ .,]|$)")
 # 엔진 주장 필드 → 렌더 시험
 ENGINE_TEST = {"sounding_keys": "PE-01", "pitch": "PE-02", "keyswitch": "PE-03", "velocity": "PE-04", "onset_latency": "PE-05", "max_sustain": "PE-07",
-               "repetition": "PE-08", "level_uniformity": "PE-09", "engine_difference": "PE-12"}
+               "repetition": "PE-08", "level_uniformity": "PE-09", "engine_difference": "PE-12", "polyphony": "PE-13", "envelope": "PE-06", "render_quality": "PE-10", "cleanup": "PE-11"}
 
 
 def tier_for(layer: str, field: str) -> str:
@@ -121,6 +121,15 @@ def measured_mismatch(c, m) -> list[str]:
             want_cap(("present",) if loops else ("absent",), "PF-06")
         elif name == "articulations":
             want("키스위치 이름", sorted(val.values()), sorted(a["label"] for a in arts))
+        elif name == "velocity_layers":
+            want("속도층", val.get("layers"), [{"keys": x["key_spans"], "layers": x["layers"]} for a in arts for x in a["velocity_layers"]])
+        elif name == "variation":
+            varied = any(a["random_ranges"] or a["round_robin"] for a in arts)
+            want("변주", val.get("variation"), varied)
+            want_cap(("present",) if varied else ("absent",), "PF-05")
+        elif name == "sample_map":
+            want("녹음한 음", val.get("sample_roots"), sorted({r for a in arts for r in a["sample_roots"]}))
+            want("최대 이동 폭", val.get("max_shift_semitones"), max(a["max_shift_semitones"] for a in arts))
         elif name in named or name == "sustain_velocity":
             if name in named:
                 want_cap(("present", "partial") if named[name] else ("absent", "unknown"), "PF-08")
@@ -146,12 +155,12 @@ def measured_mismatch(c, m) -> list[str]:
         want("시험 결과", val.get("result"), t["result"])
         want_cap({"PASS": ("present",), "FAIL": ("partial", "absent")}.get(t["result"], ("present", "partial")), ENGINE_TEST[name])
     elif "results" in val:  # 연주법 하나를 키스위치별 결과로 말하는 주장
-        by_name = {a["label"].split(" ")[0]: str(a["keyswitch"]) for a in m.get("articulations", [])}
+        by_name = {(a["label"] or "").split(" ")[0]: str(a["keyswitch"]) for a in m.get("articulations", [])}
         nested = all(isinstance(x, dict) for x in val["results"].values())
         cands = [by_name[k] for k in val["results"] if k in by_name] if nested else list(by_name.values())
         got = {ks: {pe: tests.get(pe, {}).get("by_keyswitch", {}).get(ks, {}).get("result") for pe in (val["results"][lab] if nested else val["results"])}
                for lab, ks in by_name.items() if ks in cands and (not nested or lab in val["results"])}
-        label = {str(a["keyswitch"]): a["label"].lower() for a in m.get("articulations", [])}
+        label = {str(a["keyswitch"]): (a["label"] or "").lower() for a in m.get("articulations", [])}
         if nested:
             for lab, res in val["results"].items():
                 want(f"{lab} 결과", res, got.get(by_name.get(lab)))

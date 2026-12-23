@@ -613,6 +613,8 @@ def test_frozen_artifacts_unchanged():
             # P0.5
             "IKE_P05_REPORT.md": "9b0fdace", "archive/flute_claims_rev3.json": "cab75f53", "archive/flute_release_rev3.json": "732db6c6", "archive/IKE_VALIDATION_PROTOCOL_v2.md": "e6ab502c",
             "archive/IKE_PATCH_VALIDATION_SPEC_v1.md": "5e4d0fdf", "archive/ike_patch_probe_v1.py": "1409061c", "flute/patch_results.json": "e35adb93", "flute/dropout_results.json": "c0cff70f",
-            "flute/p05_review.json": "96e27955", "flute/p05_engine_check.json": "5331d0b1"}
+            "flute/p05_review.json": "96e27955", "flute/p05_engine_check.json": "5331d0b1",
+            # P0.5.1
+            "archive/IKE_PATCH_VALIDATION_SPEC_v2.md": "78316b06", "archive/ike_patch_probe_v2.py": "569265a7"}
     assert {k: hashlib.sha256((IKE / k).read_bytes()).hexdigest()[:8] for k in want} == want
     json.loads((IKE / "flute/research.json").read_text(encoding="utf-8"))

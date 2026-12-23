@@ -1,4 +1,4 @@
-"""음원 기준 2판과 원인 구분의 시험. 정답을 아는 합성 음원만 쓴다.
+"""음원 기준 2판(보관본 archive/ike_patch_probe_v2.py)과 원인 구분의 시험. 정답을 아는 합성 음원만 쓴다. 3판은 test_ike_patch_v3.py.
 
   python -m pytest -q -p no:cacheprovider docs/ike/tests/test_ike_patch_v2.py
 빌드된 sonaria_native가 없으면 건너뛴다. 음원 라이브러리는 필요 없다.
@@ -18,12 +18,18 @@ sn = pytest.importorskip("sonaria_native")
 if "sfizz" not in sn.available_backends():
     pytest.skip("sfizz가 없는 빌드", allow_module_level=True)
 import ike_cause as cause  # noqa: E402
-import ike_patch_probe as v2  # noqa: E402
 import ike_render_dropout as drop  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("probe_v1", IKE / "archive" / "ike_patch_probe_v1.py")
-v1 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(v1)
+
+
+def archived(name):
+    spec = importlib.util.spec_from_file_location(name, IKE / "archive" / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+v1, v2 = archived("ike_patch_probe_v1"), archived("ike_patch_probe_v2")
 SR = 48000
 
 

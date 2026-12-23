@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """내보내기를 여러 조건에서 반복해 정답과 비교한다. 조건·횟수·판정: docs/ike/IKE_P051_TEST_PLAN.md 2장.
 
+조건 I·J는 P1에서 더했다(docs/ike/harp/HARP_P1_TEST_PLAN.md 4장).
 정답은 같은 프로젝트를 샘플을 전부 메모리에 올린 패치(sfizz의 hint_ram_based=1, 임시 폴더의 사본)로 렌더한 것이다.
 이 렌더는 샘플을 나눠 읽지 않으므로, 모두 똑같이 잘린 경우에도 어긋남이 드러난다. 음원 폴더에는 아무것도 쓰지 않는다.
 
@@ -75,6 +76,12 @@ def project(sfz: Path, notes_by_track: list[list[tuple[int, int, int]]]):
     return doc.snapshot()
 
 
+def playing_keys(sfz: Path) -> list[int]:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ike_patch_probe
+    return [k for lo, hi in ike_patch_probe.static_checks(sfz)["tests"]["PF-02"]["union"] for k in range(lo, hi + 1)]
+
+
 def melody(track=0, count=16):
     return [(KEYS[(i * (track + 3) + track) % len(KEYS)], i * 960 + 10 * track, 1500) for i in range(count)]
 
@@ -86,6 +93,16 @@ SONGS = {
     # 같은 음을 8초 뒤에 다시 친다. 조각마다 실제로 1초씩 쉬어, 5초 넘게 안 쓴 샘플을 비우는 처리(sfizz)가 돌게 한다
     "reuse": lambda: [[(k, i * 480, 900) for i, k in enumerate(KEYS)] + [(k, 15360 + i * 480, 1900) for i, k in enumerate(KEYS)]],
 }
+
+
+def full_range(keys: list[int]):
+    """패치의 모든 건반을 50 ms 간격으로 오르내리고, 저음 네 음을 길게 울리면서 4음 화음을 함께 친다."""
+    lo, mid = keys[:8:2], keys[len(keys) // 2:]
+    runs = [(k, i * 96, 1900) for i, k in enumerate(keys)] + [(k, len(keys) * 96 + 3840 + i * 96, 1900) for i, k in enumerate(keys[::-1])]
+    return [runs, [(k, 0, 15000) for k in lo] + [(mid[j * 3], 1920 * i, 1500) for i in range(8) for j in range(4)]]
+
+
+SONGS["full_range"] = full_range
 # 이름: (곡, 부하, 횟수, 동시 실행 수, 조각마다 쉬는 시간, stem)
 CASES = {
     "A 정상 부하": ("melody", False, 12, 1, 0.0, False),
@@ -96,6 +113,8 @@ CASES = {
     "F 동시에 3개씩, CPU 부하": ("melody", True, 18, 3, 0.0, False),
     "G 샘플 재사용(느린 렌더), 부하 없음": ("reuse", False, 4, 4, 1.0, False),
     "H 샘플 재사용(느린 렌더), CPU 부하": ("reuse", True, 4, 4, 1.0, False),
+    "I 전 음역 훑기+화음 2트랙+stem, CPU 부하": ("full_range", True, 24, 1, 0.0, True),
+    "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하": ("full_range", True, 18, 3, 0.0, False),
 }
 
 
@@ -127,7 +146,7 @@ def run(sfz: Path, build: Path, only=None) -> dict:
         for name, (song, load, n, par, pause, stems) in CASES.items():
             if only and name.split()[0] not in only:
                 continue
-            notes = SONGS[song]()
+            notes = SONGS[song](playing_keys(sfz)) if song == "full_range" else SONGS[song]()
             _, truth = export(project(ram, notes), stems, 0.0)
             src = project(sfz, notes)
             res, lock, t0 = [], threading.Lock(), time.time()

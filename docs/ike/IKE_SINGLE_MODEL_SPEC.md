@@ -71,12 +71,12 @@
 | `tools/ike_release.py` | 배포 데이터 생성. 보류와 미검토 주장은 `not_released`로 |
 | `tools/ike_gate.py` | 배포 데이터를 읽는 통로. 확인되지 않은 필드는 제한으로 돌려줌 |
 | `tools/ike_fetch.py` | 출처를 내려받아 대조용 본문을 만듦. 원문은 저장소에 넣지 않음 |
-| `tools/ike_patch_probe.py` | 음원 시험 기준 2판의 PF·PE 시험. 1판 도구는 `archive/ike_patch_probe_v1.py` |
+| `tools/ike_patch_probe.py` | 음원 시험 기준 3판의 PF·PE 시험. 이전 도구는 `archive/ike_patch_probe_v1.py`, `_v2.py` |
 | `tools/ike_cause.py` | 원본 WAV와 SFZ 규정으로 계산한 기대값과 렌더를 비교해 원인을 가름 |
 | `tools/ike_render_dropout.py`, `tools/ike_export_matrix.py` | 오프라인 렌더와 제품 내보내기의 소리 빠짐 시험 |
 | `tools/ike_realtime_dropout.py` | 가상 장치로 실시간 재생의 소리 빠짐 측정(판정 없음) |
 | `tests/test_ike_tools.py` | 데이터 도구 시험(정상 데이터와 망가뜨린 데이터) |
-| `tests/test_ike_patch_v2.py` | 음원 기준 2판과 원인 구분의 시험(정답을 아는 합성 음원) |
+| `tests/test_ike_patch_v2.py`, `test_ike_patch_v3.py` | 음원 기준 2판(보관본)과 3판, 원인 구분의 시험(정답을 아는 합성 음원) |
 
 - `docs/ike/` 안에 둔 까닭: `tools/`와 `tests/`는 CI 실행 조건에 걸려, IKE 문서만 고쳐도 본체 빌드와 전체 시험이 돈다.
 - 검증 도구는 `jsonschema` 4.x가 필요하다. `requirements/`에는 넣지 않았다(제품이 쓰지 않음).
