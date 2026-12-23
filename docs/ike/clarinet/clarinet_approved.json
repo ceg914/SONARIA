@@ -5,8 +5,8 @@
  "criteria_version": "v3",
  "generated_from": {
   "file": "research.json",
-  "sha256": "a91c165693fb8875331e48f4c73c0fe2a152ee9029eabb0a47042223cb70a9ed",
-  "revision": 4
+  "sha256": "5093471b65088a40d7e90858363138b5c581730294b426c1487e01039d584fd2",
+  "revision": 5
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
  "layers": {
@@ -746,7 +746,7 @@
   "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
   "TOR와 Stevens는 문장마다 종류를 밝히지 않는다. 인용한 절이 주 클라리넷(TOR: B♭·A)이나 B♭(Stevens)을 다룬다고 본문에서 확인하고 직접 진술로 셌다. 계획의 '문서 전체가 B♭ 클라리넷'이라는 말을 '인용한 절'로 읽은 것이다. 비교 검토 세션도 두 문서를 읽고 이 읽기에 동의했다. 다만 TOR의 절은 B♭만의 말이 아니므로 A가 못 내는 높은 음을 B♭ 전용 값으로 적지 않았다",
   "not_released의 항목은 '없음'이 아니라 '미확인'이다",
-  "실제 클라리넷 녹음 음원이 없어 음원과 엔진 계층의 주장이 없다. GM 음색은 실제 녹음으로 세지 않았다",
+  "음원과 엔진의 주장은 이 파일에 두지 않는다. 패치마다 따로 둔다(patch_claims_ks.json). 그래서 capability_matrix의 음원·엔진 칸은 unknown이다. GM 음색은 실제 녹음으로 세지 않았다",
   "클라리넷 교본과 관현악법 원전은 읽지 못했다. Hugill의 매뉴얼은 접속이 거절됐고(403), VSL은 본문을 받을 수 없었다",
   "배포 데이터의 application은 하위 필드(physical_limits.break_crossing 같은 것)를 보지 못해 physical_limits를 '주장이 없음'이라고 적는다. 실제로는 layers에 CLR-I-013이 있다. 배포 도구를 고치면 하프와 플루트의 파일도 바뀌므로 이번에는 고치지 않았다"
  ]

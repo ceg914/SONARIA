@@ -4,19 +4,27 @@
  "profile_id": "profile.clarinet.bb_soprano",
  "date": "2026-12-23",
  "script": "docs/ike/tools/ike_sf2_info.py",
- "state": "no_real_recording",
- "installed_real_recordings": [],
- "candidates": [
+ "state": "real_recording_measured",
+ "installed_real_recordings": [
   {
+   "patch_id": "vsco2ce.clarinet_ks",
    "library": "VSCO 2 CE",
    "file": "Clarinet-KS.sfz",
+   "path_at_measurement": "/home/user/sgossner/vsco-2-ce-sfz/Clarinet-KS.sfz",
    "license": "CC0-1.0",
    "where": "https://github.com/sgossner/VSCO-2-CE",
-   "installed": false,
-   "known_from": "docs/research/INSTRUMENT_SOURCES.md",
-   "not_known": "클라리넷의 종류, 연주법 목록, 음역, 세기 층. 파일을 받지 못해 확인하지 못했다. 세션에 이 저장소의 읽기 권한이 없다"
+   "revision": "SFZ 브랜치 6dd651d55dde97fd4028699be9d4481f26917891",
+   "sha256": "b058975fc03394e11437c0aa26b5eb5bab4f30599a2e417a05d369020587569d",
+   "wav": 97,
+   "measured": "docs/ike/clarinet/patch_results_ks.json",
+   "claims": "docs/ike/clarinet/patch_claims_ks.json",
+   "clarinet_type": "미확인. 설명서와 파일 이름에 적혀 있지 않다. 가장 낮은 녹음이 D3(50)라는 것은 B♭ 클라리넷의 최저음과 같지만 그것만으로 종류를 정하지 않는다",
+   "file_name_error": "지속음 F#5 녹음 셋의 실제 음은 F6(89)이다(주기와 스펙트럼으로 확인). pitch_keycenter=89가 맞고 파일 이름이 틀렸다. 고치지 않았다",
+   "original_files": "읽기만 함. 측정 앞뒤의 SHA-256이 같다",
+   "listening": "미실시"
   }
  ],
+ "candidates": [],
  "substitutes": [
   {
    "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
@@ -148,5 +156,17 @@
   }
  ],
  "substitute_rule": "GM 음색은 대체 음색이다. 무엇을 어떤 조건에서 녹음했는지 파일이 밝히지 않는다. 샘플 이름에 Clarinet이나 Bb가 들어 있어도 실제 녹음 음원으로 세지 않고, 음원·엔진 능력의 근거로 쓰지 않는다",
- "measured_with_spec4": null
+ "measured_with_spec4": null,
+ "history": [
+  {
+   "date": "2026-12-23",
+   "state": "no_real_recording",
+   "why": "세션에 배포 저장소의 읽기 권한이 없어 받지 못함"
+  },
+  {
+   "date": "2026-12-23",
+   "state": "real_recording_measured",
+   "why": "사용자가 읽기를 허용해 받아서 명세 4판으로 잼"
+  }
+ ]
 }

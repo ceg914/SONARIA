@@ -16,7 +16,8 @@
   "notation": "악보와 데이터의 약속",
   "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
   "musical": "음악적 제안",
-  "unconfirmed": "근거가 보류라 기본 동작만 정함"
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
  },
  "about": {
   "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
@@ -27,12 +28,12 @@
   "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
  },
  "sound_status": {
-  "state": "no_real_recording",
-  "what": "실제 클라리넷 녹음 음원이 없다. GM 클라리넷 음색으로 재생하면 '대체 음색'이라고 표시한다",
-  "patch_rules": "없음. 음원을 구해 명세 4판으로 잰 뒤에 따로 만든다"
+  "state": "real_recording_measured",
+  "what": "실제 녹음 음원 하나(vsco2ce.clarinet_ks)를 명세 4판으로 쟀다. 클라리넷의 종류는 음원 문서에 없다. GM 클라리넷 음색으로 재생하면 '대체 음색'이라고 표시한다",
+  "patch_rules": "아래 patch_rules. 그 음원으로 재생할 때만 쓴다"
  },
  "defaults": {
-  "application_first": "배포 데이터(clarinet_approved.json)의 application이 이 규칙보다 먼저다. 지금 동시 발음과 연주법은 제한 상태다. 규칙이 연주법을 된다고 해도 그것은 실제 악기의 이야기이고, 음원이 없는 동안은 자동으로 넣지 않는다",
+  "application_first": "배포 데이터(clarinet_approved.json)의 application이 이 규칙보다 먼저다. 지금 동시 발음과 연주법은 제한 상태다. 규칙이 연주법을 된다고 해도 그것은 실제 악기의 이야기다. 음원에 스타카토 녹음이 있지만 악기 쪽 근거가 보류라 자동으로 넣지 않는다",
   "pitch": "규칙의 음은 따로 적지 않으면 모두 나는 음(MIDI 번호)이다"
  },
  "rules": [
@@ -364,6 +365,123 @@
    "musical": true
   }
  ],
+ "patch_rules": {
+  "patch": "vsco2ce.clarinet_ks",
+  "measured_in": "docs/ike/clarinet/patch_results_ks.json",
+  "rules": [
+   {
+    "id": "CLK-R-01",
+    "topic": "소리 나는 건반",
+    "rule": "Clarinet-KS.sfz는 50~90번에서만 소리가 난다. 36번과 37번은 소리를 내지 않고 지속음과 스타카토를 바꾼다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch",
+     "engine"
+    ],
+    "claims": [
+     "CLK-P-001",
+     "CLK-P-002",
+     "CLK-E-001"
+    ],
+    "ai_action": "그 밖의 건반에 음이 있으면 이 음원에서는 소리가 나지 않는다고 알린다. 스스로 옥타브를 옮기지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 91~94번은 실제 악기로 낸다고 확인된 음이므로(CLR-I-006) 악기가 낼 수 없는 음이라고 말하지 않는다",
+     "free": "막지 않는다. 소리가 나지 않는다는 표시만 단다"
+    },
+    "note": "36·37번에 음이 있으면 소리가 없을 뿐 아니라 뒤의 연주법까지 바뀐다고 함께 알린다. 소리가 나는지는 velocity 100, 피크 -60 dBFS로 쟀다"
+   },
+   {
+    "id": "CLK-R-02",
+    "topic": "긴 음",
+    "rule": "지속음 녹음은 되풀이되지 않는다. 계속 눌러도 녹음이 끝나면 소리도 끝난다. 원래 음에서 잰 녹음의 길이는 4.57~13.46초이고 가장 짧은 것은 50~51번의 velocity 41 이하다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch",
+     "engine"
+    ],
+    "claims": [
+     "CLK-P-004",
+     "CLK-P-007",
+     "CLK-P-009",
+     "CLK-E-007"
+    ],
+    "ai_action": "4초보다 긴 음을 두면 끝까지 이어지지 않을 수 있다고 알린다. 음을 스스로 나누지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 연주자가 한 호흡에 낼 수 있는 길이라고 말하지 않는다(CLR-I-021은 보류)",
+     "free": "표시만 한다"
+    },
+    "note": "옮겨 내는 건반에서는 길이가 달라진다. 50번 녹음을 51번에서 내면 4.31초가 된다(계산값). 스타카토는 velocity 100으로 잰 52·70·87번에서 0.526~0.727초에 끝난다"
+   },
+   {
+    "id": "CLK-R-03",
+    "topic": "소리가 커지기까지의 시간",
+    "rule": "지속음은 처음 0.3초 안 최대 크기의 10%에 이르기까지 velocity 100에서 37.8~143.4 ms(중앙값 80.7 ms) 걸린다. 스타카토는 7.1~27.8 ms(중앙값 18.9 ms)다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch",
+     "engine"
+    ],
+    "claims": [
+     "CLK-E-005"
+    ],
+    "ai_action": "빠른 음을 지속음으로 두면 늦게 들릴 수 있다고 알린다. 음의 시작 시각을 스스로 당기지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 악보의 박자는 그대로 둔다",
+     "free": "표시만 한다"
+    },
+    "note": "스타카토 값도 velocity 100에서 쟀다. 늦게 들리는지는 듣지 않았다"
+   },
+   {
+    "id": "CLK-R-04",
+    "topic": "세기",
+    "rule": "지속음은 velocity를 83에서 84로 올리면 재 본 52·70·87번 건반에서 6.68~7.69 dB 작아진다. 87번은 41에서 42로 올릴 때도 8.23 dB 작아진다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch",
+     "engine"
+    ],
+    "claims": [
+     "CLK-E-004",
+     "CLK-P-004"
+    ],
+    "ai_action": "점점 세게나 점점 여리게가 이 경계를 지나면 크기가 거꾸로 움직일 수 있다고 알린다. velocity를 스스로 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 악보의 셈여림표는 그대로 둔다",
+     "free": "표시만 한다"
+    },
+    "note": "다른 건반의 경계는 재지 않았으므로 알릴 때 그렇게 밝힌다. 스타카토는 52번에서 한 단계 더 세게 쳤을 때 2.44 dB 작아지는 곳이 있다"
+   },
+   {
+    "id": "CLK-R-05",
+    "topic": "이웃 건반의 크기",
+    "rule": "velocity 100에서 이웃한 건반의 크기 차가 4 dB를 넘는 곳이 있다. 지속음은 59-60번과 83-84번(가장 큰 곳 9.9 dB), 스타카토는 55-56·59-60·67-68·79-80·83-84번(가장 큰 곳 13.59 dB)이다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch",
+     "engine"
+    ],
+    "claims": [
+     "CLK-E-009"
+    ],
+    "ai_action": "선율이 이 자리를 지나면 크기가 갑자기 달라질 수 있다고 알린다. 음량을 스스로 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다",
+     "free": "표시만 한다"
+    },
+    "note": "실제 클라리넷의 음역별 크기라고 말하지 않는다. velocity 100의 0.1~1초만 쟀고 다른 세기에서도 같은지는 모른다"
+   }
+  ]
+ },
  "unconfirmed": [
   {
    "topic": "음역의 절대 한계와 보통 윗끝",
@@ -462,5 +580,5 @@
    "if_user_asks": "모른다고 답한다. 관현악에서의 쓰임을 게임 음악의 관행처럼 말하지 않는다"
   }
  ],
- "rev": 4
+ "rev": 5
 }

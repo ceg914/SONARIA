@@ -63,3 +63,22 @@ def test_real_recordings_land_on_their_own_note(patch):
         i = int(np.argmax(a > 0.1 * a.max()))
         seg = x[i + int(0.05 * sr): i + int(0.35 * sr)] if len(x) < 1.5 * sr else x[i + int(0.3 * sr): i + sr]
         assert abs(ike_pitch.cents(ike_pitch.estimate(seg, sr)["hz"], r["_center"])) < 60, r["_wav"].name
+
+
+def test_one_position_is_not_a_round_robin(tmp_path):
+    """클라리넷 패치가 seq_length=1 seq_position=1이라 변주로 잘못 읽혀 PE-12·13을 재지 않았다. 바뀔 순서가 둘 이상일 때만 라운드로빈이다."""
+    import soundfile as sf
+    import ike_patch_probe as probe
+    sf.write(tmp_path / "a.wav", cmp.tone(60, cmp.NORMAL, 2.0), cmp.SR)
+    body = "<region> sample=a.wav lokey=50 hikey=69 pitch_keycenter=60 seq_position={}\n"
+    for head, regions, want in (("seq_length=1", (1,), False), ("", (1,), False), ("seq_length=2", (1, 2), True), ("seq_length=3", (1,), True)):
+        (tmp_path / "p.sfz").write_text(f"<group> {head}\n" + "".join(body.format(i) for i in regions), encoding="utf-8")
+        assert probe.static_checks(tmp_path / "p.sfz")["tests"]["PF-05"]["round_robin"] is want, (head, regions)
+
+
+def test_repeat_render_only_compares_keys_that_sound():
+    """클라리넷 패치(50~90)에서 93번의 무음끼리 견주고 "달라진 것이 없다"고 적었다."""
+    import ike_patch_probe as probe
+    assert probe.repeat_keys(range(28, 102)) == (62, 71, 78, 88, 93)
+    assert probe.repeat_keys(range(50, 91)) == (50, 60, 70, 80, 90)
+    assert probe.repeat_keys([60, 61]) == (60, 61)

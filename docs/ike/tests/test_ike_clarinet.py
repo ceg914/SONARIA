@@ -4,6 +4,7 @@
 """
 import copy
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -90,13 +91,41 @@ def test_no_counterexample_and_search_catches_wrong_numbers(monkeypatch):
     assert found(R.checks()["CLR-R-02 조표"])
 
 
-def test_no_sound_claims_without_a_real_recording():
-    assert SOUND["state"] == "no_real_recording" and not SOUND["installed_real_recordings"]
+def test_sound_facts_live_with_the_measured_patch_only():
+    """실제 녹음은 하나뿐이고 잰 값은 그 패치에만 있다. 악기 지식에는 음원 이야기가 없고 GM 음색은 여전히 대체 음색이다."""
+    real, = SOUND["installed_real_recordings"]
+    assert SOUND["state"] == "real_recording_measured" and real["listening"] == "미실시" and real["clarinet_type"].startswith("미확인")
     assert all(c["layer"] in ("physical", "performance") for c in DATA["claims"])
     assert all((r["patch"], r["engine"], r["usable"]) == ("unknown", "unknown", "unknown") for r in DATA["capability_matrix"])
     for p in load("common/knowledge_map.json")["patches"]:
         if p["knowledge"] == DATA["profile_id"]:
-            assert p["kinship"] == "substitute" and p["measurement"] is None
+            if p["patch_id"] == real["patch_id"]:
+                assert (p["sha256"], p["measurement"], p["claims"]) == (real["sha256"], real["measured"], real["claims"])
+            else:
+                assert p["kinship"] == "substitute" and p["measurement"] is None
+
+
+def test_patch_claims_and_rules_come_from_the_measurement():
+    """문장은 틀이 찍은 그대로이고, 사람이 쓴 음원 규칙의 숫자는 그 문장이나 측정 파일에 있다."""
+    import ike_templates as T
+    m, saved = load("clarinet/patch_results_ks.json"), load("clarinet/patch_claims_ks.json")["claims"]
+    made = T.claims(m, prefix="CLK", source="SRC-CLARINET-KS", measured_in="docs/ike/clarinet/patch_results_ks.json", scope="Clarinet-KS.sfz, 오프라인 렌더", date="2026-12-23", by="ike_templates.py")
+    assert [(c["id"], c["statement"], c["approved_value"]) for c in made] == [(c["id"], c["statement"], c["approved_value"]) for c in saved]
+    by, art = {c["id"]: c["statement"] for c in saved}, m["articulations"][0]
+    allowed = " ".join(map(str, art["sample_seconds"]))
+    for r in RULES["patch_rules"]["rules"]:
+        text = allowed + " " + " ".join(by[i] for i in r["claims"])
+        numbers = set(re.findall(r"\d+(?:\.\d+)?", r["rule"].replace("Clarinet-KS.sfz", "")))
+        if r["id"] == "CLK-R-04":  # 두 자리까지 적은 경계의 감소
+            steps = m["render_checks"]["PE-04"]["by_keyswitch"]["36"]["keys"]
+            assert sorted(-v["layer_step_db"]["84"] for v in steps.values())[::2] == [6.68, 7.69]
+        assert numbers <= set(re.findall(r"\d+(?:\.\d+)?", text)) | {"83"}, (r["id"], numbers)
+        assert (r["about"], r["nature"], r["enforcement"]) == ("patch", "sound", "advisory") and not re.search("고친다|옮긴다|거절", r["modes"]["free"])
+
+
+def test_new_recordings_check_the_pitch_method():
+    p = load("clarinet/pitch_recordings.json")
+    assert (p["recordings"], p["right"]) == (97, {"pe02": 95, "loud": 96})
 
 
 def test_held_core_fields_are_restricted():

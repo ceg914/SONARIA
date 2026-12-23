@@ -1,0 +1,1499 @@
+{
+ "schema": "ike.template_claims.v1",
+ "template_sha256": "2e205ba158181da282376944a152cc5ea3ed25545dc8bd29d949e7d7c44ad731",
+ "claims": [
+  {
+   "id": "CLK-P-001",
+   "layer": "patch",
+   "profile_field": "patch.key_range",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "이 패치의 영역은 50~90번 건반을 덮는다. 키스위치별로는 C2 Sustain Long 50~90번, C#2 Staccato 50~90번이다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-02",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "union": [
+     50,
+     90
+    ],
+    "per_keyswitch": {
+     "C2 Sustain Long": [
+      50,
+      90
+     ],
+     "C#2 Staccato": [
+      50,
+      90
+     ]
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "CLK-P-002",
+   "layer": "patch",
+   "profile_field": "patch.keyswitch_zone",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치 건반은 36~37번이고 연주 건반(50~90번)과 겹치지 않는다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "keyswitch_midi": [
+     36,
+     37
+    ],
+    "playing_midi": [
+     50,
+     90
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "CLK-P-003",
+   "layer": "patch",
+   "profile_field": "patch.articulations",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치로 고르는 소리는 2가지이고 파일에 적힌 이름은 C2 Sustain Long, C#2 Staccato이다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "36": "C2 Sustain Long",
+    "37": "C#2 Staccato"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "CLK-P-004",
+   "layer": "patch",
+   "profile_field": "patch.velocity_layers",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반마다의 속도층(괄호는 velocity 구간). C2 Sustain Long: 50~90번 3단(0~41, 42~83, 84~127). C#2 Staccato: 50~83번, 88~90번 3단(0~41, 42~83, 84~127), 84~87번 2단(0~62, 63~127).",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-04",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "layers": [
+     {
+      "keys": [
+       [
+        50,
+        90
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        41
+       ],
+       [
+        42,
+        83
+       ],
+       [
+        84,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        50,
+        83
+       ],
+       [
+        88,
+        90
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        41
+       ],
+       [
+        42,
+        83
+       ],
+       [
+        84,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        84,
+        87
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     }
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "CLK-P-005",
+   "layer": "patch",
+   "profile_field": "patch.variation",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "같은 음을 되풀이할 때 바꿔 쓰는 녹음이 있다: 무작위 변주 C#2 Staccato. 나머지 키스위치에는 없다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-05",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "variation": true
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "CLK-P-006",
+   "layer": "patch",
+   "profile_field": "patch.sample_map",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "녹음한 음은 11개(50·53·58·62·65·70·74·77·82·86·89번)이고, 녹음이 없는 건반은 다른 음의 녹음을 가장 많게는 2반음 옮겨서 낸다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-11",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-11",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "sample_roots": [
+     50,
+     53,
+     58,
+     62,
+     65,
+     70,
+     74,
+     77,
+     82,
+     86,
+     89
+    ],
+    "max_shift_semitones": 2,
+    "recorded_notes": 11
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "CLK-P-007",
+   "layer": "patch",
+   "profile_field": "patch.sustain_loop",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "샘플을 되풀이하는 영역이 없다(SFZ의 loop 규정과 WAV의 루프 표시로 정함). 누르고 있어도 녹음이 끝나면 소리도 끝난다. 음을 옮겨 내는 건반에서는 녹음의 재생 길이도 그 비율만큼 달라진다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-06",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "loops": false
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "absent"
+  },
+  {
+   "id": "CLK-P-008",
+   "layer": "patch",
+   "profile_field": "patch.techniques_named",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "라벨과 샘플 이름에서 정해 둔 연주법 이름 13가지(staccato, vibrato, legato, flutter_tongue, double_tongue, triple_tongue, harmonics, multiphonics, glissando, pres_de_la_table, damped, bisbigliando, nail)를 찾았고, 나온 것은 staccato이다. 나오지 않은 연주법과 이 목록에 없는 연주법은 '없음'이 아니라 '미확인'이다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-08",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "techniques_named": [
+     "staccato"
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "CLK-P-009",
+   "layer": "patch",
+   "profile_field": "patch.recording_end",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리가 남은 채 끝나는 녹음이 28개 있다: 50~51번의 DCClar_susLong_D2_v1_rr1_sum.wav(-17.5 dB), 50~51번의 DCClar_susLong_D2_v2_rr1_sum.wav(-39.1 dB), 50~51번의 DCClar_stac_D2_v1_rr1_sum.wav(-37.7 dB), 50~51번의 DCClar_stac_D2_v1_rr2_sum.wav(-38.6 dB), 50~51번의 DCClar_stac_D2_v2_rr2_sum.wav(-39.6 dB), 52~55번의 DCClar_susLong_F2_v1_rr1_sum.wav(-37.2 dB), 52~55번의 DCClar_stac_F2_v1_rr1_sum.wav(-29 dB), 52~55번의 DCClar_stac_F2_v1_rr2_sum.wav(-31.8 dB), 52~55번의 DCClar_stac_F2_v2_rr2_sum.wav(-38.8 dB), 56~59번의 DCClar_susLong_A#2_v1_rr1_sum.wav(-33.6 dB), 56~59번의 DCClar_susLong_A#2_v2_rr1_sum.wav(-37.5 dB), 56~59번의 DCClar_stac_A#2_v1_rr1_sum.wav(-28 dB), 56~59번의 DCClar_stac_A#2_v2_rr1_sum.wav(-39.7 dB), 56~59번의 DCClar_stac_A#2_v1_rr2_sum.wav(-31.5 dB), 56~59번의 DCClar_stac_A#2_v2_rr2_sum.wav(-37.8 dB), 56~59번의 DCClar_stac_A#2_v3_rr2_sum.wav(-39.6 dB), 60~63번의 DCClar_stac_D3_v1_rr2_sum.wav(-37.9 dB), 64~67번의 DCClar_susLong_F3_v1_rr1_sum.wav(-39.9 dB), 64~67번의 DCClar_stac_F3_v1_rr1_sum.wav(-38.5 dB), 64~67번의 DCClar_stac_F3_v1_rr2_sum.wav(-35.2 dB), 68~71번의 DCClar_stac_A#3_v1_rr1_sum.wav(-38.1 dB), 72~75번의 DCClar_stac_D4_v1_rr1_sum.wav(-38.4 dB), 72~75번의 DCClar_stac_D4_v1_rr2_sum.wav(-35.5 dB), 76~79번의 DCClar_susLong_F4_v1_rr1_sum.wav(-38.5 dB), 76~79번의 DCClar_stac_F4_v1_rr1_sum.wav(-35.6 dB), 76~79번의 DCClar_stac_F4_v1_rr2_sum.wav(-38.7 dB), 88~90번의 DCClar_stac_F5_v1_rr1_sum.wav(-39.3 dB), 88~90번의 DCClar_stac_F5_v2_rr1_sum.wav(-37.4 dB). 마지막 50 ms와 가장 큰 구간의 차이가 40 dB에 못 미친다는 뜻이고, 귀에 끊겨 들리는지는 듣지 않았다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PF-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-12",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "cut_keys": [
+     [
+      50,
+      79
+     ],
+     [
+      88,
+      90
+     ]
+    ],
+    "cut_recordings": 28,
+    "end_db": {
+     "DCClar_susLong_D2_v1_rr1_sum.wav": -17.5,
+     "DCClar_susLong_D2_v2_rr1_sum.wav": -39.1,
+     "DCClar_stac_D2_v1_rr1_sum.wav": -37.7,
+     "DCClar_stac_D2_v1_rr2_sum.wav": -38.6,
+     "DCClar_stac_D2_v2_rr2_sum.wav": -39.6,
+     "DCClar_susLong_F2_v1_rr1_sum.wav": -37.2,
+     "DCClar_stac_F2_v1_rr1_sum.wav": -29.0,
+     "DCClar_stac_F2_v1_rr2_sum.wav": -31.8,
+     "DCClar_stac_F2_v2_rr2_sum.wav": -38.8,
+     "DCClar_susLong_A#2_v1_rr1_sum.wav": -33.6,
+     "DCClar_susLong_A#2_v2_rr1_sum.wav": -37.5,
+     "DCClar_stac_A#2_v1_rr1_sum.wav": -28.0,
+     "DCClar_stac_A#2_v2_rr1_sum.wav": -39.7,
+     "DCClar_stac_A#2_v1_rr2_sum.wav": -31.5,
+     "DCClar_stac_A#2_v2_rr2_sum.wav": -37.8,
+     "DCClar_stac_A#2_v3_rr2_sum.wav": -39.6,
+     "DCClar_stac_D3_v1_rr2_sum.wav": -37.9,
+     "DCClar_susLong_F3_v1_rr1_sum.wav": -39.9,
+     "DCClar_stac_F3_v1_rr1_sum.wav": -38.5,
+     "DCClar_stac_F3_v1_rr2_sum.wav": -35.2,
+     "DCClar_stac_A#3_v1_rr1_sum.wav": -38.1,
+     "DCClar_stac_D4_v1_rr1_sum.wav": -38.4,
+     "DCClar_stac_D4_v1_rr2_sum.wav": -35.5,
+     "DCClar_susLong_F4_v1_rr1_sum.wav": -38.5,
+     "DCClar_stac_F4_v1_rr1_sum.wav": -35.6,
+     "DCClar_stac_F4_v1_rr2_sum.wav": -38.7,
+     "DCClar_stac_F5_v1_rr1_sum.wav": -39.3,
+     "DCClar_stac_F5_v2_rr1_sum.wav": -37.4
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial"
+  },
+  {
+   "id": "CLK-E-001",
+   "layer": "engine",
+   "profile_field": "engine.sounding_keys",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치 건반을 뺀 0~127번의 모든 건반을 velocity 100으로 쳤다. C2 Sustain Long: 50~90번에서 피크가 -60 dBFS 이상인 소리가 난다. C#2 Staccato: 50~90번에서 피크가 -60 dBFS 이상인 소리가 난다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-01",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-01",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "by_keyswitch": {
+     "36": [
+      [
+       50,
+       90
+      ]
+     ],
+     "37": [
+      [
+       50,
+       90
+      ]
+     ]
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-002",
+   "layer": "engine",
+   "profile_field": "engine.pitch",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "평균율(A4=440)과 비교한 음높이, velocity 100. C2 Sustain Long: 소리 나는 건반(50~90번) 가운데 41개를 판정했고 중앙값은 2.5센트, 가장 큰 오차는 5.3센트다. 판정은 합격이다. C#2 Staccato: 음높이를 잴 구간이 모두 0.2초에 못 미쳐 판정하지 않았다. 측정값만 적으면 가장 큰 오차가 28.7센트다(50~90번, 건반 41개).",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-02",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "keys_judged": 41,
+      "median_cents": 2.5,
+      "worst_abs_cents": 5.3,
+      "over_20": {},
+      "short_note_keys": 0,
+      "short_worst_abs_cents": null,
+      "methods_disagree": []
+     },
+     "37": {
+      "result": "측정",
+      "keys_judged": 0,
+      "median_cents": null,
+      "worst_abs_cents": null,
+      "over_20": {},
+      "short_note_keys": 41,
+      "short_worst_abs_cents": 28.7,
+      "methods_disagree": []
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-003",
+   "layer": "engine",
+   "profile_field": "engine.keyswitch",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "70번 건반에서 키스위치마다 서로 다른 녹음을 고르고 파형도 다르다. 키스위치만 눌렀을 때의 피크는 가장 큰 것이 -240 dBFS다. 한 번 누른 뒤 이어서 친 10음에서 그 소리가 유지된 횟수는 C2 Sustain Long 10, C#2 Staccato 10이다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "key": 70,
+    "same_sound_pairs": [],
+    "persist_of_10": {
+     "36": 10,
+     "37": 10
+    },
+    "keyswitch_alone_peak_dbfs": {
+     "36": -240.0,
+     "37": -240.0
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-004",
+   "layer": "engine",
+   "profile_field": "engine.velocity",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 8부터 127까지 7 간격으로 18단계를 쳤다. C2 Sustain Long: 잰 건반 52·70·87번에서 52번(6.41 dB), 70번(5.4 dB), 87번(5.64 dB)은 한 단계 더 세게 쳤는데 1 dB 넘게 작아지는 곳이 있다(불합격. 괄호는 이웃한 두 단계 사이의 가장 큰 감소). velocity 8과 127의 크기 차는 32.2~41.3 dB다. 속도층이 바뀌는 경계에서 크기가 6 dB 넘게 달라지는 곳(경고. +는 커짐, -는 작아짐. 경계 바로 아래와 위를 따로 쳐서 잰 값이라 위의 단계별 감소와 다를 수 있다): 52번 velocity 84(-7.69 dB), 70번 velocity 84(-6.68 dB), 87번 velocity 42(-8.23 dB), 87번 velocity 84(-6.93 dB). C#2 Staccato: 잰 건반 52·70·87번에서 52번(2.44 dB)은 한 단계 더 세게 쳤는데 1 dB 넘게 작아지는 곳이 있다(불합격. 괄호는 이웃한 두 단계 사이의 가장 큰 감소). velocity 8과 127의 크기 차는 44.9~52.1 dB다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-04",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": {
+      "result": "FAIL",
+      "keys": {
+       "52": {
+        "worst_drop_db": 6.41,
+        "range_db": 41.3
+       },
+       "70": {
+        "worst_drop_db": 5.4,
+        "range_db": 40.5
+       },
+       "87": {
+        "worst_drop_db": 5.64,
+        "range_db": 32.2
+       }
+      }
+     },
+     "37": {
+      "result": "FAIL",
+      "keys": {
+       "52": {
+        "worst_drop_db": 2.44,
+        "range_db": 48.1
+       },
+       "70": {
+        "worst_drop_db": 0.83,
+        "range_db": 44.9
+       },
+       "87": {
+        "worst_drop_db": 0,
+        "range_db": 52.1
+       }
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-005",
+   "layer": "engine",
+   "profile_field": "engine.onset_latency",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "음을 시작한 뒤 처음 0.3초 안의 최대 크기의 10%에 이르기까지 걸리는 시간. C2 Sustain Long: 소리 나는 모든 건반(50~90번)의 중앙값은 velocity 100에서 80.7 ms, 40에서 84.7 ms이고, velocity 100에서 건반에 따라 37.8~143.4 ms다. C#2 Staccato: 소리 나는 모든 건반(50~90번)의 중앙값은 velocity 100에서 18.9 ms, 40에서 8.3 ms이고, velocity 100에서 건반에 따라 7.1~27.8 ms다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-05",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "측정",
+    "by_keyswitch": {
+     "36": {
+      "grade": "C",
+      "median_t10_ms_vel100": 80.7,
+      "median_t10_ms_vel40": 84.7,
+      "range_ms_vel100": [
+       37.8,
+       143.4
+      ]
+     },
+     "37": {
+      "grade": "A",
+      "median_t10_ms_vel100": 18.9,
+      "median_t10_ms_vel40": 8.3,
+      "range_ms_vel100": [
+       7.1,
+       27.8
+      ]
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-006",
+   "layer": "engine",
+   "profile_field": "engine.envelope",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반을 0.8초 누르고 뗐다. C2 Sustain Long: 잰 건반 52·70·87번. 52·70·87번은 뗀 지 1초 뒤에 소리가 남아 있지 않고, 계속 누르면 그때도 소리가 이어진다. 그래서 차이를 dB로 적지 않는다. 뗀 때부터 음의 피크보다 60 dB 작아지기까지 52번 544.8 ms, 70번 535.6 ms, 87번 499.5 ms다. C#2 Staccato: 잰 건반 52·70·87번. 52·70·87번은 계속 눌러도 1초 뒤에는 소리가 거의 남지 않아 견주지 않는다. 52·70·87번은 떼기 전에 이미 피크보다 60 dB 넘게 작아져 있어 건반을 뗀 효과를 말할 수 없다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-06",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "측정",
+    "by_keyswitch": {
+     "36": {
+      "52": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 544.8
+      },
+      "70": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 535.6
+      },
+      "87": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 499.5
+      }
+     },
+     "37": {
+      "52": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 0.0
+      },
+      "70": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 0.0
+      },
+      "87": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 0.0
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-007",
+   "layer": "engine",
+   "profile_field": "engine.max_sustain",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 100으로 30초 동안 눌렀다. C2 Sustain Long: 건반 52·70·87번의 소리는 10.493초, 11.671초, 8.521초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 14개를 따로 쟀다. 56·59·65번은 40 dB 작아진 시각이 녹음이 끝나는 시각과 겹쳐(50 ms 또는 1% 안) 감쇠 시간이라고 할 수 없고, 적어도 그만큼 이어진다고만 말할 수 있다. 나머지 11개에서 40 dB 작아지기까지 7.3~12.9초 걸린다. C#2 Staccato: 건반 52·70·87번의 소리는 0.557초, 0.727초, 0.526초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 14개를 따로 쟀다. 56·59·62·89번은 40 dB 작아진 시각이 녹음이 끝나는 시각과 겹쳐(50 ms 또는 1% 안) 감쇠 시간이라고 할 수 없고, 적어도 그만큼 이어진다고만 말할 수 있다. 나머지 10개에서 40 dB 작아지기까지 0.4~0.5초 걸린다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-07",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-07",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "looped": false,
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "last_sound_s": {
+       "52": 10.493,
+       "70": 11.671,
+       "87": 8.521
+      },
+      "ended_by_recording": [
+       56,
+       59,
+       65
+      ]
+     },
+     "37": {
+      "result": "PASS",
+      "last_sound_s": {
+       "52": 0.557,
+       "70": 0.727,
+       "87": 0.526
+      },
+      "ended_by_recording": [
+       56,
+       59,
+       62,
+       89
+      ]
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-008",
+   "layer": "engine",
+   "profile_field": "engine.repetition",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "같은 음을 125 ms와 500 ms 간격으로 8번씩 쳤다. C2 Sustain Long: 잰 건반 52·70·87번. 500 ms 간격으로 판정하면 음은 모두 문턱(RMS -60 dBFS)을 넘지만 칠 때마다 같은 파형인 건반이 있다(경고). 판정에 넣지 않은 125 ms 간격에서는 52번, 70번이 문턱에 못 미친다. 서로 다른 파형의 수는 52번 1개, 70번 1개, 87번 1개다. C#2 Staccato: 잰 건반 52·70·87번. 두 간격 모두로 판정하면 음이 모두 문턱(RMS -60 dBFS)을 넘고, 잰 건반마다 파형이 둘 이상이다(합격). 서로 다른 파형의 수는 52번 2개, 70번 2개, 87번 2개다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-08",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "by_keyswitch": {
+     "36": {
+      "result": "WARN",
+      "reason": "same_waveform",
+      "distinct_waveforms": {
+       "52": 1,
+       "70": 1,
+       "87": 1
+      },
+      "min_repeat_ms": {
+       "52": 187,
+       "70": 187,
+       "87": 125
+      }
+     },
+     "37": {
+      "result": "PASS",
+      "reason": null,
+      "distinct_waveforms": {
+       "52": 2,
+       "70": 2,
+       "87": 2
+      },
+      "min_repeat_ms": {
+       "52": 125,
+       "70": 125,
+       "87": 125
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-009",
+   "layer": "engine",
+   "profile_field": "engine.level_uniformity",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리 나는 모든 건반을 velocity 100으로 쳐서 0.1~1초의 크기를 쟀다. C2 Sustain Long: 50~90번에서 이웃한 건반의 차는 가장 큰 곳이 9.9 dB이고(불합격) 전체 폭은 14.66 dB다. 4 dB를 넘는 자리는 2곳이다: 83-84(9.9 dB), 59-60(4.47 dB). C#2 Staccato: 50~90번에서 이웃한 건반의 차는 가장 큰 곳이 13.59 dB이고(불합격) 전체 폭은 18.93 dB다. 4 dB를 넘는 자리는 5곳이다: 67-68(13.59 dB), 79-80(11.67 dB), 59-60(10.85 dB), 83-84(9.84 dB), 55-56(4.56 dB).",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-09",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": {
+      "result": "FAIL",
+      "worst_adjacent_db": 9.9,
+      "over_4db": {
+       "59-60": 4.47,
+       "83-84": 9.9
+      },
+      "total_spread_db": 14.66
+     },
+     "37": {
+      "result": "FAIL",
+      "worst_adjacent_db": 13.59,
+      "over_4db": {
+       "55-56": 4.56,
+       "59-60": 10.85,
+       "67-68": 13.59,
+       "79-80": 11.67,
+       "83-84": 9.84
+      },
+      "total_spread_db": 18.93
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-010",
+   "layer": "engine",
+   "profile_field": "engine.render_quality",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 127로 친 건반 52·70·87번에서 가장 큰 피크는 -13.9 dBFS다. 같은 조건으로 두 번 렌더한 것(변주가 있는 C#2 Staccato은 비교에서 뺌)과 건반 50·60·70·80·90번을 키스위치를 따로 누르지 않은 채 새 엔진에서 부하 없이 16번, CPU 부하를 주고 16번 렌더한 것에서 달라진 것이 없다(합격).",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-10",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-10",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "peak_dbfs_max": -13.9
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-011",
+   "layer": "engine",
+   "profile_field": "engine.cleanup",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "C2 Sustain Long에서 건반 52·70·87번을 velocity 110으로 함께 1초 누르고 뗀 뒤 5초를 기다렸다. 마지막 0.5초의 피크가 -90 dBFS보다 작고 남은 발음이 없다(합격).",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-11",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-11",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "waited_s": 5.0,
+    "tail_peak_dbfs": -240.0
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-012",
+   "layer": "engine",
+   "profile_field": "engine.polyphony",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "이것은 음원이 여러 음을 함께 낼 수 있는지이고, 실제 악기가 낼 수 있는지가 아니다. velocity 100, 동시 발음 한도 256에서만 쟀다. C2 Sustain Long: 네 음 화음 세 개(50·54·58·62번, 70·74·78·82번, 75·79·83·87번)와 여덟 음 화음(50·55·60·65·70·75·80·85번), 건반 41개를 51 ms 간격으로 차례로 눌러 계속 잡기, 같은 간격으로 세 번 훑기(123음)를 따로 렌더해 더한 것과 비교했다. 빠진 음이 없다(합격). 훑는 동안 함께 쓴 발음 수는 가장 많을 때 19개다. C#2 Staccato: 변주가 있어 판정하지 못했다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-13",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-13",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "sweep_voices": 19,
+      "sweep_notes": 123
+     },
+     "37": {
+      "result": "N/A"
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "CLK-E-013",
+   "layer": "engine",
+   "profile_field": "engine.engine_difference",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리 나는 건반은 sfizz와 liquidsfz가 같다(velocity 100, 모든 건반). liquidsfz가 4.36 dB 크게 난다(합성 사인파로 잰 고정 차이, 1 dB를 넘어 경고). 그것을 빼면 C2 Sustain Long의 건반 52·70·87번, velocity 30과 100에서 남는 차이는 -0.04~-0 dB다. 변주가 있는 C#2 Staccato은 크기를 비교하지 않았다.",
+   "scope": "Clarinet-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-CLARINET-KS",
+     "locator": "PE-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-12",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/clarinet/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "engine_offset_db": 4.36,
+    "sounding_mismatch": {}
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  }
+ ]
+}

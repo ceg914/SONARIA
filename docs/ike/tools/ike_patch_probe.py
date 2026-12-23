@@ -38,6 +38,12 @@ def note_to_midi(s: str) -> int:
     return NOTE[m[1]] + {"#": 1, "b": -1, "": 0}[m[2]] + (int(m[3]) + 1) * 12
 
 
+def repeat_keys(keys) -> tuple[int, ...]:
+    """PE-10 반복 렌더의 다섯 건반. 정해 둔 건반이 패치 밖이면 무음을 견주게 되므로, 그때는 패치의 음역에서 고르게 고른다."""
+    fixed, have = (62, 71, 78, 88, 93), sorted(keys)
+    return fixed if set(fixed) <= set(have) else tuple(sorted({have[round(i * (len(have) - 1) / 4)] for i in range(5)}))
+
+
 def parse_sfz(path: Path):
     text = re.sub(r"//[^\n]*", "", path.read_text(encoding="utf-8", errors="replace"))
     ctx = {k: {} for k in ("control", "global", "master", "group")}
@@ -170,7 +176,8 @@ def static_checks(sfz: Path) -> dict:
                          "velocity_layers": [{"key_spans": spans(v), "layers": [list(x) for x in k]} for k, v in
                                              sorted(by.items(), key=lambda t: min(t[1]))],
                          "velocity_gap_keys": gaps, "random_ranges": [list(x) for x in rnd],
-                         "round_robin": any("seq_position" in r for r in a["regions"]),
+                         # seq_length=1은 순서가 하나뿐이라 바뀌지 않는다(명세 1장 "순서대로 바뀌는 경우만")
+                         "round_robin": any(int(r.get(o, 1)) > 1 for r in a["regions"] for o in ("seq_length", "seq_position")),
                          "sample_roots": sorted({r["_center"] for r in a["regions"]}),
                          "max_shift_semitones": max(max(abs(r["_lo"] - r["_center"]), abs(r["_hi"] - r["_center"])) for r in a["regions"]),
                          "sample_seconds": [round(min(ds), 2), round(max(ds), 2)] if ds else None,
@@ -631,7 +638,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         a1.e.shutdown(); a2.e.shutdown()
         q[name(a)] = {"result": "PASS" if ok and (det or a["random_ranges"]) else "FAIL", "random_exception": bool(a["random_ranges"]) and not det, "keys": rows}
     import ike_render_dropout as drop
-    stress = drop.run(sfz, build, "sfizz", truth=True)
+    stress = drop.run(sfz, build, "sfizz", keys=repeat_keys(set().union(*map(kset, arts))), truth=True)
     out["PE-10"] = {"result": worst_of([v["result"] for v in q.values()] + (["FAIL"] if stress["different_renders"] or stress["sample_failures"] else [])),
                     "by_keyswitch": q, "fresh_engine_repeat": stress}
 

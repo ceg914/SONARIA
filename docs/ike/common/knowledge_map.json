@@ -61,6 +61,19 @@
    "note": "정식 판정은 명세 3판. 청취 전"
   },
   {
+   "patch_id": "vsco2ce.clarinet_ks",
+   "file": "/home/user/sgossner/vsco-2-ce-sfz/Clarinet-KS.sfz",
+   "sha256": "b058975fc03394e11437c0aa26b5eb5bab4f30599a2e417a05d369020587569d",
+   "library": "VSCO 2 CE",
+   "license": "CC0-1.0",
+   "knowledge": "profile.clarinet.bb_soprano",
+   "kinship": "same_instrument",
+   "recorded_instrument": "클라리넷(종류는 음원 문서에 적혀 있지 않음)",
+   "measurement": "docs/ike/clarinet/patch_results_ks.json",
+   "claims": "docs/ike/clarinet/patch_claims_ks.json",
+   "note": "정식 판정은 명세 4판. 청취 전"
+  },
+  {
    "patch_id": "gm.fluidr3.clarinet",
    "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
    "sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",

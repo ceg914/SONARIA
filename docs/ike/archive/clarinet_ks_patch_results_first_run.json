@@ -1,0 +1,1992 @@
+{
+ "schema": "ike.patch_results.v4",
+ "patch_spec_version": "4",
+ "date": null,
+ "patch": "Clarinet-KS.sfz",
+ "patch_sha256": "b058975fc03394e11437c0aa26b5eb5bab4f30599a2e417a05d369020587569d",
+ "script": "docs/ike/tools/ike_patch_probe.py",
+ "script_sha256": "7e012ae21e4d351120e4a613195f8831de70ab1429fc923b79e1adb47641c0a7",
+ "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
+ "file_checks": {
+  "PF-01": {
+   "result": "PASS",
+   "samples": 97,
+   "missing": []
+  },
+  "PF-02": {
+   "result": "PASS",
+   "union": [
+    [
+     50,
+     90
+    ]
+   ],
+   "keys_missing_per_keyswitch": {
+    "36": [],
+    "37": []
+   }
+  },
+  "PF-03": {
+   "result": "PASS",
+   "keyswitch_zone": [
+    [
+     36,
+     37
+    ]
+   ],
+   "default": 36
+  },
+  "PF-04": {
+   "result": "PASS"
+  },
+  "PF-05": {
+   "result": "측정",
+   "random": {
+    "36": [],
+    "37": [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   },
+   "round_robin": true
+  },
+  "PF-06": {
+   "result": "측정",
+   "loop_opcodes": [],
+   "wav_with_smpl_loop": 0,
+   "loops": false,
+   "regions": 97,
+   "looping_regions": 0
+  },
+  "PF-07": {
+   "result": "측정",
+   "opcodes": [
+    "ampeg_attack",
+    "ampeg_dynamic",
+    "ampeg_release",
+    "default_path",
+    "group_label",
+    "hikey",
+    "hirand",
+    "hivel",
+    "lokey",
+    "lorand",
+    "lovel",
+    "pitch_keycenter",
+    "sample",
+    "seq_length",
+    "seq_position",
+    "sw_default",
+    "sw_hikey",
+    "sw_label",
+    "sw_last",
+    "sw_lokey",
+    "volume"
+   ],
+   "cc_opcodes": [],
+   "trigger_opcode": false,
+   "choke_opcodes": [],
+   "loop_mode": []
+  },
+  "PF-08": {
+   "result": "측정",
+   "techniques_named": {
+    "staccato": true,
+    "vibrato": false,
+    "legato": false,
+    "flutter_tongue": false,
+    "double_tongue": false,
+    "triple_tongue": false,
+    "harmonics": false,
+    "multiphonics": false,
+    "glissando": false,
+    "pres_de_la_table": false,
+    "damped": false,
+    "bisbigliando": false,
+    "nail": false
+   }
+  },
+  "PF-09": {
+   "result": "측정",
+   "files": [
+    "LICENSE",
+    "Readme.txt"
+   ]
+  },
+  "PF-11": {
+   "result": "측정",
+   "by_keyswitch": {
+    "36": {
+     "sample_roots": [
+      50,
+      53,
+      58,
+      62,
+      65,
+      70,
+      74,
+      77,
+      82,
+      86,
+      89
+     ],
+     "max_shift_semitones": 2
+    },
+    "37": {
+     "sample_roots": [
+      50,
+      53,
+      58,
+      62,
+      65,
+      70,
+      74,
+      77,
+      82,
+      86,
+      89
+     ],
+     "max_shift_semitones": 2
+    }
+   }
+  },
+  "PF-12": {
+   "result": "WARN",
+   "threshold_db": -40.0,
+   "cut": {
+    "Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v1_rr1_sum.wav": {
+     "end_db": -33.6,
+     "keys": [
+      [
+       56,
+       59
+      ]
+     ],
+     "seconds": 10.35
+    },
+    "Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v1_rr1_sum.wav": {
+     "end_db": -17.5,
+     "keys": [
+      [
+       50,
+       51
+      ]
+     ],
+     "seconds": 4.57
+    },
+    "Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v1_rr1_sum.wav": {
+     "end_db": -37.2,
+     "keys": [
+      [
+       52,
+       55
+      ]
+     ],
+     "seconds": 8.66
+    },
+    "Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v1_rr1_sum.wav": {
+     "end_db": -39.9,
+     "keys": [
+      [
+       64,
+       67
+      ]
+     ],
+     "seconds": 9.99
+    },
+    "Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v1_rr1_sum.wav": {
+     "end_db": -38.5,
+     "keys": [
+      [
+       76,
+       79
+      ]
+     ],
+     "seconds": 11.53
+    },
+    "Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v2_rr1_sum.wav": {
+     "end_db": -37.5,
+     "keys": [
+      [
+       56,
+       59
+      ]
+     ],
+     "seconds": 10.82
+    },
+    "Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav": {
+     "end_db": -39.1,
+     "keys": [
+      [
+       50,
+       51
+      ]
+     ],
+     "seconds": 9.58
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_A#2_v1_rr1_sum.wav": {
+     "end_db": -28.0,
+     "keys": [
+      [
+       56,
+       59
+      ]
+     ],
+     "seconds": 0.56
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_A#3_v1_rr1_sum.wav": {
+     "end_db": -38.1,
+     "keys": [
+      [
+       68,
+       71
+      ]
+     ],
+     "seconds": 0.51
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_D2_v1_rr1_sum.wav": {
+     "end_db": -37.7,
+     "keys": [
+      [
+       50,
+       51
+      ]
+     ],
+     "seconds": 0.53
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_D4_v1_rr1_sum.wav": {
+     "end_db": -38.4,
+     "keys": [
+      [
+       72,
+       75
+      ]
+     ],
+     "seconds": 0.69
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F2_v1_rr1_sum.wav": {
+     "end_db": -29.0,
+     "keys": [
+      [
+       52,
+       55
+      ]
+     ],
+     "seconds": 0.46
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F3_v1_rr1_sum.wav": {
+     "end_db": -38.5,
+     "keys": [
+      [
+       64,
+       67
+      ]
+     ],
+     "seconds": 0.53
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F4_v1_rr1_sum.wav": {
+     "end_db": -35.6,
+     "keys": [
+      [
+       76,
+       79
+      ]
+     ],
+     "seconds": 0.7
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F5_v1_rr1_sum.wav": {
+     "end_db": -39.3,
+     "keys": [
+      [
+       88,
+       90
+      ]
+     ],
+     "seconds": 0.56
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_A#2_v2_rr1_sum.wav": {
+     "end_db": -39.7,
+     "keys": [
+      [
+       56,
+       59
+      ]
+     ],
+     "seconds": 0.59
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F5_v2_rr1_sum.wav": {
+     "end_db": -37.4,
+     "keys": [
+      [
+       88,
+       90
+      ]
+     ],
+     "seconds": 0.57
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_A#2_v1_rr2_sum.wav": {
+     "end_db": -31.5,
+     "keys": [
+      [
+       56,
+       59
+      ]
+     ],
+     "seconds": 0.56
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_D2_v1_rr2_sum.wav": {
+     "end_db": -38.6,
+     "keys": [
+      [
+       50,
+       51
+      ]
+     ],
+     "seconds": 0.53
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_D3_v1_rr2_sum.wav": {
+     "end_db": -37.9,
+     "keys": [
+      [
+       60,
+       63
+      ]
+     ],
+     "seconds": 0.54
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_D4_v1_rr2_sum.wav": {
+     "end_db": -35.5,
+     "keys": [
+      [
+       72,
+       75
+      ]
+     ],
+     "seconds": 0.68
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F2_v1_rr2_sum.wav": {
+     "end_db": -31.8,
+     "keys": [
+      [
+       52,
+       55
+      ]
+     ],
+     "seconds": 0.45
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F3_v1_rr2_sum.wav": {
+     "end_db": -35.2,
+     "keys": [
+      [
+       64,
+       67
+      ]
+     ],
+     "seconds": 0.53
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F4_v1_rr2_sum.wav": {
+     "end_db": -38.7,
+     "keys": [
+      [
+       76,
+       79
+      ]
+     ],
+     "seconds": 0.65
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_A#2_v2_rr2_sum.wav": {
+     "end_db": -37.8,
+     "keys": [
+      [
+       56,
+       59
+      ]
+     ],
+     "seconds": 0.63
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_D2_v2_rr2_sum.wav": {
+     "end_db": -39.6,
+     "keys": [
+      [
+       50,
+       51
+      ]
+     ],
+     "seconds": 0.55
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_F2_v2_rr2_sum.wav": {
+     "end_db": -38.8,
+     "keys": [
+      [
+       52,
+       55
+      ]
+     ],
+     "seconds": 0.49
+    },
+    "Woodwinds/Clarinet/stac/DCClar_stac_A#2_v3_rr2_sum.wav": {
+     "end_db": -39.6,
+     "keys": [
+      [
+       56,
+       59
+      ]
+     ],
+     "seconds": 0.59
+    }
+   },
+   "fast_ending": {},
+   "end_db_range": [
+    -55.9,
+    -17.5
+   ]
+  },
+  "PF-10": {
+   "result": "PASS",
+   "truncated": {}
+  }
+ },
+ "articulations": [
+  {
+   "keyswitch": 36,
+   "label": "C2 Sustain Long",
+   "regions": 33,
+   "key_spans": [
+    [
+     50,
+     90
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       50,
+       90
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       41
+      ],
+      [
+       42,
+       83
+      ],
+      [
+       84,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": true,
+   "sample_roots": [
+    50,
+    53,
+    58,
+    62,
+    65,
+    70,
+    74,
+    77,
+    82,
+    86,
+    89
+   ],
+   "max_shift_semitones": 2,
+   "sample_seconds": [
+    4.57,
+    13.46
+   ],
+   "class": "sustain"
+  },
+  {
+   "keyswitch": 37,
+   "label": "C#2 Staccato",
+   "regions": 64,
+   "key_spans": [
+    [
+     50,
+     90
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       50,
+       83
+      ],
+      [
+       88,
+       90
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       41
+      ],
+      [
+       42,
+       83
+      ],
+      [
+       84,
+       127
+      ]
+     ]
+    },
+    {
+     "key_spans": [
+      [
+       84,
+       87
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       62
+      ],
+      [
+       63,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "round_robin": false,
+   "sample_roots": [
+    50,
+    53,
+    58,
+    62,
+    65,
+    70,
+    74,
+    77,
+    82,
+    86,
+    89
+   ],
+   "max_shift_semitones": 2,
+   "sample_seconds": [
+    0.45,
+    0.83
+   ],
+   "class": "short"
+  }
+ ],
+ "note": "명세 4판. 클라리넷 첫 측정",
+ "render_checks": {
+  "PE-00": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "36": {
+     "result": "PASS",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": "변주가 있어 비교하지 않음"
+    },
+    "37": {
+     "result": "PASS",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": "변주가 있어 비교하지 않음"
+    }
+   }
+  },
+  "PE-01": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "36": {
+     "should_sound_but_silent": [],
+     "no_sound": [],
+     "too_quiet": [],
+     "should_be_silent_but_sounds": [],
+     "sounding": [
+      [
+       50,
+       90
+      ]
+     ]
+    },
+    "37": {
+     "should_sound_but_silent": [],
+     "no_sound": [],
+     "too_quiet": [],
+     "should_be_silent_but_sounds": [],
+     "sounding": [
+      [
+       50,
+       90
+      ]
+     ]
+    }
+   }
+  },
+  "PE-02": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "36": {
+     "result": "PASS",
+     "methods_disagree": {},
+     "keys_judged": 41,
+     "median_cents": 2.5,
+     "worst_abs_cents": 5.3,
+     "over_20": {},
+     "short_note_keys": 0,
+     "short_keys": [],
+     "short_worst_abs_cents": null
+    },
+    "37": {
+     "result": "측정",
+     "methods_disagree": {},
+     "keys_judged": 0,
+     "median_cents": null,
+     "worst_abs_cents": null,
+     "over_20": {},
+     "short_note_keys": 41,
+     "short_keys": [
+      [
+       50,
+       90
+      ]
+     ],
+     "short_worst_abs_cents": 29.7
+    }
+   }
+  },
+  "PE-03": {
+   "result": "PASS",
+   "keyswitch_alone_peak_dbfs": {
+    "36": -240.0,
+    "37": -240.0
+   },
+   "same_sound_pairs": [],
+   "waveform_correlation": {
+    "36/37": 0.023
+   },
+   "persist_of_10": {
+    "36": 10,
+    "37": 10
+   },
+   "key": 70
+  },
+  "PE-04": {
+   "result": "FAIL",
+   "by_keyswitch": {
+    "36": {
+     "renders_per_point": 8,
+     "result": "FAIL",
+     "keys": {
+      "52": {
+       "worst_drop_db": 6.41,
+       "range_db": 41.3,
+       "layer_step_db": {
+        "42": 1.63,
+        "84": -7.69
+       }
+      },
+      "70": {
+       "worst_drop_db": 5.4,
+       "range_db": 40.5,
+       "layer_step_db": {
+        "42": -0.27,
+        "84": -6.68
+       }
+      },
+      "87": {
+       "worst_drop_db": 5.64,
+       "range_db": 32.2,
+       "layer_step_db": {
+        "42": -8.23,
+        "84": -6.93
+       }
+      }
+     },
+     "cause": "patch"
+    },
+    "37": {
+     "renders_per_point": 8,
+     "result": "FAIL",
+     "keys": {
+      "52": {
+       "worst_drop_db": 2.3,
+       "range_db": 47.7,
+       "layer_step_db": {
+        "42": 4.42,
+        "84": -3.59
+       }
+      },
+      "70": {
+       "worst_drop_db": 1.3,
+       "range_db": 44.6,
+       "layer_step_db": {
+        "42": 1.47,
+        "84": -1.15
+       }
+      },
+      "87": {
+       "worst_drop_db": 0,
+       "range_db": 52.2,
+       "layer_step_db": {
+        "63": 4.38
+       }
+      }
+     },
+     "cause": "patch"
+    }
+   }
+  },
+  "PE-05": {
+   "result": "측정",
+   "by_keyswitch": {
+    "36": {
+     "grade": "C",
+     "median_t10_ms_vel100": 80.7,
+     "median_t10_ms_vel40": 84.7,
+     "grade_vel40": "C",
+     "range_ms_vel100": [
+      37.8,
+      143.4
+     ],
+     "by_octave_ms_vel100": {
+      "C3": 78.92,
+      "C4": 104.78,
+      "C5": 100.56,
+      "C6": 67.15
+     },
+     "result": "측정"
+    },
+    "37": {
+     "grade": "A",
+     "median_t10_ms_vel100": 19.9,
+     "median_t10_ms_vel40": 9.6,
+     "grade_vel40": "A",
+     "range_ms_vel100": [
+      7.5,
+      28.2
+     ],
+     "by_octave_ms_vel100": {
+      "C3": 21.56,
+      "C4": 20.06,
+      "C5": 16.24,
+      "C6": 14.38
+     },
+     "result": "측정"
+    }
+   }
+  },
+  "PE-06": {
+   "result": "측정",
+   "by_keyswitch": {
+    "36": {
+     "result": "측정",
+     "keys": {
+      "52": {
+       "attack_t10_t90_ms": 407.6,
+       "release_to_-60db_ms": 544.8,
+       "release_capped": false,
+       "held_to_-60db_ms": 9692.8,
+       "held_capped": false,
+       "release_effect_at_1s_db": null,
+       "release_click_ratio": 0.89
+      },
+      "70": {
+       "attack_t10_t90_ms": 424.5,
+       "release_to_-60db_ms": 535.6,
+       "release_capped": false,
+       "held_to_-60db_ms": 10871.4,
+       "held_capped": false,
+       "release_effect_at_1s_db": null,
+       "release_click_ratio": 0.97
+      },
+      "87": {
+       "attack_t10_t90_ms": 53.4,
+       "release_to_-60db_ms": 499.5,
+       "release_capped": false,
+       "held_to_-60db_ms": 7721.3,
+       "held_capped": false,
+       "release_effect_at_1s_db": null,
+       "release_click_ratio": 0.78
+      }
+     }
+    },
+    "37": {
+     "result": "측정",
+     "keys": {
+      "52": {
+       "attack_t10_t90_ms": 49.3,
+       "release_to_-60db_ms": 0.0,
+       "release_capped": false,
+       "held_to_-60db_ms": 0.0,
+       "held_capped": false,
+       "release_effect_at_1s_db": null,
+       "release_click_ratio": 0.0
+      },
+      "70": {
+       "attack_t10_t90_ms": 31.9,
+       "release_to_-60db_ms": 0.0,
+       "release_capped": false,
+       "held_to_-60db_ms": 0.0,
+       "held_capped": false,
+       "release_effect_at_1s_db": null,
+       "release_click_ratio": 0.0
+      },
+      "87": {
+       "attack_t10_t90_ms": 46.2,
+       "release_to_-60db_ms": 0.0,
+       "release_capped": false,
+       "held_to_-60db_ms": 0.0,
+       "held_capped": false,
+       "release_effect_at_1s_db": null,
+       "release_click_ratio": null
+      }
+     }
+    }
+   }
+  },
+  "PE-07": {
+   "result": "PASS",
+   "looped": false,
+   "by_keyswitch": {
+    "36": {
+     "result": "PASS",
+     "looped": false,
+     "keys": {
+      "52": {
+       "last_sound_s": 10.493,
+       "recording_last_sound_s": 10.493,
+       "max_sustain_s": 10.33,
+       "ok": true
+      },
+      "70": {
+       "last_sound_s": 11.671,
+       "recording_last_sound_s": 11.671,
+       "max_sustain_s": 11.12,
+       "ok": true
+      },
+      "87": {
+       "last_sound_s": 8.521,
+       "recording_last_sound_s": 8.521,
+       "max_sustain_s": 8.29,
+       "ok": true
+      }
+     },
+     "decay_ms_by_key": {
+      "50": {
+       "-20": 7188.8,
+       "-40": 7318.4,
+       "-60": 7830.3,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 7.83,
+       "db_per_s": 4.16
+      },
+      "53": {
+       "-20": 8931.8,
+       "-40": 9753.1,
+       "-60": 9903.8,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 9.91,
+       "db_per_s": 2.43
+      },
+      "56": {
+       "-20": 14233.9,
+       "-40": 14812.6,
+       "-60": 14860.6,
+       "recording_end": [
+        "-40",
+        "-60"
+       ],
+       "recording_s": 14.86,
+       "db_per_s": 0.74
+      },
+      "59": {
+       "-20": 11969.2,
+       "-40": 12455.9,
+       "-60": 12496.2,
+       "recording_end": [
+        "-40",
+        "-60"
+       ],
+       "recording_s": 12.5,
+       "db_per_s": 0.9
+      },
+      "62": {
+       "-20": 9713.6,
+       "-40": 9890.1,
+       "-60": 10520.2,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 10.52,
+       "db_per_s": 1.28
+      },
+      "65": {
+       "-20": 9298.2,
+       "-40": 9868.4,
+       "-60": 9882.9,
+       "recording_end": [
+        "-40",
+        "-60"
+       ],
+       "recording_s": 9.88,
+       "db_per_s": 0.94
+      },
+      "68": {
+       "-20": 12268.3,
+       "-40": 12480.5,
+       "-60": 13100.7,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 13.1,
+       "db_per_s": 0.5
+      },
+      "71": {
+       "-20": 10316.4,
+       "-40": 10494.8,
+       "-60": 11016.3,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 11.02,
+       "db_per_s": 0.68
+      },
+      "74": {
+       "-20": 10958.6,
+       "-40": 11123.4,
+       "-60": 11831.2,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 11.83,
+       "db_per_s": 0.61
+      },
+      "77": {
+       "-20": 12630.5,
+       "-40": 12870.8,
+       "-60": 13452.7,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 13.46,
+       "db_per_s": 1.33
+      },
+      "80": {
+       "-20": 10892.6,
+       "-40": 11179.9,
+       "-60": 11996.4,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 12.0,
+       "db_per_s": 0.41
+      },
+      "83": {
+       "-20": 9159.6,
+       "-40": 9401.1,
+       "-60": 10087.7,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 10.09,
+       "db_per_s": 0.44
+      },
+      "86": {
+       "-20": 8146.6,
+       "-40": 8783.3,
+       "-60": 9028.0,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 9.03,
+       "db_per_s": 1.09
+      },
+      "89": {
+       "-20": 8184.3,
+       "-40": 8491.1,
+       "-60": 8988.1,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 8.99,
+       "db_per_s": 20.09
+      }
+     }
+    },
+    "37": {
+     "result": "PASS",
+     "looped": false,
+     "keys": {
+      "52": {
+       "last_sound_s": 0.538,
+       "recording_last_sound_s": 0.537,
+       "max_sustain_s": 0.44,
+       "ok": true
+      },
+      "70": {
+       "last_sound_s": 0.613,
+       "recording_last_sound_s": 0.613,
+       "max_sustain_s": 0.47,
+       "ok": true
+      },
+      "87": {
+       "last_sound_s": 0.526,
+       "recording_last_sound_s": 0.525,
+       "max_sustain_s": 0.4,
+       "ok": true
+      }
+     },
+     "decay_ms_by_key": {
+      "50": {
+       "-20": 200.4,
+       "-40": 402.2,
+       "-60": 577.8,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.58,
+       "db_per_s": null
+      },
+      "53": {
+       "-20": 203.9,
+       "-40": 438.5,
+       "-60": 526.0,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.52,
+       "db_per_s": null
+      },
+      "56": {
+       "-20": 209.6,
+       "-40": 492.4,
+       "-60": 660.6,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.66,
+       "db_per_s": null
+      },
+      "59": {
+       "-20": 196.0,
+       "-40": 521.2,
+       "-60": 557.3,
+       "recording_end": [
+        "-40",
+        "-60"
+       ],
+       "recording_s": 0.56,
+       "db_per_s": null
+      },
+      "62": {
+       "-20": 159.8,
+       "-40": 645.5,
+       "-60": 666.5,
+       "recording_end": [
+        "-40",
+        "-60"
+       ],
+       "recording_s": 0.67,
+       "db_per_s": null
+      },
+      "65": {
+       "-20": 153.0,
+       "-40": 426.1,
+       "-60": 537.8,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.54,
+       "db_per_s": null
+      },
+      "68": {
+       "-20": 186.7,
+       "-40": 532.0,
+       "-60": 688.0,
+       "recording_end": [],
+       "recording_s": 0.82,
+       "db_per_s": null
+      },
+      "71": {
+       "-20": 157.0,
+       "-40": 447.3,
+       "-60": 578.6,
+       "recording_end": [],
+       "recording_s": 0.69,
+       "db_per_s": null
+      },
+      "74": {
+       "-20": 215.6,
+       "-40": 408.9,
+       "-60": 625.7,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.67,
+       "db_per_s": null
+      },
+      "77": {
+       "-20": 155.0,
+       "-40": 430.4,
+       "-60": 617.0,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.62,
+       "db_per_s": null
+      },
+      "80": {
+       "-20": 241.2,
+       "-40": 510.1,
+       "-60": 706.8,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.74,
+       "db_per_s": null
+      },
+      "83": {
+       "-20": 154.7,
+       "-40": 426.8,
+       "-60": 620.8,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.62,
+       "db_per_s": null
+      },
+      "86": {
+       "-20": 213.3,
+       "-40": 493.5,
+       "-60": 632.9,
+       "recording_end": [
+        "-60"
+       ],
+       "recording_s": 0.63,
+       "db_per_s": null
+      },
+      "89": {
+       "-20": 193.8,
+       "-40": 662.9,
+       "-60": 664.1,
+       "recording_end": [
+        "-40",
+        "-60"
+       ],
+       "recording_s": 0.67,
+       "db_per_s": null
+      }
+     }
+    }
+   }
+  },
+  "PE-08": {
+   "result": "WARN",
+   "by_keyswitch": {
+    "36": {
+     "result": "WARN",
+     "reason": "same_waveform",
+     "class": "sustain",
+     "distinct_waveforms": {
+      "52": 1,
+      "70": 1,
+      "87": 1
+     },
+     "min_repeat_ms": {
+      "52": 187,
+      "70": 187,
+      "87": 125
+     },
+     "notes": {
+      "52@125ms": {
+       "sounded": 0,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -60.5,
+       "spread_db": 0.0,
+       "method": "own_contribution"
+      },
+      "52@500ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -46.3,
+       "spread_db": 0.0,
+       "method": "own_contribution"
+      },
+      "70@125ms": {
+       "sounded": 0,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -61.6,
+       "spread_db": 0.0,
+       "method": "own_contribution"
+      },
+      "70@500ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -35.7,
+       "spread_db": 0.0,
+       "method": "own_contribution"
+      },
+      "87@125ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -32.3,
+       "spread_db": 0.0,
+       "method": "own_contribution"
+      },
+      "87@500ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -27.8,
+       "spread_db": 0.0,
+       "method": "own_contribution"
+      }
+     },
+     "cause": "patch"
+    },
+    "37": {
+     "result": "PASS",
+     "reason": null,
+     "class": "short",
+     "distinct_waveforms": {
+      "52": 2,
+      "70": 2,
+      "87": 2
+     },
+     "min_repeat_ms": {
+      "52": 125,
+      "70": 125,
+      "87": 125
+     },
+     "notes": {
+      "52@125ms": {
+       "sounded": 16,
+       "of": 16,
+       "missing": 0,
+       "loudest_dbfs": -39.8,
+       "spread_db": 1.55,
+       "method": "pinned_variant"
+      },
+      "52@500ms": {
+       "sounded": 16,
+       "of": 16,
+       "missing": 0,
+       "loudest_dbfs": -45.0,
+       "spread_db": 1.84,
+       "method": "pinned_variant"
+      },
+      "70@125ms": {
+       "sounded": 16,
+       "of": 16,
+       "missing": 0,
+       "loudest_dbfs": -31.0,
+       "spread_db": 1.02,
+       "method": "pinned_variant"
+      },
+      "70@500ms": {
+       "sounded": 16,
+       "of": 16,
+       "missing": 0,
+       "loudest_dbfs": -36.8,
+       "spread_db": 1.03,
+       "method": "pinned_variant"
+      },
+      "87@125ms": {
+       "sounded": 16,
+       "of": 16,
+       "missing": 0,
+       "loudest_dbfs": -27.7,
+       "spread_db": 0.93,
+       "method": "pinned_variant"
+      },
+      "87@500ms": {
+       "sounded": 16,
+       "of": 16,
+       "missing": 0,
+       "loudest_dbfs": -33.4,
+       "spread_db": 0.87,
+       "method": "pinned_variant"
+      }
+     }
+    }
+   }
+  },
+  "PE-09": {
+   "result": "FAIL",
+   "by_keyswitch": {
+    "36": {
+     "result": "FAIL",
+     "worst_adjacent_db": 9.9,
+     "over_4db": {
+      "59-60": 4.47,
+      "83-84": 9.9
+     },
+     "total_spread_db": 14.66,
+     "by_octave_median_dbfs": {
+      "C3": -40.51,
+      "C4": -35.59,
+      "C5": -35.53,
+      "C6": -26.23
+     },
+     "cause": "recording"
+    },
+    "37": {
+     "result": "FAIL",
+     "worst_adjacent_db": 13.79,
+     "over_4db": {
+      "59-60": 10.11,
+      "67-68": 13.79,
+      "79-80": 10.76,
+      "83-84": 10.23
+     },
+     "total_spread_db": 18.78,
+     "by_octave_median_dbfs": {
+      "C3": -54.99,
+      "C4": -50.62,
+      "C5": -50.57,
+      "C6": -43.64
+     },
+     "cause": "recording"
+    }
+   }
+  },
+  "PE-10": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "36": {
+     "result": "PASS",
+     "random_exception": false,
+     "keys": {
+      "52": {
+       "non_finite": 0,
+       "peak_dbfs": -26.0,
+       "dc_dbfs": -108.1,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": true
+      },
+      "70": {
+       "non_finite": 0,
+       "peak_dbfs": -19.7,
+       "dc_dbfs": -114.8,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": true
+      },
+      "87": {
+       "non_finite": 0,
+       "peak_dbfs": -13.9,
+       "dc_dbfs": -110.0,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": true
+      }
+     }
+    },
+    "37": {
+     "result": "PASS",
+     "random_exception": true,
+     "keys": {
+      "52": {
+       "non_finite": 0,
+       "peak_dbfs": -24.5,
+       "dc_dbfs": -115.9,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": false
+      },
+      "70": {
+       "non_finite": 0,
+       "peak_dbfs": -18.8,
+       "dc_dbfs": -126.8,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": true
+      },
+      "87": {
+       "non_finite": 0,
+       "peak_dbfs": -14.7,
+       "dc_dbfs": -116.5,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": false
+      }
+     }
+    }
+   },
+   "fresh_engine_repeat": {
+    "engine": "sfizz",
+    "keys": [
+     62,
+     71,
+     78,
+     88,
+     93
+    ],
+    "busy_processes": 8,
+    "idle": {
+     "renders": 16,
+     "different": 0,
+     "variants": 1,
+     "first_difference_ms_after_note": [],
+     "level_change_db": [],
+     "held_note_level_change_db": []
+    },
+    "loaded": {
+     "renders": 16,
+     "different": 0,
+     "variants": 1,
+     "first_difference_ms_after_note": [],
+     "level_change_db": [],
+     "held_note_level_change_db": []
+    },
+    "different_renders": 0,
+    "different_from_ram_render": 0,
+    "sample_failures": 0
+   }
+  },
+  "PE-11": {
+   "result": "PASS",
+   "waited_s": 5.0,
+   "wait_capped": false,
+   "tail_peak_dbfs": -240.0,
+   "last_sound_after_release_ms": 674.4,
+   "voices": 0
+  },
+  "PE-13": {
+   "result": "N/A",
+   "polyphony": 256,
+   "by_keyswitch": {
+    "36": {
+     "result": "N/A",
+     "reason": "변주가 있어 따로 친 음의 합과 비교할 수 없다"
+    },
+    "37": {
+     "result": "N/A",
+     "reason": "변주가 있어 따로 친 음의 합과 비교할 수 없다"
+    }
+   }
+  },
+  "PE-12": {
+   "result": "WARN",
+   "engine_offset_db": 4.36,
+   "sounding_mismatch": {},
+   "by_keyswitch": {
+    "36": {
+     "result": "N/A",
+     "reason": "변주가 있는 샘플은 비교하지 않는다"
+    },
+    "37": {
+     "result": "N/A",
+     "reason": "변주가 있는 샘플은 비교하지 않는다"
+    }
+   },
+   "cause": "engine"
+  }
+ },
+ "engines": {
+  "sfizz": {
+   "name": "sfizz",
+   "version": "1.2.3",
+   "unknown_opcodes": [
+    "group_label"
+   ]
+  },
+  "liquidsfz": {
+   "name": "liquidsfz",
+   "version": "0.4.2",
+   "unknown_opcodes": [
+    "ampeg_dynamic",
+    "group_label"
+   ]
+  }
+ },
+ "per_key": {
+  "36": {
+   "level_db_vel100": {
+    "50": -37.97,
+    "51": -37.73,
+    "52": -40.68,
+    "53": -40.5,
+    "54": -40.33,
+    "55": -40.18,
+    "56": -40.7,
+    "57": -40.63,
+    "58": -40.57,
+    "59": -40.52,
+    "60": -36.05,
+    "61": -35.9,
+    "62": -35.75,
+    "63": -35.57,
+    "64": -35.75,
+    "65": -35.68,
+    "66": -35.62,
+    "67": -35.57,
+    "68": -31.63,
+    "69": -31.5,
+    "70": -31.38,
+    "71": -31.28,
+    "72": -34.02,
+    "73": -33.99,
+    "74": -33.97,
+    "75": -33.96,
+    "76": -35.48,
+    "77": -35.51,
+    "78": -35.56,
+    "79": -35.62,
+    "80": -35.74,
+    "81": -35.77,
+    "82": -35.85,
+    "83": -35.94,
+    "84": -26.04,
+    "85": -26.09,
+    "86": -26.15,
+    "87": -26.23,
+    "88": -27.51,
+    "89": -27.52,
+    "90": -27.53
+   },
+   "cents": {
+    "50": 5.3,
+    "51": 5.1,
+    "52": 3.3,
+    "53": 3.2,
+    "54": 3.2,
+    "55": 3.0,
+    "56": 1.3,
+    "57": 1.2,
+    "58": 1.2,
+    "59": 1.2,
+    "60": 3.3,
+    "61": 3.4,
+    "62": 3.5,
+    "63": 3.5,
+    "64": 1.4,
+    "65": 1.4,
+    "66": 1.3,
+    "67": 1.2,
+    "68": 2.7,
+    "69": 2.6,
+    "70": 2.5,
+    "71": 2.3,
+    "72": 3.2,
+    "73": 3.2,
+    "74": 3.1,
+    "75": 3.1,
+    "76": 2.0,
+    "77": 1.9,
+    "78": 1.9,
+    "79": 1.8,
+    "80": 3.9,
+    "81": 3.7,
+    "82": 3.5,
+    "83": 3.2,
+    "84": 0.3,
+    "85": 0.3,
+    "86": 0.2,
+    "87": 0.2,
+    "88": -2.5,
+    "89": -2.8,
+    "90": -3.0
+   },
+   "t10_ms_vel100": {
+    "50": 80.0,
+    "51": 79.0,
+    "52": 79.2,
+    "53": 74.8,
+    "54": 78.8,
+    "55": 74.4,
+    "56": 84.5,
+    "57": 82.1,
+    "58": 77.5,
+    "59": 73.1,
+    "60": 114.2,
+    "61": 107.8,
+    "62": 101.8,
+    "63": 96.0,
+    "64": 90.5,
+    "65": 85.5,
+    "66": 80.7,
+    "67": 76.1,
+    "68": 143.4,
+    "69": 135.4,
+    "70": 127.8,
+    "71": 120.6,
+    "72": 119.6,
+    "73": 112.9,
+    "74": 106.6,
+    "75": 100.6,
+    "76": 112.8,
+    "77": 106.5,
+    "78": 100.5,
+    "79": 94.9,
+    "80": 45.9,
+    "81": 43.3,
+    "82": 40.9,
+    "83": 38.6,
+    "84": 79.9,
+    "85": 75.4,
+    "86": 71.1,
+    "87": 67.1,
+    "88": 42.5,
+    "89": 40.1,
+    "90": 37.8
+   }
+  },
+  "37": {
+   "level_db_vel100": {
+    "50": -51.64,
+    "51": -52.31,
+    "52": -53.62,
+    "53": -55.06,
+    "54": -56.5,
+    "55": -57.18,
+    "56": -53.76,
+    "57": -54.92,
+    "58": -55.97,
+    "59": -57.88,
+    "60": -47.77,
+    "61": -49.25,
+    "62": -51.04,
+    "63": -53.3,
+    "64": -53.81,
+    "65": -55.55,
+    "66": -57.5,
+    "67": -59.44,
+    "68": -45.65,
+    "69": -46.78,
+    "70": -48.89,
+    "71": -50.2,
+    "72": -48.35,
+    "73": -49.26,
+    "74": -50.25,
+    "75": -51.19,
+    "76": -50.92,
+    "77": -53.68,
+    "78": -53.4,
+    "79": -55.02,
+    "80": -44.26,
+    "81": -47.05,
+    "82": -48.72,
+    "83": -50.89,
+    "84": -40.66,
+    "85": -41.26,
+    "86": -42.43,
+    "87": -43.64,
+    "88": -46.47,
+    "89": -48.82,
+    "90": -49.99
+   },
+   "cents": {
+    "50": -5.5,
+    "51": -5.2,
+    "52": 11.7,
+    "53": 11.9,
+    "54": 28.7,
+    "55": 29.7,
+    "56": -8.9,
+    "57": -8.4,
+    "58": 2.3,
+    "59": -7.4,
+    "60": -10.4,
+    "61": -10.7,
+    "62": -10.8,
+    "63": -11.1,
+    "64": 7.7,
+    "65": 8.1,
+    "66": 8.2,
+    "67": 8.3,
+    "68": 9.6,
+    "69": 4.6,
+    "70": 4.6,
+    "71": 10.0,
+    "72": 3.1,
+    "73": 3.1,
+    "74": 3.2,
+    "75": 3.2,
+    "76": -16.0,
+    "77": -0.1,
+    "78": -15.2,
+    "79": -14.6,
+    "80": -2.7,
+    "81": -2.7,
+    "82": 0.5,
+    "83": -2.7,
+    "84": -1.3,
+    "85": -1.2,
+    "86": -1.2,
+    "87": -1.1,
+    "88": -5.1,
+    "89": -5.2,
+    "90": -5.2
+   },
+   "t10_ms_vel100": {
+    "50": 21.6,
+    "51": 26.5,
+    "52": 23.1,
+    "53": 22.7,
+    "54": 20.6,
+    "55": 21.6,
+    "56": 28.1,
+    "57": 21.2,
+    "58": 20.0,
+    "59": 14.2,
+    "60": 27.8,
+    "61": 24.3,
+    "62": 22.9,
+    "63": 19.9,
+    "64": 15.6,
+    "65": 17.5,
+    "66": 15.2,
+    "67": 15.6,
+    "68": 22.7,
+    "69": 22.1,
+    "70": 20.2,
+    "71": 19.1,
+    "72": 28.2,
+    "73": 23.6,
+    "74": 27.9,
+    "75": 23.7,
+    "76": 18.3,
+    "77": 16.7,
+    "78": 15.8,
+    "79": 14.9,
+    "80": 8.5,
+    "81": 8.0,
+    "82": 7.5,
+    "83": 8.2,
+    "84": 11.2,
+    "85": 14.4,
+    "86": 13.6,
+    "87": 9.4,
+    "88": 24.6,
+    "89": 18.6,
+    "90": 17.5
+   }
+  }
+ },
+ "cause_evidence": {
+  "fixed_gain_db": {
+   "sfizz": {
+    "mono/veltrack0/vel127": -11.51,
+    "mono/veltrack0/vel64": -11.51,
+    "mono/veltrack100/vel127": -11.51,
+    "mono/veltrack100/vel64": -11.51,
+    "stereo/veltrack0/vel127": -11.52,
+    "stereo/veltrack0/vel64": -11.52,
+    "stereo/veltrack100/vel127": -11.52,
+    "stereo/veltrack100/vel64": -11.52
+   },
+   "liquidsfz": {
+    "mono/veltrack0/vel127": -7.16,
+    "mono/veltrack0/vel64": -7.16,
+    "mono/veltrack100/vel127": -7.16,
+    "mono/veltrack100/vel64": -7.16,
+    "stereo/veltrack0/vel127": -7.16,
+    "stereo/veltrack0/vel64": -7.16,
+    "stereo/veltrack100/vel127": -7.16,
+    "stereo/veltrack100/vel64": -7.16
+   }
+  },
+  "by_keyswitch": {
+   "36": {
+    "label": "C2 Sustain Long",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "90",
+      "diff": 0.085
+     },
+     "onset_ms_worst": {
+      "at": "79",
+      "diff": 1.938
+     },
+     "velocity_curve_db_worst": {
+      "at": "87@120",
+      "diff": 0.03
+     },
+     "end": {
+      "52": {
+       "render_s": 10.493,
+       "diff_s": 0.0,
+       "ok": true
+      },
+      "70": {
+       "render_s": 11.671,
+       "diff_s": 0.0,
+       "ok": true
+      },
+      "87": {
+       "render_s": 8.521,
+       "diff_s": 0.0,
+       "ok": true
+      }
+     }
+    },
+    "matches": {
+     "level": true,
+     "onset": true,
+     "velocity": true,
+     "end": true
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "52": 6.42,
+      "70": 5.4,
+      "87": 5.65
+     },
+     "recording_only": {
+      "52": 0.0,
+      "70": 0.0,
+      "87": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 9.92,
+     "recording_only": 9.92,
+     "over_6db_with_volume": 1,
+     "over_6db_recording_only": 1
+    },
+    "expected_t10_ms": {
+     "vel100_median": 80.6,
+     "vel40_median": 84.7
+    },
+    "expected_level_first_87ms_dbfs": {
+     "52": -64.9,
+     "70": -63.4,
+     "87": -36.8
+    },
+    "variants_per_note": 1,
+    "unmodelled_opcodes": [
+     "seq_length",
+     "seq_position"
+    ],
+    "cause": {
+     "PE-04": "patch",
+     "PE-05": "recording",
+     "PE-07": "recording",
+     "PE-08": {
+      "not_sounding": "recording",
+      "uneven": "recording",
+      "same_waveform": "patch"
+     },
+     "PE-09": "recording"
+    }
+   },
+   "37": {
+    "label": "C#2 Staccato",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "89",
+      "diff": 0.092
+     },
+     "onset_ms_worst": {
+      "at": "55",
+      "diff": -0.292
+     },
+     "velocity_curve_db_worst": {
+      "at": "87@99",
+      "diff": 0.041
+     },
+     "end": {
+      "52": {
+       "render_s": 0.557,
+       "diff_s": 0.0011,
+       "ok": true
+      },
+      "70": {
+       "render_s": 0.727,
+       "diff_s": 0.0002,
+       "ok": true
+      },
+      "87": {
+       "render_s": 0.526,
+       "diff_s": 0.0005,
+       "ok": true
+      }
+     }
+    },
+    "matches": {
+     "level": true,
+     "onset": true,
+     "velocity": true,
+     "end": true
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "52": 1.86,
+      "70": 1.93,
+      "87": 0.0
+     },
+     "recording_only": {
+      "52": 0.0,
+      "70": 0.0,
+      "87": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 13.55,
+     "recording_only": 13.55,
+     "over_6db_with_volume": 4,
+     "over_6db_recording_only": 4
+    },
+    "expected_t10_ms": {
+     "vel100_median": 19.4,
+     "vel40_median": 14.1
+    },
+    "expected_level_first_87ms_dbfs": {
+     "52": -40.9,
+     "70": -30.4,
+     "87": -27.8
+    },
+    "variants_per_note": 2,
+    "unmodelled_opcodes": [],
+    "cause": {
+     "PE-04": "patch",
+     "PE-05": "recording",
+     "PE-07": "recording",
+     "PE-08": {
+      "not_sounding": "recording",
+      "uneven": "recording",
+      "same_waveform": "unknown"
+     },
+     "PE-09": "recording"
+    }
+   }
+  }
+ },
+ "listening": {
+  "LV-01": "미실시",
+  "LV-02": "미실시",
+  "LV-03": "미실시",
+  "LV-04": "미실시",
+  "LV-05": "미실시",
+  "LV-06": "미실시",
+  "LV-07": "미실시"
+ }
+}

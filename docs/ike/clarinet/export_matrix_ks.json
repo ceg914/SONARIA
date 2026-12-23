@@ -1,0 +1,42 @@
+{
+ "schema": "ike.export_matrix.v1",
+ "script": "docs/ike/tools/ike_export_matrix.py",
+ "engines": {
+  "P1.5": {
+   "module_sha256": "6b3fe68e465a1430c6c0be8d0695a7170f8c5d960f0a041ec1937b24f65d5973",
+   "patches": {
+    "Clarinet-KS.sfz": {
+     "patch_sha256": "b058975fc03394e11437c0aa26b5eb5bab4f30599a2e417a05d369020587569d",
+     "cases": {
+      "I 전 음역 훑기+화음 2트랙+stem, CPU 부하": {
+       "exports": 24,
+       "files_per_export": 3,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 21.9,
+       "truth_sha256": "fb329be5221225f0",
+       "truth_rms_dbfs": -27.69
+      },
+      "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하": {
+       "exports": 18,
+       "files_per_export": 1,
+       "status": {
+        "done": 18
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 6.7,
+       "truth_sha256": "7e003554f1f7166c",
+       "truth_rms_dbfs": -27.69
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -94,16 +94,16 @@
    "cache_read": 116861
   },
   {
-   "session": "클라리넷 비교 검토(이어서 재확인 두 번)",
+   "session": "클라리넷 비교 검토(이어서 재확인 두 번, 음원 규칙)",
    "stage": "클라리넷",
    "started": "2026-12-23T14:06:11.870Z",
    "tool_uses": 27,
-   "responses": 7,
+   "responses": 8,
    "start_context": 6490,
-   "last_context": 114586,
-   "new_tokens": 136940,
-   "output_tokens": 26916,
-   "cache_read": 431882
+   "last_context": 120211,
+   "new_tokens": 144162,
+   "output_tokens": 28505,
+   "cache_read": 544871
   }
  ],
  "totals": {
@@ -116,30 +116,30 @@
   },
   "클라리넷": {
    "start_context": 11492,
-   "last_context": 295864,
-   "new_tokens": 319580,
-   "output_tokens": 55243,
-   "cache_read": 548743
+   "last_context": 301489,
+   "new_tokens": 326802,
+   "output_tokens": 56832,
+   "cache_read": 661732
   },
   "독립 세션 전체": {
    "start_context": 96670,
-   "last_context": 598095,
-   "new_tokens": 637385,
-   "output_tokens": 87578,
-   "cache_read": 973237
+   "last_context": 603720,
+   "new_tokens": 644607,
+   "output_tokens": 89167,
+   "cache_read": 1086226
   }
  },
  "main_session": {
   "note": "이 대화. 도구 개발, 시험, 문서가 섞여 있다. 이 파일을 만든 때까지의 값이고 마지막 전달까지 쓴 몫은 들어 있지 않다",
-  "responses": 190,
-  "new_tokens": 2327309,
-  "output_tokens": 384235,
-  "cache_read": 48840788
+  "responses": 224,
+  "new_tokens": 2652865,
+  "output_tokens": 437813,
+  "cache_read": 57537348
  },
  "all": {
-  "new_tokens": 2964694,
-  "output_tokens": 471813,
-  "cache_read": 49814025
+  "new_tokens": 3297472,
+  "output_tokens": 526980,
+  "cache_read": 58623574
  },
  "compare_harp_p1": {
   "independent_last_context": 504895,
