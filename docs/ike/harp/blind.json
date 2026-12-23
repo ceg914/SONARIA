@@ -1,0 +1,715 @@
+{
+ "schema": "ike.blind.v3",
+ "instrument": "harp",
+ "date": "2026-12-23",
+ "questions_sha256": "508294db4b552e9d367228f6c56b680269677cc317a54fd57fc4980a6ee4bd94",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Harp | Introduction (Don Freund, David Cutler, Extreme Orchestration)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/harp/introduction",
+   "file": "cache/tor_intro.txt",
+   "text_sha256": "ad0f73dafbb6ed8f9183c18a2680475f55ffc1d20771abcb7f4bdbcf54356605"
+  },
+  {
+   "id": "S2",
+   "title": "Harp | Scoring (Don Freund, David Cutler, Extreme Orchestration)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/harp/scoring",
+   "file": "cache/tor_scoring.txt",
+   "text_sha256": "c81aa08085fa329e206a8991d789869aabc8c100c9e59530346df2b7de3986e6"
+  },
+  {
+   "id": "S3",
+   "title": "Writing for the Harp (Felice Pomeranz, Berklee Today)",
+   "url": "https://www.berklee.edu/news/writing-harp",
+   "file": "cache/berklee.txt",
+   "text_sha256": "58780de1a12d3536281a7f308493933af03565e03162ea71a92ae4c875739d62"
+  },
+  {
+   "id": "S4",
+   "title": "Harp (Philharmonia Orchestra)",
+   "url": "https://philharmonia.co.uk/resources/instruments/harp/",
+   "file": "cache/philharmonia.txt",
+   "text_sha256": "3601a092c8a1c4872e94f279fa97abed54576be97994397742e6b6628207ffc3"
+  },
+  {
+   "id": "S5",
+   "title": "Composing for Harp (Harp Spectrum)",
+   "url": "https://harpspectrum.org/harpworks/composing_for_harp/composing_for_harp.shtml",
+   "file": "cache/hs_composing.txt",
+   "text_sha256": "ac44b6e3974b1a261b0896dd390a255297b3562d45c41e707eb36579a70aa440"
+  },
+  {
+   "id": "S6",
+   "title": "Glossary (Harp Spectrum)",
+   "url": "https://harpspectrum.org/glossary/glossary.shtml",
+   "file": "cache/hs_glossary.txt",
+   "text_sha256": "033932b093d19e71a904d58346c8832397d940a0356684c2d3ebcae9487acd47"
+  },
+  {
+   "id": "S7",
+   "title": "Pedal harp (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+   "file": "cache/wp_pedal.txt",
+   "text_sha256": "837744b64477bd4dff6e901d36e9222f02c20dd31bd2a31fd035908f089349de"
+  },
+  {
+   "id": "S8",
+   "title": "Harp (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Harp",
+   "file": "cache/wp_harp.txt",
+   "text_sha256": "48c9c8ac9b949d55ed19e3bb484172bd6e64f2a12e35f490bc12f35857217730"
+  },
+  {
+   "id": "S9",
+   "title": "The Orchestra: A User's Manual - Harp (Andrew Hugill, 2005 site)",
+   "url": "https://andrewhugill.com/manuals/harps/index.html",
+   "file": "cache/hm_index.txt",
+   "text_sha256": "e191fc6dbc2db2e1e9c0eb2315db8719c1f480080c53d7ba9f8428c23e8c73ac"
+  },
+  {
+   "id": "S10",
+   "title": "The Orchestra: A User's Manual - Harp Range (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/harp_range.html",
+   "file": "cache/hugill_range.txt",
+   "text_sha256": "85f50368d964157246c44c34664d00b3aeefcb3df9071321b70f36f6ab7dfb7f"
+  },
+  {
+   "id": "S13",
+   "title": "Prout 1899, vol. 1 ch. 5 figure summaries (Timbre and Orchestration Resource)",
+   "url": "https://timbreandorchestration.org/treatises/figures/prout/volume-1/chapter-v",
+   "file": "cache/tor_prout.txt",
+   "text_sha256": "d39001382c38d19e288a792ea33deaa8d2bdd1ca49c34a077bca190252839859"
+  },
+  {
+   "id": "S17",
+   "title": "Transposing instrument (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Transposing_instrument",
+   "file": "cache/wp_transp.txt",
+   "text_sha256": "4bb51d5b871e3160c8a2ecf84942bdea05b657a1c41b6f35ef6e37b50b7eeee0"
+  }
+ ],
+ "answers": [
+  {
+   "question": "H01",
+   "status": "answered",
+   "answer": "하프는 이조 악기가 아니라고 분류된다(S9). 이조 악기란 적은 음과 나는 음의 높이가 다르게 적는 악기다(S17). 악보는 피아노처럼 두 단 보표에 적는다(S2). 예외는 하모닉스로, 적은 음보다 한 옥타브 위가 난다(S2).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S9",
+     "excerpt": "Section: Harps Transposing? No",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "하프 항목의 이조 여부 칸에 No라고 적었다. 같은 쪽이 현대 하프를 double-action, 47줄, 7페달로 설명한다"
+    },
+    {
+     "source": "S17",
+     "excerpt": "A transposing instrument is a musical instrument for which music notation is not written at concert pitch (concert pitch is the pitch on a non-transposing instrument such as the piano).",
+     "harp_type": "unspecified",
+     "pitch_convention": "",
+     "says": "이조 악기의 정의. 하프는 언급하지 않는다"
+    },
+    {
+     "source": "S2",
+     "excerpt": "Music for harp is usually written on a grand staff, similar to piano music. Most of the time, the top staff should be in treble clef, and the bottom staff in bass clef.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "두 단 보표에 피아노처럼 적는다"
+    },
+    {
+     "source": "S2",
+     "excerpt": "They sound one octave higher than the written pitch, but should be notated where they are played, not where they sound, with a small circle placed over the note.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "하모닉스는 적은 음보다 한 옥타브 위가 난다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "'적은 음이 그대로 난다'고 문장으로 쓴 자료는 찾지 못했다. S9의 'Transposing? No'를 S17의 정의에 비추어 읽은 것이다."
+  },
+  {
+   "question": "H02",
+   "status": "answered",
+   "answer": "줄은 47개이고, 가장 낮은 줄은 C1, 가장 높은 줄은 G7이다(S10, S5). 맨 아래 C와 D, 맨 위 G, 이 세 줄에는 페달 장치가 없다. 페달을 움직여도 바뀌지 않으므로 연주 전에 플랫, 내추럴, 샤프 가운데 하나로 따로 조율한다(S1, S5, S7). 보통은 C♮, D♮, G♮로 맞춘다고 한다(S7).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S10",
+     "excerpt": "The range is from C1 - G7, and there are distinct registers on the harp, as follows:",
+     "harp_type": "pedal",
+     "pitch_convention": "쪽에 표기법 설명은 없다. S5의 피아노 비교와 맞으므로 과학식 옥타브(C4=가운데 도=MIDI 60)로 판단. C1=MIDI 24, G7=MIDI 103",
+     "says": "음역은 C1에서 G7까지"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Concert grand PEDAL HARPS have 47 strings, or six-and-one-half octaves, almost the full range of the piano. The bottom string is C, three notes above the piano’s lowest A. The top string is G, four notes below the piano’s highest C.",
+     "harp_type": "pedal",
+     "pitch_convention": "옥타브 번호 없이 피아노로 설명한다. 양 끝 음을 넣어 세면 A0 위의 C=C1(MIDI 24), C8 아래의 G=G7(MIDI 103)",
+     "says": "47줄. 맨 아래는 피아노 최저음 A의 바로 위 C, 맨 위는 피아노 최고음 C 아래의 G"
+    },
+    {
+     "source": "S1",
+     "excerpt": "The lowest C and D and highest G are not attached to pedal mechanisms. Before the harpist begins, these strings are tuned to either the flat, natural, or sharp version of the pitches. They must remain that way until the harpist physically retunes the string with a tuning key.",
+     "harp_type": "pedal",
+     "pitch_convention": "옥타브 번호 없음",
+     "says": "맨 아래 C, D와 맨 위 G는 페달과 이어져 있지 않고, 조율 열쇠로 따로 맞춘다"
+    },
+    {
+     "source": "S7",
+     "excerpt": "Three strings have no pedal tuning mechanism: the lowest C and D and the highest G.[4] These strings are normally tuned to C♮, D♮, and G♮ respectively. However, they can also be tuned sharp or flat prior to performance.",
+     "harp_type": "pedal",
+     "pitch_convention": "옥타브 번호 없음",
+     "says": "세 줄은 보통 C♮, D♮, G♮로 조율하고 연주 전에 바꿀 수 있다"
+    },
+    {
+     "source": "S7",
+     "excerpt": "Using octave designations, the range is C♭1 to G♭7.",
+     "harp_type": "pedal",
+     "pitch_convention": "같은 문단이 낮은 끝을 가운데 도에서 세 옥타브 아래의 C♭이라고 하므로 과학식. C♭1=MIDI 23, G♭7=MIDI 102",
+     "says": "C♭장조로 조율했을 때의 음역을 C♭1에서 G♭7로 적었다"
+    },
+    {
+     "source": "S13",
+     "excerpt": "The notes Cb1 and Fb7, which represent the limits of the harp range.",
+     "harp_type": "pedal",
+     "pitch_convention": "쪽에 표기법 설명은 없다. 같은 C♭1을 S7이 가운데 도에서 세 옥타브 아래로 설명하므로 과학식으로 보았다. C♭1=MIDI 23, F♭7=MIDI 100",
+     "says": "Prout(1899)이 든 하프 음역의 한계(자료 정리자의 요약)"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Note that the lowest D and C strings and the top G string do not have any mechanism and are not connected to the pedals, but can be re-tuned beforehand if necessary.",
+     "harp_type": "pedal",
+     "pitch_convention": "옥타브 번호 없음",
+     "says": "맨 아래 D, C와 맨 위 G에는 장치가 없고, 필요하면 미리 다시 조율한다"
+    }
+   ],
+   "conflicts": "맨 위 음: S5는 G, S10은 G7, S7의 음역 문장은 G♭7, S13(1899년 교본 요약)은 F♭7. 맨 아래 음: S5는 C, S10은 C1, S7과 S13은 C♭1. S7은 음역을 C♭1-G♭7로 적으면서 양 끝 줄은 보통 C♮, G♮로 조율한다고도 해서 스스로 어긋난다.",
+   "not_directly_stated": "S5의 'three notes above', 'four notes below'는 양 끝 음을 넣어 세는 것으로 읽었다. 그래야 줄 이름(C, G)과 맞는다."
+  },
+  {
+   "question": "H03",
+   "status": "answered",
+   "answer": "한 손에 동시에 네 음까지다(S4, S3). 엄지와 그다음 세 손가락을 쓰고 새끼손가락은 쓰지 않는다(S4, S1). 새끼손가락이 짧아서 제 위치에 닿지 못하고 다른 손가락의 자세를 흐트러뜨리기 때문이라고 한다(S4, S7). 네 음 화음은 간격이 좁아야 한다(S4).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S4",
+     "excerpt": "Harpists can play only four notes simultaneously in each hand, and 4 note chords must be close together as the stretches become difficult.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "한 손에 동시에 네 음까지, 네 음 화음은 간격이 좁아야 한다"
+    },
+    {
+     "source": "S4",
+     "excerpt": "The harp is played using the thumbs and first three fingers of each hand – harpists don’t use their little fingers as they’re not long enough.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "엄지와 세 손가락을 쓴다. 새끼손가락은 길이가 모자라 쓰지 않는다"
+    },
+    {
+     "source": "S3",
+     "excerpt": "Like a pianist, a harpist can play chords with both hands, but harpists use only four notes per hand. The span of the chord in each hand should not exceed an octave and a fourth.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "한 손 네 음, 한 손의 폭은 한 옥타브와 4도까지"
+    },
+    {
+     "source": "S7",
+     "excerpt": "The little fingers are not used because they are too short and cannot reach the correct position without distorting the position of the other fingers",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "새끼손가락을 쓰지 않는 이유: 짧아서 다른 손가락의 위치를 흐트러뜨린다"
+    },
+    {
+     "source": "S7",
+     "excerpt": "In more modern music, the little finger is used very rarely, for example in simultaneous cluster chords",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "현대곡에서 아주 드물게 쓰는 예외가 있다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Only four fingers are used on each hand: no pinky! Therefore the maximum reach in each hand is the interval of a 10th.",
+     "harp_type": "unspecified",
+     "pitch_convention": "",
+     "says": "한 손 네 손가락, 한 손의 최대 폭은 10도. 페달 하프와 레버 하프를 함께 다루는 문단이다"
+    },
+    {
+     "source": "S1",
+     "excerpt": "Only four fingers from each hand are available to pluck the strings, as the pinky is never used.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "한 손 네 손가락, 새끼손가락은 쓰지 않는다"
+    }
+   ],
+   "conflicts": "한 손의 최대 폭: S5는 10도, S3은 한 옥타브와 4도. 새끼손가락: S1은 '절대 쓰지 않는다'고 하고, S7은 현대곡의 클러스터 화음처럼 아주 드물게 쓰는 예가 있다고 한다.",
+   "not_directly_stated": "두 손으로 동시에 몇 음까지인지 직접 쓴 문장은 찾지 못했다. 한 손 네 음을 두 손으로 치면 여덟 음이지만 이것은 계산이다."
+  },
+  {
+   "question": "H04",
+   "status": "answered",
+   "answer": "페달 하프는 페달 하나를 움직이면 그 음이름의 모든 옥타브 줄이 함께 바뀐다(예: F♮ 전부가 F♯로)(S5, S1). 다만 맨 아래 D, C와 맨 위 G는 페달과 이어져 있지 않아 바뀌지 않는다(S5). 레버 하프는 줄마다 위쪽에 레버가 있어 보통 왼손으로 한 줄씩 바꾸고, 옥타브마다 다르게 둘 수 있다(S5, S8). 줄 하나의 변화 폭은 페달이 반음 두 개(플랫, 내추럴, 샤프), 레버가 반음 하나다(S5).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S5",
+     "excerpt": "Pedal harps have pedals that simultaneously change all octaves of any given note, so one pedal change will result, for example, in all F naturals becoming F#, or all B naturals becoming Bb.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "페달 하나가 한 음이름의 모든 옥타브를 바꾼다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Lever harps, on the other hand, can be set however the composer wishes, with one F# and two Bbs, for example, and all the other Fs and Bs natural.",
+     "harp_type": "lever",
+     "pitch_convention": "",
+     "says": "레버는 줄마다 다르게 둘 수 있다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "are used to change all octaves of each note by two half-tones, flat (in the highest position) to natural (middle position) to sharp (lowest position).",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "페달은 플랫, 내추럴, 샤프로 반음 두 개를 바꾼다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Note that the lowest D and C strings and the top G string do not have any mechanism and are not connected to the pedals, but can be re-tuned beforehand if necessary.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "맨 아래 D, C와 맨 위 G는 페달로 바뀌지 않는다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Lever harps have a manually controlled device (flip-up lever, cam lever, or blade) at the top of each string that can change each string by one half-tone: flat to natural or natural to sharp. The left hand usually changes levers.",
+     "harp_type": "lever",
+     "pitch_convention": "",
+     "says": "레버는 줄마다 있고 반음 하나만 바꾸며, 보통 왼손으로 움직인다"
+    },
+    {
+     "source": "S8",
+     "excerpt": "On lever harps a string's note is changed by flipping a lever. Each lever acts on a single string, shortening it enough to raise the pitch by a chromatic sharp.",
+     "harp_type": "lever",
+     "pitch_convention": "",
+     "says": "레버 하나는 줄 하나만 짧게 해서 반음 올린다"
+    },
+    {
+     "source": "S1",
+     "excerpt": "Each pedal affects all of the strings with a given note name. For example, the D pedal changes the pitch for D strings in every octave; the F pedal alters all F strings.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "페달 하나는 같은 음이름의 줄 전부에 작용한다"
+    },
+    {
+     "source": "S1",
+     "excerpt": "By shifting them to the middle slot, a C major scale is possible, and lowering all the pedals forms C# major.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "가운데는 C장조(내추럴), 맨 아래는 C♯장조(샤프)"
+    },
+    {
+     "source": "S8",
+     "excerpt": "On pedal harps depressing the pedal one step turns geared levers on the strings for all octaves of a single pitch (for example, pressing the C pedal will make every C note a C sharp).",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "페달을 한 단계 밟으면 그 음의 모든 옥타브가 바뀐다. 예로 C가 C♯이 된다고 든다"
+    }
+   ],
+   "conflicts": "페달 한 단계의 결과: S8은 한 단계 밟으면 C가 C♯가 된다고 예를 들지만, S1과 S5는 맨 위가 플랫, 가운데가 내추럴, 맨 아래가 샤프라고 한다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "H05",
+   "status": "answered",
+   "answer": "페달은 일곱 개이고(S3) 음이름 하나씩을 맡는다(S4). 왼발이 D, C, B 셋, 오른발이 E, F, G, A 넷을 움직인다(S3). 위치는 세 단계로, 맨 위가 플랫, 가운데가 내추럴, 맨 아래가 샤프다(S3). 내릴 때마다 원판이 줄을 짧게 해 반음씩 올린다(S7). 각 위치에 홈이 있어 계속 밟고 있지 않아도 된다(S7).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S3",
+     "excerpt": "The left foot moves the first three pedals affecting the notes D, C, and B, and the right foot manipulates four pedals affecting the notes E, F, G, and A.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "왼발은 D, C, B, 오른발은 E, F, G, A"
+    },
+    {
+     "source": "S3",
+     "excerpt": "When a pedal is in the uppermost position (the flat position), all the strings that a given pedal affects will be flatted. For instance, when the A pedal is in the uppermost position, all of the A notes on the instrument will sound as Ab.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "맨 위 위치는 플랫"
+    },
+    {
+     "source": "S3",
+     "excerpt": "With the pedal in the middle position (the natural position), A naturals are produced. When it is in the lower, all A notes are sharped.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "가운데는 내추럴, 아래는 샤프"
+    },
+    {
+     "source": "S7",
+     "excerpt": "In the middle position, the top disc's pins press against the string, resulting in natural notes and giving the scale of C♮ major if all pedals are used. In the bottom position, the second, lower disc operates, shortening the string again to create a sharp",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "가운데에서는 위 원판, 아래에서는 둘째 원판이 줄을 짧게 한다"
+    },
+    {
+     "source": "S7",
+     "excerpt": "In each position the pedal can be secured in a notch so the foot does not have to continuously hold it in position (unlike piano pedals).",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "홈에 걸리므로 계속 밟고 있지 않아도 된다"
+    },
+    {
+     "source": "S4",
+     "excerpt": "When the pedals are depressed to the middle position, turning pins stretch the string slightly, raising the pitch to a natural.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "가운데 위치에서 핀이 줄을 조금 당겨 내추럴이 된다고 설명한다"
+    },
+    {
+     "source": "S6",
+     "excerpt": "When the pedal is depressed to the lowest notch, the upper discs rotate in the same way raising the string another half-step and the C naturals become C sharps.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "맨 아래로 밟을 때도 위 원판이 돈다고 쓴다(Rensch 인용)"
+    },
+    {
+     "source": "S8",
+     "excerpt": "The small pegs gently contact the string near the tuning peg, changing the vibrating length, but not the tension, and hence the pitch of the string.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "핀은 장력이 아니라 울리는 길이를 바꾼다"
+    },
+    {
+     "source": "S4",
+     "excerpt": "Each pedal controls all the strings of that pitch (so by depressing the C pedal you change all the Cs on the harp.)",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "페달 하나가 같은 음이름의 줄 전부를 맡는다"
+    }
+   ],
+   "conflicts": "음이 올라가는 원리: S4는 핀이 줄을 당겨 늘인다고 하고, S7은 울리는 길이를 짧게 한다고 하며, S8은 길이만 바뀌고 장력은 바뀌지 않는다고 한다. 샤프로 갈 때 도는 원판: S6은 위 원판이 다시 돈다고 쓰고, S7은 둘째(아래) 원판이 움직인다고 쓴다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "H06",
+   "status": "answered",
+   "answer": "모든 페달이 맨 위(풀린 위치)에 있으면 C♭장조, 곧 C♭, D♭, E♭, F♭, G♭, A♭, B♭이다(S1, S4, S7). 페달 장치가 없는 세 줄(맨 아래 C, D와 맨 위 G)은 따로 맞춘 음 그대로다(S1, S7).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S1",
+     "excerpt": "When all of the pedals are raised to the default position, the notes of Cb major are playable throughout the instrument’s range: Cb, Db, Eb, Fb, Gb, Ab, Bb.",
+     "harp_type": "pedal",
+     "pitch_convention": "옥타브 번호 없음",
+     "says": "모두 올린 기본 위치에서는 C♭장조"
+    },
+    {
+     "source": "S4",
+     "excerpt": "When the pedals are raised the strings are in their flat position and the pitches of the strings are: Cb, Db, Eb, Fb, Gb, Ab, Bb, etc.",
+     "harp_type": "pedal",
+     "pitch_convention": "옥타브 번호 없음",
+     "says": "페달을 올리면 줄은 모두 플랫"
+    },
+    {
+     "source": "S7",
+     "excerpt": "In the normal state (pedals not operated) the strings are tuned to all flat pitches, the scale of C♭ major.",
+     "harp_type": "pedal",
+     "pitch_convention": "옥타브 번호 없음",
+     "says": "페달을 쓰지 않은 상태는 C♭장조"
+    },
+    {
+     "source": "S7",
+     "excerpt": "These strings are normally tuned to C♮, D♮, and G♮ respectively.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "장치가 없는 세 줄은 보통 내추럴로 맞춘다"
+    },
+    {
+     "source": "S1",
+     "excerpt": "The lowest C and D and highest G are not attached to pedal mechanisms.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "세 줄은 페달과 이어져 있지 않다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "S1은 C♭장조가 음역 전체에서 된다고 쓰지만, 같은 문서가 맨 아래 C, D와 맨 위 G는 페달과 이어져 있지 않다고 하므로 이 세 줄은 빼고 읽어야 한다."
+  },
+  {
+   "question": "H07",
+   "status": "answered",
+   "answer": "한 음이름의 줄은 한 번에 한 가지 상태뿐이라 A♭과 A♮를 A줄로 함께 낼 수 없다(S1). 한쪽을 이명동음으로 다른 줄에 적으면 된다(S3). 다만 D♮, G♮, A♮는 이명동음으로 바꿔 낼 수 없다(S5). 어떻게 맞춰도 한 옥타브에 일곱 음까지다(S7). 페달은 두 개까지, 서로 다른 발일 때 동시에 바꾼다(S1). 빠르고 많은 반음 진행은 어려운 것으로 꼽힌다(S5). 빠른 곡에서는 반음 진행 앞에 한 박 쉼표를 두면 도움이 된다(S3). 페달은 올릴 때보다 내릴 때 빠르다(S5). 일곱 개를 모두 다시 맞추는 데는 3-4초쯤이라고 하나 원문에 물음표가 붙어 있다(S1).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S1",
+     "excerpt": "If the A pedal is in the raised, flatted position, A-flat will occur in every octave. At that moment, playing an A-natural or A-sharp is impossible.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "A 페달이 플랫이면 그 순간 A♮와 A♯는 낼 수 없다(A줄 기준)"
+    },
+    {
+     "source": "S3",
+     "excerpt": "Harpists can play a flatted note and a natural note at the same time by thinking of the flatted (or sharped) note enharmonically. The Gb, therfore, would be written as an F#.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "G♭과 G♮는 G♭을 F♯로 적으면 함께 낼 수 있다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "The harp can play any note enharmonically except for D natural, G natural and A natural.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "D♮, G♮, A♮는 다른 줄로 대신할 수 없다"
+    },
+    {
+     "source": "S1",
+     "excerpt": "Up to two pedal changes at a time are possible, but the pedals must be operated by opposite feet.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "동시에 두 개까지, 서로 다른 발로"
+    },
+    {
+     "source": "S3",
+     "excerpt": "It is more difficult to move three pedals at once or two pedals on the same side of the instrument, let’s say the F and G which are both on the right side. Several pedals can be moved at slower tempos.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "세 개를 한꺼번에, 또는 같은 쪽 두 개를 움직이는 것은 더 어렵다"
+    },
+    {
+     "source": "S1",
+     "excerpt": "Though it is possible to reset even all seven of the pedals in a relatively short amount of time (three to four seconds?), such requirements should not be frequent.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "일곱 개를 모두 바꾸는 데 3-4초쯤(원문에 물음표)"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Every accidental, key change or glissando requires pedal movement – allow time for it.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "임시표, 조바꿈, 글리산도마다 페달 시간을 준다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Abundant rapid chromaticism (think Chopin).",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "연주하기 어려운 것 목록의 첫째: 빠르고 많은 반음 진행"
+    },
+    {
+     "source": "S7",
+     "excerpt": "No matter how the pedals are set, the pedal harp still has only seven strings per octave and therefore can play seven notes per octave.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "어떻게 맞춰도 한 옥타브에 일곱 음까지다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "You can push the pedals down (flat to natural to sharp) faster than you can raise them (sharp to natural to flat). Still, both these moves can be done very quickly.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "내리는 쪽이 올리는 쪽보다 빠르지만 둘 다 아주 빠르게 할 수 있다"
+    },
+    {
+     "source": "S3",
+     "excerpt": "For faster tempos, writing a beat of rest for the harpist will help the setup for chromatic passages.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "빠른 곡의 반음 진행에는 한 박 쉼표를 두면 도움이 된다"
+    },
+    {
+     "source": "S3",
+     "excerpt": "Pop songs that modulate up a half step, such as those by Stevie Wonder (e.g., “You Are the Sunshine of My Life”) are challenging because all seven pedals must be rearranged to move from C major to Db major.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "C장조에서 D♭장조로 갈 때 일곱 개를 모두 바꾼다고 쓴다"
+    }
+   ],
+   "conflicts": "같은 발의 페달 두 개: S1은 동시에 바꿀 수 없다고 하고, S3은 더 어렵지만 느리면 된다고 한다. 동시에 바꾸는 수: S1은 두 개까지, S3은 느린 빠르기에서는 여러 개도 된다고 한다.",
+   "not_directly_stated": "페달 하나를 바꾸는 데 걸리는 시간을 초로 말한 자료는 찾지 못했다. S3은 C장조에서 D♭장조로 갈 때 페달 일곱 개를 모두 바꾼다고 쓰는데, 페달 위치로 따져 보면 C와 F는 내추럴 그대로여서 다섯 개다. 이 계산은 조사자가 한 것이고, 자료가 말한 것이 아니다."
+  },
+  {
+   "question": "H08",
+   "status": "answered",
+   "answer": "줄을 건너뛸 수 없으므로 모든 줄을 미리 맞춰 두고, 그 음들로만 할 수 있다(S2). 페달 하프는 온음계, 5음음계, 온음음계, 감화음 등이 된다(S5). 원하지 않는 음은 이명동음으로 다른 줄과 같은 음이 되게 맞춰 없앤다(S3). 이렇게 하면 네 가지 음만으로도 할 수 있어 여러 7화음이 된다(S2). 일부 줄을 막는 방법은 시험해 본 예로만 나온다(S5). 레버 하프는 조율된 음에 묶인다(S5).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S2",
+     "excerpt": "They cannot, however, skips strings. For this reason, all of the strings must be tuned accordingly.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "글리산도는 줄을 건너뛸 수 없어 모든 줄을 맞춰 두어야 한다"
+    },
+    {
+     "source": "S2",
+     "excerpt": "Through the use of enharmonics, it is possible to gliss as few as four sounding pitches, making many kinds of 7th chords possible.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "이명동음을 쓰면 네 음만으로도 되고 여러 7화음이 된다"
+    },
+    {
+     "source": "S3",
+     "excerpt": "Since it is not possible to pluck specific strings in a glissando, doubling notes with their enharmonic equivalents eliminates unwanted tones such as the fourth and sixth degrees in the chord scale of the G7, as shown in example 6.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "이명동음으로 겹쳐 원하지 않는 음(예: G7의 4도와 6도)을 없앤다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "In both cases, remember that every note of the scale must be accounted for (unless you stop some notes, as Ray Pool has experimented with).",
+     "harp_type": "unspecified",
+     "pitch_convention": "",
+     "says": "페달 하프와 레버 하프 둘 다에 해당하는 말. 일곱 음 모두를 정해야 하고, 일부 음을 막는 방법은 시험해 본 예로만 든다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Glissandos for the pedal harp can be in any arrangement you want – diatonic, pentatonic, whole note, diminished, etc.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "페달 하프는 온음계, 5음음계, 온음음계, 감화음 등으로 할 수 있다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "but glissandos for lever harps are limited to the notes available depending on how the instrument is tuned (in C or Eb).",
+     "harp_type": "lever",
+     "pitch_convention": "",
+     "says": "레버 하프는 조율된 음에 묶인다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "S5의 '원하는 대로'는 넓게 쓴 말이다. S2의 '네 음까지 줄일 수 있다'와 함께 읽어야 한다. 어떤 화음이 안 되는지 한계를 모두 밝힌 자료는 찾지 못했다."
+  },
+  {
+   "question": "H09",
+   "status": "answered",
+   "answer": "뜯은 뒤에는 따로 소리를 이어 줄 수단이 없어, 저절로 사그라들거나 다시 뜯거나 막을 때까지 울린다(S5, S1). 낮은 줄은 길게 울리고 높은 줄은 짧다(S1, S5). 그래서 낮은 음역의 빠른 음은 흐려진다(S4). 멈추려면 손가락이나 편 손을 줄에 대어 막는다(S1).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S1",
+     "excerpt": "Once the strings have been plucked, they ring freely until they stop vibrating or are actively damped. The lower strings naturally sustain longer than higher ones, which are substantially brighter and more percussive.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "막기 전까지 울리며, 낮은 줄이 높은 줄보다 길게 울린다"
+    },
+    {
+     "source": "S1",
+     "excerpt": "To dampen the strings, it is possible to stop the vibrations by pressing against them with fingers or an open hand.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "손가락이나 편 손으로 눌러 멈춘다"
+    },
+    {
+     "source": "S5",
+     "excerpt": "The upper notes have very little sustain, so writing long, tied notes in the treble is useless. The bass notes, however, have an extremely long sustain, and often need muffling before proceeding to the next chord.",
+     "harp_type": "unspecified",
+     "pitch_convention": "",
+     "says": "높은 음은 거의 이어지지 않고, 낮은 음은 아주 길어 막아야 할 때가 많다. 두 하프를 함께 다루는 문단이다"
+    },
+    {
+     "source": "S4",
+     "excerpt": "At the bottom of the harp single notes or chords work well, but running notes just become a blur because this area is so resonant.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "낮은 음역의 빠른 음은 울림 때문에 흐려진다"
+    },
+    {
+     "source": "S4",
+     "excerpt": "Unless specified a harpist will allow notes to ring until they have to be stopped (e.g. to change pedals).",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "지시가 없으면 울리게 두고, 페달을 바꿀 때 등에만 막는다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "몇 초 동안 울리는지 음역별로 잰 값은 찾지 못했다. S5의 '몇 초에 걸쳐'와 장보기 비유가 가장 구체적이다."
+  },
+  {
+   "question": "H10",
+   "status": "answered",
+   "answer": "줄의 가운데를 손으로 막고 그 바로 위를 뜯으면 본래 음보다 한 옥타브 위가 난다(S5, S6). 소리 나는 음이 아니라 뜯는 줄의 음을 적고 위에 작은 동그라미를 붙인다. 나는 음은 적은 음보다 한 옥타브 높다(S2, S3). 음역은 높은음자리표와 낮은음자리표 보표 안의 음에서만 효과가 있고(S2), Prout(1899)은 B♭2에서 D5를 권한다(S13). 플랫 위치의 개방현에서 가장 잘 울린다(S5). 세기는 mf 이하만 된다(S2).",
+   "harp_type": "pedal",
+   "evidence": [
+    {
+     "source": "S5",
+     "excerpt": "Harmonics are produced by \"stopping\" the string at its midpoint and plucking the string just above that point, producing a note an octave higher than normal, with a clear, bell-like tone. Notate harmonics on the string where they are played, not where they sound.",
+     "harp_type": "unspecified",
+     "pitch_convention": "",
+     "says": "줄 가운데를 막고 바로 위를 뜯어 한 옥타브 위를 낸다. 뜯는 줄의 음을 적는다"
+    },
+    {
+     "source": "S2",
+     "excerpt": "They sound one octave higher than the written pitch, but should be notated where they are played, not where they sound, with a small circle placed over the note.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "적은 음보다 한 옥타브 위가 나고, 작은 동그라미를 붙인다"
+    },
+    {
+     "source": "S2",
+     "excerpt": "This technique is possible only mf and softer (a harmonic played f will not sound much louder than one marked p), and is effective only on pitches that fall within the treble and bass clef staves.",
+     "harp_type": "pedal",
+     "pitch_convention": "보표로만 말한다. 덧줄 없이 읽으면 적은 음 G2-F5(과학식)로 환산되지만 원문에는 음이름이 없다",
+     "says": "mf 이하에서, 두 보표 안의 음에서만 효과가 있다"
+    },
+    {
+     "source": "S13",
+     "excerpt": "The notes Bb2 and D5. This is the range within which Prout recommends writing harmonics for the harp.",
+     "harp_type": "pedal",
+     "pitch_convention": "쪽에 표기법 설명은 없다. 같은 쪽의 하프 최저음 C♭1을 H02의 페달 하프 위키백과 문서이 가운데 도에서 세 옥타브 아래로 설명하므로 과학식으로 보았다. B♭2=MIDI 46, D5=MIDI 74",
+     "says": "Prout이 권하는 하모닉스 음역(자료 정리자의 요약)"
+    },
+    {
+     "source": "S5",
+     "excerpt": "Harmonics sound best on open strings, that is, as a flat on the pedal harp, or with the lever disengaged on the lever harp.",
+     "harp_type": "unspecified",
+     "pitch_convention": "",
+     "says": "페달 하프는 플랫, 레버 하프는 레버를 푼 상태의 개방현에서 가장 좋다"
+    },
+    {
+     "source": "S6",
+     "excerpt": "A note with a small \"o\" above it is meant to be performed as a harmonic. Single, double, and rarely, triple harmonics may be played at the same moment by the harp player.",
+     "harp_type": "unspecified",
+     "pitch_convention": "",
+     "says": "동그라미 표시와, 하나나 둘, 드물게 셋까지 함께 낼 수 있다는 설명"
+    },
+    {
+     "source": "S3",
+     "excerpt": "As many as three notes in close range can be played by the left hand and one note in the right hand.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "왼손은 가까운 세 음까지, 오른손은 한 음"
+    },
+    {
+     "source": "S2",
+     "excerpt": "Both hands can play harmonics, and the left hand can actually execute two at a time, as long as the interval between the two doesn’t exceed a fourth.",
+     "harp_type": "pedal",
+     "pitch_convention": "",
+     "says": "왼손은 4도 안에서 두 음까지"
+    }
+   ],
+   "conflicts": "음역: S2는 높은음자리표와 낮은음자리표 보표 안, S13은 B♭2-D5로 폭이 다르다. 왼손으로 함께 내는 수: S2는 4도 안의 두 음, S3은 가까운 세 음까지라고 한다.",
+   "not_directly_stated": "S3은 실용 음역을 악보 그림(Example 7)으로만 보여 주고 본문에는 음이름이 없어 쓰지 않았다. S13은 원전 문장이 아니라 그림 요약이다. '적은 음' 기준이라는 것은 같은 쪽이 하모닉스를 뜯는 줄로 적는 관행을 설명하는 데서 읽었다."
+  }
+ ],
+ "independence": {
+  "level": "full",
+  "checked_by": "본 조사 세션",
+  "tool_calls": 23,
+  "forbidden_path_hits": 0,
+  "searched": [
+   "/home/user/SONARIA",
+   "step0-samples",
+   "/tmp/hp",
+   "docs/ike",
+   "instrument_profiles"
+  ],
+  "given": "질문 파일, 본문 추출 도구, 열리는 사이트 목록, 세션 토큰 목표(10만)",
+  "limits": "같은 모델이다. 열리는 사이트 목록은 본 조사 세션이 정했다. 본 조사 세션은 이 파일을 커밋하기 전에 답을 보지 않았지만, 같은 사이트의 문서를 먼저 읽고 있었다",
+  "session_output_sha256": "5b947055ff0d800fe5ca7cb01b596711d03f94cf0f3c94b15aedde0a3b5201fc",
+  "subagent_tokens": 159503
+ }
+}
