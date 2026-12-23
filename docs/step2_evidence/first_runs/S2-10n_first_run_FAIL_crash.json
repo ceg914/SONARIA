@@ -1,0 +1,31 @@
+{
+ "id": "S2-10n",
+ "status": "FAIL",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-23T06:15:12+0000"
+ },
+ "criterion": "종료 코드 0, 오프라인은 메모리 렌더와 비트 동일, 실시간은 소리가 남",
+ "results": {
+  "offline": {
+   "exit_code": -5,
+   "renders_finished": 12,
+   "good": 10,
+   "assert": [
+    "Assert failed: ampegOut.data()"
+   ],
+   "ok": false
+  },
+  "live": {
+   "exit_code": 0,
+   "renders_finished": 24,
+   "good": 24,
+   "assert": [],
+   "ok": true
+  }
+ }
+}

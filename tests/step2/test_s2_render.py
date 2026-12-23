@@ -455,3 +455,212 @@ def test_s2_10l_export_under_load(native, tmp_path):
         "exports": {"idle": 4, "loaded": 24}, "different": different, "notes_checked": len(errors), "notes_cut": cut,
         "worst_level_error_db": round(max(abs(v) for v in errors), 2), "gain_spread_db": gain_spread, "real": real})
     assert ok, (different, cut, gain_spread, real)
+
+
+# ---------------------------------------------------------------- S2-10m
+def _sine_doc(paths: dict[str, tuple[str, str]], count: int = 8):
+    """트랙마다 1초 간격으로 0.75초씩 누르는 음. 건반은 _long_sine_sfz의 6개를 돌려 쓴다."""
+    from sonaria.model.entities import Note, new_id
+
+    doc = _project(paths, bars=(count + 1) // 2)
+    for nid in list(doc.notes):
+        doc.pop_note(nid)
+    for clip in list(doc.clips.values()):
+        for i in range(count):
+            doc.put_note(Note(id=new_id(), clip_id=clip.id, pitch=(60, 62, 64, 67, 69, 72)[i % 6], start_tick=i * 1920, length_tick=1440, velocity=100))
+    return doc.snapshot()
+
+
+def _truncate(folder: Path, keep: int) -> None:
+    for f in folder.glob("*.wav"):
+        f.write_bytes(f.read_bytes()[:keep])
+
+
+def test_s2_10m_missing_sound_is_not_success(native, tmp_path):
+    """소리가 빠졌을 수 있으면 done이라고 하지 않는다. 기준: docs/ike/IKE_P051_TEST_PLAN.md 3장."""
+    if "sfizz" not in native.available_backends():
+        record("S2-10m", "SKIPPED", {"reason": "이 빌드에 sfizz가 없음"})
+        pytest.skip("sfizz 없음")
+    from sonaria.audio.render import render_project
+
+    n = iter(range(1000))
+
+    def run(prep=None, at=None, others=0, kind="sfizz", existing=False):
+        d = tmp_path / f"c{next(n)}"
+        out = d / "out"
+        out.mkdir(parents=True)
+        tracks = {}
+        for k in range(others + 1):  # t0이 고장 내는 트랙, 나머지는 멀쩡한 트랙
+            tracks[f"t{k}"] = (kind, _long_sine_sfz(d / f"i{k}")[0])
+        bad = d / "i0"
+        if prep:
+            prep(bad)
+        if existing:
+            (out / "o.wav").write_bytes(b"old file")
+        r = render_project(native, _sine_doc(tracks), None, _settings(out / "o.wav", bit_depth=32), search_dirs=[],
+                           fault=(lambda k: at(bad) if k == 0 else None) if at else None)
+        return r, sorted(p.name for p in out.iterdir()), out / "o.wav"
+
+    delete = lambda p: [f.unlink() for f in p.glob("*.wav")]  # noqa: E731
+    res, ok = {}, {}
+
+    def check(name, r, files, passed):
+        ok[name] = bool(passed)
+        res[name] = {"status": r.status, "error": r.error_key, "detail": r.error_detail[:120], "warnings": r.warnings, "files": files, "ok": ok[name]}
+
+    r, files, _ = run()
+    check("정상", r, files, r.status == "done" and not r.warnings)
+
+    r, files, _ = run(prep=lambda p: (p / "s64.wav").unlink())
+    named = getattr(r, "missing_samples", [])
+    check("1 처음부터 샘플 하나 없음", r, files, r.status == "done_with_warnings" and [m[1] for m in named] == ["t0"] and "s64.wav" in str(named))
+
+    r, files, _ = run(prep=lambda p: _truncate(p, 60000))
+    check("2 처음부터 잘린 샘플", r, files, r.status != "done")
+
+    def short(p):  # 3000표본보다 짧은 파일은 sfizz가 통째로 읽어 두는 다른 경로를 탄다
+        for f in p.glob("*.wav"):
+            sf.write(f, np.full(2000, 0.3, np.float32), 44100, subtype="FLOAT")
+        _truncate(p, 4000)
+    r, files, _ = run(prep=short)
+    check("2 처음부터 잘린 짧은 샘플", r, files, r.status != "done")
+
+    for label, act in (("3 렌더 중 삭제", delete), ("4 렌더 중 잘림", lambda p: _truncate(p, 60000))):
+        r, files, out = run(at=act, existing=True)
+        check(label, r, files, r.status == "failed" and files == ["o.wav"] and out.read_bytes() == b"old file")
+        r, files, _ = run(at=act, others=2)
+        check(label + "(3트랙 중 하나)", r, files, r.status == "failed" and files == [])
+
+    for label, act in (("5 SFZ 파일 없음", lambda p: (p / "long.sfz").unlink()), ("5 모든 샘플 없음", delete)):
+        r, files, _ = run(prep=act)
+        check(label, r, files, r.status == "failed" and files == [])
+    r, files, _ = run(prep=lambda p: (p / "long.sfz").unlink(), others=1)
+    check("6 트랙 일부만 못 불러옴", r, files, r.status == "done_with_warnings" and len(r.problems) == 1)
+
+    # 7 동시에 실행해도 서로의 실패가 섞이지 않는다
+    ref = sf.read(run()[2], dtype="float32")[0]
+    got: dict = {}
+    ts = [threading.Thread(target=lambda k=k: got.__setitem__(k, run(at=delete if k % 2 else None))) for k in range(6)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    st = [got[k][0].status for k in range(6)]
+    same = all(np.array_equal(ref, sf.read(got[k][2], dtype="float32")[0]) for k in (0, 2, 4) if got[k][0].files)
+    ok["7 동시 실행"] = st == ["done", "failed"] * 3 and same
+    res["7 동시 실행"] = {"status": st, "good_files_identical": same, "ok": ok["7 동시 실행"]}
+
+    # 9 오탐: 이미 다 읽은 샘플 파일이 지워진 경우는 소리가 빠지지 않는다
+    d = tmp_path / "late"
+    path = _long_sine_sfz(d)[0]
+    src = _sine_doc({"t0": ("sfizz", path)}, count=8)
+    plain = render_project(native, src, None, _settings(tmp_path / "late_a.wav", bit_depth=32), search_dirs=[])
+    late = render_project(native, src, None, _settings(tmp_path / "late_b.wav", bit_depth=32), search_dirs=[], fault=lambda k: delete(d) if k == 6 else None)
+    same = late.status == "done" and np.array_equal(sf.read(plain.files[0], dtype="float32")[0], sf.read(late.files[0], dtype="float32")[0])
+    check("9 다 읽은 뒤 삭제", late, [], same)
+    for ext, sub in (("flac", "PCM_16"), ("ogg", "VORBIS"), ("aiff", "PCM_24")):  # 다른 형식의 정상 샘플
+        d = tmp_path / ext
+        path = _long_sine_sfz(d)[0]
+        for f in d.glob("*.wav"):
+            x, sr = sf.read(f)
+            sf.write(f.with_suffix("." + ext), x, sr, subtype=sub)
+        Path(path).write_text(Path(path).read_text(encoding="utf-8").replace(".wav", "." + ext), encoding="utf-8")
+        r = render_project(native, _sine_doc({"t0": ("sfizz", path)}), None, _settings(tmp_path / f"{ext}.wav", bit_depth=32), search_dirs=[])
+        silent = r.peak_dbfs < -40  # sfizz 1.2.3은 AIFF의 샘플레이트를 0으로 읽어 소리를 내지 못한다. 그때는 done이면 안 된다
+        check(f"9 {ext} 샘플", r, [], r.status == ("done_with_warnings" if silent else "done"))
+        res[f"9 {ext} 샘플"]["peak_dbfs"] = r.peak_dbfs
+    inst = {**synth_instruments(), **real_instruments()}
+    for name, kind in (("sf2", "fluidsynth"), ("sf3", "fluidsynth"), ("sfz", "sfizz"), ("fluidr3", "fluidsynth"), ("vsco_harp", "sfizz"), ("vsco_flute", "sfizz"), ("sfz", "liquidsfz")):
+        if inst.get(name) and kind in native.available_backends():
+            r = render_project(native, _project({"a": (kind, inst[name])}, bars=2).snapshot(), None, _settings(tmp_path / f"n_{name}_{kind}.wav"), search_dirs=[])
+            check(f"9 정상 {name}({kind})", r, [], r.status == "done" and not r.warnings)
+
+    measured = {}
+    if "liquidsfz" in native.available_backends():
+        r, files, _ = run(at=delete, kind="liquidsfz")
+        measured["liquidsfz 렌더 중 삭제"] = {"status": r.status, "files": files}
+    record("S2-10m", "PASS" if all(ok.values()) else "FAIL", {"criterion": "IKE_P051_TEST_PLAN 3장", "cases": res, "measured_only": measured})
+    assert all(ok.values()), [k for k, v in ok.items() if not v]
+
+
+def test_s2_10m_messages():
+    """경고 종류마다 맞는 문구가 나온다. 클리핑이 아닌 경고에 클리핑 문구가 나오면 안 된다."""
+    from sonaria.audio.render import RenderResult
+    from sonaria.ui.audio_ui import render_message
+    from sonaria.core.strings import tr
+
+    base = dict(files=[Path("a.wav")], frames=48000)
+    clip = tr("render.warn.clipped", count=3)
+    cases = {
+        "clipped": (RenderResult("done_with_warnings", warnings=["render.warn.clipped"], clipped_samples=3, **base), [clip], []),
+        "missing": (RenderResult("done_with_warnings", warnings=["render.warn.missing_samples"], missing_samples=[("id", "하프", 2, "a.wav")], **base), ["하프", "a.wav"], ["0 dBFS"]),
+        "problems": (RenderResult("done_with_warnings", warnings=["render.warn.problems"], problems=[("id", "audio.problem.load_failed", "x")], **base), [tr("render.warn.problems", count=1)], ["0 dBFS"]),
+        "dropped": (RenderResult("done_with_warnings", warnings=["render.warn.notes_dropped"], dropped_notes=5, **base), ["5"], ["0 dBFS"]),
+        "unread": (RenderResult("failed", error_key="render.error.sample_read", error_detail="a.wav"), ["a.wav"], ["render."]),
+        "nothing": (RenderResult("failed", error_key="render.error.no_tracks", error_detail="1"), ["실패"], ["render."]),
+    }
+    for name, (r, want, unwanted) in cases.items():
+        text, _ok = render_message(r, 48000)
+        assert all(w in text for w in want) and not any(u in text for u in unwanted), (name, text)
+        assert _ok == (r.status != "failed")
+
+
+# ---------------------------------------------------------------- S2-10n
+CROWD = """
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, sys.argv[1])
+import sonaria_native as sn
+folder, live = Path(sys.argv[2]), sys.argv[3] == "live"
+
+def render(name):
+    e = sn.Engine(48000.0, 4096, 960)
+    t = e.add_track("p", "sfizz", str(folder / name), 0, 0, 256, not live, "standard")
+    if live:
+        e.enable_capture(19200)
+        e.open_device(-1, 48000.0, 256, True)
+    for k in range(128):
+        e.live_note(t, k, 100, True)
+    if live:
+        import time
+        e.start_device()
+        time.sleep(0.5)
+        e.stop_device()
+        x = e.take_capture()
+    else:
+        x = e.render(19200, 512)
+    e.shutdown()
+    return x
+
+for kind in ("free", "choke"):
+    truth = None if live else render(f"{kind}_ram.sfz")
+    for _ in range(12):
+        x = render(f"{kind}.sfz")
+        good = (len(x) and np.abs(x).max() > 1e-3) if live else np.array_equal(truth, x)
+        print("RESULT", kind, int(bool(good)), flush=True)
+print("END", flush=True)
+"""
+
+
+def test_s2_10n_more_notes_than_read_queue(native, tmp_path):
+    """읽기 대기열보다 많은 음이 한순간에 시작돼도 죽거나 소리가 빠지지 않는다. 기준: STEP_2_TEST_PLAN 14장."""
+    if "sfizz" not in native.available_backends():
+        record("S2-10n", "SKIPPED", {"reason": "이 빌드에 sfizz가 없음"})
+        pytest.skip("sfizz 없음")
+    t = np.arange(3 * 44100) / 44100
+    for i in range(4):
+        sf.write(tmp_path / f"s{i}.wav", (0.02 * np.sin(2 * np.pi * 220 * (i + 1) * t)).astype(np.float32), 44100, subtype="FLOAT")
+    for kind, extra in (("free", ""), ("choke", "group=1 off_by=1")):
+        body = "".join(f"<region> sample=s{i % 4}.wav lokey=0 hikey=127 {extra} ampeg_release=0.001\n" for i in range(8))
+        (tmp_path / f"{kind}.sfz").write_text(body, encoding="utf-8")
+        (tmp_path / f"{kind}_ram.sfz").write_text("<control> hint_ram_based=1\n" + body, encoding="utf-8")
+    folder = str(Path(native.__file__).parent)
+    res = {}
+    for mode in ("offline", "live"):
+        p = subprocess.run([sys.executable, "-c", CROWD, folder, str(tmp_path), mode], capture_output=True, text=True, errors="replace", timeout=120)
+        good = [ln.endswith("1") for ln in p.stdout.splitlines() if ln.startswith("RESULT")]
+        res[mode] = {"exit_code": p.returncode, "renders_finished": len(good), "good": sum(good),
+                     "assert": sorted({ln for ln in p.stderr.splitlines() if "Assert failed:" in ln}),
+                     "ok": p.returncode == 0 and "END" in p.stdout and len(good) == 24 and all(good)}
+    ok = all(v["ok"] for v in res.values())
+    record("S2-10n", "PASS" if ok else "FAIL", {"criterion": "종료 코드 0, 오프라인은 메모리 렌더와 비트 동일, 실시간은 소리가 남", "results": res})
+    assert ok, res
