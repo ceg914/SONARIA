@@ -315,6 +315,22 @@ def test_note_names():
         probe.note_to_midi("h4")
 
 
+def test_pitch_estimator_on_known_tones():
+    """기음이 약하거나 감쇠하는 소리도 MIDI 24~108에서 5센트 안에 맞혀야 한다. 첫 판은 100 Hz 아래를 전부 틀렸다."""
+    np = pytest.importorskip("numpy")
+    t, rng = np.arange(int(0.7 * 48000)) / 48000, np.random.default_rng(1)
+    bad = []
+    for key in range(24, 109, 3):
+        f = 440 * 2 ** ((key - 69) / 12)
+        for h in ([1], [0.2, 1, 0.6, 0.4], [1, 0.8, 0.7, 0.5, 0.4, 0.3]):
+            x = sum(a * np.sin(2 * np.pi * f * (n + 1) * t + n) for n, a in enumerate(h) if f * (n + 1) < 22000) * np.exp(-2 * t) + rng.normal(0, 1e-3, len(t))
+            c = 1200 * np.log2(probe.estimate_f0(np.stack([x, x], 1)) / f)
+            if abs(c) > 5:
+                bad.append((key, len(h), round(float(c))))
+    assert bad == []
+    assert probe.estimate_f0(np.zeros((1000, 2))) is None
+
+
 def test_frozen_p0_artifacts_unchanged():
     """P0 산출물은 다시 쓰지 않는다."""
     want = {"flute/research.json": "b5e757e4", "flute/review.json": "1105b906", "flute/flute_approved.json": "4880fb97", "IKE_P0_REPORT.md": "31b203dd",

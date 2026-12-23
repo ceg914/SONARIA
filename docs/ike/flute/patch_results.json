@@ -5,7 +5,7 @@
  "patch": "Flute-KS.sfz",
  "patch_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
  "script": "docs/ike/tools/ike_patch_probe.py",
- "script_sha256": "1be4ed3ab05acaf7c29f2912c1d293d441356c23d42c582aef428c98e867ad37",
+ "script_sha256": "5ef73122b246bbf63c52bf6b90c2af2bafcacb29f9df3a68b356fe59f6c3f274",
  "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
  "file_checks": {
   "PF-01": {
@@ -1174,7 +1174,7 @@
     "loaded": {
      "renders": 16,
      "different": 15,
-     "variants": 7,
+     "variants": 11,
      "first_difference_ms_after_note": [
       196.8,
       208.5
@@ -1182,10 +1182,14 @@
      "level_change_db": [
       -5.3,
       -5.3,
-      -5.3,
+      -5.1,
       -4.0,
       -3.8,
-      -1.7
+      -1.1,
+      -1.1,
+      -1.0,
+      -1.0,
+      -0.5
      ]
     },
     "different_renders": 15
@@ -1213,8 +1217,8 @@
      "max_t10_diff_ms": 0.02
     },
     "39": {
-     "max_rms_diff_db": 4.7,
-     "max_t10_diff_ms": 4.34
+     "max_rms_diff_db": 5.55,
+     "max_t10_diff_ms": 6.92
     }
    }
   }

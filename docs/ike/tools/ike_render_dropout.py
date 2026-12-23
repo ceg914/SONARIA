@@ -4,6 +4,7 @@
 제품 내보내기(sonaria.audio.render)와 같은 호출 순서다: Engine → add_track(offline) → set_events → play → render_chunk.
 달라지면 처음 달라지는 시각을 음 시작 기준으로 적는다.
   python docs/ike/tools/ike_render_dropout.py <패치.sfz> [--engine sfizz|liquidsfz] [--keyswitch 36] [--keys 62,71,78,88,93]
+  python docs/ike/tools/ike_render_dropout.py <패치.sfz> --product    # 제품의 render_project로 WAV를 내보내 비교(소스는 읽기만)
 """
 from __future__ import annotations
 
@@ -43,7 +44,6 @@ def _renders(sfz, build, kind, ks, keys, n):
     groups = {}
     for x in out:
         groups.setdefault(x.tobytes(), []).append(x)
-    ref = max(groups.values(), key=len)[0]
     # 소리를 가장 많이 담은 결과를 기준으로 삼는다(부하가 심하면 잘린 쪽이 다수일 수 있다)
     ref = max((g[0] for g in groups.values()), key=lambda x: float((x ** 2).sum()))
     rms = lambda x: float(20 * np.log10(max(np.sqrt((x ** 2).mean()), 1e-12)))  # noqa: E731
@@ -57,20 +57,53 @@ def _renders(sfz, build, kind, ks, keys, n):
             "first_difference_ms_after_note": sorted(set(starts)), "level_change_db": sorted(loss)}
 
 
-def run(sfz, build=BUILD, kind="sfizz", ks=None, keys=(62, 71, 78, 88, 93), n=16) -> dict:
+def _exports(sfz, build, n):
+    import hashlib
+    import tempfile
+
+    import numpy as np
+    import soundfile as sf
+    repo = Path(__file__).resolve().parents[3]
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    sys.path[:0] = [str(repo / "src"), str(build), str(repo)]
+    import sonaria_native as native
+    from sonaria.audio.render import RenderSettings, render_project
+    from tests.step2.test_s2_render import _project
+    src, res, status = _project({"a": ("sfizz", str(sfz))}, bars=2).snapshot(), {}, set()
+    for _ in range(n):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "o.wav"
+            status.add(render_project(native, src, None, RenderSettings(path=f)).status)
+            x, _ = sf.read(f)
+            res.setdefault(hashlib.sha256(x.tobytes()).hexdigest(), []).append(round(float(20 * np.log10(np.sqrt((x ** 2).mean()))), 2))
+    loud = max(res.values(), key=lambda v: v[0])
+    return {"exports": n, "status": sorted(status), "different": n - len(loud), "variants": len(res), "rms_db": sorted(v[0] for v in res.values())}
+
+
+def _with_load(fn):
     ctx = mp.get_context("spawn")
-    idle = _renders(sfz, build, kind, ks, keys, n)
     stop = ctx.Event()
     procs = [ctx.Process(target=_busy, args=(stop,), daemon=True) for _ in range(2 * (os.cpu_count() or 2))]
     for p in procs:
         p.start()
     try:
-        load = _renders(sfz, build, kind, ks, keys, n)
+        return fn(), len(procs)
     finally:
         stop.set()
         for p in procs:
             p.join(5)
-    return {"engine": kind, "keys": list(keys), "busy_processes": len(procs), "idle": idle, "loaded": load,
+
+
+def run_product(sfz, build=BUILD, n=12) -> dict:
+    idle = _exports(sfz, build, n)
+    load, k = _with_load(lambda: _exports(sfz, build, n))
+    return {"function": "sonaria.audio.render.render_project", "busy_processes": k, "idle": idle, "loaded": load, "different_renders": idle["different"] + load["different"]}
+
+
+def run(sfz, build=BUILD, kind="sfizz", ks=None, keys=(62, 71, 78, 88, 93), n=16) -> dict:
+    idle = _renders(sfz, build, kind, ks, keys, n)
+    load, k = _with_load(lambda: _renders(sfz, build, kind, ks, keys, n))
+    return {"engine": kind, "keys": list(keys), "busy_processes": k, "idle": idle, "loaded": load,
             "different_renders": idle["different"] + load["different"]}
 
 
@@ -81,7 +114,8 @@ if __name__ == "__main__":
     ap.add_argument("--keyswitch", type=int)
     ap.add_argument("--keys", default="62,71,78,88,93")
     ap.add_argument("--build", type=Path, default=BUILD)
+    ap.add_argument("--product", action="store_true")
     a = ap.parse_args()
-    r = run(a.patch, a.build, a.engine, a.keyswitch, tuple(int(k) for k in a.keys.split(",")))
+    r = run_product(a.patch, a.build) if a.product else run(a.patch, a.build, a.engine, a.keyswitch, tuple(int(k) for k in a.keys.split(",")))
     print(json.dumps(r, ensure_ascii=False, indent=1))
     sys.exit(1 if r["different_renders"] else 0)

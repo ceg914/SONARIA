@@ -146,6 +146,36 @@ def static_checks(sfz: Path) -> dict:
     return {"tests": res, "articulations": out_arts, "_regions": regions, "_dur": durations}
 
 
+def estimate_f0(x, sr=SR):
+    """기대 음을 쓰지 않는 기본 주파수 추정(옥타브 오류를 잡으려고): YIN으로 대강 잡고 스펙트럼 봉우리로 다듬는다. 25~4500 Hz."""
+    import numpy as np
+    m = x.mean(axis=1).astype(np.float64)
+    n = min(len(m), 16384)
+    if n < 4096:
+        return None
+    s = len(m) // 2 - n // 2
+    w = m[s:s + n] - m[s:s + n].mean()
+    half = n // 2
+    lo, hi = sr // 4500, min(sr // 25, half - 1)
+    c2 = np.concatenate([[0.0], np.cumsum(w * w)])
+    size = 2 * n
+    ac = np.fft.irfft(np.conj(np.fft.rfft(w[:half], size)) * np.fft.rfft(w, size), size)[:hi + 1]
+    t = np.arange(hi + 1)
+    d = c2[half] + (c2[t + half] - c2[t]) - 2 * ac
+    cm = d[1:] * t[1:] / np.maximum(np.cumsum(d[1:]), 1e-20)  # cm[k]는 지연 k+1
+    c = next((k + 1 for k in range(lo - 1, hi - 1) if cm[k] < 0.15 and cm[k] <= cm[k + 1]), int(np.argmin(cm[lo - 1:]) + lo))
+    coarse, nn = sr / c, len(m)
+    sp = np.abs(np.fft.rfft((m - m.mean()) * np.hanning(nn), 4 * nn))
+    fr = sr / (4 * nn)
+    band = lambda f: (max(int(f * 0.94 / fr), 1), min(int(f * 1.06 / fr) + 2, len(sp) - 1))  # noqa: E731
+    # 높은 음은 지연 해상도가 낮아 한 옥타브 아래로 잡히기도 한다. 그 자리에 봉우리가 없으면 배수로 옮긴다
+    k = next((k for k in (1, 2, 3) if coarse * k < sr / 2.2 and sp[slice(*band(coarse * k))].max() >= 0.02 * sp.max()), 1)
+    a, b = band(coarse * k)
+    i = a + int(np.argmax(sp[a:b]))
+    p, q, r = (np.log(sp[k] + 1e-20) for k in (i - 1, i, i + 1))
+    return (i + 0.5 * (p - r) / (p - 2 * q + r)) * fr
+
+
 # ------------------------------------------------------------------ 렌더
 def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     import numpy as np
@@ -185,28 +215,6 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         a = np.abs(x[: int(win * SR)]).max(axis=1)
         return float(np.argmax(a >= frac * a.max())) * 1000 / SR if a.max() > 0 else None
 
-    def f0(x):
-        """기대 음을 쓰지 않는 추정: YIN으로 대강 잡고 스펙트럼 봉우리로 다듬는다."""
-        m = x.mean(axis=1).astype(np.float64)
-        n = min(len(m), 8192)
-        if n < 4096:
-            return None
-        s = len(m) // 2 - n // 2
-        w = m[s:s + n] - m[s:s + n].mean()
-        lo, hi = SR // 4500, SR // 100
-        half = n // 2
-        d = np.array([np.sum((w[:half] - w[t:t + half]) ** 2) for t in range(hi + 1)])
-        cm = d[1:] * np.arange(1, hi + 1) / np.maximum(np.cumsum(d[1:]), 1e-20)
-        c = next((t for t in range(lo, hi - 1) if cm[t - 1] < 0.15 and cm[t - 1] <= cm[t]), int(np.argmin(cm[lo - 1:]) + lo))
-        coarse = SR / c
-        nn = len(m)
-        sp = np.abs(np.fft.rfft((m - m.mean()) * np.hanning(nn), 4 * nn))
-        fr = SR / (4 * nn)
-        a, b = int(coarse * 0.94 / fr), int(coarse * 1.06 / fr) + 2
-        i = a + int(np.argmax(sp[a:b]))
-        l, c0, r_ = np.log(sp[i - 1] + 1e-20), np.log(sp[i] + 1e-20), np.log(sp[i + 1] + 1e-20)
-        return (i + 0.5 * (l - r_) / (l - 2 * c0 + r_)) * fr
-
     def corr(a, b, lag=1200):
         a, b = (v.mean(axis=1).astype(np.float64) for v in (a, b))
         n = min(len(a), len(b)); a, b = a[:n], b[:n]
@@ -244,7 +252,7 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
                 act = np.nonzero(np.abs(x).max(axis=1) > 10 ** ((p - 30) / 20))[0]
                 seg = x[int(0.3 * SR): min(int(1.0 * SR), int(act[-1]))]
                 short = len(seg) < 0.2 * SR
-                f = f0(seg if not short else x[int(0.05 * SR):int(act[-1])])
+                f = estimate_f0(seg if not short else x[int(0.05 * SR):int(act[-1])])
                 if f:
                     cents[key] = (round(1200 * np.log2(f / (440 * 2 ** ((key - 69) / 12))), 1), short)
                 t10[key] = t_at(x, 0.1)
