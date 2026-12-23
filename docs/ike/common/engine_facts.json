@@ -13,8 +13,8 @@
   {"id": "ENG-07", "fact": "제품의 렌더는 같은 건반이 겹치면 앞 음을 다음 음의 시작에서 뗀다. 50 ms 간격으로 같은 건반이 잇달아 나와도 빠지는 음은 없다", "seen_on": ["harp"], "evidence": ["docs/ike/harp/regliss_check.json#cases"]}
  ],
  "tool_limits": [
-  {"id": "TL-01", "limit": "기본음이 거의 없는 낮은 음을 PE-02가 한 옥타브 높게 읽는다", "check": "docs/ike/tools/ike_sample_check.py로 원본 WAV의 배음 간격을 함께 잰다"},
-  {"id": "TL-02", "limit": "PE-08의 '발음하지 않음'에는 '너무 작음'이 섞인다", "check": "PE-09의 건반별 크기를 함께 본다"},
-  {"id": "TL-03", "limit": "PE-07은 여운이 남은 채 끊긴 녹음을 잡지 못한다", "check": "ike_sample_check.py의 last_50ms_minus_start_db를 본다"}
+  {"id": "TL-01", "limit": "기본음이 거의 없는 낮은 음을 PE-02가 한 옥타브 높게 읽는다", "check": "docs/ike/tools/ike_sample_check.py로 원본 WAV의 배음 간격을 함께 잰다", "fixed_in": "명세 4판. PE-02가 배음 전체로 계산하고 두 방법이 어긋나면 WARN을 낸다. 3판으로 잰 하프의 판정에는 그대로 적용된다"},
+  {"id": "TL-02", "limit": "PE-08의 '발음하지 않음'에는 '너무 작음'이 섞인다", "check": "PE-09의 건반별 크기를 함께 본다", "fixed_in": "명세 4판. 이유를 소리 없음과 너무 작음으로 나눠 적는다. 3판으로 잰 하프의 판정에는 그대로 적용된다"},
+  {"id": "TL-03", "limit": "PE-07은 여운이 남은 채 끊긴 녹음을 잡지 못한다", "check": "ike_sample_check.py의 last_50ms_minus_start_db를 본다", "fixed_in": "명세 4판. 새 시험 PF-12가 잡는다. 3판으로 잰 하프의 판정에는 그대로 적용된다"}
  ]
 }

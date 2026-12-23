@@ -1,0 +1,151 @@
+{
+ "schema": "ike.usage.v2",
+ "date": "2026-12-23",
+ "script": "docs/ike/tools/ike_usage.py",
+ "meaning": {
+  "last_context": "세션이 끝날 때의 문맥 크기. 상한 61만은 이 값의 합",
+  "new_tokens": "새로 읽고 쓴 토큰 = 입력 + 캐시 쓰기 + 출력",
+  "cache_read": "캐시에서 다시 읽은 토큰. 새 토큰과 더하지 않는다"
+ },
+ "limit_last_context": 610000,
+ "sessions": [
+  {
+   "session": "시작 문맥 측정: Explore",
+   "stage": "체계 개선과 관문",
+   "started": "2026-12-23T11:56:40.279Z",
+   "tool_uses": 1,
+   "responses": 1,
+   "start_context": 60011,
+   "last_context": 60011,
+   "new_tokens": 60011,
+   "output_tokens": 114,
+   "cache_read": 0
+  },
+  {
+   "session": "시작 문맥 측정: 도구 하나뿐인 유형",
+   "stage": "체계 개선과 관문",
+   "started": "2026-12-23T11:58:19.747Z",
+   "tool_uses": 1,
+   "responses": 1,
+   "start_context": 6127,
+   "last_context": 6127,
+   "new_tokens": 6127,
+   "output_tokens": 405,
+   "cache_read": 0
+  },
+  {
+   "session": "시작 문맥 측정",
+   "stage": "체계 개선과 관문",
+   "started": "2026-12-23T11:58:40.273Z",
+   "tool_uses": 0,
+   "responses": 1,
+   "start_context": 3920,
+   "last_context": 3920,
+   "new_tokens": 3920,
+   "output_tokens": 4,
+   "cache_read": 0
+  },
+  {
+   "session": "파일 접근 권한 시험",
+   "stage": "체계 개선과 관문",
+   "started": "2026-12-23T12:03:32.667Z",
+   "tool_uses": 3,
+   "responses": 2,
+   "start_context": 4561,
+   "last_context": 5122,
+   "new_tokens": 5341,
+   "output_tokens": 252,
+   "cache_read": 4342
+  },
+  {
+   "session": "문장 틀 검토(이어서 재확인)",
+   "stage": "체계 개선과 관문",
+   "started": "2026-12-23T13:39:48.066Z",
+   "tool_uses": 6,
+   "responses": 5,
+   "start_context": 5209,
+   "last_context": 107265,
+   "new_tokens": 120805,
+   "output_tokens": 16156,
+   "cache_read": 202454
+  },
+  {
+   "session": "관문 G1 비교 검토",
+   "stage": "체계 개선과 관문",
+   "started": "2026-12-23T13:39:48.074Z",
+   "tool_uses": 17,
+   "responses": 5,
+   "start_context": 5350,
+   "last_context": 119786,
+   "new_tokens": 121601,
+   "output_tokens": 15404,
+   "cache_read": 217698
+  },
+  {
+   "session": "클라리넷 블라인드",
+   "stage": "클라리넷",
+   "started": "2026-12-23T13:56:52.441Z",
+   "tool_uses": 46,
+   "responses": 4,
+   "start_context": 5002,
+   "last_context": 181278,
+   "new_tokens": 182640,
+   "output_tokens": 28327,
+   "cache_read": 116861
+  },
+  {
+   "session": "클라리넷 비교 검토(이어서 재확인)",
+   "stage": "클라리넷",
+   "started": "2026-12-23T14:06:11.870Z",
+   "tool_uses": 26,
+   "responses": 5,
+   "start_context": 6490,
+   "last_context": 111680,
+   "new_tokens": 132571,
+   "output_tokens": 25237,
+   "cache_read": 208973
+  }
+ ],
+ "totals": {
+  "체계 개선과 관문": {
+   "start_context": 85178,
+   "last_context": 302231,
+   "new_tokens": 317805,
+   "output_tokens": 32335,
+   "cache_read": 424494
+  },
+  "클라리넷": {
+   "start_context": 11492,
+   "last_context": 292958,
+   "new_tokens": 315211,
+   "output_tokens": 53564,
+   "cache_read": 325834
+  },
+  "독립 세션 전체": {
+   "start_context": 96670,
+   "last_context": 595189,
+   "new_tokens": 633016,
+   "output_tokens": 85899,
+   "cache_read": 750328
+  }
+ },
+ "main_session": {
+  "note": "이 대화. 도구 개발, 시험, 문서가 섞여 있다. 이 파일을 만든 때까지의 값이고 마지막 전달까지 쓴 몫은 들어 있지 않다",
+  "responses": 153,
+  "new_tokens": 2086545,
+  "output_tokens": 339605,
+  "cache_read": 39570326
+ },
+ "all": {
+  "new_tokens": 2719561,
+  "output_tokens": 425504,
+  "cache_read": 40320654
+ },
+ "compare_harp_p1": {
+  "independent_last_context": 504895,
+  "independent_new_tokens": 613896,
+  "start_context": 183736,
+  "main_new_tokens": 1124291,
+  "note": "하프는 주장 45개(음원·엔진 문장 15개 포함), 블라인드 질문 10개. 클라리넷은 42개(음원 문장 0), 질문 16개. 일의 양이 다르다"
+ }
+}
