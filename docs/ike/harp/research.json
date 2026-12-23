@@ -1,0 +1,3218 @@
+{
+ "schema": "ike.claims.v2",
+ "instrument": "harp",
+ "profile_id": "profile.harp.concert_pedal",
+ "default_subject": "관현악용 47현 콘서트 페달 하프(더블 액션), 표준 연주",
+ "criteria_version": "v3",
+ "revision": 1,
+ "revision_history": [
+  {
+   "rev": 1,
+   "date": "2026-12-23",
+   "note": "하프 본 조사. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "git_commit": "6d5fe1d",
+  "frozen_files": {
+   "docs/ike/harp/blind_questions.json": "508294db4b552e9d367228f6c56b680269677cc317a54fd57fc4980a6ee4bd94",
+   "docs/ike/harp/blind.json": "f27cf6745cb26f5669899a9e671844a8212c23f03b8b231c0e77a100085e88e1",
+   "docs/ike/harp/HARP_P1_TEST_PLAN.md": "540e7ce3441642c0f58eb0c683ef5c5b75aec6a29d6c6dda486364602cd03d67",
+   "docs/ike/harp/patch_results.json": "b6df75197b2563a0a6daa9a4a077367a69fa172a6e28ef3809e54f1e223cfe7d",
+   "docs/ike/harp/export_matrix.json": "3b97756fbf2c55b6b6a7cd551fd9e9ce65dec2c7ae2de3b40a03b8d9aec369b0",
+   "docs/ike/flute/claims.json": "32cd2e4a576d777be8a0b8d87b54bf97c81a30116f25e22bb3514455c0380f9f",
+   "docs/ike/flute/flute_release.json": "1dfbbb4eb262605706cab0ece4123c4771273278906927a11d4f097b4724e9d2"
+  }
+ },
+ "sources": [
+  {
+   "source_id": "SRC-TOR-HARP-INTRO",
+   "title": "Harp | Introduction — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/harp/introduction",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-23",
+   "cache_stem": "tor_isfee_harp_intro",
+   "text_sha256": "ad0f73dafbb6ed8f9183c18a2680475f55ffc1d20771abcb7f4bdbcf54356605",
+   "note": "본문이 'The modern harp, known as the double-action harp'로 시작한다"
+  },
+  {
+   "source_id": "SRC-TOR-HARP-SCORING",
+   "title": "Harp | Scoring — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/harp/scoring",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-23",
+   "cache_stem": "tor_isfee_harp_scoring",
+   "text_sha256": "c81aa08085fa329e206a8991d789869aabc8c100c9e59530346df2b7de3986e6",
+   "note": "Introduction과 한 저작. 페달 순서를 전제로 쓴다"
+  },
+  {
+   "source_id": "SRC-TOR-PROUT-TEXT",
+   "title": "The Orchestra, vol. 1 (Ebenezer Prout, 1899) — TOR 전사본",
+   "url": "https://timbreandorchestration.org/treatises/prout/volume-1",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-23",
+   "cache_stem": "tor_prout1",
+   "text_sha256": "8315b6b6b965978733d9c0b19c33b543fc6d97aa4aa92311f9f13af5ddc10467",
+   "note": "저자는 다르지만 운영 주체가 TOR라 같은 그룹으로 센다(플루트 때와 같은 처리)"
+  },
+  {
+   "source_id": "SRC-STEVENS-03B",
+   "title": "HMU 397 Orchestration notes 03b: Orchestral Double Action Harp",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03b.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "accessed": "2026-12-23",
+   "cache_stem": "stevens_HMU397_03b",
+   "text_sha256": "a0cfb5a79be350ea84fb06e3a9220b7b605687129e77b52d29472f442ebdc3b4",
+   "note": "하프 절의 제목이 'Orchestral Double Action Harp'. 옥타브 표기는 c3=mid"
+  },
+  {
+   "source_id": "SRC-PHIL-HARP",
+   "title": "Harp — Philharmonia Orchestra instrument guide",
+   "url": "https://philharmonia.co.uk/resources/instruments/harp/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-23",
+   "cache_stem": "phil_harp",
+   "text_sha256": "3601a092c8a1c4872e94f279fa97abed54576be97994397742e6b6628207ffc3",
+   "note": "연주자가 'the concert pedal harp'를 소개한다"
+  },
+  {
+   "source_id": "SRC-HUGILL-RANGE",
+   "title": "The Orchestra: A User's Manual — Harp Range (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/OrchestraManual/harp_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-23",
+   "cache_stem": "hugill_harp_range",
+   "text_sha256": "85f50368d964157246c44c34664d00b3aeefcb3df9071321b70f36f6ab7dfb7f",
+   "note": "Philharmonia와 함께 만든 자료이고 음역 구분이 같아 같은 그룹으로 센다"
+  },
+  {
+   "source_id": "SRC-HUGILL-TECH",
+   "title": "The Orchestra: A User's Manual — Harp Hand Techniques (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/OrchestraManual/harp_techniques.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-23",
+   "cache_stem": "hugill_harp_techniques",
+   "text_sha256": "990275ca928b3cdf102ef3f3dc9f93d6a27a34aa6fdb929023977fe61c1e20fc"
+  },
+  {
+   "source_id": "SRC-HUGILL-2005",
+   "title": "The Orchestra: A User's Manual — Harp (Andrew Hugill, 2005 site)",
+   "url": "https://andrewhugill.com/manuals/harps/index.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-23",
+   "cache_stem": "hugill2005_harp_index",
+   "text_sha256": "e191fc6dbc2db2e1e9c0eb2315db8719c1f480080c53d7ba9f8428c23e8c73ac",
+   "note": "블라인드 세션이 찾음. 현대 하프를 더블 액션, 47줄, 페달 7개로 설명한다"
+  },
+  {
+   "source_id": "SRC-BERKLEE-HARP",
+   "title": "Writing for the Harp (Felice Pomeranz, Berklee)",
+   "url": "https://www.berklee.edu/news/writing-harp",
+   "kind": "secondary",
+   "origin_group": "berklee_pomeranz",
+   "accessed": "2026-12-23",
+   "cache_stem": "berklee_harp",
+   "text_sha256": "58780de1a12d3536281a7f308493933af03565e03162ea71a92ae4c875739d62",
+   "note": "페달 7개를 전제로 쓴다"
+  },
+  {
+   "source_id": "SRC-HARPSPECTRUM",
+   "title": "Composing for the Harp (Joyce Rice, Harp Spectrum)",
+   "url": "https://harpspectrum.org/harpworks/composing_for_harp/composing_for_harp.shtml",
+   "kind": "secondary",
+   "origin_group": "harpspectrum_rice",
+   "accessed": "2026-12-23",
+   "cache_stem": "harpspectrum_composing",
+   "text_sha256": "ac44b6e3974b1a261b0896dd390a255297b3562d45c41e707eb36579a70aa440",
+   "note": "페달 하프와 레버 하프를 함께 다룬다. 근거마다 종류를 확인해 note에 적었다"
+  },
+  {
+   "source_id": "SRC-CAMAC-TRIANON",
+   "title": "Trianon 47 — Camac Harps",
+   "url": "https://www.camac-harps.com/en/harps-en/pedal/trianon-47/",
+   "kind": "primary",
+   "origin_group": "camac",
+   "accessed": "2026-12-23",
+   "cache_stem": "camac_trianon",
+   "text_sha256": "cb5477bb1f7c72aa7a834404dfa310a881487f4c0831aa01beb32b05996017c4",
+   "note": "제작사 제품 설명"
+  },
+  {
+   "source_id": "SRC-INTMUS",
+   "title": "Integrated Music Theory 12a — Instrumental Transpositions and Ranges",
+   "url": "https://intmus.github.io/inttheory/12-reading-scores/a1-insttransandrange.html",
+   "kind": "secondary",
+   "origin_group": "intmus",
+   "accessed": "2026-12-23",
+   "cache_stem": "intmus_transp",
+   "text_sha256": "0321e3490285e757055cb33382e67cb58c4cbbd11a0f1ec3c0fd3abed2fdccb3",
+   "note": "음악이론 교재. 하프의 종류를 말하지 않는다"
+  },
+  {
+   "source_id": "SRC-MYMUSICTHEORY",
+   "title": "Instruments Transposition and Clefs (Victoria Williams)",
+   "url": "https://mymusictheory.com/instruments-transposition-and-clefs/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "accessed": "2026-12-23",
+   "cache_stem": "mymusictheory_transp",
+   "text_sha256": "fd441a43a0ad86e1ac8f5d54555ef6e8550c62678bf8ffa5abcf3b3bf825b05c",
+   "note": "관현악 악기 목록. 하프의 종류를 말하지 않는다"
+  },
+  {
+   "source_id": "SRC-WP-PEDALHARP",
+   "title": "Pedal harp — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-23",
+   "cache_stem": "wiki_Pedal_harp",
+   "text_sha256": "837744b64477bd4dff6e901d36e9222f02c20dd31bd2a31fd035908f089349de"
+  },
+  {
+   "source_id": "SRC-HARP-SFZ",
+   "title": "VSCO 2 CE Harp.sfz",
+   "url": "~/step0-samples/vsco2ce/Harp.sfz (저장소 밖)",
+   "kind": "repo_measurement",
+   "origin_group": "repo_patch_file",
+   "accessed": "2026-12-23",
+   "file_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9"
+  },
+  {
+   "source_id": "SRC-HARP-RENDER",
+   "title": "하프 렌더 시험 결과(음원 명세 3판)",
+   "url": "docs/ike/harp/patch_results.json",
+   "kind": "repo_measurement",
+   "origin_group": "repo_render",
+   "accessed": "2026-12-23",
+   "file_sha256": "b6df75197b2563a0a6daa9a4a077367a69fa172a6e28ef3809e54f1e223cfe7d"
+  },
+  {
+   "source_id": "SRC-HARP-EXPORT",
+   "title": "하프 내보내기 부하 시험(조건 I·J)",
+   "url": "docs/ike/harp/export_matrix.json",
+   "kind": "repo_measurement",
+   "origin_group": "repo_render",
+   "accessed": "2026-12-23",
+   "file_sha256": "3b97756fbf2c55b6b6a7cd551fd9e9ce65dec2c7ae2de3b40a03b8d9aec369b0"
+  }
+ ],
+ "claims": [
+  {
+   "id": "HRP-I-001",
+   "layer": "physical",
+   "profile_field": "family",
+   "tier": "T3",
+   "claim_type": "fact",
+   "statement": "콘서트 페달 하프는 줄을 뜯어 소리 내는 발현악기다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The harp is a plucked instrument; it physically takes longer to pull a string than to depress a piano key.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    },
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Once the strings have been plucked, they ring freely until they stop vibrating or are actively damped.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "plucked_strings",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "읽은 문서 8개에서 하프를 찰현·타현 악기로 분류한 문장을 찾았으나 없었다. 관현악 총보에서 현악기군과 따로 적는 관행은 분류와 다른 문제다(Prout §156)."
+  },
+  {
+   "id": "HRP-I-002",
+   "layer": "physical",
+   "profile_field": "structure.string_count",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "현대 콘서트 페달 하프의 줄은 47개다.",
+   "scope": "콘서트 페달 하프(더블 액션). 더 작은 페달 하프와 옛 악기는 줄 수가 다르다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The modern harp, known as the double-action harp, has forty-seven strings, spanning over six and a half octaves.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The modern harp has 47 strings and 7 pedals which raise or lower each pitch-class of strings.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-CAMAC-TRIANON",
+     "locator": "제품 사양",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range:47 strings, 00G to 7C · G00 - C45",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "제작사의 콘서트 그랜드 모델 하나"
+    },
+    {
+     "source_id": "SRC-TOR-PROUT-TEXT",
+     "locator": "THE HARP 절",
+     "read": "full",
+     "supports": "no",
+     "excerpt": "has forty-six strings, which are tuned to the diatonic scale of, C flat major",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "더블 액션 페달 하프를 다루는 절(§158)"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": 46,
+     "source": "SRC-TOR-PROUT-TEXT",
+     "reason": "1899년 책이 말하는 당시 악기. 지금 악기를 말하는 자료 다섯은 모두 47",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": 47,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-003",
+   "layer": "physical",
+   "profile_field": "structure.pedal_vs_lever",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "레버 하프는 줄마다 달린 레버를 손으로 움직여 그 줄 하나만 반음 바꾸고, 페달 하프는 페달 하나로 같은 이름의 줄을 모든 옥타브에서 함께 바꾼다.",
+   "scope": "두 악기의 구분. 레버 하프의 음역과 연주법은 이 데이터가 다루지 않는다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Lever harps have a manually controlled device (flip-up lever, cam lever, or blade) at the top of each string that can change each string by one half-tone: flat to natural or natural to sharp.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "레버 하프를 말하는 문장"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pedal harps have pedals that simultaneously change all octaves of any given note",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프를 말하는 문장"
+    },
+    {
+     "source_id": "SRC-WP-PEDALHARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "use a mechanical lever on each string that the player must move manually for chromatic alterations.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "앞부분의 주어는 'Smaller harps, often called folk, lever or Celtic harps'"
+    },
+    {
+     "source_id": "SRC-WP-PEDALHARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The seven pedals each affect the tuning of all strings of one pitch-class.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "lever": "one_string",
+    "pedal": "all_octaves_of_letter"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-004",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "statement": "47현 콘서트 페달 하프의 가장 낮은 줄은 제자리로 맞추면 C1(24)이다.",
+   "scope": "콘서트 페달 하프(더블 액션). 이 줄은 페달과 이어져 있지 않아 연주 전에 C♭·C·C♯ 가운데 하나로 맞춘다. C♭으로 맞추면 23이다",
+   "basis": "direct",
+   "premises": [
+    "HRP-I-011"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The range of the harp is from C1 to G7",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (47줄이 C1에서 G7까지 온음계로 정확히 맞음)",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HUGILL-RANGE",
+     "locator": "Range",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The range is from C1 - G7, and there are distinct registers on the harp",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (47줄이 C1에서 G7까지 온음계로 정확히 맞음)",
+     "note": "Philharmonia와 같은 그룹"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The bottom string is C, three notes above the piano’s lowest A.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프 문단. A0부터 세어 셋째 흰건반 = C1"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Range of harp is Cb 0 to G#6. (c3=mid)",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3=middle C",
+     "note": "C♭으로 맞췄을 때의 하한(C♭1 = 23). 같은 줄"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": 23,
+     "source": "SRC-STEVENS-03B, SRC-WP-PEDALHARP",
+     "reason": "같은 줄을 C♭으로 맞춘 값이다. 줄이 다르다는 말이 아니다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": {
+    "midi": 24,
+    "note": "C1"
+   },
+   "conditions": [
+    "가장 낮은 줄을 제자리(C♮)로 맞춘 경우. C♭으로 맞추면 23, C♯으로 맞추면 25이고 연주 중에는 바꿀 수 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "H02",
+     "match": "same",
+     "ref": "docs/ike/harp/blind.json",
+     "note": "블라인드도 C1. 세 줄은 따로 맞춘다는 점까지 같다"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-005",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "statement": "47현 콘서트 페달 하프의 가장 높은 줄은 제자리로 맞추면 G7(103)이다.",
+   "scope": "콘서트 페달 하프(더블 액션). 이 줄도 페달과 이어져 있지 않아 연주 전에 G♭·G·G♯ 가운데 하나로 맞춘다. G♯으로 맞추면 104다",
+   "basis": "direct",
+   "premises": [
+    "HRP-I-011"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The range of the harp is from C1 to G7",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (47줄이 C1에서 G7까지 온음계로 정확히 맞음)",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The top string is G, four notes below the piano’s highest C.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프 문단. C8부터 세어 넷째 흰건반 = G7. 최저음 문장과 같은 방법으로 셈"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Range of harp is Cb 0 to G#6. (c3=mid)",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3=middle C",
+     "note": "G♯으로 맞췄을 때의 상한(G♯7 = 104). 같은 줄"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": 104,
+     "source": "SRC-STEVENS-03B",
+     "reason": "같은 줄을 G♯으로 맞춘 값이다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": {
+    "midi": 103,
+    "note": "G7"
+   },
+   "conditions": [
+    "가장 높은 줄을 제자리(G♮)로 맞춘 경우. G♭으로 맞추면 102, G♯으로 맞추면 104이고 연주 중에는 바꿀 수 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "H02",
+     "match": "same",
+     "ref": "docs/ike/harp/blind.json",
+     "note": "블라인드도 G7"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-006",
+   "layer": "physical",
+   "profile_field": "transposition_semitones",
+   "tier": "T1",
+   "claim_type": "fact",
+   "statement": "페달 하프의 악보는 소리 나는 음높이 그대로 적는다(하모닉스 표기는 제외).",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Music for harp is usually written on a grand staff, similar to piano music.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "이조하지 않는다고 직접 말하지는 않는다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Although the instrument reads on the same grand staff as the piano",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "이조하지 않는다고 직접 말하지는 않는다"
+    },
+    {
+     "source_id": "SRC-HUGILL-2005",
+     "locator": "악기 정보 표",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Section: Harps Transposing? No",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "note": "블라인드 세션이 찾은 직접 진술. 하프 항목의 이조 칸이 No"
+    },
+    {
+     "source_id": "SRC-MYMUSICTHEORY",
+     "locator": "String Instruments 목록",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Harp: grand staff, not transposing",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "이조하지 않는다고 직접 말하지만 하프의 종류를 밝히지 않는다. 시험 계획 2장에 따라 partial"
+    },
+    {
+     "source_id": "SRC-INTMUS",
+     "locator": "이조하지 않는 악기 목록",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Non-transposing instruments are the easiest to understand, because they read and sound at the pitch written.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바로 뒤 목록 끝에 harp가 있다. 하프의 종류를 밝히지 않는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "H01",
+     "match": "same",
+     "ref": "docs/ike/harp/blind.json",
+     "note": "블라인드는 'Transposing? No' 표를 근거로 이조하지 않는다고 답했다. 근거 수가 모자라 판정은 보류"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "페달 하프가 이조하지 않는다고 직접 말하는 비백과 자료 하나 더(Hugill과 다른 그룹). 이 주장에 쓸 수 있는 문서 3개를 다 읽었다",
+   "notes": "읽은 자료 셋(Hugill, My Music Theory, Integrated Music Theory)이 모두 이조하지 않는 악기로 적었고 반대로 말한 자료는 없다. 뒤의 둘은 하프의 종류를 밝히지 않아 미리 정한 기준으로는 근거로 세지 않는다"
+  },
+  {
+   "id": "HRP-I-007",
+   "layer": "physical",
+   "profile_field": "polyphony",
+   "tier": "T1",
+   "claim_type": "fact",
+   "statement": "페달 하프는 한 손에 네 손가락씩 써서 한 번에 여덟 음까지 함께 뜯는다.",
+   "scope": "콘서트 페달 하프(더블 액션). 함께 '뜯는' 음의 수다. 이미 뜯은 줄은 계속 울리므로 울리는 음은 여덟보다 많을 수 있다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Chords containing up to eight notes are possible and common.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Harpists can play only four notes simultaneously in each hand",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "harpists use only four notes per hand",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Only four fingers are used on each hand",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    },
+    {
+     "source_id": "SRC-WP-PEDALHARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The little fingers are not used because they are too short and cannot reach the correct position without distorting the position of the other fingers",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "새끼손가락을 드물게 쓰는 현대곡의 예도 같은 문단에 있다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 8,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "H03",
+     "match": "same",
+     "ref": "docs/ike/harp/blind.json",
+     "note": "블라인드도 한 손 네 음. 두 손 합계 여덟은 계산값이라고 했으나 TOR에 직접 적혀 있다"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-008",
+   "layer": "physical",
+   "profile_field": "structure.pedal_layout",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "페달은 일곱 개이고 왼발이 D·C·B, 오른발이 E·F·G·A를 맡는다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The left foot moves the first three pedals affecting the notes D, C, and B, and the right foot manipulates four pedals affecting the notes E, F, G, and A.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On a piece of paper, write the pedal names from left to right: D, C, B, E, F, G, A. Put a line between the B and E, separating left and right pedals.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "From left to right the pedals are arranged: DCB / EFGA",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "left": [
+     "D",
+     "C",
+     "B"
+    ],
+    "right": [
+     "E",
+     "F",
+     "G",
+     "A"
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-009",
+   "layer": "physical",
+   "profile_field": "structure.pedal_positions",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "페달마다 세 위치가 있고 맨 위가 내림표, 가운데가 제자리, 맨 아래가 올림표다.",
+   "scope": "콘서트 페달 하프(더블 액션). 모두 맨 위에 두면 C♭장조로 조율된 상태다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When all of the pedals are raised to the default position, the notes of Cb major are playable throughout the instrument’s range: Cb, Db, Eb, Fb, Gb, Ab, Bb. By shifting them to the middle slot, a C major scale is possible, and lowering all the pedals forms C# major.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When a pedal is in the uppermost position (the flat position), all the strings that a given pedal affects will be flatted.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "With the pedal in the bottom position both the upper and lower disks are activated, the string is made effectively shorter still, and it produces the \"sharp\" pitch.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "top": -1,
+    "middle": 0,
+    "bottom": 1
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-010",
+   "layer": "physical",
+   "profile_field": "structure.pedal_scope",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "페달 하나를 움직이면 같은 이름의 줄이 여러 옥타브에서 한꺼번에 바뀐다.",
+   "scope": "콘서트 페달 하프(더블 액션). 페달과 이어지지 않은 양 끝 줄(HRP-I-011)은 빠진다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Each pedal affects all of the strings with a given note name.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Each pedal controls all the strings of that pitch (so by depressing the C pedal you change all the Cs on the harp.)",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "whenever a pedal is moved, the pitches of all strings corresponding to that note are changed.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the manipulation of the pedal will affect all strings of that pitch category",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "all_octaves_of_letter",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-011",
+   "layer": "physical",
+   "profile_field": "structure.strings_without_pedal",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "가장 낮은 C·D 줄과 가장 높은 G 줄은 페달과 이어져 있지 않아 연주 전에 따로 맞춘다.",
+   "scope": "47현 콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lowest C and D and highest G are not attached to pedal mechanisms.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Note that the lowest D and C strings and the top G string do not have any mechanism and are not connected to the pedals, but can be re-tuned beforehand if necessary.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프 문단"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the first two strings do not have discs and forks.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "낮은 두 줄만 말한다. 높은 G는 말하지 않는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "strings": [
+     "C1",
+     "D1",
+     "G7"
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-012",
+   "layer": "physical",
+   "profile_field": "physical_limits",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "페달 하프는 한 순간에 같은 글자 이름의 음을 두 가지 변화표로 낼 수 없다.",
+   "scope": "콘서트 페달 하프(더블 액션). 예: D 페달이 하나라 D♭과 D♯을 함께 내지 못한다. 이명동음(C♯과 D♯처럼 다른 줄)으로 바꾸면 되는 경우가 있다. 양 끝 줄은 따로 맞추므로 빠진다",
+   "basis": "direct",
+   "premises": [
+    "HRP-I-010"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "If the A pedal is in the raised, flatted position, A-flat will occur in every octave. At that moment, playing an A-natural or A-sharp is impossible.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "it is impossible to have mixed accidentals across the range of the harp. Thus one could not write a D# and Db to sound simultaneously.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "one_accidental_per_letter",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-013",
+   "layer": "physical",
+   "profile_field": "structure.enharmonic_strings",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "레·솔·라 제자리음은 한 줄에서만 나고, 나머지 아홉 음은 이웃한 두 줄 어느 쪽으로도 낼 수 있다.",
+   "scope": "콘서트 페달 하프(더블 액션). 옥타브 안 열두 음 기준. 양 끝 줄 근처는 줄이 모자라 다를 수 있다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PROUT-TEXT",
+     "locator": "THE HARP 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "nine out of the twelve semitones in the octave have practicable enharmonic synonyms. The three notes, D natural, G natural, and A natural, are without them",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "더블 액션 페달 하프를 다루는 절(§158)"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The harp can play any note enharmonically except for D natural, G natural and A natural.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달을 설명하는 절"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "single_string_pitch_classes": [
+     2,
+     7,
+     9
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-014",
+   "layer": "performance",
+   "profile_field": "physical_limits.pedal_change",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "서로 다른 발이 맡는 페달 두 개는 동시에 바꿀 수 있다.",
+   "scope": "콘서트 페달 하프(더블 액션). 같은 발이 맡는 둘을 동시에 바꾸는 문제는 자료가 갈린다: TOR는 할 수 없다고, Berklee는 더 어렵다고 한다. 걸리는 시간은 이 주장에 넣지 않았다",
+   "basis": "direct",
+   "premises": [
+    "HRP-I-008"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Up to two pedal changes at a time are possible, but the pedals must be operated by opposite feet.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pedals on opposite sides of the instrument can be easily moved simultaneously.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Two pedals can be changed simultaneously and quickly if they’re not on the same side.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달을 설명하는 절"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "같은 발의 두 페달",
+     "source": "SRC-TOR-HARP-INTRO 대 SRC-BERKLEE-HARP",
+     "reason": "불가능 대 '더 어려움'. 이 주장은 다른 발만 말하므로 영향이 없다",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": {
+    "simultaneous": 2,
+    "feet": "opposite"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-015",
+   "layer": "performance",
+   "profile_field": "expression.pedal_noise",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "울리고 있는 줄의 페달을 바꾸면 음이 바뀌는 소리나 잡음이 들릴 수 있다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "If particular note is sustaining, and the pedal position is altered, a change of pitch on that string may be audible, regardless of the octave.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "a pedal change on that string may be noisy.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달을 설명하는 절. 앞부분은 '줄이 아직 울리고 손이 바빠 막지 못하면'"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "possible",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-016",
+   "layer": "performance",
+   "profile_field": "physical_limits.right_hand_low",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "오른손은 G2(43)보다 낮은 줄을 뜯기 어렵고, 왼손은 전 음역에 닿는다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The left hand can play throughout the entire range of the instrument. Because of the positioning of the harp, however, the right hand can only extend down to the pitch G2.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "in general, because the harpist’s right arm is wrapped around the instrument, the RH shouldn’t be asked to reach below the first metal string [the G one and one-half octaves below middle C].",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "가운데 도에서 한 옥타브 반쯤 아래의 G = G2. 큰 하프의 금속 줄을 말한다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "midi": 43,
+    "note": "G2"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-017",
+   "layer": "performance",
+   "profile_field": "physical_limits.hand_span",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "한 손으로 10도까지는 쉽게 닿는다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "harpists can easily reach tenths.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "enabling the player to easily reach a 10th",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "harpists are accustomed to reaching a tenth",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The span of the chord in each hand should not exceed an octave and a fourth.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "상한을 11도로 말한다. 10도까지는 두 자료가 어긋나지 않는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": {
+    "diatonic_interval": 10
+   },
+   "conditions": [
+    "네 음을 다 쓰는 화음은 음이 가까이 모여 있어야 한다. 바깥으로 벌어질수록 어렵다(Philharmonia)",
+    "넓은 간격은 엄지와 둘째 손가락 사이에 둔다(TOR, Philharmonia)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-018",
+   "layer": "performance",
+   "profile_field": "expression.rolled_chords",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "따로 적지 않으면 화음은 대개 아래에서 위로 살짝 굴려서 친다.",
+   "scope": "콘서트 페달 하프(더블 액션). 관습이지 물리적 제약이 아니다. 함께 뜯으라고 적으면 그렇게 한다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Block chords are normally rolled upwards.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Chords are traditionally rolled unless marked by a bracket",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "If no indication is given, the harpist will generally play each chord with a slight arpeggiation.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "굴린다고만 하고 방향은 말하지 않는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "rolled_by_default",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-019",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "아르페지오는 두 손에 나눠 맡길 수 있다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Single line arpeggiations may be divided up between the hands.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Arpeggios can be played very fast when using both hands and alternating them",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    },
+    {
+     "source_id": "SRC-TOR-PROUT-TEXT",
+     "locator": "THE HARP 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "they are very often divided between the two hands",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "더블 액션 페달 하프를 다루는 절(§158)"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "possible",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "technique": "arpeggio"
+  },
+  {
+   "id": "HRP-I-020",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "글리산도는 줄을 건너뛰지 못해서, 빼고 싶은 음은 이명동음으로 겹쳐 없앤다.",
+   "scope": "콘서트 페달 하프(더블 액션). 줄 하나마다 음 이름이 있으므로 한 옥타브에 일곱 줄이 모두 울린다",
+   "basis": "direct",
+   "premises": [
+    "HRP-I-013"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Since it is not possible to pluck specific strings in a glissando, doubling notes with their enharmonic equivalents eliminates unwanted tones",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "They cannot, however, skips strings. For this reason, all of the strings must be tuned accordingly.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "글리산도 절. 블라인드 세션도 같은 문장을 골랐다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "remember that every note of the scale must be accounted for",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프에 모두 해당한다고 앞에 적혀 있다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "all_strings_sound",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "technique": "glissando"
+  },
+  {
+   "id": "HRP-I-021",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "하모닉스는 뜯은 줄의 원래 음보다 한 옥타브 높게 난다.",
+   "scope": "콘서트 페달 하프(더블 액션). 흔히 쓰는 2배음 하모닉스",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "They sound one octave higher than the written pitch, but should be notated where they are played, not where they sound",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "앞 문장의 주어는 'Harp harmonics'"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Harmonics produce a beautifully soft ringing sound an octave above the designated string by touching a node while plucking the string.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The harmonic sounds one octave above the written note.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "앞 문장의 주어는 'Harmonics on the harp'"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "producing a note an octave higher than normal, with a clear, bell-like tone.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "semitones_above_string": 12
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "technique": "harmonics"
+  },
+  {
+   "id": "HRP-I-022",
+   "layer": "performance",
+   "profile_field": "envelope",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "뜯은 줄은 저절로 멎거나 손으로 막을 때까지 울린다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Once the strings have been plucked, they ring freely until they stop vibrating or are actively damped.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Unless specified a harpist will allow notes to ring until they have to be stopped",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "creating a tone that rings until it decays completely or the string is plucked again.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "rings_until_damped",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-023",
+   "layer": "performance",
+   "profile_field": "expression.sustain_by_register",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "낮은 줄이 높은 줄보다 오래 울린다.",
+   "scope": "콘서트 페달 하프(더블 액션). 몇 초인지는 자료가 말하지 않는다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lower strings naturally sustain longer than higher ones, which are substantially brighter and more percussive.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The upper notes have very little sustain, so writing long, tied notes in the treble is useless. The bass notes, however, have an extremely long sustain",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    },
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "At the top of the harp short running notes are better than chords or long single notes because this area is much less resonant",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "lower_longer",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-024",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "음을 짧게 끊으려면 뜯은 뒤 손으로 줄을 막아야 해서 빠른 악구에는 쓰기 어렵다.",
+   "scope": "콘서트 페달 하프(더블 액션). 스타카토와 에투페",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Because this takes time, staccato passages are only possible at moderate or slow tempos.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "하프의 스타카토를 설명하는 대목"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Dampen each note = secco, dry. Must be slow enough to execute.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "so do not write staccato notes on fast-moving passages",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "slow_or_moderate_only",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "technique": "damped"
+  },
+  {
+   "id": "HRP-I-025",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "같은 음을 빠르게 되풀이할 때는 이명동음으로 맞춘 두 줄을 번갈아 뜯는다.",
+   "scope": "콘서트 페달 하프(더블 액션). 레·솔·라 제자리음은 줄이 하나라 이 방법을 쓸 수 없다. 한 줄로 되풀이하는 것이 불가능하다는 말은 아니다",
+   "basis": "direct",
+   "premises": [
+    "HRP-I-013"
+   ],
+   "evidence": [
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "One cannot repeatedly play the same string in rapid succession as you can on a piano. The best way to accomplish this is by using an enharmonic equivalent",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "페달 하프와 레버 하프를 함께 말하는 대목이라 페달 하프에도 맞는다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Can be executed by enharmonically tuning two strings to the same pitch and playing with two hands.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "같은 음을 빠르게 번갈아 내는 트릴·트레몰로 항목"
+    },
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is also possible to tremolo a single pitch on harp, in a similar manner to a two-handed trill, as long as the pitch can be spelled enharmonically.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "two_enharmonic_strings",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "technique": "repetition"
+  },
+  {
+   "id": "HRP-I-026",
+   "layer": "performance",
+   "profile_field": "difficulty",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "빠른 반음 진행이나 잦은 페달 변경이 필요한 악구는 연주하기 어렵다.",
+   "scope": "콘서트 페달 하프(더블 액션). 난이도 평가다. 할 수 없다는 뜻이 아니다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A piece that requires regular or constant pedal changes is a nightmare for the harpist, even if all changes are possible.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HARPSPECTRUM",
+     "locator": "본문",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Abundant rapid chromaticism",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "'What's difficult to play' 목록의 첫 항목이라 문장은 아니다"
+    },
+    {
+     "source_id": "SRC-BERKLEE-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When writing for the harp in popular and jazz styles, chromatic passages can be challenging because of the many pedal changes required",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "difficult",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-027",
+   "layer": "performance",
+   "profile_field": "difficulty.player_level",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "초보자와 숙련자가 할 수 있는 것의 차이(음역, 속도, 페달 변경)를 구체적으로 정할 수 있다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Professional harpists can change pedals in a split second.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "숙련자 쪽만, 숫자 없이 말한다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "하프 교육과정이나 등급별 곡목을 다룬 자료(예: 음악 시험 기관의 하프 급수 기준)"
+  },
+  {
+   "id": "HRP-I-028",
+   "layer": "performance",
+   "profile_field": "expression.orchestral_use",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "관현악에서 하프는 화음으로 화성을 받치거나 글리산도와 아르페지오를 넣는 데 쓰인다.",
+   "scope": "콘서트 페달 하프(더블 액션). 흔한 쓰임이지 규칙이 아니다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Composers tend to use harps in a variety of ways: to support harmonies by playing chords; to add definition to the start of notes, phrases or bass lines",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PHIL-HARP",
+     "locator": "본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Glissandos work very well, as do arpeggios and repeated figures",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-PROUT-TEXT",
+     "locator": "THE HARP 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the most effective passages for the harp are chords, either sounded together, or in arpeggio",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "더블 액션 페달 하프를 다루는 절(§158)"
+    },
+    {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "locator": "Scoring 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The possibility of swooping up or down virtually any scale or chord with ease has made glissandos the number one hit of the harp.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": [
+    "harmonic_support",
+    "arpeggio",
+    "glissando"
+   ],
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-I-029",
+   "layer": "performance",
+   "profile_field": "expression.game_music_use",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "게임 음악에서 하프가 어떤 장면과 역할에 쓰이는지 말할 수 있다.",
+   "scope": "콘서트 페달 하프(더블 액션)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "게임 음악의 하프 쓰임을 직접 다룬 자료 2개. 읽은 문서에는 게임 음악을 말하는 문장이 없다"
+  },
+  {
+   "id": "HRP-I-030",
+   "layer": "performance",
+   "profile_field": "expression.timbre_by_register",
+   "tier": "T2",
+   "claim_type": "fact",
+   "statement": "낮은 음역은 어둡고, 높은 음역은 밝고 타악적으로 들린다고 한다.",
+   "scope": "콘서트 페달 하프(더블 액션). 음색 묘사다. 음역별 크기(dB)를 말하는 문헌은 찾지 못했다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "locator": "Introduction 본문",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lower strings naturally sustain longer than higher ones, which are substantially brighter and more percussive.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "문서 전체가 더블 액션 페달 하프를 다룬다"
+    },
+    {
+     "source_id": "SRC-STEVENS-03B",
+     "locator": "Orchestral Double Action Harp 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the lowest two octaves the harp is boldly somber, hollow and dark. As it gets higher in pitch it gets lighter in character.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "low": "dark",
+    "high": "bright_percussive"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "하프 본 조사 1판",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-P-001",
+   "layer": "patch",
+   "profile_field": "patch.key_range",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "하프 패치의 영역은 MIDI 28~101(E1~F7)을 빈틈없이 덮는다.",
+   "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…). 악기의 C1~D♯1과 F♯7~G7은 영역이 없다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-SFZ",
+     "locator": "PF-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "영역의 lokey·hikey 합집합",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "union": [
+     28,
+     101
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "HRP-P-002",
+   "layer": "patch",
+   "profile_field": "patch.velocity_layers",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "하프 패치에는 속도층이 하나뿐이다. 세게 치든 여리게 치든 같은 녹음이 난다.",
+   "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-SFZ",
+     "locator": "PF-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "건반마다 lovel·hivel 구간을 셈",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "layers": [
+     {
+      "keys": [
+       [
+        28,
+        101
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        127
+       ]
+      ]
+     }
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-P-003",
+   "layer": "patch",
+   "profile_field": "patch.variation",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "하프 패치에는 라운드로빈이나 무작위 변주 샘플이 없다.",
+   "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-SFZ",
+     "locator": "PF-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "seq_*·lorand·hirand opcode 검사",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "variation": false
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "absent"
+  },
+  {
+   "id": "HRP-P-004",
+   "layer": "patch",
+   "profile_field": "patch.sample_map",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "하프 패치는 음 23개를 녹음해 두고 나머지 건반은 위아래로 두 반음까지 옮겨서 낸다.",
+   "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-SFZ",
+     "locator": "PF-11",
+     "read": "full",
+     "supports": "yes",
+     "method": "pitch_keycenter와 건반의 차",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "sample_roots": [
+     28,
+     31,
+     35,
+     38,
+     41,
+     45,
+     48,
+     52,
+     55,
+     59,
+     62,
+     65,
+     69,
+     72,
+     76,
+     79,
+     83,
+     86,
+     89,
+     93,
+     95,
+     98,
+     101
+    ],
+    "max_shift_semitones": 2
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "HRP-P-005",
+   "layer": "patch",
+   "profile_field": "patch.sustain_loop",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "하프 패치의 샘플에는 루프가 없어 소리는 녹음 길이만큼만 난다.",
+   "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-SFZ",
+     "locator": "PF-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "loop opcode와 WAV smpl 청크 검사",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "loops": false
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "absent",
+   "notes": "녹음 길이는 1.88초부터 22.68초까지다"
+  },
+  {
+   "id": "HRP-P-006",
+   "layer": "patch",
+   "profile_field": "patch.harmonics",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "하프 패치의 라벨과 샘플 이름에는 하모닉스라는 표시가 없다.",
+   "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…). 이름만 본 것이다. 샘플을 듣고 확인하지 않았다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-SFZ",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "라벨과 샘플 파일 이름 검색",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "named": false
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "unknown",
+   "notes": "글리산도·프레 드 라 타블·뮤트·손톱·비스빌리안도 이름도 없다(PF-08). 키스위치도 없다(PF-03)"
+  },
+  {
+   "id": "HRP-E-001",
+   "layer": "engine",
+   "profile_field": "engine.sounding_keys",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "sfizz로 렌더하면 하프 패치는 MIDI 28~101에서 소리가 나고 나머지 건반은 나지 않는다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-01",
+     "read": "full",
+     "supports": "yes",
+     "method": "건반 0~127을 하나씩 렌더",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "sounding": [
+     28,
+     101
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   }
+  },
+  {
+   "id": "HRP-E-002",
+   "layer": "engine",
+   "profile_field": "engine.pitch",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "음높이 시험은 불합격이다. 판정한 건반의 중앙값은 -9.0센트이고, 20센트를 넘은 건반은 28~36번이다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 33~36번이 1184센트 안팎으로 나온 것은 소리가 아니라 측정 도구의 오류로 본다(기본음이 거의 없는 녹음을 한 옥타브 높게 읽음)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "건반마다 기본 주파수를 평균율(A4=440 Hz)과 비교",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "median_cents": -9.0,
+    "over_20_cents": {
+     "28": -23.1,
+     "29": -22.3,
+     "30": -48.5,
+     "31": -51.2,
+     "32": -52.1,
+     "33": 1184.1,
+     "34": 1184.3,
+     "35": 1184.1,
+     "36": 1183.6
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   },
+   "notes": "33~36번 녹음(B1)을 원본의 배음 간격으로 재면 -16센트다(docs/ike/harp/sample_check.json, 명세 7장). 28~32번의 어긋남은 원본 녹음에도 있다. 판정은 바꾸지 않는다"
+  },
+  {
+   "id": "HRP-E-003",
+   "layer": "engine",
+   "profile_field": "engine.onset_latency",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "음을 시작한 뒤 최대 크기의 10%에 이르기까지 걸리는 시간은 중앙값 27.3 ms이고 건반에 따라 3.6~72.2 ms다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, velocity 100",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "건반마다 10 ms 엔벨로프의 t10",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "측정",
+    "grade": "B",
+    "median_t10_ms": 27.3,
+    "range_ms": [
+     3.6,
+     72.2
+    ],
+    "by_octave_ms": {
+     "C1": 24.19,
+     "C2": 38.28,
+     "C3": 52.75,
+     "C4": 23.45,
+     "C5": 24.5,
+     "C6": 26.68,
+     "C7": 45.89
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   }
+  },
+  {
+   "id": "HRP-E-004",
+   "layer": "engine",
+   "profile_field": "engine.envelope",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반을 떼도 소리가 바로 멎지 않는다. 뗀 지 1초 뒤의 크기는 계속 누른 경우보다 6.3~6.4 dB 작을 뿐이다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, 건반 30·65·98에서 잼. 패치의 ampeg_release는 12초다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "1초 눌렀다 뗀 렌더와 계속 누른 렌더를 비교",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "측정",
+    "release_effect_at_1s_db": {
+     "30": -6.4,
+     "65": -6.3,
+     "98": -6.3
+    },
+    "release_to_60db_ms": {
+     "30": 6121.8,
+     "65": 2787.3,
+     "98": 201.0
+    },
+    "held_to_60db_ms": {
+     "30": 6348.7,
+     "65": 9763.3,
+     "98": 658.9
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   },
+   "notes": "손으로 줄을 막는 연주(뮤트·에투페)를 음 길이로 흉내 낼 수 없다는 뜻이다"
+  },
+  {
+   "id": "HRP-E-005",
+   "layer": "engine",
+   "profile_field": "engine.max_sustain",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "자연 감쇠 시험은 합격이다. 계속 누르고 있으면 낮은 건반일수록 대체로 오래 울리고, 가장 높은 건반들은 1초 안에 40 dB 작아진다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 건반마다 잰 값이고, 이웃한 건반끼리는 순서가 뒤바뀌는 곳이 있다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-07",
+     "read": "full",
+     "supports": "yes",
+     "method": "계속 누른 채 최대 크기에서 40 dB 작아질 때까지의 시간",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "decay_to_minus40db_ms": {
+     "31": 6745.9,
+     "43": 12500.1,
+     "55": 6633.0,
+     "67": 4850.2,
+     "79": 1967.2,
+     "91": 726.9,
+     "100": 374.0
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   }
+  },
+  {
+   "id": "HRP-E-006",
+   "layer": "engine",
+   "profile_field": "engine.repetition",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "반복음 시험은 불합격이다. 건반 30은 되풀이한 음의 몫이 RMS -60 dBFS보다 작아 들리지 않는 것으로 처리됐고, 건반 65와 98은 125 ms 간격으로 여덟 번 모두 났다. 되풀이할 때마다 같은 파형이 난다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, 건반 30·65·98",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "125 ms와 500 ms 간격으로 여덟 번, 음마다 자기 몫을 떼어 잼",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "reason": "not_sounding",
+    "distinct_waveforms": {
+     "30": 1,
+     "65": 1,
+     "98": 1
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   },
+   "notes": "건반 30의 불합격은 G1 녹음 자체가 작아서다(원인 구분: recording). 엔진이 음을 빠뜨린 것이 아니다"
+  },
+  {
+   "id": "HRP-E-007",
+   "layer": "engine",
+   "profile_field": "engine.level_uniformity",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반 사이의 크기 차 시험은 불합격이다. 이웃한 건반이 가장 크게 벌어진 곳은 29와 30 사이로 20.67 dB이고, 전 음역의 차는 30.69 dB다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, velocity 100. 크기는 RMS로 쟀다. 실제로 얼마나 거슬리는지는 듣지 않았다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "건반마다 첫 부분의 RMS를 재 이웃끼리 비교",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "worst_adjacent_db": 20.67,
+    "over_4db": {
+     "29-30": 20.67,
+     "32-33": 12.77,
+     "42-43": 8.13,
+     "46-47": 4.74,
+     "49-50": 5.01,
+     "53-54": 7.9,
+     "63-64": 4.77,
+     "66-67": 6.79,
+     "70-71": 6.47,
+     "77-78": 6.98,
+     "93-94": 5.96,
+     "96-97": 13.77
+    },
+    "total_spread_db": 30.69
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   },
+   "notes": "원인은 녹음마다 크기가 다른 데 있다(recording). 엔진과 패치 설정은 모든 건반에 같은 이득을 준다"
+  },
+  {
+   "id": "HRP-E-008",
+   "layer": "engine",
+   "profile_field": "engine.polyphony",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "화음과 겹침 시험은 합격이다. 건반 74개를 함께 눌러도 모두 났고, 51 ms 간격으로 세 번 훑은 222음에서도 빠진 음이 없었다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, 동시 발음 한도 256(제품의 렌더 설정). 한도를 64로 줄이면 음이 빠진다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-RENDER",
+     "locator": "PE-13",
+     "read": "full",
+     "supports": "yes",
+     "method": "따로 렌더해 더한 것과 함께 렌더한 것의 차",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/harp/patch_results.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "all_keys_held_voices": 74,
+    "sweep_notes": 222,
+    "sweep_voices": 156,
+    "residual_at_64_voices_db": -45.1
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   }
+  },
+  {
+   "id": "HRP-E-009",
+   "layer": "engine",
+   "profile_field": "engine.offline_dropout_matrix",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "전 음역을 훑고 화음을 겹친 하프 두 트랙을 CPU 부하 속에서 42번 내보냈고, 모두 샘플을 메모리에 올려 렌더한 파일과 비트 단위로 같았다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 이 컨테이너(CPU 4개). 건반 60~76만 쓴 A~H 조건 136번은 P0.5.1에서 이미 쟀고 같은 결과였다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HARP-EXPORT",
+     "locator": "engines/P1",
+     "read": "full",
+     "supports": "yes",
+     "method": "render_project 결과를 hint_ram_based=1 사본의 렌더와 비트 비교",
+     "script": "docs/ike/tools/ike_export_matrix.py",
+     "measured_in": "docs/ike/harp/export_matrix.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "engine_label": "P1",
+    "different": 0,
+    "exports": 42,
+    "conditions_tested": [
+     "I 전 음역 훑기+화음 2트랙+stem, CPU 부하",
+     "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하"
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "음원 명세 3판 측정 결과로 씀",
+     "by": "claude-research(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+   },
+   "notes": "0/42의 95% 상한은 약 7%다. 발생률 0이라는 뜻이 아니다. Windows에서는 재지 않았다"
+  }
+ ],
+ "capability_matrix": [
+  {
+   "technique": "chord",
+   "label": "화음(한 손 네 음, 모두 여덟 음까지)",
+   "instrument_claim": "HRP-I-007",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-008",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "verified",
+   "usable": true,
+   "note": "건반마다 크기가 달라(HRP-E-007) 화음 안의 균형은 들어 봐야 안다"
+  },
+  {
+   "technique": "arpeggio",
+   "label": "아르페지오",
+   "instrument_claim": "HRP-I-019",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-008",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "verified",
+   "usable": true,
+   "note": "음을 하나씩 이어 적는다. 전용 샘플은 없다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "HRP-I-020",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-008",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "verified",
+   "usable": true,
+   "note": "음을 하나씩 이어 적는다. 전용 샘플은 없다. 29-30, 32-33, 96-97번 사이에서 크기가 12 dB 넘게 바뀐다"
+  },
+  {
+   "technique": "harmonics",
+   "label": "하모닉스",
+   "instrument_claim": "HRP-I-021",
+   "patch_claim": "HRP-P-006",
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "하모닉스라고 적힌 샘플이 없다. 한 옥타브 위 음으로 대신할 수는 있지만 음색은 다르다"
+  },
+  {
+   "technique": "damped",
+   "label": "끊어 치기(스타카토·에투페)",
+   "instrument_claim": "HRP-I-024",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-004",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "failed",
+   "usable": false,
+   "note": "건반을 떼도 1초에 6 dB쯤 줄 뿐이라 막은 소리가 나지 않는다"
+  },
+  {
+   "technique": "repetition",
+   "label": "같은 음 되풀이",
+   "instrument_claim": "HRP-I-025",
+   "patch_claim": "HRP-P-003",
+   "engine_claim": "HRP-E-006",
+   "instrument": "yes",
+   "patch": "absent",
+   "engine": "failed",
+   "usable": false,
+   "note": "변주 샘플이 없어 같은 파형이 되풀이된다. 이명동음 두 줄의 차이도 표현하지 못한다"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "직접 진술로 센 문헌은 7개 원천 그룹(TOR, Stevens, Philharmonia, Berklee, Harp Spectrum, Camac, 위키백과)이다. 하프 교본과 관현악법 원전은 읽지 못했다",
+  "not_released의 항목은 \"없음\"이 아니라 \"미확인\"이다",
+  "음역별 음량(dB)과 페달 변경에 걸리는 시간은 근거가 부족해 주장으로 만들지 않았다. 숫자를 말한 자료는 하나뿐이고 물음표가 붙어 있다('three to four seconds?', 페달 일곱 개를 모두 바꿀 때)",
+  "렌더 시험 가운데 PE-04·06·07(끝 시간)·08은 건반 30·65·98만 쟀다",
+  "청취 평가는 하지 않았다. 음색·이음매·자연스러움은 이 데이터가 말하지 않는다",
+  "패치에 연주법이 \"없다\"는 것은 라벨과 샘플 이름으로 본 것이다. 샘플의 소리를 듣고 확인하지 않았다"
+ ],
+ "subject_terms": [
+  "harp",
+  "harpist",
+  "harps"
+ ]
+}

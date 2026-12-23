@@ -47,6 +47,16 @@ def test_glissando_sets():
     assert len(H.gliss_settings(set(range(12)), must=set())) == 3 ** 7
 
 
+def test_derived_tables_match_literature():
+    """Hugill(harp_glissandos)이 적은 '글리산도로 되는 딸림7화음'은 Gb7 Ab7 B7 Db7 E7 다섯 개뿐이다. 계산이 같은 답을 내야 한다."""
+    d = H.derive()
+    assert d["glissando_roots"]["딸림7화음"] == [1, 4, 6, 8, 11]
+    # 같은 쪽의 예: Db7 = Db Cb B E# F G# Ab
+    ex = {"D": -1, "C": -1, "B": 0, "E": 1, "F": 0, "G": 1, "A": -1}
+    assert ex in H.gliss_settings({1, 5, 8, 11})
+    assert d["impossible_three_notes"] == [[7, 8, 9]] and d["playable_pitch_class_sets"]["8"][0] == 0
+
+
 def test_hands_and_pedal_moves():
     s = lambda ms: H.assign(ms)[0]["hands"]  # noqa: E731
     assert [len(h) for h in s([36, 43, 48, 52, 60, 64, 67, 72])] == [4, 4]
@@ -77,4 +87,7 @@ def test_enforcement_never_exceeds_evidence(claims, level, musical, ok):
 @pytest.mark.skipif(not (IKE / "harp" / "composition_rules.json").is_file(), reason="규칙 파일이 아직 없음")
 def test_real_rules():
     load = lambda n: json.loads((IKE / "harp" / n).read_text(encoding="utf-8"))  # noqa: E731
-    assert H.check_rules(load("composition_rules.json"), load("research.json")) == []
+    rules = load("composition_rules.json")
+    assert H.check_rules(rules, load("research.json")) == []
+    assert {k: rules["derivations"][k] for k in H.derive()} == H.derive()
+    assert all(callable(getattr(H, r["calculator"])) for r in rules["rules"] if "calculator" in r)

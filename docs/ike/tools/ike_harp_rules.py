@@ -4,6 +4,7 @@
   python docs/ike/tools/ike_harp_rules.py                     # 규칙의 강제 수준이 근거 주장의 판정과 맞는지 검사
   python docs/ike/tools/ike_harp_rules.py --notes 48,52,55,60  # 함께 낼 음을 줄과 페달에 배정
   python docs/ike/tools/ike_harp_rules.py --gliss 0,2,4,7,9    # 음 이름(0=도)만 나는 글리산도의 페달 배치
+  python docs/ike/tools/ike_harp_rules.py --derive             # 규칙 파일의 derivations를 다시 계산
 
 페달 한 개는 같은 글자의 모든 옥타브를 한꺼번에 올림표·제자리·내림표로 바꾼다는 구조(research.json의 근거 주장)에서 끌어낸 계산이다.
 음마다 쓸 수 있는 줄은 하나 또는 둘이다(예: 도# = C# 줄 또는 Db 줄).
@@ -71,6 +72,21 @@ def pedal_moves(a: dict[str, int], b: dict[str, int]) -> dict:
     return {"count": len(moved), "left": [x for x in moved if FOOT[x] == "left"], "right": [x for x in moved if FOOT[x] == "right"]}
 
 
+CHORDS = {"장3화음": (0, 4, 7), "단3화음": (0, 3, 7), "증3화음": (0, 4, 8), "감3화음": (0, 3, 6), "딸림7화음": (0, 4, 7, 10), "장7화음": (0, 4, 7, 11), "단7화음(=장6화음)": (0, 3, 7, 10),
+          "반감7화음(=단6화음)": (0, 3, 6, 10), "감7화음": (0, 3, 6, 9), "딸림9화음": (0, 2, 4, 7, 10), "5음 음계": (0, 2, 4, 7, 9), "온음 음계": (0, 2, 4, 6, 8, 10), "장음계": (0, 2, 4, 5, 7, 9, 11)}
+
+
+def derive() -> dict:
+    """페달 배치 2187가지를 모두 세어 얻는 표. 옥타브를 접은 음 이름으로 세므로 손의 폭과 양 끝 줄은 따지지 않는다."""
+    sets = {frozenset((NATURAL[x] + p) % 12 for x, p in zip(LETTERS, c, strict=True)) for c in itertools.product((-1, 0, 1), repeat=7)}
+    # 어떤 음 이름 묶음을 한 배치로 낼 수 있는가: 그 묶음을 품는 배치가 하나라도 있으면 된다
+    ok = {n: sum(any(set(c) <= s for s in sets) for c in itertools.combinations(range(12), n)) for n in range(1, 9)}
+    total = {n: sum(1 for _ in itertools.combinations(range(12), n)) for n in range(1, 9)}
+    return {"pedal_settings": 3 ** 7, "distinct_pitch_class_sets": len(sets), "playable_pitch_class_sets": {str(n): [ok[n], total[n]] for n in ok},
+            "impossible_three_notes": [list(c) for c in itertools.combinations(range(12), 3) if not any(set(c) <= s for s in sets)],
+            "glissando_roots": {k: [r for r in range(12) if gliss_settings({(r + i) % 12 for i in v})] for k, v in CHORDS.items()}}
+
+
 LEVELS = ("hard", "conditional", "advisory", "none")
 
 
@@ -111,10 +127,14 @@ def main():
     ap.add_argument("--claims", type=Path, default=HERE / "harp" / "research.json")
     ap.add_argument("--notes")
     ap.add_argument("--gliss")
+    ap.add_argument("--derive", action="store_true")
     a = ap.parse_args()
     if a.notes:
         for x in assign([int(n) for n in a.notes.split(",")])[:8]:
             print(json.dumps(x, ensure_ascii=False))
+        return 0
+    if a.derive:
+        print(json.dumps(derive(), ensure_ascii=False, indent=1))
         return 0
     if a.gliss:
         for x in gliss_settings({int(n) for n in a.gliss.split(",")}):

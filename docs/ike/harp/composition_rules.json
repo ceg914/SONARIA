@@ -1,0 +1,677 @@
+{
+ "schema": "ike.composition_rules.v1",
+ "instrument": "harp",
+ "profile_id": "profile.harp.concert_pedal",
+ "patch": "VSCO 2 CE Harp.sfz",
+ "date": "2026-12-23",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "defaults": {
+  "end_strings": "C1·D1·G7은 제자리로 맞춘 것으로 본다",
+  "simultaneous": "시작 시각이 같은 음. 굴려 친다고 표시된 화음은 한 손 안에서 차례로 뜯는 것이라 줄 배정 규칙은 그대로 적용한다"
+ },
+ "rules": [
+  {
+   "id": "HRP-R-01",
+   "topic": "음역",
+   "rule": "하프 음은 C1(24)~G7(103) 안에 둔다. 양 끝 줄은 연주 전에 맞춘 음 하나만 난다.",
+   "enforcement": "conditional",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-004",
+    "HRP-I-005",
+    "HRP-I-011"
+   ],
+   "ai_action": "벗어난 음은 표시하고 옥타브를 옮긴 안을 함께 낸다. 양 끝 줄에 내림표·올림표를 쓰면 조율 지시가 필요하다고 알린다",
+   "params": {
+    "low": 24,
+    "high": 103,
+    "retuned_low": [
+     23,
+     25
+    ],
+    "retuned_high": [
+     102,
+     104
+    ]
+   },
+   "calculator": "strings_for"
+  },
+  {
+   "id": "HRP-R-02",
+   "topic": "음역",
+   "rule": "이 음원은 28~101번 건반에서만 소리가 난다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine",
+    "patch"
+   ],
+   "claims": [
+    "HRP-P-001",
+    "HRP-E-001"
+   ],
+   "ai_action": "24~27번과 102~103번에 음이 있으면 '악기로는 낼 수 있지만 이 음원에서는 소리가 나지 않는다'고 알린다",
+   "params": {
+    "sounding": [
+     28,
+     101
+    ]
+   },
+   "note": "측정만으로 된 규칙이라 시험 계획에 따라 제안에 머문다. 소리가 안 나는 것은 확실하므로 제품에서는 경고로 올릴지 사용자가 정한다"
+  },
+  {
+   "id": "HRP-R-03",
+   "topic": "화음",
+   "rule": "한 순간에 함께 뜯는 음은 여덟 개까지, 한 손에 네 개까지다.",
+   "enforcement": "hard",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-007"
+   ],
+   "ai_action": "아홉 음부터는 줄인다. 이어서 뜯는 음(아르페지오·글리산도)과 아직 울리는 음은 세지 않는다",
+   "params": {
+    "total": 8,
+    "per_hand": 4
+   },
+   "calculator": "hands"
+  },
+  {
+   "id": "HRP-R-04",
+   "topic": "화음",
+   "rule": "함께 뜯는 음은 서로 다른 줄에 놓이고, 같은 글자의 줄은 모두 같은 변화표여야 한다.",
+   "enforcement": "hard",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-009",
+    "HRP-I-010",
+    "HRP-I-011",
+    "HRP-I-012"
+   ],
+   "ai_action": "줄과 페달에 배정할 수 없는 묶음은 쓰지 않는다. 이명동음으로 바꿔 배정되면 그 표기를 쓴다",
+   "calculator": "assign",
+   "note": "세 음 이하에서 안 되는 묶음은 솔·솔♯·라 하나뿐이다(derivations). 배정이 되는지는 옥타브와 관계없이 음 이름으로 정해진다"
+  },
+  {
+   "id": "HRP-R-05",
+   "topic": "손 배치",
+   "rule": "화음은 낮은 쪽 네 음 이하와 높은 쪽 네 음 이하로 나눴을 때 양손 모두 10도 안에 들어야 한다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-007",
+    "HRP-I-017"
+   ],
+   "ai_action": "나눌 수 없으면 굴려 치기나 음 줄이기를 권한다",
+   "params": {
+    "max_string_distance": 9
+   },
+   "calculator": "hands",
+   "note": "11도까지 말하는 자료도 있다(Berklee). 10도 안이라도 네 음이 넓게 벌어지면 어렵다"
+  },
+  {
+   "id": "HRP-R-06",
+   "topic": "손 배치",
+   "rule": "G2(43)보다 낮은 줄은 왼손에 맡긴다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-016",
+    "HRP-I-007"
+   ],
+   "ai_action": "G2 아래에 동시에 다섯 음 이상이 있으면 알린다",
+   "params": {
+    "right_hand_lowest": 43
+   },
+   "note": "근거가 '어렵다'는 말이라 강제하지 않는다"
+  },
+  {
+   "id": "HRP-R-07",
+   "topic": "페달",
+   "rule": "한 순간에 바꿔야 하는 페달이 서로 다른 발의 두 개를 넘으면 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-008",
+    "HRP-I-014",
+    "HRP-I-026"
+   ],
+   "ai_action": "왼발과 오른발에 하나씩이면 그냥 두고, 그보다 많으면 이명동음 표기나 쉼표를 권한다",
+   "musical": true,
+   "params": {
+    "opposite_feet": 2
+   },
+   "calculator": "pedal_moves",
+   "note": "바꾸는 데 걸리는 시간은 근거가 모자라 초 단위 문턱을 두지 않는다"
+  },
+  {
+   "id": "HRP-R-08",
+   "topic": "페달",
+   "rule": "아직 울리는 줄의 페달을 바꾸면 소리가 날 수 있다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-015",
+    "HRP-I-022",
+    "HRP-I-010"
+   ],
+   "ai_action": "큰 음 뒤에 같은 글자의 페달을 바로 바꾸면 알린다",
+   "musical": true
+  },
+  {
+   "id": "HRP-R-09",
+   "topic": "글리산도",
+   "rule": "글리산도는 이어진 줄을 모두 지난다. 일곱 글자마다 음을 하나씩 정하고, 빼고 싶은 음은 이명동음으로 겹친다.",
+   "enforcement": "hard",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-010",
+    "HRP-I-013",
+    "HRP-I-020"
+   ],
+   "ai_action": "요청한 음만으로 일곱 줄을 채울 수 없으면 글리산도로 쓰지 않고, 되는 음 묶음을 제안한다",
+   "calculator": "gliss_settings",
+   "note": "장3화음·단3화음만 나는 글리산도는 없다. 딸림9화음, 감7화음, 5음 음계, 온음 음계, 장음계는 어느 조에서나 된다(derivations)"
+  },
+  {
+   "id": "HRP-R-10",
+   "topic": "아르페지오",
+   "rule": "아르페지오는 두 손에 나누고 한 손 묶음은 네 음까지로 한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-007",
+    "HRP-I-019"
+   ],
+   "ai_action": "다섯 음 이상을 한 손으로 이어야 하는 음형이면 두 손으로 나눈 안을 낸다",
+   "musical": true
+  },
+  {
+   "id": "HRP-R-11",
+   "topic": "화음",
+   "rule": "적어 두지 않은 화음은 아래에서 위로 살짝 굴려 친다고 보고 만든다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRP-I-018"
+   ],
+   "ai_action": "굴릴지 함께 칠지 사용자가 고르게 한다. 굴리는 빠르기는 정하지 않는다",
+   "musical": true
+  },
+  {
+   "id": "HRP-R-12",
+   "topic": "지속음",
+   "rule": "높은 음을 길게 끌어도 소리는 곧 사라진다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine",
+    "patch",
+    "performance"
+   ],
+   "claims": [
+    "HRP-I-022",
+    "HRP-I-023",
+    "HRP-P-005",
+    "HRP-E-005"
+   ],
+   "ai_action": "긴 음표가 이 음원의 감쇠 시간보다 길면 다시 뜯거나 아르페지오로 바꾸는 안을 낸다",
+   "musical": true,
+   "params": {
+    "decay_to_minus40db_ms": {
+     "28": 22476.4,
+     "31": 6745.9,
+     "34": 13287.6,
+     "37": 10387.4,
+     "40": 18538.2,
+     "43": 12500.1,
+     "46": 10511.2,
+     "49": 7528.5,
+     "52": 9102.8,
+     "55": 6633.0,
+     "58": 7876.7,
+     "61": 5793.6,
+     "64": 4818.8,
+     "67": 4850.2,
+     "70": 4078.5,
+     "73": 5733.1,
+     "76": 3974.8,
+     "79": 1967.2,
+     "82": 1849.6,
+     "85": 1417.1,
+     "88": 1048.3,
+     "91": 726.9,
+     "94": 639.1,
+     "97": 454.1,
+     "100": 374.0
+    }
+   },
+   "note": "감쇠 시간은 이 음원에서 잰 값이다. 실제 하프의 값이 아니다"
+  },
+  {
+   "id": "HRP-R-13",
+   "topic": "댐핑",
+   "rule": "음 길이를 줄여도 이 음원의 소리는 멎지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine",
+    "performance"
+   ],
+   "claims": [
+    "HRP-I-022",
+    "HRP-I-024",
+    "HRP-E-004"
+   ],
+   "ai_action": "스타카토·에투페를 요청받으면 이 음원으로는 낼 수 없다고 알린다. 화성이 바뀔 때 앞 음이 겹쳐 남는다는 것도 알린다",
+   "params": {
+    "release_effect_at_1s_db": -6.4
+   }
+  },
+  {
+   "id": "HRP-R-14",
+   "topic": "반복음",
+   "rule": "같은 음을 빠르게 되풀이할 때는 이명동음 두 줄을 번갈아 쓴다. 레·솔·라 제자리음은 그럴 수 없다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine",
+    "patch",
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRP-I-013",
+    "HRP-I-025",
+    "HRP-P-003",
+    "HRP-E-006"
+   ],
+   "ai_action": "빠른 반복이 길면 옥타브나 이웃 화음음을 섞은 안을 낸다. 이 음원에서는 매번 같은 파형이 난다고 알린다",
+   "musical": true
+  },
+  {
+   "id": "HRP-R-15",
+   "topic": "발음 지연",
+   "rule": "이 음원은 음의 시작에서 최대 크기의 10%까지 중앙값 27.3 ms가 걸린다. 값 하나로 보정하면 건반에 따라 어긋남이 남는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine"
+   ],
+   "claims": [
+    "HRP-E-003"
+   ],
+   "ai_action": "보정할 수 있다. 제품에는 건반×벨로시티 표로 음의 시작을 앞당기는 기능이 이미 있고(STEP 1), STEP 0.5에서 잰 하프 표도 있다(docs/step0_5_evidence/latency_tables.json). 이번 측정은 그 표와 모든 건반에서 0.07 ms 안으로 같다. 어느 정도가 자연스러운지는 청취로 정한다",
+   "params": {
+    "median_ms": 27.3,
+    "range_ms": [
+     3.6,
+     72.2
+    ],
+    "by_octave_ms": {
+     "C1": 24.19,
+     "C2": 38.28,
+     "C3": 52.75,
+     "C4": 23.45,
+     "C5": 24.5,
+     "C6": 26.68,
+     "C7": 45.89
+    },
+    "residual_after_median_ms": [
+     -23.7,
+     44.9
+    ]
+   }
+  },
+  {
+   "id": "HRP-R-16",
+   "topic": "음량",
+   "rule": "이 음원은 건반마다 크기가 고르지 않다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine",
+    "patch"
+   ],
+   "claims": [
+    "HRP-E-007",
+    "HRP-P-002"
+   ],
+   "ai_action": "29~30, 32~33, 96~97번을 잇는 선율이나 글리산도는 크기가 튄다고 알린다. 벨로시티를 자동으로 고치지 않는다",
+   "params": {
+    "over_4db": {
+     "29-30": 20.67,
+     "32-33": 12.77,
+     "42-43": 8.13,
+     "46-47": 4.74,
+     "49-50": 5.01,
+     "53-54": 7.9,
+     "63-64": 4.77,
+     "66-67": 6.79,
+     "70-71": 6.47,
+     "77-78": 6.98,
+     "93-94": 5.96,
+     "96-97": 13.77
+    },
+    "quiet_keys": [
+     30,
+     32
+    ]
+   }
+  },
+  {
+   "id": "HRP-R-17",
+   "topic": "음높이",
+   "rule": "이 음원의 28~32번은 22~52센트 낮다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine"
+   ],
+   "claims": [
+    "HRP-E-002"
+   ],
+   "ai_action": "이 건반을 쓰면 다른 악기와 어긋날 수 있다고 알린다",
+   "params": {
+    "keys": [
+     28,
+     32
+    ]
+   },
+   "note": "33~36번의 1184센트는 측정 도구의 오류로 보므로 규칙에 넣지 않는다"
+  },
+  {
+   "id": "HRP-R-18",
+   "topic": "연주법",
+   "rule": "하모닉스는 이 음원에 있는지 확인되지 않았다.",
+   "enforcement": "advisory",
+   "layers": [
+    "patch",
+    "performance"
+   ],
+   "claims": [
+    "HRP-I-021",
+    "HRP-P-006"
+   ],
+   "ai_action": "하모닉스를 요청받으면 한 옥타브 위 음으로 대신할지 묻는다. 음색은 다르다고 알린다"
+  },
+  {
+   "id": "HRP-R-19",
+   "topic": "엔진",
+   "rule": "하프 트랙의 동시 발음 한도를 줄이면 음이 빠진다.",
+   "enforcement": "advisory",
+   "layers": [
+    "engine"
+   ],
+   "claims": [
+    "HRP-E-008"
+   ],
+   "ai_action": "한도 256을 유지한다. 64로 낮춘 렌더에서는 음이 빠졌다",
+   "params": {
+    "tested_limit": 256,
+    "failed_limit": 64
+   }
+  },
+  {
+   "id": "HRP-R-20",
+   "topic": "난이도",
+   "rule": "빠른 반음 진행이나 잦은 페달 변경은 어렵다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRP-I-026"
+   ],
+   "ai_action": "어렵다고 알리기만 한다. 막거나 고치지 않는다",
+   "musical": true
+  },
+  {
+   "id": "HRP-R-21",
+   "topic": "쓰임",
+   "rule": "관현악에서는 화음 받치기, 아르페지오, 글리산도에 흔히 쓴다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRP-I-028"
+   ],
+   "ai_action": "역할을 제안할 때 참고한다",
+   "musical": true
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "페달 하나를 바꾸는 데 걸리는 시간",
+   "enforcement": "none",
+   "why": "숫자를 말한 자료가 하나뿐이고 물음표가 붙어 있다(일곱 개를 모두 바꿀 때 'three to four seconds?')",
+   "claims": []
+  },
+  {
+   "topic": "같은 발이 맡는 두 페달을 동시에 바꾸기",
+   "enforcement": "none",
+   "why": "자료가 갈린다. TOR는 할 수 없다고, Berklee는 더 어렵다고 한다",
+   "claims": [
+    "HRP-I-014"
+   ]
+  },
+  {
+   "topic": "이조 악보",
+   "enforcement": "none",
+   "why": "이조하지 않는다는 자료 셋 가운데 페달 하프라고 밝힌 것은 하나뿐이라 보류다. 음은 실음(MIDI 번호)으로만 다룬다",
+   "claims": [
+    "HRP-I-006"
+   ]
+  },
+  {
+   "topic": "초보자와 숙련자의 차이",
+   "enforcement": "none",
+   "why": "근거 없음",
+   "claims": [
+    "HRP-I-027"
+   ]
+  },
+  {
+   "topic": "게임 음악에서의 쓰임",
+   "enforcement": "none",
+   "why": "근거 없음",
+   "claims": [
+    "HRP-I-029"
+   ]
+  },
+  {
+   "topic": "음역별 음량",
+   "enforcement": "none",
+   "why": "문헌이 숫자를 말하지 않는다. 음원의 크기 차이(HRP-E-007)는 녹음의 차이이지 악기의 성질이 아니다",
+   "claims": []
+  },
+  {
+   "topic": "하모닉스를 낼 수 있는 음역",
+   "enforcement": "none",
+   "why": "자료마다 범위가 다르고(두 보표 안, A2~F5, B♭2~D5) 음악적 판단이 섞여 있다. 주장으로 만들지 않았다",
+   "claims": []
+  },
+  {
+   "topic": "화음을 굴리는 빠르기",
+   "enforcement": "none",
+   "why": "자료가 숫자를 말하지 않는다",
+   "claims": [
+    "HRP-I-018"
+   ]
+  }
+ ],
+ "derivations": {
+  "note": "페달 배치 2187가지를 모두 세어 얻은 값. 승인된 주장이 아니라 HRP-I-009·010에서 이끌어 낸 계산이다. ike_harp_rules.py --derive로 다시 나온다. 음 이름은 0=도",
+  "pedal_settings": 2187,
+  "distinct_pitch_class_sets": 977,
+  "playable_pitch_class_sets": {
+   "1": [
+    12,
+    12
+   ],
+   "2": [
+    66,
+    66
+   ],
+   "3": [
+    219,
+    220
+   ],
+   "4": [
+    482,
+    495
+   ],
+   "5": [
+    718,
+    792
+   ],
+   "6": [
+    691,
+    924
+   ],
+   "7": [
+    359,
+    792
+   ],
+   "8": [
+    0,
+    495
+   ]
+  },
+  "impossible_three_notes": [
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "glissando_roots": {
+   "장3화음": [],
+   "단3화음": [],
+   "증3화음": [],
+   "감3화음": [],
+   "딸림7화음": [
+    1,
+    4,
+    6,
+    8,
+    11
+   ],
+   "장7화음": [
+    1,
+    4,
+    6,
+    11
+   ],
+   "단7화음(=장6화음)": [
+    1,
+    3,
+    5,
+    8,
+    10
+   ],
+   "반감7화음(=단6화음)": [
+    0,
+    2,
+    5,
+    7,
+    10
+   ],
+   "감7화음": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "딸림9화음": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "5음 음계": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "온음 음계": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "장음계": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ }
+}
