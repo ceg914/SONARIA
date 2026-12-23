@@ -1,0 +1,463 @@
+{
+ "schema": "ike.listening_key.v1",
+ "instrument": "harp",
+ "note": "평가를 마친 뒤에 여는 정답지. 숫자는 측정값이고 들어 본 결과가 아니다",
+ "patch_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
+ "script": "docs/ike/tools/ike_harp_listening.py",
+ "seed": 20261223,
+ "results": "미실시",
+ "files": {
+  "H1_range.wav": {
+   "item": "HL-01",
+   "seconds": 75.0,
+   "level": "원래 크기 차이를 그대로 둠(파일 전체에 같은 이득)",
+   "file_gain_db": 17.9,
+   "answer": {
+    "order_midi": [
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101
+    ],
+    "how": "0.5초 뒤부터 1초에 한 음. 재생 시간이 n초일 때 들리는 음이 n번째 음이고 건반은 27+n번"
+   },
+   "file_check": {
+    "sha256": "302c8401af8c51148a01a239776fc69d0ad0099088eb2c40689f907b7cce95d2",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.07,
+    "sample_rate": 48000
+   }
+  },
+  "H2_low_a.wav": {
+   "item": "HL-02",
+   "seconds": 28.0,
+   "level": "원래 크기 차이를 그대로 둠",
+   "file_gain_db": 31.1,
+   "answer": {
+    "order_midi": [
+     34,
+     31,
+     32,
+     30,
+     38,
+     28,
+     29,
+     45,
+     41
+    ],
+    "quiet_recording": [
+     30,
+     31,
+     32
+    ]
+   },
+   "file_check": {
+    "sha256": "a2096a1ec95b417dcbcbb42aefa38820e4b69f4cbe7f8fd664545846fa78bc29",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.0,
+    "sample_rate": 48000
+   }
+  },
+  "H2_low_b.wav": {
+   "item": "HL-02",
+   "seconds": 28.0,
+   "level": "아홉 음의 크기를 맞춤(A 가중 RMS)",
+   "file_gain_db": 2.3,
+   "answer": {
+    "order_midi": [
+     34,
+     31,
+     32,
+     30,
+     38,
+     28,
+     29,
+     45,
+     41
+    ],
+    "quiet_recording": [
+     30,
+     31,
+     32
+    ]
+   },
+   "file_check": {
+    "sha256": "b8fb9b817b2033f94ace68318dfcfa471d5d5d95dc9468f42d56335af68a75fd",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.0,
+    "sample_rate": 48000
+   }
+  },
+  "H3_tuning.wav": {
+   "item": "HL-03",
+   "seconds": 67.0,
+   "level": "기준음과 하프의 크기를 맞춤",
+   "file_gain_db": 0.1,
+   "answer": {
+    "order_midi": [
+     28,
+     30,
+     32,
+     48,
+     101,
+     72,
+     100,
+     45,
+     88,
+     65
+    ],
+    "below_20_cents": [
+     28,
+     30,
+     32,
+     100,
+     101
+    ],
+    "each_seconds": 6.6
+   },
+   "file_check": {
+    "sha256": "2466e190ea0bdb48fe02de738d80410c29034872abe017dc2c5168c067ed4285",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.91,
+    "sample_rate": 48000
+   }
+  },
+  "H4_octave.wav": {
+   "item": "HL-04",
+   "seconds": 55.6,
+   "level": "세 소리의 크기를 맞춤",
+   "file_gain_db": 1.1,
+   "answer": {
+    "questions": [
+     {
+      "harp_midi": 34,
+      "ga": 46,
+      "na": 34
+     },
+     {
+      "harp_midi": 48,
+      "ga": 48,
+      "na": 60
+     },
+     {
+      "harp_midi": 35,
+      "ga": 47,
+      "na": 35
+     },
+     {
+      "harp_midi": 43,
+      "ga": 43,
+      "na": 55
+     },
+     {
+      "harp_midi": 36,
+      "ga": 48,
+      "na": 36
+     },
+     {
+      "harp_midi": 38,
+      "ga": 50,
+      "na": 38
+     },
+     {
+      "harp_midi": 33,
+      "ga": 33,
+      "na": 45
+     }
+    ],
+    "suspect": [
+     33,
+     34,
+     35,
+     36
+    ],
+    "each_seconds": 7.8
+   },
+   "file_check": {
+    "sha256": "2fc194d7d8dbdb206f510554095909c003ec62068a1710ee89a5eb80aaaa0b8b",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 2.3,
+    "sample_rate": 48000
+   }
+  },
+  "H5_end_1.wav": {
+   "item": "HL-05",
+   "seconds": 15.4,
+   "level": "파일마다 피크를 맞춤",
+   "file_gain_db": 43.0,
+   "answer": {
+    "midi": 35,
+    "recording_ends_early": false,
+    "sound_ends_at_s": 13.45
+   },
+   "file_check": {
+    "sha256": "39fa2ba492e502339771274c8de27510e7334adcb5d4d67c46a4153da4e1868b",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 2.0,
+    "sample_rate": 48000
+   }
+  },
+  "H5_end_2.wav": {
+   "item": "HL-05",
+   "seconds": 20.0,
+   "level": "파일마다 피크를 맞춤",
+   "file_gain_db": 39.2,
+   "answer": {
+    "midi": 41,
+    "recording_ends_early": true,
+    "sound_ends_at_s": 18.0
+   },
+   "file_check": {
+    "sha256": "b1f1251e51ab5065d3c03914c5b52d8145162d9c0750b96fc0fc36742e41a311",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 2.0,
+    "sample_rate": 48000
+   }
+  },
+  "H5_end_3.wav": {
+   "item": "HL-05",
+   "seconds": 13.9,
+   "level": "파일마다 피크를 맞춤",
+   "file_gain_db": 31.1,
+   "answer": {
+    "midi": 45,
+    "recording_ends_early": false,
+    "sound_ends_at_s": 11.88
+   },
+   "file_check": {
+    "sha256": "b8adecd1b09640a9194e5a82c1ca8655d5a3be3d7309354f8933dc04b9f21483",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 2.02,
+    "sample_rate": 48000
+   }
+  },
+  "H5_end_4.wav": {
+   "item": "HL-05",
+   "seconds": 9.2,
+   "level": "파일마다 피크를 맞춤",
+   "file_gain_db": 49.6,
+   "answer": {
+    "midi": 31,
+    "recording_ends_early": true,
+    "sound_ends_at_s": 7.25
+   },
+   "file_check": {
+    "sha256": "7d991099a9472831536482d117d0d06252e3423f762c9b92bdd324a80f983f4a",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 2.0,
+    "sample_rate": 48000
+   }
+  },
+  "H6_repeat_a.wav": {
+   "item": "HL-08",
+   "seconds": 14.9,
+   "level": "파일마다 피크를 맞춤",
+   "file_gain_db": 18.4,
+   "answer": {
+    "kind": "varied",
+    "midi": 65,
+    "velocities": [
+     100,
+     82,
+     92,
+     78,
+     104,
+     84,
+     90,
+     76
+    ],
+    "intervals_ms": [
+     500,
+     250,
+     125
+    ]
+   },
+   "file_check": {
+    "sha256": "a8bdca94c8363b37f52a347fc2c0932e027dff68f98eab376b4fe36b62b10084",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.3,
+    "sample_rate": 48000
+   }
+  },
+  "H6_repeat_b.wav": {
+   "item": "HL-08",
+   "seconds": 14.9,
+   "level": "파일마다 피크를 맞춤",
+   "file_gain_db": 17.4,
+   "answer": {
+    "kind": "same",
+    "midi": 65,
+    "velocities": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "intervals_ms": [
+     500,
+     250,
+     125
+    ]
+   },
+   "file_check": {
+    "sha256": "6fd33ba5ef584a42ab0fa3ea95ecbfc06b4cfcb18a670d90e626a52c37d9e0ae",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.3,
+    "sample_rate": 48000
+   }
+  },
+  "H7_timing_a.wav": {
+   "item": "HL-12",
+   "seconds": 14.4,
+   "level": "두 파일의 이득이 같음",
+   "file_gain_db": 0.0,
+   "answer": {
+    "compensation": true,
+    "t10_after_click_ms": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "file_check": {
+    "sha256": "29d746ada6c8c60125cf5fdc6da755e39249cd6040495c57c886fb17a44ea2d7",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.5,
+    "sample_rate": 48000
+   }
+  },
+  "H7_timing_b.wav": {
+   "item": "HL-12",
+   "seconds": 14.4,
+   "level": "두 파일의 이득이 같음",
+   "file_gain_db": 0.0,
+   "answer": {
+    "compensation": false,
+    "t10_after_click_ms": [
+     68.1,
+     26.2,
+     24.1,
+     27.7,
+     28.5,
+     27.7,
+     24.1,
+     26.2,
+     3.8,
+     68.1,
+     33.3,
+     15.8,
+     24.1,
+     15.8,
+     33.3,
+     68.1
+    ]
+   },
+   "file_check": {
+    "sha256": "7752bf204124e5e2b2c14a0b66bb17eed1e0eee4f6f203edb50f8474bd2e34cc",
+    "peak_dbfs": -3.5,
+    "clipped": 0,
+    "tail_silence_s": 0.5,
+    "sample_rate": 48000
+   }
+  }
+ }
+}
