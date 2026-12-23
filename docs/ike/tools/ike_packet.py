@@ -32,14 +32,15 @@ def measured(c) -> str:
     return json.dumps(part, ensure_ascii=False)
 
 
-def packet(data, text_dir: Path, only=None, n=220) -> str:
+def packet(data, text_dir: Path, only=None, n=220, label=None, sources=None) -> str:
+    """label: 세션이 보는 본문 폴더 이름. sources: 목록에 넣을 출처(없으면 전부)."""
     src = {s["source_id"]: s for s in data["sources"]}
     txt = {k: V.norm((text_dir / f"{s['cache_stem']}.txt").read_text(encoding="utf-8", errors="replace")) for k, s in src.items() if "cache_stem" in s}
     manual = {}
     for x in V.manual_items(data):
         manual.setdefault(x["claim"], []).append(x)
     out = [f"# 검토 묶음: {data['instrument']} (판 {data['revision']})", f"기본 대상: {data['default_subject']}", "", "## 출처"]
-    out += [f"- {k} [{s['kind']}, 그룹 {s['origin_group']}] {s['title']} | 본문 {text_dir}/{s['cache_stem']}.txt" + (f" | {s['note']}" if "note" in s else "") for k, s in src.items() if "cache_stem" in s]
+    out += [f"- {k} [{s['kind']}, 그룹 {s['origin_group']}] {s['title']} | 본문 {label or text_dir}/{s['cache_stem']}.txt" + (f" | {s['note']}" if "note" in s else "") for k, s in src.items() if "cache_stem" in s and (sources is None or k in sources)]
     for c in data["claims"]:
         if only and c["id"] not in only:
             continue
