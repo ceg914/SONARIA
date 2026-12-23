@@ -34,7 +34,10 @@ public:
                                             synth_.getOscillatorQuality(sfz::Sfizz::ProcessLive));
             }
         }
-        if (!synth_.loadSfzFile(cfg_.path)) throw std::runtime_error("sfizz SFZ 로드 실패: " + cfg_.path);
+        takeSfizzFailures(); // 이 스레드가 앞서 로드하며 남긴 것을 비운다
+        const bool loaded = synth_.loadSfzFile(cfg_.path);
+        failures_ = takeSfizzFailures();
+        if (!loaded) throw std::runtime_error("sfizz SFZ 로드 실패: " + cfg_.path);
         if (synth_.getNumRegions() == 0) throw std::runtime_error("sfizz: 재생 가능한 region이 없습니다: " + cfg_.path);
     }
     BackendInfo info() const override {
@@ -56,6 +59,7 @@ public:
         return i;
     }
     int activeVoices() const override { return synth_.getNumActiveVoices(); }
+    SampleFailures sampleFailures() const override { return failures_; }
     void process(const BlockEvent* ev, int n, float* const* out, int frames) override {
         for (int i = 0; i < n; ++i) {
             const auto& e = ev[i];
@@ -68,6 +72,11 @@ public:
         }
         float* buffers[2] = {out[0], out[1]};
         synth_.renderBlock(buffers, static_cast<size_t>(frames), 1);
+        if (cfg_.offline) { // 실시간 경로는 건드리지 않는다
+            const SampleFailures f = takeSfizzFailures();
+            failures_.unread += f.unread;
+            if (f.unread > 0 && failures_.unread == f.unread) failures_.file = f.file; // 처음 못 읽은 파일
+        }
     }
     void allSoundOff() override {
         synth_.allSoundOff();
@@ -76,6 +85,7 @@ public:
 
 private:
     BackendConfig cfg_;
+    SampleFailures failures_;
     mutable sfz::Sfizz synth_;
 };
 } // namespace

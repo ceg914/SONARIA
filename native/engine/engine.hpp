@@ -126,6 +126,7 @@ struct TrackState {
     bool mute = false;
     float peak = 0.0f;
     int activeVoices = 0;
+    SampleFailures sampleFailures;
     bool compensationEnabled = false;
     int32_t compensationMax = 0;
     int32_t controllerShift = 0;

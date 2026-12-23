@@ -591,9 +591,8 @@ def test_s2_10m_messages():
     clip = tr("render.warn.clipped", count=3)
     cases = {
         "clipped": (RenderResult("done_with_warnings", warnings=["render.warn.clipped"], clipped_samples=3, **base), [clip], []),
-        "missing": (RenderResult("done_with_warnings", warnings=["render.warn.missing_samples"], missing_samples=[("id", "하프", 2, "a.wav")], **base), ["하프", "a.wav"], ["0 dBFS"]),
-        "problems": (RenderResult("done_with_warnings", warnings=["render.warn.problems"], problems=[("id", "audio.problem.load_failed", "x")], **base), [tr("render.warn.problems", count=1)], ["0 dBFS"]),
-        "dropped": (RenderResult("done_with_warnings", warnings=["render.warn.notes_dropped"], dropped_notes=5, **base), ["5"], ["0 dBFS"]),
+        "missing": (RenderResult("done_with_warnings", warnings=["render.warn.missing_samples"], missing_samples=[("id", "하프", 2, "a.wav")], **base), ["하프", "a.wav"], ["0 dBFS를 넘는"]),
+        "problems": (RenderResult("done_with_warnings", warnings=["render.warn.problems"], problems=[("id", "audio.problem.load_failed", "x")], **base), [tr("render.warn.problems", count=1)], ["0 dBFS를 넘는"]),
         "unread": (RenderResult("failed", error_key="render.error.sample_read", error_detail="a.wav"), ["a.wav"], ["render."]),
         "nothing": (RenderResult("failed", error_key="render.error.no_tracks", error_detail="1"), ["실패"], ["render."]),
     }

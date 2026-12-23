@@ -6,6 +6,8 @@
   꼬리를 렌더한다(최대 꼬리 길이에서 멈추면 결과에 적는다).
 - 안전한 쓰기: 같은 폴더의 임시 파일에 쓰고, 모두 끝나고 검사를 통과해야 최종 이름으로 바꾼다(os.replace).
   취소·오류·NaN/Inf가 있으면 임시 파일을 지우고 최종 파일을 만들지 않는다. 같은 이름의 기존 파일은 성공 전까지 그대로다.
+- 소리가 빠졌을 수 있으면 done이라고 하지 않는다(AD-42). 렌더 중에 샘플을 못 읽으면 실패로 끝내고 파일을 만들지 않는다.
+  처음부터 없는 샘플·못 불러온 트랙은 경고로 알린다. 음이 있는 트랙을 하나도 못 불러오면 실패다.
 - 음압 정규화·마스터링은 STEP 8 범위다.
 """
 from __future__ import annotations
@@ -69,6 +71,7 @@ class RenderResult:
     tail_hit_max: bool = False
     elapsed_s: float = 0.0
     problems: list = field(default_factory=list)
+    missing_samples: list = field(default_factory=list)  # (트랙 ID, 트랙 이름, 못 읽은 파일 수, 그중 하나)
 
 
 class RenderError(Exception):
@@ -220,10 +223,11 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
     from .service import AudioDecodeError, load_audio_file
     ids, nxt = {}, 1
     for c in src.clips.values():
-        if c.asset_id is None or c.track_id not in track_index or c.asset_id in ids or root is None:
+        if c.asset_id is None or c.track_id not in track_index or c.asset_id in ids:
             continue
         a = src.assets.get(c.asset_id)
-        if a is None:
+        if a is None or root is None:
+            problems.append(("", "audio.problem.asset_missing", a.path if a else c.asset_id))
             continue
         try:
             e.load_audio_buffer(nxt, load_audio_file(root / a.path, s.sample_rate))
@@ -261,6 +265,13 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
     return e, track_index, names, problems
 
 
+def _check_samples_read(e) -> None:
+    """렌더 중에 샘플 파일을 끝까지 읽지 못했으면 멈춘다. 그대로 두면 소리가 빠진 파일이 성공으로 저장된다."""
+    for t in e.tracks():
+        if t["sample_failures"]["unread"]:
+            raise RenderError("render.error.sample_read", f"{t['name']}: {t['sample_failures']['file']}")
+
+
 def render_project(module, src, root: Path | None, s: RenderSettings, *,
                    progress: Callable[[float], None] | None = None, cancel: threading.Event | None = None,
                    fault: Callable[[int], None] | None = None, search_dirs=None, profile_dirs=None,
@@ -282,6 +293,11 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
             raise RenderError("render.error.folder", str(final.parent))
         e, track_index, names, problems = build_render_engine(module, src, root, s, search_dirs=search_dirs,
                                                              profile_dirs=profile_dirs, default_spec=default_spec)
+        lost = {detail for tid, _, detail in problems if not tid}  # 못 불러온 오디오 파일
+        audible = [tid for tid in track_index if src.tracks[tid].kind != "audio" or any(
+            c.track_id == tid and c.asset_id in src.assets and src.assets[c.asset_id].path not in lost for c in src.clips.values())]
+        if problems and not audible:
+            raise RenderError("render.error.no_tracks", str(len(problems)))
         tm = C.TempoMap(list(src.timing.tempo), s.sample_rate, C.PPQ)
         s0, s1 = tm.tick_to_sample(a), tm.tick_to_sample(b)
         total = max(0, s1 - s0)
@@ -325,6 +341,7 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
             n = min(chunk, total - done)
             master, stems = e.render_chunk(n, s.block, stem_ids)
             emit(master, stems)
+            _check_samples_read(e)
             done += n
             progress(min(0.99, done / max(1, est_total)))
         # 범위 끝: 보유 음 해제 후 꼬리
@@ -345,6 +362,7 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
             quiet = (quiet + n) if loud.size == 0 else (n - 1 - int(loud[-1]))
             tail += n
             progress(min(0.99, (total + tail) / max(1, total + tail + max(0, hold - quiet))))
+        _check_samples_read(e)
         st = e.stats()
         nonfinite = int(st["non_finite_samples"])
         if nonfinite > 0:
@@ -357,11 +375,18 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
         warnings = []
         if clipped > 0:
             warnings.append("render.warn.clipped")
+        if problems:
+            warnings.append("render.warn.problems")
+        tid_of = {eid: tid for tid, eid in track_index.items()}
+        states = [(tid_of.get(t["id"], ""), t["name"], t["sample_failures"]) for t in e.tracks()]
+        missing = [(tid, name, f["missing"], f["file"]) for tid, name, f in states if f["missing"]]
+        if missing:
+            warnings.append("render.warn.missing_samples")
         progress(1.0)
         return RenderResult("done_with_warnings" if warnings else "done", finals, warnings=warnings,
                             peak_dbfs=round(_db(peak), 2), clipped_samples=clipped, non_finite_samples=nonfinite,
                             frames=total + tail, range_frames=total, tail_frames=tail, tail_hit_max=quiet < hold,
-                            elapsed_s=time.perf_counter() - t0, problems=problems)
+                            elapsed_s=time.perf_counter() - t0, problems=problems, missing_samples=missing)
     except _Cancelled:
         return RenderResult("cancelled", elapsed_s=time.perf_counter() - t0)
     except RenderError as ex:

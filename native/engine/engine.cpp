@@ -332,6 +332,7 @@ std::vector<TrackState> Engine::tracks() const {
         s.mute = ctl_[t->id].mute.load();
         s.peak = t->peak.exchange(0.0f);
         s.activeVoices = t->backend->activeVoices();
+        s.sampleFailures = t->backend->sampleFailures();
         if (const auto& c = comp_[t->id]) {
             s.compensationEnabled = c->enabled;
             s.compensationMax = *std::max_element(c->noteShift.begin(), c->noteShift.end());

@@ -319,6 +319,11 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                      d["mute"] = t.mute;
                      d["peak"] = t.peak;
                      d["active_voices"] = t.activeVoices;
+                     py::dict sf;
+                     sf["missing"] = t.sampleFailures.missing;
+                     sf["unread"] = t.sampleFailures.unread;
+                     sf["file"] = t.sampleFailures.file;
+                     d["sample_failures"] = sf;
                      d["compensation_enabled"] = t.compensationEnabled;
                      d["compensation_max"] = t.compensationMax;
                      d["controller_shift"] = t.controllerShift;

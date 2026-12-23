@@ -7,4 +7,6 @@
 
 namespace sonaria {
 std::unique_ptr<InstrumentBackend> createSfizzBackend(const BackendConfig& cfg);
+// 이 스레드가 로드하거나 렌더하는 동안 쌓인 실패를 꺼내고 비운다. sfizz 수정본 안에 있다(cmake/SonariaSfizzPatch.cmake).
+SampleFailures takeSfizzFailures();
 }

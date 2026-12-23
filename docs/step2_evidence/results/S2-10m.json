@@ -1,0 +1,226 @@
+{
+ "id": "S2-10m",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-23T06:16:11+0000"
+ },
+ "criterion": "IKE_P051_TEST_PLAN 3장",
+ "cases": {
+  "정상": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [
+    "o.wav"
+   ],
+   "ok": true
+  },
+  "1 처음부터 샘플 하나 없음": {
+   "status": "done_with_warnings",
+   "error": "",
+   "detail": "",
+   "warnings": [
+    "render.warn.missing_samples"
+   ],
+   "files": [
+    "o.wav"
+   ],
+   "ok": true
+  },
+  "2 처음부터 잘린 샘플": {
+   "status": "failed",
+   "error": "render.error.sample_read",
+   "detail": "t0: s60.wav",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "2 처음부터 잘린 짧은 샘플": {
+   "status": "done_with_warnings",
+   "error": "",
+   "detail": "",
+   "warnings": [
+    "render.warn.missing_samples"
+   ],
+   "files": [
+    "o.wav"
+   ],
+   "ok": true
+  },
+  "3 렌더 중 삭제": {
+   "status": "failed",
+   "error": "render.error.sample_read",
+   "detail": "t0: s62.wav",
+   "warnings": [],
+   "files": [
+    "o.wav"
+   ],
+   "ok": true
+  },
+  "3 렌더 중 삭제(3트랙 중 하나)": {
+   "status": "failed",
+   "error": "render.error.sample_read",
+   "detail": "t0: s62.wav",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "4 렌더 중 잘림": {
+   "status": "failed",
+   "error": "render.error.sample_read",
+   "detail": "t0: s62.wav",
+   "warnings": [],
+   "files": [
+    "o.wav"
+   ],
+   "ok": true
+  },
+  "4 렌더 중 잘림(3트랙 중 하나)": {
+   "status": "failed",
+   "error": "render.error.sample_read",
+   "detail": "t0: s62.wav",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "5 SFZ 파일 없음": {
+   "status": "failed",
+   "error": "render.error.no_tracks",
+   "detail": "1",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "5 모든 샘플 없음": {
+   "status": "failed",
+   "error": "render.error.no_tracks",
+   "detail": "1",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "6 트랙 일부만 못 불러옴": {
+   "status": "done_with_warnings",
+   "error": "",
+   "detail": "",
+   "warnings": [
+    "render.warn.problems"
+   ],
+   "files": [
+    "o.wav"
+   ],
+   "ok": true
+  },
+  "7 동시 실행": {
+   "status": [
+    "done",
+    "failed",
+    "done",
+    "failed",
+    "done",
+    "failed"
+   ],
+   "good_files_identical": true,
+   "ok": true
+  },
+  "9 다 읽은 뒤 삭제": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "9 flac 샘플": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true,
+   "peak_dbfs": -25.89
+  },
+  "9 ogg 샘플": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true,
+   "peak_dbfs": -25.82
+  },
+  "9 aiff 샘플": {
+   "status": "done_with_warnings",
+   "error": "",
+   "detail": "",
+   "warnings": [
+    "render.warn.missing_samples"
+   ],
+   "files": [],
+   "ok": true,
+   "peak_dbfs": -144.0
+  },
+  "9 정상 sf2(fluidsynth)": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "9 정상 sfz(sfizz)": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "9 정상 fluidr3(fluidsynth)": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "9 정상 vsco_harp(sfizz)": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "9 정상 vsco_flute(sfizz)": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  },
+  "9 정상 sfz(liquidsfz)": {
+   "status": "done",
+   "error": "",
+   "detail": "",
+   "warnings": [],
+   "files": [],
+   "ok": true
+  }
+ },
+ "measured_only": {
+  "liquidsfz 렌더 중 삭제": {
+   "status": "done",
+   "files": [
+    "o.wav"
+   ]
+  }
+ }
+}

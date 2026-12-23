@@ -25,6 +25,23 @@ log = logging.getLogger("sonaria.ui.audio")
 PREVIEW_MS = 300.0
 
 
+def render_message(r, sample_rate: int) -> tuple[str, bool]:
+    """내보내기 결과를 알리는 문구와 성공 여부. 경고는 종류마다 따로 적는다."""
+    if r.status == "cancelled":
+        return tr("render.result.cancelled"), False
+    if r.status not in ("done", "done_with_warnings"):
+        return tr("render.result.failed", reason=tr(r.error_key, detail=r.error_detail)), False
+    lines = [tr("render.result.done", files=len(r.files), path=str(r.files[0]), peak=f"{r.peak_dbfs:.1f}",
+                seconds=f"{r.frames / max(1, sample_rate):.1f}")]
+    names = ", ".join(f"{name}({n}, {file})" for _, name, n, file in r.missing_samples[:3])
+    values = {"render.warn.clipped": r.clipped_samples, "render.warn.problems": len(r.problems),
+              "render.warn.missing_samples": len(r.missing_samples)}
+    lines += [tr(key, count=values.get(key, 0), names=names) for key in r.warnings]
+    if r.tail_hit_max:
+        lines.append(tr("render.warn.tail_max"))
+    return "\n".join(lines), True
+
+
 class AudioController(QObject):
     service_event = Signal(object)
     render_progress = Signal(float)
@@ -458,20 +475,7 @@ class AudioController(QObject):
         if r is None:
             dlg.finished_with(tr("render.result.failed", reason=type(h.exception).__name__ if h.exception else "-"), False)
             return
-        if r.status in ("done", "done_with_warnings"):
-            text = tr("render.result.done", files=len(r.files), path=str(r.files[0]), peak=f"{r.peak_dbfs:.1f}",
-                      seconds=f"{r.frames / max(1, self._render_sr):.1f}")
-            if r.warnings:
-                text += "\n" + tr("render.warn.clipped", count=r.clipped_samples)
-            if r.tail_hit_max:
-                text += "\n" + tr("render.warn.tail_max")
-            if r.problems:
-                text += "\n" + tr("render.warn.problems", count=len(r.problems))
-            dlg.finished_with(text, True)
-        elif r.status == "cancelled":
-            dlg.finished_with(tr("render.result.cancelled"), False)
-        else:
-            dlg.finished_with(tr("render.result.failed", reason=tr(r.error_key, detail=r.error_detail)), False)
+        dlg.finished_with(*render_message(r, self._render_sr))
 
     def shutdown(self) -> None:
         self.ui_timer.stop()

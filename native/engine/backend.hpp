@@ -39,6 +39,13 @@ struct BackendInfo {
     std::vector<std::pair<int, std::string>> keyLabels;
 };
 
+// 샘플 파일을 읽지 못해 소리가 빠졌을 수 있는 횟수(AD-42). missing은 로드할 때, unread는 오프라인 렌더에서만 센다.
+struct SampleFailures {
+    int missing = 0; // 찾지 못했거나 온전히 읽지 못한 파일. 그 구역은 소리가 없거나 짧다
+    int unread = 0;  // 음이 시작된 뒤 끝까지 읽지 못한 횟수
+    std::string file; // 처음 실패한 파일
+};
+
 class InstrumentBackend {
 public:
     virtual ~InstrumentBackend() = default;
@@ -47,6 +54,7 @@ public:
     virtual void prepare(double sampleRate, int maxBlock) = 0;
     virtual BackendInfo info() const = 0;
     virtual int activeVoices() const = 0;
+    virtual SampleFailures sampleFailures() const { return {}; } // 실시간 재생 중에도 부를 수 있다(그때는 missing만)
 
     // 오디오 스레드 전용: 블록 하나 분량의 이벤트(오프셋 정렬 완료)를 전달하고 렌더한다.
     // out[0], out[1]은 frames 길이, 내용을 덮어쓴다.
