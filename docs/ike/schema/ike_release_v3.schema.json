@@ -1,0 +1,268 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "ike.release.v3",
+ "title": "IKE 배포 데이터(도구가 생성, 손으로 고치지 않음)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "instrument",
+  "profile_id",
+  "criteria_version",
+  "generated_from",
+  "usage_note",
+  "layers",
+  "application",
+  "capability_matrix",
+  "not_released",
+  "limitations"
+ ],
+ "properties": {
+  "schema": {
+   "const": "ike.release.v3"
+  },
+  "instrument": {
+   "type": "string",
+   "minLength": 1
+  },
+  "profile_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "criteria_version": {
+   "const": "v3"
+  },
+  "generated_from": {
+   "type": "object",
+   "required": [
+    "file",
+    "sha256",
+    "revision"
+   ]
+  },
+  "usage_note": {
+   "type": "string",
+   "minLength": 1
+  },
+  "layers": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "physical",
+    "performance",
+    "patch",
+    "engine"
+   ],
+   "properties": {
+    "physical": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/entry"
+     }
+    },
+    "performance": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/entry"
+     }
+    },
+    "patch": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/entry"
+     }
+    },
+    "engine": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/entry"
+     }
+    }
+   }
+  },
+  "capability_matrix": {
+   "type": "array"
+  },
+  "not_released": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "claim_id",
+     "verdict",
+     "why"
+    ]
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "application": {
+   "type": "object",
+   "minProperties": 11,
+   "additionalProperties": {
+    "$ref": "#/$defs/application"
+   }
+  }
+ },
+ "$defs": {
+  "entry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "claim_id",
+    "field",
+    "tier",
+    "verdict",
+    "statement",
+    "value",
+    "scope",
+    "conditions"
+   ],
+   "properties": {
+    "claim_id": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}-[IPE]-[0-9]{3}$"
+    },
+    "field": {
+     "type": "string",
+     "minLength": 1
+    },
+    "tier": {
+     "enum": [
+      "T1",
+      "T2",
+      "T3",
+      "M"
+     ]
+    },
+    "verdict": {
+     "enum": [
+      "approved",
+      "conditional"
+     ]
+    },
+    "statement": {
+     "type": "string",
+     "minLength": 1
+    },
+    "value": {},
+    "scope": {
+     "type": "string",
+     "minLength": 1
+    },
+    "conditions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "capability": {
+     "enum": [
+      "present",
+      "absent",
+      "partial",
+      "unknown"
+     ]
+    },
+    "engine": {
+     "type": "object"
+    }
+   }
+  },
+  "application": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "values",
+    "unconfirmed"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "usable",
+      "usable_with_conditions",
+      "restricted"
+     ]
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "claim_id",
+       "field",
+       "value",
+       "conditions"
+      ],
+      "properties": {
+       "claim_id": {
+        "type": "string"
+       },
+       "field": {
+        "type": "string"
+       },
+       "value": {},
+       "conditions": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     }
+    },
+    "unconfirmed": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "why": {
+     "type": "string",
+     "minLength": 1
+    },
+    "forbidden": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "instead": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "if": {
+    "properties": {
+     "status": {
+      "const": "restricted"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "why",
+     "forbidden",
+     "instead"
+    ],
+    "properties": {
+     "values": {
+      "maxItems": 0
+     }
+    }
+   }
+  }
+ }
+}

@@ -16,12 +16,13 @@ import pytest
 IKE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(IKE / "tools"))
 import ike_fetch  # noqa: E402
+import ike_gate  # noqa: E402
 import ike_patch_probe as probe  # noqa: E402
 import ike_release  # noqa: E402
 import ike_validate as V  # noqa: E402
 
 TEXT = {
-    "alpha": "Testhorn guide\nThe lowest note of the testhorn is C4, and the highest usual note is C7. The testhorn can\u00a0play flutter tongue easily.",
+    "alpha": "Testhorn guide\nThe lowest note of the testhorn is C4, and the highest usual note of the testhorn is C7. The testhorn can\u00a0play flutter tongue easily.",
     "beta": "The testhorn range runs from C4 up to C7 in ordinary parts. Players of the testhorn use flutter tongue in modern works.",
     "wiki": "The testhorn is a horn. It is written in the treble clef by nearly every composer who has used it since 1900.",
 }
@@ -34,7 +35,8 @@ def ev(src, excerpt, supports="yes", **k):
 
 
 def meas(**k):
-    return {"source_id": "SRC-PATCH", "locator": "파일", "read": "full", "supports": "yes", "method": "검사", "script": "docs/ike/tools/ike_patch_probe.py", **k}
+    return {"source_id": "SRC-PATCH", "locator": "파일", "read": "full", "supports": "yes", "method": "검사", "script": "docs/ike/tools/ike_patch_probe.py",
+            "measured_in": "docs/ike/tests/testhorn_patch_results.json", **k}
 
 
 def hist(to):
@@ -44,7 +46,7 @@ def hist(to):
 def claim(cid, layer, field, statement, evidence, value, **k):
     c = {"id": cid, "layer": layer, "profile_field": field, "tier": V.tier_for(layer, field), "claim_type": "fact", "statement": statement, "scope": "시험 악기",
          "basis": "direct", "premises": [], "evidence": evidence, "conflicts": [], "verdict": "approved", "approved_value": value, "conditions": [], "wording_rev": 1,
-         "review": {"state": "script" if layer in ("patch", "engine") else "reviewed", "wording_rev": 1}, "history": None}
+         "review": {"state": "script_read" if layer in ("patch", "engine") else "reviewed", "wording_rev": 1}, "history": None}
     if c["tier"] == "T1":
         c["review"]["blind"] = {"question": "Q1", "match": "same", "ref": "blind.json", "independence": "full"}
     c.update(k)
@@ -54,24 +56,25 @@ def claim(cid, layer, field, statement, evidence, value, **k):
 
 def make():
     txt = lambda k: hashlib.sha256(V.norm(TEXT[k]).encode()).hexdigest()  # noqa: E731
-    src = lambda i, k, kind, g: {"source_id": i, "title": f"문서 {k}", "url": f"https://example.org/{k}", "kind": kind, "origin_group": g, "accessed": "2026-01-01", "cache_stem": k, "text_sha256": txt(k)}  # noqa: E731
+    src = lambda i, k, kind, g: {"source_id": i, "title": f"문서 {k}", "url": f"https://www.{k}.org/x", "kind": kind, "origin_group": g, "accessed": "2026-01-01", "cache_stem": k, "text_sha256": txt(k)}  # noqa: E731
     eng = {"name": "sfizz", "version": "1", "conditions": "오프라인"}
     return {
-        "schema": "ike.claims.v2", "instrument": "testhorn", "profile_id": "p", "default_subject": "시험 악기", "criteria_version": "v2", "revision": 1,
+        "schema": "ike.claims.v2", "instrument": "testhorn", "profile_id": "p", "default_subject": "시험 악기", "criteria_version": "v3", "revision": 1,
         "baseline": {"frozen_files": {"docs/ike/tools/ike_fetch.py": hashlib.sha256((IKE / "tools" / "ike_fetch.py").read_bytes()).hexdigest()}},
         "limitations": ["시험용"],
         "sources": [src("SRC-A", "alpha", "secondary", "a"), src("SRC-B", "beta", "primary", "b"), src("SRC-W", "wiki", "tertiary", "wikipedia"),
                     {"source_id": "SRC-PATCH", "title": "patch.sfz", "url": "patch.sfz", "kind": "repo_measurement", "origin_group": "repo", "accessed": "2026-01-01", "file_sha256": SHA}],
         "claims": [
             claim("TST-I-001", "physical", "range_general_midi[0]", "최저음은 C4(MIDI 60)다.", [ev("SRC-A", "The lowest note of the testhorn is C4"), ev("SRC-B", "The testhorn range runs from C4 up to C7")], {"midi": 60, "note": "C4"}),
-            claim("TST-I-002", "physical", "range_general_midi[1]", "최고음은 C7(MIDI 96)이다.", [ev("SRC-A", "the highest usual note is C7"), ev("SRC-B", "The testhorn range runs from C4 up to C7")], {"midi": 96, "note": "C7"}),
+            claim("TST-I-002", "physical", "range_general_midi[1]", "최고음은 C7(MIDI 96)이다.", [ev("SRC-A", "the highest usual note of the testhorn is C7"), ev("SRC-B", "The testhorn range runs from C4 up to C7")], {"midi": 96, "note": "C7"}),
             claim("TST-I-003", "performance", "techniques", "플러터 텅잉이 가능하다.", [ev("SRC-A", "The testhorn can play flutter tongue easily"), ev("SRC-B", "Players of the testhorn use flutter tongue in modern works.")], "가능",
                   technique="flutter_tongue", verdict="conditional", conditions=["현대 작품"]),
             claim("TST-I-004", "physical", "notation", "높은음자리표로 적는다.", [ev("SRC-W", "It is written in the treble clef by nearly every composer")], None, verdict="held", hold_reason="tertiary_only", needed="비백과 1개"),
             claim("TST-P-001", "patch", "patch.key_range", "패치 음역", [meas()], {"union": [60, 96]}, capability="present"),
             claim("TST-P-002", "patch", "patch.keyswitch", "키스위치 건반", [meas()], {"keyswitch_midi": [36, 39], "playing_midi": [60, 96]}),
             claim("TST-P-003", "patch", "patch.flutter_tongue", "플러터 샘플이 있다.", [meas()], "있음", capability="present"),
-            claim("TST-E-001", "engine", "engine.flutter_tongue", "플러터 소리가 난다.", [meas()], "확인", capability="present", engine=eng)],
+            claim("TST-E-001", "engine", "engine.sounding_keys", "플러터 소리가 난다.", [meas()], {"result": "PASS"}, capability="present", engine=eng),
+            claim("TST-E-002", "engine", "engine.velocity", "세게 쳐도 작아지는 건반이 있다.", [meas()], {"result": "FAIL", "drop_db": 4.65}, capability="partial", engine=eng)],
         "capability_matrix": [{"technique": "flutter_tongue", "label": "플러터 텅잉", "instrument_claim": "TST-I-003", "patch_claim": "TST-P-003", "engine_claim": "TST-E-001",
                                "instrument": "yes", "patch": "present", "engine": "verified", "usable": True}]}
 
@@ -105,7 +108,7 @@ def test_valid_data_has_no_findings(texts):
 # (코드, 망가뜨리는 함수, 함께 나와도 되는 코드)
 def _s01(d): d["claims"][0]["verdict"] = "아마도"
 def _i01(d): d["claims"].append(copy.deepcopy(d["claims"][4]))
-def _i02(d): C(d, "TST-P-001")["id"] = "TST-E-009"
+def _i02(d): C(d, "TST-P-002")["id"] = "TST-E-009"
 def _i03(d): C(d, "TST-I-002")["premises"] = ["TST-I-999"]
 def _i04(d): C(d, "TST-I-001")["evidence"][0]["source_id"] = "SRC-NONE"
 def _i05(d): d["sources"].append(copy.deepcopy(d["sources"][0]))
@@ -146,21 +149,39 @@ def _x01(d): flip(C(d, "TST-I-003"), "held", hold_reason="unresolved_conflict", 
 def _x02(d): C(d, "TST-P-003")["capability"] = "absent"
 def _x02b(d): C(d, "TST-P-003")["capability"] = "absent"; d["capability_matrix"][0]["patch"] = "absent"
 def _x03(d): d["capability_matrix"][0]["engine_claim"] = None
-def _x03b(d): C(d, "TST-E-001")["capability"] = "partial"; d["capability_matrix"][0]["engine"] = "failed"
+def _x03b(d): d["capability_matrix"][0].update(engine_claim="TST-E-002", engine="failed")
 def _x04(d): C(d, "TST-P-001")["approved_value"]["union"] = [55, 96]
 def _x05(d): d["capability_matrix"].clear()
 def _x06(d): C(d, "TST-I-001")["approved_value"] = {"midi": 97, "note": "C#7"}; C(d, "TST-I-001")["statement"] = "x"
 def _x07(d): C(d, "TST-P-002")["approved_value"]["keyswitch_midi"] = [58, 61]
+def _q06(d): C(d, "TST-I-001")["review"].pop("blind")
+def _q06_held(d): C(d, "TST-I-001")["review"].pop("blind"); flip(C(d, "TST-I-001"), "held", hold_reason="insufficient_sources", approved_value=None)
+def _v01(d): C(d, "TST-I-001").update(approved_value={"midi": 59, "note": "B3"}, statement="최저음은 B3(MIDI 59)이다.")
+def _v01_octave(d): [e.update(pitch_convention="C3 = middle C") for e in C(d, "TST-I-001")["evidence"]]
+def _x08_range(d): C(d, "TST-P-001")["approved_value"]["union"] = [61, 96]
+def _x08_keyswitch(d): C(d, "TST-P-002")["approved_value"]["keyswitch_midi"] = [36, 38]
+def _x08_has(d): C(d, "TST-P-003").update(profile_field="patch.double_tongue")
+def _x08_result(d): C(d, "TST-E-002").update(approved_value={"result": "PASS", "drop_db": 4.65}, capability="present")
+def _x08_number(d): C(d, "TST-E-002")["approved_value"]["drop_db"] = 1.25
+def _x08_nofile(d): C(d, "TST-P-001")["evidence"][0].pop("measured_in")
+def _x08_unknown(d): C(d, "TST-P-003").update(profile_field="patch.새필드")
+def _m01(d): C(d, "TST-I-002")["evidence"][0]["excerpt"] = "and the highest usual note"
+def _m02(d): d["sources"][1]["url"] = "https://music.alpha.org/y"
+def _m03(d): C(d, "TST-I-003")["statement"] = "플러터 텅잉은 이 악기에서만 가능하다."
+def _m04(d): [e.pop("pitch_convention") for e in C(d, "TST-I-002")["evidence"]]; [e.update(pitch_convention="밝히지 않음") for e in C(d, "TST-I-002")["evidence"]]
 def _r03(d): d["baseline"]["frozen_files"]["docs/ike/tools/ike_fetch.py"] = "c" * 64
 
 
-MUT = [("S01", _s01, ""), ("I01", _i01, ""), ("I02", _i02, "F07 X04 J05"), ("I03", _i03, ""), ("I04", _i04, "J01"), ("I05", _i05, ""),
-       ("Q01", _q01, ""), ("Q03", _q03, ""), ("Q04", _q04, ""), ("Q05", _q05, ""),
+MUT = [("S01", _s01, ""), ("I01", _i01, ""), ("I02", _i02, "J05"), ("I03", _i03, ""), ("I04", _i04, "J01"), ("I05", _i05, ""),
+       ("Q01", _q01, ""), ("Q03", _q03, ""), ("Q04", _q04, "M01"), ("Q05", _q05, ""),
        ("F01", _f01, ""), ("F02", _f02, ""), ("F03", _f03a, ""), ("F03", _f03b, ""), ("F04", _f04, ""), ("F05", _f05, ""), ("F05", _f05b, ""), ("F05", _f05c, ""),
        ("F06", _f06a, ""), ("F06", _f06b, "J06"), ("F07", _f07, ""), ("F08", _f08, "X06"),
        ("J01", _j01_one, ""), ("J01", _j01_t1_wiki, ""), ("J01", _j01_blind, ""), ("J01", _j01_blind_nf, ""), ("J01", _j01_conflict, ""), ("J01", _j01_snippet, ""), ("J01", _j01_copy, ""), ("J01", _j01_vendor, ""),
        ("J02", _j02, ""), ("J03", _j03, ""), ("J03", _j03b, "J04"), ("J06", _j06, ""), ("J07", _j07, ""), ("J07", _j07b, ""), ("J07", _j07c, ""), ("J08", _j08, ""), ("J09", _j09, ""),
-       ("X01", _x01, ""), ("X02", _x02, ""), ("X02", _x02b, ""), ("X03", _x03, ""), ("X03", _x03b, ""), ("X04", _x04, ""), ("X05", _x05, ""), ("X06", _x06, "J06 X04"), ("X07", _x07, ""), ("R03", _r03, "")]
+       ("X01", _x01, ""), ("X02", _x02, "X08"), ("X02", _x02b, "X08"), ("X03", _x03, ""), ("X03", _x03b, ""), ("X04", _x04, "X08"), ("X05", _x05, ""), ("X06", _x06, "J06 X04 V01"), ("X07", _x07, "X08"), ("R03", _r03, ""),
+       ("Q06", _q06, "J01"), ("Q06", _q06_held, ""), ("V01", _v01, "J06 X04"), ("V01", _v01_octave, ""),
+       ("X08", _x08_range, "X04"), ("X08", _x08_keyswitch, ""), ("X08", _x08_has, ""), ("X08", _x08_result, ""), ("X08", _x08_number, ""), ("X08", _x08_nofile, ""), ("X08", _x08_unknown, ""),
+       ("M01", _m01, ""), ("M02", _m02, ""), ("M03", _m03, "J06"), ("M04", _m04, "")]
 
 
 @pytest.mark.parametrize("code,fn,also", MUT, ids=[f"{c}-{f.__name__}" for c, f, _ in MUT])
@@ -190,7 +211,7 @@ def test_restated_with_history_is_accepted_only_after_review(texts):
     base, d = make(), make()
     c = C(d, "TST-I-001")
     c["history"].append({**hist("approved")[0], "type": "restated", "from": "approved", "previous_statement": c["statement"]})
-    c.update(statement="가장 낮은 음은 C4(MIDI 60)다.", wording_rev=2)
+    c.update(statement="C4(MIDI 60)가 최저음이다.", wording_rev=2)
     assert codes(V.validate(d, text_dir=texts, baseline=base)) == {"J07"}
     c["review"]["wording_rev"] = 2
     assert V.validate(d, text_dir=texts, baseline=base) == []
@@ -214,12 +235,16 @@ def test_release_tampering(texts):
     assert run(r) == {"R02"}
     r = copy.deepcopy(r0); r["capability_matrix"] = []
     assert run(r) == {"R01"}
+    r = copy.deepcopy(r0); r["application"]["polyphony"] = {"status": "usable", "values": [{"claim_id": "TST-I-001", "field": "polyphony", "value": 1, "conditions": []}], "unconfirmed": []}
+    assert run(r) == {"R04"}
+    r = copy.deepcopy(r0); r.pop("application")
+    assert run(r) == {"R04"}
 
 
 def test_every_protocol_code_is_tested():
     table = set(re.findall(r"^\| ([A-Z]\d\d) \|", (IKE / "IKE_VALIDATION_PROTOCOL.md").read_text(encoding="utf-8"), re.M))
-    tested = {c for c, *_ in MUT} | {"Q02", "J04", "J05", "R01", "R02"}
-    used = set(re.findall(r'"([SIQFJXR]\d\d)"', (IKE / "tools" / "ike_validate.py").read_text(encoding="utf-8")))
+    tested = {c for c, *_ in MUT} | {"Q02", "J04", "J05", "R01", "R02", "R04"}
+    used = set(re.findall(r'"([SIQFJXRVM]\d\d)"', (IKE / "tools" / "ike_validate.py").read_text(encoding="utf-8")))
     assert table == tested == used
 
 
@@ -239,11 +264,82 @@ def test_copied_encyclopedia_sentence_does_not_count_as_secondary(texts):
     assert V.meets_tier(c, {s["source_id"]: s for s in d["sources"]})[0] is False
 
 
+def test_manual_decision_counts_only_for_the_same_sentence(texts):
+    d = make()
+    _m02(d)
+    x, = [i for i in V.manual_items(d) if i["claim"] == "TST-I-003"]
+    mine = [{**i, "decision": "ok", "reason": "시험", "by": "t"} for i in V.manual_items(d)]
+    run = lambda m: V.validate(d, text_dir=texts, manual=m)  # noqa: E731
+    assert codes(run(None)) == {"M02"} and all(f["severity"] == "unverifiable" for f in run(None))
+    assert run(mine) == []
+    for bad in ({**x, "decision": "fix"}, {**x, "decision": "ok", "wording_rev": 0}, {**x, "decision": "ok", "what": "다른 내용"}):
+        assert codes(run([m for m in mine if m["claim"] != "TST-I-003"] + [bad])) == {"M02"}
+
+
+def test_measurement_sentence_needs_a_reader(texts):
+    """숫자를 스크립트로 확인했어도 문장을 다른 세션이 읽지 않았으면 배포하지 않는다."""
+    d = make()
+    C(d, "TST-P-001")["review"]["state"] = "script"
+    assert codes(V.validate(d, text_dir=texts)) == {"J07"}
+    assert "TST-P-001" in [e["claim_id"] for e in ike_release.build(d, {})["not_released"]]
+
+
+def test_release_matches_schema():
+    import jsonschema
+    s = json.loads((IKE / "schema" / "ike_release_v3.schema.json").read_text(encoding="utf-8"))
+    r = ike_release.build(make(), {"file": "x", "sha256": SHA, "revision": 1})
+    jsonschema.Draft202012Validator(s).validate(r)
+    r["application"]["polyphony"]["values"] = [{"claim_id": "a", "field": "polyphony", "value": 1, "conditions": []}]
+    with pytest.raises(jsonschema.ValidationError):  # 제한된 필드에 값을 넣으면 형식부터 틀린다
+        jsonschema.Draft202012Validator(s).validate(r)
+
+
+# ---------------------------------------------------------------- 적용 제한
+def test_rules_match_protocol():
+    t = (IKE / "IKE_VALIDATION_PROTOCOL.md").read_text(encoding="utf-8").split("## 14.")[1]
+    assert {f for row in re.findall(r"^\| (`[^|]*) \|", t, re.M) for f in re.findall(r"`([a-z_]+)`", row)} == set(ike_release.RULES)
+    assert all(r["forbidden"] and r["instead"] for r in ike_release.RULES.values())
+
+
+def test_gate_gives_no_value_for_held_fields():
+    d = make()
+    r = ike_release.build(d, {})
+    g = ike_gate.read(r)
+    assert g["facts"]["range_general_midi"][0]["value"] == {"midi": 60, "note": "C4"} and "transposition_semitones" in g["restrictions"] and "polyphony" in g["restrictions"]
+    assert g["facts"]["techniques"] == [{"claim_id": "TST-I-003", "field": "techniques", "value": "flutter_tongue", "conditions": ["현대 작품"]}]
+    # 음역은 양쪽이 다 있어야 쓸 수 있다
+    flip(C(d, "TST-I-002"), "held", hold_reason="insufficient_sources", approved_value=None)
+    a = ike_release.build(d, {})["application"]["range_general_midi"]
+    assert a["status"] == "restricted" and a["values"] == [] and a["why"] == "일부만 확인됨"
+
+
+def test_technique_claim_does_not_unlock_polyphony():
+    """멀티포닉이 가능하다는 주장이 승인돼도 '한 번에 몇 음'이 확인된 것은 아니다."""
+    d = make()
+    d["claims"].append(claim("TST-I-009", "performance", "polyphony", "멀티포닉이 가능하다.", [ev("SRC-A", "x"), ev("SRC-B", "y")], "가능", technique="multiphonics"))
+    a = ike_release.build(d, {})["application"]
+    assert a["polyphony"]["status"] == "restricted" and "TST-I-009" in a["techniques"]["unconfirmed"]
+
+
+def test_gate_user_values_and_old_release():
+    r = ike_release.build(make(), {})
+    g = ike_gate.read(r, user={"transposition_semitones": -2})
+    assert "transposition_semitones" not in g["restrictions"] and "transposition_semitones" not in g["facts"] and g["user"] == {"transposition_semitones": -2}
+    with pytest.raises(ValueError):
+        ike_gate.read(r, user={"이조": 0})
+    with pytest.raises(ValueError):
+        ike_gate.read({**r, "schema": "ike.release.v2"})
+    r["application"].pop("polyphony")  # 모르는 필드는 제한이다
+    assert ike_gate.read(r)["restrictions"]["polyphony"]["why"] == "배포 데이터에 없음"
+
+
 def test_review_targets():
     d = make()
     C(d, "TST-I-001")["wording_rev"] = 2
     C(d, "TST-I-003")["premises"] = ["TST-I-002"]
     assert V.review_targets(d) == {"TST-I-001": ["현재 문장 미검토"], "TST-I-002": ["다른 주장의 전제"], "TST-I-004": ["보류"]}
+    C(d, "TST-E-001")["review"]["state"] = "script"
+    assert V.review_targets(d)["TST-E-001"] == ["현재 문장 미검토"]
 
 
 def test_html_to_text():
@@ -336,12 +432,88 @@ REAL = IKE / "flute" / "claims.json"
 CACHE = IKE.parents[1] / "build" / "ike_cache" / "txt"
 
 
+def real():
+    return json.loads(REAL.read_text(encoding="utf-8")), json.loads((IKE / "flute" / "manual_checks.json").read_text(encoding="utf-8"))["checks"]
+
+
 def test_real_data_passes():
-    d = json.loads(REAL.read_text(encoding="utf-8"))
+    d, manual = real()
     r = json.loads((IKE / "flute" / "flute_release.json").read_text(encoding="utf-8"))
-    p0 = json.loads((IKE / "flute" / "research.json").read_text(encoding="utf-8"))
-    f = V.validate(d, text_dir=CACHE if CACHE.is_dir() else None, baseline=p0, release=r)
-    assert codes(f) <= (set() if CACHE.is_dir() else {"Q02"}), f
+    for old in ("flute/research.json", "archive/flute_claims_rev3.json"):  # P0과 P0.5의 주장·이력이 그대로 남아 있는가
+        base = json.loads((IKE / old).read_text(encoding="utf-8"))
+        f = V.validate(d, text_dir=CACHE if CACHE.is_dir() else None, baseline=base, release=r, manual=manual)
+        assert codes(f) <= (set() if CACHE.is_dir() else {"Q02"}), f
+
+
+# P0.5 도구가 놓친 오류 5종(IKE_P05_REPORT 5장). 앞뒤가 맞게 꾸며서 넣는다
+def _miss_general(d):
+    """관악기 일반 문장을 플루트의 직접 진술로 표시."""
+    c = C(d, "FLT-I-012")
+    e = next(e for e in c["evidence"] if e["source_id"] == "SRC-STEVENS-06B")
+    e.update(supports="yes", excerpt="Wind players must breathe, so very long sustained passages can be difficult.")
+    return {"M01"}
+
+
+def _miss_same_owner(d):
+    """같은 운영 주체를 다른 그룹으로 표시해 근거 수를 부풀림."""
+    next(s for s in d["sources"] if s["source_id"] == "SRC-UNSW-ALMEIDA")["origin_group"] = "almeida"
+    return {"M02"}
+
+
+def _miss_value(d):
+    """인용문과 다른 승인 값. 문장·이력·검토 기록까지 맞춰 둔다."""
+    c = C(d, "FLT-I-006")
+    _reword(c, "표준 플루트 음역의 관례적 윗한계는 B6(MIDI 95)이다.")
+    c["approved_value"] = {"midi": 95, "note": "B6"}
+    return {"V01"}
+
+
+def _miss_wide(d):
+    """근거보다 넓은 문장."""
+    _reword(C(d, "FLT-I-014"), "플루트의 저음역은 모든 관악기 가운데 음량이 가장 작다.")
+    return {"M03"}
+
+
+def _miss_capability(d):
+    """패치 능력을 앞뒤가 맞게 거짓으로 적음."""
+    p = C(d, "FLT-P-005")
+    _reword(p, "패치에는 플러터 텅잉 샘플이 있다.")
+    p.update(capability="present", approved_value="있음")
+    e = copy.deepcopy(C(d, "FLT-E-001"))
+    e.update(id="FLT-E-099", profile_field="engine.flutter_tongue", statement="플러터 텅잉이 정상으로 난다.", approved_value={"results": {"PE-04": "PASS"}}, wording_rev=1)
+    e["review"]["wording_rev"] = 1
+    e["history"] = hist("approved")
+    d["claims"].append(e)
+    next(r for r in d["capability_matrix"] if r["technique"] == "flutter_tongue").update(patch="present", engine="verified", engine_claim="FLT-E-099", usable=True)
+    return {"X08"}
+
+
+def _reword(c, text):
+    c["history"].append({**hist(c["verdict"])[0], "type": "restated", "from": c["verdict"], "previous_statement": c["statement"]})
+    c["statement"] = text
+    c["wording_rev"] += 1
+    c["review"]["wording_rev"] = c["wording_rev"]
+
+
+@pytest.mark.parametrize("fn", [_miss_general, _miss_same_owner, _miss_value, _miss_wide, _miss_capability])
+def test_errors_missed_in_p05_are_now_reported(fn):
+    d, manual = real()
+    base = copy.deepcopy(d)
+    want = fn(d)
+    f = V.validate(d, text_dir=None, baseline=base, release=ike_release.build(d, {}), manual=manual)
+    assert codes(f) - {"Q02"} == want, f
+
+
+def test_real_release_gives_no_unconfirmed_fact():
+    """보류인 핵심 필드(이조, 동시 발음 수)가 제품 초안 프로필의 값으로 채워지지 않는다."""
+    r = json.loads((IKE / "flute" / "flute_release.json").read_text(encoding="utf-8"))
+    profile = json.loads((IKE.parents[1] / "resources" / "instrument_profiles" / "flute.json").read_text(encoding="utf-8"))
+    g = ike_gate.read(r, profile=profile)
+    assert {"transposition_semitones", "polyphony", "techniques"} <= set(g["restrictions"]) and not {"transposition_semitones", "polyphony", "techniques"} & set(g["facts"])
+    assert g["ignored_profile"]["transposition_semitones"] == 0 and g["ignored_profile"]["polyphony"] == "단선율"  # 버렸다고 알린다
+    held = {x["claim_id"] for x in r["not_released"]}
+    assert not held & {v["claim_id"] for vs in g["facts"].values() for v in vs}
+    assert [v["value"]["midi"] for v in g["facts"]["range_general_midi"] if not v["conditions"]] == [60, 96]
 
 
 def _damage():
@@ -382,17 +554,17 @@ def _damage():
 
 @pytest.mark.parametrize("how", list(_damage()))
 def test_damaging_any_real_claim_is_caught(how):
-    base = json.loads(REAL.read_text(encoding="utf-8"))
+    base, manual = real()
     r = ike_release.build(base, {})
     text = CACHE if CACHE.is_dir() else None
-    clean = codes(V.validate(base, text_dir=text, baseline=base, release=r, schema=False))
+    clean = codes(V.validate(base, text_dir=text, baseline=base, release=r, schema=False, manual=manual))
     fn, tried, missed = _damage()[how], 0, []
     for i, c in enumerate(base["claims"]):
         d = copy.deepcopy(base)
         if fn(d["claims"][i], d) is None:
             continue
         tried += 1
-        if codes(V.validate(d, text_dir=text, baseline=base, release=r, schema=False)) <= clean:
+        if codes(V.validate(d, text_dir=text, baseline=base, release=r, schema=False, manual=manual)) <= clean:
             missed.append(c["id"])
     assert missed == []
     assert tried or not CACHE.is_dir()
@@ -409,9 +581,13 @@ def test_false_capability_in_real_matrix_is_caught(field, value, code):
         assert codes(V.validate(d, schema=False)) & code, row["technique"]
 
 
-def test_frozen_p0_artifacts_unchanged():
-    """P0 산출물은 다시 쓰지 않는다."""
+def test_frozen_artifacts_unchanged():
+    """P0과 P0.5의 산출물·판정 이력은 다시 쓰지 않는다."""
     want = {"flute/research.json": "b5e757e4", "flute/review.json": "1105b906", "flute/flute_approved.json": "4880fb97", "IKE_P0_REPORT.md": "31b203dd",
-            "archive/IKE_VALIDATION_PROTOCOL_v1.md": "3de7f456", "archive/IKE_SINGLE_MODEL_SPEC_v1.md": "e3ab2dc0"}
+            "archive/IKE_VALIDATION_PROTOCOL_v1.md": "3de7f456", "archive/IKE_SINGLE_MODEL_SPEC_v1.md": "e3ab2dc0",
+            # P0.5
+            "IKE_P05_REPORT.md": "9b0fdace", "archive/flute_claims_rev3.json": "cab75f53", "archive/flute_release_rev3.json": "732db6c6", "archive/IKE_VALIDATION_PROTOCOL_v2.md": "e6ab502c",
+            "archive/IKE_PATCH_VALIDATION_SPEC_v1.md": "5e4d0fdf", "archive/ike_patch_probe_v1.py": "1409061c", "flute/patch_results.json": "e35adb93", "flute/dropout_results.json": "c0cff70f",
+            "flute/p05_review.json": "96e27955", "flute/p05_engine_check.json": "5331d0b1"}
     assert {k: hashlib.sha256((IKE / k).read_bytes()).hexdigest()[:8] for k in want} == want
     json.loads((IKE / "flute/research.json").read_text(encoding="utf-8"))

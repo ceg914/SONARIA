@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""SFZ 패치의 파일 검사(PF-*)와 렌더 시험(PE-*). 기준: docs/ike/IKE_PATCH_VALIDATION_SPEC.md 1판.
+"""SFZ 패치의 파일 검사(PF-*)와 렌더 시험(PE-*). 기준: docs/ike/IKE_PATCH_VALIDATION_SPEC.md 2판.
 
+1판 도구는 docs/ike/archive/ike_patch_probe_v1.py에 그대로 있다(플루트의 정식 결과는 1판).
 음원과 SONARIA 엔진은 읽기만 한다. 렌더에는 이미 빌드된 sonaria_native 모듈이 필요하다.
   python docs/ike/tools/ike_patch_probe.py <패치.sfz> --out 결과.json            # 파일 검사 + 렌더
   python docs/ike/tools/ike_patch_probe.py <패치.sfz> --out 결과.json --static   # 파일 검사만
@@ -11,13 +12,14 @@ import argparse
 import hashlib
 import json
 import re
+import statistics
 import struct
 import sys
-import time
 from pathlib import Path
 
 SR = 48000
-SPEC = "1"
+SPEC = "2"
+SHORT_S = 1.5  # 샘플 길이의 중앙값이 이보다 짧으면 "짧은 음"(기준 1장)
 NOTE = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 
 
@@ -55,7 +57,7 @@ def parse_sfz(path: Path):
 
 def wav_info(p: Path) -> dict:
     b = p.read_bytes()
-    i, sr, align, data, loops = 12, None, None, None, 0
+    i, sr, align, data, loops, short = 12, None, None, None, 0, 0
     while i + 8 <= len(b):
         cid, n = b[i:i + 4], struct.unpack("<I", b[i + 4:i + 8])[0]
         if cid == b"fmt ":
@@ -64,8 +66,10 @@ def wav_info(p: Path) -> dict:
             data = n
         elif cid == b"smpl":
             loops = struct.unpack("<I", b[i + 36:i + 40])[0]
+        if cid == b"data" and i + 8 + n > len(b):
+            short = i + 8 + n - len(b)
         i += 8 + n + (n & 1)
-    return {"seconds": data / align / sr, "loops": loops}
+    return {"seconds": data / align / sr, "loops": loops, "missing_bytes": short}
 
 
 def spans(keys):
@@ -124,7 +128,8 @@ def static_checks(sfz: Path) -> dict:
                                              sorted(by.items(), key=lambda t: min(t[1]))],
                          "velocity_gap_keys": gaps, "random_ranges": [list(x) for x in rnd],
                          "round_robin": any("seq_position" in r for r in a["regions"]),
-                         "sample_seconds": [round(min(ds), 2), round(max(ds), 2)] if ds else None})
+                         "sample_seconds": [round(min(ds), 2), round(max(ds), 2)] if ds else None,
+                         "class": None if not ds else "short" if statistics.median(ds) <= SHORT_S else "sustain"})
     names = " ".join(str(r["_wav"].name) for r in regions) + " " + " ".join(str(a["label"]) for a in arts.values())
     tech = {t: bool(re.search(p, names, re.I)) for t, p in {
         "staccato": "stac", "vibrato": r"(?<!non-)vib", "legato": "legato|_leg", "flutter_tongue": "flutter|frull|flz",
@@ -142,7 +147,9 @@ def static_checks(sfz: Path) -> dict:
         "PF-06": {"result": "측정", "loop_opcodes": [o for o in opcodes if o.startswith("loop")], "wav_with_smpl_loop": sum(1 for d in durations.values() if d["loops"])},
         "PF-07": {"result": "측정", "opcodes": opcodes, "cc_opcodes": [o for o in opcodes if re.search(r"cc\d*$|cc\d", o)], "trigger_opcode": "trigger" in opcodes},
         "PF-08": {"result": "측정", "techniques_named": tech},
-        "PF-09": {"result": "측정", "files": lic}}
+        "PF-09": {"result": "측정", "files": lic},
+        "PF-10": {"result": "FAIL" if any(d["missing_bytes"] for d in durations.values()) else "PASS",
+                  "truncated": {str(w.relative_to(root)): d["missing_bytes"] for w, d in durations.items() if d["missing_bytes"]}}}
     return {"tests": res, "articulations": out_arts, "_regions": regions, "_dur": durations}
 
 
@@ -180,7 +187,18 @@ def estimate_f0(x, sr=SR):
 def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     import numpy as np
     sys.path.insert(0, str(build))
+    import ike_cause as cause
     import sonaria_native as sn
+
+    why = cause.analyse(sfz, st, sn)
+
+    def with_cause(test, rows):
+        """WARN·FAIL인 키스위치에 원인을 적는다. 판정은 바꾸지 않는다."""
+        for ks, r in rows.items():
+            if r["result"] in ("WARN", "FAIL"):
+                c = why["by_keyswitch"].get(ks, {}).get("cause", {}).get(test, "unknown")
+                r["cause"] = c[r["reason"]] if isinstance(c, dict) else c
+        return rows
 
     db = lambda v: float(20 * np.log10(max(float(v), 1e-12)))  # noqa: E731
     rms = lambda x: db(np.sqrt(np.mean(np.square(x, dtype=np.float64)))) if len(x) else -240.0  # noqa: E731
@@ -193,7 +211,6 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
             s.e = sn.Engine(float(SR), 4096, 960)
             s.t = s.e.add_track("p", kind, str(sfz), 0, 0, 64, True)
             s.info = s.e.tracks()[0]["info"]
-            time.sleep(0.3)  # sfizz 1.2.3은 엔진을 만든 직후 렌더하면 샘플 뒷부분을 잃을 수 있다(PE-10, ike_render_dropout.py)
 
         def r(s, sec):
             return s.e.render(int(sec * SR) // 64 * 64, 512)
@@ -302,6 +319,9 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     mid = common[len(common) // 2]
     shots = {name(a): rig.note(a["keyswitch"], mid, 100, 1.0)[0] for a in arts}
     pair = {f"{i}/{j}": round(corr(shots[i], shots[j]), 3) for n_, i in enumerate(shots) for j in list(shots)[n_ + 1:]}
+    # 고르는 샘플 파일이 키스위치마다 다른가(SFZ 규정)와, 실제로 다른 소리가 나왔는가(비트 비교)를 함께 본다
+    files = {name(a): {str(r["_wav"].name) for r in cause.picked(st["_regions"], a["keyswitch"], mid, 100)} for a in arts}
+    same = [f"{i}/{j}" for n_, i in enumerate(shots) for j in list(shots)[n_ + 1:] if files[i] & files[j] or np.array_equal(shots[i], shots[j])]
     persist = {}
     for a in arts:
         variants = [rig.note(a["keyswitch"], mid, 100, 0.4)[0] for _ in range(12 if a["random_ranges"] else 1)]
@@ -312,8 +332,8 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
             rig.e.live_note(rig.t, mid, 0, False); rig.e.panic(); rig.r(0.03)
             ok += max(corr(x, v) for v in variants) > 0.98
         persist[name(a)] = ok
-    out["PE-03"] = {"result": "N/A" if not alone else "PASS" if all(v < -90 for v in alone.values()) and all(v < 0.9 for v in pair.values()) and all(v == 10 for v in persist.values()) else "FAIL",
-                    "keyswitch_alone_peak_dbfs": alone, "waveform_correlation": pair, "persist_of_10": persist, "key": mid}
+    out["PE-03"] = {"result": "N/A" if not alone else "PASS" if all(v < -90 for v in alone.values()) and not same and all(v == 10 for v in persist.values()) else "FAIL",
+                    "keyswitch_alone_peak_dbfs": alone, "same_sound_pairs": same, "waveform_correlation": pair, "persist_of_10": persist, "key": mid}
 
     # PE-04
     p04, vels = {}, list(range(8, 128, 7))
@@ -332,8 +352,8 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         bad = any(r["worst_drop_db"] > 1 for r in rows.values())
         warn = any(abs(s) > 6 for r in rows.values() for s in r["layer_step_db"].values()) or any(r["range_db"] < 12 for r in rows.values())
         p04[name(a)] = {"renders_per_point": reps(a), "result": "FAIL" if bad else "WARN" if warn else "PASS", "keys": rows}
-    out["PE-04"] = {"result": worst_of([v["result"] for v in p04.values()]), "by_keyswitch": p04}
-    out["PE-05"] = {"result": worst_of([v["result"] for v in p05.values()]), "by_keyswitch": p05}
+    out["PE-04"] = {"result": worst_of([v["result"] for v in p04.values()]), "by_keyswitch": with_cause("PE-04", p04)}
+    out["PE-05"] = {"result": worst_of([v["result"] for v in p05.values()]), "by_keyswitch": with_cause("PE-05", p05)}
 
     # PE-06
     p06 = {}
@@ -363,37 +383,43 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
                 diff = rms(x[25 * SR:]) - rms(x[2 * SR:5 * SR])
                 rows[str(key)] = {"late_minus_early_db": round(diff, 2), "ok": abs(diff) <= 6}
                 continue
-            env = np.abs(x).max(axis=1); last = np.nonzero(env > env.max() * 0.01)[0][-1] / SR
-            nz = np.nonzero(env > 1e-6)[0][-1] / SR
-            regs = [r for r in st["_regions"] if r["_ks"] == a["keyswitch"] and r["_lo"] <= key <= r["_hi"] and r["_vel"][0] <= 100 <= r["_vel"][1]]
-            exp = [st["_dur"][r["_wav"]]["seconds"] / 2 ** ((key - r["_center"]) / 12) for r in regs]
+            last = cause.last_sound(x)
+            exp = [cause.last_sound(cause.expected(r, key, 100, 30.0)) for r in cause.picked(st["_regions"], a["keyswitch"], key, 100)]
             near = min(exp, key=lambda e: abs(e - last))
-            rows[str(key)] = {"max_sustain_s": round(float(last), 2), "last_nonzero_s": round(float(nz), 2), "expected_sample_end_s": round(near, 2), "sample_ends_s": sorted(round(e, 2) for e in exp), "ok": abs(last - near) <= 0.1 * near}
+            rows[str(key)] = {"last_sound_s": round(last, 3), "recording_last_sound_s": round(near, 3), "max_sustain_s": round(cause.last_sound(x, -40.0), 2),
+                              "ok": abs(last - near) <= max(cause.END_S, cause.END_REL * near)}
         p07[name(a)] = {"result": "PASS" if all(r["ok"] for r in rows.values()) else "FAIL", "keys": rows}
-    out["PE-07"] = {"result": worst_of([v["result"] for v in p07.values()]), "looped": looped, "by_keyswitch": p07}
+    out["PE-07"] = {"result": worst_of([v["result"] for v in p07.values()]), "looped": looped, "by_keyswitch": with_cause("PE-07", p07)}
 
     # PE-08
+    def repeat(a, key, gap):
+        rig.e.panic(); rig.r(0.05); rig.ks(a["keyswitch"])
+        segs = []
+        for _ in range(8):
+            rig.e.live_note(rig.t, key, 100, True); x1 = rig.r(gap * 0.7)
+            rig.e.live_note(rig.t, key, 0, False); segs.append(np.concatenate([x1, rig.r(gap * 0.3)]))
+        lv, uniq = [rms(s) for s in segs], []
+        for s in segs:
+            if all(corr(s, u) < 0.98 for u in uniq):
+                uniq.append(s)
+        return {"sounded": sum(v > -60 for v in lv), "spread_db": round(max(lv) - min(lv), 2), "distinct_waveforms": len(uniq)}
+
     p08 = {}
     for a in arts:
-        rows = {}
+        rows, shortest = {}, {}
         for key in three(a):
-            for gap in (0.125, 0.5):
-                rig.e.panic(); rig.r(0.05); rig.ks(a["keyswitch"])
-                segs = []
-                for _ in range(8):
-                    rig.e.live_note(rig.t, key, 100, True); x1 = rig.r(gap * 0.7)
-                    rig.e.live_note(rig.t, key, 0, False); segs.append(np.concatenate([x1, rig.r(gap * 0.3)]))
-                lv = [rms(s) for s in segs]
-                uniq = []
-                for s in segs:
-                    if all(corr(s, u) < 0.98 for u in uniq):
-                        uniq.append(s)
-                rows[f"{key}@{int(gap * 1000)}ms"] = {"sounded": sum(v > -60 for v in lv), "spread_db": round(max(lv) - min(lv), 2), "distinct_waveforms": len(uniq)}
-        bad = any(r["sounded"] < 8 for r in rows.values())
-        warn = any(r["spread_db"] > 3 or (k.endswith("@500ms") and r["distinct_waveforms"] == 1) for k, r in rows.items())
-        p08[name(a)] = {"result": "FAIL" if bad else "WARN" if warn else "PASS", "notes": rows}
-    out["PE-08"] = {"result": worst_of([v["result"] for v in p08.values()]), "by_keyswitch": p08}
-    out["PE-09"] = {"result": worst_of([v["result"] for v in p09.values()]), "by_keyswitch": p09}
+            for gap in (0.125, 0.1875, 0.25, 0.375, 0.5):
+                r = repeat(a, key, gap)
+                if gap in (0.125, 0.5):
+                    rows[f"{key}@{int(gap * 1000)}ms"] = r
+                if r["sounded"] == 8:
+                    shortest.setdefault(str(key), int(gap * 1000))
+        judged = [r for k, r in rows.items() if k.endswith("@500ms") or a["class"] == "short"]
+        reason = ("not_sounding" if any(r["sounded"] < 8 for r in judged) else "uneven" if any(r["spread_db"] > 3 for r in judged)
+                  else "same_waveform" if any(k.endswith("@500ms") and r["distinct_waveforms"] == 1 for k, r in rows.items()) else None)
+        p08[name(a)] = {"result": "FAIL" if reason == "not_sounding" else "WARN" if reason else "PASS", "reason": reason, "class": a["class"], "min_repeat_ms": {str(k): shortest.get(str(k)) for k in three(a)}, "notes": rows}
+    out["PE-08"] = {"result": worst_of([v["result"] for v in p08.values()]), "by_keyswitch": with_cause("PE-08", p08)}
+    out["PE-09"] = {"result": worst_of([v["result"] for v in p09.values()]), "by_keyswitch": with_cause("PE-09", p09)}
 
     # PE-10
     q = {}
@@ -410,8 +436,8 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         a1.e.shutdown(); a2.e.shutdown()
         q[name(a)] = {"result": "PASS" if ok and (det or a["random_ranges"]) else "FAIL", "random_exception": bool(a["random_ranges"]) and not det, "keys": rows}
     import ike_render_dropout as drop
-    stress = drop.run(sfz, build, "sfizz")
-    out["PE-10"] = {"result": worst_of([v["result"] for v in q.values()] + (["FAIL"] if stress["different_renders"] else [])),
+    stress = drop.run(sfz, build, "sfizz", truth=True)
+    out["PE-10"] = {"result": worst_of([v["result"] for v in q.values()] + (["FAIL"] if stress["different_renders"] or stress["sample_failures"] else [])),
                     "by_keyswitch": q, "fresh_engine_repeat": stress}
 
     # PE-11
@@ -422,11 +448,12 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
     rig.r(1.0)
     for k in ks3:
         rig.e.live_note(rig.t, k, 0, False)
-    tail = rig.r(5.0)
+    wait = min(max(5.0, max(float(r.get("ampeg_release", 0)) for r in st["_regions"]) + 1.0), 30.0)
+    tail = rig.r(wait)
     end = pk(tail[-SR // 2:])
     tr = rig.e.tracks()[0]
     voices = next((tr[k] for k in ("active_voices", "voices") if k in tr), None)
-    out["PE-11"] = {"result": "PASS" if end < -90 and voices in (0, None) else "FAIL", "tail_peak_dbfs": round(end, 1), "voices": voices}
+    out["PE-11"] = {"result": "PASS" if end < -90 and voices in (0, None) else "FAIL", "waited_s": wait, "tail_peak_dbfs": round(end, 1), "voices": voices}
 
     # PE-12
     info = {"sfizz": rig.info}
@@ -434,26 +461,33 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
         lq = Rig("liquidsfz")
         info["liquidsfz"] = lq.info
         rows, mism = {}, {}
+        gain = {k: statistics.median(v.values()) for k, v in why["fixed_gain_db"].items()}
+        offset = gain["liquidsfz"] - gain["sfizz"]
         for a in arts:
             keys = set(kset(a))
             snd = {k for k in range(128) if k not in zone and pk(lq.note(a["keyswitch"], k, 100, 0.4)[0]) >= -60}
             if snd != keys:
                 mism[name(a)] = {"only_liquidsfz": spans(snd - keys), "only_sfizz": spans(keys - snd)}
+            if a["random_ranges"]:
+                rows[name(a)] = {"result": "N/A", "reason": "무작위 샘플은 비교하지 않는다"}
+                continue
             dl, dt = [], []
             for key in three(a):
                 for v in (30, 100):
-                    m = 8 if a["random_ranges"] else 1
-                    A = [rig.note(a["keyswitch"], key, v, 1.0)[0] for _ in range(m)]
-                    B = [lq.note(a["keyswitch"], key, v, 1.0)[0] for _ in range(m)]
-                    dl.append(np.mean([rms(x) for x in B]) - np.mean([rms(x) for x in A]))
-                    dt.append(abs(np.mean([t_at(x, .1) for x in A]) - np.mean([t_at(x, .1) for x in B])))
-            rows[name(a)] = {"max_rms_diff_db": round(float(max(map(abs, dl))), 2), "liquidsfz_minus_sfizz_db": [round(float(min(dl)), 2), round(float(max(dl)), 2)], "max_t10_diff_ms": round(float(max(dt)), 2)}
-        warn = mism or any(r["max_rms_diff_db"] > 1 or r["max_t10_diff_ms"] > 3 for r in rows.values())
-        out["PE-12"] = {"result": "FAIL" if mism else "WARN" if warn else "PASS", "sounding_mismatch": mism, "by_keyswitch": rows}
+                    A, B = rig.note(a["keyswitch"], key, v, 1.0)[0], lq.note(a["keyswitch"], key, v, 1.0)[0]
+                    dl.append(rms(B) - rms(A) - offset)
+                    dt.append(abs(t_at(A, .1) - t_at(B, .1)))
+            r = {"rest_db": [round(float(min(dl)), 2), round(float(max(dl)), 2)], "max_t10_diff_ms": round(float(max(dt)), 2)}
+            rows[name(a)] = {"result": "WARN" if max(map(abs, dl)) > 1 or r["max_t10_diff_ms"] > 3 else "PASS", **r}
+        warn = abs(offset) > 1 or any(r["result"] == "WARN" for r in rows.values())
+        out["PE-12"] = {"result": "FAIL" if mism else "WARN" if warn else "PASS", "engine_offset_db": round(offset, 2), "sounding_mismatch": mism, "by_keyswitch": rows}
+        if out["PE-12"]["result"] in ("WARN", "FAIL"):
+            out["PE-12"]["cause"] = "engine"
     except Exception as ex:  # 이 빌드에 liquidsfz가 없으면 비교할 수 없다
         out["PE-12"] = {"result": "BLOCKED", "reason": str(ex)[:200]}
     rig.e.shutdown()
-    return {"tests": out, "engines": {k: {"name": v["engine"], "version": v["engine_version"], "unknown_opcodes": v.get("unknown_opcodes", [])} for k, v in info.items()}, "per_key": raw}
+    return {"tests": out, "engines": {k: {"name": v["engine"], "version": v["engine_version"], "unknown_opcodes": v.get("unknown_opcodes", [])} for k, v in info.items()}, "per_key": raw,
+            "cause_evidence": why}
 
 
 def main():
@@ -466,13 +500,13 @@ def main():
     a = ap.parse_args()
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
     st = static_checks(a.patch)
-    res = {"schema": "ike.patch_results.v1", "patch_spec_version": SPEC, "date": a.date, "patch": a.patch.name, "patch_sha256": sha(a.patch),
+    res = {"schema": "ike.patch_results.v2", "patch_spec_version": SPEC, "date": a.date, "patch": a.patch.name, "patch_sha256": sha(a.patch),
            "script": "docs/ike/tools/ike_patch_probe.py", "script_sha256": sha(__file__),
            "render_conditions": f"offline, {SR} Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
            "file_checks": st["tests"], "articulations": st["articulations"]}
     if not a.static:
         r = render_checks(a.patch, st, a.build)
-        res["render_checks"], res["engines"], res["per_key"] = r["tests"], r["engines"], r["per_key"]
+        res["render_checks"], res["engines"], res["per_key"], res["cause_evidence"] = r["tests"], r["engines"], r["per_key"], r["cause_evidence"]
     res["listening"] = {f"LV-0{i}": "미실시" for i in range(1, 8)}
     a.out.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
     for part in ("file_checks", "render_checks"):

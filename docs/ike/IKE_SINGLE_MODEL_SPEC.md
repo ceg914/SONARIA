@@ -1,6 +1,7 @@
 # IKE Claude 단일 모델 명세 2판
 
 - 2026-12-23, P0.5. 1판은 [archive/IKE_SINGLE_MODEL_SPEC_v1.md](archive/IKE_SINGLE_MODEL_SPEC_v1.md).
+- P0.5.1(2026-12-23)에서 3장과 4장의 파일·도구 목록만 고쳤다. 확정 결정과 세션 구성은 그대로다.
 - 규칙은 [IKE_VALIDATION_PROTOCOL.md](IKE_VALIDATION_PROTOCOL.md), 음원 시험은 [IKE_PATCH_VALIDATION_SPEC.md](IKE_PATCH_VALIDATION_SPEC.md)에 있다. 이 문서는 구조만 다룬다.
 
 ## 1. 확정 결정
@@ -37,9 +38,11 @@
 | `<악기>/claims.json` | 출처, 주장, 이력, 연결표. 유일한 원본 | 조사 세션 |
 | `<악기>/blind*.json`, `*review*.json` | 독립 세션의 결과. 고치지 않음 | 각 세션 |
 | `<악기>/patch_results.json` | 파일 검사·렌더 측정 | `ike_patch_probe.py` |
-| `<악기>/<악기>_release.json` | 제품이 읽을 데이터 | `ike_release.py` |
+| `<악기>/manual_checks.json` | 도구가 판단하지 못하는 항목을 사람이나 독립 세션이 확인한 기록 | 검토 세션 |
+| `<악기>/cause_results.json` | 음원 문제의 원인 구분(음원·패치·엔진·측정) | `ike_cause.py` |
+| `<악기>/<악기>_release.json` | 제품이 읽을 데이터. 필드마다 쓸 수 있는지와 하면 안 되는 일이 붙어 있음 | `ike_release.py` |
 
-스키마: [schema/ike_claims_v2.schema.json](schema/ike_claims_v2.schema.json), [schema/ike_release_v2.schema.json](schema/ike_release_v2.schema.json).
+스키마: [schema/ike_claims_v2.schema.json](schema/ike_claims_v2.schema.json), [schema/ike_release_v3.schema.json](schema/ike_release_v3.schema.json). 적용 제한 규칙: [schema/ike_application_rules.json](schema/ike_application_rules.json).
 
 ### 네 계층과 제품 코드의 대응
 
@@ -58,16 +61,22 @@
 | `false` | 패치에 없거나 렌더 시험에 불합격 | 쓰지 않는다. 악기가 할 수 있으면 "이 음원에는 없음"이라고 알린다 |
 | `unknown` | 확인되지 않은 계층이 있음 | "없음"으로 바꾸지 않는다. 미확인이라고 알리고 자동 제안에 쓰지 않는다 |
 
+제품과 AI 편곡은 배포 파일을 직접 읽지 않고 `ike_gate.py`의 `read()`로 읽는다. 보류·없음인 필드는 값 대신 제한으로 나온다(프로토콜 14장). 지금 제품은 아직 이 데이터를 읽지 않는다.
+
 ## 4. 도구
 
 | 도구 | 하는 일 |
 |---|---|
-| `tools/ike_validate.py` | 스키마, ID, 인용문, 필드, 판정, 이력, 계층 간 충돌, 배포 데이터 검사(코드 38종) |
+| `tools/ike_validate.py` | 스키마, ID, 인용문, 필드, 판정, 이력, 계층 간 충돌, 배포 데이터 검사와 수동 확인 목록(`--list-manual`) |
 | `tools/ike_release.py` | 배포 데이터 생성. 보류와 미검토 주장은 `not_released`로 |
+| `tools/ike_gate.py` | 배포 데이터를 읽는 통로. 확인되지 않은 필드는 제한으로 돌려줌 |
 | `tools/ike_fetch.py` | 출처를 내려받아 대조용 본문을 만듦. 원문은 저장소에 넣지 않음 |
-| `tools/ike_patch_probe.py` | 음원 시험 기준의 PF·PE 시험 |
-| `tools/ike_render_dropout.py` | 오프라인 렌더의 소리 빠짐 재현 |
-| `tests/test_ike_tools.py` | 도구 시험(정상 데이터와 망가뜨린 데이터) |
+| `tools/ike_patch_probe.py` | 음원 시험 기준 2판의 PF·PE 시험. 1판 도구는 `archive/ike_patch_probe_v1.py` |
+| `tools/ike_cause.py` | 원본 WAV와 SFZ 규정으로 계산한 기대값과 렌더를 비교해 원인을 가름 |
+| `tools/ike_render_dropout.py`, `tools/ike_export_matrix.py` | 오프라인 렌더와 제품 내보내기의 소리 빠짐 시험 |
+| `tools/ike_realtime_dropout.py` | 가상 장치로 실시간 재생의 소리 빠짐 측정(판정 없음) |
+| `tests/test_ike_tools.py` | 데이터 도구 시험(정상 데이터와 망가뜨린 데이터) |
+| `tests/test_ike_patch_v2.py` | 음원 기준 2판과 원인 구분의 시험(정답을 아는 합성 음원) |
 
 - `docs/ike/` 안에 둔 까닭: `tools/`와 `tests/`는 CI 실행 조건에 걸려, IKE 문서만 고쳐도 본체 빌드와 전체 시험이 돈다.
 - 검증 도구는 `jsonschema` 4.x가 필요하다. `requirements/`에는 넣지 않았다(제품이 쓰지 않음).

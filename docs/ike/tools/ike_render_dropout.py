@@ -25,7 +25,7 @@ def _busy(stop):
             x = (x * 1103515245 + 12345) & 0x7FFFFFFF
 
 
-def _renders(sfz, build, kind, ks, keys, n):
+def _renders(sfz, build, kind, ks, keys, n, keep=None):
     import numpy as np
     sys.path.insert(0, str(build))
     import sonaria_native as sn
@@ -40,6 +40,8 @@ def _renders(sfz, build, kind, ks, keys, n):
         e.set_events(sorted(ev))
         e.play()
         out.append(np.array(e.render_chunk(gap * (len(keys) + 1), 512)[0]))
+        if keep is not None:
+            keep.append((out[-1], e.tracks()[0].get("sample_failures")))
         e.shutdown()
     groups = {}
     for x in out:
@@ -105,11 +107,25 @@ def run_product(sfz, build=BUILD, n=12) -> dict:
     return {"function": "sonaria.audio.render.render_project", "busy_processes": k, "idle": idle, "loaded": load, "different_renders": idle["different"] + load["different"]}
 
 
-def run(sfz, build=BUILD, kind="sfizz", ks=None, keys=(62, 71, 78, 88, 93), n=16) -> dict:
-    idle = _renders(sfz, build, kind, ks, keys, n)
-    load, k = _with_load(lambda: _renders(sfz, build, kind, ks, keys, n))
-    return {"engine": kind, "keys": list(keys), "busy_processes": k, "idle": idle, "loaded": load,
-            "different_renders": idle["different"] + load["different"]}
+def run(sfz, build=BUILD, kind="sfizz", ks=None, keys=(62, 71, 78, 88, 93), n=16, truth=False) -> dict:
+    """truth: 샘플을 전부 메모리에 올린 렌더와도 비교한다(음원 기준 2판 PE-10). 모두 똑같이 잘린 경우까지 드러난다."""
+    keep = [] if truth else None
+    idle = _renders(sfz, build, kind, ks, keys, n, keep)
+    load, k = _with_load(lambda: _renders(sfz, build, kind, ks, keys, n, keep))
+    r = {"engine": kind, "keys": list(keys), "busy_processes": k, "idle": idle, "loaded": load,
+         "different_renders": idle["different"] + load["different"]}
+    if truth:
+        import tempfile
+
+        import numpy as np
+        from ike_export_matrix import ram_copy
+        ref = []
+        with tempfile.TemporaryDirectory() as d:
+            _renders(ram_copy(Path(sfz), Path(d)), build, kind, ks, keys, 1, ref)
+        r["different_from_ram_render"] = sum(not np.array_equal(x, ref[0][0]) for x, _ in keep)
+        r["sample_failures"] = sum(1 for _, f in keep if f and (f["missing"] or f["unread"]))
+        r["different_renders"] = max(r["different_renders"], r["different_from_ram_render"])
+    return r
 
 
 if __name__ == "__main__":

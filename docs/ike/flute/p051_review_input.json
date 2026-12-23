@@ -1,0 +1,2450 @@
+{
+ "claims": [
+  {
+   "id": "FLT-I-005",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "statement": "B 풋 조인트가 달린 플루트의 최저음은 B3(MIDI 59)이다.",
+   "scope": "B 풋 조인트가 달린 현대 표준 C 플루트. scientific 표기",
+   "conditions": [
+    "B 풋 조인트가 달린 악기"
+   ],
+   "verdict": "conditional",
+   "approved_value": {
+    "midi": 59,
+    "note": "B3"
+   },
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-UNSW-B",
+     "locator": "첫 설명 문단",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The B foot flute, as illustrated, is longer than one with a C foot. Its lowest note is B3.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "unstated(음 이름 체계는 같은 페이지의 A4·C7 표기와 일관, 별도 명시 없음)"
+    },
+    {
+     "source_id": "SRC-UNSW-C",
+     "locator": "첫 설명 문단",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The C foot flute, as illustrated, is shorter than one with a B foot and so does not play B3.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60). 같은 그룹의 자료가 C 풋의 최저음을 C4로 적음(SRC-UNSW-ANATOMY)",
+     "note": "C 풋이 B3을 내지 못한다는 문장. B 풋의 최저음은 직접 말하지 않는다(FLT-I-033의 근거)"
+    },
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Foot joint 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "B foot – a foot joint with a lowest note of B below middle C (B3), which is an option for intermediate and professional flutes.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most American flutists at the advanced high-school level and beyond have instruments with the additional low B3 foot",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+     "note": "같은 단락에 '유럽에서는 B 풋이 덜 흔하고 일부 연주자는 음색이 미묘하게 바뀐다는 이유로 쓰지 않는다'는 문장이 있음"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Construction",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "with an alternate low B foot that allows an extra 1/2 step lower.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "반음 낮다고만 하고 음 이름은 없다. 같은 자료의 Range = (B2)C3-C6(G6)과 합치면 B3이다"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-032",
+   "layer": "physical",
+   "profile_field": "physical_limits",
+   "statement": "B 풋 조인트는 플루트의 선택 사양이다.",
+   "scope": "현대 표준 C 플루트",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "선택 사양",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Foot joint 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "B foot – a foot joint with a lowest note of B below middle C (B3), which is an option for intermediate and professional flutes.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Construction",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "with an alternate low B foot that allows an extra 1/2 step lower.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Most American flutists at the advanced high-school level and beyond have instruments with the additional low B3 foot",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+     "note": "B 풋이 추가 부품이고 가진 사람이 많다고 말한다. 선택 사양이라고 직접 말하지는 않는다"
+    }
+   ]
+  },
+  {
+   "id": "FLT-I-033",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "statement": "C 풋 조인트가 달린 플루트로는 B3(MIDI 59)을 낼 수 없다.",
+   "scope": "현대 표준 C 플루트, 표준 운지",
+   "conditions": [],
+   "verdict": "held",
+   "approved_value": null,
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-UNSW-C",
+     "locator": "첫 설명 문단",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The C foot flute, as illustrated, is shorter than one with a B foot and so does not play B3.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60). 같은 그룹의 자료가 C 풋의 최저음을 C4로 적음(SRC-UNSW-ANATOMY)"
+    },
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Foot joint 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "B foot – a foot joint with a lowest note of B below middle C (B3), which is an option for intermediate and professional flutes.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+     "note": "B 풋의 최저음을 말할 뿐 C 풋으로 못 낸다고 말하지는 않는다"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-001",
+   "layer": "patch",
+   "profile_field": "patch.key_range",
+   "statement": "VSCO Flute-KS 패치의 영역은 C2·C#2·D2 키스위치에서 MIDI 60~96, D#2(스타카토)에서 65~96을 덮는다.",
+   "scope": "Flute-KS.sfz(sha256 50efda1b…)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "per_keyswitch": {
+     "C2": [
+      60,
+      96
+     ],
+     "C#2": [
+      60,
+      96
+     ],
+     "D2": [
+      60,
+      96
+     ],
+     "D#2": [
+      65,
+      96
+     ]
+    },
+    "union": [
+     60,
+     96
+    ]
+   },
+   "capability": "present",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "키스위치별 영역의 lokey·hikey 합집합",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-002",
+   "layer": "patch",
+   "profile_field": "patch.articulations",
+   "statement": "패치는 키스위치 4종을 가진다: C2 지속(비브라토 없음), C#2 지속(비브라토), D2 표현(비브라토), D#2 스타카토.",
+   "scope": "Flute-KS.sfz",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "C2": "C2 Sustain Non-Vibrato",
+    "C#2": "C#2 Sustain Vibrato",
+    "D2": "D2 Expression Vibrato",
+    "D#2": "D#2 Staccato"
+   },
+   "capability": "present",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "sw_last·sw_label 추출",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-003",
+   "layer": "patch",
+   "profile_field": "patch.vibrato",
+   "statement": "비브라토는 키스위치로 고르는 두 샘플 세트(C#2, D2)뿐이다. 연속 컨트롤러로 비브라토 깊이·속도를 바꾸는 규정은 없다.",
+   "scope": "Flute-KS.sfz",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "키스위치로 고르는 샘플 세트 2개(C#2, D2). 연속 제어 규정 없음",
+   "capability": "present",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-07",
+     "read": "full",
+     "supports": "yes",
+     "method": "전체 opcode 19종에 컨트롤러 관련 opcode 0건",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-004",
+   "layer": "patch",
+   "profile_field": "patch.sustain_loop",
+   "statement": "패치의 샘플에는 루프가 없다(SFZ opcode와 WAV smpl 청크 모두).",
+   "scope": "Flute-KS.sfz + STEP 0 렌더 측정",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "loops": false,
+    "sustain_sample_seconds": [
+     4.12,
+     13.08
+    ]
+   },
+   "capability": "absent",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "loop* opcode 0건, WAV 94개의 smpl 루프 0개",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-005",
+   "layer": "patch",
+   "profile_field": "patch.flutter_tongue",
+   "statement": "패치에는 플러터 텅잉 라벨이나 샘플 이름이 없다.",
+   "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-018)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "라벨·샘플 이름 없음",
+   "capability": "absent",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "키스위치 라벨 4종과 샘플 파일 이름 94개를 검색",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-006",
+   "layer": "patch",
+   "profile_field": "patch.double_tongue",
+   "statement": "패치에는 더블·트리플 텅잉 전용 샘플·라벨이 없다.",
+   "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-019)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "전용 샘플·라벨 없음",
+   "capability": "unknown",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "키스위치 라벨과 샘플 이름을 검색",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-007",
+   "layer": "patch",
+   "profile_field": "patch.harmonics",
+   "statement": "패치에는 하모닉스 라벨이나 샘플 이름이 없다.",
+   "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-020)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "라벨·샘플 이름 없음",
+   "capability": "absent",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "키스위치 라벨 4종과 샘플 파일 이름 94개를 검색",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-008",
+   "layer": "patch",
+   "profile_field": "patch.multiphonics",
+   "statement": "패치에는 멀티포닉 라벨이나 샘플 이름이 없다.",
+   "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-011)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "라벨·샘플 이름 없음",
+   "capability": "absent",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "키스위치 라벨 4종과 샘플 파일 이름 94개를 검색",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-009",
+   "layer": "patch",
+   "profile_field": "patch.legato",
+   "statement": "패치 파일에 레가토 전환 전용 규정(trigger opcode), 레가토 라벨, 레가토 샘플 이름이 없다.",
+   "scope": "Flute-KS.sfz. 악기는 가능(FLT-I-015는 held)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "전용 규정·라벨·샘플 없음",
+   "capability": "unknown",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-07·PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "trigger opcode 0건, legato 라벨·샘플 이름 0건",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-010",
+   "layer": "patch",
+   "profile_field": "patch.staccato",
+   "statement": "D#2 스타카토는 MIDI 65~96만 덮는다. 속도층은 키 65~70·74~94에서 3단(0~41, 42~83, 84~127), 키 71~73에서 4단(0~30, 31~62, 63~94, 95~127), 키 95~96에서 2단(0~62, 63~127)이다. 그룹 2개는 lorand/hirand로 0~0.5와 0.5~1.0 무작위 구간에 나뉜다(순차 교대가 아님).",
+   "scope": "Flute-KS.sfz 스타카토 그룹 2개",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "velocity_layers": [
+     {
+      "keys": [
+       [
+        65,
+        70
+       ],
+       [
+        74,
+        94
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        41
+       ],
+       [
+        42,
+        83
+       ],
+       [
+        84,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        71,
+        73
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        30
+       ],
+       [
+        31,
+        62
+       ],
+       [
+        63,
+        94
+       ],
+       [
+        95,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        95,
+        96
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     }
+    ],
+    "random_ranges": [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "round_robin": false
+   },
+   "capability": "present",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-04·PF-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "건반마다 겹치는 (lovel, hivel) 집합을 묶음. lorand/hirand 값과 seq_position 부재 확인",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-011",
+   "layer": "patch",
+   "profile_field": "patch.sustain_velocity",
+   "statement": "지속음(C2) 그룹은 키 60~94에서 속도층 2단(0~62, 63~127), 키 95~96에서 단일층(0~127)이다.",
+   "scope": "Flute-KS.sfz C2 그룹",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "velocity_layers": [
+     {
+      "keys": [
+       [
+        60,
+        94
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        95,
+        96
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        127
+       ]
+      ]
+     }
+    ]
+   },
+   "capability": "present",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "건반마다 (lovel, hivel) 집합을 묶음",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-P-012",
+   "layer": "patch",
+   "profile_field": "patch.keyswitch_zone",
+   "statement": "키스위치 건반은 C2~D#2(MIDI 36~39)이고 연주 음역(60~96)과 겹치지 않는다.",
+   "scope": "Flute-KS.sfz를 sfizz 1.2.3으로 읽을 때",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "keyswitch_midi": [
+     36,
+     39
+    ],
+    "playing_midi": [
+     60,
+     96
+    ]
+   },
+   "capability": "present",
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "sw_lokey·sw_hikey를 MIDI로 바꿔 연주 건반과 비교",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    },
+    {
+     "source_id": "SRC-SFIZZ-OPCODE",
+     "locator": "Opcode.cpp:257-301",
+     "read": "full",
+     "supports": "yes",
+     "method": "note_to_midi가 같은 규칙을 쓰는지 소스를 읽어 확인",
+     "script": "docs/ike/tools/ike_patch_probe.py"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-001",
+   "layer": "engine",
+   "profile_field": "engine.sounding_keys",
+   "statement": "소리가 나는 건반은 파일의 영역과 정확히 같다. D#2 스타카토에서 MIDI 60~64(C4~E4)는 소리가 나지 않는다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "per_keyswitch": {
+     "C2": [
+      60,
+      96
+     ],
+     "C#2": [
+      60,
+      96
+     ],
+     "D2": [
+      60,
+      96
+     ],
+     "D#2": [
+      65,
+      96
+     ]
+    },
+    "silent_with_staccato": [
+     60,
+     64
+    ]
+   },
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-01",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-002",
+   "layer": "engine",
+   "profile_field": "engine.pitch",
+   "statement": "지속음 세 종류의 음높이 오차는 모든 건반에서 20센트 이내다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "worst_abs_cents": {
+     "C2": 5.0,
+     "C#2": 7.4,
+     "D2": 17.5
+    },
+    "staccato": "음이 짧아 판정하지 않음(가장 큰 측정값 22.6센트)"
+   },
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-003",
+   "layer": "engine",
+   "profile_field": "engine.keyswitch",
+   "statement": "잰 건반(MIDI 81)에서 키스위치 4개는 서로 다른 소리를 고르고, 키스위치 건반 자체는 소리를 내지 않는다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "waveform_correlation": {
+     "36/37": 0.618,
+     "36/38": 0.899,
+     "36/39": 0.081,
+     "37/38": 0.541,
+     "37/39": 0.137,
+     "38/39": 0.1
+    },
+    "note": "C2와 D2의 상관 0.899는 문턱 0.9에 거의 닿는다"
+   },
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-004",
+   "layer": "engine",
+   "profile_field": "engine.velocity",
+   "statement": "세게 쳐도 소리가 오히려 작아지는 구간이 네 키스위치 모두에 있다(잰 건반 12개 가운데 6개).",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "worst_drop_db_by_key": {
+     "C2": {
+      "62": 0,
+      "78": 2.55,
+      "93": 3.04
+     },
+     "C#2": {
+      "62": 0,
+      "78": 4.89,
+      "93": 0
+     },
+     "D2": {
+      "62": 4.65,
+      "78": 0,
+      "93": 0
+     },
+     "D#2": {
+      "67": 2.42,
+      "81": 2.95,
+      "93": 0
+     }
+    },
+    "step_at_layer_boundary_db_by_key": {
+     "C2": {
+      "62": {
+       "63": 7.41
+      },
+      "78": {
+       "63": -4.29
+      },
+      "93": {
+       "63": -4.78
+      }
+     },
+     "C#2": {
+      "62": {},
+      "78": {
+       "63": -6.63
+      },
+      "93": {}
+     },
+     "D2": {
+      "62": {
+       "63": -6.38
+      },
+      "78": {},
+      "93": {}
+     },
+     "D#2": {
+      "67": {
+       "42": -3.29,
+       "84": -3.49
+      },
+      "81": {
+       "42": -2.55,
+       "84": -4.1
+      },
+      "93": {
+       "42": -0.41,
+       "84": -1.0
+      }
+     }
+    },
+    "limit_db": 1,
+    "note": "작아지는 곳은 속도층 경계다. C2·C#2·D2는 velocity 63에서 4.3~6.6 dB, D#2의 67·81번은 42와 84에서 2.6~4.1 dB. D#2는 무작위 샘플이라 8번 평균. C2의 62번 건반은 반대로 7.4 dB 커진다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-005",
+   "layer": "engine",
+   "profile_field": "engine.onset_latency",
+   "statement": "발음 지연(t10) 중앙값은 키스위치와 세기에 따라 24~86 ms다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 40과 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "median_ms_vel100": {
+     "C2": 38.9,
+     "C#2": 53.3,
+     "D2": 71.8,
+     "D#2": 24.1
+    },
+    "median_ms_vel40": {
+     "C2": 85.7,
+     "C#2": 30.6,
+     "D2": 80.5,
+     "D#2": 49.5
+    },
+    "range_ms_vel100": {
+     "C2": [
+      12.1,
+      122.9
+     ],
+     "C#2": [
+      23.7,
+      129.0
+     ],
+     "D2": [
+      5.6,
+      115.9
+     ],
+     "D#2": [
+      12.0,
+      70.1
+     ]
+    }
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-006",
+   "layer": "engine",
+   "profile_field": "engine.max_sustain",
+   "statement": "건반을 계속 눌러도 지속음은 잰 건반에서 5.5~11.9초 뒤에 끝난다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100(여린 속도층은 샘플 길이가 달라 재지 않음)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "end_of_sound_s": {
+     "C2": {
+      "62": 11.94,
+      "78": 8.24,
+      "93": 7.94
+     },
+     "C#2": {
+      "62": 11.88,
+      "78": 6.16,
+      "93": 5.51
+     },
+     "D2": {
+      "62": 11.46,
+      "78": 9.69,
+      "93": 10.45
+     },
+     "D#2": {
+      "67": 0.95,
+      "81": 0.74,
+      "93": 0.81
+     }
+    },
+    "below_minus_40db_s": {
+     "C2": {
+      "62": 11.76,
+      "78": 8.04,
+      "93": 7.26
+     },
+     "C#2": {
+      "62": 11.61,
+      "78": 5.8,
+      "93": 4.92
+     },
+     "D2": {
+      "62": 11.13,
+      "78": 9.24,
+      "93": 9.74
+     },
+     "D#2": {
+      "67": 0.47,
+      "81": 0.4,
+      "93": 0.34
+     }
+    },
+    "note": "소리가 끝난 시각은 모두 재생된 샘플의 길이와 같다(D#2의 67번은 두 변주 가운데 긴 쪽). FAIL은 -40 dB 시각을 샘플 길이와 비교하는 기준에서 나왔다. 기준의 결함으로 보고 개정을 제안했지만 판정은 고치지 않았다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-07",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-007",
+   "layer": "engine",
+   "profile_field": "engine.repetition",
+   "statement": "125 ms 간격으로 반복하면 지속음 키스위치의 일부 건반에서 음마다 잰 구간 RMS가 -60 dBFS에 못 미친다. D2는 잰 건반 3개 가운데 2개에서 8번 모두, C2와 C#2는 62번 건반에서 8번 가운데 한 번 그렇다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "reached_minus_60dbfs_of_8_at_125ms": {
+     "C2": {
+      "62": 7,
+      "78": 8,
+      "93": 8
+     },
+     "C#2": {
+      "62": 7,
+      "78": 8,
+      "93": 8
+     },
+     "D2": {
+      "62": 0,
+      "78": 8,
+      "93": 0
+     },
+     "D#2": {
+      "67": 8,
+      "81": 8,
+      "93": 8
+     }
+    },
+    "at_500ms": "모두 8/8",
+    "tested_keys_per_keyswitch": 3
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-008",
+   "layer": "engine",
+   "profile_field": "engine.level_uniformity",
+   "statement": "같은 세기로 쳐도 이웃 건반 사이에서 음량이 최대 6.4~14.3 dB 뛴다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "worst_adjacent_db": {
+     "C2": 14.25,
+     "C#2": 6.37,
+     "D2": 10.15,
+     "D#2": 10.91
+    },
+    "jumps_over_4db": {
+     "C2": {
+      "61-62": 14.25,
+      "70-71": 6.17,
+      "94-95": 10.18
+     },
+     "C#2": {
+      "73-74": 4.58,
+      "82-83": 6.37,
+      "85-86": 4.42,
+      "90-91": 5.71,
+      "94-95": 4.67
+     },
+     "D2": {
+      "61-62": 5.4,
+      "66-67": 6.92,
+      "73-74": 7.61,
+      "94-95": 10.15
+     },
+     "D#2": {
+      "70-71": 4.28,
+      "82-83": 4.55,
+      "90-91": 5.8,
+      "94-95": 10.91
+     }
+    },
+    "total_spread_db": {
+     "C2": 37.4,
+     "C#2": 24.95,
+     "D2": 33.13,
+     "D#2": 20.6
+    },
+    "limit_db": 6
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-009",
+   "layer": "engine",
+   "profile_field": "engine.offline_dropout",
+   "statement": "CPU 부하가 있을 때 엔진을 만든 직후 오프라인 렌더하면, 누르고 있는 음이 약 0.2초 뒤부터 사라지는 일이 있다. 같은 부하에서는 제품의 내보내기 함수가 저장한 파일도 달라진다.",
+   "scope": "고치기 전의 sfizz 1.2.3 백엔드(2026-12-23 AD-41 이전). 음이 사라지는 것은 플루트 패치(C2, velocity 100, 건반 5개)에서 직접 잼. 하프 패치는 내보낸 파일이 달라지는 것만 확인. 이 컨테이너(CPU 4개)에서만 확인",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "sfizz_16_renders": {
+     "idle_different": 0,
+     "loaded_different": 13,
+     "first_difference_ms_after_note": [
+      185.8,
+      196.8,
+      208.5
+     ],
+     "held_note_level_change_db": [
+      -211.6,
+      0.0
+     ]
+    },
+    "liquidsfz_16_renders": {
+     "idle_different": 0,
+     "loaded_different": 0
+    },
+    "render_project_12_exports": {
+     "flute_loaded_different": 9,
+     "harp_loaded_different": 7,
+     "idle_different": 0,
+     "status_reported": "done"
+    },
+    "note": "부하가 없으면 모두 같았다. 어긋난 횟수는 측정 조건에 따라 달라질 수 있다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3(AD-41 수정 전)",
+    "conditions": "오프라인 렌더, 48 kHz, 엔진을 만든 직후 바로 시작"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-DROPOUT",
+     "locator": "runs",
+     "read": "full",
+     "supports": "yes",
+     "method": "새 엔진 렌더를 부하 유무로 16번씩 비교, render_project 내보내기 12번씩 비교",
+     "script": "docs/ike/tools/ike_render_dropout.py",
+     "measured_in": "docs/ike/flute/dropout_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-010",
+   "layer": "engine",
+   "profile_field": "engine.engine_difference",
+   "statement": "소리 나는 건반은 sfizz와 liquidsfz가 같고, 지속음 세 키스위치의 잰 음에서는 liquidsfz가 약 4.3~4.4 dB 크게 난다.",
+   "scope": "VSCO Flute-KS.sfz를 sfizz 1.2.3과 liquidsfz 0.4.2로 재생할 때. 키스위치마다 건반 3개, velocity 30·100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "liquidsfz_minus_sfizz_db": {
+     "C2": [
+      4.32,
+      4.39
+     ],
+     "C#2": [
+      4.31,
+      4.34
+     ],
+     "D2": [
+      4.29,
+      4.32
+     ],
+     "D#2": [
+      3.5,
+      5.54
+     ]
+    },
+    "max_t10_diff_ms": {
+     "C2": 0.02,
+     "C#2": 0.02,
+     "D2": 0.02,
+     "D#2": 6.87
+    },
+    "tested": "키스위치마다 건반 3개, velocity 30·100",
+    "liquidsfz_version": "0.4.2",
+    "note": "스타카토(D#2)도 liquidsfz가 크지만 무작위 샘플이라 차이가 실행마다 달라져 값을 정하지 않는다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-011",
+   "layer": "engine",
+   "profile_field": "engine.staccato",
+   "statement": "스타카토 키스위치(D#2)는 65~96에서 소리가 나지만 렌더 시험 PE-04·07·09에서 불합격이다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "results": {
+     "PE-04": "FAIL",
+     "PE-05": "측정",
+     "PE-07": "FAIL",
+     "PE-08": "WARN",
+     "PE-09": "FAIL"
+    },
+    "note": "PE-07은 기준의 결함으로 보이지만(FLT-E-006) 나머지 둘만으로도 사용 가능 표시를 할 수 없다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-01~PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-012",
+   "layer": "engine",
+   "profile_field": "engine.vibrato",
+   "statement": "비브라토 키스위치 두 개는 소리가 나지만 렌더 시험에 불합격이 있다. C#2는 PE-04·07·08·09, D2는 PE-04·08·09다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "results": {
+     "C#2": {
+      "PE-04": "FAIL",
+      "PE-05": "측정",
+      "PE-07": "FAIL",
+      "PE-08": "FAIL",
+      "PE-09": "FAIL"
+     },
+     "D2": {
+      "PE-04": "FAIL",
+      "PE-05": "측정",
+      "PE-07": "PASS",
+      "PE-08": "FAIL",
+      "PE-09": "FAIL"
+     }
+    },
+    "note": "C#2의 PE-07 불합격은 93번 건반 하나이며 기준의 결함으로 본 경우와 같다(FLT-E-006). 이를 빼도 나머지 불합격만으로 사용 가능 표시를 할 수 없다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-01~PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ]
+  },
+  {
+   "id": "FLT-E-013",
+   "layer": "engine",
+   "profile_field": "engine.offline_dropout",
+   "statement": "고친 엔진에서는 CPU 부하가 있어도 오프라인 렌더와 제품의 내보내기 결과가 부하 없을 때와 같다.",
+   "scope": "AD-41 수정을 넣은 sfizz 1.2.3 백엔드. 플루트와 하프 패치, 이 컨테이너(CPU 4개)에서 확인",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "sfizz_16_renders": {
+     "idle_different": 0,
+     "loaded_different": 0
+    },
+    "render_project_12_exports": {
+     "flute_loaded_different": 0,
+     "harp_loaded_different": 0
+    }
+   },
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41",
+    "conditions": "오프라인 렌더, 48 kHz, 엔진을 만든 직후 바로 시작"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-DROPOUT-FIXED",
+     "locator": "runs",
+     "read": "full",
+     "supports": "yes",
+     "method": "새 엔진 렌더를 부하 유무로 16번씩, render_project 내보내기를 12번씩 비교",
+     "script": "docs/ike/tools/ike_render_dropout.py",
+     "measured_in": "docs/ike/flute/dropout_results_after_fix.json"
+    }
+   ]
+  }
+ ],
+ "manual_items": [
+  {
+   "code": "M01",
+   "claim": "FLT-I-004",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [2, 4]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-032",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-006",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-007",
+   "wording_rev": 3,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2, 3]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-008",
+   "wording_rev": 3,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 5]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-014",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-025",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 3]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-009",
+   "wording_rev": 3,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2]"
+  },
+  {
+   "code": "M03",
+   "claim": "FLT-I-009",
+   "wording_rev": 3,
+   "what": "비교·최상·전칭 표현 ['가장']"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-015",
+   "wording_rev": 3,
+   "what": "인용문에 악기 이름이 없음: 근거 [7, 8, 9]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-018",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-019",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-020",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [4]"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-022",
+   "wording_rev": 3,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 3]"
+  },
+  {
+   "code": "M03",
+   "claim": "FLT-I-022",
+   "wording_rev": 3,
+   "what": "비교·최상·전칭 표현 ['가장']"
+  },
+  {
+   "code": "M01",
+   "claim": "FLT-I-023",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [5]"
+  }
+ ],
+ "manual_claims": {
+  "FLT-I-004": {
+   "id": "FLT-I-004",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "statement": "C 풋 조인트가 달린 표준 플루트의 최저음은 C4(MIDI 60)다.",
+   "scope": "C 풋 조인트. 옥타브 표기는 scientific(C4=가운데 도, MIDI 60)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "midi": 60,
+    "note": "C4"
+   },
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Playing range 및 Foot joint 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "C foot – a foot joint with a lowest note of middle C (C4); typical on student flutes.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Instrument essentials, 피콜로 단락",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The piccolo’s lowest written note is D4, not C4 as in the flute.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+     "note": "피콜로의 최저음을 말하며 플루트 최저음은 간접(검토 지적)"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Range",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range = (B2)C3-C6(G6)",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+     "note": "원문 표기 C3 = scientific C4(60)"
+    },
+    {
+     "source_id": "SRC-UNSW-C",
+     "locator": "첫 설명 문단",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The C foot flute, as illustrated, is shorter than one with a B foot and so does not play B3.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "C 풋은 B3을 못 낸다는 진술(최저음이 C4라는 값은 직접 적지 않음)",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60). 같은 그룹의 자료가 C 풋의 최저음을 C4로 적음(SRC-UNSW-ANATOMY)"
+    },
+    {
+     "source_id": "SRC-UNSW-ANATOMY",
+     "locator": "C foot 설명",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the C foot has three tone holes (all operated by the right little finger) and permits a lowest note of C4.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "검토자가 제시, 본문 대조 완료",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60). 같은 그룹의 자료가 C 풋의 최저음을 C4로 적음(SRC-UNSW-ANATOMY)"
+    },
+    {
+     "source_id": "SRC-TOR-PROUT",
+     "locator": "그림 설명, p. 93",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The note C4, which is the lower limit of the flute's low register.",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60)"
+    }
+   ]
+  },
+  "FLT-I-032": {
+   "id": "FLT-I-032",
+   "layer": "physical",
+   "profile_field": "physical_limits",
+   "statement": "B 풋 조인트는 플루트의 선택 사양이다.",
+   "scope": "현대 표준 C 플루트",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "선택 사양",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Foot joint 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "B foot – a foot joint with a lowest note of B below middle C (B3), which is an option for intermediate and professional flutes.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Construction",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "with an alternate low B foot that allows an extra 1/2 step lower.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Most American flutists at the advanced high-school level and beyond have instruments with the additional low B3 foot",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+     "note": "B 풋이 추가 부품이고 가진 사람이 많다고 말한다. 선택 사양이라고 직접 말하지는 않는다"
+    }
+   ]
+  },
+  "FLT-I-006": {
+   "id": "FLT-I-006",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "statement": "표준 플루트 음역의 관례적 윗한계는 C7(MIDI 96)이다.",
+   "scope": "표준 C 플루트의 관례적 음역. D7 이상은 007·008로 따로 다룸. scientific 표기",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "midi": 96,
+    "note": "C7"
+   },
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Playing range",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The range of the standard C concert flute is C4 to C7, although higher notes are possible. Some professional models may have a key for low B3.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Range",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range = (B2)C3-C6(G6)",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+     "note": "C6 = scientific C7(96). 괄호 안은 극단 음(005·008과 연결)"
+    },
+    {
+     "source_id": "SRC-TOR-PROUT",
+     "locator": "그림 설명, p. 93",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The note C7, which is the upper limit of the flute's high register.",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60)",
+     "note": "1899년 책의 그림에 운영 주체가 붙인 설명"
+    }
+   ]
+  },
+  "FLT-I-007": {
+   "id": "FLT-I-007",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "statement": "D7(MIDI 98)은 플루트로 연주할 수 있는 음이다.",
+   "scope": "현대 플루트, 숙련 연주자. scientific 표기. 난이도는 FLT-I-022",
+   "conditions": [
+    "숙련 연주자",
+    "운지·음정·셈여림 조절이 어려움(FLT-I-022)"
+   ],
+   "verdict": "conditional",
+   "approved_value": {
+    "midi": 98,
+    "note": "D7"
+   },
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Playing range",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The flute's highest pitch is usually given as C7 or (in more modern flute literature) D7. More experienced flautists are able to reach up to F♯7, but notes above D7 are difficult to produce.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "D7 appears in many 20th-century scores",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-UNSW-BOTROS",
+     "locator": "실험 방법(플루티스트 2명)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "They played each note over the range from B3 to E7 using standard fingerings",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60)",
+     "note": "D7이 범위 안에 있다"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Upper register 항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "D6 The higher notes possess great brilliance and can sound penetrating and shrill.",
+     "excerpt_type": "table_value",
+     "found_by": "review",
+     "pitch_convention": "Stevens: 가운데 도=C3. 한 옥타브를 더해 scientific으로 환산 (D6 → D7)"
+    }
+   ]
+  },
+  "FLT-I-008": {
+   "id": "FLT-I-008",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "statement": "E7(MIDI 100)은 플루트로 낼 수 있는 음이다.",
+   "scope": "극단 음역. scientific 표기. 음역 상한으로 쓰지 않음. 더 높은 보고: F♯7(위키백과), G7(Stevens 괄호 값 환산)",
+   "conditions": [
+    "숙련 연주자",
+    "'가능할 때'라는 단서가 붙는 극단 음",
+    "음역 상한으로 쓰지 않음"
+   ],
+   "verdict": "conditional",
+   "approved_value": {
+    "midi": 100,
+    "note": "E7"
+   },
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Playing range",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "More experienced flautists are able to reach up to F♯7, but notes above D7 are difficult to produce.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The high E7, when possible, is more dramatically stunning than lucidly musical.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+     "note": "E7을 '가능할 때' 쓰는 음으로 직접 적음"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Range",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Range = (B2)C3-C6(G6)",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+     "note": "괄호 안 (G6) = scientific G7(103). 극단 윗음으로 적음"
+    },
+    {
+     "source_id": "SRC-UNSW-B",
+     "locator": "Non-standard fingerings 목록",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "C7 C#7 D#7 F#7",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "F#7까지 대체 지법 목록에 있음. 최고음을 직접 진술하지는 않음",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60). 같은 그룹의 자료가 C 풋의 최저음을 C4로 적음(SRC-UNSW-ANATOMY)"
+    },
+    {
+     "source_id": "SRC-UNSW-JSV",
+     "locator": "톤홀 격자와 차단 주파수",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "This cut-off frequency also limits the pitch of the highest note playable on the instrument, about A6 on a classical flute and about F7 on a modern flute.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60)",
+     "note": "연주한 음이 아니라 물리적 한계를 어림한 값(비교 검토 지적)"
+    },
+    {
+     "source_id": "SRC-UNSW-BOTROS",
+     "locator": "실험 방법",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "They played each note over the range from B3 to E7 using standard fingerings",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4=가운데 도=MIDI 60)"
+    }
+   ]
+  },
+  "FLT-I-014": {
+   "id": "FLT-I-014",
+   "layer": "physical",
+   "profile_field": "physical_limits",
+   "statement": "플루트의 저음역은 음량이 작다.",
+   "scope": "저음역(하위 절반 이하, 특히 가장 아래 4도). 다른 소리에 쉽게 덮인다는 문장(freund_cutler)은 보조 근거로만 쓰고 주장 범위에 넣지 않음. scientific 표기",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "저음역은 음량이 작음",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The flute’s volume is weaker in the lower half of its range; any note written in the staff or below will contribute little to a full orchestral tutti.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Register Colors 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lowest octave is the register where the greatest degree of color variation is possible, but it is a register that can be easily covered by competing textures above a p dynamic level.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Range characteristics 4항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lowest 4th from C to F are very soft but lush and wonderful.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "Stevens: C3=middle C; 이 자료의 음 이름에 +1옥타브를 더해 scientific으로 환산함(원문 문장: 'Adler calls middle C= C4. I and many others call middle C = C3 please consider them the same.')",
+     "note": "최저 4도(C~F)가 매우 여리다는 진술"
+    }
+   ]
+  },
+  "FLT-I-025": {
+   "id": "FLT-I-025",
+   "layer": "physical",
+   "profile_field": "envelope",
+   "statement": "플루트는 혀를 써서 음을 또렷하게 내는 텅잉을 쓴다.",
+   "scope": "표준 연주",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "텅잉을 씀",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-YAMAHA-PLAY",
+     "locator": "텅잉 연습",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Using the head joint, move your tongue as if saying \"too-too\" while blowing.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WP-TONGUING",
+     "locator": "플루트 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There are different ways of tonguing for the flute.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-UNSW-AIR",
+     "locator": "악구의 시작",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "When starting the first note of a phrase, the blowing pressure is often increased and the tongue is released during that increase.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "관악기 일반"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Passages",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Note the use of single-tongued staccato in the Rossini",
+     "excerpt_type": "sentence",
+     "found_by": "review"
+    }
+   ]
+  },
+  "FLT-I-009": {
+   "id": "FLT-I-009",
+   "layer": "performance",
+   "profile_field": "range_recommended_midi[1]",
+   "statement": "가장 높은 음역에서는 음색이 날카로워지기 쉽다.",
+   "scope": "오케스트레이션 관점. 경계 음은 FLT-I-026",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "높은 음역의 끝에서 날카로워지기 쉬움",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락(셋째 문단)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "From A6 upward, it is very difficult to play the flute without some shrillness",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Range 소제목 아래 'Upper register' 항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The higher notes possess great brilliance and can sound penetrating and shrill.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "Stevens: C3=middle C. 같은 줄의 'Upper register C5–D6'은 scientific C6–D7(원문 안내문 'Adler calls middle C= C4. I and many others call middle C = C3')",
+     "note": "경계 음 없이 상위 음역이 날카로울 수 있다고 직접 적음"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Range 6항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The notes above G5 are brilliant and become loud and even shrill in the very highest register",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "Stevens: 가운데 도=C3. 한 옥타브를 더해 scientific으로 환산 (G5 → G6)"
+    }
+   ]
+  },
+  "FLT-I-015": {
+   "id": "FLT-I-015",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "statement": "플루트로 이음줄(슬러) 연주를 한다.",
+   "scope": "표준 연주. 슬러는 음 사이에 공기 흐름을 끊지 않는 연결(관악기 일반의 뜻풀이)",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Passages 단락(발췌 해설)",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "double-tongued legato in the Rimsky-Korsakov and Saint-Saëns",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "혀를 쓰는 레가토의 예라 슬러의 직접 근거가 아님(P0.5에서 낮춤)"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Passages 단락(Stravinsky 발췌)",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "slurred arpeggio sweeps",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Articulation 소제목 목록",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Articulation Legato Non-Legato (default) Staccato Staccatissimo Soft Tongue Tenuto Flutter Tongue",
+     "excerpt_type": "heading",
+     "found_by": "research",
+     "note": "문장이 아니라 소제목과 음원 링크 목록"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Playing Techniques 링크 목록의 VSL 인용",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The flute is an extremely agile instrument which allows staccato and legato playing at the fastest tempi.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "VSL 원문 페이지를 열지 못해 freund_cutler 페이지에 인용된 문장으로만 읽음. 독립 그룹으로 세지 않음"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Passages 단락(Brahms 발췌)",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The staccato marks under the slur in the first three measures of this excerpt may be interpreted as indicating tongued legato",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "플루트 발췌에 대한 해설. 같은 그룹"
+    },
+    {
+     "source_id": "SRC-UNSW-ALMEIDA",
+     "locator": "서론",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "this motivation is particularly important for slurred notes, where the transition involves no interruption to the flow of air",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "문단 주어가 관악기 일반"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Brahms 교향곡 4번 플루트 독주 해설",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Note that even though the quality of this passage is legato and expressive, the slurs are relatively short",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "같은 악절의 이음줄 일부를 혀를 쓴 레가토로 읽을 수 있다고 밝힘"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "플루트 악절 해설",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Also note Rimsky-Korsakov’s use of long and short slurs in his cadenza",
+     "excerpt_type": "sentence",
+     "found_by": "review"
+    },
+    {
+     "source_id": "SRC-UNSW-JSV",
+     "locator": "플루트 E6 운지 설명",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "particularly in soft playing or in fast, slurred, leaping passages",
+     "excerpt_type": "sentence",
+     "found_by": "review"
+    },
+    {
+     "source_id": "SRC-UNSW-ALMEIDA",
+     "locator": "플루트 운지 전환 분류",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "a steady oscillation of the jet can be maintained during a slurred transition",
+     "excerpt_type": "sentence",
+     "found_by": "review"
+    }
+   ]
+  },
+  "FLT-I-018": {
+   "id": "FLT-I-018",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "statement": "플루트로 플러터 텅잉(프룰라토)이 가능하다.",
+   "scope": "확장 기법으로 분류하는 자료가 있음(stevens의 'Coloristic effects'). 표기: Flz./Flt.",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Coloristic effects 1항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "1. Fluttertongue (Adler CD 2-42). As described in chapter 6 Rolling the R produces a tremolo effect.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-STEVENS-15",
+     "locator": "관악 기법 표(Flutter Tongue 항)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Flutter Tongue Best = Flute = Nothing in the mouth.",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "같은 저자의 다른 페이지. 같은 원천 그룹으로 센다"
+    },
+    {
+     "source_id": "SRC-WP-FLUTTER",
+     "locator": "History 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tchaikovsky makes the flutes flutter-tongue to depict the cascading river of rose-oil",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ]
+  },
+  "FLT-I-019": {
+   "id": "FLT-I-019",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "statement": "플루트로 더블 텅잉이 가능하다.",
+   "scope": "표준 기법(더블 텅잉만). 트리플은 FLT-I-023",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Articulation 1항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the flutes easily handle double and triple tonguing.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Passages 단락(발췌 해설)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "double-tongued legato in the Rimsky-Korsakov and Saint-Saëns",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WP-TONGUING",
+     "locator": "Tonguing 문서, 플루트 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "With this roof articulation the flutist thinks of the words dah-dah and for double tonguing it is dah-gah-dah-gah.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-PROUT",
+     "locator": "그림 설명(Raff 교향곡 3번)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "demonstrating the use of double tonguing in a fast passage for flutes with repeated notes",
+     "excerpt_type": "sentence",
+     "found_by": "review"
+    }
+   ]
+  },
+  "FLT-I-020": {
+   "id": "FLT-I-020",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "statement": "플루트 하모닉스(낮은 음 운지로 3배음 이상을 불어 내는 기법)를 낼 수 있다.",
+   "scope": "여기서 '하모닉스'는 현악의 자연·인공 하모닉이 아니라 같은 운지로 윗배음(3배음부터)을 부는 플루트 기법",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "가능(3배음 이상)",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Coloristic effects 3항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Since the flute family produces the middle register by overblowing the same fingering as the lowest register, the first effective harmonic is the 3nd partial (2nd harmonic above the fundamental) at 8va+5th.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-STEVENS-15",
+     "locator": "관악 기법 표(Harmonics 항)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Harmonics Best = Flute = natural manner of producing first 1+1/2 octaves.",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "같은 저자의 다른 페이지. 같은 원천 그룹으로 센다"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락(기법)",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Harmonics are more commonly found in flute parts than any other wind instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "3배음 이상이라는 정의는 말하지 않음(비교 검토 지적)"
+    },
+    {
+     "source_id": "SRC-UNSW-FLUTE",
+     "locator": "C4 운지로 G5를 부는 설명",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Sometimes the flutist playing G5 with this fingering may say s/he is",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "이어지는 말은 \"playing the third harmonic\"(원문의 따옴표가 깨져 앞부분만 옮김)"
+    },
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Harmonics 항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the first note that is produced differently as a harmonic is the G above the staff as the 3rd partial of the fundamental C",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "pitch_convention": "Stevens: 가운데 도=C3. 한 옥타브를 더해 scientific으로 환산 (G4 → G5)"
+    }
+   ]
+  },
+  "FLT-I-022": {
+   "id": "FLT-I-022",
+   "layer": "performance",
+   "profile_field": "range_recommended_midi[1]",
+   "statement": "가장 높은 음들은 세기를 조절하기 어렵다.",
+   "scope": "표준 연주. 경계 음은 FLT-I-027",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "세기 조절이 어려움",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Notes above the staff are clear, powerful, and expressive up to A6, becoming much more difficult to control as the range moves to C7 and beyond.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Ranges, Registers & Tremolos 단락(셋째 문단)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "fingering patterns, intonation, and especially dynamic control this high are extremely demanding.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)"
+    },
+    {
+     "source_id": "SRC-WP-WCF",
+     "locator": "Playing range",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "More experienced flautists are able to reach up to F♯7, but notes above D7 are difficult to produce.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific (C4=middle C=MIDI 60)",
+     "note": "D7 위가 어렵다고만 함"
+    },
+    {
+     "source_id": "SRC-UNSW-JSV",
+     "locator": "높은 음의 임피던스 설명",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the highest notes are difficult to play quietly",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ]
+  },
+  "FLT-I-023": {
+   "id": "FLT-I-023",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "statement": "플루트로 트리플 텅잉이 가능하다.",
+   "scope": "표준 기법",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "capability": null,
+   "engine": null,
+   "evidence": [
+    {
+     "source_id": "SRC-STEVENS-06B",
+     "locator": "Flute > Articulation 1항",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the flutes easily handle double and triple tonguing.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-STEVENS-15",
+     "locator": "관악 기법 표(Double and Triple Tongue 항)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Double and Triple Tongue Best = Flute = Nothing in the mouth.",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "같은 저자의 다른 페이지. 같은 그룹"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Passages 단락(Stravinsky Firebird 발췌 해설)",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "triple-tongues staccatos",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "피콜로·플루트 합주 발췌 해설"
+    },
+    {
+     "source_id": "SRC-WP-TONGUING",
+     "locator": "Tonguing 문서, 일반 서술",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "There is also \"triple-tonguing\", used in passages of triplets",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "관악 일반 서술"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Stravinsky Firebird 해설(피콜로와 플루트)",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The tonguing pattern is spelled out at 18 (highly unusual), presumably to show a preference for the tokoto triple-tongue over the alternative totoko.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "주어가 드러나지 않아 앞부분까지 옮긴 문장으로 바꿔 셈"
+    },
+    {
+     "source_id": "SRC-TOR-FLUTE",
+     "locator": "Stravinsky Firebird 해설(피콜로와 플루트)",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "at 18 they are “soloists” over quiet stings and harp. Note the various combinations of trills, staccato notes, slurred arpeggio sweeps, and triple-tongues staccatos.",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "악보는 보지 않았다. 이번 승인 가운데 근거가 가장 얇다"
+    }
+   ]
+  }
+ },
+ "sources": {
+  "SRC-WP-WCF": {
+   "title": "Western concert flute — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Western_concert_flute"
+  },
+  "SRC-WP-FLUTTER": {
+   "title": "Flutter-tonguing — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flutter-tonguing",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Flutter-tonguing"
+  },
+  "SRC-WP-TONGUING": {
+   "title": "Tonguing (redirect from Double-tonguing) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Double-tonguing",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Double-tonguing"
+  },
+  "SRC-WP-MULTI": {
+   "title": "Multiphonic — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Multiphonic",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Multiphonic"
+  },
+  "SRC-WP-TRANSP": {
+   "title": "Transposing instrument — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transposing_instrument",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Transposing_instrument"
+  },
+  "SRC-WP-CLEF": {
+   "title": "Clef — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Clef",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Clef"
+  },
+  "SRC-STEVENS-06B": {
+   "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "cache_stem": "stevens_HMU397_06b"
+  },
+  "SRC-STEVENS-06A": {
+   "title": "HMU 397A Orchestration, Class Notes 6a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "cache_stem": "stevens_HMU397_06a"
+  },
+  "SRC-STEVENS-15": {
+   "title": "HMU 397A Orchestration, Class Notes 15 (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_15.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "cache_stem": "stevens_HMU397_15"
+  },
+  "SRC-TOR-FLUTE": {
+   "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "timbre_flute_family"
+  },
+  "SRC-UNSW-B": {
+   "title": "Acoustic measurements of a modern flute B foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+   "url": "https://phys.unsw.edu.au/music/flute/modernB/results.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_modernB_results"
+  },
+  "SRC-UNSW-C": {
+   "title": "Acoustic measurements of a modern flute C foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+   "url": "https://phys.unsw.edu.au/music/flute/modernC/results.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_modernC_results"
+  },
+  "SRC-UNSW-ANATOMY": {
+   "title": "The anatomy and evolution of the flute — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/music/flute/anatomy.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_anatomy"
+  },
+  "SRC-TOR-PROUT": {
+   "title": "Prout (1899), The Orchestra I, 6장 그림과 새 설명 — Timbre and Orchestration Resource",
+   "url": "https://timbreandorchestration.org/treatises/figures/prout/volume-1/chapter-vi",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "tor_prout"
+  },
+  "SRC-TOR-PROUT-TEXT": {
+   "title": "Prout (1899), The Orchestra I 본문 — Timbre and Orchestration Resource",
+   "url": "https://timbreandorchestration.org/treatises/prout/volume-1",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "tor_prout1"
+  },
+  "SRC-UNSW-BOTROS": {
+   "title": "Botros, Smith & Wolfe (2002), The Virtual Boehm Flute",
+   "url": "https://phys.unsw.edu.au/~jw/Botrosetal2002.pdf",
+   "kind": "primary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_botros"
+  },
+  "SRC-UNSW-JSV": {
+   "title": "Wolfe, Smith, Tann & Fletcher (2001), Acoustic impedance spectra of classical and modern flutes",
+   "url": "https://phys.unsw.edu.au/~jw/JSV.pdf",
+   "kind": "primary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_jsv"
+  },
+  "SRC-UNSW-ALMEIDA": {
+   "title": "Almeida, Chow, Smith & Wolfe (2009), The kinetics and acoustics of fingering and note transitions on the flute",
+   "url": "https://phys.unsw.edu.au/jw/reprints/AlmeidaetalJASA09.pdf",
+   "kind": "primary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_almeida09"
+  },
+  "SRC-UNSW-FLUTE": {
+   "title": "Flute acoustics: an introduction — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/fluteacoustics.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_flute"
+  },
+  "SRC-UNSW-FAQ": {
+   "title": "Music Acoustics FAQ — UNSW",
+   "url": "https://phys.unsw.edu.au/jw/musFAQ.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_faq"
+  },
+  "SRC-UNSW-AIR": {
+   "title": "Air speed, pressure and flow — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/air-speed.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_air"
+  },
+  "SRC-YAMAHA-PLAY": {
+   "title": "How to Play the Flute — Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/play/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "yam_play"
+  },
+  "SRC-MUSESCORE": {
+   "title": "MuseScore 3.x instruments.xml",
+   "url": "https://raw.githubusercontent.com/musescore/MuseScore/3.x/share/instruments/instruments.xml",
+   "kind": "tertiary",
+   "origin_group": "musescore",
+   "cache_stem": "ms_instruments"
+  },
+  "SRC-FLUTE-KS": {
+   "title": "VSCO 2 CE Flute-KS.sfz와 WAV 94개",
+   "url": "~/step0-samples/vsco2ce/Flute-KS.sfz (저장소 밖)",
+   "kind": "repo_measurement",
+   "origin_group": "repo_patch_file",
+   "cache_stem": null
+  },
+  "SRC-SFIZZ-OPCODE": {
+   "title": "sfizz 1.2.3 Opcode.cpp readNoteValue",
+   "url": "https://github.com/sfztools/sfizz/blob/1.2.3/src/sfizz/Opcode.cpp",
+   "kind": "repo_measurement",
+   "origin_group": "sfizz_source",
+   "cache_stem": null
+  },
+  "SRC-STEP0-T05": {
+   "title": "STEP 0 T05 sfizz 렌더 결과",
+   "url": "docs/step0_evidence/results/T05_sfizz.json",
+   "kind": "repo_measurement",
+   "origin_group": "repo_step0",
+   "cache_stem": null
+  },
+  "SRC-DROPOUT": {
+   "title": "오프라인 렌더 반복 비교 결과",
+   "url": "docs/ike/flute/dropout_results.json",
+   "kind": "repo_measurement",
+   "origin_group": "repo_render",
+   "cache_stem": null
+  },
+  "SRC-DROPOUT-FIXED": {
+   "title": "AD-41 수정 뒤 오프라인 렌더 반복 비교 결과",
+   "url": "docs/ike/flute/dropout_results_after_fix.json",
+   "kind": "repo_measurement",
+   "origin_group": "repo_render",
+   "cache_stem": null
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "$comment": "IKE_VALIDATION_PROTOCOL.md 14장의 원본. 보류·없음·모르는 필드에서 AI와 제품이 할 수 없는 일과 대신 할 일",
+ "version": 1,
+ "fields": {
+  "transposition_semitones": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "이조 악보 만들기",
+    "악보 음과 소리 나는 음을 서로 환산하기",
+    "이조하지 않는 악기라고 말하기"
+   ],
+   "instead": "모든 음을 실음(MIDI 번호)으로만 다룬다. 악보가 필요하면 사용자에게 묻는다"
+  },
+  "range_general_midi": {
+   "parts": [
+    "[0]",
+    "[1]"
+   ],
+   "forbidden": [
+    "악기 음역 안이라고 판정하기",
+    "음역에 맞춰 옥타브 옮기기"
+   ],
+   "instead": "패치에서 소리 나는 건반으로만 검사하고 '악기 음역 미확인'을 알린다"
+  },
+  "polyphony": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "화음이나 겹음 만들기",
+    "단선율 악기라고 말하기"
+   ],
+   "instead": "한 번에 한 음만 쓴다. 사용자가 정하면 따른다"
+  },
+  "techniques": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "envelope": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "notation": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "사실로 설명하기",
+    "음자리표를 자동으로 정하기"
+   ],
+   "instead": "사용자에게 묻는다"
+  },
+  "name": {
+   "parts": [
+    ""
+   ],
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ }
+}

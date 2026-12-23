@@ -1,0 +1,83 @@
+{
+ "schema": "ike.patch_results.v1",
+ "comment": "도구 시험용으로 지어낸 값",
+ "file_checks": {
+  "PF-02": {
+   "result": "PASS",
+   "union": [
+    [
+     60,
+     96
+    ]
+   ]
+  },
+  "PF-03": {
+   "result": "PASS",
+   "keyswitch_zone": [
+    [
+     36,
+     39
+    ]
+   ]
+  },
+  "PF-06": {
+   "loop_opcodes": [],
+   "wav_with_smpl_loop": 0
+  },
+  "PF-08": {
+   "techniques_named": {
+    "flutter_tongue": true,
+    "double_tongue": false
+   }
+  }
+ },
+ "render_checks": {
+  "PE-01": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "36": {
+     "result": "PASS"
+    },
+    "37": {
+     "result": "PASS"
+    }
+   }
+  },
+  "PE-04": {
+   "result": "FAIL",
+   "worst_drop_db": 4.65,
+   "by_keyswitch": {
+    "36": {
+     "result": "PASS"
+    },
+    "37": {
+     "result": "FAIL"
+    }
+   }
+  }
+ },
+ "articulations": [
+  {
+   "keyswitch": 36,
+   "label": "C2 Sustain",
+   "key_spans": [
+    [
+     60,
+     96
+    ]
+   ],
+   "velocity_layers": []
+  },
+  {
+   "keyswitch": 37,
+   "label": "C#2 Flutter",
+   "key_spans": [
+    [
+     60,
+     96
+    ]
+   ],
+   "velocity_layers": []
+  }
+ ]
+}

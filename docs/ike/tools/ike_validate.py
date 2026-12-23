@@ -5,7 +5,8 @@
       --baseline 이전판.json --release docs/ike/flute/flute_release.json
   python docs/ike/tools/ike_validate.py 주장.json --list-review-targets
 
-종료 코드: 0 통과, 1 오류 있음, 2 오류는 없지만 검증 불가 항목 있음(원문 캐시 없음). jsonschema 4.x가 필요하다.
+종료 코드: 0 통과, 1 오류 있음, 2 오류는 없지만 검증 불가 항목 있음(원문 캐시 없음, 배포 대상에 확인하지 않은 수동 항목).
+수동 확인 목록(M01~M04)의 판단은 주장 데이터 옆 manual_checks.json에 적는다. jsonschema 4.x가 필요하다.
 """
 from __future__ import annotations
 
@@ -18,6 +19,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import ike_release  # noqa: E402
+
 REPO = HERE.parents[2]
 SCHEMA_DIR = HERE.parent / "schema"
 TIERS = {"transposition_semitones": "T1", "range_general_midi": "T1", "polyphony": "T1",
@@ -28,6 +32,13 @@ PREFIX = {"physical": "I", "performance": "I", "patch": "P", "engine": "E"}
 NOTE_RE = re.compile(r"(?<![A-Za-z0-9])([A-Ga-g])([#♯b♭]?)(-?\d)(?![0-9A-Za-z])")
 SEMI = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 WARN = {"J02", "Q03"}
+UNVERIFIABLE = {"Q02", "M01", "M02", "M03", "M04"}
+MIDDLE_C_RE = re.compile(r"C(\d)\s*=\s*(?:middle C|가운데 도)|(?:middle C|가운데 도)\s*=\s*C(\d)", re.I)
+# 비교·최상·전칭 표현. '하지만', '다만' 같은 말의 '만'은 뺀다
+WIDE_RE = re.compile(r"가장|제일|보다|모든|모두|항상|언제나|반드시|유일|전부|뿐|(?<![지다])(?<=[가-힣)])만(?=[ .,]|$)")
+# 엔진 주장 필드 → 렌더 시험
+ENGINE_TEST = {"sounding_keys": "PE-01", "pitch": "PE-02", "keyswitch": "PE-03", "velocity": "PE-04", "onset_latency": "PE-05", "max_sustain": "PE-07",
+               "repetition": "PE-08", "level_uniformity": "PE-09", "engine_difference": "PE-12"}
 
 
 def tier_for(layer: str, field: str) -> str:
@@ -46,6 +57,109 @@ def _read_text(path: str, mtime_ns: int) -> tuple[str, str]:
 
 def note_midi(letter, acc, octave) -> int:
     return SEMI[letter.upper()] + {"#": 1, "♯": 1, "b": -1, "♭": -1, "": 0}[acc] + (int(octave) + 1) * 12
+
+
+def excerpt_midis(e) -> list[int] | None:
+    """인용문의 음이름을 MIDI로. 음이름이 없거나 옥타브 표기를 모르면 None(사람이 봐야 한다)."""
+    conv = e.get("pitch_convention", "")
+    m = MIDDLE_C_RE.search(conv)
+    if not m and "scientific" not in conv.lower():
+        return None
+    shift = 12 * (4 - int(m[1] or m[2])) if m else 0
+    return [note_midi(*n.groups()) + shift for n in NOTE_RE.finditer(e.get("excerpt", ""))] or None
+
+
+def site(url: str) -> str:
+    """등록 도메인 근사값: 끝의 두 칸(edu.au처럼 두 칸짜리 국가 도메인이면 세 칸)."""
+    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0].split(":")[0].split(".")
+    return ".".join(host[-3:] if len(host) > 2 and len(host[-1]) == 2 and len(host[-2]) <= 3 else host[-2:])
+
+
+def spans(xs) -> list:
+    """[[60, 96]]처럼 구간 목록의 양 끝."""
+    return [min(a for a, _ in xs), max(b for _, b in xs)] if xs else []
+
+
+def leaf_floats(o):
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from leaf_floats(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from leaf_floats(v)
+    elif isinstance(o, float):
+        yield round(o, 3)
+
+
+def measured_mismatch(c, m) -> list[str]:
+    """측정 주장이 측정 파일과 다른 점(X08). 비교할 줄 모르는 필드는 그렇다고 말한다."""
+    bad, name, v = [], c["profile_field"].split(".", 1)[-1], c["approved_value"]
+    val = v if isinstance(v, dict) else {}
+    cap = c.get("capability")
+
+    def want(what, claimed, measured):
+        if claimed != measured:
+            bad.append(f"{what}: 주장 {claimed}, 측정 {measured}")
+
+    def want_cap(allowed, why):
+        if cap is not None and cap not in allowed:
+            bad.append(f"능력 {cap}, 측정으로는 {'·'.join(allowed)}({why})")
+
+    if c["layer"] == "patch":
+        f = m.get("file_checks", {})
+        arts = m.get("articulations", [])
+        named = f.get("PF-08", {}).get("techniques_named", {})
+        if name == "key_range":
+            want("음역", val.get("union"), spans(f["PF-02"]["union"]))
+            want("키스위치별 음역", sorted(val.get("per_keyswitch", {}).values()) if "per_keyswitch" in val else None, sorted(spans(a["key_spans"]) for a in arts) if "per_keyswitch" in val else None)
+        elif name.startswith("keyswitch"):
+            want("키스위치 건반", val.get("keyswitch_midi"), spans(f["PF-03"]["keyswitch_zone"]))
+            want("연주 건반", val.get("playing_midi"), spans(f["PF-02"]["union"]))
+        elif name == "sustain_loop":
+            loops = bool(f["PF-06"]["loop_opcodes"] or f["PF-06"]["wav_with_smpl_loop"])
+            want("루프", val.get("loops"), loops)
+            want_cap(("present",) if loops else ("absent",), "PF-06")
+        elif name == "articulations":
+            want("키스위치 이름", sorted(val.values()), sorted(a["label"] for a in arts))
+        elif name in named or name == "sustain_velocity":
+            if name in named:
+                want_cap(("present", "partial") if named[name] else ("absent", "unknown"), "PF-08")
+            if "velocity_layers" in val and val["velocity_layers"] not in [[{"keys": x["key_spans"], "layers": x["layers"]} for x in a["velocity_layers"]] for a in arts]:
+                bad.append("속도층이 어느 키스위치와도 맞지 않음(PF-04)")
+        else:
+            bad.append(f"{c['profile_field']}을 측정 파일과 비교하는 방법이 없음")
+        return bad
+    tests = m.get("render_checks", {})
+    if name == "offline_dropout" and "runs" in m:
+        n = sum(r.get("different", 0) for run in m["runs"].values() for r in (run.get("idle"), run.get("loaded")) if r)
+        want("시험 결과", val.get("result"), "FAIL" if n else "PASS")
+        want_cap(("partial", "absent") if n else ("present",), f"다른 렌더 {n}개")
+    elif name in ENGINE_TEST and ENGINE_TEST[name] in tests:
+        t = tests[ENGINE_TEST[name]]
+        want("시험 결과", val.get("result"), t["result"])
+        want_cap({"PASS": ("present",), "FAIL": ("partial", "absent")}.get(t["result"], ("present", "partial")), ENGINE_TEST[name])
+    elif "results" in val:  # 연주법 하나를 키스위치별 결과로 말하는 주장
+        by_name = {a["label"].split(" ")[0]: str(a["keyswitch"]) for a in m.get("articulations", [])}
+        nested = all(isinstance(x, dict) for x in val["results"].values())
+        cands = [by_name[k] for k in val["results"] if k in by_name] if nested else list(by_name.values())
+        got = {ks: {pe: tests.get(pe, {}).get("by_keyswitch", {}).get(ks, {}).get("result") for pe in (val["results"][lab] if nested else val["results"])}
+               for lab, ks in by_name.items() if ks in cands and (not nested or lab in val["results"])}
+        label = {str(a["keyswitch"]): a["label"].lower() for a in m.get("articulations", [])}
+        if nested:
+            for lab, res in val["results"].items():
+                want(f"{lab} 결과", res, got.get(by_name.get(lab)))
+        else:
+            mine = [r for ks, r in got.items() if name.split("_")[0] in label[ks]]
+            if val["results"] not in mine:
+                bad.append(f"결과: 주장 {val['results']}, 측정 {mine}")
+        flat = [r for res in got.values() for r in res.values()] if nested else list(val["results"].values())
+        want_cap(("partial", "absent") if "FAIL" in flat else ("present", "partial"), "키스위치별 결과")
+    else:
+        bad.append(f"{c['profile_field']}을 측정 파일과 비교하는 방법이 없음")
+    lost = sorted(set(leaf_floats(v)) - set(leaf_floats(m)))
+    if lost:
+        bad.append(f"측정 파일에 없는 숫자 {lost[:5]}")
+    return bad
 
 
 def groups(claim, sources):
@@ -109,11 +223,12 @@ def midi_values(claim):
     return [v] if isinstance(v, int) and not isinstance(v, bool) else []
 
 
-def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, schema=True):
+def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, schema=True, manual=None):
+    """manual: manual_checks.json의 checks. M 코드는 배포 대상 주장에 확인하지 않은 항목이 있을 때만 나온다."""
     F = []
 
     def add(code, where, msg):
-        F.append({"code": code, "severity": "unverifiable" if code == "Q02" else "warning" if code in WARN else "error", "where": where, "message": msg})
+        F.append({"code": code, "severity": "unverifiable" if code in UNVERIFIABLE else "warning" if code in WARN else "error", "where": where, "message": msg})
 
     if schema:
         import jsonschema
@@ -189,6 +304,16 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
         if not c["scope"].strip():
             add("F01", i, "적용 범위가 비어 있음")
         rel = c["verdict"] in ("approved", "conditional")
+        if c["tier"] == "T1" and not c["review"].get("blind"):
+            add("Q06", i, f"핵심 필드 {c['profile_field']}인데 블라인드 질문이 없음")
+        if rel and not lit and c["approved_value"] is not None:
+            files = [e["measured_in"] for e in c["evidence"] if e.get("measured_in")]
+            if not files:
+                add("X08", i, "측정 파일(measured_in)을 적지 않아 비교할 수 없음")
+            for f in files:
+                p = Path(repo) / f
+                for msg in measured_mismatch(c, json.loads(p.read_text(encoding="utf-8"))) if p.is_file() else [f"{f}이 없음"]:
+                    add("X08", i, msg)
         if c["verdict"] == "conditional" and not c["conditions"]:
             add("F02", i, "조건부인데 조건이 없음")
         if c["verdict"] == "held" and (not c.get("hold_reason") or c["approved_value"] is not None):
@@ -227,8 +352,14 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
         if sum(ev.get("type") == "restated" for ev in h) != c["wording_rev"] - 1:
             add("J06", i, f"wording_rev={c['wording_rev']}인데 restated 이력 {sum(ev.get('type') == 'restated' for ev in h)}건")
         rv = c["review"]
-        if rel and not (rv["wording_rev"] == c["wording_rev"] and (rv["state"] == "reviewed" or (rv["state"] == "script" and c["tier"] == "M"))):
+        if rel and not ike_release.wording_reviewed(c):
             add("J07", i, f"현재 문장(rev {c['wording_rev']})이 검토되지 않음: {rv['state']} rev {rv['wording_rev']}")
+
+    for x in manual_items(data):
+        if x["code"] == "V01":
+            add("V01", x["claim"], x["what"])
+        elif ike_release.released(C[x["claim"]]) and decision(x, manual) != "ok":
+            add(x["code"], x["claim"], x["what"] + (f" → 판단: {decision(x, manual)}" if decision(x, manual) else ""))
 
     # 이전 판과 비교
     if baseline:
@@ -301,7 +432,6 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != h:
             add("R03", f, "동결한 산출물이 없거나 바뀜")
     if release is not None:
-        import ike_release
         want = ike_release.build(data, release.get("generated_from", {}))
         for layer in want["layers"]:
             got = {e["claim_id"]: e for e in release.get("layers", {}).get(layer, [])}
@@ -313,7 +443,52 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
                 add("R02" if c and c["verdict"] not in ("approved", "conditional") or c and any(f["code"] == "J07" and f["where"] == cid for f in F) else "R01", cid, "배포하면 안 되는 주장이 들어 있음")
         if release.get("capability_matrix") != want["capability_matrix"]:
             add("R01", "capability_matrix", "연결표가 다름")
+        for f in sorted(set(want["application"]) | set(release.get("application", {}))):
+            if release.get("application", {}).get(f) != want["application"].get(f):
+                add("R04", f, f"적용 제한이 판정과 다름: {release.get('application', {}).get(f, {}).get('status', '없음')}, 맞는 값은 {want['application'].get(f, {}).get('status', '없음')}")
     return F
+
+
+def manual_items(data):
+    """사람이나 다른 세션이 판단할 것(M01~M04, 프로토콜 11장)과 V01. 문헌 주장만 본다."""
+    sources = {s["source_id"]: s for s in data["sources"]}
+    terms = [t.lower() for t in data.get("subject_terms", [data["instrument"]])]
+    out = []
+    for c in data["claims"]:
+        if c["layer"] not in LITERATURE or c["claim_type"] == "design":
+            continue
+
+        def item(code, what):
+            out.append({"code": code, "claim": c["id"], "wording_rev": c["wording_rev"], "what": what})  # noqa: B023
+        yes = [(k, e) for k, e in enumerate(c["evidence"]) if e["supports"] == "yes" and e["read"] == "full" and e.get("excerpt_type") != "heading" and e.get("excerpt")]
+        nameless = [k for k, e in yes if not any(re.search(rf"\b{re.escape(t)}", e["excerpt"].lower()) for t in terms)]
+        if nameless:
+            item("M01", f"인용문에 악기 이름이 없음: 근거 {nameless}")
+        by_site = {}
+        for _, e in yes:
+            s = sources.get(e["source_id"])
+            if s:
+                by_site.setdefault(site(s["url"]), set()).add(e.get("origin_group") or s["origin_group"])
+        for w, gs in by_site.items():
+            if len(gs) > 1:
+                item("M02", f"{w} 한 사이트를 그룹 {sorted(gs)}로 나눠 셈")
+        wide = WIDE_RE.findall(c["statement"])
+        if wide:
+            item("M03", f"비교·최상·전칭 표현 {sorted(set(wide))}")
+        vals = midi_values(c)
+        if vals and c["profile_field"].split("[")[0] in PITCH_FIELDS and c["verdict"] in ("approved", "conditional"):
+            seen = [m for m in (excerpt_midis(e) for _, e in yes) if m]
+            if not seen:
+                item("M04", f"승인 값 {vals}을 비교할 음이름이 인용문에 없음")
+            elif any(v not in {n for m in seen for n in m} for v in vals):
+                item("V01", f"승인 값 {vals}이 근거로 센 인용문의 음 {sorted({n for m in seen for n in m})}에 없음")
+    return out
+
+
+def decision(x, manual) -> str | None:
+    """현재 문장에 대한 판단만 유효하다."""
+    d = [m for m in manual or [] if (m["code"], m["claim"], m["wording_rev"], m["what"]) == (x["code"], x["claim"], x["wording_rev"], x["what"])]
+    return d[-1]["decision"] if d else None
 
 
 def review_targets(data):
@@ -321,9 +496,10 @@ def review_targets(data):
     prem = {p for c in data["claims"] for p in c["premises"]}
     out = {}
     for c in data["claims"]:
-        if c["layer"] not in LITERATURE or c["claim_type"] == "design":
+        if c["claim_type"] == "design":
             continue
-        why = [n for n, t in (("보류", c["verdict"] == "held"), ("현재 문장 미검토", c["review"]["wording_rev"] != c["wording_rev"] or c["review"]["state"] == "unreviewed"),
+        unread = not ike_release.wording_reviewed(c)
+        why = [n for n, t in (("보류", c["verdict"] == "held"), ("현재 문장 미검토", unread),
                               ("다른 주장의 전제", c["id"] in prem), ("상충", any(not x["resolved"] for x in c["conflicts"]))) if t]
         if why:
             out[c["id"]] = why
@@ -338,6 +514,8 @@ def main():
     ap.add_argument("--release", type=Path)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--list-review-targets", action="store_true")
+    ap.add_argument("--list-manual", action="store_true", help="수동 확인 목록과 지금까지의 판단")
+    ap.add_argument("--manual", type=Path, help="기본값은 주장 데이터 옆의 manual_checks.json")
     a = ap.parse_args()
     load = lambda p: json.loads(p.read_text(encoding="utf-8")) if p else None  # noqa: E731
     data = load(a.claims)
@@ -345,7 +523,13 @@ def main():
         for k, v in review_targets(data).items():
             print(k, ", ".join(v))
         return 0
-    f = validate(data, text_dir=a.text_dir, baseline=load(a.baseline), release=load(a.release))
+    mp = a.manual or a.claims.parent / "manual_checks.json"
+    manual = load(mp)["checks"] if mp.is_file() else None
+    if a.list_manual:
+        for x in manual_items(data):
+            print(x["code"], x["claim"], f"rev {x['wording_rev']}", x["what"], "→", decision(x, manual) or "미확인")
+        return 0
+    f = validate(data, text_dir=a.text_dir, baseline=load(a.baseline), release=load(a.release), manual=manual)
     n = {s: sum(x["severity"] == s for x in f) for s in ("error", "warning", "unverifiable")}
     if a.json:
         a.json.write_text(json.dumps({"file": a.claims.name, "sha256": hashlib.sha256(a.claims.read_bytes()).hexdigest(), "counts": n, "findings": f}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -356,5 +540,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(HERE))
     sys.exit(main())
