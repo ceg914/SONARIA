@@ -15,6 +15,7 @@ sys.path.insert(0, str(IKE / "tools"))
 import ike_clarinet_rules as R  # noqa: E402
 import ike_release  # noqa: E402
 import ike_sf2_info  # noqa: E402
+import ike_validate  # noqa: E402
 from ike_rules import check_rules, found  # noqa: E402
 
 load = lambda n: json.loads((IKE / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -51,6 +52,16 @@ def test_written_and_sounding_pitch_agree_everywhere():
     assert [R.to_sounding(m) for m in b["written_midi"]] == b["sounding_midi"]
     assert R.to_sounding(h["written_from"]) == h["sounding_from"]
     assert all(R.to_sounding(R.to_written(m)) == m for m in range(128))
+
+
+@pytest.mark.parametrize("cid,wrong", [("CLR-I-004", 52), ("CLR-I-006", 96), ("CLR-I-006", 82)])
+def test_validator_catches_written_pitch_stored_as_sounding(cid, wrong):
+    """적는 음을 나는 음 칸에 넣은 값과, 옥타브가 틀린 값."""
+    codes = lambda d: [x["claim"] for x in ike_validate.manual_items(d) if x["code"] == "V01"]  # noqa: E731
+    assert codes(DATA) == []
+    d = copy.deepcopy(DATA)
+    next(c for c in d["claims"] if c["id"] == cid)["approved_value"] = {"midi": wrong}
+    assert codes(d) == [cid]
 
 
 def test_rules_stay_within_claims_and_modes():

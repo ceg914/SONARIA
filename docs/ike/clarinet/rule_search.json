@@ -1,7 +1,7 @@
 {
  "schema": "ike.rule_search.v2",
  "instrument": "clarinet",
- "rules_rev": 3,
+ "rules_rev": 4,
  "checks": {
   "CLR-R-01": {
    "question": "표준 B♭ 클라리넷으로 나는 음인가",

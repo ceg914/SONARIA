@@ -5,8 +5,8 @@
  "criteria_version": "v3",
  "generated_from": {
   "file": "research.json",
-  "sha256": "1be65f41a315c62f4baaa2a76da32f17d5a1e46476728d5aa90a75ba58b0314a",
-  "revision": 3
+  "sha256": "0568304b71c14b2f93142a6e91b1a8775ae32aa24a8d148df507f25157f7f5b4",
+  "revision": 4
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
  "layers": {
@@ -52,6 +52,18 @@
      "note": "D3"
     },
     "scope": "B♭ 소프라노 클라리넷, 아래로 늘린 키가 없는 표준형. A 클라리넷은 C♯3까지, 바셋 클라리넷은 그보다 아래까지 내려간다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-006",
+    "field": "range_general_midi[1]",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "B♭ 클라리넷으로 나는 음 B♭6(94, 적는 음 C7)까지 낼 수 있다.",
+    "value": {
+     "midi": 94
+    },
+    "scope": "B♭ 소프라노 클라리넷. 이 위로 못 낸다는 뜻이 아니다. UNSW는 한 연주자가 적는 음 C♯7을 낸 소리도 싣는다. 보통 쓰는 음역의 윗끝을 적는 음 G6으로 보는 자료가 있고(TOR, CLR-I-005 보류), 나는 음 B5(83)부터는 다루기 어렵다고 한다(CLR-I-019)",
     "conditions": []
    },
    {
@@ -319,17 +331,28 @@
   },
   "range_general_midi": {
    "unconfirmed": [
-    "CLR-I-005",
-    "CLR-I-006"
+    "CLR-I-005"
    ],
-   "status": "restricted",
-   "values": [],
-   "why": "일부만 확인됨",
-   "forbidden": [
-    "악기 음역 안이라고 판정하기",
-    "음역에 맞춰 옥타브 옮기기"
-   ],
-   "instead": "패치에서 소리 나는 건반으로만 검사하고 '악기 음역 미확인'을 알린다"
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "CLR-I-004",
+     "field": "range_general_midi[0]",
+     "value": {
+      "midi": 50,
+      "note": "D3"
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "CLR-I-006",
+     "field": "range_general_midi[1]",
+     "value": {
+      "midi": 94
+     },
+     "conditions": []
+    }
+   ]
   },
   "polyphony": {
    "unconfirmed": [
@@ -612,14 +635,7 @@
    "statement": "B♭ 클라리넷이 보통 쓰는 음역의 맨 위는 나는 음으로 F6(89), 적는 음으로 G6(91)이다.",
    "verdict": "held",
    "why": "insufficient_sources",
-   "needed": "B♭ 클라리넷의 보통 음역 윗끝을 직접 말하는 비백과 자료 하나 더. Integrated Music Theory가 가리키는 음역표(octatone.com)는 네트워크에서 막혀 읽지 못했다"
-  },
-  {
-   "claim_id": "CLR-I-006",
-   "statement": "B♭ 클라리넷으로 나는 음 B♭6(94, 적는 음 C7)까지 낼 수 있다.",
-   "verdict": "held",
-   "why": "insufficient_sources",
-   "needed": "B♭ 클라리넷으로 적는 음 C7이 난다고 직접 말하는 비백과 자료 하나 더. 지금은 UNSW 하나뿐이다"
+   "needed": "B♭ 클라리넷의 보통 음역 윗끝을 직접 말하는 비백과 자료 하나 더. octatone.com의 표는 윗끝을 적는 음 C7로 적지만 보통 쓰는 끝이라고는 하지 않는다"
   },
   {
    "claim_id": "CLR-I-008",

@@ -339,6 +339,24 @@
    }
   },
   {
+   "title": "Orchestral Instrument Ranges & Transposition (Compiled by Dr. BJ Brooks, 2015)",
+   "url": "https://octatone.com/wp-content/uploads/2015/01/Instrument-Ranges-2014.pdf",
+   "kind": "secondary",
+   "origin_group": "octatone",
+   "cache_stem": "cl_octatone_ranges",
+   "text_sha256": "24f6bf13abbe98100ba53b7e20808f50fceb60ebdf3da20427ae29a6d27ceea9",
+   "accessed": "2026-12-23",
+   "note": "한 쪽짜리 음역표. 음이름 글자만 글로 있고 옥타브는 오선의 음표 자리로 나타낸다. 음표 자리를 화면 좌표로 계산했고(E3, C7), 검토 세션이 그림을 따로 읽어 같은 값을 얻었다. 무엇을 보고 엮었는지는 밝히지 않는다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-OCTATONE",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
    "title": "HMU 397 Orchestration notes 03b: Orchestral Double Action Harp",
    "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03b.html",
    "kind": "secondary",

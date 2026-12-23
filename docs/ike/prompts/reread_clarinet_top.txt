@@ -1,0 +1,13 @@
+네트워크 허용이 늦게 나와 새 자료 하나를 이제 읽었다. octatone.com의 "Orchestral Instrument Ranges & Transposition"(Compiled by Dr. BJ Brooks, 2015). 그 표의 두 줄을 잘라 `octatone_chart.png`로 넣었다. **그 그림 하나만 열고 다른 파일은 열지 않는다.** 답은 짧은 JSON 하나.
+
+1. 그림의 "All Clarinets Except Bass" 줄에서 낮은 음표와 높은 음표를 네가 직접 읽는다(적는 음, C4 = 가운데 도). 덧줄을 세어 정하고, 위 줄 English Horn(B3~G6)과 견준다.
+2. 그 값이 맞다면 아래 고친 주장을 승인할 수 있는가. 기준은 T1: 서로 다른 비백과 단체 둘 이상의 직접 진술. 단체는 UNSW(B♭ 클라리넷으로 적는 음 C7을 연주한 소리를 실음)와 octatone(이 표)이다.
+
+CLR-I-006 [T1, range_general_midi[1]] 보류 → 승인, 값 94
+문장: B♭ 클라리넷으로 나는 음 B♭6(94, 적는 음 C7)까지 낼 수 있다.
+범위: B♭ 소프라노 클라리넷. 이 위로 못 낸다는 뜻이 아니다. UNSW는 한 연주자가 적는 음 C♯7을 낸 소리도 싣는다. 보통 쓰는 음역의 윗끝을 적는 음 G6으로 보는 자료가 있고(TOR, CLR-I-005 보류), 나는 음 B5(83)부터는 다루기 어렵다고 한다(CLR-I-019)
+
+3. 규칙의 "확인되지 않은 것: 최고음"은 이렇게 바꾼다. 맞는가.
+"음역의 절대 한계와 보통 윗끝: 나는 음 B♭6(94)까지 낸다는 것은 확인했다(CLR-I-006). 그보다 위가 어디까지인지, 보통 쓰는 윗끝이 어디인지는 확인하지 못했다. / 94보다 높은 음은 '확인되지 않음'이라고 알리고 막지 않는다."
+
+{"read_from_chart": {"low": "", "high": ""}, "CLR-I-006": {"verdict": "agree|restate|weaken|hold", "problem": "", "proposed": ""}, "unconfirmed_top": {"verdict": "agree|restate", "proposed": ""}}

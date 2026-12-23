@@ -61,14 +61,22 @@ def note_midi(letter, acc, octave) -> int:
     return SEMI[letter.upper()] + {"#": 1, "♯": 1, "b": -1, "♭": -1, "": 0}[acc] + (int(octave) + 1) * 12
 
 
-def excerpt_midis(e) -> list[int] | None:
-    """인용문의 음이름을 MIDI로. 음이름이 없거나 옥타브 표기를 모르면 None(사람이 봐야 한다)."""
+def excerpt_midis(e, transposition: int = 0) -> list[int] | None:
+    """인용문의 음이름을 나는 음의 MIDI 번호로. 음이름이 없거나 옥타브 표기를 모르면 None(사람이 봐야 한다).
+
+    transposition: 이조 악기의 (나는 음 − 적는 음). 표기 칸이 적는 음이라고만 밝힌 인용문에 더한다.
+    """
     conv = e.get("pitch_convention", "")
     m = MIDDLE_C_RE.search(conv)
     if not m and "scientific" not in conv.lower():
         return None
     shift = 12 * (4 - int(m[1] or m[2])) if m else 0
-    return [note_midi(*n.groups()) + shift for n in NOTE_RE.finditer(e.get("excerpt", ""))] or None
+    if "적는 음" in conv and "나는 음" not in conv:
+        shift += transposition
+    text = e.get("excerpt", "").translate({0x2080 + d: str(d) for d in range(10)})  # 아래 첨자 숫자(B♭₆)
+    if "적는 음" in conv and "나는 음" in conv:  # "D3 (written E3)"처럼 둘을 함께 적은 문장: 적는 음은 세지 않는다
+        text = re.sub(r"\bwritten (?=[A-Ga-g][#♯b♭]?-?\d)\S+", "", text)
+    return [note_midi(*n.groups()) + shift for n in NOTE_RE.finditer(text)] or None
 
 
 def site(url: str) -> str:
@@ -522,6 +530,7 @@ def manual_items(data):
     """사람이나 다른 세션이 판단할 것(M01~M04, 프로토콜 11장)과 V01. 문헌 주장만 본다."""
     sources = {s["source_id"]: s for s in data["sources"]}
     terms = [t.lower() for t in data.get("subject_terms", [data["instrument"]])]
+    move = next((c["approved_value"] for c in data["claims"] if c["profile_field"] == "transposition_semitones" and c["verdict"] == "approved"), 0)
     out = []
     for c in data["claims"]:
         if c["layer"] not in LITERATURE or c["claim_type"] == "design":
@@ -546,7 +555,7 @@ def manual_items(data):
             item("M03", f"비교·최상·전칭 표현 {sorted(set(wide))}")
         vals = midi_values(c)
         if vals and c["profile_field"].split("[")[0] in PITCH_FIELDS and c["verdict"] in ("approved", "conditional"):
-            seen = [m for m in (excerpt_midis(e) for _, e in yes) if m]
+            seen = [m for m in (excerpt_midis(e, move) for _, e in yes) if m]
             if not seen:
                 item("M04", f"승인 값 {vals}을 비교할 음이름이 인용문에 없음")
             elif any(v not in {n for m in seen for n in m} for v in vals):

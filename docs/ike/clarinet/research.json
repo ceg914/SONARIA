@@ -4,7 +4,7 @@
  "profile_id": "profile.clarinet.bb_soprano",
  "default_subject": "관현악에서 쓰는 표준형 B♭ 소프라노 클라리넷(가장 낮은 적는 음이 E3), 표준 연주",
  "criteria_version": "v3",
- "revision": 3,
+ "revision": 4,
  "revision_history": [
   {
    "revision": 1,
@@ -20,6 +20,11 @@
    "revision": 3,
    "date": "2026-12-23",
    "what": "재확인 반영. 문장은 2판 그대로"
+  },
+  {
+   "revision": 4,
+   "date": "2026-12-23",
+   "what": "최고음(CLR-I-006) 승인. 새 자료 octatone.com"
   }
  ],
  "baseline": {
@@ -275,6 +280,17 @@
    "cache_stem": "ms_instruments",
    "text_sha256": "f37539beccde5bccce49d1d3a00d99ad26a0a3f7c38a59f2f30ea96d5e780fa6",
    "note": "악보 프로그램의 악기 정의 데이터. 백과류와 같은 급으로 센다"
+  },
+  {
+   "source_id": "SRC-OCTATONE",
+   "title": "Orchestral Instrument Ranges & Transposition (Compiled by Dr. BJ Brooks, 2015)",
+   "url": "https://octatone.com/wp-content/uploads/2015/01/Instrument-Ranges-2014.pdf",
+   "kind": "secondary",
+   "origin_group": "octatone",
+   "accessed": "2026-12-23",
+   "cache_stem": "cl_octatone_ranges",
+   "text_sha256": "24f6bf13abbe98100ba53b7e20808f50fceb60ebdf3da20427ae29a6d27ceea9",
+   "note": "한 쪽짜리 음역표. 음이름 글자만 글로 있고 옥타브는 오선의 음표 자리로 나타낸다. 음표 자리를 화면 좌표로 계산했고(E3, C7), 검토 세션이 그림을 따로 읽어 같은 값을 얻었다. 무엇을 보고 엮었는지는 밝히지 않는다"
   }
  ],
  "claims": [
@@ -742,7 +758,7 @@
     }
    ],
    "hold_reason": "insufficient_sources",
-   "needed": "B♭ 클라리넷의 보통 음역 윗끝을 직접 말하는 비백과 자료 하나 더. Integrated Music Theory가 가리키는 음역표(octatone.com)는 네트워크에서 막혀 읽지 못했다",
+   "needed": "B♭ 클라리넷의 보통 음역 윗끝을 직접 말하는 비백과 자료 하나 더. octatone.com의 표는 윗끝을 적는 음 C7로 적지만 보통 쓰는 끝이라고는 하지 않는다",
    "notes": "절대 한계가 아니다. 더 높은 음을 연주해 녹음한 자료가 있다(CLR-I-006)"
   },
   {
@@ -752,23 +768,12 @@
    "tier": "T1",
    "claim_type": "fact",
    "statement": "B♭ 클라리넷으로 나는 음 B♭6(94, 적는 음 C7)까지 낼 수 있다.",
-   "scope": "B♭ 소프라노 클라리넷",
+   "scope": "B♭ 소프라노 클라리넷. 이 위로 못 낸다는 뜻이 아니다. UNSW는 한 연주자가 적는 음 C♯7을 낸 소리도 싣는다. 보통 쓰는 음역의 윗끝을 적는 음 G6으로 보는 자료가 있고(TOR, CLR-I-005 보류), 나는 음 B5(83)부터는 다루기 어렵다고 한다(CLR-I-019)",
    "basis": "direct",
    "premises": [
     "CLR-I-002"
    ],
    "evidence": [
-    {
-     "source_id": "SRC-UNSW-C7",
-     "locator": "C7 쪽",
-     "read": "full",
-     "supports": "yes",
-     "excerpt": "Impedance spectrum of a Bb \nclarinet measured using fingering for C7.",
-     "excerpt_type": "sentence",
-     "found_by": "research",
-     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음",
-     "note": "종류 B♭: 문장이 밝힘. 같은 쪽에 연주해 녹음한 소리와 스펙트럼이 있다"
-    },
     {
      "source_id": "SRC-UNSW-CS7",
      "locator": "C#7 쪽",
@@ -779,6 +784,17 @@
      "found_by": "research",
      "pitch_convention": "scientific(C4 = 가운데 도). 적는 음",
      "note": "종류 B♭: 적는 음 C♯7(나는 음 B6) 이야기다. 한 연주자가 더 높은 음을 냈다는 근거"
+    },
+    {
+     "source_id": "SRC-OCTATONE",
+     "locator": "All Clarinets Except Bass 줄",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All Clarinets\n   Except Bass",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "오선 위의 음표. 적는 음 E3~C7. 같은 줄에 B♭은 장2도 아래(M2↓)라고 적음",
+     "note": "종류 클라리넷 전체: 베이스만 뺀다. B♭을 이름으로 든다"
     },
     {
      "source_id": "SRC-WIKI-SOPRANO",
@@ -816,29 +832,31 @@
      "source_id": "SRC-UNSW-C7",
      "locator": "Sound Clip",
      "read": "full",
-     "supports": "partial",
+     "supports": "yes",
      "excerpt": "You can hear C7 \n played",
      "excerpt_type": "sentence",
      "found_by": "review",
-     "note": "종류 B♭: 운지의 임피던스가 아니라 연주한 소리라는 근거. 같은 단체라 수는 늘지 않는다",
+     "note": "종류 B♭: 쪽 제목 아래에 Bb clarinet이라고 적혀 있다. 연주한 소리를 싣고 있다",
      "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
     }
    ],
    "conflicts": [],
-   "verdict": "held",
-   "approved_value": null,
+   "verdict": "approved",
+   "approved_value": {
+    "midi": 94
+   },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
+    "wording_rev": 2,
     "blind": {
      "question": "K03",
      "match": "same",
      "ref": "docs/ike/clarinet/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "ref": "docs/ike/clarinet/review.json#reread_top"
    },
    "history": [
     {
@@ -870,11 +888,40 @@
      "by": "claude-research(P1.5 조정)",
      "criteria_version": "v3",
      "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "절대 한계가 아니라는 것과 다른 자료의 윗끝을 적용 범위에 적음 (적용 범위를 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence",
+     "previous_statement": "B♭ 클라리넷으로 나는 음 B♭6(94, 적는 음 C7)까지 낼 수 있다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "status_change",
+     "from": "held",
+     "to": "approved",
+     "reason": "네트워크 허용을 받아 읽은 octatone.com 음역표가 둘째 비백과 단체의 직접 근거다. 이 자료는 자료 목록을 확정한 뒤에 더했고 블라인드 세션은 보지 못했다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장). 세션이 표의 음표를 직접 읽음",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
-   "hold_reason": "insufficient_sources",
-   "needed": "B♭ 클라리넷으로 적는 음 C7이 난다고 직접 말하는 비백과 자료 하나 더. 지금은 UNSW 하나뿐이다",
-   "notes": "UNSW는 적는 음 C♯7(나는 음 B6, 95)까지 한 연주자가 낸 소리를 싣는다. 어디가 끝인지는 말하지 않는다"
+   "notes": "어디가 끝인지 말한 자료는 없다"
   },
   {
    "id": "CLR-I-007",
