@@ -75,6 +75,7 @@ STEP 2 시험 결과 사본(Linux 컨테이너). 원본은 `artifacts/step2/resu
 | S2-10i.json | S2-10i | PASS | 2026-12-02T12:21:50+0000 |
 | S2-10j.json | S2-10j | PASS | 2026-12-02T12:21:50+0000 |
 | S2-10k.json | S2-10k | 측정 | 2026-12-02T12:22:46+0000 |
+| S2-10l.json | S2-10l | PASS | 2026-12-23T05:35:19+0000 |
 | S2-11a.json | S2-11a | PASS | 2026-12-02T12:22:47+0000 |
 | S2-11b.json | S2-11b | PASS | 2026-12-02T12:22:47+0000 |
 | S2-11c.json | S2-11c | PASS | 2026-12-02T12:23:49+0000 |
@@ -114,5 +115,6 @@ STEP 2 시험 결과 사본(Linux 컨테이너). 원본은 `artifacts/step2/resu
 | S2-08b_first_run_FAIL_probe_bookkeeping.json | S2-08b | FAIL | 2026-12-01T13:29:22+0000 |
 | S2-09a_first_run_FAIL.json | S2-09a | FAIL | 2026-12-01T22:48:09+0000 |
 | S2-09g_first_run_FAIL_rss_growth.json | S2-09g | FAIL | 2026-12-01T23:02:17+0000 |
+| S2-10l_first_run_FAIL_sfizz_queue.json | S2-10l | FAIL | 2026-12-23T05:21:17+0000 |
 | S2-11h_first_run_FAIL_render_gil.json | S2-11h | FAIL | 2026-12-01T23:28:58+0000 |
 | S2-11h_intermediate_runs.json | S2-11h 중간 실행 기록 | 기록 | 2026-12-01 |
