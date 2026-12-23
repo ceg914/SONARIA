@@ -1,0 +1,283 @@
+{
+ "schema": "ike.blind_questions.v3",
+ "instrument": "violin",
+ "profile_id": "profile.violin.modern_acoustic",
+ "date": "2026-12-23",
+ "criteria_version": "v4",
+ "subject": "현대 표준 어쿠스틱 바이올린(4/4, 네 줄, 표준 조율, 현대 활). 바로크·전기·다섯 줄·축소 크기·변칙 조율(스코르다투라)은 답에 그 종류를 적고 섞지 않는다. 비올라·첼로 이야기는 바이올린의 답이 아니다.",
+ "rules": [
+  "읽은 문서의 문장으로만 답한다. 기억은 근거가 아니다",
+  "답을 찾지 못하면 not_found로 둔다",
+  "근거마다 about을 적는다: violin(바이올린을 이름으로 말함), family(현악기·활현악기 전체), other(다른 악기). 문서가 바이올린 문서라도 그 문장이 현악기 전체를 말하면 family",
+  "음높이는 옥타브 표기를 확인하고 scientific(C4=가운데 도=MIDI 60)으로 환산한다. 확인하지 못하면 환산하지 않고 원문대로 적는다",
+  "질문의 전제를 믿지 않는다. 자료가 반대로 말하면 그대로 적는다",
+  "질문마다 서로 다른 단체의 자료로 답한다. 서로 다르게 말하면 둘 다 적는다",
+  "'보통 그렇게 한다'와 '그 이상은 할 수 없다'를 구별해 nature에 convention, limit, fact 가운데 하나로 적는다"
+ ],
+ "snippets": {
+  "before": 160,
+  "after": 320,
+  "per_question": 14,
+  "note": "낱말은 영어 정규식이고 대소문자를 가리지 않는다. 본문을 읽기 전에 정했다"
+ },
+ "questions": [
+  {
+   "id": "V01",
+   "tier": "T1",
+   "ask": "개방현은 몇 개이고 각각 어떤 음인가?",
+   "words": [
+    "\\btun(ed|ing)\\b",
+    "open strings?",
+    "\\bG3\\b|\\bE5\\b|\\bg3\\b",
+    "perfect fifths?"
+   ]
+  },
+  {
+   "id": "V02",
+   "tier": "T1",
+   "ask": "가장 낮은 음은 무엇인가?",
+   "words": [
+    "lowest (note|pitch|string)",
+    "\\brange\\b",
+    "\\bG3\\b|\\bG ?below middle"
+   ]
+  },
+  {
+   "id": "V03",
+   "tier": "T1",
+   "ask": "가장 높은 음은 무엇인가? 보통 쓰는 범위, 관현악에서 권하는 범위, 독주자의 범위, 물리적으로 가능한 범위를 자료가 나누면 나누어 적는다",
+   "words": [
+    "highest (note|pitch)",
+    "\\brange\\b",
+    "\\b[A-G]7\\b|\\b[A-E]8\\b",
+    "upper (limit|register|range)"
+   ]
+  },
+  {
+   "id": "V04",
+   "tier": "T1",
+   "ask": "악보에 적힌 음과 나는 음은 어떤 관계인가? 어떤 음자리표를 쓰는가?",
+   "words": [
+    "transpos",
+    "treble clef",
+    "sounds? as written|concert pitch|at pitch"
+   ]
+  },
+  {
+   "id": "V05",
+   "tier": "T1",
+   "ask": "활로 그을 때 동시에 몇 음을 낼 수 있는가? 둘, 셋, 넷을 자료가 어떻게 구별하고 어떤 단서를 다는가?",
+   "words": [
+    "(double|triple|quadruple|multiple)[ -]stop",
+    "(three|four|two) (strings|notes) (at once|simultaneous|at the same time)",
+    "\\bchords?\\b"
+   ]
+  },
+  {
+   "id": "V06",
+   "tier": "T2",
+   "ask": "겹음을 만들 때 음을 현에 어떻게 나누는가? 어떤 음정이 쉽고 어려우며, 할 수 없다고 하는 조합은 무엇인가? 개방현이 끼면 무엇이 달라지는가?",
+   "words": [
+    "double[ -]stop",
+    "adjacent strings?|same string",
+    "(sixths|thirds|octaves|tenths|fifths|unison)s?\\b",
+    "impossible|not possible"
+   ]
+  },
+  {
+   "id": "V07",
+   "tier": "T2",
+   "ask": "한 포지션에서 손가락은 어떤 음정을 덮는가? 손가락 간격과 늘리기(익스텐션)에 관해 무엇이라 하는가?",
+   "words": [
+    "\\bhand (span|position|frame|spans)",
+    "\\bstretch|extension|extended",
+    "(first|1st|fourth|4th|index|little) finger",
+    "\\btetrachord|whole[- ]step|half[- ]step"
+   ]
+  },
+  {
+   "id": "V08",
+   "tier": "T2",
+   "ask": "포지션은 몇 개이고 무엇을 뜻하는가? 포지션을 바꾸는 것은 무엇이 어렵다고 하는가?",
+   "words": [
+    "(first|second|third|fifth|seventh|higher|high) positions?",
+    "\\bshift(ing|s|ed)?\\b",
+    "\\bleaps?\\b"
+   ]
+  },
+  {
+   "id": "V09",
+   "tier": "T2",
+   "ask": "현마다 음색과 성격이 어떠하다고 하는가? 특정 현으로 연주하라는 지시(sul G 등)는 어떻게 쓰는가?",
+   "words": [
+    "(G|D|A|E)[- ]string",
+    "\\bsul [GDAE]\\b",
+    "\\b(bright|dark|brilliant|warm|rich|piercing|mellow)\\b"
+   ]
+  },
+  {
+   "id": "V10",
+   "tier": "T2",
+   "ask": "한 현에서 다른 현으로 옮기는 것, 떨어진 현을 건너뛰는 것에 관해 무엇이라 하는가?",
+   "words": [
+    "string cross|cross(ing)? strings|change of string|string change",
+    "skip(ping)? (a |over )?string|non-?adjacent",
+    "bariolage"
+   ]
+  },
+  {
+   "id": "V11",
+   "tier": "T2",
+   "ask": "개방현의 소리는 짚은 음과 어떻게 다르고 언제 쓰거나 피한다고 하는가? 개방현에서 비브라토를 할 수 있는가?",
+   "words": [
+    "open strings?",
+    "vibrat\\w+ .{0,60}open|open .{0,60}vibrat"
+   ]
+  },
+  {
+   "id": "V12",
+   "tier": "T2",
+   "ask": "비브라토는 어떻게 만들고 어떤 빠르기와 폭을 말하는가? 쓰지 않을 때도 있는가?",
+   "words": [
+    "vibrato",
+    "non[- ]?vib|senza vib",
+    "\\bHz\\b.{0,80}vibrato|vibrato.{0,80}\\bHz\\b"
+   ]
+  },
+  {
+   "id": "V13",
+   "tier": "T2",
+   "ask": "셈여림과 음량의 범위를 무엇이 정하는가(활 속도, 압력, 위치, 활의 부분)?",
+   "words": [
+    "\\b(loud|soft|dynamic|volume|crescendo)\\w*",
+    "bow (speed|pressure|force|velocity|position)",
+    "\\bforte|piano\\b.{0,40}bow"
+   ]
+  },
+  {
+   "id": "V14",
+   "tier": "T2",
+   "ask": "레가토(이음줄)는 활을 어떻게 쓰는가? 한 활에 담을 수 있는 음이나 시간의 제약은 무엇이라 하는가?",
+   "words": [
+    "\\bslur",
+    "legato",
+    "(one|single|same) bow(ing)?\\b|bow stroke",
+    "length of (the )?bow|run out of bow"
+   ]
+  },
+  {
+   "id": "V15",
+   "tier": "T2",
+   "ask": "데타셰, 마르텔레, 스타카토, 스피카토는 각각 어떻게 연주하는가? 활이 현을 떠나는가? 활의 어느 부분을 쓰고, 빠르기나 셈여림에 관해 무엇이라 하는가?",
+   "words": [
+    "d[ée]tach[ée]",
+    "martel",
+    "staccato",
+    "spiccato|sautill|saltando|ricochet|off[- ]the[- ]string"
+   ]
+  },
+  {
+   "id": "V16",
+   "tier": "T2",
+   "ask": "올림활과 내림활은 무엇이 다르고 언제 어느 쪽을 쓰는가? 활의 길이가 주는 제약은 무엇인가?",
+   "words": [
+    "\\b(up|down)[- ]?bow",
+    "\\bfrog\\b|\\bheel\\b|\\btip\\b",
+    "bow (length|direction|change)"
+   ]
+  },
+  {
+   "id": "V17",
+   "tier": "T2",
+   "ask": "피치카토는 어떻게 연주하는가? 빠르기의 제약, 활로 돌아오는 시간, 왼손 피치카토, 바르톡 피치카토에 관해 무엇이라 하는가?",
+   "words": [
+    "pizz",
+    "\\barco\\b",
+    "left[- ]hand(ed)? pizz",
+    "snap|Bart[oó]k"
+   ]
+  },
+  {
+   "id": "V18",
+   "tier": "T2",
+   "ask": "트레몰로에는 어떤 종류가 있고 어떻게 연주하는가?",
+   "words": [
+    "tremol",
+    "finger(ed)? trem|bowed trem"
+   ]
+  },
+  {
+   "id": "V19",
+   "tier": "T2",
+   "ask": "하모닉스에는 어떤 종류가 있고 어떤 조건에서 나는가? 자연 하모닉스의 마디 위치와 나는 음, 인공 하모닉스의 손가락 간격과 나는 음, 할 수 없거나 믿을 수 없다고 하는 것은?",
+   "words": [
+    "harmonic",
+    "\\bnode|touch(ing|ed)? (the string )?lightly|lightly touch",
+    "artificial",
+    "two octaves"
+   ]
+  },
+  {
+   "id": "V20",
+   "tier": "T2",
+   "ask": "글리산도와 포르타멘토는 어떻게 하고 무엇이 다르며 어떤 제약이 있는가?",
+   "words": [
+    "gliss",
+    "portament",
+    "\\bslid(e|ing)"
+   ]
+  },
+  {
+   "id": "V21",
+   "tier": "T2",
+   "ask": "셋이나 네 음의 화음은 실제로 어떻게 울리는가(펼치기, 나누기, 셈여림, 활 방향)?",
+   "words": [
+    "(triple|quadruple)[ -]stop",
+    "\\bchords?\\b",
+    "\\b(roll|arpeggiat|broken|brok)\\w*"
+   ]
+  },
+  {
+   "id": "V22",
+   "tier": "T2",
+   "ask": "무엇이 어렵거나 쉽다고 하는가? 표현이 뛰어나다거나 민첩하다는 말은 어떻게 나오는가?",
+   "words": [
+    "\\b(difficult|easy|easier|awkward|challeng|virtuos|agil|idiomatic)\\w*",
+    "\\bexpressive"
+   ]
+  },
+  {
+   "id": "V23",
+   "tier": "T2",
+   "ask": "관현악이나 현악 합주에서 어떤 역할을 하고 어떻게 나누는가(제1·제2, 인원, divisi)? 독주와 합주는 무엇이 다르다고 하는가?",
+   "words": [
+    "divisi|div\\.",
+    "(first|second|1st|2nd|I|II) violins?",
+    "\\bsection\\b",
+    "\\bsolo"
+   ]
+  },
+  {
+   "id": "V24",
+   "tier": "T3",
+   "ask": "악기는 어떤 부분으로 이루어지고 무엇으로 만드는가? 활의 구조와 길이는? 어떻게 소리가 나는가?",
+   "words": [
+    "\\b(bridge|soundpost|sound post|fingerboard|chinrest|f-hole|tailpiece|body|scroll)\\b",
+    "\\b(spruce|maple|ebony|horsehair|pernambuco)\\b",
+    "\\b(cm|mm|inches)\\b",
+    "famil(y|ies)"
+   ]
+  },
+  {
+   "id": "V25",
+   "tier": "T2",
+   "ask": "활 위치나 도구로 소리를 바꾸는 방법(술 폰티첼로, 술 타스토, 콜 레뇨, 약음기)에 관해 무엇이라 하는가?",
+   "words": [
+    "ponticello",
+    "tasto",
+    "col legno",
+    "\\bmute|sordin"
+   ]
+  }
+ ]
+}

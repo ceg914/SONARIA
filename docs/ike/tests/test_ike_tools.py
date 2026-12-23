@@ -246,7 +246,7 @@ def test_release_tampering(texts):
 
 def test_every_protocol_code_is_tested():
     table = set(re.findall(r"^\| ([A-Z]\d\d) \|", (IKE / "IKE_VALIDATION_PROTOCOL.md").read_text(encoding="utf-8"), re.M))
-    tested = {c for c, *_ in MUT} | {"Q02", "J04", "J05", "R01", "R02", "R04"}
+    tested = {c for c, *_ in MUT} | {"Q02", "J04", "J05", "R01", "R02", "R04"} | {"J10", "J11", "J12", "R05"}  # 4판의 넷은 test_ike_protocol_v4.py
     used = set(re.findall(r'"([SIQFJXRVM]\d\d)"', (IKE / "tools" / "ike_validate.py").read_text(encoding="utf-8")))
     assert table == tested == used
 

@@ -1,0 +1,564 @@
+{
+ "schema": "ike.source_pool.v1",
+ "date": "2026-12-23",
+ "note": "블라인드 세션과 본 조사가 함께 쓰는 자료. 이 목록을 만들 때 본문은 읽지 않았다(주소, 제목, 크기, 낱말이 나온 횟수만 봄). 네트워크에 허용된 사이트에서만 골랐다. 열리지 않아 못 본 것: IMSLP, archive.org, gutenberg.org, PMC",
+ "groups_nonencyclopedic": [
+  "mymusictheory",
+  "philharmonia",
+  "stevens",
+  "tor",
+  "unsw",
+  "yamaha"
+ ],
+ "given": [
+  {
+   "stem": "vn_tor_violin",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/violin",
+   "title": "Bowed Strings | violin — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "896a3626864328197cde5b8ed0827c17e8196d1b0c838b6cd876506ccb589c8d",
+   "chars": 18103
+  },
+  {
+   "stem": "vn_tor_viola",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/viola",
+   "title": "Bowed Strings | viola — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "74acd07b119d00d3e202e0a14997a38a450849bdffa58b0fbf3fc18c4952ed9a",
+   "chars": 18412
+  },
+  {
+   "stem": "vn_tor_string-basics",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/string-basics",
+   "title": "Bowed Strings | string-basics — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "d839bb8250a904eeefc772bdddf57cff55083a260af9503302646183455e3cf1",
+   "chars": 22748
+  },
+  {
+   "stem": "vn_tor_left-hand-techniques",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/left-hand-techniques",
+   "title": "Bowed Strings | left-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "2fced9b57b4ac179a1681aa81f99c70267f988522f17c24215175ce61d145d04",
+   "chars": 23828
+  },
+  {
+   "stem": "vn_tor_right-hand-techniques",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/right-hand-techniques",
+   "title": "Bowed Strings | right-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "a6040ae8c40da89f4c3f90e9d89125c77edff386611b09b7a1d71041178c4c6d",
+   "chars": 29102
+  },
+  {
+   "stem": "vn_tor_alternative-timbres",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/alternative-timbres",
+   "title": "Bowed Strings | alternative-timbres — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "d7ddd6910a2c424938b4304615100a8e2f868254fb295e23a2b93d79da8ff308",
+   "chars": 36575
+  },
+  {
+   "stem": "vn_st_01a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_01a.html",
+   "title": "HMU 397 Orchestration notes 01a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "61c59b17d71252ca78b603e92a257cd39cd832f663dc6932b8353116e0ef4e7a",
+   "chars": 4354
+  },
+  {
+   "stem": "vn_st_02a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02a.html",
+   "title": "HMU 397 Orchestration notes 02a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "ad7a844e5aea53d0f2e063c6ced862ba9edb4606999437f4b10a95e45811a229",
+   "chars": 3591
+  },
+  {
+   "stem": "vn_st_02b",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02b.html",
+   "title": "HMU 397 Orchestration notes 02b (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "102e4c0a9e18d4f057642de448b1c78a9c5eccb257d070929deca4864f755e16",
+   "chars": 11717
+  },
+  {
+   "stem": "vn_st_03a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03a.html",
+   "title": "HMU 397 Orchestration notes 03a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "65db12a6149b3c0f482ae2bbda6a5b3d494e8ca3b9d53d29b9caa225de1173aa",
+   "chars": 4207
+  },
+  {
+   "stem": "vn_st_03b",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03b.html",
+   "title": "HMU 397 Orchestration notes 03b (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "a0cfb5a79be350ea84fb06e3a9220b7b605687129e77b52d29472f442ebdc3b4",
+   "chars": 10436
+  },
+  {
+   "stem": "vn_st_04a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_04a.html",
+   "title": "HMU 397 Orchestration notes 04a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "4007a50b34dd440f3081b1fc37132f742ddb6257e5507312ff3d28ced44f0814",
+   "chars": 6750
+  },
+  {
+   "stem": "vn_st_05a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_05a.html",
+   "title": "HMU 397 Orchestration notes 05a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "954eafce0d6c7e1f459b2453cbef2456de01d97f98acdf19dd4121ab8d3ef01c",
+   "chars": 5496
+  },
+  {
+   "stem": "vn_st_15",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_15.html",
+   "title": "HMU 397 Orchestration notes 15 (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "9744e72c501dac0451792387129280aa521d5b944f7a93de7b966ff94cfc77c1",
+   "chars": 4385
+  },
+  {
+   "stem": "vn_phil",
+   "url": "https://philharmonia.co.uk/resources/instruments/violin/",
+   "title": "Violin — Philharmonia Orchestra",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "b61453a84311590a30238ec4451807b9191d5a7af35f4da5400e173465f3b6b7",
+   "chars": 6045
+  },
+  {
+   "stem": "vn_hug_index",
+   "url": "https://andrewhugill.com/manuals/violin/index.html",
+   "title": "Violin — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "bc6b4fbcbba850db25ce021c425bf1517c3f69e13d3998b7ef2e718790045d61",
+   "chars": 1748
+  },
+  {
+   "stem": "vn_hug_violins",
+   "url": "https://andrewhugill.com/OrchestraManual/violins.html",
+   "title": "Violins — The Orchestra: A User's Manual",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "f6b736a51d0aa3c323d9678beda634beae79db1e3584e1f95433f9d1bcdf74a2",
+   "chars": 1061
+  },
+  {
+   "stem": "vn_hug_secstr",
+   "url": "https://andrewhugill.com/OrchestraManual/section_strings.html",
+   "title": "String Section — The Orchestra: A User's Manual",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "bc4878c95342593e57a26c8191e9d8ccb3f198f992b9c3e6890e2a574a09337c",
+   "chars": 4607
+  },
+  {
+   "stem": "vn_yam_mechanism",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/",
+   "title": "Parts — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "273f6e38779bc4d2b84bce4c4ea5aab44653e79e973beca4b0d50eafc1facb0b",
+   "chars": 1949
+  },
+  {
+   "stem": "vn_yam_mechanism002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism002.html",
+   "title": "Strings — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "f84f1d49ef80d0dfa610f6c5a5d3c43c6a7e138cda62399b5464b19c585c68c2",
+   "chars": 2811
+  },
+  {
+   "stem": "vn_yam_mechanism003",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism003.html",
+   "title": "Bow — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "0a9e9c1cb778c3febf6f37f3ff7dc7e9b811e864cd57b5b11e88bceb7f69acbe",
+   "chars": 2664
+  },
+  {
+   "stem": "vn_yam_mechanism004",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism004.html",
+   "title": "How sound is produced — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "2119e3c8f176592f66c0e01451870dda94c611a8ef7d650f7552da4af7fecf78",
+   "chars": 3215
+  },
+  {
+   "stem": "vn_yam_play",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/play/",
+   "title": "Basic position — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "2af5880f1613c62c8583de368033cd2ff2926bbab25eb17c008e0b5da060e5f9",
+   "chars": 2763
+  },
+  {
+   "stem": "vn_yam_play002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/play/play002.html",
+   "title": "Bowing — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "241b7f6fabd9df8283c46756b0f47f771eedea5e019a0fde8313a17d00cc2de3",
+   "chars": 2665
+  },
+  {
+   "stem": "vn_yam_play003",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/play/play003.html",
+   "title": "Fingering — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "a7e67c7d8f90ab81f20f153a2ddc7a26ac18a35a287af9e6b8855c2aff470a28",
+   "chars": 2637
+  },
+  {
+   "stem": "vn_yam_structure",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/structure/",
+   "title": "Birth — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "a402ec3f97bf866efb62018d946f356eb85fdf62c55ef2069e5eddbafc42bb7f",
+   "chars": 4199
+  },
+  {
+   "stem": "vn_yam_structure002",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/structure/structure002.html",
+   "title": "Development — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "ca889074ba67de64651b16a829025c7387ac126ab42969845ce3b848f6c95a88",
+   "chars": 4789
+  },
+  {
+   "stem": "vn_yam_structure003",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/structure/structure003.html",
+   "title": "Modern violin — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "255fdb8947c24d8b9ff81d755d9de3137edd9a1b77d217c2f50eeb46911f9247",
+   "chars": 3391
+  },
+  {
+   "stem": "vn_yam_structure004",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/structure/structure004.html",
+   "title": "Viola — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "f74c5066065a824679022e2b8ca8c2c57c8e2d9cca6c7895926b58827f4a96a0",
+   "chars": 4958
+  },
+  {
+   "stem": "vn_yam_trivia004",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/trivia/trivia004.html",
+   "title": "Steel or gut strings — Yamaha Musical Instrument Guide: Violin",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "text_sha256": "b368c197eea72693cf9e425012f68b0c30c0bbe59cc5cd27c5703bdc51e05a9b",
+   "chars": 3052
+  },
+  {
+   "stem": "vn_unsw",
+   "url": "https://phys.unsw.edu.au/jw/violintro.html",
+   "title": "Violin acoustics: an introduction — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "0f28c1b66bf15582676543f2ce8e0ba058a7870cbbddd93c6a3ac8e73a8d7e7c",
+   "chars": 15574
+  },
+  {
+   "stem": "vn_unsw3",
+   "url": "https://phys.unsw.edu.au/jw/strings.html",
+   "title": "Strings, standing waves and harmonics — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "0014de2a8d5e7a6ae06d64470c4aecbdb92694289121af91ee2df6e036d3a3be",
+   "chars": 23455
+  },
+  {
+   "stem": "vn_unsw_artic",
+   "url": "https://phys.unsw.edu.au/jw/violinarticulation.html",
+   "title": "Articulation and vibrato on the violin — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "ee445fc8cb2749d8d88a648f1b22b457e4f3a3251229ca074a98b9a45af896e2",
+   "chars": 11918
+  },
+  {
+   "stem": "vn_unsw_bows",
+   "url": "https://phys.unsw.edu.au/jw/Bows.html",
+   "title": "The bowed string — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "8009dcd029cfd81885c11258aaea8cb3acebab4e7f1af09931eff06707d30bcc",
+   "chars": 12270
+  },
+  {
+   "stem": "vn_unsw_harm",
+   "url": "https://phys.unsw.edu.au/jw/harmonics.html",
+   "title": "How harmonic are harmonics? — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "3e713b0f8d5a824df61fe3998b4db0f22490c2bedfb3cb945f4310514233b8d9",
+   "chars": 11436
+  },
+  {
+   "stem": "vn_mymt_strings",
+   "url": "https://mymusictheory.com/orchestration/the-strings/",
+   "title": "The Strings — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "97088ff6d668a5996f6a9cfb84709b73535026bce7cd08fbe61c358a5d3f4dfb",
+   "chars": 3064
+  },
+  {
+   "stem": "vn_mymt_ranges",
+   "url": "https://mymusictheory.com/composition/instrument-ranges-2/",
+   "title": "Instrument Ranges — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "8fbb5e1eac9c36355874dc00d575e5dbefdab8a688beecc015770419662291f5",
+   "chars": 1908
+  },
+  {
+   "stem": "vn_mymt_std",
+   "url": "https://mymusictheory.com/orchestration/standard-orchestral-instruments/",
+   "title": "Standard Orchestral Instruments — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "ef28d30a3391a20757ea05228194f6ba954c67db1b8b9d0887a3feb0b29480cb",
+   "chars": 9507
+  },
+  {
+   "stem": "vn_mymt_g7",
+   "url": "https://mymusictheory.com/orchestration/instruments-abrsm-grade-7/",
+   "title": "Instruments (ABRSM Grade 7) — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "ac982562ae4e953b9a00cc1dd4c6a694d7e0823ca46a99509561e5a1b8a8a818",
+   "chars": 8407
+  },
+  {
+   "stem": "vn_wiki_Violin",
+   "url": "https://en.wikipedia.org/wiki/Violin",
+   "title": "Violin — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "e3da4370d4e7bbfabf960bc95f7ffedceab564eb0f5f35c7556e99ce55e800e7",
+   "chars": 67628
+  },
+  {
+   "stem": "vn_wiki_Playing_the_violin",
+   "url": "https://en.wikipedia.org/wiki/Playing_the_violin",
+   "title": "Playing the violin — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "47d1deda6f0ffb392f51e9d3e9b0957a79589c7f83e7c8157f37d11e393373df",
+   "chars": 33035
+  },
+  {
+   "stem": "vn_wiki_Double_stop",
+   "url": "https://en.wikipedia.org/wiki/Double_stop",
+   "title": "Double stop — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "60bd7625498ab8dee2e8eadcafb3ff47e49b7afeb7d32b1646ca7452884bdf90",
+   "chars": 5014
+  },
+  {
+   "stem": "vn_wiki_String_harmonic",
+   "url": "https://en.wikipedia.org/wiki/String_harmonic",
+   "title": "String harmonic — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "942d778bfccc5e657968f6930e2ff916275fc48fea1efb31708d7802b6d32b43",
+   "chars": 10721
+  },
+  {
+   "stem": "vn_wiki_Bow__music_",
+   "url": "https://en.wikipedia.org/wiki/Bow_(music)",
+   "title": "Bow (music) — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "4c946b04bea13572bf63ea5c0f18ad91a28db9f591e201e612627d8bcb966bc4",
+   "chars": 18983
+  },
+  {
+   "stem": "vn_wiki_Bow_stroke",
+   "url": "https://en.wikipedia.org/wiki/Bow_stroke",
+   "title": "Bow stroke — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "4fb93b1e2d569b1cd577187888344f49d2634c7b7c816859579c1b4cbf14a5a5",
+   "chars": 2663
+  },
+  {
+   "stem": "vn_wiki_Vibrato",
+   "url": "https://en.wikipedia.org/wiki/Vibrato",
+   "title": "Vibrato — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "b4a16244d92b4a6ac46ee77b17e70be9f3b842c4ecfe3987c56cc40de680d2c3",
+   "chars": 30026
+  },
+  {
+   "stem": "vn_wiki_Pizzicato",
+   "url": "https://en.wikipedia.org/wiki/Pizzicato",
+   "title": "Pizzicato — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "b21c63ebc793248c9cfd8c877d9e4fb8ff37d9bdd5ee2610a5f89ad8e9c304c6",
+   "chars": 9761
+  },
+  {
+   "stem": "vn_wiki_Tremolo",
+   "url": "https://en.wikipedia.org/wiki/Tremolo",
+   "title": "Tremolo — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "ca834b68ea45762cf8dc3887a4a9b10f9b115cb05317c94c8f23a9d91390d134",
+   "chars": 9110
+  },
+  {
+   "stem": "vn_wiki_Spiccato",
+   "url": "https://en.wikipedia.org/wiki/Spiccato",
+   "title": "Spiccato — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "9d08a16e25943f588749ed35e13be936426d0fdd72a6c11b00183c9ef8b1852f",
+   "chars": 2865
+  },
+  {
+   "stem": "vn_wiki_Martel_",
+   "url": "https://en.wikipedia.org/wiki/Martelé",
+   "title": "Martelé — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "a1eec87156599d5d5e329b1ca31ccd9483ce984e8996ffe91782cedeb53bf9ea",
+   "chars": 784
+  },
+  {
+   "stem": "vn_wiki_Staccato",
+   "url": "https://en.wikipedia.org/wiki/Staccato",
+   "title": "Staccato — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "62941ffa707c9fb7be7b2e95fc5da053d8c71828fa31ad653ae5e3d52a6e7c70",
+   "chars": 3000
+  },
+  {
+   "stem": "vn_wiki_Glissando",
+   "url": "https://en.wikipedia.org/wiki/Glissando",
+   "title": "Glissando — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "aa921c829b76aa734abc438191efb01109055002914a9df28702fbafb5a1707e",
+   "chars": 6289
+  },
+  {
+   "stem": "vn_wiki_Portamento",
+   "url": "https://en.wikipedia.org/wiki/Portamento",
+   "title": "Portamento — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "ddbb08ef050362a706fd05c71a6c5d6b9d0538e0ffdab6af0a37c42d442de931",
+   "chars": 5854
+  },
+  {
+   "stem": "vn_wiki_Portato",
+   "url": "https://en.wikipedia.org/wiki/Portato",
+   "title": "Portato — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "2cc724ea97b6c6aebec764527e0e6bccff1926bc7780f8f1f77af24d747003b5",
+   "chars": 1609
+  },
+  {
+   "stem": "vn_wiki_Legato",
+   "url": "https://en.wikipedia.org/wiki/Legato",
+   "title": "Legato — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "fbda019591d2b4aaa32197995edef78bb5da3f6c051f99aa560138daf15501a4",
+   "chars": 5526
+  },
+  {
+   "stem": "vn_wiki_Position__string_technique_",
+   "url": "https://en.wikipedia.org/wiki/Position_(string_technique)",
+   "title": "Position (string technique) — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "ca3c91294320f344c165602296ef4cf1b853468313672a10723bd28713652473",
+   "chars": 3828
+  },
+  {
+   "stem": "vn_wiki_Violin_family",
+   "url": "https://en.wikipedia.org/wiki/Violin_family",
+   "title": "Violin family — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "6368cb26e82e7a69cbbe8821886e238b7b462eed3d212d8de1ae11ee29cfb4f8",
+   "chars": 6341
+  },
+  {
+   "stem": "vn_wiki_Bowed_string_instrument",
+   "url": "https://en.wikipedia.org/wiki/Bowed_string_instrument",
+   "title": "Bowed string instrument — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "0510bb3c73f855c2b085421b3b4d2fa3924597582d626701ff7fe7b896ad19b7",
+   "chars": 3967
+  },
+  {
+   "stem": "vn_wiki_Col_legno",
+   "url": "https://en.wikipedia.org/wiki/Col_legno",
+   "title": "Col legno — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "62809b956afea7ec973aa3aaddb11308d717a9383ae509058afcdaa7e48f4484",
+   "chars": 15958
+  },
+  {
+   "stem": "vn_wiki_Bariolage",
+   "url": "https://en.wikipedia.org/wiki/Bariolage",
+   "title": "Bariolage — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "95fd3a227a433ac6a433b9c70a16e7115b6dead907809eb2d065d9ca289d8a40",
+   "chars": 4540
+  },
+  {
+   "stem": "vn_wiki_String_section",
+   "url": "https://en.wikipedia.org/wiki/String_section",
+   "title": "String section — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "7a1a83d67f190fb4868a3967272de458a58cd950cb9f512b11cc4f3dc5383cdf",
+   "chars": 7829
+  }
+ ]
+}

@@ -43,7 +43,12 @@ ENGINE_TEST = {"sounding_keys": "PE-01", "pitch": "PE-02", "keyswitch": "PE-03",
                "repetition": "PE-08", "level_uniformity": "PE-09", "engine_difference": "PE-12", "polyphony": "PE-13", "envelope": "PE-06", "render_quality": "PE-10", "cleanup": "PE-11"}
 
 
-def tier_for(layer: str, field: str) -> str:
+TIERS_V4 = {**TIERS, "open_strings": "T1", "structure": "T3", "technique_basics": "T3"}  # 프로토콜 4판 3-1
+
+
+def tier_for(layer: str, field: str, criteria: str = "v3") -> str:
+    if criteria == "v4":
+        return "M" if layer in ("patch", "engine") else TIERS_V4.get(re.split(r"[\[.]", field)[0], "T2")
     return "M" if layer in ("patch", "engine") else TIERS.get(field.split("[")[0], "T2")
 
 
@@ -248,7 +253,16 @@ def groups(claim, sources):
     return out
 
 
-def meets_tier(claim, sources) -> tuple[bool, str]:
+def direct_nonenc(claim, sources) -> int:
+    """이 악기를 직접 말하는 비백과 단체의 수(4판). 악기군 자료는 빼고 센다."""
+    return sum(groups({"evidence": [e for e in claim["evidence"] if "family_scope" not in e]}, sources).values())
+
+
+def counter_ok(claim) -> bool:
+    return all(w in (claim.get("counter_search") or "") for w in ("찾은 말:", "범위:", "결과:"))
+
+
+def meets_tier(claim, sources, criteria: str = "v3") -> tuple[bool, str]:
     t = claim["tier"]
     if t == "M":
         ok = any(e["supports"] == "yes" and e["read"] == "full" and sources.get(e["source_id"], {}).get("kind") == "repo_measurement"
@@ -258,6 +272,16 @@ def meets_tier(claim, sources) -> tuple[bool, str]:
         return False, "풀리지 않은 상충"
     g = groups(claim, sources)
     n, non = len(g), sum(g.values())
+    if criteria == "v4":
+        d = direct_nonenc(claim, sources)
+        if t != "T1" and claim.get("nature") == "limit" and d < 2:
+            return False, f"한계인데 이 악기를 직접 말하는 비백과 {d}/2"
+        if t == "T1":
+            non = d
+        elif t == "T2" and n >= 2 and non >= 1 and not groups({"evidence": [e for e in claim["evidence"] if "family_scope" not in e]}, sources):
+            return claim["verdict"] != "approved", "악기군 자료뿐이라 조건부까지만"
+        elif t == "T3":
+            return d >= 1 and counter_ok(claim), f"이 악기를 직접 말하는 비백과 {d}/1, 반대 탐색 {'있음' if counter_ok(claim) else '없음'}"
     if t == "T1":
         b = claim["review"].get("blind", {})
         blind = b.get("match") in ("same", "different") and b.get("independence", "full") == "full"
@@ -292,7 +316,7 @@ def midi_values(claim):
     return [v] if isinstance(v, int) and not isinstance(v, bool) else []
 
 
-def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, schema=True, manual=None):
+def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, schema=True, manual=None, rules=None):
     """manual: manual_checks.json의 checks. M 코드는 배포 대상 주장에 확인하지 않은 항목이 있을 때만 나온다."""
     F = []
 
@@ -407,9 +431,22 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
             if note_midi(m[1], m[2], m[3]) != int(m[4]):
                 add("F06", i, f"본문의 {m[0]}")
 
-        if c["tier"] != tier_for(c["layer"], c["profile_field"]):
-            add("J09", i, f"등급 {c['tier']}, 표는 {tier_for(c['layer'], c['profile_field'])}")
-        ok, why = meets_tier(c, sources)
+        cv = data["criteria_version"]
+        if c["tier"] != tier_for(c["layer"], c["profile_field"], cv):
+            add("J09", i, f"등급 {c['tier']}, 표는 {tier_for(c['layer'], c['profile_field'], cv)}")
+        ok, why = meets_tier(c, sources, cv)
+        if cv == "v4" and lit:
+            if not c.get("nature"):
+                add("J10", i, "nature가 없음")
+            for k, e in enumerate(c["evidence"]):
+                if "family_scope" not in e:
+                    continue
+                if e["supports"] == "yes" and (c["tier"] == "T1" or c.get("nature") == "limit" or c["profile_field"].split("[")[0] in PITCH_FIELDS):
+                    add("J10", i, f"근거 {k}: 핵심·한계·음높이에 악기군 자료를 직접 진술로 셈")
+                if e["source_id"] in texts and norm(e["family_scope"]["includes"]) not in texts[e["source_id"]]:
+                    add("J10", i, f"근거 {k}: 이 악기가 든다는 인용문이 본문에 없음")
+            if c["tier"] == "T3" and rel and not counter_ok(c):
+                add("J11", i, "반대 탐색 기록에 찾은 말·범위·결과가 다 있지 않음")
         if rel and not ok:
             add("J01", i, f"{c['tier']} 기준 미달인데 {c['verdict']}: {why}")
         if c["verdict"] == "held" and ok and c.get("hold_reason") in ("insufficient_sources", "tertiary_only") and c["claim_type"] == "fact":
@@ -432,6 +469,14 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
         if rel and not ike_release.wording_reviewed(c):
             add("J07", i, f"현재 문장(rev {c['wording_rev']})이 검토되지 않음: {rv['state']} rev {rv['wording_rev']}")
 
+    if data["criteria_version"] == "v4":
+        for r in (rules or {}).get("rules", []):
+            if r["enforcement"] != "hard":
+                continue
+            for i in r["claims"]:
+                n = direct_nonenc(C[i], sources) if i in C else 0
+                if n < 2 or C[i]["verdict"] != "approved":
+                    add("J12", r["id"], f"강제 규칙의 근거 {i}: 이 악기를 직접 말하는 비백과 {n}/2, 판정 {C[i]['verdict'] if i in C else '없음'}")
     for x in manual_items(data):
         if x["code"] == "V01":
             add("V01", x["claim"], x["what"])
@@ -518,6 +563,8 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
             for cid in got:
                 c = C.get(cid)
                 add("R02" if c and c["verdict"] not in ("approved", "conditional") or c and any(f["code"] == "J07" and f["where"] == cid for f in F) else "R01", cid, "배포하면 안 되는 주장이 들어 있음")
+        if release.get("source_dependence") != want.get("source_dependence"):
+            add("R05", "source_dependence", "출처 편중 숫자가 다름")
         if release.get("capability_matrix") != want["capability_matrix"]:
             add("R01", "capability_matrix", "연결표가 다름")
         for f in sorted(set(want["application"]) | set(release.get("application", {}))):
@@ -591,6 +638,7 @@ def main():
     ap.add_argument("--baseline", type=Path)
     ap.add_argument("--release", type=Path)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--rules", type=Path, help="작곡 규칙(v4: 강제 규칙의 근거를 검사)")
     ap.add_argument("--list-review-targets", action="store_true")
     ap.add_argument("--list-manual", action="store_true", help="수동 확인 목록과 지금까지의 판단")
     ap.add_argument("--manual", type=Path, help="기본값은 주장 데이터 옆의 manual_checks.json")
@@ -607,7 +655,7 @@ def main():
         for x in manual_items(data):
             print(x["code"], x["claim"], f"rev {x['wording_rev']}", x["what"], "→", decision(x, manual) or "미확인")
         return 0
-    f = validate(data, text_dir=a.text_dir, baseline=load(a.baseline), release=load(a.release), manual=manual)
+    f = validate(data, text_dir=a.text_dir, baseline=load(a.baseline), release=load(a.release), manual=manual, rules=load(a.rules))
     n = {s: sum(x["severity"] == s for x in f) for s in ("error", "warning", "unverifiable")}
     if a.json:
         a.json.write_text(json.dumps({"file": a.claims.name, "sha256": hashlib.sha256(a.claims.read_bytes()).hexdigest(), "counts": n, "findings": f}, ensure_ascii=False, indent=1), encoding="utf-8")

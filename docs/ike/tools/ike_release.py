@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -29,10 +30,12 @@ def released(c: dict) -> bool:
 def application(d: dict) -> dict:
     """필드마다 쓸 수 있는지(프로토콜 14장). 값은 배포되는 문헌 주장에서만 온다."""
     out = {}
+    # 하위 필드(physical_limits.x)는 v4 데이터에서만 읽는다. 이전 악기의 배포 파일은 바뀌지 않는다
+    top = (lambda f: re.split(r"[\[.]", f)[0]) if d["criteria_version"] == "v4" else (lambda f: f.split("[")[0])
     for field, rule in RULES.items():
         # 연주법을 말하는 주장은 어느 필드에 있든 techniques에서 다룬다(예: 멀티포닉은 동시 발음 수가 아니다)
         cs = [c for c in d["claims"] if c["layer"] in ("physical", "performance") and c["claim_type"] == "fact"
-              and (field == "techniques" if "technique" in c else c["profile_field"].split("[")[0] == field)]
+              and (field == "techniques" if "technique" in c else top(c["profile_field"]) == field)]
         ok = [c for c in cs if released(c)]
         if field == "techniques":
             usable = {r["instrument_claim"]: r["technique"] for r in d["capability_matrix"] if r["usable"] is True}
@@ -54,6 +57,20 @@ def application(d: dict) -> dict:
     return out
 
 
+def dependence(d: dict) -> dict:
+    """단체마다 그 단체를 쓴 배포 주장과, 빼면 기준에 못 미치는 배포 주장(프로토콜 4판 3-3). 문헌 주장만 센다."""
+    import ike_validate as V
+    src = {s["source_id"]: s for s in d["sources"]}
+    cs = [c for c in d["claims"] if c["layer"] in V.LITERATURE and released(c)]
+    out = {}
+    for g in sorted({g for c in cs for g in V.groups(c, src)}):
+        use = [c["id"] for c in cs if g in V.groups(c, src)]
+        less = lambda c: {**c, "evidence": [e for e in c["evidence"] if (e.get("origin_group") or src[e["source_id"]]["origin_group"]) != g]}  # noqa: B023, E731
+        need = [c["id"] for c in cs if c["id"] in use and not V.meets_tier(less(c), src, d["criteria_version"])[0]]
+        out[g] = {"used_by": len(use), "used_ratio": round(len(use) / len(cs), 3), "fails_without": len(need), "fails_ratio": round(len(need) / len(cs), 3), "claims": need}
+    return {"released_literature_claims": len(cs), "groups": out}
+
+
 def build(d: dict, origin: dict) -> dict:
     layers = {k: [] for k in ("physical", "performance", "patch", "engine")}
     out = []
@@ -61,14 +78,15 @@ def build(d: dict, origin: dict) -> dict:
         if released(c):
             e = {"claim_id": c["id"], "field": c["profile_field"], "tier": c["tier"], "verdict": c["verdict"], "statement": c["statement"],
                  "value": c["approved_value"], "scope": c["scope"], "conditions": c["conditions"]}
-            e.update({k: c[k] for k in ("capability", "engine") if k in c})
+            e.update({k: c[k] for k in ("capability", "engine", "nature") if k in c})
             layers[c["layer"]].append(e)
         else:
             out.append({"claim_id": c["id"], "statement": c["statement"], "verdict": c["verdict"],
                         "why": c.get("hold_reason") or ("현재 문장 미검토" if not wording_reviewed(c) else c["verdict"]), "needed": c.get("needed", "")})
-    return {"schema": "ike.release.v3", "instrument": d["instrument"], "profile_id": d["profile_id"], "criteria_version": d["criteria_version"],
+    v4 = {"source_dependence": dependence(d)} if d["criteria_version"] == "v4" else {}
+    return {"schema": "ike.release.v4" if v4 else "ike.release.v3", "instrument": d["instrument"], "profile_id": d["profile_id"], "criteria_version": d["criteria_version"],
             "generated_from": origin, "usage_note": USAGE, "layers": layers, "application": application(d), "capability_matrix": d["capability_matrix"],
-            "not_released": out, "limitations": d.get("limitations", [])}
+            "not_released": out, "limitations": d.get("limitations", []), **v4}
 
 
 if __name__ == "__main__":

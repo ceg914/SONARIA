@@ -36,7 +36,8 @@
   "criteria_version": {
    "enum": [
     "v2",
-    "v3"
+    "v3",
+    "v4"
    ]
   },
   "revision": {
@@ -247,6 +248,30 @@
      "description": "측정값이 든 저장소 파일(X08이 대조)",
      "type": "string",
      "minLength": 1
+    },
+    "family_scope": {
+     "description": "4판 3-2. 악기군을 말하는 자료",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "family",
+      "includes",
+      "exceptions"
+     ],
+     "properties": {
+      "family": {
+       "type": "string",
+       "minLength": 1
+      },
+      "includes": {
+       "type": "string",
+       "minLength": 1
+      },
+      "exceptions": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
     }
    }
   },
@@ -309,7 +334,8 @@
     "criteria_version": {
      "enum": [
       "v2",
-      "v3"
+      "v3",
+      "v4"
      ]
     },
     "cause": {
@@ -616,6 +642,14 @@
        }
       ]
      }
+    },
+    "nature": {
+     "description": "4판 3-1",
+     "enum": [
+      "fact",
+      "convention",
+      "limit"
+     ]
     }
    }
   },
