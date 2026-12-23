@@ -1,0 +1,158 @@
+{
+ "schema": "ike.blind.v2",
+ "date": "2026-12-23",
+ "answers": [
+  {
+   "id": "Q15",
+   "answer": "C 풋 조인트가 달린 표준 C 플루트의 가장 낮은 음은 C4(가운데 도, MIDI 60)다. 풋 조인트에 따라 달라진다. 더 긴 B 풋 조인트에는 음구멍이 하나 더 있어 반음 낮은 B3(MIDI 59)까지 난다. B 풋은 선택 사양으로, 미국의 상급 연주자는 대부분 쓰지만 유럽에서는 덜 흔하고, 중음역의 음색이 미묘하게 달라진다며 쓰지 않는 연주자도 있다고 한다.",
+   "not_found": false,
+   "evidence": [
+    {
+     "file": "txt/unsw_jsv.txt",
+     "url": "https://phys.unsw.edu.au/~jw/JSV.pdf",
+     "title": "Acoustic impedance of classical and modern flutes (J. Sound Vib. 243, 2001)",
+     "publisher": "Wolfe, Smith, Tann, Fletcher / UNSW Sydney 음악음향 그룹",
+     "kind": "primary",
+     "locator": "풋 조인트 비교 문단",
+     "excerpt": "On the modern flute, the C foot has three tone holes (all operated by the right little finger) and permits a lowest note of C4. The longer B foot has an extra tone hole and allows B3 to be played.",
+     "excerpt_type": "sentence",
+     "supports": "yes",
+     "pitch_convention": "scientific(같은 그룹이 'standard note names'를 쓰고 C풋 최저음을 C4로 적음). 환산 불필요"
+    },
+    {
+     "file": "txt/unsw_jsv.txt",
+     "url": "https://phys.unsw.edu.au/~jw/JSV.pdf",
+     "title": "Acoustic impedance of classical and modern flutes (J. Sound Vib. 243, 2001)",
+     "publisher": "Wolfe, Smith, Tann, Fletcher / UNSW Sydney 음악음향 그룹",
+     "kind": "primary",
+     "locator": "풋 조인트 비교 문단, 고전 플루트(조건이 다른 악기)",
+     "excerpt": "It may have a short foot stopping at D4, or a longer foot that may descend to C4.",
+     "excerpt_type": "sentence",
+     "supports": "partial",
+     "pitch_convention": "scientific(같은 그룹이 'standard note names'를 쓰고 C풋 최저음을 C4로 적음). 환산 불필요. 고전 플루트에 대한 말"
+    },
+    {
+     "file": "txt/unsw_c4.txt",
+     "url": "https://phys.unsw.edu.au/music/flute/modernC/C4.html",
+     "title": "modern C flute acoustics - C4",
+     "publisher": "UNSW Sydney 음악음향 그룹",
+     "kind": "primary",
+     "locator": "Impedance 설명(C풋 달린 현대 플루트)",
+     "excerpt": "This is the lowest note on this flute. All tone holes are closed",
+     "excerpt_type": "sentence",
+     "supports": "yes",
+     "pitch_convention": "scientific(같은 그룹이 'standard note names'를 쓰고 C풋 최저음을 C4로 적음). 환산 불필요. 이 쪽의 음은 C4"
+    },
+    {
+     "file": "txt/wp_wcf.txt",
+     "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+     "title": "Western concert flute",
+     "publisher": "Wikipedia 기여자/Wikimedia Foundation",
+     "kind": "tertiary",
+     "locator": "Foot joint, C foot",
+     "excerpt": "C foot – a foot joint with a lowest note of middle C (C4); typical on student flutes.",
+     "excerpt_type": "sentence",
+     "supports": "yes",
+     "pitch_convention": "scientific(문서가 C4=middle C로 적음). 환산 불필요"
+    },
+    {
+     "file": "txt/wp_wcf.txt",
+     "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+     "title": "Western concert flute",
+     "publisher": "Wikipedia 기여자/Wikimedia Foundation",
+     "kind": "tertiary",
+     "locator": "B foot",
+     "excerpt": "The B foot extends the range of the flute down one semitone to B3 (the B below middle C).",
+     "excerpt_type": "sentence",
+     "supports": "yes",
+     "pitch_convention": "scientific(문서가 C4=middle C로 적음). 환산 불필요"
+    },
+    {
+     "file": "txt/wp_flute.txt",
+     "url": "https://en.wikipedia.org/wiki/Flute",
+     "title": "Flute",
+     "publisher": "Wikipedia 기여자/Wikimedia Foundation",
+     "kind": "tertiary",
+     "locator": "Western transverse > Western concert flute > Concert",
+     "excerpt": "The standard concert flute is pitched in C and has a range of three octaves starting from middle C or one half step lower when a B foot is attached.",
+     "excerpt_type": "sentence",
+     "supports": "yes",
+     "pitch_convention": "옥타브 번호 없이 'middle C'로 적음 → C4, 반음 아래 B3"
+    },
+    {
+     "file": "txt/tor_ff.txt",
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "title": "Extreme Orchestration: Woodwinds | The Flute Family",
+     "publisher": "Timbre and Orchestration Resource(ACTOR)/Don Freund, David Cutler",
+     "kind": "secondary",
+     "locator": "The Flute: A Guide to the Registers, 1번째 문단",
+     "excerpt": "Most American flutists at the advanced high-school level and beyond have instruments with the additional low B3 foot",
+     "excerpt_type": "sentence",
+     "supports": "yes",
+     "pitch_convention": "scientific으로 판단(B풋 최저음을 B3으로 적음). 환산 불필요"
+    },
+    {
+     "file": "txt/tor_ff.txt",
+     "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+     "title": "Extreme Orchestration: Woodwinds | The Flute Family",
+     "publisher": "Timbre and Orchestration Resource(ACTOR)/Don Freund, David Cutler",
+     "kind": "secondary",
+     "locator": "The Flute: A Guide to the Registers, 1번째 문단",
+     "excerpt": "The B-foot is less common in Europe, and some players prefer not to use it because it subtly alters the tone of the middle register.",
+     "excerpt_type": "sentence",
+     "supports": "partial",
+     "pitch_convention": "해당 없음"
+    },
+    {
+     "file": "txt/brick06b.txt",
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "title": "HMU 397A Orchestration Class Notes 6b: Individual Woodwinds I",
+     "publisher": "Andy Brick / Stevens Institute of Technology",
+     "kind": "secondary",
+     "locator": "Flute > Construction 1",
+     "excerpt": "It has three joints: Foot, Body and Head joint with an alternate low B foot that allows an extra 1/2 step lower.",
+     "excerpt_type": "sentence",
+     "supports": "yes",
+     "pitch_convention": "해당 없음(음 이름 없이 반음 아래로만 적음)"
+    },
+    {
+     "file": "txt/brick06b.txt",
+     "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+     "title": "HMU 397A Orchestration Class Notes 6b: Individual Woodwinds I",
+     "publisher": "Andy Brick / Stevens Institute of Technology",
+     "kind": "secondary",
+     "locator": "Flute > Range Characteristics 1",
+     "excerpt": "Range = (B2)C3-C6(G6)",
+     "excerpt_type": "table_value",
+     "supports": "yes",
+     "pitch_convention": "문서가 'C3= Middle C'로 적음. 한 옥타브를 더해 C3 → C4, B2 → B3. 괄호의 뜻은 문서가 설명하지 않으나 B풋 설명과 맞음"
+    },
+    {
+     "file": "txt/tor_prout.txt",
+     "url": "https://timbreandorchestration.org/treatises/figures/prout/volume-1/chapter-vi",
+     "title": "Prout | Chapter VI | Figures (편집자 그림 설명)",
+     "publisher": "Timbre and Orchestration Resource(ACTOR) 편집자 / 원저 Ebenezer Prout 1899",
+     "kind": "secondary",
+     "locator": "Register, Prout 1899 vol.I p.93 그림 설명",
+     "excerpt": "The note C4, which is the lower limit of the flute's low register.",
+     "excerpt_type": "table_value",
+     "supports": "yes",
+     "pitch_convention": "scientific으로 판단. 편집자가 붙인 음이름"
+    },
+    {
+     "file": "txt/unsw_flute.txt",
+     "url": "https://phys.unsw.edu.au/jw/fluteacoustics.html",
+     "title": "Flute acoustics: an introduction to how a flute works",
+     "publisher": "UNSW Sydney 음악음향 그룹(Joe Wolfe)",
+     "kind": "secondary",
+     "locator": "Cut-off frequencies",
+     "excerpt": "The latter is the lowest note on the flute, so there are no open tone holes and therefore no cut-off frequency.",
+     "excerpt_type": "sentence",
+     "supports": "partial",
+     "pitch_convention": "scientific(같은 그룹이 'standard note names'를 쓰고 C풋 최저음을 C4로 적음). 환산 불필요. 문장의 'The latter'는 바로 앞의 B3"
+    }
+   ],
+   "disagreement": "음 자체에 대한 불일치는 없다. 다만 한쪽만 적는 문장이 있다: UNSW 개론의 한 문장은 풋 조인트를 밝히지 않고 B3을 '플루트의 최저음'으로 적는데, 같은 글의 다른 곳은 C풋 악기의 최저음을 C4로 적으므로 B풋 악기를 두고 한 말로 보인다. B 풋이 얼마나 흔한지는 다르게 적는다: Wikipedia는 중급·전문가용 선택 사양 또는 일부 전문가용 모델, Freund·Cutler는 미국 상급 고교생 이상 대부분. 조건이 다른 예로 고전(클래식) 플루트는 짧은 풋이면 D4에서 끝난다. B3보다 낮은 음을 내는 풋 조인트를 말하는 자료는 읽은 본문에서 찾지 못했다."
+  }
+ ]
+}

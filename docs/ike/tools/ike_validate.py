@@ -251,7 +251,9 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
         ic, pc, ec = (C.get(refs[k]) for k in refs)
         iok = bool(ic and ic["verdict"] in ("approved", "conditional"))
         pcap = pc.get("capability", "unknown") if pc and pc["verdict"] in ("approved", "conditional") else "unknown"
-        eok = bool(ec and ec["verdict"] in ("approved", "conditional") and ec.get("capability") in ("present", "partial"))
+        # 엔진 주장: present = 시험을 통과해 확인됨, partial/absent = 소리는 나도 렌더 시험에 FAIL이 있음(음원 기준 3장)
+        ecap = ec.get("capability") if ec and ec["verdict"] in ("approved", "conditional") else None
+        eok, want_e = ecap == "present", {"present": "verified", "partial": "failed", "absent": "failed"}.get(ecap)
         if (r["instrument"] == "yes") != iok:
             add("X01", w, f"악기 표시 {r['instrument']}, 주장 판정 {ic['verdict'] if ic else '없음'}")
         elif r["usable"] is True and not iok:
@@ -260,8 +262,8 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
             add("X02", w, f"패치 표시 {r['patch']}, 주장은 {pcap}")
         elif r["usable"] is True and pcap not in ("present", "partial"):
             add("X02", w, "패치에 없는데 usable")
-        if (r["engine"] == "verified") != eok or (r["usable"] is True and not eok):
-            add("X03", w, f"엔진 표시 {r['engine']}, usable {r['usable']}, 엔진 주장 {'확인됨' if eok else '없음'}")
+        if (want_e and r["engine"] != want_e) or (not want_e and r["engine"] in ("verified", "failed")) or (r["usable"] is True and not eok):
+            add("X03", w, f"엔진 표시 {r['engine']}, usable {r['usable']}, 엔진 주장 {ecap}")
 
     # 음역
     lows = [(m, c) for c in claims if c["profile_field"] == "range_general_midi[0]" and c["verdict"] in ("approved", "conditional") for m in midi_values(c)]
