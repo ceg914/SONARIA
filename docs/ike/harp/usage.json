@@ -1,0 +1,147 @@
+{
+ "schema": "ike.usage.v1",
+ "date": "2026-12-23",
+ "metric": {
+  "subagent_tokens": "독립 세션이 끝날 때 표시되는 값. 기록이 남은 여덟 세션 모두에서 마지막 메시지의 문맥 크기(입력+캐시+출력)와 정확히 같았다. 누적 사용량이 아니다. 상한 61만과 목표 35만은 이 값의 합으로 정한 것이다",
+  "new_tokens": "세션이 처리한 토큰의 합에서 캐시 읽기를 뺀 것(입력 + 캐시 쓰기 + 출력). 실제 일의 양에 더 가깝다",
+  "start_context": "첫 메시지의 문맥 크기. 도구 설명과 지시문이라 악기와 관계없이 든다"
+ },
+ "limit_tokens": 610000,
+ "target_tokens": 350000,
+ "harp": {
+  "sessions": [
+   {
+    "session": "블라인드 조사",
+    "plan_tokens": 100000,
+    "subagent_tokens": 159503,
+    "start_context": 60757,
+    "new_tokens": 192504,
+    "output_tokens": 34688,
+    "cache_read_tokens": 1593639,
+    "tool_uses": 22,
+    "seconds": 382,
+    "what": "질문 10개"
+   },
+   {
+    "session": "비교 검토",
+    "plan_tokens": 150000,
+    "subagent_tokens": 199632,
+    "start_context": 61620,
+    "new_tokens": 250917,
+    "output_tokens": 53372,
+    "cache_read_tokens": 1338785,
+    "tool_uses": 12,
+    "seconds": 659,
+    "what": "주장 45, 규칙 21, 연결표 6, 수동 확인 33"
+   },
+   {
+    "session": "바뀐 문장 재확인",
+    "plan_tokens": 80000,
+    "subagent_tokens": 145760,
+    "start_context": 61359,
+    "new_tokens": 170475,
+    "output_tokens": 26004,
+    "cache_read_tokens": 942941,
+    "tool_uses": 11,
+    "seconds": 204,
+    "what": "주장 13, 규칙 14, 연결표 3, 수동 확인 10"
+   }
+  ],
+  "total_subagent_tokens": 504895,
+  "total_new_tokens": 613896,
+  "total_output_tokens": 114064,
+  "total_start_context": 183736,
+  "within_limit": true,
+  "within_target": false
+ },
+ "flute_same_stages": {
+  "sessions": [
+   {
+    "session": "블라인드 조사(P0.5)",
+    "plan_tokens": null,
+    "subagent_tokens": 229856,
+    "start_context": null,
+    "new_tokens": 274350,
+    "output_tokens": 44719,
+    "cache_read_tokens": 2991624,
+    "tool_uses": 33,
+    "seconds": 385,
+    "what": "질문 15개"
+   },
+   {
+    "session": "비교 검토(P0.5)",
+    "plan_tokens": null,
+    "subagent_tokens": 275221,
+    "start_context": null,
+    "new_tokens": 285575,
+    "output_tokens": 58011,
+    "cache_read_tokens": 2101734,
+    "tool_uses": 24,
+    "seconds": 630,
+    "what": "문헌 주장 23개"
+   },
+   {
+    "session": "문장 확인(P0.5.1)",
+    "plan_tokens": null,
+    "subagent_tokens": 286935,
+    "start_context": null,
+    "new_tokens": 346933,
+    "output_tokens": 63087,
+    "cache_read_tokens": 2874822,
+    "tool_uses": 29,
+    "seconds": 804,
+    "what": "문장 28개, 수동 확인 16건"
+   },
+   {
+    "session": "고친 문장 재확인(P0.5.1)",
+    "plan_tokens": null,
+    "subagent_tokens": 163426,
+    "start_context": null,
+    "new_tokens": 141499,
+    "output_tokens": 25718,
+    "cache_read_tokens": 1452583,
+    "tool_uses": 17,
+    "seconds": 326,
+    "what": "문장 7개"
+   }
+  ],
+  "total_subagent_tokens": 955438,
+  "total_new_tokens": 1048357,
+  "total_output_tokens": 191535,
+  "left_out": "P0의 검토 26.4만과 P0.5의 엔진 문장 재확인 12.5만은 95만에 들어 있지 않아 여기서도 뺐다"
+ },
+ "main_session": {
+  "note": "이 대화의 사용량. 독립 세션과 합치지 않는다. 도구 개발, 측정, 문서 작성이 섞여 있어 악기 조사만 떼어 낼 수 없다. P1 값은 이 파일을 쓴 때까지다",
+  "by_stage": {
+   "P0": {
+    "messages": 82,
+    "new_tokens": 1259190,
+    "output_tokens": 182202,
+    "cache_read_tokens": 22074282
+   },
+   "P0.5": {
+    "messages": 73,
+    "new_tokens": 1078110,
+    "output_tokens": 230022,
+    "cache_read_tokens": 49351132
+   },
+   "P0.5.1": {
+    "messages": 177,
+    "new_tokens": 1828803,
+    "output_tokens": 310820,
+    "cache_read_tokens": 45380605
+   },
+   "P1": {
+    "messages": 97,
+    "new_tokens": 1124291,
+    "output_tokens": 235765,
+    "cache_read_tokens": 25139494
+   }
+  }
+ },
+ "change_from_flute": {
+  "subagent_tokens": -0.472,
+  "new_tokens": -0.414,
+  "output_tokens": -0.404
+ }
+}
