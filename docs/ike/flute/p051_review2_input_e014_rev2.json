@@ -1,0 +1,34 @@
+{
+ "id": "FLT-E-014",
+ "statement": "고친 엔진에서 제품 내보내기의 결과는 시험한 8개 조건 모두에서, 샘플을 전부 메모리에 올려 렌더한 파일과 비트 단위로 같았다(플루트는 기본 키스위치 C2만, 플루트·하프 각 136번).",
+ "scope": "AD-41과 AD-42 수정을 넣은 sfizz 1.2.3 백엔드(모듈 6b3fe68e…). 플루트의 기본 키스위치 C2(C#2·D2·D#2는 재지 않음)와 하프 패치. 건반은 60~76 가운데 8개, velocity 70~119. 이 컨테이너(CPU 4개)",
+ "approved_value": {
+  "result": "PASS",
+  "engine_label": "수정 후",
+  "different": 0,
+  "exports": 272,
+  "conditions_tested": [
+   "정상 부하",
+   "CPU 부하",
+   "8트랙+트랙별 파일, CPU 부하",
+   "15초 지속음, CPU 부하",
+   "연속 50번, CPU 부하",
+   "동시에 3개씩, CPU 부하",
+   "샘플 재사용, 부하 없음",
+   "샘플 재사용, CPU 부하"
+  ]
+ },
+ "notes": "수정 전에도 0번이라 결함을 가려내지 못하는 조건: 8트랙(플루트·하프), 정상 부하(하프). 0/272의 95% 상한은 약 1.1%이며 발생률 0이라는 뜻이 아니다",
+ "wording_rev": 2,
+ "evidence": [
+  {
+   "source_id": "SRC-EXPORT-MATRIX",
+   "locator": "engines/수정 후",
+   "read": "full",
+   "supports": "yes",
+   "method": "render_project 결과를 hint_ram_based=1 사본의 렌더와 비트 비교",
+   "script": "docs/ike/tools/ike_export_matrix.py",
+   "measured_in": "docs/ike/p051_export_matrix.json"
+  }
+ ]
+}

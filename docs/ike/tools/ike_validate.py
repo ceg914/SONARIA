@@ -130,7 +130,14 @@ def measured_mismatch(c, m) -> list[str]:
             bad.append(f"{c['profile_field']}을 측정 파일과 비교하는 방법이 없음")
         return bad
     tests = m.get("render_checks", {})
-    if name == "offline_dropout" and "runs" in m:
+    if name.startswith("offline_dropout") and "engines" in m and m.get("schema") == "ike.export_matrix.v1":
+        cases = [x for p in m["engines"].get(val.get("engine_label"), {}).get("patches", {}).values() for x in p["cases"].values()]
+        n = sum(x["different_from_truth"] for x in cases)
+        want("시험 결과", val.get("result"), None if not cases else "FAIL" if n else "PASS")
+        want("다른 파일", val.get("different"), n)
+        want("내보낸 횟수", val.get("exports"), sum(x["exports"] for x in cases))
+        want_cap(("partial", "absent") if n else ("present",), f"다른 파일 {n}개")
+    elif name == "offline_dropout" and "runs" in m:
         n = sum(r.get("different", 0) for run in m["runs"].values() for r in (run.get("idle"), run.get("loaded")) if r)
         want("시험 결과", val.get("result"), "FAIL" if n else "PASS")
         want_cap(("partial", "absent") if n else ("present",), f"다른 렌더 {n}개")
@@ -159,7 +166,20 @@ def measured_mismatch(c, m) -> list[str]:
     lost = sorted(set(leaf_floats(v)) - set(leaf_floats(m)))
     if lost:
         bad.append(f"측정 파일에 없는 숫자 {lost[:5]}")
+    # 문장과 설명글 속의 소수. 값이 많은 per_key까지 뒤지면 우연히 맞으므로 그 시험의 결과 안에서만 찾는다
+    section = tests.get(ENGINE_TEST.get(name)) or {k: x for k, x in m.items() if k != "per_key"}
+    known = [abs(x) for x in leaf_floats(section)]
+    lost = [t for t in text_decimals([c["statement"], v]) if not any(abs(x - float(t)) <= 0.5 * 10 ** -len(t.split(".")[1]) + 1e-9 for x in known)]
+    if lost:
+        bad.append(f"글 속의 숫자 {lost[:5]}이 측정 결과에 없음")
     return bad
+
+
+def text_decimals(x) -> list[str]:
+    """글 속의 소수(판 번호 1.2.3, SHA 같은 것은 빼고)."""
+    if isinstance(x, str):
+        return re.findall(r"(?<![\d.\w])\d+\.\d+(?![\d.])", x)
+    return [t for y in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()) for t in text_decimals(y)]
 
 
 def groups(claim, sources):
@@ -310,6 +330,11 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
             files = [e["measured_in"] for e in c["evidence"] if e.get("measured_in")]
             if not files:
                 add("X08", i, "측정 파일(measured_in)을 적지 않아 비교할 수 없음")
+            for e in c["evidence"]:  # 근거에 적은 스크립트가 그 측정을 만든 바로 그 파일인가
+                p, q = Path(repo) / e.get("measured_in", ""), Path(repo) / e.get("script", "")
+                made = json.loads(p.read_text(encoding="utf-8")).get("script_sha256") if p.is_file() else None
+                if made and q.is_file() and hashlib.sha256(q.read_bytes()).hexdigest() != made:
+                    add("X08", i, f"{e['script']}은 {e['measured_in']}을 만든 스크립트와 해시가 다름")
             for f in files:
                 p = Path(repo) / f
                 for msg in measured_mismatch(c, json.loads(p.read_text(encoding="utf-8"))) if p.is_file() else [f"{f}이 없음"]:

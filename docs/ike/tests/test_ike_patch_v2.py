@@ -27,14 +27,15 @@ _spec.loader.exec_module(v1)
 SR = 48000
 
 
-def tone(path, seconds, *, attack=0.005, db_per_s=0.0, level=0.3, harm=(1, 0.5, 0.25)):
+def tone(path, seconds, *, attack=0.005, db_per_s=0.0, level=0.3, harm=(1, 0.5, 0.25), lead=0.0, vibrato=0.0):
     t = np.arange(int(seconds * SR)) / SR
-    x = sum(a * np.sin(2 * np.pi * 261.6256 * (i + 1) * t) for i, a in enumerate(harm))
-    x *= level * np.minimum(t / attack, 1) * 10 ** (-db_per_s * t / 20) * np.minimum((seconds - t) / 0.005, 1)
+    phase = 2 * np.pi * 261.6256 * t + vibrato * np.sin(2 * np.pi * 5 * t)
+    x = sum(a * np.sin((i + 1) * phase) for i, a in enumerate(harm))
+    x *= level * np.clip((t - lead) / attack, 0, 1) * 10 ** (-db_per_s * t / 20) * np.minimum((seconds - t) / 0.005, 1)
     sf.write(path, np.stack([x, x], 1).astype(np.float32), SR, subtype="PCM_24")
 
 
-# 정상인 두 연주법. 지속음은 서서히 시작해 자연히 잦아들고 여운이 6초, 짧은 음은 변주가 두 개다
+# 정상인 두 연주법. 지속음은 실제 플루트처럼 0.1초쯤 뒤에 서서히 시작해 자연히 잦아들고 여운이 6초, 짧은 음은 변주가 두 개다
 SUS = "sw_lokey=24 sw_hikey=25 sw_default=24 sw_last=24 sw_label=C1 Sustain ampeg_release=6"
 STA = "sw_lokey=24 sw_hikey=25 sw_last=25 sw_label=C#1 Staccato ampeg_release=0.05"
 GOOD = f"""<group> {SUS}
@@ -48,9 +49,9 @@ GOOD = f"""<group> {SUS}
 
 @pytest.fixture
 def lab(tmp_path, monkeypatch):
-    tone(tmp_path / "sus.wav", 5.0, attack=0.25, db_per_s=16)
+    tone(tmp_path / "sus.wav", 5.0, attack=0.25, db_per_s=16, lead=0.1)
     tone(tmp_path / "sta1.wav", 0.6, db_per_s=50)
-    tone(tmp_path / "sta2.wav", 0.6, db_per_s=50, harm=(1, -0.5, 0.3))
+    tone(tmp_path / "sta2.wav", 0.6, db_per_s=50, harm=(0.5, 1, 0.8))
     # 부하 시험은 S2-10l과 내보내기 행렬이 한다
     monkeypatch.setattr(drop, "run", lambda *a, **k: {"different_renders": 0, "sample_failures": 0})
 
@@ -64,16 +65,25 @@ def lab(tmp_path, monkeypatch):
 
 
 def test_v1_rejects_a_correct_sound_and_v2_does_not(lab):
-    """1판의 결함 증명: 엔진이 규정대로 냈고 음원도 정상인데 1판은 네 시험에서 불합격시킨다."""
+    """1판의 결함 증명: 엔진이 규정대로 냈고 음원도 정상인데 1판은 세 시험에서 불합격시킨다."""
     _, old = lab(GOOD, v1)
-    assert {k: old[k]["result"] for k in ("PE-03", "PE-07", "PE-08", "PE-11")} == dict.fromkeys(("PE-03", "PE-07", "PE-08", "PE-11"), "FAIL")
+    assert {k: old[k]["result"] for k in ("PE-07", "PE-08", "PE-11")} == dict.fromkeys(("PE-07", "PE-08", "PE-11"), "FAIL")
     files, new = lab(GOOD)
     assert {k: new[k]["result"] for k in ("PE-01", "PE-02", "PE-03", "PE-04", "PE-07", "PE-10", "PE-11")} == dict.fromkeys(("PE-01", "PE-02", "PE-03", "PE-04", "PE-07", "PE-10", "PE-11"), "PASS")
     assert files["PF-10"]["result"] == "PASS"
     sus, sta = new["PE-08"]["by_keyswitch"]["24"], new["PE-08"]["by_keyswitch"]["25"]
     assert (sus["class"], sta["class"]) == ("sustain", "short") and sta["result"] == "PASS"
-    assert sus["result"] == "WARN" and sus["cause"] == "patch"  # 변주가 없는 것은 사실이라 경고가 남는다
+    # 알려진 한계(명세 7장): 변주가 하나뿐인데 앞 음의 여운이 겹쳐 파형이 둘로 세어지고 "전부 같음" 경고가 안 나온다. PF-05를 함께 본다
+    assert sus["result"] == "PASS" and sus["notes"]["60@500ms"]["distinct_waveforms"] == 2
     assert new["PE-11"]["waited_s"] == 7.0
+
+
+def test_v1_confuses_similar_articulations(lab):
+    """같은 악기의 비브라토 없는 지속음과 얕은 비브라토: 샘플이 다른데도 파형 상관이 높아 1판은 같은 소리로 본다."""
+    tone(lab.dir / "sta1.wav", 5.0, attack=0.25, db_per_s=16, lead=0.1, vibrato=0.3)
+    tone(lab.dir / "sta2.wav", 5.0, attack=0.25, db_per_s=16, lead=0.1, vibrato=0.3)
+    assert lab(GOOD, v1)[1]["PE-03"]["result"] == "FAIL"
+    assert lab(GOOD)[1]["PE-03"]["result"] == "PASS"
 
 
 BAD = {
@@ -81,7 +91,7 @@ BAD = {
     "PE-04": (lambda t: t.replace("<region> sample=sus.wav lokey", "<region> sample=sus.wav lovel=64 volume=-9 lokey") + f"<group> {SUS}\n<region> sample=sus.wav lokey=54 hikey=66 pitch_keycenter=60 hivel=63\n", None, "patch"),
     "PE-04-녹음": (lambda t: t.replace("<region> sample=sus.wav lokey", "<region> sample=quiet.wav lovel=64 lokey") + f"<group> {SUS}\n<region> sample=sus.wav lokey=54 hikey=66 pitch_keycenter=60 hivel=63\n",
                  lambda d: tone(d / "quiet.wav", 5.0, attack=0.25, db_per_s=16, level=0.1), "recording"),
-    "PE-08": (lambda t: t, lambda d: [tone(d / f"sta{i}.wav", 1.2, attack=0.9, level=0.004) for i in (1, 2)], "recording"),
+    "PE-08": (lambda t: t, lambda d: [tone(d / f"sta{i}.wav", 1.2, attack=0.9, level=0.02) for i in (1, 2)], "recording"),
     "PE-09": (lambda t: t.replace("hikey=66 pitch_keycenter=60\n<group> sw_lokey=24 sw_hikey=25 sw_last=25", "hikey=59 pitch_keycenter=60\n<region> sample=sus.wav lokey=60 hikey=66 pitch_keycenter=60 volume=10\n<group> sw_lokey=24 sw_hikey=25 sw_last=25", 1), None, "patch"),
     "PE-07": (lambda t: t.replace("ampeg_release=6", "ampeg_release=6 end=96000"), None, "unknown"),
 }
@@ -98,6 +108,15 @@ def test_v2_still_catches_real_defects(lab, case):
     assert r["result"] == "FAIL", r
     if want:
         assert {x["cause"] for x in r["by_keyswitch"].values() if x["result"] == "FAIL"} == {want}
+
+
+def test_silent_keyswitch_is_a_failure_not_a_crash(lab):
+    """한 연주법의 녹음이 통째로 안 들리는 음원: 도구가 멈추지 않고 PE-01 불합격으로 적는다."""
+    for i in (1, 2):
+        tone(lab.dir / f"sta{i}.wav", 0.6, level=0.0005)
+    r = lab(GOOD)[1]
+    assert r["PE-01"]["result"] == "FAIL" and r["PE-01"]["by_keyswitch"]["25"]["should_sound_but_silent"] == list(range(54, 67))
+    assert r["PE-05"]["result"] == r["PE-09"]["result"] == "BLOCKED" and r["PE-05"]["by_keyswitch"]["24"]["result"] != "BLOCKED"
 
 
 def test_truncated_sample_file(lab):

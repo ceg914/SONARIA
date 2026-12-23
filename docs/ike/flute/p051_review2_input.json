@@ -1,0 +1,403 @@
+{
+ "claims": [
+  {
+   "id": "FLT-E-002",
+   "layer": "engine",
+   "profile_field": "engine.pitch",
+   "statement": "velocity 100에서 지속음 세 종류의 음높이 오차는 60~96 모든 건반에서 20센트 이내다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "worst_abs_cents": {
+     "C2": 5.0,
+     "C#2": 7.4,
+     "D2": 17.5
+    },
+    "staccato": "음이 짧아 판정하지 않음(가장 큰 측정값 22.4센트)"
+   },
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/archive/ike_patch_probe_v1.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ],
+   "notes": null,
+   "wording_rev": 2
+  },
+  {
+   "id": "FLT-E-004",
+   "layer": "engine",
+   "profile_field": "engine.velocity",
+   "statement": "세게 쳤는데 소리가 1 dB 넘게 작아지는 구간이 네 키스위치 모두에 있다(키스위치마다 건반 3개씩, 잰 건반 12개 가운데 6개).",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 8~127을 7 간격으로",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "worst_drop_db_by_key": {
+     "C2": {
+      "62": 0,
+      "78": 2.55,
+      "93": 3.04
+     },
+     "C#2": {
+      "62": 0,
+      "78": 4.89,
+      "93": 0
+     },
+     "D2": {
+      "62": 4.65,
+      "78": 0,
+      "93": 0
+     },
+     "D#2": {
+      "67": 2.42,
+      "81": 2.95,
+      "93": 0
+     }
+    },
+    "step_at_layer_boundary_db_by_key": {
+     "C2": {
+      "62": {
+       "63": 7.41
+      },
+      "78": {
+       "63": -4.29
+      },
+      "93": {
+       "63": -4.78
+      }
+     },
+     "C#2": {
+      "62": {},
+      "78": {
+       "63": -6.63
+      },
+      "93": {}
+     },
+     "D2": {
+      "62": {
+       "63": -6.38
+      },
+      "78": {},
+      "93": {}
+     },
+     "D#2": {
+      "67": {
+       "42": -3.29,
+       "84": -3.49
+      },
+      "81": {
+       "42": -2.55,
+       "84": -4.1
+      },
+      "93": {
+       "42": -0.41,
+       "84": -1.0
+      }
+     }
+    },
+    "limit_db": 1,
+    "note": "작아지는 곳은 속도층 경계다. C2·C#2·D2는 velocity 63에서 4.3~6.6 dB, D#2의 67·81번은 42와 84에서 2.6~4.1 dB. D#2는 무작위 샘플이라 8번 평균. C2의 62번 건반은 반대로 7.4 dB 커진다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/archive/ike_patch_probe_v1.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ],
+   "notes": null,
+   "wording_rev": 4
+  },
+  {
+   "id": "FLT-E-008",
+   "layer": "engine",
+   "profile_field": "engine.level_uniformity",
+   "statement": "velocity 100으로 칠 때 이웃 건반 사이의 음량 차는 키스위치마다 가장 큰 곳에서 6.4~14.3 dB다.",
+   "scope": "VSCO Flute-KS.sfz를 SONARIA 엔진(sfizz 1.2.3)으로 재생할 때. velocity 100",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "worst_adjacent_db": {
+     "C2": 14.25,
+     "C#2": 6.37,
+     "D2": 10.15,
+     "D#2": 10.91
+    },
+    "jumps_over_4db": {
+     "C2": {
+      "61-62": 14.25,
+      "70-71": 6.17,
+      "94-95": 10.18
+     },
+     "C#2": {
+      "73-74": 4.58,
+      "82-83": 6.37,
+      "85-86": 4.42,
+      "90-91": 5.71,
+      "94-95": 4.67
+     },
+     "D2": {
+      "61-62": 5.4,
+      "66-67": 6.92,
+      "73-74": 7.61,
+      "94-95": 10.15
+     },
+     "D#2": {
+      "70-71": 4.28,
+      "82-83": 4.55,
+      "90-91": 5.8,
+      "94-95": 10.91
+     }
+    },
+    "total_spread_db": {
+     "C2": 37.4,
+     "C#2": 24.95,
+     "D2": 33.13,
+     "D#2": 20.6
+    },
+    "limit_db": 6
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/archive/ike_patch_probe_v1.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ],
+   "notes": null,
+   "wording_rev": 2
+  },
+  {
+   "id": "FLT-E-009",
+   "layer": "engine",
+   "profile_field": "engine.offline_dropout",
+   "statement": "고치기 전 엔진에서는 엔진을 만든 직후 CPU 부하를 주고 오프라인 렌더하면, 누르고 있는 음이 약 190~210 ms 뒤부터 사라지는 일이 있었다. 같은 부하에서 제품의 내보내기 함수가 저장한 파일도 달라지는 일이 있었다(12번 가운데 플루트 9번, 하프 7번).",
+   "scope": "고치기 전의 sfizz 1.2.3 백엔드(2026-12-23 AD-41 이전). 음이 사라지는 것은 플루트 패치(C2, velocity 100, 건반 5개)에서 직접 잼. 하프 패치는 내보낸 파일이 달라지는 것만 확인. 이 컨테이너(CPU 4개)에서만 확인",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "sfizz_16_renders": {
+     "idle_different": 0,
+     "loaded_different": 13,
+     "first_difference_ms_after_note": [
+      185.8,
+      196.8,
+      208.5
+     ],
+     "held_note_level_change_db": [
+      -211.6,
+      0.0
+     ]
+    },
+    "liquidsfz_16_renders": {
+     "idle_different": 0,
+     "loaded_different": 0
+    },
+    "render_project_12_exports": {
+     "flute_loaded_different": 9,
+     "harp_loaded_different": 7,
+     "idle_different": 0,
+     "status_reported": "done"
+    },
+    "note": "이 측정에서는 부하가 없으면 모두 같았다. 다른 측정(docs/ike/p051_export_matrix.json)에서는 부하 없이도 어긋난 경우가 있다. 어긋난 횟수는 측정 조건에 따라 달라질 수 있다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3(AD-41 수정 전)",
+    "conditions": "오프라인 렌더, 48 kHz, 엔진을 만든 직후 바로 시작"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-DROPOUT",
+     "locator": "runs",
+     "read": "full",
+     "supports": "yes",
+     "method": "새 엔진 렌더를 부하 유무로 16번씩 비교, render_project 내보내기 12번씩 비교",
+     "script": "docs/ike/tools/ike_render_dropout.py",
+     "measured_in": "docs/ike/flute/dropout_results.json"
+    }
+   ],
+   "notes": "원인: 이 측정 때는 추정이었고 AD-41에서 확인했다(docs/ARCHITECTURE_DECISIONS.md). 이 측정 파일에는 엔진 빌드의 해시가 없다",
+   "wording_rev": 4
+  },
+  {
+   "id": "FLT-E-010",
+   "layer": "engine",
+   "profile_field": "engine.engine_difference",
+   "statement": "velocity 100에서 소리 나는 건반은 sfizz와 liquidsfz가 같다(키스위치 건반을 뺀 전 건반). 지속음 세 키스위치의 잰 음(건반 3개씩, velocity 30·100)에서는 liquidsfz가 약 4.3~4.4 dB 크게 난다.",
+   "scope": "VSCO Flute-KS.sfz를 sfizz 1.2.3과 liquidsfz 0.4.2로 재생할 때",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "liquidsfz_minus_sfizz_db": {
+     "C2": [
+      4.32,
+      4.39
+     ],
+     "C#2": [
+      4.31,
+      4.34
+     ],
+     "D2": [
+      4.29,
+      4.32
+     ],
+     "D#2": [
+      3.5,
+      5.54
+     ]
+    },
+    "max_t10_diff_ms": {
+     "C2": 0.02,
+     "C#2": 0.02,
+     "D2": 0.02,
+     "D#2": 6.87
+    },
+    "tested": "소리 나는 건반: 전 건반, velocity 100. 음량과 t10: 키스위치마다 건반 3개, velocity 30·100",
+    "liquidsfz_version": "0.4.2",
+    "note": "스타카토(D#2)도 liquidsfz가 크지만 무작위 샘플이라 차이가 실행마다 달라져 값을 정하지 않는다"
+   },
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "오프라인 렌더, 48 kHz, 이펙터·지연 보정 끔, 엔진을 만든 뒤 0.3초 기다림(FLT-E-009의 소리 빠짐을 피하려고)"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-FLUTE-KS",
+     "locator": "PE-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "IKE_PATCH_VALIDATION_SPEC 1판의 시험을 실행",
+     "script": "docs/ike/archive/ike_patch_probe_v1.py",
+     "measured_in": "docs/ike/flute/patch_results.json"
+    }
+   ],
+   "notes": null,
+   "wording_rev": 4
+  },
+  {
+   "id": "FLT-E-013",
+   "layer": "engine",
+   "profile_field": "engine.offline_dropout",
+   "statement": "고친 엔진에서는 CPU 부하를 주고 되풀이한 오프라인 렌더 16번(플루트)과 제품 내보내기 12번(플루트·하프 각각)이 저마다 서로 모두 같았다.",
+   "scope": "AD-41 수정을 넣은 sfizz 1.2.3 백엔드, 이 컨테이너(CPU 4개). 오프라인 렌더는 플루트 C2의 건반 5개, 내보내기는 플루트와 하프",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "sfizz_16_renders": {
+     "idle_different": 0,
+     "loaded_different": 0
+    },
+    "render_project_12_exports": {
+     "flute_loaded_different": 0,
+     "harp_loaded_different": 0
+    }
+   },
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41",
+    "conditions": "오프라인 렌더, 48 kHz, 엔진을 만든 직후 바로 시작"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-DROPOUT-FIXED",
+     "locator": "runs",
+     "read": "full",
+     "supports": "yes",
+     "method": "새 엔진 렌더를 부하 유무로 16번씩, render_project 내보내기를 12번씩 비교",
+     "script": "docs/ike/tools/ike_render_dropout.py",
+     "measured_in": "docs/ike/flute/dropout_results_after_fix.json"
+    }
+   ],
+   "notes": "STEP 2 시험 S2-10l이 같은 것을 잘린 음의 크기까지 확인한다",
+   "wording_rev": 2
+  },
+  {
+   "id": "FLT-E-014",
+   "layer": "engine",
+   "profile_field": "engine.offline_dropout_matrix",
+   "statement": "고친 엔진에서 제품 내보내기의 결과는 시험한 8개 조건 모두에서, 샘플을 전부 메모리에 올려 렌더한 파일과 비트 단위로 같았다(플루트·하프 각 136번).",
+   "scope": "AD-41과 AD-42 수정을 넣은 sfizz 1.2.3 백엔드(모듈 6b3fe68e…), 플루트(지속음 키스위치)와 하프 패치, 이 컨테이너(CPU 4개). 무작위 샘플을 쓰는 스타카토는 뺌",
+   "conditions": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "engine_label": "수정 후",
+    "different": 0,
+    "exports": 272,
+    "conditions_tested": [
+     "정상 부하",
+     "CPU 부하",
+     "8트랙+트랙별 파일",
+     "15초 지속음",
+     "연속 50번",
+     "동시에 3개씩",
+     "샘플 재사용",
+     "샘플 재사용+CPU 부하"
+    ]
+   },
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3 + AD-41 + AD-42",
+    "conditions": "제품의 render_project, 48 kHz"
+   },
+   "evidence": [
+    {
+     "source_id": "SRC-EXPORT-MATRIX",
+     "locator": "engines/수정 후",
+     "read": "full",
+     "supports": "yes",
+     "method": "render_project 결과를 hint_ram_based=1 사본의 렌더와 비트 비교",
+     "script": "docs/ike/tools/ike_export_matrix.py",
+     "measured_in": "docs/ike/p051_export_matrix.json"
+    }
+   ],
+   "notes": "8트랙 조건은 수정 전에도 0번이라 이 결함을 가려내지 못한다. 0/272는 발생률 0이라는 뜻이 아니다",
+   "wording_rev": 1
+  }
+ ]
+}

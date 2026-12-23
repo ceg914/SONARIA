@@ -1,0 +1,227 @@
+{
+ "schema": "ike.realtime_dropout.v1",
+ "script": "docs/ike/tools/ike_realtime_dropout.py",
+ "note": "측정만. 가상 장치, 리눅스 컨테이너. 실제 오디오 장치는 미검증",
+ "patches": {
+  "Flute-KS": {
+   "patch_sha256": "50efda1bbf119c51efd0535e9b1b590bd951df9955567ccd2b73b3153d4acb1d",
+   "idle": {
+    "recordings": 6,
+    "with_dropout": 0,
+    "windows_compared": 40,
+    "runs": [
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     }
+    ]
+   },
+   "loaded": {
+    "recordings": 12,
+    "with_dropout": 0,
+    "windows_compared": 40,
+    "runs": [
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 1
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     }
+    ]
+   }
+  },
+  "Harp": {
+   "patch_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
+   "idle": {
+    "recordings": 6,
+    "with_dropout": 0,
+    "windows_compared": 40,
+    "runs": [
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 1
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     }
+    ]
+   },
+   "loaded": {
+    "recordings": 12,
+    "with_dropout": 0,
+    "windows_compared": 40,
+    "runs": [
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     }
+    ]
+   }
+  }
+ },
+ "positive_control": {
+  "what": "하프 샘플의 0.2초 뒤를 무음으로 바꾼 임시 사본을 같은 방법으로 1번 녹음",
+  "windows_over_3db": 24,
+  "windows_compared": 40,
+  "worst_drop_db": 141.5
+ }
+}

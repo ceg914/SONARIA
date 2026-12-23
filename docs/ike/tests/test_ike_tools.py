@@ -163,6 +163,9 @@ def _x08_keyswitch(d): C(d, "TST-P-002")["approved_value"]["keyswitch_midi"] = [
 def _x08_has(d): C(d, "TST-P-003").update(profile_field="patch.double_tongue")
 def _x08_result(d): C(d, "TST-E-002").update(approved_value={"result": "PASS", "drop_db": 4.65}, capability="present")
 def _x08_number(d): C(d, "TST-E-002")["approved_value"]["drop_db"] = 1.25
+def _x08_prose(d): C(d, "TST-E-002")["approved_value"]["note"] = "가장 크게 4.7 dB, 어떤 건반은 22.6센트"
+def _x08_statement(d): C(d, "TST-E-002")["statement"] += " 폭은 3.1 dB이다."
+def _x08_script(d): C(d, "TST-E-002")["evidence"][0]["measured_in"] = "docs/ike/flute/patch_results.json"
 def _x08_nofile(d): C(d, "TST-P-001")["evidence"][0].pop("measured_in")
 def _x08_unknown(d): C(d, "TST-P-003").update(profile_field="patch.새필드")
 def _m01(d): C(d, "TST-I-002")["evidence"][0]["excerpt"] = "and the highest usual note"
@@ -180,7 +183,7 @@ MUT = [("S01", _s01, ""), ("I01", _i01, ""), ("I02", _i02, "J05"), ("I03", _i03,
        ("J02", _j02, ""), ("J03", _j03, ""), ("J03", _j03b, "J04"), ("J06", _j06, ""), ("J07", _j07, ""), ("J07", _j07b, ""), ("J07", _j07c, ""), ("J08", _j08, ""), ("J09", _j09, ""),
        ("X01", _x01, ""), ("X02", _x02, "X08"), ("X02", _x02b, "X08"), ("X03", _x03, ""), ("X03", _x03b, ""), ("X04", _x04, "X08"), ("X05", _x05, ""), ("X06", _x06, "J06 X04 V01"), ("X07", _x07, "X08"), ("R03", _r03, ""),
        ("Q06", _q06, "J01"), ("Q06", _q06_held, ""), ("V01", _v01, "J06 X04"), ("V01", _v01_octave, ""),
-       ("X08", _x08_range, "X04"), ("X08", _x08_keyswitch, ""), ("X08", _x08_has, ""), ("X08", _x08_result, ""), ("X08", _x08_number, ""), ("X08", _x08_nofile, ""), ("X08", _x08_unknown, ""),
+       ("X08", _x08_range, "X04"), ("X08", _x08_keyswitch, ""), ("X08", _x08_has, ""), ("X08", _x08_result, ""), ("X08", _x08_number, ""), ("X08", _x08_prose, ""), ("X08", _x08_statement, "J06"), ("X08", _x08_script, ""), ("X08", _x08_nofile, ""), ("X08", _x08_unknown, ""),
        ("M01", _m01, ""), ("M02", _m02, ""), ("M03", _m03, "J06"), ("M04", _m04, "")]
 
 
@@ -445,6 +448,27 @@ def test_real_data_passes():
         assert codes(f) <= (set() if CACHE.is_dir() else {"Q02"}), f
 
 
+def test_text_decimals_and_rounding():
+    assert V.text_decimals({"a": "sfizz 1.2.3, 4.3~4.4 dB, 22.6센트, 0/272"}) == ["4.3", "4.4", "22.6"]
+    d, _ = real()
+    m = json.loads((IKE / "flute" / "patch_results.json").read_text(encoding="utf-8"))
+    c = copy.deepcopy(C(d, "FLT-E-008"))
+    assert not V.measured_mismatch(c, m)  # 14.25를 14.3으로 반올림한 것은 맞다
+    c["statement"] = c["statement"].replace("14.3", "14.4")
+    assert V.measured_mismatch(c, m)
+
+
+def test_matrix_claim_is_checked():
+    d, _ = real()
+    m = json.loads((IKE / "p051_export_matrix.json").read_text(encoding="utf-8"))
+    c = C(d, "FLT-E-014")
+    assert not V.measured_mismatch(c, m)
+    for k, v in (("exports", 300), ("engine_label", "수정 전"), ("engine_label", "없는 이름"), ("different", 1)):
+        x = copy.deepcopy(c)
+        x["approved_value"][k] = v
+        assert V.measured_mismatch(x, m), k
+
+
 # P0.5 도구가 놓친 오류 5종(IKE_P05_REPORT 5장). 앞뒤가 맞게 꾸며서 넣는다
 def _miss_general(d):
     """관악기 일반 문장을 플루트의 직접 진술로 표시."""
@@ -501,7 +525,8 @@ def test_errors_missed_in_p05_are_now_reported(fn):
     base = copy.deepcopy(d)
     want = fn(d)
     f = V.validate(d, text_dir=None, baseline=base, release=ike_release.build(d, {}), manual=manual)
-    assert codes(f) - {"Q02"} == want, f
+    # 문장이 바뀌면 전에 한 M01 확인도 무효가 되어 함께 나온다
+    assert want <= codes(f) <= want | {"Q02", "M01"}, f
 
 
 def test_real_release_gives_no_unconfirmed_fact():

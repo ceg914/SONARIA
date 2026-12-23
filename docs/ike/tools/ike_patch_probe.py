@@ -293,18 +293,21 @@ def render_checks(sfz: Path, st: dict, build: Path) -> dict:
                         "keys_judged": len(full), "median_cents": round(float(np.median(list(full.values()))), 1) if full else None,
                         "worst_abs_cents": worst, "over_20": {str(k): c for k, c in full.items() if abs(c) > 20},
                         "short_note_keys": len(cents) - len(full), "short_worst_abs_cents": max((abs(c) for c, s in cents.values() if s), default=None)}
-        soft = [onset(a, k, 40) for k in sorted(t10)]
-        md, ms = float(np.median(list(t10.values()))), float(np.median(soft))
+        if len(lev) < 2:  # 소리 나는 건반이 없거나 하나뿐: PE-01이 불합격이고, 여기서는 잴 것이 없다
+            p05[name(a)] = p09[name(a)] = {"result": "BLOCKED", "reason": f"소리 나는 건반 {len(lev)}개"}
+            continue
+        soft = [t for t in (onset(a, k, 40) for k in sorted(t10)) if t is not None]
+        md, ms = float(np.median(list(t10.values()))), float(np.median(soft)) if soft else float("inf")
         p05[name(a)] = {"grade": "A" if md <= 20 else "B" if md <= 50 else "C", "median_t10_ms_vel100": round(md, 1), "median_t10_ms_vel40": round(ms, 1),
                         "grade_vel40": "A" if ms <= 20 else "B" if ms <= 50 else "C", "range_ms_vel100": [round(min(t10.values()), 1), round(max(t10.values()), 1)],
                         "result": "WARN" if abs(md - ms) > 30 else "측정"}
         ks_ = sorted(lev)
         diffs = {f"{i}-{j}": round(abs(lev[i] - lev[j]), 2) for i, j in zip(ks_, ks_[1:]) if j == i + 1}
-        wd = max(diffs.values())
+        wd = max(diffs.values(), default=0.0)
         p09[name(a)] = {"result": "PASS" if wd <= 4 else "WARN" if wd <= 6 else "FAIL", "worst_adjacent_db": wd,
                         "over_4db": {k: v for k, v in diffs.items() if v > 4}, "total_spread_db": round(max(lev.values()) - min(lev.values()), 2)}
         raw[name(a)] = {"level_db_vel100": lev, "cents": {k: c for k, (c, _) in cents.items()}, "t10_ms_vel100": {k: round(v, 1) for k, v in t10.items()}}
-    worst_of = lambda rs: next((w for w in ("FAIL", "WARN", "PASS", "측정") if w in rs), "측정")  # noqa: E731
+    worst_of = lambda rs: next((w for w in ("FAIL", "BLOCKED", "WARN", "PASS", "측정") if w in rs), "측정")  # noqa: E731
     out["PE-01"] = {"result": "FAIL" if any(v["should_sound_but_silent"] or v["should_be_silent_but_sounds"] for v in p01.values()) else "PASS", "by_keyswitch": p01}
     out["PE-02"] = {"result": worst_of([v["result"] for v in p02.values()]), "by_keyswitch": p02}
 
@@ -497,6 +500,7 @@ def main():
     ap.add_argument("--static", action="store_true")
     ap.add_argument("--build", type=Path, default=Path(__file__).resolve().parents[3] / "build" / "native")
     ap.add_argument("--date", default=None)
+    ap.add_argument("--note", default=None, help="결과 파일에 남길 설명")
     a = ap.parse_args()
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
     st = static_checks(a.patch)
@@ -504,6 +508,8 @@ def main():
            "script": "docs/ike/tools/ike_patch_probe.py", "script_sha256": sha(__file__),
            "render_conditions": f"offline, {SR} Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
            "file_checks": st["tests"], "articulations": st["articulations"]}
+    if a.note:
+        res["note"] = a.note
     if not a.static:
         r = render_checks(a.patch, st, a.build)
         res["render_checks"], res["engines"], res["per_key"], res["cause_evidence"] = r["tests"], r["engines"], r["per_key"], r["cause_evidence"]

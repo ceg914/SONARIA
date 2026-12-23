@@ -1,0 +1,86 @@
+{
+ "schema": "ike.review.v3",
+ "date": "2026-12-23",
+ "reviewer": "독립 Claude 세션 2(P0.5.1)",
+ "files_opened": [
+  "docs/ike/flute/p051_review2_input.json",
+  "docs/ike/flute/patch_results.json",
+  "docs/ike/flute/patch_results_after_fix.json",
+  "docs/ike/flute/dropout_results.json",
+  "docs/ike/flute/dropout_results_after_fix.json",
+  "docs/ike/p051_export_matrix.json",
+  "docs/ike/IKE_P051_TEST_PLAN.md",
+  "docs/ike/archive/IKE_PATCH_VALIDATION_SPEC_v1.md",
+  "docs/ike/archive/ike_patch_probe_v1.py",
+  "docs/ike/tools/ike_render_dropout.py",
+  "docs/ike/tools/ike_export_matrix.py",
+  "docs/ARCHITECTURE_DECISIONS.md (AD-41·AD-42)",
+  "src/sonaria/audio/render.py (일부)",
+  "src/sonaria/audio/compile.py (일부)",
+  "tests/step2/test_s2_render.py (일부)",
+  "docs/step2_evidence/results/S2-10l.json",
+  "docs/STEP_2_TEST_PLAN.md (grep 일부)",
+  "docs/STEP_2_REPORT.md (grep 일부)",
+  "docs/step2_evidence/ci_runs.md (grep 일부)",
+  "docs/step2_evidence/results_index.md (grep 일부)",
+  "/root/step0-samples/vsco2ce/Flute-KS.sfz 와 그 WAV 헤더"
+ ],
+ "claims": [
+  {
+   "id": "FLT-E-002",
+   "wording_rev": 2,
+   "verdict": "agree",
+   "checked": "patch_results.json PE-02와 per_key.cents를 다시 계산했다. C2·C#2·D2는 각각 60~96의 37건반을 빠짐없이 판정했고, 최댓값은 5.0(60번)·7.4(83번)·17.5(60번)센트, 20센트를 넘은 건반은 0개다. D#2는 32건반 모두 0.2초 미만으로 분류돼 판정에서 빠졌고 최댓값 22.4센트가 맞다. velocity 100 한 가지, 한 번 렌더한 값이며 scope에 velocity가 적혀 있다. 도구 해시(1409061c…)가 archive의 v1 스크립트와 같다."
+  },
+  {
+   "id": "FLT-E-004",
+   "wording_rev": 4,
+   "verdict": "agree",
+   "checked": "patch_results.json PE-04. worst_drop_db와 layer_step_db가 approved_value의 12건반 전부와 같다. 1 dB를 넘은 건반은 C2의 78(2.55)·93(3.04), C#2의 78(4.89), D2의 62(4.65), D#2의 67(2.42)·81(2.95)로 6개이고 네 키스위치에 모두 있다. note의 4.3~6.6 dB(4.29·4.78·6.63·6.38), 2.6~4.1 dB(3.29·3.49·2.55·4.10), C2 62번의 +7.41 dB, D#2 8번 평균도 맞다. velocity 8~127을 7 간격으로 18단계인 것은 스크립트에서 확인했다. '작아지는 곳은 속도층 경계'라는 note는 직접 잰 값이 아니다. JSON에 velocity별 음량이 없어, 경계 계단 값과 층이 하나뿐인 건반의 감소가 0이라는 점에서 나온 추론이며 값끼리는 어긋나지 않는다."
+  },
+  {
+   "id": "FLT-E-008",
+   "wording_rev": 2,
+   "verdict": "agree",
+   "checked": "patch_results.json PE-09와 per_key.level_db_vel100으로 이웃 건반 차를 다시 계산했다. 키스위치별 최댓값 14.25(C2 61-62)·6.37(C#2 82-83)·10.15(D2 94-95)·10.91(D#2 94-95) dB, 4 dB를 넘는 곳의 목록, 전체 폭 37.4·24.95·33.13·20.6 dB가 모두 같다. 6.37→6.4, 14.25→14.3 반올림도 맞다. 기준 6 dB 초과라 FAIL도 맞다."
+  },
+  {
+   "id": "FLT-E-009",
+   "wording_rev": 4,
+   "verdict": "restate",
+   "checked": "dropout_results.json: sfizz 부하 없음 0/16, 부하 13/16, 처음 달라진 시각 185.8·196.8·208.5 ms, 누르는 구간의 음량 변화 -211.6~0.0 dB, liquidsfz 0/16·0/16, 내보내기 부하 플루트 9/12·하프 7/12, 부하 없음 0/12·0/12, 상태는 모두 done. approved_value의 숫자는 전부 같다. 부하는 바쁜 프로세스 8개(CPU 4개의 2배), 건반 62·71·78·88·93, velocity 100, 기본 키스위치 C2인 것은 스크립트에서 확인했다. note의 '부하 없이도 어긋난 경우'는 p051_export_matrix.json 수정 전의 A(플루트 1/12), G(플루트 2/4, 하프 3/4)로 맞다. 시각 범위는 patch_results.json의 PE-10 fresh_engine_repeat와도 대조했다.",
+   "problem": "'약 190~210 ms'에 반례가 있다. patch_results.json PE-10 fresh_engine_repeat.loaded는 같은 함수, 같은 건반 5개로 잰 것인데(16번 가운데 12번 다름) 처음 달라진 시각이 165.5·196.8·208.5 ms다. 끊기는 시각은 건반마다 정해진다. sfizz가 미리 읽는 8192표본을 재생 속도로 나누면 62번 208.5, 71번 196.8, 78번 165.5, 88번과 93번 185.8 ms로, 잰 값과 모두 맞는다. 78번은 scope의 건반 5개에 들어 있다. 또 도구는 서로 다른 결과마다 파일에서 처음 달라진 위치 하나만 적으므로 dropout_results.json의 목록만으로는 범위를 정할 수 없다. 인용한 파일만 보면 숫자는 맞고, 틀린 것은 범위뿐이다. 고칠 때 근거에 patch_results.json PE-10을 더하고 first_difference_ms_after_note에 165.5의 출처를 적어야 한다. patch_results.json에도 엔진 빌드 해시는 없어서, 수정 전 엔진이라는 것은 PE-10이 FAIL이고 수정 뒤 다시 잰 patch_results_after_fix.json에서는 0/16인 점으로 판단했다.",
+   "suggested_statement": "고치기 전 엔진에서는 엔진을 만든 직후 CPU 부하를 주고 오프라인 렌더하면, 누르고 있는 음이 건반에 따라 약 165~210 ms 뒤부터 사라지는 일이 있었다. 같은 부하에서 제품의 내보내기 함수가 저장한 파일도 달라지는 일이 있었다(12번 가운데 플루트 9번, 하프 7번)."
+  },
+  {
+   "id": "FLT-E-010",
+   "wording_rev": 4,
+   "verdict": "agree",
+   "checked": "patch_results.json PE-12와 PE-01. sounding_mismatch는 비어 있다. PE-12 코드는 liquidsfz에서 소리 난 건반(-60 dBFS 이상)을 sfizz의 실측이 아니라 SFZ 영역의 건반 집합과 비교하지만, PE-01에서 sfizz도 같은 집합(C2·C#2·D2 60~96, D#2 65~96)이 울리고 밖은 조용했으므로 결론이 이어진다. velocity 100, 키스위치 건반 36~39 제외, 0~127 전 건반인 것도 맞다. liquidsfz-sfizz는 C2 4.32~4.39, C#2 4.31~4.34, D2 4.29~4.32 dB라 '약 4.3~4.4'가 맞고, D#2는 3.50~5.54 dB다. t10 차 0.02·0.02·0.02·6.87 ms, 버전 0.4.2도 같다. 'D#2는 실행마다 달라진다'는 다시 잰 patch_results_after_fix.json에서 4.14~5.95 dB로 나와 뒷받침된다(지속음 셋은 두 번이 같다)."
+  },
+  {
+   "id": "FLT-E-013",
+   "wording_rev": 2,
+   "verdict": "agree",
+   "checked": "dropout_results_after_fix.json: sfizz 플루트 부하 0/16(variants 1), 부하 없음 0/16, 내보내기 부하 플루트 0/12·하프 0/12(각각 variants 1), 상태 done. 건반 62·71·78·88·93, 바쁜 프로세스 8개. 문장은 '서로 같았다'까지만 말하고 '잘리지 않았다'고 하지 않아 이 시험이 보여 주는 범위 안에 있다. notes는 tests/step2/test_s2_render.py의 S2-10l과 docs/step2_evidence/results/S2-10l.json으로 확인했다.",
+   "problem": "문장은 맞고 notes만 손볼 곳이 있다(판정에는 넣지 않음). (1) S2-10l이 음의 크기까지 보는 것은 합성 사인파(부하 없이 4번, 부하 24번)뿐이다. 플루트·하프는 부하 상태 12번씩 비트 비교만 하므로 '같은 것을 잘린 음의 크기까지'는 넓다. (2) 이 결과 파일에도 엔진 빌드의 해시가 없다. FLT-E-009의 notes에는 그 말이 있고 여기에는 없다."
+  },
+  {
+   "id": "FLT-E-014",
+   "wording_rev": 1,
+   "verdict": "restate",
+   "checked": "p051_export_matrix.json engines/수정 후: 모듈 6b3fe68e465a…, 플루트와 하프 각각 8개 조건, 12+24+12+12+50+18+4+4=136번, 합계 272번, different_from_truth 모두 0, 상태 모두 done. 정답은 hint_ram_based=1 사본의 렌더이고 비교는 32비트 float WAV의 표본값(np.array_equal)이다. 숫자와 '8개 조건 모두'는 맞다. 잰 키스위치는 ike_export_matrix.py의 곡, src/sonaria/audio/compile.py의 음표 변환, patch_results.json PF-03, SFZ의 sw_default로 확인했다.",
+   "problem": "scope의 '플루트(지속음 키스위치)'가 잰 것보다 넓다. 시험 곡에는 건반 60·62·64·67·69·72·74·76만 있고 키스위치 음이 없으며, 내보내기도 키스위치를 따로 보내지 않는다. SFZ 기본값이 C2(36)이므로 플루트는 C2만 쟀다. 지속음 키스위치는 C2·C#2·D2 셋이고 scope가 '스타카토는 뺌'이라고만 해서, C#2와 D2도 잰 것으로 읽힌다. 문장과 함께 scope도 '플루트는 기본 키스위치 C2만(C#2·D2·D#2는 재지 않음), 건반 60~76 가운데 8개, velocity 70~119'로 고쳐야 한다. 덧붙여: (1) conditions_tested의 '8트랙+트랙별 파일', '15초 지속음', '연속 50번', '동시에 3개씩'도 모두 CPU 부하 조건인데 이름에 빠져 있어, 부하 없이 잰 것으로 읽힐 수 있다. (2) notes는 수정 전에도 0번인 조건으로 8트랙만 들지만 하프의 정상 부하(A)도 수정 전 0/12다. 시험 계획 2장의 규칙대로면 하프에서는 A도 가려내지 못하는 조건이다. (3) 같은 장은 0건일 때 95% 상한(약 3/n)을 적게 하는데 없다.",
+   "suggested_statement": "고친 엔진에서 제품 내보내기의 결과는 시험한 8개 조건 모두에서, 샘플을 전부 메모리에 올려 렌더한 파일과 비트 단위로 같았다(플루트는 기본 키스위치 C2만, 플루트·하프 각 136번)."
+  }
+ ],
+ "followup": [
+  {
+   "id": "FLT-E-014",
+   "wording_rev": 2,
+   "verdict": "agree",
+   "checked": "입력은 p051_review2_input_e014_rev2.json. p051_export_matrix.json engines/수정 후: 모듈 6b3fe68e465a…, 플루트·하프 각각 8개 조건 136번, 합계 272번, different_from_truth 모두 0, 상태 모두 done. conditions_tested 8개의 이름과 부하 유무가 ike_export_matrix.py의 CASES A~H와 하나씩 맞는다(A·G만 부하 없음). 곡을 다시 계산하니 건반은 60·62·64·67·69·72·74·76의 8개, velocity는 70~119로 scope와 같다(15초 지속음 곡은 그 가운데 4건반, 90~114). 곡에 키스위치 음이 없고 SFZ 기본값이 C2라서 '플루트는 C2만'이 맞다. 하프 SFZ에는 키스위치도 무작위 규정도 없다. notes의 '수정 전에도 0번'은 수정 전 16칸 가운데 0인 세 칸(플루트 8트랙, 하프 8트랙, 하프 정상 부하)과 정확히 같다. 0/272의 95% 상한은 3/n으로도 정확한 계산으로도 1.10%다.",
+   "problem": "틀린 곳은 없다. 다만 notes의 1.1%는 두 악기와 8개 조건을 합친 평균 발생률의 상한이고, 조건 하나의 상한이 아니다. 수정 전 발생률은 조건에 따라 0~100%로 크게 달랐고, 272번에는 notes가 가려내지 못한다고 적은 36번도 들어 있다(빼면 0/236, 약 1.3%). 악기·조건별로는 50번이면 약 6%, 12번이면 약 22%, 4번(샘플 재사용)이면 약 53%다. '전체를 합친 평균으로'라는 말을 넣으면 오해가 없다. 판정에는 넣지 않았다."
+  }
+ ]
+}
