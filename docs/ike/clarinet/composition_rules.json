@@ -1,0 +1,463 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "instrument": "clarinet",
+ "profile_id": "profile.clarinet.bb_soprano",
+ "patch": null,
+ "date": "2026-12-23",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "sound_status": {
+  "state": "no_real_recording",
+  "what": "실제 클라리넷 녹음 음원이 없다. GM 클라리넷 음색으로 재생하면 '대체 음색'이라고 표시한다",
+  "patch_rules": "없음. 음원을 구해 명세 4판으로 잰 뒤에 따로 만든다"
+ },
+ "defaults": {
+  "pitch": "규칙의 음은 따로 적지 않으면 모두 나는 음(MIDI 번호)이다"
+ },
+ "rules": [
+  {
+   "id": "CLR-R-01",
+   "topic": "음역",
+   "rule": "나는 음 D3(50)보다 낮은 음은 표준 B♭ 클라리넷으로 낼 수 없다.",
+   "enforcement": "hard",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "CLR-I-004",
+    "CLR-I-002"
+   ],
+   "ai_action": "벗어난 음을 표시하고 옥타브를 올린 안을 함께 낸다",
+   "nature": "impossible",
+   "about": "instrument",
+   "modes": {
+    "realistic": "고칠 안을 내거나 거절한다",
+    "free": "그대로 둔다. 실제 표준형에서는 나지 않는 음이라는 표시만 단다"
+   },
+   "calculator": "below_lowest",
+   "note": "A 클라리넷은 C♯3까지, 바셋 클라리넷은 더 아래까지 간다. 악기를 바꾸는 것은 사용자가 정한다"
+  },
+  {
+   "id": "CLR-R-02",
+   "topic": "이조",
+   "rule": "B♭ 클라리넷 악보에는 나는 음보다 반음 2개 높게 적는다. 조표도 장2도 위의 것을 쓴다.",
+   "enforcement": "hard",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "CLR-I-002"
+   ],
+   "ai_action": "편집기 안의 음은 모두 나는 음으로 두고, 악보로 낼 때만 옮긴다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보를 낼 때 항상 옮긴다",
+    "free": "악보를 낼 때 항상 옮긴다. 소리에는 영향이 없다"
+   },
+   "calculator": "to_written, written_key",
+   "note": "조표가 올림표 7개를 넘으면 이명동음 조로 적는다"
+  },
+  {
+   "id": "CLR-R-03",
+   "topic": "종류",
+   "rule": "이 데이터의 이조(−2)와 음역은 B♭ 소프라노에만 쓴다. A, E♭, 베이스 클라리넷에 옮겨 쓰지 않는다.",
+   "enforcement": "hard",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "CLR-I-002",
+    "CLR-I-004",
+    "CLR-I-007"
+   ],
+   "ai_action": "악기 이름이 다르면 이 데이터를 쓰지 않고 '조사 안 됨'이라고 알린다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "항상 지킨다",
+    "free": "항상 지킨다"
+   }
+  },
+  {
+   "id": "CLR-R-04",
+   "topic": "높은 음역",
+   "rule": "나는 음 B5(83)부터 위쪽은 다루기 어렵다고 알린다. 상한으로 자르지 않는다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "CLR-I-019",
+    "CLR-I-002"
+   ],
+   "ai_action": "긴 구간이 83 이상이면 어렵다는 표시를 달고 옥타브를 내린 안을 함께 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시하고 고칠 안을 낸다. 거절하지 않는다",
+    "free": "아무것도 하지 않는다"
+   },
+   "calculator": "is_hard_high",
+   "note": "최고음은 보류라(CLR-I-005, 006) 위쪽 한계는 말하지 않는다"
+  },
+  {
+   "id": "CLR-R-05",
+   "topic": "동시 발음",
+   "rule": "클라리넷 한 대에는 한 번에 한 음만 둔다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "CLR-I-008"
+   ],
+   "ai_action": "화음을 넣으려 하면 악기를 나눌지 묻는다",
+   "nature": "unconfirmed",
+   "about": "instrument",
+   "modes": {
+    "realistic": "묻고 사용자가 정하면 따른다",
+    "free": "그대로 둔다"
+   },
+   "note": "근거가 보류다. '클라리넷은 단선율 악기다'라고 사실처럼 말하지 않는다"
+  },
+  {
+   "id": "CLR-R-06",
+   "topic": "브레이크",
+   "rule": "나는 음 A♭4(68) 이하와 A4(69) 이상을 오가는 대목은 여러 손가락을 한꺼번에 움직인다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "CLR-I-010",
+    "CLR-I-013",
+    "CLR-I-014"
+   ],
+   "ai_action": "빠르게 되풀이해 오가는 대목만 알려 준다. 고치지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "알려 주기만 한다. 숙련된 연주자에게는 큰 문제가 아니라고 함께 적는다",
+    "free": "아무것도 하지 않는다"
+   },
+   "calculator": "crosses_break",
+   "musical": true
+  },
+  {
+   "id": "CLR-R-07",
+   "topic": "호흡",
+   "rule": "긴 음은 쓸 수 있지만 숨 쉴 자리는 남긴다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-020"
+   ],
+   "ai_action": "쉼표가 하나도 없는 긴 악구에서 숨 쉴 자리를 제안한다. 몇 초가 한계라고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "아무것도 하지 않는다"
+   },
+   "musical": true,
+   "note": "지속 시간의 숫자 근거는 없다(CLR-I-021)"
+  },
+  {
+   "id": "CLR-R-08",
+   "topic": "반복음",
+   "rule": "되풀이하는 음은 홑텅잉을 기본으로 본다. 더블·트리플 텅잉은 숙련된 연주자를 조건으로 하고 플루트만큼 흔하지 않다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-025",
+    "CLR-I-027",
+    "CLR-I-028"
+   ],
+   "ai_action": "더블·트리플 텅잉이 필요하다고 스스로 정하지 않는다. 빠르기 한계는 말하지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 함께 보인다",
+    "free": "아무것도 하지 않는다"
+   },
+   "musical": true,
+   "note": "빠르기의 숫자 근거는 없다(CLR-I-030)"
+  },
+  {
+   "id": "CLR-R-09",
+   "topic": "트릴·트레몰로",
+   "rule": "트릴과 트레몰로는 써도 된다. 브레이크를 걸치는 것은 표시한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "CLR-I-031",
+    "CLR-I-032",
+    "CLR-I-010"
+   ],
+   "ai_action": "나는 음 68과 69 사이를 걸치면 표시한다. 완전4도보다 넓은 트레몰로도 표시한다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "아무것도 하지 않는다"
+   },
+   "calculator": "trill_flags",
+   "musical": true,
+   "note": "아주 높은 음역도 어렵다고 하지만(TOR) 어느 음부터인지 자료에 없어 계산하지 않는다"
+  },
+  {
+   "id": "CLR-R-10",
+   "topic": "글리산도",
+   "rule": "글리산도는 이 주법을 익힌 연주자를 조건으로 쓴다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-034"
+   ],
+   "ai_action": "연주자에게 확인하라는 말을 함께 보인다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 보인다",
+    "free": "조건 없이 쓴다. 음원이 낼 수 있는지는 음원 쪽에서 따로 본다"
+   },
+   "note": "방향(올라가는 쪽이 쉽다)은 보류다(CLR-I-035)"
+  },
+  {
+   "id": "CLR-R-11",
+   "topic": "셈여림",
+   "rule": "전 음역에서 여리게도 세게도 쓸 수 있다. 아주 여린 서브톤은 가장 높은 음역에서는 자료가 갈린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-037",
+    "CLR-I-038"
+   ],
+   "ai_action": "서브톤을 높은 음역에 쓰면 자료가 갈린다고 알린다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "아무것도 하지 않는다"
+   },
+   "musical": true,
+   "note": "음원이 셈여림을 얼마나 담았는지는 다른 문제다"
+  },
+  {
+   "id": "CLR-R-12",
+   "topic": "음색",
+   "rule": "어두운 색을 원하면 브레이크 아래, 밝은 색을 원하면 브레이크 위를 제안한다. 아주 높은 음은 날카로워진다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-015",
+    "CLR-I-016",
+    "CLR-I-017"
+   ],
+   "ai_action": "제안할 때 '그렇게 들린다고 한다'고 말한다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "제안만 한다"
+   },
+   "musical": true
+  },
+  {
+   "id": "CLR-R-13",
+   "topic": "조",
+   "rule": "나는 음 기준으로 내림표가 많은 조는 B♭ 클라리넷에 관습적으로 어울린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-039"
+   ],
+   "ai_action": "조를 바꾸거나 A 클라리넷으로 바꾸라고 하지 않는다. 적는 조표만 보여 준다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "알려 주기만 한다",
+    "free": "아무것도 하지 않는다"
+   },
+   "musical": true,
+   "calculator": "written_key"
+  },
+  {
+   "id": "CLR-R-14",
+   "topic": "빠른 악구",
+   "rule": "빠른 음계는 이 악기에 잘 맞는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-036"
+   ],
+   "ai_action": "제안할 수 있다. 빠르기 한계는 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "제안만 한다"
+   },
+   "musical": true
+  },
+  {
+   "id": "CLR-R-15",
+   "topic": "쓰임",
+   "rule": "관현악에서 독주 선율을 맡길 수 있다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "CLR-I-040"
+   ],
+   "ai_action": "제안할 수 있다. 판타지·게임 음악에서 흔하다고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "제안만 한다"
+   },
+   "musical": true
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "최고음",
+   "enforcement": "none",
+   "why": "B♭이라고 밝힌 비백과 자료가 한 단체씩뿐이다. 보통 윗끝은 적는 음 G6(TOR), 연주해 녹음한 음은 적는 음 C♯7까지(UNSW)",
+   "claims": [
+    "CLR-I-005",
+    "CLR-I-006"
+   ],
+   "if_user_asks": "패치에서 소리 나는 건반으로만 검사하고 '악기 음역의 위쪽은 미확인'이라고 알린다"
+  },
+  {
+   "topic": "동시 발음 수",
+   "enforcement": "none",
+   "why": "읽은 자료 가운데 '한 번에 한 음'이라고 말한 것이 없다. 멀티포닉은 한 단체만 직접 말한다",
+   "claims": [
+    "CLR-I-008",
+    "CLR-I-009"
+   ],
+   "if_user_asks": "사용자가 직접 고르면 확인되지 않았다고 알리고 허용한다"
+  },
+  {
+   "topic": "레가토와 스타카토",
+   "enforcement": "none",
+   "why": "레가토는 TOR, 스타카토는 UNSW 하나씩만 문장으로 말한다. 못 한다는 뜻이 아니다",
+   "claims": [
+    "CLR-I-023",
+    "CLR-I-026"
+   ],
+   "if_user_asks": "사용자가 직접 고르면 확인되지 않았다고 알리고 허용한다"
+  },
+  {
+   "topic": "아래로 10도 이상 뛰는 슬러",
+   "enforcement": "none",
+   "why": "거의 불가능하다는 말이 TOR 한 곳에만 있다",
+   "claims": [
+    "CLR-I-024"
+   ],
+   "if_user_asks": "막지 않는다. 'TOR는 어렵다고 한다'고 출처를 붙여 알릴 수 있다"
+  },
+  {
+   "topic": "비브라토",
+   "enforcement": "none",
+   "why": "고전 음악에서 드물다는 말이 위키백과에만 있다",
+   "claims": [
+    "CLR-I-033"
+   ],
+   "if_user_asks": "사용자가 직접 고르면 확인되지 않았다고 알리고 허용한다"
+  },
+  {
+   "topic": "플러터 텅잉, 순환 호흡",
+   "enforcement": "none",
+   "why": "직접 말하는 자료가 모자란다",
+   "claims": [
+    "CLR-I-029",
+    "CLR-I-022"
+   ],
+   "if_user_asks": "사용자가 직접 고르면 확인되지 않았다고 알리고 허용한다"
+  },
+  {
+   "topic": "반복음 빠르기, 한 호흡의 길이",
+   "enforcement": "none",
+   "why": "숫자를 말한 자료가 없다",
+   "claims": [
+    "CLR-I-030",
+    "CLR-I-021"
+   ],
+   "if_user_asks": "숫자로 답하지 않는다"
+  },
+  {
+   "topic": "글리산도의 방향, 스로트 음의 음색",
+   "enforcement": "none",
+   "why": "한 단체만 말한다",
+   "claims": [
+    "CLR-I-035",
+    "CLR-I-018"
+   ],
+   "if_user_asks": "출처를 붙여 알릴 수 있다"
+  },
+  {
+   "topic": "피해야 할 손가락 진행",
+   "enforcement": "none",
+   "why": "음 이름으로 적은 자료를 찾지 못했다",
+   "claims": [
+    "CLR-I-042"
+   ],
+   "if_user_asks": "모른다고 답한다"
+  },
+  {
+   "topic": "판타지·게임 음악에서의 쓰임",
+   "enforcement": "none",
+   "why": "근거 없음",
+   "claims": [
+    "CLR-I-041"
+   ],
+   "if_user_asks": "모른다고 답한다. 관현악에서의 쓰임을 게임 음악의 관행처럼 말하지 않는다"
+  }
+ ],
+ "rev": 1
+}

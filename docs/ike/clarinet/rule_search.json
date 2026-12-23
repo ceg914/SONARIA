@@ -1,0 +1,97 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "clarinet",
+ "rules_rev": 1,
+ "checks": {
+  "CLR-R-01": {
+   "question": "표준 B♭ 클라리넷으로 나는 음인가",
+   "cases": 128,
+   "judged": 96,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "CLR-R-02 음": {
+   "question": "적는 음을 옮기면 자료가 적은 진동수가 되는가(적는 E3은 약 147 Hz, B4는 약 440 Hz)",
+   "cases": 2,
+   "judged": 2,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "CLR-R-02 왕복": {
+   "question": "나는 음 → 적는 음 → 나는 음이 제자리인가",
+   "cases": 128,
+   "judged": 128,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "CLR-R-02 조표": {
+   "question": "적는 조의 음계를 장2도 내리면 나는 조의 음계인가, 조표가 7개 이내인가",
+   "cases": 15,
+   "judged": 15,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "CLR-R-06": {
+   "question": "두 음 사이에서 레지스터 키가 바뀌는가",
+   "cases": 1035,
+   "judged": 1035,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "CLR-R-09": {
+   "question": "브레이크 표시가 레지스터 키가 바뀌는 음정에만 붙는가",
+   "cases": 1035,
+   "judged": 1035,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "CLR-R-04": {
+   "question": "알티시모(12도 운지가 끝난 다음 음부터)인가",
+   "cases": 46,
+   "judged": 46,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  }
+ },
+ "not_searchable": [
+  "CLR-R-03",
+  "CLR-R-05",
+  "CLR-R-07",
+  "CLR-R-08",
+  "CLR-R-10",
+  "CLR-R-11",
+  "CLR-R-12",
+  "CLR-R-13",
+  "CLR-R-14",
+  "CLR-R-15"
+ ],
+ "note": "not_searchable은 셀 수 있는 조건이 없는 규칙이다. 반례가 없다는 뜻이 아니라 찾아보지 못했다는 뜻이다"
+}
