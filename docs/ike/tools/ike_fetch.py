@@ -63,12 +63,17 @@ def main():
         if not stem or (txt / f"{stem}.txt").is_file():
             continue
         url = s.get("permalink") or s["url"]
-        dst = raw / f"{stem}.html"
+        ext = Path(s["url"].split("?")[0]).suffix.lower()
+        dst = raw / f"{stem}{ext if ext in ('.pdf', '.xml') else '.html'}"
         r = subprocess.run(["curl", "-sSL", "--fail", "--max-time", "40", "-A", "Mozilla/5.0 (IKE source check)", "-o", str(dst), "--", url], capture_output=True, text=True)
         if r.returncode:
             print("실패", s["source_id"], url, r.stderr.strip()[:160])
             continue
-        (txt / f"{stem}.txt").write_text(html_to_text(dst.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+        if dst.suffix == ".pdf":
+            subprocess.run(["pdftotext", str(dst), str(txt / f"{stem}.txt")], check=True)
+        else:
+            t = dst.read_text(encoding="utf-8", errors="replace")
+            (txt / f"{stem}.txt").write_text(t if dst.suffix == ".xml" else html_to_text(t), encoding="utf-8")
         print("받음", s["source_id"], url)
 
 
