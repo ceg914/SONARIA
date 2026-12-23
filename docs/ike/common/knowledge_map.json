@@ -18,6 +18,11 @@
    "profile_id": "profile.clarinet.bb_soprano",
    "data": "docs/ike/clarinet/clarinet_approved.json",
    "status": "partial_accepted"
+  },
+  {
+   "profile_id": "profile.violin.modern_acoustic",
+   "data": "docs/ike/violin/violin_approved.json",
+   "status": "partial_accepted"
   }
  ],
  "patches": [
@@ -111,6 +116,19 @@
    "measurement": null,
    "claims": null,
    "note": "SoundFont의 GM 71번. 위와 같다"
+  },
+  {
+   "patch_id": "vsco2ce.violin_ks",
+   "file": "/root/step0-samples/vsco2ce/SViolin-KS.sfz",
+   "sha256": "f1132aa28f4956668f003d39f3c4f7b46e3bb367003010225a5557fc8dab91ea",
+   "library": "VSCO 2 CE",
+   "license": "CC0-1.0",
+   "knowledge": "profile.violin.modern_acoustic",
+   "kinship": "same_instrument",
+   "recorded_instrument": "바이올린(독주)",
+   "measurement": "docs/ike/violin/patch_results_ks.json",
+   "claims": "docs/ike/violin/patch_claims_ks.json",
+   "note": "정식 판정은 명세 4판. 청취 전"
   }
  ],
  "presets": [

@@ -357,5 +357,139 @@
    "if_user_asks": "손을 늘려 잡는다고 알리고 막지 않는다"
   }
  ],
- "rev": 1
+ "rev": 1,
+ "patch_rules": {
+  "patch": "vsco2ce.violin_ks",
+  "measured_in": "docs/ike/violin/patch_results_ks.json",
+  "rules": [
+   {
+    "id": "VLK-R-01",
+    "topic": "소리 나는 건반",
+    "rule": "SViolin-KS.sfz의 연주 건반은 55~96번이고 36~39번은 지속음·트레몰로·스피카토·피치카토를 고른다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "VLK-P-001",
+     "VLK-P-002",
+     "VLK-P-003"
+    ],
+    "ai_action": "97번부터는 이 음원에서 소리가 나지 않는다고 알린다. 옥타브를 옮기지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "note": "실제 악기는 E7(100)까지 낸다는 근거가 있다(VLN-I-006)"
+   },
+   {
+    "id": "VLK-R-02",
+    "topic": "피치카토의 빠지는 음",
+    "rule": "피치카토 95번과 96번은 칠 때마다 무작위로 소리가 나지 않을 수 있다. 77번도 velocity 62 이하에서 그렇다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "VLK-E-001",
+     "VLK-P-005"
+    ],
+    "ai_action": "이 자리에 피치카토가 있으면 소리가 빠질 수 있다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "note": "40번씩 쳐서 95번 24번, 96번 20번, 77번(velocity 62 이하) 21번이 빠졌다(variant_gap_ks.json). 명세 4판의 PE-08은 이 결함을 찾지 못했다"
+   },
+   {
+    "id": "VLK-R-03",
+    "topic": "긴 음",
+    "rule": "루프가 없어 계속 눌러도 녹음이 끝나면 소리도 끝난다. velocity 100으로 잰 57·76·93번에서 지속음은 11.6~16.2초, 트레몰로는 5.5~7.2초에 끝난다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "VLK-P-007",
+     "VLK-E-007"
+    ],
+    "ai_action": "트레몰로가 5초보다 길거나 지속음이 11초보다 길면 끝까지 이어지지 않을 수 있다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "note": "한 활의 길이가 아니다"
+   },
+   {
+    "id": "VLK-R-04",
+    "topic": "트레몰로의 음높이",
+    "rule": "트레몰로 59~65번은 29.9~32.9센트 낮다. 지속음은 42개 건반 가운데 83번만 20.1센트 낮아 경고다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "VLK-E-002"
+    ],
+    "ai_action": "트레몰로를 다른 악기와 겹치면 음이 낮게 들릴 수 있다고 알린다. 음높이를 스스로 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "note": "귀로 확인하지 않았다"
+   },
+   {
+    "id": "VLK-R-05",
+    "topic": "이웃 건반의 크기",
+    "rule": "velocity 100에서 이웃한 건반의 크기 차가 큰 자리가 있다. 가장 큰 곳은 지속음 58-59번 8.06 dB, 트레몰로 89-90번 6.24 dB, 스피카토 58-59번 12.51 dB, 피치카토 75-76번 15.14 dB다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "VLK-E-009"
+    ],
+    "ai_action": "선율이 이 자리를 지나면 크기가 갑자기 달라질 수 있다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "note": "실제 바이올린의 음역별 크기가 아니다"
+   },
+   {
+    "id": "VLK-R-06",
+    "topic": "반복음",
+    "rule": "지속음과 트레몰로는 같은 음을 되풀이하면 같은 녹음이 나온다. 스피카토와 피치카토는 녹음 두 가지를 바꿔 쓴다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "VLK-P-005",
+     "VLK-E-008"
+    ],
+    "ai_action": "지속음을 빠르게 되풀이하면 기계처럼 들릴 수 있다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "note": "귀로 확인하지 않았다"
+   }
+  ]
+ }
 }

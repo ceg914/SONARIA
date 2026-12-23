@@ -1,0 +1,1783 @@
+{
+ "schema": "ike.template_claims.v1",
+ "template_sha256": "2e205ba158181da282376944a152cc5ea3ed25545dc8bd29d949e7d7c44ad731",
+ "claims": [
+  {
+   "id": "VLK-P-001",
+   "layer": "patch",
+   "profile_field": "patch.key_range",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "이 패치의 영역은 55~96번 건반을 덮는다. 키스위치별로는 C2 Sustain Vibrato 55~96번, C#2 Tremolo 55~96번, D2 Spiccato 55~96번, D#2 Pizzicato 55~96번이다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-02",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "union": [
+     55,
+     96
+    ],
+    "per_keyswitch": {
+     "C2 Sustain Vibrato": [
+      55,
+      96
+     ],
+     "C#2 Tremolo": [
+      55,
+      96
+     ],
+     "D2 Spiccato": [
+      55,
+      96
+     ],
+     "D#2 Pizzicato": [
+      55,
+      96
+     ]
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VLK-P-002",
+   "layer": "patch",
+   "profile_field": "patch.keyswitch_zone",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치 건반은 36~39번이고 연주 건반(55~96번)과 겹치지 않는다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "keyswitch_midi": [
+     36,
+     39
+    ],
+    "playing_midi": [
+     55,
+     96
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VLK-P-003",
+   "layer": "patch",
+   "profile_field": "patch.articulations",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치로 고르는 소리는 4가지이고 파일에 적힌 이름은 C2 Sustain Vibrato, C#2 Tremolo, D2 Spiccato, D#2 Pizzicato이다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "36": "C2 Sustain Vibrato",
+    "37": "C#2 Tremolo",
+    "38": "D2 Spiccato",
+    "39": "D#2 Pizzicato"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VLK-P-004",
+   "layer": "patch",
+   "profile_field": "patch.velocity_layers",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반마다의 속도층(괄호는 velocity 구간). C2 Sustain Vibrato: 55~96번 2단(0~62, 63~127). C#2 Tremolo: 55~93번 2단(0~62, 63~127), 94~96번 1단(0~127). D2 Spiccato: 55~96번 2단(0~62, 63~127). D#2 Pizzicato: 55번 3단(0~62, 0~127, 63~127), 56~84번 2단(0~62, 63~127), 85~96번 1단(0~127).",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-04",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "layers": [
+     {
+      "keys": [
+       [
+        55,
+        96
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        55,
+        93
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        94,
+        96
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        55,
+        96
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        55,
+        55
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        0,
+        127
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        56,
+        84
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        85,
+        96
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        127
+       ]
+      ]
+     }
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLK-P-005",
+   "layer": "patch",
+   "profile_field": "patch.variation",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "같은 음을 되풀이할 때 바꿔 쓰는 녹음이 있다: 무작위 변주 D#2 Pizzicato; 라운드로빈 D2 Spiccato. 나머지 키스위치에는 없다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-05",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "variation": true
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VLK-P-006",
+   "layer": "patch",
+   "profile_field": "patch.sample_map",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "C2 Sustain Vibrato, D2 Spiccato: 녹음한 음은 15개(55·57·60·64·67·69·72·76·79·81·84·88·91·93·96번)이고, 녹음이 없는 건반은 다른 음의 녹음을 가장 많게는 2반음 옮겨서 낸다. C#2 Tremolo: 녹음한 음은 14개(55·57·60·64·67·69·72·76·79·81·84·88·91·96번)이고, 녹음이 없는 건반은 다른 음의 녹음을 가장 많게는 2반음 옮겨서 낸다. D#2 Pizzicato: 녹음한 음은 13개(55·57·60·64·67·69·72·76·79·81·88·93·96번)이고, 녹음이 없는 건반은 다른 음의 녹음을 가장 많게는 3반음 옮겨서 낸다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-11",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-11",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "sample_roots": [
+     55,
+     57,
+     60,
+     64,
+     67,
+     69,
+     72,
+     76,
+     79,
+     81,
+     84,
+     88,
+     91,
+     93,
+     96
+    ],
+    "max_shift_semitones": 3,
+    "recorded_notes": 15,
+    "per_keyswitch": {
+     "36": {
+      "recorded_notes": 15,
+      "max_shift_semitones": 2
+     },
+     "38": {
+      "recorded_notes": 15,
+      "max_shift_semitones": 2
+     },
+     "37": {
+      "recorded_notes": 14,
+      "max_shift_semitones": 2
+     },
+     "39": {
+      "recorded_notes": 13,
+      "max_shift_semitones": 3
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLK-P-007",
+   "layer": "patch",
+   "profile_field": "patch.sustain_loop",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "샘플을 되풀이하는 영역이 없다(SFZ의 loop 규정과 WAV의 루프 표시로 정함). 누르고 있어도 녹음이 끝나면 소리도 끝난다. 음을 옮겨 내는 건반에서는 녹음의 재생 길이도 그 비율만큼 달라진다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-06",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "loops": false
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "absent"
+  },
+  {
+   "id": "VLK-P-008",
+   "layer": "patch",
+   "profile_field": "patch.techniques_named",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "라벨과 샘플 이름에서 정해 둔 연주법 이름 13가지(staccato, vibrato, legato, flutter_tongue, double_tongue, triple_tongue, harmonics, multiphonics, glissando, pres_de_la_table, damped, bisbigliando, nail)를 찾았고, 나온 것은 vibrato이다. 나오지 않은 연주법과 이 목록에 없는 연주법은 '없음'이 아니라 '미확인'이다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-08",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "techniques_named": [
+     "vibrato"
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VLK-P-009",
+   "layer": "patch",
+   "profile_field": "patch.recording_end",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리가 남은 채 끝나는 녹음이 10개 있다: 55번의 LLVln_Pizz_G3_p_RR1.wav(-35 dB), 56~58번의 LLVln_ArcoVib_A3_p.wav(-39.9 dB), 56~58번의 LLVln_Pizz_A3_p_RR1.wav(-29 dB), 56~58번의 LLVln_Pizz_A3_p_RR2.wav(-28.6 dB), 66~67번의 LLVln_ArcoVib_G4_f.wav(-39.7 dB), 68~70번의 LLVln_ArcoVib_A4_p.wav(-35.1 dB), 68~70번의 LLVln_Pizz_A4_p_RR1.wav(-36.3 dB), 68~70번의 LLVln_Pizz_A4_p_RR2.wav(-35.3 dB), 74~77번의 LLVln_ArcoVib_E5_p.wav(-36.3 dB), 86~89번의 LLVln_ArcoVib_E6_p.wav(-37.6 dB). 마지막 50 ms와 가장 큰 구간의 차이가 40 dB에 못 미친다는 뜻이고, 귀에 끊겨 들리는지는 듣지 않았다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PF-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-12",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "cut_keys": [
+     [
+      55,
+      58
+     ],
+     [
+      66,
+      70
+     ],
+     [
+      74,
+      77
+     ],
+     [
+      86,
+      89
+     ]
+    ],
+    "cut_recordings": 10,
+    "end_db": {
+     "LLVln_Pizz_G3_p_RR1.wav": -35.0,
+     "LLVln_ArcoVib_A3_p.wav": -39.9,
+     "LLVln_Pizz_A3_p_RR1.wav": -29.0,
+     "LLVln_Pizz_A3_p_RR2.wav": -28.6,
+     "LLVln_ArcoVib_G4_f.wav": -39.7,
+     "LLVln_ArcoVib_A4_p.wav": -35.1,
+     "LLVln_Pizz_A4_p_RR1.wav": -36.3,
+     "LLVln_Pizz_A4_p_RR2.wav": -35.3,
+     "LLVln_ArcoVib_E5_p.wav": -36.3,
+     "LLVln_ArcoVib_E6_p.wav": -37.6
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial"
+  },
+  {
+   "id": "VLK-E-001",
+   "layer": "engine",
+   "profile_field": "engine.sounding_keys",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치 건반을 뺀 0~127번의 모든 건반을 velocity 100으로 쳤다. C2 Sustain Vibrato: 55~96번에서 피크가 -60 dBFS 이상인 소리가 난다. C#2 Tremolo: 55~96번에서 피크가 -60 dBFS 이상인 소리가 난다. D2 Spiccato: 55~96번에서 피크가 -60 dBFS 이상인 소리가 난다. D#2 Pizzicato: 55~94번에서 피크가 -60 dBFS 이상인 소리가 난다. 영역이 있는데 소리가 모자란 건반은 95~96번이다(-90 dBFS에도 못 미쳐 소리가 없는 것으로 보는 건반 95~96번, 소리가 너무 작은 건반 없음).",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-01",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-01",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": [
+      [
+       55,
+       96
+      ]
+     ],
+     "37": [
+      [
+       55,
+       96
+      ]
+     ],
+     "38": [
+      [
+       55,
+       96
+      ]
+     ],
+     "39": [
+      [
+       55,
+       94
+      ]
+     ]
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-002",
+   "layer": "engine",
+   "profile_field": "engine.pitch",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "평균율(A4=440)과 비교한 음높이, velocity 100. C2 Sustain Vibrato: 소리 나는 건반(55~96번) 가운데 42개를 판정했고 중앙값은 -0.8센트, 가장 큰 오차는 20.1센트다. 20센트를 넘은 건반: 83번 20.1센트 낮음. 판정은 경고이다(이유: 오차). C#2 Tremolo: 소리 나는 건반(55~96번) 가운데 42개를 판정했고 중앙값은 -5.5센트, 가장 큰 오차는 32.9센트다. 20센트를 넘은 건반: 59~65번 29.9~32.9센트 낮음, 77번 22.1센트 낮음. 판정은 경고이다(이유: 오차). D2 Spiccato: 소리 나는 건반(55~96번) 가운데 1개를 판정했고 중앙값은 1.2센트, 가장 큰 오차는 1.2센트다. 음높이를 잴 구간(발음 뒤 0.3초부터 피크보다 30 dB 작아질 때까지)이 0.2초에 못 미쳐 판정하지 않은 건반은 41개다(55~61번, 63~96번, 가장 큰 측정값 32.9센트). 판정은 합격이다. D#2 Pizzicato: 소리 나는 건반(55~94번) 가운데 10개를 판정했고 중앙값은 -13.6센트, 가장 큰 오차는 19.9센트다. 음높이를 잴 구간(발음 뒤 0.3초부터 피크보다 30 dB 작아질 때까지)이 0.2초에 못 미쳐 판정하지 않은 건반은 30개다(56~58번, 61번, 66~67번, 70~75번, 77~94번, 가장 큰 측정값 4286.7센트). 판정은 합격이다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-02",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "by_keyswitch": {
+     "36": {
+      "result": "WARN",
+      "keys_judged": 42,
+      "median_cents": -0.8,
+      "worst_abs_cents": 20.1,
+      "over_20": {
+       "83": -20.1
+      },
+      "short_note_keys": 0,
+      "short_worst_abs_cents": null,
+      "methods_disagree": []
+     },
+     "37": {
+      "result": "WARN",
+      "keys_judged": 42,
+      "median_cents": -5.5,
+      "worst_abs_cents": 32.9,
+      "over_20": {
+       "59": -30.4,
+       "60": -29.9,
+       "61": -30.1,
+       "62": -32.5,
+       "63": -32.6,
+       "64": -32.8,
+       "65": -32.9,
+       "77": -22.1
+      },
+      "short_note_keys": 0,
+      "short_worst_abs_cents": null,
+      "methods_disagree": []
+     },
+     "38": {
+      "result": "PASS",
+      "keys_judged": 1,
+      "median_cents": 1.2,
+      "worst_abs_cents": 1.2,
+      "over_20": {},
+      "short_note_keys": 41,
+      "short_worst_abs_cents": 32.9,
+      "methods_disagree": []
+     },
+     "39": {
+      "result": "PASS",
+      "keys_judged": 10,
+      "median_cents": -13.6,
+      "worst_abs_cents": 19.9,
+      "over_20": {},
+      "short_note_keys": 30,
+      "short_worst_abs_cents": 4286.7,
+      "methods_disagree": []
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-003",
+   "layer": "engine",
+   "profile_field": "engine.keyswitch",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "76번 건반에서 키스위치마다 서로 다른 녹음을 고르고 파형도 다르다. 키스위치만 눌렀을 때의 피크는 가장 큰 것이 -240 dBFS다. 한 번 누른 뒤 이어서 친 10음에서 그 소리가 유지된 횟수는 C2 Sustain Vibrato 10, C#2 Tremolo 10, D2 Spiccato 10, D#2 Pizzicato 10이다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "key": 76,
+    "same_sound_pairs": [],
+    "persist_of_10": {
+     "36": 10,
+     "37": 10,
+     "38": 10,
+     "39": 10
+    },
+    "keyswitch_alone_peak_dbfs": {
+     "36": -240.0,
+     "37": -240.0,
+     "38": -240.0,
+     "39": -240.0
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-004",
+   "layer": "engine",
+   "profile_field": "engine.velocity",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 8부터 127까지 7 간격으로 18단계를 쳤다. C2 Sustain Vibrato: 잰 건반 57·76·93번에서 한 단계 더 세게 칠 때 1 dB 넘게 작아진 곳이 없다. velocity 8과 127의 크기 차는 51.7~54.3 dB다. 속도층이 바뀌는 경계에서 크기가 6 dB 넘게 달라지는 곳(경고. +는 커짐, -는 작아짐. 경계 바로 아래와 위를 따로 쳐서 잰 값이라 위의 단계별 감소와 다를 수 있다): 93번 velocity 63(+6.51 dB). C#2 Tremolo: 잰 건반 57·76·93번에서 57번(5.41 dB), 76번(3.03 dB)은 한 단계 더 세게 쳤는데 1 dB 넘게 작아지는 곳이 있다(불합격. 괄호는 이웃한 두 단계 사이의 가장 큰 감소). velocity 8과 127의 크기 차는 40.6~48.5 dB다. 속도층이 바뀌는 경계에서 크기가 6 dB 넘게 달라지는 곳(경고. +는 커짐, -는 작아짐. 경계 바로 아래와 위를 따로 쳐서 잰 값이라 위의 단계별 감소와 다를 수 있다): 57번 velocity 63(-7.14 dB). D2 Spiccato: 잰 건반 57·76·93번에서 한 단계 더 세게 칠 때 1 dB 넘게 작아진 곳이 없다. velocity 8과 127의 크기 차는 45.2~49.4 dB다. D#2 Pizzicato: 잰 건반 57·76·93번에서 한 단계 더 세게 칠 때 1 dB 넘게 작아진 곳이 없다. velocity 8과 127의 크기 차는 44.1~57.7 dB다. 속도층이 바뀌는 경계에서 크기가 6 dB 넘게 달라지는 곳(경고. +는 커짐, -는 작아짐. 경계 바로 아래와 위를 따로 쳐서 잰 값이라 위의 단계별 감소와 다를 수 있다): 57번 velocity 63(+11.32 dB).",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-04",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": {
+      "result": "WARN",
+      "keys": {
+       "57": {
+        "worst_drop_db": 0,
+        "range_db": 51.7
+       },
+       "76": {
+        "worst_drop_db": 0,
+        "range_db": 53.6
+       },
+       "93": {
+        "worst_drop_db": 0,
+        "range_db": 54.3
+       }
+      }
+     },
+     "37": {
+      "result": "FAIL",
+      "keys": {
+       "57": {
+        "worst_drop_db": 5.41,
+        "range_db": 40.6
+       },
+       "76": {
+        "worst_drop_db": 3.03,
+        "range_db": 43.0
+       },
+       "93": {
+        "worst_drop_db": 0,
+        "range_db": 48.5
+       }
+      }
+     },
+     "38": {
+      "result": "PASS",
+      "keys": {
+       "57": {
+        "worst_drop_db": 0,
+        "range_db": 47.1
+       },
+       "76": {
+        "worst_drop_db": 0.79,
+        "range_db": 45.2
+       },
+       "93": {
+        "worst_drop_db": 0,
+        "range_db": 49.4
+       }
+      }
+     },
+     "39": {
+      "result": "WARN",
+      "keys": {
+       "57": {
+        "worst_drop_db": 0,
+        "range_db": 57.7
+       },
+       "76": {
+        "worst_drop_db": 0.96,
+        "range_db": 44.1
+       },
+       "93": {
+        "worst_drop_db": 0,
+        "range_db": 47.7
+       }
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-005",
+   "layer": "engine",
+   "profile_field": "engine.onset_latency",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "음을 시작한 뒤 처음 0.3초 안의 최대 크기의 10%에 이르기까지 걸리는 시간. C2 Sustain Vibrato: 소리 나는 모든 건반(55~96번)의 중앙값은 velocity 100에서 2.6 ms, 40에서 6.8 ms이고, velocity 100에서 건반에 따라 0.8~25.9 ms다. C#2 Tremolo: 소리 나는 모든 건반(55~96번)의 중앙값은 velocity 100에서 10.9 ms, 40에서 17.3 ms이고, velocity 100에서 건반에 따라 6~25.2 ms다. D2 Spiccato: 소리 나는 모든 건반(55~96번)의 중앙값은 velocity 100에서 8.3 ms, 40에서 11.2 ms이고, velocity 100에서 건반에 따라 1.1~12.3 ms다. D#2 Pizzicato: 소리 나는 모든 건반(55~94번)의 중앙값은 velocity 100에서 1.6 ms, 40에서 1.7 ms이고, velocity 100에서 건반에 따라 0.7~19.7 ms다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-05",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "측정",
+    "by_keyswitch": {
+     "36": {
+      "grade": "A",
+      "median_t10_ms_vel100": 2.6,
+      "median_t10_ms_vel40": 6.8,
+      "range_ms_vel100": [
+       0.8,
+       25.9
+      ]
+     },
+     "37": {
+      "grade": "A",
+      "median_t10_ms_vel100": 10.9,
+      "median_t10_ms_vel40": 17.3,
+      "range_ms_vel100": [
+       6.0,
+       25.2
+      ]
+     },
+     "38": {
+      "grade": "A",
+      "median_t10_ms_vel100": 8.3,
+      "median_t10_ms_vel40": 11.2,
+      "range_ms_vel100": [
+       1.1,
+       12.3
+      ]
+     },
+     "39": {
+      "grade": "A",
+      "median_t10_ms_vel100": 1.6,
+      "median_t10_ms_vel40": 1.7,
+      "range_ms_vel100": [
+       0.7,
+       19.7
+      ]
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-006",
+   "layer": "engine",
+   "profile_field": "engine.envelope",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반을 0.8초 누르고 뗐다. C2 Sustain Vibrato: 잰 건반 57·76·93번. 57·76·93번은 뗀 지 1초 뒤에 소리가 남아 있지 않고, 계속 누르면 그때도 소리가 이어진다. 그래서 차이를 dB로 적지 않는다. 뗀 때부터 음의 피크보다 60 dB 작아지기까지 57번 620.2 ms, 76번 574.9 ms, 93번 559.7 ms다. C#2 Tremolo: 잰 건반 57·76·93번. 57·76·93번은 뗀 지 1초 뒤에 소리가 남아 있지 않고, 계속 누르면 그때도 소리가 이어진다. 그래서 차이를 dB로 적지 않는다. 뗀 때부터 음의 피크보다 60 dB 작아지기까지 57번 456.2 ms, 76번 449.3 ms, 93번 518.4 ms다. D2 Spiccato: 잰 건반 57·76·93번. 뗀 지 1초 뒤의 크기를 계속 누른 경우와 비교하면 76번 -19.9 dB다(음수는 더 작음). 57·93번은 계속 눌러도 1초 뒤에는 소리가 거의 남지 않아 견주지 않는다. 뗀 때부터 음의 피크보다 60 dB 작아지기까지 57번 476.3 ms, 76번 215.9 ms, 93번 107.7 ms다. D#2 Pizzicato: 잰 건반 57·76·93번. 뗀 지 1초 뒤의 크기를 계속 누른 경우와 비교하면 57번 -19.1 dB, 76번 -19.1 dB다(음수는 더 작음). 93번은 계속 눌러도 1초 뒤에는 소리가 거의 남지 않아 견주지 않는다. 뗀 때부터 음의 피크보다 60 dB 작아지기까지 57번 500.2 ms, 76번 702.6 ms다. 93번은 떼기 전에 이미 피크보다 60 dB 넘게 작아져 있어 건반을 뗀 효과를 말할 수 없다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-06",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "측정",
+    "by_keyswitch": {
+     "36": {
+      "57": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 620.2
+      },
+      "76": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 574.9
+      },
+      "93": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 559.7
+      }
+     },
+     "37": {
+      "57": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 456.2
+      },
+      "76": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 449.3
+      },
+      "93": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 518.4
+      }
+     },
+     "38": {
+      "57": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 476.3
+      },
+      "76": {
+       "release_effect_at_1s_db": -19.9,
+       "release_to_-60db_ms": 215.9
+      },
+      "93": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 107.7
+      }
+     },
+     "39": {
+      "57": {
+       "release_effect_at_1s_db": -19.1,
+       "release_to_-60db_ms": 500.2
+      },
+      "76": {
+       "release_effect_at_1s_db": -19.1,
+       "release_to_-60db_ms": 702.6
+      },
+      "93": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 0.0
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-007",
+   "layer": "engine",
+   "profile_field": "engine.max_sustain",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 100으로 30초 동안 눌렀다. C2 Sustain Vibrato: 건반 57·76·93번의 소리는 16.238초, 13.408초, 11.632초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 14개를 따로 쟀다. 14개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 9.7~15.3초 걸린다. C#2 Tremolo: 건반 57·76·93번의 소리는 7.184초, 6.325초, 5.53초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 14개를 따로 쟀다. 14개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 4.5~9.8초 걸린다. D2 Spiccato: 건반 57·76·93번의 소리는 1.327초, 1.086초, 1.078초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 14개를 따로 쟀다. 14개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 0.3~0.7초 걸린다. D#2 Pizzicato: 건반 57·76·93번의 소리는 1.748초, 2.201초, 0.743초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 14개를 따로 쟀다. 14개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 0.2~4.6초 걸린다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-07",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-07",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "looped": false,
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "last_sound_s": {
+       "57": 16.238,
+       "76": 13.408,
+       "93": 11.632
+      },
+      "ended_by_recording": []
+     },
+     "37": {
+      "result": "PASS",
+      "last_sound_s": {
+       "57": 7.184,
+       "76": 6.325,
+       "93": 5.53
+      },
+      "ended_by_recording": []
+     },
+     "38": {
+      "result": "PASS",
+      "last_sound_s": {
+       "57": 1.327,
+       "76": 1.086,
+       "93": 1.078
+      },
+      "ended_by_recording": []
+     },
+     "39": {
+      "result": "PASS",
+      "last_sound_s": {
+       "57": 1.748,
+       "76": 2.201,
+       "93": 0.743
+      },
+      "ended_by_recording": []
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-008",
+   "layer": "engine",
+   "profile_field": "engine.repetition",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "같은 음을 125 ms와 500 ms 간격으로 8번씩 쳤다. C2 Sustain Vibrato: 잰 건반 57·76·93번. 500 ms 간격으로 판정하면 음은 모두 문턱(RMS -60 dBFS)을 넘지만 칠 때마다 같은 파형인 건반이 있다(경고). 서로 다른 파형의 수는 57번 1개, 76번 1개, 93번 1개다. C#2 Tremolo: 잰 건반 57·76·93번. 500 ms 간격으로 판정하면 음은 모두 문턱(RMS -60 dBFS)을 넘지만 칠 때마다 같은 파형인 건반이 있다(경고). 서로 다른 파형의 수는 57번 1개, 76번 1개, 93번 1개다. D2 Spiccato: 잰 건반 57·76·93번. 두 간격 모두로 판정하면 음은 모두 문턱(RMS -60 dBFS)을 넘지만 크기가 3 dB 넘게 다른 건반이 있다(경고). 서로 다른 파형의 수는 57번 2개, 76번 2개, 93번 2개다. D#2 Pizzicato: 잰 건반 57·76·93번. 두 간격 모두로 판정하면 음이 모두 문턱(RMS -60 dBFS)을 넘고, 잰 건반마다 파형이 둘 이상이다(합격). 서로 다른 파형의 수는 57번 2개, 76번 2개, 93번 2개다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-08",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "by_keyswitch": {
+     "36": {
+      "result": "WARN",
+      "reason": "same_waveform",
+      "distinct_waveforms": {
+       "57": 1,
+       "76": 1,
+       "93": 1
+      },
+      "min_repeat_ms": {
+       "57": 125,
+       "76": 125,
+       "93": 125
+      }
+     },
+     "37": {
+      "result": "WARN",
+      "reason": "same_waveform",
+      "distinct_waveforms": {
+       "57": 1,
+       "76": 1,
+       "93": 1
+      },
+      "min_repeat_ms": {
+       "57": 125,
+       "76": 125,
+       "93": 125
+      }
+     },
+     "38": {
+      "result": "WARN",
+      "reason": "uneven",
+      "distinct_waveforms": {
+       "57": 2,
+       "76": 2,
+       "93": 2
+      },
+      "min_repeat_ms": {
+       "57": 125,
+       "76": 125,
+       "93": 125
+      }
+     },
+     "39": {
+      "result": "PASS",
+      "reason": null,
+      "distinct_waveforms": {
+       "57": 2,
+       "76": 2,
+       "93": 2
+      },
+      "min_repeat_ms": {
+       "57": 125,
+       "76": 125,
+       "93": 125
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-009",
+   "layer": "engine",
+   "profile_field": "engine.level_uniformity",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리 나는 모든 건반을 velocity 100으로 쳐서 0.1~1초의 크기를 쟀다. C2 Sustain Vibrato: 55~96번에서 이웃한 건반의 차는 가장 큰 곳이 8.06 dB이고(불합격) 전체 폭은 8.92 dB다. 4 dB를 넘는 자리는 2곳이다: 58-59(8.06 dB), 85-86(7.32 dB). C#2 Tremolo: 55~96번에서 이웃한 건반의 차는 가장 큰 곳이 6.24 dB이고(불합격) 전체 폭은 7.3 dB다. 4 dB를 넘는 자리는 2곳이다: 89-90(6.24 dB), 55-56(4.21 dB). D2 Spiccato: 55~96번에서 이웃한 건반의 차는 가장 큰 곳이 12.51 dB이고(불합격) 전체 폭은 13.3 dB다. 4 dB를 넘는 자리는 4곳이다: 58-59(12.51 dB), 55-56(10.26 dB), 89-90(7.22 dB), 77-78(4.02 dB). D#2 Pizzicato: 55~94번에서 이웃한 건반의 차는 가장 큰 곳이 15.14 dB이고(불합격) 전체 폭은 22.37 dB다. 4 dB를 넘는 자리는 9곳이다: 75-76(15.14 dB), 58-59(14.7 dB), 90-91(8.74 dB), 55-56(7.28 dB), 84-85(6.35 dB) 등.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-09",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": {
+      "result": "FAIL",
+      "worst_adjacent_db": 8.06,
+      "over_4db": {
+       "58-59": 8.06,
+       "85-86": 7.32
+      },
+      "total_spread_db": 8.92
+     },
+     "37": {
+      "result": "FAIL",
+      "worst_adjacent_db": 6.24,
+      "over_4db": {
+       "55-56": 4.21,
+       "89-90": 6.24
+      },
+      "total_spread_db": 7.3
+     },
+     "38": {
+      "result": "FAIL",
+      "worst_adjacent_db": 12.51,
+      "over_4db": {
+       "55-56": 10.26,
+       "58-59": 12.51,
+       "77-78": 4.02,
+       "89-90": 7.22
+      },
+      "total_spread_db": 13.3
+     },
+     "39": {
+      "result": "FAIL",
+      "worst_adjacent_db": 15.14,
+      "over_4db": {
+       "55-56": 7.28,
+       "58-59": 14.7,
+       "61-62": 5.71,
+       "65-66": 4.32,
+       "75-76": 15.14,
+       "76-77": 5.61,
+       "79-80": 6.27,
+       "84-85": 6.35,
+       "90-91": 8.74
+      },
+      "total_spread_db": 22.37
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-010",
+   "layer": "engine",
+   "profile_field": "engine.render_quality",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 127로 친 건반 57·76·93번에서 가장 큰 피크는 -7.7 dBFS다. 같은 조건으로 두 번 렌더한 것(변주가 있는 D#2 Pizzicato은 비교에서 뺌)과 건반 62·71·78·88·93번을 키스위치를 따로 누르지 않은 채 새 엔진에서 부하 없이 16번, CPU 부하를 주고 16번 렌더한 것에서 달라진 것이 없다(합격).",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-10",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-10",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "peak_dbfs_max": -7.7
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-011",
+   "layer": "engine",
+   "profile_field": "engine.cleanup",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "C2 Sustain Vibrato에서 건반 57·76·93번을 velocity 110으로 함께 1초 누르고 뗀 뒤 5초를 기다렸다. 마지막 0.5초의 피크가 -90 dBFS보다 작고 남은 발음이 없다(합격).",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-11",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-11",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "waited_s": 5.0,
+    "tail_peak_dbfs": -240.0
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-012",
+   "layer": "engine",
+   "profile_field": "engine.polyphony",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "이것은 음원이 여러 음을 함께 낼 수 있는지이고, 실제 악기가 낼 수 있는지가 아니다. velocity 100, 동시 발음 한도 256에서만 쟀다. C2 Sustain Vibrato: 네 음 화음 세 개(55·59·63·67번, 76·80·84·88번, 81·85·89·93번)와 여덟 음 화음(55·60·65·70·75·80·85·90번), 건반 42개를 51 ms 간격으로 차례로 눌러 계속 잡기, 같은 간격으로 세 번 훑기(126음)를 따로 렌더해 더한 것과 비교했다. 빠진 음이 없다(합격). 훑는 동안 함께 쓴 발음 수는 가장 많을 때 21개다. C#2 Tremolo: 네 음 화음 세 개(55·59·63·67번, 76·80·84·88번, 81·85·89·93번)와 여덟 음 화음(55·60·65·70·75·80·85·90번), 건반 42개를 51 ms 간격으로 차례로 눌러 계속 잡기, 같은 간격으로 세 번 훑기(126음)를 따로 렌더해 더한 것과 비교했다. 빠진 음이 없다(합격). 훑는 동안 함께 쓴 발음 수는 가장 많을 때 21개다. D2 Spiccato: 변주가 있어 판정하지 못했다. D#2 Pizzicato: 변주가 있어 판정하지 못했다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-13",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-13",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "sweep_voices": 21,
+      "sweep_notes": 126
+     },
+     "37": {
+      "result": "PASS",
+      "sweep_voices": 21,
+      "sweep_notes": 126
+     },
+     "38": {
+      "result": "N/A"
+     },
+     "39": {
+      "result": "N/A"
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VLK-E-013",
+   "layer": "engine",
+   "profile_field": "engine.engine_difference",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "sfizz와 liquidsfz에서 소리 나는 건반이 다르다(불합격, velocity 100, 모든 건반). liquidsfz가 4.36 dB 크게 난다(합성 사인파로 잰 고정 차이, 1 dB를 넘어 경고). 그것을 빼면 C2 Sustain Vibrato, C#2 Tremolo의 건반 57·76·93번, velocity 30과 100에서 남는 차이는 -0.1~-0 dB다. 변주가 있는 D2 Spiccato, D#2 Pizzicato은 크기를 비교하지 않았다.",
+   "scope": "SViolin-KS.sfz, 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-SVIOLIN-KS",
+     "locator": "PE-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-12",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/violin/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "engine_offset_db": 4.36,
+    "sounding_mismatch": {
+     "39": {
+      "only_liquidsfz": [],
+      "only_sfizz": [
+       [
+        95,
+        95
+       ]
+      ]
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  }
+ ]
+}
