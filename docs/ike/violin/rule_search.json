@@ -1,7 +1,7 @@
 {
  "schema": "ike.rule_search.v2",
  "instrument": "violin",
- "rules_rev": 1,
+ "rules_rev": 2,
  "model": {
   "length_mm": [
    320,
@@ -175,8 +175,8 @@
   },
   "VLN-R-09 자연": {
    "question": "승인 값이 줄을 나눈 비율에서 나오는 음과 같은가",
-   "cases": 4,
-   "judged": 4,
+   "cases": 5,
+   "judged": 5,
    "blocks_possible": 0,
    "passes_impossible": 0,
    "examples": {

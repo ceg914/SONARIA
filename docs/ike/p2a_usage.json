@@ -1,0 +1,72 @@
+{
+ "schema": "ike.usage.v2",
+ "since": "",
+ "agents": {
+  "session:p2a_smoke": {
+   "started": "2026-12-23T22:26:00.030Z",
+   "type": "ike_session",
+   "description": "세션 도구 확인",
+   "tool_uses": 1,
+   "responses": 2,
+   "start_context": 4323,
+   "last_context": 4370,
+   "new_tokens": 4453,
+   "output_tokens": 98,
+   "cache_read": 4240
+  },
+  "session:vn_blind": {
+   "started": "2026-12-23T22:32:50.328Z",
+   "type": "ike_session",
+   "description": "바이올린 블라인드",
+   "tool_uses": 28,
+   "responses": 5,
+   "start_context": 5028,
+   "last_context": 151389,
+   "new_tokens": 154773,
+   "output_tokens": 25738,
+   "cache_read": 351432
+  },
+  "session:vn_cmp": {
+   "started": "2026-12-23T22:47:29.909Z",
+   "type": "ike_session",
+   "description": "vn_cmp",
+   "tool_uses": 35,
+   "responses": 7,
+   "start_context": 6809,
+   "last_context": 168468,
+   "new_tokens": 183707,
+   "output_tokens": 35248,
+   "cache_read": 569930
+  },
+  "session:vn_re": {
+   "started": "2026-12-23T22:54:33.925Z",
+   "type": "ike_session",
+   "description": "vn_reread",
+   "tool_uses": 17,
+   "responses": 5,
+   "start_context": 5207,
+   "last_context": 49633,
+   "new_tokens": 51979,
+   "output_tokens": 9772,
+   "cache_read": 105409
+  }
+ },
+ "agents_total": {
+  "start_context": 21367,
+  "last_context": 373860,
+  "new_tokens": 394912,
+  "output_tokens": 70856,
+  "cache_read": 1031011
+ },
+ "main": {
+  "responses": 58,
+  "start_context": 84422,
+  "last_context": 299058,
+  "new_tokens": 699087,
+  "output_tokens": 168046,
+  "cache_read": 12605317
+ },
+ "all_new_tokens": 1093999,
+ "all_output_tokens": 238902,
+ "all_cache_read": 13636328
+}

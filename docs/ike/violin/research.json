@@ -4,12 +4,22 @@
  "profile_id": "profile.violin.modern_acoustic",
  "default_subject": "현대 표준 어쿠스틱 바이올린(4/4, 네 줄, 표준 조율, 현대 활)",
  "criteria_version": "v4",
- "revision": 1,
+ "revision": 3,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-23",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-23",
+   "what": "비교 검토 반영"
+  },
+  {
+   "revision": 3,
+   "date": "2026-12-23",
+   "what": "새 세션의 재검토 반영"
   }
  ],
  "baseline": {
@@ -222,6 +232,16 @@
    "text_sha256": "a6040ae8c40da89f4c3f90e9d89125c77edff386611b09b7a1d71041178c4c6d"
   },
   {
+   "source_id": "SRC-TOR-STRING-BASICS",
+   "title": "Bowed Strings | string-basics — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/string-basics",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-23",
+   "cache_stem": "vn_tor_string-basics",
+   "text_sha256": "d839bb8250a904eeefc772bdddf57cff55083a260af9503302646183455e3cf1"
+  },
+  {
    "source_id": "SRC-TOR-VIOLIN",
    "title": "Bowed Strings | violin — Extreme Orchestration (Don Freund, David Cutler)",
    "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/violin",
@@ -380,8 +400,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -391,6 +413,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -434,8 +466,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -445,6 +479,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -481,8 +525,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -492,6 +538,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -553,13 +609,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "V01",
      "match": "same",
      "ref": "docs/ike/violin/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -569,6 +627,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -617,6 +685,16 @@
      "excerpt_type": "table_value",
      "found_by": "research",
      "note": "195 Hz는 G3(196 Hz) 근처"
+    },
+    {
+     "source_id": "SRC-MYMT-STRINGS",
+     "locator": "본문 632번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The note produced by the open string is the lowest note possible on that string",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "현악기 전체를 말함"
     }
    ],
    "conflicts": [],
@@ -628,13 +706,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "V02",
      "match": "same",
      "ref": "docs/ike/violin/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -646,6 +726,26 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 메모: 개방현이 그 줄의 가장 낮은 음이라는 문장을 더함",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ]
   },
@@ -694,21 +794,24 @@
    "verdict": "conditional",
    "approved_value": {
     "midi": 100,
-    "note": "E7"
+    "note": "E7",
+    "meaning": "낼 수 있다고 확인된 음. 최고 한계가 아님"
    },
    "conditions": [
     "가장 높은 한계로 쓰지 않는다. 위쪽 끝은 연주자에 달렸다",
     "제7포지션 위의 어려움을 함께 알린다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "V03",
      "match": "same",
      "ref": "docs/ike/violin/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -718,6 +821,37 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 hold(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토가 그림을 받지 못해 보류로 봄. 그림을 주고 다시 확인한다. 한계가 아니라는 말을 값에 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "바이올린으로 E7(100)까지 낼 수 있다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -769,8 +903,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -780,6 +916,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -814,8 +960,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -825,6 +973,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -869,13 +1027,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "V04",
      "match": "same",
      "ref": "docs/ike/violin/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -885,6 +1045,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -918,8 +1088,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -929,6 +1101,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -973,6 +1155,15 @@
      "excerpt": "1. any single note on a string different from and adjacent to open string",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-UNSW",
+     "locator": "본문 11817번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "two notes simultaneously on two adjacent open strings",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
@@ -980,17 +1171,19 @@
    "approved_value": 2,
    "conditions": [
     "두 음이 서로 다른 줄에 놓이고 한 손 자리에서 짚일 때",
-    "세 음 이상은 따로 다룬다"
+    "값 2는 이어 낼 수 있는 음의 수다. 최대 음 수가 아니다. 세 음은 VLN-I-032, 네 음은 VLN-I-033을 따른다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "V05",
      "match": "same",
      "ref": "docs/ike/violin/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -1000,6 +1193,47 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 이어 낼 수 있다는 근거를 더하고, 값 2가 최대 음 수가 아니라고 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 이어 낼 수 있다는 근거를 더하고, 값 2가 최대 음 수가 아니라고 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "두 줄을 함께 그어 두 음을 동시에 이어 낼 수 있다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1042,8 +1276,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1053,6 +1289,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1096,8 +1342,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1107,6 +1355,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1122,7 +1380,7 @@
    "claim_type": "fact",
    "nature": "convention",
    "statement": "제1포지션에서 한 줄 위의 첫째 손가락부터 넷째 손가락까지는 완전4도쯤이다.",
-   "scope": "현대 표준 어쿠스틱 바이올린",
+   "scope": "보통 크기의 손. 손을 늘려 잡는 경우는 뺀다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1134,16 +1392,30 @@
      "excerpt": "On violin, in first position (the lowest position), a span of about a fourth is possible from first to fourth finger.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-PLAYING-THE-VIOLIN",
+     "locator": "본문 6457번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "in first position, the first finger placed on the E-string gives an F♯; from this position, the second finger can play a G or a G♯, the third finger an A, and - as previously mentioned - the fourth a B",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "F♯에서 B까지 반음 5개"
     }
    ],
    "conflicts": [],
-   "verdict": "held",
-   "approved_value": null,
+   "verdict": "approved",
+   "approved_value": {
+    "semitones_about": 5
+   },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -1155,10 +1427,59 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "previous_statement": "제1포지션에서 한 줄 위의 첫째 손가락부터 넷째 손가락까지는 완전4도쯤이다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "status_change",
+     "from": "held",
+     "to": "approved",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
+     "criteria_version": "v4",
+     "cause": "none"
     }
-   ],
-   "hold_reason": "insufficient_sources",
-   "needed": "손가락 폭을 음정으로 말하는 다른 단체의 자료"
+   ]
   },
   {
    "id": "VLN-I-015",
@@ -1197,8 +1518,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1208,6 +1531,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1250,8 +1583,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1261,6 +1596,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1296,8 +1641,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1307,6 +1654,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1320,20 +1677,20 @@
    "profile_field": "physical_limits.open_double_stop",
    "tier": "T2",
    "claim_type": "fact",
-   "nature": "convention",
-   "statement": "겹음에 개방현이 들어 있으면 연주하기 쉽다.",
+   "nature": "fact",
+   "statement": "개방현이 든 겹음은 다른 한 음을 이웃한 줄에서 잡을 수 있으면 거의 모든 음정이 가능하다.",
    "scope": "현대 표준 어쿠스틱 바이올린",
    "basis": "direct",
    "premises": [],
    "evidence": [
     {
      "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
-     "locator": "본문 5680번째 글자부터",
+     "locator": "본문 5789번째 글자부터",
      "read": "full",
      "supports": "yes",
-     "excerpt": "Double stops that include one or two open strings are easy to play.",
+     "excerpt": "almost any interval between the two notes is possible, provided that the non-open string pitch is available on an adjacent string",
      "excerpt_type": "sentence",
-     "found_by": "blind",
+     "found_by": "research",
      "family_scope": {
       "family": "활현악기",
       "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
@@ -1352,12 +1709,14 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "개방현이 든 겹음이 쉬움",
+   "approved_value": "이웃한 줄에서 잡히면 거의 모든 음정이 가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -1369,8 +1728,50 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 쉽다고 말한 단체는 TOR 하나다. 두 단체가 함께 말하는 데까지 줄이고 조건을 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 쉽다고 말한 단체는 TOR 하나다. 두 단체가 함께 말하는 데까지 줄이고 조건을 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "겹음에 개방현이 들어 있으면 연주하기 쉽다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
+     "criteria_version": "v4",
+     "cause": "none"
     }
-   ]
+   ],
+   "notes": "이런 겹음이 쉽다는 말은 TOR 한 곳에만 있다"
   },
   {
    "id": "VLN-I-019",
@@ -1380,7 +1781,7 @@
    "claim_type": "fact",
    "nature": "fact",
    "statement": "제1포지션은 첫째 손가락이 개방현보다 온음 위에 놓이는 자리다.",
-   "scope": "현대 표준 어쿠스틱 바이올린",
+   "scope": "표준 조율의 기본 자리. 첫째 손가락을 반음 낮춰 짚는 경우와 반 포지션은 뺀다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1402,16 +1803,40 @@
      "excerpt": "On violin, in first position (the lowest position)",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-PLAY003",
+     "locator": "본문 717번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Let's start practicing by accurately pressing the B note on the A string with the number 1 finger and the hand in the first position.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "A현의 B는 개방현보다 반음 2개 위"
+    },
+    {
+     "source_id": "SRC-WIKI-PLAYING-THE-VIOLIN",
+     "locator": "본문 6457번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "in first position, the first finger placed on the E-string gives an F♯",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "E현의 F♯은 개방현보다 반음 2개 위"
     }
    ],
    "conflicts": [],
-   "verdict": "held",
-   "approved_value": null,
+   "verdict": "approved",
+   "approved_value": {
+    "first_finger_above_open": 2
+   },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -1423,10 +1848,59 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "previous_statement": "제1포지션은 첫째 손가락이 개방현보다 온음 위에 놓이는 자리다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "status_change",
+     "from": "held",
+     "to": "approved",
+     "reason": "비교 검토가 찾은 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
+     "criteria_version": "v4",
+     "cause": "none"
     }
-   ],
-   "hold_reason": "insufficient_sources",
-   "needed": "첫째 손가락의 자리를 반음이나 음 이름으로 말하는 비백과 자료"
+   ]
   },
   {
    "id": "VLN-I-020",
@@ -1458,20 +1932,23 @@
      "source_id": "SRC-WIKI-VIOLIN",
      "locator": "본문 32566번째 글자부터",
      "read": "full",
-     "supports": "yes",
+     "supports": "partial",
      "excerpt": "A change of positions, with its associated movement of the hand, is referred to as a shift, and effective shifting maintaining accurate intonation and a smooth legato (connected) sound is a key element of technique at all levels.",
      "excerpt_type": "sentence",
-     "found_by": "blind"
+     "found_by": "blind",
+     "note": "이동이 중요한 기술이라는 말. 쉬움을 견주지 않음"
     }
    ],
    "conflicts": [],
-   "verdict": "approved",
-   "approved_value": "포지션 이동이 적을수록 쉬움",
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -1483,8 +1960,51 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 downgrade(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 더 쉽다고 말한 단체는 TOR 하나다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "한 포지션 안에서 연주하는 것이 자주 옮기는 것보다 쉽다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "status_change",
+     "from": "approved",
+     "to": "held",
+     "reason": "비교 검토: 더 쉽다고 말한 단체는 TOR 하나다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
+     "criteria_version": "v4",
+     "cause": "none"
     }
-   ]
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "포지션 이동이 어렵다고 말하는 다른 단체의 자료"
   },
   {
    "id": "VLN-I-021",
@@ -1493,7 +2013,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "높은 포지션일수록 음정을 맞추기 어렵다. 제7포지션 위는 위험하다는 자료가 있다.",
+   "statement": "높은 포지션일수록 대체로 음정을 맞추기 어렵다. Stevens는 제7포지션 위를 위험하다고 한다.",
    "scope": "현대 표준 어쿠스틱 바이올린",
    "basis": "direct",
    "premises": [],
@@ -1525,13 +2045,16 @@
    "conflicts": [],
    "verdict": "approved",
    "approved_value": {
-    "caution_above_position": 7
+    "harder_when_higher": true,
+    "stevens_caution_above_position": 7
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -1541,6 +2064,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 대체로라는 말과 7이라는 숫자의 출처를 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "높은 포지션일수록 음정을 맞추기 어렵다. 제7포지션 위는 위험하다는 자료가 있다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1583,8 +2137,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1594,6 +2150,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1627,8 +2193,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1638,6 +2206,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1687,8 +2265,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1698,6 +2278,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1731,8 +2321,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1742,6 +2334,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1782,6 +2384,15 @@
      "excerpt": "This gives a different sound from a stopped string, since the string vibrates more freely at the nut than under a finger.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-VIOLIN",
+     "locator": "본문 37725번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "violinists will often use a string crossing or shift of position to allow them to avoid the change of timbre introduced by an open string",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
@@ -1790,8 +2401,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1803,6 +2416,26 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 메모: 개방현을 피한다는 둘째 단체의 근거를 더함",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ]
   },
@@ -1850,8 +2483,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1861,6 +2496,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1905,8 +2550,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1916,6 +2563,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1950,8 +2607,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -1961,6 +2620,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1976,7 +2645,7 @@
    "claim_type": "fact",
    "nature": "fact",
    "statement": "활을 더 빠르게 그으면 소리가 커진다.",
-   "scope": "현대 표준 어쿠스틱 바이올린",
+   "scope": "활이 닿는 자리가 같을 때",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -2008,10 +2677,12 @@
    "verdict": "approved",
    "approved_value": "활 속도 ↑ → 음량 ↑",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -2021,6 +2692,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 같은 자리를 그을 때라는 조건을 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "활을 더 빠르게 그으면 소리가 커진다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2065,21 +2767,39 @@
       "includes": "The technique of playing two notes simultaneously on a bowed stringed instrument such as a violin",
       "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, cello and bass, however / 범위: 이 문서 전체 / 결과: 1문장. 네 음을 정확히 동시에 낼 수 없다는 문장 하나. 바이올린을 뺀 문장은 없음"
      }
+    },
+    {
+     "source_id": "SRC-HUG-BOWING",
+     "locator": "본문 1291번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "bowed at the frog. Works best loud.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-BOWING",
+     "locator": "본문 1401번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "bowed at the point. Good for delicate effects.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
-   "verdict": "conditional",
+   "verdict": "approved",
    "approved_value": {
     "frog": "무겁고 셈",
     "tip": "가볍고 섬세함"
    },
-   "conditions": [
-    "활현악기 전체를 말하는 자료만 있음"
-   ],
-   "wording_rev": 1,
+   "conditions": [],
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -2089,6 +2809,57 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: Hugill의 바이올린 쪽도 같은 말을 하므로 조건을 지우고 승인으로 올림",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: Hugill의 바이올린 쪽도 같은 말을 하므로 조건을 지우고 승인으로 올림",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "previous_statement": "프로그 쪽은 무겁고 센 소리에, 활끝 쪽은 가볍고 섬세한 소리에 맞는다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "status_change",
+     "from": "conditional",
+     "to": "approved",
+     "reason": "비교 검토: Hugill의 바이올린 쪽도 같은 말을 하므로 조건을 지우고 승인으로 올림",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2101,7 +2872,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "세 음 화음은 세게 켤 때만 잠깐 함께 울리고, 그 밖에는 보통 펼쳐서 낸다.",
+   "statement": "활로 켜는 세 음 화음은 세게 켤 때만 잠깐 함께 울릴 수 있고, 보통은 펼쳐서 낸다.",
    "scope": "현대 표준 어쿠스틱 바이올린",
    "basis": "direct",
    "premises": [],
@@ -2128,16 +2899,41 @@
       "includes": "typically bowed on instruments such as a violin, viola, cello, or double bass",
       "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, cello and bass, however / 범위: 이 문서 전체 / 결과: 3문장. 네 음 동시는 거의 불가능, 세 음은 포르테에서 가능. 바이올린을 뺀 문장은 없음"
      }
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 7351번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For all the pitches to sound at the same time, the less common method, the dynamic must be forte or higher, and the pitches can only be held for no more than approximately a half a second.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, cello and bass, however / 범위: 이 문서 전체 / 결과: 10문장. 첼로·베이스의 간격, 더블베이스의 세 음 불가, 네 음은 바이올린·비올라만이라는 예외가 있음. 바이올린을 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-MYMT-G7",
+     "locator": "본문 1688번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A triple-stop chord is normally played in an arpeggiated manner, starting at the lowest note.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": "가능(펼침 또는 센 소리)",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -2147,6 +2943,47 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 늘 함께 울리는 것처럼 읽힘",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 늘 함께 울리는 것처럼 읽힘",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "세 음 화음은 세게 켤 때만 잠깐 함께 울리고, 그 밖에는 보통 펼쳐서 낸다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2190,8 +3027,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2201,6 +3040,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2252,8 +3101,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2263,6 +3114,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2304,6 +3165,20 @@
       "includes": "Sul G or IV on Violin",
       "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, cello and bass, however / 범위: 이 문서 전체 / 결과: 2문장. 트레몰로 구분과 술 폰티첼로 위치 설명. 바이올린을 뺀 문장은 없음"
      }
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 4763번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For strings, all of the notes under one slur will be played without a change in bow direction.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, cello and bass, however / 범위: 이 문서 전체 / 결과: 11문장. 첼로·베이스의 내림활 방향 설명이 있음. 바이올린을 뺀 문장은 없음"
+     }
     }
    ],
    "conflicts": [],
@@ -2312,8 +3187,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2325,6 +3202,26 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 메모: Hugill과 Stevens의 문구가 비슷해 TOR을 더함",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ],
    "technique": "legato"
@@ -2379,8 +3276,10 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2390,6 +3289,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2402,7 +3311,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "한 활의 길이는 셈여림에 따라 pp 10~15초 이상, p 8~12초, mp 6~9초, mf 4~8초, f 2~5초, ff 1~3초다.",
+   "statement": "한 활이 이어질 수 있는 최대 시간은 어림으로 pp 10~15초 이상, p 8~12초, mp 6~9초, mf 4~8초, f 2~5초, ff 1~3초다.",
    "scope": "현대 표준 어쿠스틱 바이올린",
    "basis": "direct",
    "premises": [],
@@ -2421,10 +3330,12 @@
    "verdict": "held",
    "approved_value": null,
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -2434,6 +3345,37 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토: 표는 최대 시간의 어림이다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "한 활의 길이는 셈여림에 따라 pp 10~15초 이상, p 8~12초, mp 6~9초, mf 4~8초, f 2~5초, ff 1~3초다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2474,8 +3416,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2485,6 +3429,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2534,8 +3488,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2545,6 +3501,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2601,16 +3567,25 @@
      "found_by": "research"
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "value": "한 활 안에서 켬",
+     "source": "SRC-HUG-BOWING",
+     "reason": "Hugill은 한 활에 켠다고, TOR은 이음줄 없는 음에 쓴다고 한다. 문장은 활 방향을 말하지 않으므로 그대로 쓴다",
+     "resolved": true
+    }
+   ],
    "verdict": "conditional",
    "approved_value": "가능",
    "conditions": [
     "활현악기 전체를 말하는 자료로만 뜻을 확인함"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -2620,6 +3595,37 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 활 방향에 대한 말이 갈린다고 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "마르텔레는 강한 악센트로 시작해 다음 음과 사이를 떼는 연주법이다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2668,8 +3674,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2679,6 +3687,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2727,8 +3745,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2738,6 +3758,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2791,8 +3821,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2802,6 +3834,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2816,7 +3858,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "내림활은 강박에, 올림활은 여린박에 흔히 쓴다. 숙련된 연주자는 둘을 거의 같게 켤 수 있다.",
+   "statement": "내림활은 강박에, 올림활은 여린박에 흔히 쓴다. 숙련된 연주자는 둘을 거의 구별되지 않게 켤 수 있지만, 특히 무거운 어택에는 내림활을 쓴다.",
    "scope": "현대 표준 어쿠스틱 바이올린",
    "basis": "direct",
    "premises": [],
@@ -2862,19 +3904,30 @@
      "excerpt_type": "sentence",
      "found_by": "blind",
      "note": "악기군 자료. 예외를 읽어 확인하지 않아 승인 근거로 세지 않음"
+    },
+    {
+     "source_id": "SRC-PHIL",
+     "locator": "본문 4742번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "However, when a particularly heavy attack is required there is no substitute for a strong downbow.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": {
-    "down": "강박",
+    "down": "강박, 무거운 어택",
     "up": "여린박"
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -2884,6 +3937,47 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 바로 다음 문장의 예외를 더함",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 바로 다음 문장의 예외를 더함",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "내림활은 강박에, 올림활은 여린박에 흔히 쓴다. 숙련된 연주자는 둘을 거의 같게 켤 수 있다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2926,8 +4020,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -2937,6 +4033,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2972,16 +4078,27 @@
      "excerpt": "a. most successful on open string while RH is bowing",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-PLAYING-THE-VIOLIN",
+     "locator": "본문 26958번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Violinists may also pluck a string with their left hand, denoted on written music as a \"+\" symbol above the note desired.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
-   "verdict": "held",
-   "approved_value": null,
+   "verdict": "approved",
+   "approved_value": "가능(주의해서 씀)",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -2993,10 +4110,59 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "previous_statement": "왼손 피치카토는 활을 쥔 손이 아니라 왼손으로 뜯는 연주법이고 음 위에 +로 적는다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "status_change",
+     "from": "held",
+     "to": "approved",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
-   "hold_reason": "insufficient_sources",
-   "needed": "방법과 표기를 함께 말하는 다른 단체의 자료",
    "technique": "left_hand_pizzicato"
   },
   {
@@ -3036,8 +4202,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3047,6 +4215,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3086,8 +4264,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3097,6 +4277,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3153,8 +4343,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3164,6 +4356,16 @@
      "to": "held",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3214,6 +4416,20 @@
      "excerpt": "Tremolo is the very rapid repetition (typically of a single note, but occasionally of multiple notes), usually played at the tip of the bow.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-02B",
+     "locator": "본문 5101번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "created by moving the bow back and forth in very short strokes extremely rapidly",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "Sul G or IV on Violin",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, cello and bass, however / 범위: 이 문서 전체 / 결과: 2문장. 트레몰로 구분과 술 폰티첼로 위치 설명. 바이올린을 뺀 문장은 없음"
+     }
     }
    ],
    "conflicts": [],
@@ -3222,8 +4438,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3235,6 +4453,26 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 메모: 짧게 오간다는 근거를 더함",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ],
    "technique": "bowed_tremolo"
@@ -3281,8 +4519,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3292,6 +4532,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3331,17 +4581,18 @@
     },
     {
      "source_id": "SRC-UNSW3",
-     "locator": "본문 14323번째 글자부터",
+     "locator": "본문 21222번째 글자부터",
      "read": "full",
      "supports": "yes",
-     "excerpt": "This position is one quarter of the way along the string, so it produces the fourth harmonic of the stopped note.",
-     "excerpt_type": "sentence",
-     "found_by": "blind",
+     "excerpt": "octave 1/2 2 octave fifth 1/3 3 twelfth fourth 1/4 4 double octave major third 1/5 5 seventeenth minor third 1/6 6 nineteenth",
+     "excerpt_type": "table_value",
+     "found_by": "research",
      "family_scope": {
-      "family": "활현악기",
+      "family": "현악기",
       "includes": "the notation for the touch fourth on the violin A string",
       "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, cello and bass, however / 범위: 이 문서 전체 / 결과: 8문장. 정상파와 기타 조율 설명 8문장. 바이올린을 뺀 문장은 없음"
-     }
+     },
+     "note": "줄 일반의 표. 개방현 위의 음정"
     }
    ],
    "conflicts": [],
@@ -3357,8 +4608,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -3368,6 +4621,36 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: UNSW 인용문을 배음표로 바꿈",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3420,8 +4703,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3431,6 +4716,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3444,7 +4739,7 @@
    "claim_type": "fact",
    "nature": "fact",
    "statement": "인공 하모닉스는 한 음을 짚고 같은 줄의 위쪽을 가볍게 건드려 내는 연주법이다. 완전4도 위를 건드리면 짚은 음보다 두 옥타브, 완전5도 위는 옥타브+완전5도 높은 음이 난다.",
-   "scope": "현대 표준 어쿠스틱 바이올린",
+   "scope": "완전5도 건드리기는 전문 연주자에게는 되지만 아마추어에게는 위험하다고 한다(Stevens)",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -3490,10 +4785,12 @@
     }
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -3503,6 +4800,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 완전5도 건드리기가 아마추어에게 위험하다는 말을 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "인공 하모닉스는 한 음을 짚고 같은 줄의 위쪽을 가볍게 건드려 내는 연주법이다. 완전4도 위를 건드리면 짚은 음보다 두 옥타브, 완전5도 위는 옥타브+완전5도 높은 음이 난다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3516,7 +4844,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "장3도 위를 건드리는 인공 하모닉스는 두 옥타브+장3도 위의 음이 나지만 드물게 쓴다.",
+   "statement": "장3도 위를 건드리는 인공 하모닉스는 두 옥타브+장3도 위의 음이 난다. 드물게 쓰고, Stevens는 위험하고 덜 맑다고 한다.",
    "scope": "현대 표준 어쿠스틱 바이올린",
    "basis": "direct",
    "premises": [],
@@ -3548,10 +4876,12 @@
     "use": "드묾"
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -3561,6 +4891,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 위험하고 덜 맑다는 말을 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "장3도 위를 건드리는 인공 하모닉스는 두 옥타브+장3도 위의 음이 나지만 드물게 쓴다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3608,8 +4969,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3619,6 +4982,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3675,8 +5048,10 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3686,6 +5061,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3755,8 +5140,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3766,6 +5153,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3834,8 +5231,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -3845,6 +5244,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3857,7 +5266,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "약음기를 달고 떼는 데 몇 초를 비워 둔다. Hugill은 5초쯤을 권한다.",
+   "statement": "약음기를 달거나 뗄 때마다 몇 초를 비워 둔다. Hugill은 각각 5초쯤, TOR은 달 때 적어도 4초, 뗄 때 2초를 권한다.",
    "scope": "현대 표준 어쿠스틱 바이올린",
    "basis": "direct",
    "premises": [],
@@ -3889,13 +5298,17 @@
    "conflicts": [],
    "verdict": "approved",
    "approved_value": {
-    "seconds_about": 5
+    "hugill_each_s": 5,
+    "tor_on_s": 4,
+    "tor_off_s": 2
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -3905,6 +5318,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 두 단체의 값을 나누어 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "약음기를 달고 떼는 데 몇 초를 비워 둔다. Hugill은 5초쯤을 권한다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3918,7 +5362,7 @@
    "claim_type": "fact",
    "nature": "convention",
    "statement": "관현악에서는 보통 제1바이올린과 제2바이올린으로 나눈다. 큰 편성의 예로 16명과 14명을 든다.",
-   "scope": "큰 편성의 관현악단. 인원은 악단과 곡에 따라 다르다",
+   "scope": "16명과 14명은 큰 편성의 예다. TOR은 12명과 10명을 예로 든다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -3939,6 +5383,25 @@
      "excerpt": "Thus if an orchestra has 16 1st Violins it will likely have 14 2nd violins",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PHIL",
+     "locator": "본문 2666번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "violins are grouped into Firsts and Seconds",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-STRING-BASICS",
+     "locator": "본문 2809번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "A symphony orchestra might have 12 first violins, 10 second violins, 8 violas, 8 cellos, and 6 basses.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "다른 인원의 예"
     }
    ],
    "conflicts": [
@@ -3957,10 +5420,12 @@
     }
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#reread"
    },
    "history": [
     {
@@ -3970,6 +5435,57 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 나눈다는 말의 근거를 더함. 인원이 고정값이 아니라고 범위에 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 나눈다는 말의 근거를 더함. 인원이 고정값이 아니라고 범위에 적음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "관현악에서는 보통 제1바이올린과 제2바이올린으로 나눈다. 큰 편성의 예로 16명과 14명을 든다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "상충으로 적은 TOR의 예를 근거 칸에도 둠",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션(새 세션)",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4017,8 +5533,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -4028,6 +5546,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4070,8 +5598,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/violin/review.json#comparison"
    },
    "history": [
     {
@@ -4081,6 +5611,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4098,7 +5638,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "triple_stop",
@@ -4110,7 +5650,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "세게 켤 때만 잠깐 함께, 보통은 펼침. 음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "quadruple_stop",
@@ -4122,7 +5662,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "보통 펼치거나 나눔. 네 음이 정확히 함께 울리는지는 보류. 음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "legato",
@@ -4134,7 +5674,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "detache",
@@ -4146,7 +5686,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "martele",
@@ -4158,7 +5698,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "활현악기 전체를 말하는 자료로 확인. 음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "staccato",
@@ -4170,7 +5710,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "spiccato",
@@ -4182,7 +5722,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "pizzicato",
@@ -4194,7 +5734,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "left_hand_pizzicato",
@@ -4202,11 +5742,11 @@
    "instrument_claim": "VLN-I-046",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "unknown",
+   "instrument": "yes",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "주의해서 씀. 음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "snap_pizzicato",
@@ -4218,7 +5758,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "bowed_tremolo",
@@ -4230,7 +5770,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "fingered_tremolo",
@@ -4242,7 +5782,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "natural_harmonic",
@@ -4254,7 +5794,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "artificial_harmonic",
@@ -4266,7 +5806,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "완전4도 건드리기가 기본. 완전5도는 위험하다고 함. 음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "glissando",
@@ -4278,7 +5818,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "음원에 있는지는 technique_availability.json에 있다"
   },
   {
    "technique": "portamento",
@@ -4290,7 +5830,7 @@
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
-   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+   "note": "활현악기 전체를 말하는 자료로 확인. 음원에 있는지는 technique_availability.json에 있다"
   }
  ],
  "limitations": [

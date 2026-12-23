@@ -1,0 +1,1159 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "violin",
+ "date": "2026-12-23",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션. 블라인드 답, 주장, 규칙, 예외 탐색 기록, 예상 배포 데이터를 함께 받음",
+  "reread": "두 세션과 다른 새 세션. 바뀐 주장과 규칙, 음역 그림만 받음",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 63,
+  "changed_by_verdict": [
+   "VLN-I-006",
+   "VLN-I-018",
+   "VLN-I-020",
+   "VLN-I-031",
+   "VLN-I-032",
+   "VLN-I-037",
+   "VLN-I-044",
+   "VLN-I-060"
+  ],
+  "ratio": 0.127,
+  "limit": 0.3,
+  "rules": 18,
+  "rules_changed": [
+   "VLN-R-02",
+   "VLN-R-03",
+   "VLN-R-04",
+   "VLN-R-05",
+   "VLN-R-07",
+   "VLN-R-09",
+   "VLN-R-11",
+   "VLK-R-03",
+   "VLK-R-04",
+   "VLK-R-06"
+  ],
+  "reworded_after_review": [
+   "VLN-I-006",
+   "VLN-I-011",
+   "VLN-I-014",
+   "VLN-I-018",
+   "VLN-I-019",
+   "VLN-I-020",
+   "VLN-I-021",
+   "VLN-I-030",
+   "VLN-I-031",
+   "VLN-I-032",
+   "VLN-I-037",
+   "VLN-I-040",
+   "VLN-I-044",
+   "VLN-I-046",
+   "VLN-I-052",
+   "VLN-I-054",
+   "VLN-I-055",
+   "VLN-I-060",
+   "VLN-I-061"
+  ],
+  "note": "비율은 비교 검토의 판정이 agree가 아닌 주장의 비율이다. agree의 메모를 받아 더 고친 주장은 reworded_after_review에 있다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_violin.txt",
+  "usage": {
+   "seconds": 267,
+   "last_context": 168468,
+   "new_tokens": 183707,
+   "output_tokens": 35248,
+   "cache_read": 569930
+  },
+  "claims": {
+   "VLN-I-001": {
+    "verdict": "agree"
+   },
+   "VLN-I-002": {
+    "verdict": "agree",
+    "note": "UNSW 원문은 'transfers some of the energy'로 일부가 전해진다는 말이다. 문장이 전부라고 하지는 않으므로 그대로 둔다."
+   },
+   "VLN-I-003": {
+    "verdict": "agree"
+   },
+   "VLN-I-004": {
+    "verdict": "agree",
+    "note": "재계산: Yamaha의 비올라 c-g-d'-a'(48-55-62-69)에 7을 더하면 55-62-69-76으로 맞다."
+   },
+   "VLN-I-005": {
+    "verdict": "agree",
+    "note": "Stevens G2(c3=mid)는 G3(55)으로 맞다. vn_mymt_strings.txt의 'The note produced by the open string is the lowest note possible on that string'을 더하면 limit 근거가 더 곧아진다."
+   },
+   "VLN-I-006": {
+    "verdict": "hold",
+    "problem": "T1은 비백과 단체 둘이 필요한데 이 폴더에서 확인되는 것은 Stevens 하나뿐이다. 둘째 근거인 Hugill의 G3~G7은 violinrange.jpg를 읽은 값인데 그 파일이 폴더에 없어 확인할 수 없다.",
+    "evidence": "violinrange.jpg는 읽기에서 '파일 없음'. vn_hug_range.txt에는 음 이름이 하나도 없고 'then click note to hear sound played on Violin'만 있다. vn_st_03a.txt 'Range G2-E6 (c3=mid)'는 환산하면 G3~E7(55~100)로 맞다.",
+    "note": "E7이 틀렸다는 뜻이 아니다. 그림에서 E7이 든 음역이 확인되면 문장과 조건은 그대로 조건부로 되돌릴 수 있다. vn_st_03a.txt의 'Highest pitch = 15ma above highest open string'도 E7이지만 같은 단체다."
+   },
+   "VLN-I-007": {
+    "verdict": "agree",
+    "note": "백과는 기량과 함께 지판 길이도 든다. MyMT는 'The highest playable note for all of these instruments depends on the player's skill'이 지금 인용문보다 곧은 근거다."
+   },
+   "VLN-I-008": {
+    "verdict": "agree",
+    "note": "보류가 맞다. Stevens의 E7은 그냥 'Range'이고 관현악에서 보통 쓰는 윗끝이라는 말이 아니다. MyMT 음역 그림이 E7보다 낮다는 말은 그림이 없어 확인할 수 없다."
+   },
+   "VLN-I-009": {
+    "verdict": "agree"
+   },
+   "VLN-I-010": {
+    "verdict": "agree"
+   },
+   "VLN-I-011": {
+    "verdict": "agree",
+    "note": "'이어'는 인용문에 없다. vn_unsw.txt의 'two notes simultaneously on two adjacent open strings … during sustained, steady bowing'을 더하면 받쳐진다. 값 2가 최대 음 수로 읽히지 않게 한다."
+   },
+   "VLN-I-012": {
+    "verdict": "agree",
+    "note": "vn_st_02a.txt의 'two separate strings are bowed or plucked simultaneously'가 더 곧지만 이 문단은 백과 문장과 거의 같아 독립 근거로 세지 않는 것이 좋다."
+   },
+   "VLN-I-013": {
+    "verdict": "agree",
+    "note": "보류가 맞다. Stevens 문장도 개방현 옆 줄의 음이 된다는 규칙이지 '이웃해야 한다'는 말이 아니므로 yes보다 partial에 가깝다."
+   },
+   "VLN-I-014": {
+    "verdict": "agree",
+    "note": "문장은 맞고 보류를 풀 수 있다. vn_wiki_Playing_the_violin.txt 'in first position, the first finger placed on the E-string gives an F♯ … the fourth a B'에서 F♯→B는 반음 5개다. TOR(비백과, 바이올린을 직접 말함)과 백과로 T2의 단체 둘이 된다. TOR은 'about a fourth'라고만 한다."
+   },
+   "VLN-I-015": {
+    "verdict": "agree"
+   },
+   "VLN-I-016": {
+    "verdict": "agree",
+    "note": "보류가 맞다. Stevens의 'octaves'는 된다는 말이지 가장 넓다는 말이 아니다."
+   },
+   "VLN-I-017": {
+    "verdict": "agree",
+    "note": "보류가 맞다. TOR은 'most difficult'라고 더 세게 말한다."
+   },
+   "VLN-I-018": {
+    "verdict": "restate",
+    "problem": "쉽다고 말한 곳은 TOR 하나이고 Stevens는 가능하다고만 한다. TOR 바로 다음 문장의 조건(이웃한 줄에서 잡힐 때)과 Stevens의 개방현 경고도 빠졌다.",
+    "evidence": "vn_tor_left-hand-techniques.txt 'almost any interval between the two notes is possible, provided that the non-open string pitch is available on an adjacent string' / vn_st_03a.txt 'any single note on a string different from and adjacent to open string' / vn_st_02a.txt 'Warning about open string - non playable stops'",
+    "proposed_statement": "개방현이 든 겹음은 다른 한 음을 이웃한 줄에서 잡을 수 있으면 거의 모든 음정이 가능하다. TOR은 이런 겹음이 쉽다고 한다.",
+    "proposed_scope": "현대 표준 어쿠스틱 바이올린. 다른 음이 이웃한 줄에 없으면 해당하지 않는다",
+    "note": "값도 '이웃한 줄에서 잡히면 가능'으로 맞춘다."
+   },
+   "VLN-I-019": {
+    "verdict": "agree",
+    "note": "문장은 맞고 보류를 풀 수 있다. vn_yam_play003.txt의 다음 문장이 'pressing the B note on the A string with the number 1 finger … in the first position'이라 A→B, 반음 2개다. 백과도 E현에서 F♯이라고 한다. Yamaha(비백과)와 백과로 T2가 된다. half position과 낮춘 첫째 손가락은 예외로 적는다."
+   },
+   "VLN-I-020": {
+    "verdict": "downgrade",
+    "problem": "더 쉽다고 말한 곳은 TOR 하나다. 백과 인용문은 이동이 무엇이고 중요한 기술이라는 말일 뿐 쉬움을 견주지 않는다. T2의 단체 둘이 채워지지 않아 보류가 맞다.",
+    "evidence": "vn_tor_left-hand-techniques.txt 'playing a passage in one position is easier than one that requires frequent shifts' / vn_wiki_Violin.txt 'effective shifting … is a key element of technique at all levels'",
+    "note": "백과의 'extension … less intrusive than a shift'도 쉬움이 아니라 덜 거슬린다는 말이다."
+   },
+   "VLN-I-021": {
+    "verdict": "agree",
+    "note": "TOR은 'generally more difficult'라고 하므로 '대체로'를 넣으면 더 맞다. 백과의 'Very high positions are a particular technical challenge'도 받쳐 준다."
+   },
+   "VLN-I-022": {
+    "verdict": "agree"
+   },
+   "VLN-I-023": {
+    "verdict": "agree",
+    "note": "보류가 맞다. vn_tor_violin.txt의 'particularly bright in the upper register'는 음역 이야기이고 E현을 가리키지 않는다."
+   },
+   "VLN-I-024": {
+    "verdict": "agree"
+   },
+   "VLN-I-025": {
+    "verdict": "agree"
+   },
+   "VLN-I-026": {
+    "verdict": "agree",
+    "note": "둘째 문장의 다른 단체 근거로 vn_wiki_Violin.txt 'In the classical tradition, violinists will often use a string crossing or shift of position to allow them to avoid the change of timbre introduced by an open string'을 더하면 좋다."
+   },
+   "VLN-I-027": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 백과의 '완전히는 불가능하나 한 옥타브 위를 이웃 줄에서 짚어 부분 효과'가 두 자료를 잇는 설명이니 상충 칸에 더한다."
+   },
+   "VLN-I-028": {
+    "verdict": "agree"
+   },
+   "VLN-I-029": {
+    "verdict": "agree"
+   },
+   "VLN-I-030": {
+    "verdict": "agree",
+    "note": "UNSW의 식은 'at the same bowing position'이라는 조건 아래의 말이다. 범위에 적으면 더 정확하다."
+   },
+   "VLN-I-031": {
+    "verdict": "restate",
+    "problem": "문장은 맞지만 조건 '활현악기 전체를 말하는 자료만 있음'이 사실과 다르다. Hugill의 바이올린 쪽이 같은 내용을 말한다.",
+    "evidence": "vn_hug_bowing.txt(Violins: Bowing) 'bowed at the frog. Works best loud.' / 'bowed at the point. Good for delicate effects.'",
+    "proposed_statement": "프로그 쪽은 무겁고 센 소리에, 활끝 쪽은 가볍고 섬세한 소리에 맞는다.",
+    "proposed_scope": "현대 표준 어쿠스틱 바이올린",
+    "note": "Hugill을 근거에 더하고 조건을 지운다. 바이올린을 직접 말하는 비백과 자료가 생겨 승인도 가능하다."
+   },
+   "VLN-I-032": {
+    "verdict": "restate",
+    "problem": "'함께 울리고'는 세게 켜면 늘 함께 울리는 것처럼 읽힌다. 근거는 그럴 수 있다는 말이고, TOR은 동시에 내는 쪽이 덜 흔하다고 한다. '잠깐'의 근거도 붙어 있지 않다.",
+    "evidence": "vn_wiki_Double_stop.txt 'In forte, however, it is possible to play three notes at once' / vn_tor_left-hand-techniques.txt 'the less common method, the dynamic must be forte or higher, and the pitches can only be held for no more than approximately a half a second' / vn_mymt_g7.txt 'normally played in an arpeggiated manner'",
+    "proposed_statement": "활로 켜는 세 음 화음은 세게 켤 때만 잠깐 함께 울릴 수 있고, 보통은 펼쳐서 낸다.",
+    "proposed_scope": "현대 표준 어쿠스틱 바이올린, 한 연주자가 활로 켤 때",
+    "note": "TOR과 MyMT를 근거에 더한다."
+   },
+   "VLN-I-033": {
+    "verdict": "agree",
+    "note": "'나누어서'가 활을 나누는 것인지 여러 명이 나누는 것인지 흐리다. Hugill은 둘 다 말한다('broken chord', 'no problem to a section if played divisi')."
+   },
+   "VLN-I-034": {
+    "verdict": "agree"
+   },
+   "VLN-I-035": {
+    "verdict": "agree",
+    "note": "Hugill 'played in a single bow, without breaks'와 Stevens 'In a single bow, without breaks'는 문구가 거의 같아 독립이 의심된다. TOR의 'all of the notes under one slur will be played without a change in bow direction'을 더하는 것이 안전하다."
+   },
+   "VLN-I-036": {
+    "verdict": "agree"
+   },
+   "VLN-I-037": {
+    "verdict": "restate",
+    "problem": "TOR의 표는 한 활이 버틸 수 있는 최대 시간의 어림인데 문장은 한 활의 길이 자체로 적었다.",
+    "evidence": "vn_tor_right-hand-techniques.txt '…ximate guide for the maximum amount of time a bow stroke can last at the dynamics given for violin and viola'",
+    "proposed_statement": "한 활이 이어질 수 있는 최대 시간은 어림으로 pp 10~15초 이상, p 8~12초, mp 6~9초, mf 4~8초, f 2~5초, ff 1~3초다(TOR).",
+    "proposed_scope": "바이올린과 비올라. 한 단체의 어림값",
+    "note": "보류 판정은 그대로 둔다."
+   },
+   "VLN-I-038": {
+    "verdict": "agree"
+   },
+   "VLN-I-039": {
+    "verdict": "agree"
+   },
+   "VLN-I-040": {
+    "verdict": "agree",
+    "note": "조건은 조금 과하다. Hugill 바이올린 쪽도 'hammered', 'indicated by accents', 'very separated notes'라고 한다. 다만 Hugill은 'In a single bow'라 하고 TOR은 이음줄 없는 음에 쓴다고 해 활 방향이 갈린다. 상충 칸에 적는 것이 좋다."
+   },
+   "VLN-I-041": {
+    "verdict": "agree"
+   },
+   "VLN-I-042": {
+    "verdict": "agree"
+   },
+   "VLN-I-043": {
+    "verdict": "agree"
+   },
+   "VLN-I-044": {
+    "verdict": "restate",
+    "problem": "'거의 같게 켤 수 있다'의 바로 다음 문장에 있는 예외가 빠졌다.",
+    "evidence": "vn_phil.txt 'However, when a particularly heavy attack is required there is no substitute for a strong downbow.'",
+    "proposed_statement": "내림활은 강박에, 올림활은 여린박에 흔히 쓴다. 숙련된 연주자는 둘을 거의 구별되지 않게 켤 수 있지만, 특히 무거운 어택에는 내림활을 쓴다.",
+    "proposed_scope": "현대 표준 어쿠스틱 바이올린",
+    "note": "둘째 문장은 Philharmonia 한 곳의 말이다."
+   },
+   "VLN-I-045": {
+    "verdict": "agree"
+   },
+   "VLN-I-046": {
+    "verdict": "agree",
+    "note": "문장은 맞고 보류를 풀 수 있다. vn_wiki_Playing_the_violin.txt 'Violinists may also pluck a string with their left hand, denoted on written music as a \"+\" symbol above the note'가 방법과 표기를 함께 말한다. Hugill(비백과)과 백과로 T2가 된다. vn_wiki_Violin.txt는 음 아래에도 적는다고 한다."
+   },
+   "VLN-I-047": {
+    "verdict": "agree"
+   },
+   "VLN-I-048": {
+    "verdict": "agree"
+   },
+   "VLN-I-049": {
+    "verdict": "agree",
+    "note": "vn_wiki_Violin.txt 'violinists often have to make very quick shifts from arco to pizzicato'도 상충 칸에 더할 만하다."
+   },
+   "VLN-I-050": {
+    "verdict": "agree",
+    "note": "'짧고'는 vn_st_02b.txt 'very short strokes extremely rapidly'에서 온다. 근거에 더하면 좋다."
+   },
+   "VLN-I-051": {
+    "verdict": "agree"
+   },
+   "VLN-I-052": {
+    "verdict": "agree",
+    "note": "재계산 12·19·24·28 맞음. 붙은 UNSW3 문장은 짚은 음(인공)의 설명이다. 같은 파일의 표(1/2 octave, 1/3 twelfth, 1/4 double octave, 1/5 seventeenth, 'interval above open string')로 바꾸는 것이 맞다."
+   },
+   "VLN-I-053": {
+    "verdict": "agree",
+    "note": "여섯째는 TOR, 다섯째는 Stevens 한 곳씩의 말이다. 문장에 출처를 붙이면 분명해진다."
+   },
+   "VLN-I-054": {
+    "verdict": "agree",
+    "note": "재계산 5→24, 7→19 맞음. 완전5도 건드리기는 'risky with amateurs'(vn_st_03a.txt)라는 조건을 붙이는 것이 좋다."
+   },
+   "VLN-I-055": {
+    "verdict": "agree",
+    "note": "재계산 24+4=28 맞음. Stevens는 드물 뿐 아니라 'risky and not as clear sounding'이라고 한다."
+   },
+   "VLN-I-056": {
+    "verdict": "agree"
+   },
+   "VLN-I-057": {
+    "verdict": "agree"
+   },
+   "VLN-I-058": {
+    "verdict": "agree"
+   },
+   "VLN-I-059": {
+    "verdict": "agree",
+    "note": "Hugill은 'only col legno is indicated, players often use tratto but engaging an amount of the hair'라고 하므로 '활털 대신'이 늘 지켜지는 것은 아니다."
+   },
+   "VLN-I-060": {
+    "verdict": "restate",
+    "problem": "5초가 달기와 떼기를 합친 시간인지 각각인지 흐리고, TOR의 다른 값(4초와 2초)과 Stevens의 말이 빠졌다.",
+    "evidence": "vn_hug_mute.txt 'about 5 seconds for players to put on or remove a mute' / vn_tor_alternative-timbres.txt 'at least four seconds … to attach the mute, and two seconds to remove' / vn_st_02b.txt 'The sliding mute is most common and goes on/off quickly'",
+    "proposed_statement": "약음기를 달거나 뗄 때마다 몇 초를 비워 둔다. Hugill은 각각 5초쯤, TOR은 달 때 적어도 4초, 뗄 때 2초를 권한다.",
+    "proposed_scope": "현대 표준 어쿠스틱 바이올린. 약음기 종류에 따라 다르다",
+    "note": "값도 {\"hugill\": 5, \"tor_on\": 4, \"tor_off\": 2}처럼 나눈다."
+   },
+   "VLN-I-061": {
+    "verdict": "agree",
+    "note": "상충으로 적은 SRC-TOR-STRING-BASICS의 12·10은 본문이 폴더에 없어 확인할 수 없다. 첫 문장의 근거로 vn_phil.txt 'violins are grouped into Firsts and Seconds'를 붙이는 것이 좋다."
+   },
+   "VLN-I-062": {
+    "verdict": "agree"
+   },
+   "VLN-I-063": {
+    "verdict": "agree",
+    "note": "vn_st_03a.txt 'Most agile'도 있다. vn_phil.txt는 현대 전문 악단에서는 '전통적으로 더 민첩한' 바이올린에 덜 기대도 된다고 한다."
+   }
+  },
+  "missing": [
+   "violinrange.jpg가 폴더에 없다. VLN-I-006의 그림 읽기(G3~G7)를 확인할 수 없다.",
+   "Stevens는 독립 단체로 세기 어려운 곳이 있다. vn_st_02a.txt의 겹음 정의('In performing a double stop, two separate strings are bowed or plucked simultaneously. Although the term itself suggests…')는 vn_wiki_Double_stop.txt와 거의 같은 문장이다. vn_st_02b.txt의 약음기 두 종류, 잰 트레몰로, 레가토 설명은 Hugill과 문구가 겹치고 vn_st_03a.txt는 Hugill의 DMU 주소를 건다. Hugill과 Stevens 둘만으로 선 주장(035, 039, 041, 051, 055, 056)은 TOR 등 다른 단체를 더하는 것이 안전하다. 어느 쪽이 먼저인지는 확인할 수 없다.",
+   "보류를 풀 수 있는 것: 014(TOR+백과), 019(Yamaha+백과), 046(Hugill+백과). 모두 이미 있는 본문만으로 T2 기준을 채운다.",
+   "counter_search_log.json의 vn_tor_alternative-timbres 결론 '바이올린을 뺀 문장은 없음'은 틀렸다. 같은 파일에 'Touch-m3 artificial harmonics should only be considered on the cello'가 있다. 검색식의 'only on'이 이 문장을 놓쳤다. 단3도 건드리기라 지금 나온 문장을 뒤집지는 않는다.",
+   "탐색 기록은 본문 106개를 보았다고 하지만 이 폴더에는 32개만 있어 나머지는 확인할 수 없다.",
+   "nature: 018·020·021(쉽고 어려움), 030과 같은 성격의 036(한 활의 양), 022(음색), 032(센 소리에서만 함께 울림)는 관습보다 사실에 가깝다. 026은 음색 차이(사실)와 피하는 버릇(관습)이, 055는 나는 음(사실)과 드묾(관습)이 섞여 있다. 관습을 한계로 적은 것은 찾지 못했다. limit인 005와 012는 맞다.",
+   "blind.md와 어긋나는 곳: 약음기 시간(V25는 4초와 2초), 특히 무거운 어택의 내림활(V16), 개방현 겹음의 조건(V06). 각각 060, 044, 018의 수정에 반영했다."
+  ],
+  "rules": {
+   "VLN-R-01": {
+    "verdict": "agree"
+   },
+   "VLN-R-02": {
+    "verdict": "restate",
+    "problem": "기준값은 맞다. 다만 표준 조율이라는 조건이 규칙과 메모에 없고, 다섯 음 이상이 불가능하다는 것도 빠졌다. hard 규칙이라 조건이 꼭 있어야 한다. 시험: G3+C4(55,60)는 둘 다 G현뿐이라 불가능, D4+E4(62,64)는 가능, G3-D4-B4-G5(55,62,71,79)는 통과, A3+C4(57,60)는 불가능으로 규칙과 모두 맞다.",
+    "proposed_rule": "표준 조율의 네 줄에서 한 연주자가 함께 울리는 음은 서로 다른 줄에 하나씩 놓여야 하므로 네 음까지다. 낮은 음부터 세어 첫째 음이 G3(55), 둘째 음이 D4(62), 셋째 음이 A4(69), 넷째 음이 E5(76)보다 낮으면 함께 울릴 수 없다. 스코르다투라를 고르면 적용하지 않는다."
+   },
+   "VLN-R-03": {
+    "verdict": "restate",
+    "problem": "활로 켤 때의 근거인데 피치카토까지 걸린다. '그 밖에는 펼친다'도 주장의 '보통'을 빠뜨렸다. vn_st_02b.txt는 간단한 피치카토 화음은 'a single simultaneous execution'으로 할 수 있다고 한다.",
+    "proposed_rule": "활로 켜는 세 음은 세게 켤 때 잠깐 함께 울릴 수 있고 보통은 펼친다. 활로 켜는 네 음은 보통 펼치거나 여러 연주자가 나눈다. 피치카토 화음에는 적용하지 않는다."
+   },
+   "VLN-R-04": {
+    "verdict": "restate",
+    "problem": "'짚는 음 사이가 반음 5개 안'은 음정으로 읽힌다. 그러면 닿기 쉬운 옥타브(12)가 걸린다. 재야 할 것은 각 줄 개방현에서 센 자리의 차이다. 예: A3(G현 +2)와 A4(D현 +7)는 음정 12, 자리 차이 5다. 자리 차이가 0인 완전5도는 닿지만 음정 맞추기가 어렵다고 TOR이 말한다(VLN-I-017).",
+    "proposed_rule": "이웃한 줄에 놓았을 때 각 음이 그 줄 개방현에서 떨어진 반음 수를 견주어 차이가 5 안이면 닿기 쉬운 겹음으로 보여 준다. 넓으면 어려울 수 있다고 알린다. 두 줄을 모두 짚는 완전5도는 음정을 맞추기 어려울 수 있다고 함께 알린다. 개방현은 손 폭에 넣지 않는다."
+   },
+   "VLN-R-05": {
+    "verdict": "weaken",
+    "problem": "근거인 020은 쉬움을 말한 단체가 TOR 하나이고 038은 보류다. advisory는 맞지만 성격 칸은 uncommon보다 R-04처럼 unconfirmed가 맞고, 메모에 한 단체뿐이라고 적어야 한다.",
+    "proposed_rule": "선율은 손 자리를 덜 옮기고 가까운 줄을 쓰는 배정을 예로 먼저 보여 준다. 이 기준은 한 단체(TOR)의 말과 도구의 셈이며 운지는 하나로 정해지지 않는다."
+   },
+   "VLN-R-06": {
+    "verdict": "agree",
+    "problem": "VLN-I-006이 그림 확인 전까지 보류이므로 E7 부분은 그 결과를 따른다. 하모닉스로 나는 높은 음은 짚는 자리로 판단해야 한다."
+   },
+   "VLN-R-07": {
+    "verdict": "restate",
+    "problem": "'느린'은 근거에 없다. TOR은 'exposed passages', 'melodic passages'라고만 한다.",
+    "proposed_rule": "개방현은 짚은 음과 음색이 다르다. 드러나는 선율에서는 같은 음을 아래 줄에서 짚는 안을 함께 보인다."
+   },
+   "VLN-R-08": {
+    "verdict": "agree",
+    "problem": "세고 느릴수록이라는 방향은 주장 036에 없고 TOR의 시간표에서만 나온다. 메모에 밝히면 좋다."
+   },
+   "VLN-R-09": {
+    "verdict": "restate",
+    "problem": "여섯째 배음(31반음)은 053이 쓸 만하다고 하는데 이 규칙은 조건에 맞지 않는다고 경고하게 된다. vn_unsw3.txt 표는 1/6을 'nineteenth'(31반음)로 적으므로 음높이 근거도 있다. 28반음이 약 14센트 높다는 메모는 재계산(2786.3센트)과 맞다.",
+    "proposed_rule": "자연 하모닉스는 개방현 위 12·19·24·28반음의 음을 먼저 쓴다. 31반음(여섯째 배음)은 막지 않고 덜 안전하다고 알린다. 인공 하모닉스는 짚은 음의 완전4도 위를 건드려 24반음, 완전5도 위를 건드려 19반음 위의 음을 내며 완전5도 쪽은 더 어렵다고 알린다. 짚는 음은 그 줄의 개방현보다 높아야 한다."
+   },
+   "VLN-R-10": {
+    "verdict": "agree"
+   },
+   "VLN-R-11": {
+    "verdict": "restate",
+    "problem": "5초가 달 때와 뗄 때 각각인지 흐리고 TOR의 4초와 2초가 빠졌다.",
+    "proposed_rule": "약음기를 달 때와 뗄 때 각각 5초쯤 비우기를 권한다. TOR은 달 때 적어도 4초, 뗄 때 2초를 든다."
+   },
+   "VLN-R-12": {
+    "verdict": "agree"
+   },
+   "VLK-R-01": {
+    "verdict": "agree",
+    "problem": "피치카토 95·96번은 영역이 있어도 소리가 빠질 수 있으니 VLK-R-02를 함께 보라고 적으면 좋다. 메모의 'E7까지 낸다는 근거'는 VLN-I-006의 확인 결과를 따른다."
+   },
+   "VLK-R-02": {
+    "verdict": "agree",
+    "problem": "숫자(24, 20, 21/40)는 variant_gap_ks.json과 맞다. 77번은 velocity 31에서만, 95·96번은 63에서만 쳤다. 'velocity 62 이하'는 파일의 영역 범위이지 모두 잰 값이 아님을 메모에 적는다. 55번도 covered 0.5로 후보였지만 빠진 소리는 0번이었다. PE-08 이야기는 명세가 없어 확인할 수 없다."
+   },
+   "VLK-R-03": {
+    "verdict": "restate",
+    "problem": "세 건반의 숫자는 맞지만 알림 기준이 늦다. 따로 잰 14개 건반은 트레몰로 4.5초, 지속음 9.7초부터 이미 40 dB 작아진다. 5초와 11초 기준은 이 건반을 놓친다.",
+    "proposed_rule": "루프가 없어 계속 눌러도 녹음이 끝나면 소리도 끝난다. velocity 100으로 잰 57·76·93번에서 지속음은 11.6~16.2초, 트레몰로는 5.5~7.2초에 끝난다. 따로 잰 14개 건반은 지속음 9.7~15.3초, 트레몰로 4.5~9.8초에 40 dB 작아진다. 트레몰로가 4.5초, 지속음이 9.7초보다 길면 알린다."
+   },
+   "VLK-R-04": {
+    "verdict": "restate",
+    "problem": "20센트를 넘은 트레몰로 77번(22.1센트 낮음)이 빠졌다(VLK-E-002).",
+    "proposed_rule": "velocity 100에서 트레몰로 59~65번은 29.9~32.9센트, 77번은 22.1센트 낮다. 지속음은 42개 건반 가운데 83번만 20.1센트 낮아 경고다."
+   },
+   "VLK-R-05": {
+    "verdict": "agree",
+    "problem": "네 숫자 모두 VLK-E-009와 맞다. 피치카토는 55~94번만 쟀다고 적으면 좋다."
+   },
+   "VLK-R-06": {
+    "verdict": "restate",
+    "problem": "피치카토는 돌아가며가 아니라 무작위로 고르므로 같은 녹음이 이어질 수 있다. 두 가지라는 수는 57·76·93번에서만 쟀고, 77·95·96번은 소리가 빠지는 때가 있다.",
+    "proposed_rule": "지속음과 트레몰로는 같은 음을 되풀이하면 같은 녹음이 나온다. 스피카토는 녹음을 번갈아, 피치카토는 무작위로 골라 쓴다. 잰 57·76·93번에서는 각각 두 가지였다. 피치카토는 같은 녹음이 이어질 수 있다."
+   }
+  },
+  "type_judgement": {
+   "TOR": "secondary가 맞다. 저자 이름이 있는 관현악법 자료이고 백과가 아니다. 다만 left-hand, right-hand, alternative-timbres 쪽은 활현악기 전체 자료이고 바이올린 전용은 violin 쪽뿐이다. 문장이 바이올린을 집어 말할 때(014, 017, 033, 053)만 직접 근거로 센다.",
+   "STEVENS": "secondary가 맞지만 약하다. 대학 강의 노트이고 Adler 자료를 계속 가리킨다. 겹음 정의는 백과와 거의 같은 문장이고 일부는 Hugill과 문구가 겹쳐, 그 부분은 독립 단체로 세지 않는 것이 맞다. 03a의 바이올린 항목은 바이올린을 직접 말한다.",
+   "HUGILL": "secondary가 맞다. 저자 이름이 있는 관현악 안내서이고 각 쪽이 바이올린 전용이라 바이올린을 직접 말하는 근거로 쓸 수 있다. philharmonia 그룹으로 묶어 Philharmonia 소개 쪽과 한 단체로 센 것은 안전한 쪽의 처리다."
+  },
+  "release": [
+   "application.physical_limits의 status가 usable인데 values에 조건부 036이 들어 있다. usable_with_conditions여야 한다.",
+   "application.techniques의 unconfirmed에 승인된 주장(028, 035, 045 등)이 들어 있고 '쓸 수 있다고 확인된 연주법이 없음'이라고 적혀 있다. 악기에서는 확인됐고 음원 확인이 아직 붙지 않은 것이라고 이유를 밝혀야 한다.",
+   "application.polyphony의 값 2는 최대 음 수로 읽힐 수 있다. 세 음과 네 음 화음(032, 033)이 따로 있다고 값 옆에 적는다.",
+   "range_general_midi[1]의 E7(100)은 필드 이름 때문에 최고 한계로 읽힌다. 006이 확인될 때까지 빼고, 되살려도 '확인된 음'이라고 표시한다.",
+   "capability_matrix의 triple_stop이 조건 없이 instrument: yes다. '세게 켤 때만 함께, 보통은 펼침'이 빠졌다. martele와 portamento의 조건도 이 표에 없다.",
+   "VLN-I-018은 이웃한 줄 조건 없이 '개방현이 든 겹음이 쉬움'으로만 나간다. 다른 조건 없는 겹음 판단에 쓰이면 안 된다.",
+   "VLN-I-020은 보류로 내려가야 하므로 values에서 뺀다.",
+   "VLN-I-021의 값 {caution_above_position: 7}은 '그런 자료가 있다'는 말이 빠져 확정된 경계처럼 읽힌다.",
+   "VLN-I-031의 조건 '활현악기 전체를 말하는 자료만 있음'은 사실과 달라 지운다.",
+   "VLN-I-054와 055에는 완전5도와 장3도 건드리기가 위험하다는 말이 없다.",
+   "VLN-I-060의 값 5초에는 TOR의 4초와 2초가 없다.",
+   "VLN-I-061의 상충(12명과 10명)이 배포 데이터에 나오지 않는다."
+  ],
+  "manual": [
+   {
+    "claim": "VLN-I-001",
+    "code": "M03",
+    "ok": true,
+    "reason": "TOR이 smallest and highest라고 직접 말하고 범위를 네 악기로 좁혔다"
+   },
+   {
+    "claim": "VLN-I-002",
+    "code": "M01",
+    "ok": true,
+    "reason": "Yamaha의 바이올린 안내 쪽이다"
+   },
+   {
+    "claim": "VLN-I-003",
+    "code": "M01",
+    "ok": true,
+    "reason": "Philharmonia 바이올린 쪽이고 바로 앞 문장이 바이올린을 말한다"
+   },
+   {
+    "claim": "VLN-I-004",
+    "code": "M01",
+    "ok": true,
+    "reason": "바이올린 쪽의 조율 설명이다"
+   },
+   {
+    "claim": "VLN-I-005",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens는 Violin 항목, Philharmonia는 바이올린 쪽이다"
+   },
+   {
+    "claim": "VLN-I-005",
+    "code": "M03",
+    "ok": true,
+    "reason": "가장 낮은 개방현이 최저음이라는 것은 두 단체와 맞고 표준 조율로 한정했다"
+   },
+   {
+    "claim": "VLN-I-006",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens의 Violin 항목이다. 보류 이유는 Hugill 그림이 없어서다"
+   },
+   {
+    "claim": "VLN-I-007",
+    "code": "M01",
+    "ok": true,
+    "reason": "바이올린 쪽이다"
+   },
+   {
+    "claim": "VLN-I-007",
+    "code": "M03",
+    "ok": true,
+    "reason": "최고음이 정해지지 않았다는 말이라 과장이 아니다"
+   },
+   {
+    "claim": "VLN-I-011",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 화음 쪽과 Stevens의 Violin 항목이다"
+   },
+   {
+    "claim": "VLN-I-012",
+    "code": "M01",
+    "ok": true,
+    "reason": "011과 같은 바이올린 쪽이다"
+   },
+   {
+    "claim": "VLN-I-013",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens의 Violin 항목이다. 둘째 단체가 없어 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-015",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR은 바로 앞 문장과 다음 문장이 바이올린이고 백과는 바이올린 문서다"
+   },
+   {
+    "claim": "VLN-I-016",
+    "code": "M01",
+    "ok": true,
+    "reason": "백과 바이올린 문서다. 보류 상태다"
+   },
+   {
+    "claim": "VLN-I-016",
+    "code": "M03",
+    "ok": true,
+    "reason": "원문에 widest가 있다. 백과뿐이라 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-017",
+    "code": "M03",
+    "ok": true,
+    "reason": "'모두'는 두 줄을 가리킬 뿐 전칭이 아니다"
+   },
+   {
+    "claim": "VLN-I-018",
+    "code": "M01",
+    "ok": false,
+    "reason": "TOR은 악기군 자료이고 Stevens는 쉽다고 하지 않아 근거로 모자라다"
+   },
+   {
+    "claim": "VLN-I-019",
+    "code": "M03",
+    "ok": true,
+    "reason": "자리를 견주는 말이고 Yamaha의 A현 B음 예와 맞다"
+   },
+   {
+    "claim": "VLN-I-020",
+    "code": "M01",
+    "ok": false,
+    "reason": "TOR은 악기군 자료이고 백과 문장은 쉬움을 말하지 않는다"
+   },
+   {
+    "claim": "VLN-I-020",
+    "code": "M03",
+    "ok": false,
+    "reason": "'보다 쉽다'를 말한 단체가 TOR 하나다"
+   },
+   {
+    "claim": "VLN-I-021",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens는 Violin 항목이고 TOR의 일반 설명과 어긋나지 않는다"
+   },
+   {
+    "claim": "VLN-I-022",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens Violin 항목과 백과 바이올린 문서다"
+   },
+   {
+    "claim": "VLN-I-023",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens Violin 항목이다. 한 단체라 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-024",
+    "code": "M01",
+    "ok": true,
+    "reason": "Philharmonia 바이올린 쪽이 G현과 A현으로 말한다"
+   },
+   {
+    "claim": "VLN-I-024",
+    "code": "M03",
+    "ok": true,
+    "reason": "두 자료 모두 darker라고 견준다"
+   },
+   {
+    "claim": "VLN-I-025",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽이고 sul E까지 든다"
+   },
+   {
+    "claim": "VLN-I-026",
+    "code": "M01",
+    "ok": true,
+    "reason": "백과 바이올린 문서가 있고 TOR 설명도 바이올린에 맞는다"
+   },
+   {
+    "claim": "VLN-I-027",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill은 바이올린 왼손 쪽이다. 상충으로 보류한 것이 맞다"
+   },
+   {
+    "claim": "VLN-I-028",
+    "code": "M01",
+    "ok": true,
+    "reason": "UNSW 바이올린 음향 쪽과 Hugill 바이올린 왼손 쪽이다"
+   },
+   {
+    "claim": "VLN-I-029",
+    "code": "M01",
+    "ok": true,
+    "reason": "UNSW의 바이올린 비브라토 쪽이다. 한 단체라 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-030",
+    "code": "M01",
+    "ok": true,
+    "reason": "UNSW는 찰현 일반 물리이고 백과가 바이올린을 직접 말한다"
+   },
+   {
+    "claim": "VLN-I-031",
+    "code": "M01",
+    "ok": true,
+    "reason": "붙은 근거는 악기군 자료지만 Hugill 바이올린 쪽에 같은 말이 있다"
+   },
+   {
+    "claim": "VLN-I-032",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 화음 쪽이고 백과는 예외를 읽어 확인했다"
+   },
+   {
+    "claim": "VLN-I-032",
+    "code": "M03",
+    "ok": true,
+    "reason": "'만'은 Hugill의 only work at loud dynamics와 맞다. '울리고'는 '울릴 수 있고'로 고친다"
+   },
+   {
+    "claim": "VLN-I-033",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 화음 쪽이다"
+   },
+   {
+    "claim": "VLN-I-035",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽이다. Stevens와 문구가 겹치는 점은 따로 적었다"
+   },
+   {
+    "claim": "VLN-I-036",
+    "code": "M01",
+    "ok": true,
+    "reason": "악기군 자료뿐이라 조건부로 둔 것이 맞다"
+   },
+   {
+    "claim": "VLN-I-037",
+    "code": "M01",
+    "ok": true,
+    "reason": "바로 앞 문장이 for violin and viola다. '최대'를 넣어야 한다"
+   },
+   {
+    "claim": "VLN-I-038",
+    "code": "M01",
+    "ok": true,
+    "reason": "악기군 자료 하나라 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-039",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽이다"
+   },
+   {
+    "claim": "VLN-I-040",
+    "code": "M01",
+    "ok": true,
+    "reason": "악기군 자료라 조건부로 두었고 Hugill 바이올린 쪽이 일부 받친다"
+   },
+   {
+    "claim": "VLN-I-041",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽이다"
+   },
+   {
+    "claim": "VLN-I-042",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽이다"
+   },
+   {
+    "claim": "VLN-I-043",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR 악기군 자료 하나라 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-044",
+    "code": "M01",
+    "ok": true,
+    "reason": "Philharmonia 바이올린 쪽이다. 바로 뒤의 예외를 더해야 한다"
+   },
+   {
+    "claim": "VLN-I-045",
+    "code": "M01",
+    "ok": true,
+    "reason": "UNSW와 Hugill 모두 바이올린 쪽이다"
+   },
+   {
+    "claim": "VLN-I-046",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 피치카토 쪽이다"
+   },
+   {
+    "claim": "VLN-I-047",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 쪽과 백과 바이올린 연주 문서다"
+   },
+   {
+    "claim": "VLN-I-048",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR 악기군 자료 하나라 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-048",
+    "code": "M03",
+    "ok": true,
+    "reason": "원문의 faster than을 옮긴 견줌이다"
+   },
+   {
+    "claim": "VLN-I-049",
+    "code": "M01",
+    "ok": true,
+    "reason": "악기군 자료이고 상충이 있어 보류가 맞다"
+   },
+   {
+    "claim": "VLN-I-050",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽과 백과 바이올린 문서가 있다"
+   },
+   {
+    "claim": "VLN-I-051",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 왼손 쪽이다"
+   },
+   {
+    "claim": "VLN-I-051",
+    "code": "M03",
+    "ok": true,
+    "reason": "원문의 more than a tone apart와 같다"
+   },
+   {
+    "claim": "VLN-I-052",
+    "code": "M01",
+    "ok": true,
+    "reason": "UNSW3가 violin A string을 예로 들고 Hugill은 바이올린 쪽이다"
+   },
+   {
+    "claim": "VLN-I-053",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR이 On violin이라고 직접 말하고 Stevens도 Sul G on Violin을 든다"
+   },
+   {
+    "claim": "VLN-I-054",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 쪽과 Stevens의 violins can do다"
+   },
+   {
+    "claim": "VLN-I-054",
+    "code": "M03",
+    "ok": true,
+    "reason": "짚은 음과 나는 음의 간격을 견주는 말이고 재계산과 맞다"
+   },
+   {
+    "claim": "VLN-I-055",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 쪽이고 Stevens는 바이올린 연주자를 말한다"
+   },
+   {
+    "claim": "VLN-I-056",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 왼손 쪽이다"
+   },
+   {
+    "claim": "VLN-I-057",
+    "code": "M01",
+    "ok": true,
+    "reason": "악기군 자료라 조건부로 둔 것이 맞다"
+   },
+   {
+    "claim": "VLN-I-058",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽과 백과 바이올린 문서다"
+   },
+   {
+    "claim": "VLN-I-059",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 활 쪽이고 UNSW는 violinist를 말한다"
+   },
+   {
+    "claim": "VLN-I-060",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 약음기 쪽이다. TOR의 값도 적어야 한다"
+   },
+   {
+    "claim": "VLN-I-061",
+    "code": "M01",
+    "ok": true,
+    "reason": "Firsts와 Seconds는 바로 앞 문장에서 바이올린을 가리킨다"
+   },
+   {
+    "claim": "VLN-I-062",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill 바이올린 화음 쪽이다"
+   },
+   {
+    "claim": "VLN-I-063",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR 바이올린 쪽이고 바로 앞 문장이 the violin is다"
+   },
+   {
+    "claim": "VLN-I-063",
+    "code": "M03",
+    "ok": true,
+    "reason": "두 자료가 most agile이라고 하고 평가라고 밝혔다"
+   }
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "VLN-I-005": "비교 검토 메모: 개방현이 그 줄의 가장 낮은 음이라는 문장을 더함",
+   "VLN-I-006": "비교 검토가 그림을 받지 못해 보류로 봄. 그림을 주고 다시 확인한다. 한계가 아니라는 말을 값에 적음",
+   "VLN-I-011": "비교 검토: 이어 낼 수 있다는 근거를 더하고, 값 2가 최대 음 수가 아니라고 적음 / 비교 검토: 이어 낼 수 있다는 근거를 더하고, 값 2가 최대 음 수가 아니라고 적음",
+   "VLN-I-014": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂 / 비교 검토가 찾은 둘째 단체의 근거로 보류를 풂 / 비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+   "VLN-I-018": "비교 검토: 쉽다고 말한 단체는 TOR 하나다. 두 단체가 함께 말하는 데까지 줄이고 조건을 적음 / 비교 검토: 쉽다고 말한 단체는 TOR 하나다. 두 단체가 함께 말하는 데까지 줄이고 조건을 적음",
+   "VLN-I-019": "비교 검토가 찾은 근거로 보류를 풂 / 비교 검토가 찾은 근거로 보류를 풂 / 비교 검토가 찾은 근거로 보류를 풂",
+   "VLN-I-020": "비교 검토: 더 쉽다고 말한 단체는 TOR 하나다 / 비교 검토: 더 쉽다고 말한 단체는 TOR 하나다",
+   "VLN-I-021": "비교 검토: 대체로라는 말과 7이라는 숫자의 출처를 적음",
+   "VLN-I-026": "비교 검토 메모: 개방현을 피한다는 둘째 단체의 근거를 더함",
+   "VLN-I-030": "비교 검토: 같은 자리를 그을 때라는 조건을 적음",
+   "VLN-I-031": "비교 검토: Hugill의 바이올린 쪽도 같은 말을 하므로 조건을 지우고 승인으로 올림 / 비교 검토: Hugill의 바이올린 쪽도 같은 말을 하므로 조건을 지우고 승인으로 올림 / 비교 검토: Hugill의 바이올린 쪽도 같은 말을 하므로 조건을 지우고 승인으로 올림",
+   "VLN-I-032": "비교 검토: 늘 함께 울리는 것처럼 읽힘 / 비교 검토: 늘 함께 울리는 것처럼 읽힘",
+   "VLN-I-035": "비교 검토 메모: Hugill과 Stevens의 문구가 비슷해 TOR을 더함",
+   "VLN-I-037": "비교 검토: 표는 최대 시간의 어림이다",
+   "VLN-I-040": "비교 검토: 활 방향에 대한 말이 갈린다고 적음",
+   "VLN-I-044": "비교 검토: 바로 다음 문장의 예외를 더함 / 비교 검토: 바로 다음 문장의 예외를 더함",
+   "VLN-I-046": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂 / 비교 검토가 찾은 둘째 단체의 근거로 보류를 풂 / 비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+   "VLN-I-050": "비교 검토 메모: 짧게 오간다는 근거를 더함",
+   "VLN-I-052": "비교 검토: UNSW 인용문을 배음표로 바꿈",
+   "VLN-I-054": "비교 검토: 완전5도 건드리기가 아마추어에게 위험하다는 말을 적음",
+   "VLN-I-055": "비교 검토: 위험하고 덜 맑다는 말을 적음",
+   "VLN-I-060": "비교 검토: 두 단체의 값을 나누어 적음",
+   "VLN-I-061": "비교 검토: 나눈다는 말의 근거를 더함. 인원이 고정값이 아니라고 범위에 적음 / 비교 검토: 나눈다는 말의 근거를 더함. 인원이 고정값이 아니라고 범위에 적음 / 상충으로 적은 TOR의 예를 근거 칸에도 둠"
+  },
+  "rules": "판정이 agree가 아닌 규칙은 모두 제안대로 고쳤다. VLN-R-09에는 여섯째 배음의 출처를 메모로 더했다",
+  "not_accepted": {
+   "VLN-I-006": "보류하지 않음. 검토 세션에 그림이 전달되지 않은 것이 이유였다. 재검토 세션이 그림을 직접 읽어 G3~G7을 확인했다"
+  },
+  "release": "조건부 주장이 섞인 필드는 usable_with_conditions로 나가게 도구를 고침(4판만). 연주법이 제한인 이유를 고쳐 적음. 연주법의 조건은 capability_matrix의 note에 적음"
+ },
+ "reread": {
+  "prompt": "docs/ike/prompts/reread_violin.txt",
+  "usage": {
+   "seconds": 78,
+   "last_context": 49633,
+   "new_tokens": 51979,
+   "output_tokens": 9772,
+   "cache_read": 105409
+  },
+  "claims": {
+   "VLN-I-006": {
+    "verdict": "agree",
+    "note": "그림은 G3~G7이고 E7이 들어 있다. Stevens의 E6은 c3=가운데 도 표기라 E7(100)이다. 바이올린을 직접 다룬 비백과 단체 둘(stevens, philharmonia)이라 T1을 채운다. 그림은 G7까지 싣지만 한 단체뿐이므로 E7을 한계로 쓰지 않는다는 조건이 맞다."
+   },
+   "VLN-I-011": {
+    "verdict": "agree",
+    "note": "philharmonia, stevens, unsw가 받친다. 서로 다른 줄, 한 손 자리라는 조건은 TOR 본문의 'adjacent strings in the same position'과도 맞는다."
+   },
+   "VLN-I-014": {
+    "verdict": "agree",
+    "note": "T2 충족: tor(비백과)와 wikipedia. F♯~B는 반음 5개다. TOR은 'about a fourth'라고만 하고, 완전4도는 Wikipedia의 음 이름에서 나온다."
+   },
+   "VLN-I-018": {
+    "verdict": "agree"
+   },
+   "VLN-I-019": {
+    "verdict": "agree",
+    "note": "T2 충족: yamaha(비백과)와 wikipedia. 'two steps'의 뜻은 원문에 없지만 A현의 B와 E현의 F♯이 모두 개방현보다 반음 2개 위다. Wikipedia는 첫째 손가락이 G를 짚는 경우도 말하므로 반음 낮춘 자리를 뺀 범위가 필요하다."
+   },
+   "VLN-I-020": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 쉬움을 견준 비교는 TOR 한 단체뿐이다."
+   },
+   "VLN-I-021": {
+    "verdict": "agree"
+   },
+   "VLN-I-030": {
+    "verdict": "agree",
+    "note": "범위의 '활이 닿는 자리가 같을 때'는 UNSW 본문의 'at the same bowing position'과 맞는다."
+   },
+   "VLN-I-031": {
+    "verdict": "agree",
+    "note": "T2 충족: tor, stevens, philharmonia 세 비백과 단체가 같은 방향으로 말한다."
+   },
+   "VLN-I-032": {
+    "verdict": "agree",
+    "note": "'잠깐'은 TOR의 약 0.5초 이하에서 나온다."
+   },
+   "VLN-I-037": {
+    "verdict": "agree",
+    "note": "숫자는 TOR의 표와 같다. 한 단체뿐이라 보류가 맞다."
+   },
+   "VLN-I-040": {
+    "verdict": "agree",
+    "note": "tor와 stevens가 뜻을 받친다. 활 방향의 상충은 문장이 방향을 말하지 않아 문제가 되지 않는다. texts의 Wikipedia Violin 문서에도 강한 악센트의 주법이라는 설명이 있으나 음 사이를 뗀다는 말은 그 줄에 없다."
+   },
+   "VLN-I-044": {
+    "verdict": "agree"
+   },
+   "VLN-I-046": {
+    "verdict": "agree",
+    "note": "T2 충족: philharmonia(비백과)와 wikipedia가 왼손으로 뜯기와 + 표기를 모두 말한다. '주의해서 씀'은 Hugill의 말이다."
+   },
+   "VLN-I-052": {
+    "verdict": "agree"
+   },
+   "VLN-I-054": {
+    "verdict": "agree"
+   },
+   "VLN-I-055": {
+    "verdict": "agree"
+   },
+   "VLN-I-060": {
+    "verdict": "agree"
+   },
+   "VLN-I-061": {
+    "verdict": "agree",
+    "note": "16명과 14명은 PHIL과 Stevens에 있다. PHIL은 'usually'라고 하고, '큰 편성'이라는 말은 인용문에 없는 정리다. TOR의 12명과 10명은 STRING-BASICS 본문이 폴더에 없어 확인할 수 없다."
+   }
+  },
+  "rules": {
+   "VLN-R-01": {
+    "verdict": "agree",
+    "problem": "문제없음. 표준 조율로 한정했고 물리적으로 불가능한 것만 막는다. VLN-I-004와 005는 묶음에 없어 직접 대조하지 못했으나 texts의 Wikipedia Violin과 TOR이 G현 개방음을 최저음으로 말한다."
+   },
+   "VLN-R-02": {
+    "verdict": "agree",
+    "problem": "문제없음. 줄마다 한 음이고 각 음이 그 줄의 개방현 이상이어야 하므로 네 문턱은 필요조건으로 맞다. hard는 불가능한 것만 막는다. VLN-I-012와 004는 묶음에 없어 직접 대조하지 못했다."
+   },
+   "VLN-R-03": {
+    "verdict": "agree",
+    "problem": "세 음은 VLN-I-032와 맞다. VLN-I-033과 034는 묶음에 없어 직접 대조하지 못했다."
+   },
+   "VLN-R-04": {
+    "verdict": "agree",
+    "problem": "한 줄의 폭을 겹음에 옮긴 어림이지만 note에 밝혔고 advisory라 넘치지 않는다. 완전5도의 어려움은 TOR 본문에 있다. VLN-I-016과 017은 묶음에 없다."
+   },
+   "VLN-R-05": {
+    "verdict": "agree",
+    "problem": "포지션 이동은 보류된 VLN-I-020에 기대지만 한 단체의 말이라고 밝히고 advisory로 두었다. VLN-I-038은 묶음에 없다."
+   },
+   "VLN-R-06": {
+    "verdict": "agree",
+    "problem": "문제없음. E7 위는 두 단체 기준으로 확인되지 않았다는 뜻으로 읽으면 맞다. 다만 Philharmonia 그림은 G7까지 싣는다. 이 점을 note에 적으면 오해가 준다. VLN-I-007은 묶음에 없다."
+   },
+   "VLN-R-07": {
+    "verdict": "agree",
+    "problem": "TOR 본문이 음색 차이, 아래 줄에서 짚기, 가장 낮은 줄의 예외를 받친다. VLN-I-024와 026은 묶음에 없다."
+   },
+   "VLN-R-09": {
+    "verdict": "agree",
+    "problem": "반음 수는 VLN-I-052와 054에 맞다. 31반음은 UNSW 표(여섯째 배음, nineteenth)에, 덜 안전하다는 말은 Stevens의 'dont go beyond 5th partial'에 맞다. VLN-I-053은 묶음에 없다."
+   },
+   "VLN-R-11": {
+    "verdict": "agree"
+   },
+   "VLK-R-03": {
+    "verdict": "agree",
+    "problem": "초 단위 값은 VLK-E-007과 맞다. 루프가 없다는 VLK-P-007은 폴더에 없어 확인할 수 없다."
+   },
+   "VLK-R-04": {
+    "verdict": "agree"
+   },
+   "VLK-R-06": {
+    "verdict": "agree",
+    "problem": "파형 수는 VLK-E-008과 맞다. 번갈아 쓰기와 무작위 고르기는 VLK-P-005가 폴더에 없어 확인할 수 없다. 지속음과 트레몰로가 같은 녹음이라는 것도 측정으로는 57·76·93번에서만 확인된다."
+   }
+  },
+  "image": {
+   "lowest": "G3",
+   "highest": "G7"
+  },
+  "manual": [
+   {
+    "claim": "VLN-I-006",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens의 음역 줄은 비올라 항목 앞의 바이올린 항목에 있다."
+   },
+   {
+    "claim": "VLN-I-011",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill은 바이올린 화음 쪽, Stevens는 바이올린 항목이고, UNSW는 앞 문장이 바이올린을 말한다."
+   },
+   {
+    "claim": "VLN-I-014",
+    "code": "M01",
+    "ok": true,
+    "reason": "바이올린 연주 문서이고 E현의 제1포지션을 말한다."
+   },
+   {
+    "claim": "VLN-I-018",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR은 바이올린을 포함한 활현악기 전체의 규칙이고 Stevens는 바이올린 항목이다."
+   },
+   {
+    "claim": "VLN-I-018",
+    "code": "M03",
+    "ok": true,
+    "reason": "원문이 'almost any interval'이고 문장도 '거의'로 한정했다."
+   },
+   {
+    "claim": "VLN-I-019",
+    "code": "M01",
+    "ok": true,
+    "reason": "Yamaha 바이올린 안내와 바이올린 연주 문서다."
+   },
+   {
+    "claim": "VLN-I-019",
+    "code": "M03",
+    "ok": true,
+    "reason": "'보다'는 개방현과의 음정 차이이고 두 음 이름으로 확인된다."
+   },
+   {
+    "claim": "VLN-I-020",
+    "code": "M01",
+    "ok": true,
+    "reason": "활현악기 전체를 말하는 왼손 기법 글이라 바이올린이 들어간다."
+   },
+   {
+    "claim": "VLN-I-020",
+    "code": "M03",
+    "ok": true,
+    "reason": "원문에 'easier than' 비교가 있다. 한 단체뿐이라 보류한 것도 맞다."
+   },
+   {
+    "claim": "VLN-I-021",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR은 활현악기 전체, Stevens는 바이올린 항목이다."
+   },
+   {
+    "claim": "VLN-I-030",
+    "code": "M01",
+    "ok": true,
+    "reason": "UNSW는 활로 긋는 줄의 일반 원리이고 Wikipedia는 바이올린을 직접 말한다."
+   },
+   {
+    "claim": "VLN-I-031",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR과 Stevens는 활현악기 전체, Hugill은 바이올린 활 쓰기 쪽이다."
+   },
+   {
+    "claim": "VLN-I-032",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill은 바이올린 화음 쪽이고 MYMT는 앞 문장이 바이올린 파트를 말한다. TOR 규칙은 더블베이스만 뺀다."
+   },
+   {
+    "claim": "VLN-I-032",
+    "code": "M03",
+    "ok": true,
+    "reason": "Hugill의 'only work at loud dynamics'와 TOR의 'must be forte or higher'가 '만'을 받친다."
+   },
+   {
+    "claim": "VLN-I-037",
+    "code": "M01",
+    "ok": true,
+    "reason": "바로 앞 문장이 'for violin and viola'라고 한다."
+   },
+   {
+    "claim": "VLN-I-040",
+    "code": "M01",
+    "ok": true,
+    "reason": "활현악기 전체 자료이고 그 사실을 조건에 적었다."
+   },
+   {
+    "claim": "VLN-I-044",
+    "code": "M01",
+    "ok": true,
+    "reason": "PHIL은 바이올린 쪽이고 TOR은 활현악기 전체다."
+   },
+   {
+    "claim": "VLN-I-046",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill의 바이올린 뜯기 쪽이다."
+   },
+   {
+    "claim": "VLN-I-052",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens는 현악기 표 뒤에 바이올린 자연 하모닉스를 이어 다루고 UNSW는 줄 일반의 표다."
+   },
+   {
+    "claim": "VLN-I-054",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill은 바이올린 쪽, Stevens 03a는 'violins can do'로 시작한다. 02b는 현악기 전체다."
+   },
+   {
+    "claim": "VLN-I-054",
+    "code": "M03",
+    "ok": true,
+    "reason": "'보다'는 짚은 음과의 음정 차이이고 원문 'above the stopped note'와 같다."
+   },
+   {
+    "claim": "VLN-I-055",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill의 바이올린 약음기·하모닉스 쪽이다."
+   },
+   {
+    "claim": "VLN-I-060",
+    "code": "M01",
+    "ok": true,
+    "reason": "Hugill은 바이올린 쪽이고 TOR은 활현악기 전체다."
+   },
+   {
+    "claim": "VLN-I-061",
+    "code": "M01",
+    "ok": true,
+    "reason": "PHIL의 바이올린 쪽이고 앞 문장이 제1·제2바이올린을 말한다."
+   }
+  ]
+ }
+}

@@ -29,7 +29,8 @@ OPEN = sorted(VAL["VLN-I-004"].values())  # G, D, A, E
 LOWEST, SEEN_TOP = VAL["VLN-I-005"]["midi"], VAL["VLN-I-006"]["midi"]
 NATURAL = {int(k): v for k, v in VAL["VLN-I-052"]["partials"].items()}  # 배음 번호 → 개방현 위 반음
 TOUCH = {**{int(k): v for k, v in VAL["VLN-I-054"]["touch_semitones"].items()}, VAL["VLN-I-055"]["touch_semitones"]: VAL["VLN-I-055"]["sounds"]}
-NEAR = 5  # 첫째~넷째 손가락의 반음 폭. 근거(VLN-I-014)가 보류라 제안에만 쓴다
+SIXTH = 31  # 여섯째 배음. UNSW 배음표의 nineteenth. 막지 않고 덜 안전하다고 알린다
+NEAR = VAL["VLN-I-014"]["semitones_about"]  # 제1포지션 한 줄의 첫째~넷째 손가락 폭. 겹음에는 제안으로만 쓴다
 
 
 # ---- 규칙 ----
@@ -137,7 +138,7 @@ def checks() -> dict:
     add("VLN-R-04", "손 폭이 좁다고 한 겹음이 모형에서도 닿는가", pairs, comfortable, model_chord)
     add("VLN-R-04 (버린 문장: 옥타브 넘으면 불가)", "두 음의 간격만 보면", pairs, lambda c: c[1] - c[0] <= 12, model_chord)
     add("VLN-R-04 (버린 문장: 옥타브 안이면 가능)", "두 음의 간격만 보면", pairs, lambda c: True if c[1] - c[0] <= 12 else None, model_chord)
-    add("VLN-R-09 자연", "승인 값이 줄을 나눈 비율에서 나오는 음과 같은가", list(NATURAL.items()), lambda c: True, lambda c: up(c[0]) == c[1])
+    add("VLN-R-09 자연", "승인 값이 줄을 나눈 비율에서 나오는 음과 같은가", [*NATURAL.items(), (6, SIXTH)], lambda c: True, lambda c: up(c[0]) == c[1])
     add("VLN-R-09 인공", "건드린 자리에서 나는 음이 승인 값과 같은가", list(TOUCH.items()), lambda c: True, lambda c: up(model_partial(c[0])) == c[1])
     lines = [[60 + i, 60 + i + a, 60 + i + b] for i in range(-5, 30) for a in (-5, 2, 7, 12) for b in (-3, 4, 9, 16) if min(60 + i, 60 + i + a, 60 + i + b) >= 55]
 

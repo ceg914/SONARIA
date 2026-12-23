@@ -47,9 +47,13 @@ def application(d: dict) -> dict:
         e = {"unconfirmed": sorted(c["id"] for c in cs if c not in ok)}
         if all(parts):
             plain = all(any(c["verdict"] == "approved" for c in p) for p in parts)
+            if d["criteria_version"] == "v4":  # 값 가운데 조건부가 하나라도 있으면 조건을 함께 읽게 한다
+                plain = all(c["verdict"] == "approved" for c in ok)
             e.update(status="usable" if plain else "usable_with_conditions", values=values)
         else:
             why = "쓸 수 있다고 확인된 연주법이 없음" if field == "techniques" and cs else "보류되었거나 검토되지 않은 주장뿐" if cs else "이 필드를 다룬 주장이 없음"
+            if field == "techniques" and d["criteria_version"] == "v4" and any(released(c) for c in cs):
+                why = "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다"
             if ok:
                 why = "일부만 확인됨"
             e.update(status="restricted", values=[], why=why, forbidden=rule["forbidden"], instead=rule["instead"])

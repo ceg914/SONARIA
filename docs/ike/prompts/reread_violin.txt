@@ -1,0 +1,12 @@
+packet.md에 비교 검토 뒤에 고친 바이올린 주장이 있다. 너는 이 주장을 만들거나 검토한 세션이 아니다. 고친 문장·범위·값·조건·판정이 근거와 맞는지만 본다. 주장마다 근거의 인용문은 ⟦ ⟧ 안에 있고 앞뒤는 원문이다.
+
+- 토큰을 아낀다. packet.md와 rules.md를 한 번씩 읽는다. 앞뒤 문장이 더 필요할 때만 texts/에서 Grep으로 찾는다.
+- violinrange.png를 열어 가장 낮은 음과 가장 높은 음을 음 이름으로 읽는다(8va 표시에 주의). VLN-I-006의 그림 근거와 맞는지 적는다. 가운데 도는 C4(60)이다.
+- 기준: T1은 바이올린을 직접 말하는 비백과 단체 둘, T2는 단체 둘(하나 이상 비백과), 기준에 못 미치거나 자료가 갈리면 보류. 새로 승인된 주장(014, 019, 031, 046)이 이 기준을 채우는지 본다.
+- rules.md의 규칙이 주장보다 넓게 말하지 않는지, hard가 물리적으로 불가능한 것만인지 본다.
+- "수동 M0x" 항목마다 판단을 적는다.
+- 사실을 잘못 전할 때만 restate, 근거가 모자라면 hold. 말투 취향은 agree로 하고 note에 적는다.
+
+답은 JSON 하나다. 모든 주장 ID와 규칙 ID를 넣는다.
+{"claims": {"ID": {"verdict": "agree|restate|hold", "problem": "", "evidence": "", "proposed_statement": "", "note": ""}}, "rules": {"ID": {"verdict": "agree|restate|weaken", "problem": "", "proposed_rule": ""}}, "image": {"lowest": "", "highest": ""}, "manual": [{"claim": "", "code": "", "ok": true, "reason": "짧게"}]}
+agree이고 적을 것이 없으면 {"verdict": "agree"}만 쓴다.

@@ -1,0 +1,183 @@
+{
+ "schema": "ike.technique_availability.v1",
+ "patch": "vsco2ce.violin_ks",
+ "measured_in": [
+  "docs/ike/violin/patch_results_ks.json",
+  "docs/ike/violin/vibrato.json",
+  "docs/ike/violin/variant_gap_ks.json"
+ ],
+ "note": "실제 악기로 되는 것과 이 음원으로 되는 것은 다른 칸이다. 한쪽을 다른 쪽의 근거로 쓰지 않는다. 청취는 미실시",
+ "rows": [
+  {
+   "technique": "sustain",
+   "label": "길게 켜기",
+   "real_violin": "됨",
+   "claim": "VLN-I-011",
+   "condition": "한 활의 길이에 달림",
+   "patch": "됨",
+   "patch_note": "키스위치 36. 녹음이 끝나면 멈춤(잰 건반에서 11.6~16.2초)"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "real_violin": "됨",
+   "claim": "VLN-I-028",
+   "condition": "",
+   "patch": "부분",
+   "patch_note": "지속음에 이미 녹음돼 있음(30개 녹음 중 17개에서 확인). 끄거나 깊이를 바꿀 수 없음"
+  },
+  {
+   "technique": "triple_stop",
+   "label": "세 음 화음",
+   "real_violin": "됨",
+   "claim": "VLN-I-032",
+   "condition": "세게 켤 때만 잠깐 함께, 보통은 펼침",
+   "patch": "소리는 남",
+   "patch_note": "동시에 치면 여러 음이 난다(지속음과 트레몰로에서 잼). 한 연주자의 화음 연주를 녹음한 것이 아님"
+  },
+  {
+   "technique": "quadruple_stop",
+   "label": "네 음 화음",
+   "real_violin": "됨",
+   "claim": "VLN-I-033",
+   "condition": "보통 펼치거나 나눔. 네 음이 정확히 함께 울리는지는 보류",
+   "patch": "소리는 남",
+   "patch_note": "동시에 치면 여러 음이 난다(지속음과 트레몰로에서 잼). 한 연주자의 화음 연주를 녹음한 것이 아님"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토",
+   "real_violin": "됨",
+   "claim": "VLN-I-035",
+   "condition": "",
+   "patch": "미확인",
+   "patch_note": "음과 음을 잇는 녹음이나 설정을 찾지 못함"
+  },
+  {
+   "technique": "detache",
+   "label": "데타셰",
+   "real_violin": "됨",
+   "claim": "VLN-I-039",
+   "condition": "",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "martele",
+   "label": "마르텔레",
+   "real_violin": "됨",
+   "claim": "VLN-I-040",
+   "condition": "활현악기 전체를 말하는 자료로 확인",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "real_violin": "됨",
+   "claim": "VLN-I-041",
+   "condition": "",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "spiccato",
+   "label": "스피카토",
+   "real_violin": "됨",
+   "claim": "VLN-I-042",
+   "condition": "",
+   "patch": "됨",
+   "patch_note": "키스위치 38. 녹음 두 가지를 번갈아 씀"
+  },
+  {
+   "technique": "pizzicato",
+   "label": "피치카토",
+   "real_violin": "됨",
+   "claim": "VLN-I-045",
+   "condition": "",
+   "patch": "됨, 결함 있음",
+   "patch_note": "키스위치 39. 95·96번과 여린 77번이 무작위로 빠짐"
+  },
+  {
+   "technique": "left_hand_pizzicato",
+   "label": "왼손 피치카토",
+   "real_violin": "됨",
+   "claim": "VLN-I-046",
+   "condition": "주의해서 씀",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "snap_pizzicato",
+   "label": "스냅 피치카토",
+   "real_violin": "됨",
+   "claim": "VLN-I-047",
+   "condition": "",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "bowed_tremolo",
+   "label": "활 트레몰로",
+   "real_violin": "됨",
+   "claim": "VLN-I-050",
+   "condition": "",
+   "patch": "됨, 주의",
+   "patch_note": "키스위치 37. 59~65번이 30~33센트 낮음"
+  },
+  {
+   "technique": "fingered_tremolo",
+   "label": "손가락 트레몰로",
+   "real_violin": "됨",
+   "claim": "VLN-I-051",
+   "condition": "",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "natural_harmonic",
+   "label": "자연 하모닉스",
+   "real_violin": "됨",
+   "claim": "VLN-I-052",
+   "condition": "",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "artificial_harmonic",
+   "label": "인공 하모닉스",
+   "real_violin": "됨",
+   "claim": "VLN-I-054",
+   "condition": "완전4도 건드리기가 기본. 완전5도는 위험하다고 함",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "real_violin": "됨",
+   "claim": "VLN-I-056",
+   "condition": "",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "portamento",
+   "label": "포르타멘토",
+   "real_violin": "됨",
+   "claim": "VLN-I-057",
+   "condition": "활현악기 전체를 말하는 자료로 확인",
+   "patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함. 다른 녹음을 짧게 치거나 겹쳐 흉내 내는 것은 재지 않음"
+  },
+  {
+   "technique": "double_stop",
+   "label": "두 음 겹음",
+   "real_violin": "됨",
+   "claim": "VLN-I-011",
+   "condition": "서로 다른 줄, 한 손 자리",
+   "patch": "소리는 남",
+   "patch_note": "같은 녹음 두 개를 겹친 소리. 자연스러운지는 청취 전"
+  }
+ ]
+}

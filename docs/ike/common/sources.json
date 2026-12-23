@@ -4,7 +4,8 @@
  "generated_from": [
   "docs/ike/flute/claims.json",
   "docs/ike/harp/research.json",
-  "docs/ike/clarinet/research.json"
+  "docs/ike/clarinet/research.json",
+  "docs/ike/violin/research.json"
  ],
  "note": "출처가 등록됐다고 새 악기의 주장이 승인되는 것은 아니다. 악기마다 문장을 찾아 다시 대조한다",
  "sites": {
@@ -56,6 +57,100 @@
    }
   },
   {
+   "title": "Violin Bowing — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/violin_bowing.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_hug_bowing",
+   "text_sha256": "3bbf7731220fa8a86e21132b3d436434a8da7634f9869171458a1ab9f36fb45e",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-HUG-BOWING",
+     "fields": [
+      "dynamics.bow_part",
+      "notation",
+      "techniques",
+      "techniques.col_legno",
+      "techniques.sul_ponticello"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin Chords — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/violin_chords.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_hug_chords",
+   "text_sha256": "c4805267e013373609d89fea850731af9b75d364f233a71b283a3346e35bea0e",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-HUG-CHORDS",
+     "fields": [
+      "physical_limits.one_note_per_string",
+      "polyphony",
+      "section_use.divisi",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin Mute/Harmonics — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/violin_muteharmonics.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_hug_mute",
+   "text_sha256": "958408d001b8ebcc427326feef1d0f63147b77c33cfaff90688ba0aa0dda4cab",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-HUG-MUTE",
+     "fields": [
+      "physical_limits.artificial_third",
+      "techniques",
+      "techniques.mute_time"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin Plucking — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/violin_plucking.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_hug_pluck",
+   "text_sha256": "e932430f37edde601cb240e8af355f47cd99a34ff2f0c92f51e508d9f1959142",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-HUG-PLUCK",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin Range — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/violin_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_hug_range",
+   "text_sha256": "fae32b2798b2ba3c9b74b43e04208069152d5c85ae3c7ef172f51e6f4a781151",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-HUG-RANGE",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
    "title": "The Orchestra: A User's Manual — Harp (Andrew Hugill, 2005 site)",
    "url": "https://andrewhugill.com/manuals/harps/index.html",
    "kind": "secondary",
@@ -69,6 +164,58 @@
      "source_id": "SRC-HUGILL-2005",
      "fields": [
       "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/manuals/violin/index.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_hug_index",
+   "text_sha256": "bc6b4fbcbba850db25ce021c425bf1517c3f69e13d3998b7ef2e718790045d61",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-HUG-INDEX",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin Left Hand — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/manuals/violin/lefthand.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_hug_m_lefthand",
+   "text_sha256": "e8b55535fafadb1454e9eda9eb48659a7b42b8756f82b43e773d08cf2439b43d",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-HUG-M-LEFTHAND",
+     "fields": [
+      "physical_limits.open_vibrato",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bow (music) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bow_(music)",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vn_wiki_Bow__music_",
+   "text_sha256": "4c946b04bea13572bf63ea5c0f18ad91a28db9f591e201e612627d8bcb966bc4",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-WIKI-BOW-MUSIC",
+     "fields": [
+      "techniques.bow_direction"
      ]
     }
    }
@@ -126,6 +273,23 @@
      "source_id": "SRC-WP-TONGUING",
      "fields": [
       "envelope",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Double stop — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Double_stop",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vn_wiki_Double_stop",
+   "text_sha256": "60bd7625498ab8dee2e8eadcafb3ff47e49b7afeb7d32b1646ca7452884bdf90",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-WIKI-DOUBLE-STOP",
+     "fields": [
       "techniques"
      ]
     }
@@ -198,6 +362,25 @@
    }
   },
   {
+   "title": "Playing the violin — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Playing_the_violin",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vn_wiki_Playing_the_violin",
+   "text_sha256": "47d1deda6f0ffb392f51e9d3e9b0957a79589c7f83e7c8157f37d11e393373df",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-WIKI-PLAYING-THE-VIOLIN",
+     "fields": [
+      "physical_limits.first_position",
+      "physical_limits.hand_span",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
    "title": "Soprano clarinet — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Soprano_clarinet",
    "kind": "tertiary",
@@ -229,6 +412,32 @@
      "source_id": "SRC-WP-TRANSP",
      "fields": [
       "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Violin",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vn_wiki_Violin",
+   "text_sha256": "e3da4370d4e7bbfabf960bc95f7ffedceab564eb0f5f35c7556e99ce55e800e7",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-WIKI-VIOLIN",
+     "fields": [
+      "dynamics.bow_speed",
+      "physical_limits.position_spacing",
+      "physical_limits.shift",
+      "physical_limits.upper_range",
+      "physical_limits.widest_double_stop",
+      "range_recommended_midi",
+      "techniques",
+      "techniques.sul_ponticello",
+      "timbre.g_string",
+      "timbre.open_string"
      ]
     }
    }
@@ -310,6 +519,29 @@
       "structure.transposition_by_type",
       "transposition_semitones"
      ]
+    },
+    "violin": {
+     "source_id": "SRC-INTMUS-TRANSP",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Instrument Ranges — My Music Theory",
+   "url": "https://mymusictheory.com/composition/instrument-ranges-2/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "cache_stem": "vn_mymt_ranges",
+   "text_sha256": "8fbb5e1eac9c36355874dc00d575e5dbefdab8a688beecc015770419662291f5",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-MYMT-RANGES",
+     "fields": [
+      "physical_limits.upper_range"
+     ]
     }
    }
   },
@@ -340,6 +572,58 @@
    }
   },
   {
+   "title": "Instruments (ABRSM Grade 7) — My Music Theory",
+   "url": "https://mymusictheory.com/orchestration/instruments-abrsm-grade-7/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "cache_stem": "vn_mymt_g7",
+   "text_sha256": "ac982562ae4e953b9a00cc1dd4c6a694d7e0823ca46a99509561e5a1b8a8a818",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-MYMT-G7",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Standard Orchestral Instruments — My Music Theory",
+   "url": "https://mymusictheory.com/orchestration/standard-orchestral-instruments/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "cache_stem": "vn_mymt_std",
+   "text_sha256": "ef28d30a3391a20757ea05228194f6ba954c67db1b8b9d0887a3feb0b29480cb",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-MYMT-STD",
+     "fields": [
+      "notation"
+     ]
+    }
+   }
+  },
+  {
+   "title": "The Strings — My Music Theory",
+   "url": "https://mymusictheory.com/orchestration/the-strings/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "cache_stem": "vn_mymt_strings",
+   "text_sha256": "97088ff6d668a5996f6a9cfb84709b73535026bce7cd08fbe61c358a5d3f4dfb",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-MYMT-STRINGS",
+     "fields": [
+      "range_general_midi",
+      "section_use.divisi"
+     ]
+    }
+   }
+  },
+  {
    "title": "Orchestral Instrument Ranges & Transposition (Compiled by Dr. BJ Brooks, 2015)",
    "url": "https://octatone.com/wp-content/uploads/2015/01/Instrument-Ranges-2014.pdf",
    "kind": "secondary",
@@ -353,6 +637,91 @@
      "source_id": "SRC-OCTATONE",
      "fields": [
       "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397 Orchestration notes 01a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_01a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "cache_stem": "vn_st_01a",
+   "text_sha256": "61c59b17d71252ca78b603e92a257cd39cd832f663dc6932b8353116e0ef4e7a",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-ST-01A",
+     "fields": [
+      "section_use"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397 Orchestration notes 02a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "cache_stem": "vn_st_02a",
+   "text_sha256": "ad7a844e5aea53d0f2e063c6ced862ba9edb4606999437f4b10a95e45811a229",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-ST-02A",
+     "fields": [
+      "dynamics.bow_part",
+      "open_strings",
+      "physical_limits.four_at_once",
+      "physical_limits.slur_capacity",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397 Orchestration notes 02b (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02b.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "cache_stem": "vn_st_02b",
+   "text_sha256": "102e4c0a9e18d4f057642de448b1c78a9c5eccb257d070929deca4864f755e16",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-ST-02B",
+     "fields": [
+      "physical_limits.natural_partials",
+      "physical_limits.pizz_switch",
+      "techniques",
+      "techniques.col_legno"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397 Orchestration notes 03a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "cache_stem": "vn_st_03a",
+   "text_sha256": "65db12a6149b3c0f482ae2bbda6a5b3d494e8ca3b9d53d29b9caa225de1173aa",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-ST-03A",
+     "fields": [
+      "physical_limits.adjacent_strings",
+      "physical_limits.artificial_third",
+      "physical_limits.high_position",
+      "physical_limits.one_note_per_string",
+      "physical_limits.open_double_stop",
+      "physical_limits.widest_double_stop",
+      "polyphony",
+      "range_general_midi",
+      "techniques",
+      "timbre.e_string",
+      "timbre.g_string"
      ]
     }
    }
@@ -541,6 +910,48 @@
    }
   },
   {
+   "title": "Violin — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/violin/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vn_phil",
+   "text_sha256": "b61453a84311590a30238ec4451807b9191d5a7af35f4da5400e173465f3b6b7",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-PHIL",
+     "fields": [
+      "expression.agility",
+      "family",
+      "open_strings",
+      "physical_limits.upper_range",
+      "range_general_midi",
+      "section_use",
+      "structure",
+      "techniques.bow_direction",
+      "timbre.lower_string"
+     ]
+    }
+   }
+  },
+  {
+   "title": "The bowed string — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/Bows.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "vn_unsw_bows",
+   "text_sha256": "8009dcd029cfd81885c11258aaea8cb3acebab4e7f1af09931eff06707d30bcc",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-UNSW-BOWS",
+     "fields": [
+      "dynamics.bow_speed"
+     ]
+    }
+   }
+  },
+  {
    "title": "Air speed, pressure and flow — UNSW Music Acoustics",
    "url": "https://phys.unsw.edu.au/jw/air-speed.html",
    "kind": "secondary",
@@ -649,6 +1060,61 @@
     "flute": {
      "source_id": "SRC-UNSW-ALMEIDA",
      "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Strings, standing waves and harmonics — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/strings.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "vn_unsw3",
+   "text_sha256": "0014de2a8d5e7a6ae06d64470c4aecbdb92694289121af91ee2df6e036d3a3be",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-UNSW3",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Articulation and vibrato on the violin — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/violinarticulation.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "vn_unsw_artic",
+   "text_sha256": "ee445fc8cb2749d8d88a648f1b22b457e4f3a3251229ca074a98b9a45af896e2",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-UNSW-ARTIC",
+     "fields": [
+      "envelope.vibrato_rate",
+      "techniques",
+      "techniques.col_legno"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin acoustics: an introduction — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/violintro.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "vn_unsw",
+   "text_sha256": "0f28c1b66bf15582676543f2ce8e0ba058a7870cbbddd93c6a3ac8e73a8d7e7c",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-UNSW",
+     "fields": [
+      "polyphony",
+      "structure",
       "techniques"
      ]
     }
@@ -839,6 +1305,115 @@
      "source_id": "SRC-MUSESCORE",
      "fields": [
       "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bowed Strings | alternative-timbres — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/alternative-timbres",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "vn_tor_alternative-timbres",
+   "text_sha256": "d7ddd6910a2c424938b4304615100a8e2f868254fb295e23a2b93d79da8ff308",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "fields": [
+      "physical_limits.natural_partials",
+      "physical_limits.pizz_speed",
+      "physical_limits.pizz_switch",
+      "techniques",
+      "techniques.mute_time",
+      "techniques.sul_ponticello"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bowed Strings | violin — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/violin",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "vn_tor_violin",
+   "text_sha256": "896a3626864328197cde5b8ed0827c17e8196d1b0c838b6cd876506ccb589c8d",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-TOR-VIOLIN",
+     "fields": [
+      "expression.agility",
+      "family"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bowed Strings | left-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/left-hand-techniques",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "vn_tor_left-hand-techniques",
+   "text_sha256": "2fced9b57b4ac179a1681aa81f99c70267f988522f17c24215175ce61d145d04",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "fields": [
+      "physical_limits.adjacent_strings",
+      "physical_limits.first_position",
+      "physical_limits.four_at_once",
+      "physical_limits.hand_span",
+      "physical_limits.high_position",
+      "physical_limits.open_double_stop",
+      "physical_limits.open_vibrato",
+      "physical_limits.position_spacing",
+      "physical_limits.shift",
+      "physical_limits.stopped_fifth",
+      "techniques",
+      "timbre.lower_string",
+      "timbre.open_string"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bowed Strings | right-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/right-hand-techniques",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "vn_tor_right-hand-techniques",
+   "text_sha256": "a6040ae8c40da89f4c3f90e9d89125c77edff386611b09b7a1d71041178c4c6d",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "fields": [
+      "dynamics.bow_part",
+      "physical_limits.bow_seconds",
+      "physical_limits.bow_speed_marks",
+      "physical_limits.slur_across",
+      "physical_limits.slur_capacity",
+      "techniques",
+      "techniques.bow_direction"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bowed Strings | string-basics — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/string-basics",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "vn_tor_string-basics",
+   "text_sha256": "d839bb8250a904eeefc772bdddf57cff55083a260af9503302646183455e3cf1",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-TOR-STRING-BASICS",
+     "fields": [
+      "section_use"
      ]
     }
    }
@@ -1149,6 +1724,57 @@
      "source_id": "SRC-YAMAHA-PLAY",
      "fields": [
       "envelope"
+     ]
+    }
+   }
+  },
+  {
+   "title": "How sound is produced — Yamaha Musical Instrument Guide: Violin",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/mechanism/mechanism004.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "vn_yam_mechanism004",
+   "text_sha256": "2119e3c8f176592f66c0e01451870dda94c611a8ef7d650f7552da4af7fecf78",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-YAM-MECHANISM004",
+     "fields": [
+      "structure"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Fingering — Yamaha Musical Instrument Guide: Violin",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/play/play003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "vn_yam_play003",
+   "text_sha256": "a7e67c7d8f90ab81f20f153a2ddc7a26ac18a35a287af9e6b8855c2aff470a28",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-YAM-PLAY003",
+     "fields": [
+      "physical_limits.first_position"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola — Yamaha Musical Instrument Guide: Violin",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/violin/structure/structure004.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "vn_yam_structure004",
+   "text_sha256": "f74c5066065a824679022e2b8ca8c2c57c8e2d9cca6c7895926b58827f4a96a0",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "violin": {
+     "source_id": "SRC-YAM-STRUCTURE004",
+     "fields": [
+      "open_strings"
      ]
     }
    }

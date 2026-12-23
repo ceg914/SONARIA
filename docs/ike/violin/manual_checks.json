@@ -1,0 +1,636 @@
+{
+ "schema": "ike.manual_checks.v1",
+ "note": "도구가 판단하지 못하는 항목의 확인 기록. 문장이나 목록이 바뀌면 그 기록은 무효다",
+ "checks": [
+  {
+   "code": "M03",
+   "claim": "VLN-I-001",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "TOR이 smallest and highest라고 직접 말하고 범위를 네 악기로 좁혔다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-002",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "Yamaha의 바이올린 안내 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-003",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Philharmonia 바이올린 쪽이고 바로 앞 문장이 바이올린을 말한다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-004",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "바이올린 쪽의 조율 설명이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-005",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Stevens는 Violin 항목, Philharmonia는 바이올린 쪽이다",
+   "by": "비교 검토 세션(violin/review.json). 더한 근거는 본 조사 세션. 비교 검토 뒤에 더한 근거를 본문에서 확인"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-005",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "가장 낮은 개방현이 최저음이라는 것은 두 단체와 맞고 표준 조율로 한정했다",
+   "by": "비교 검토 세션(violin/review.json). 더한 근거는 본 조사 세션. 비교 검토 뒤에 더한 근거를 본문에서 확인"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-006",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Stevens의 음역 줄은 비올라 항목 앞의 바이올린 항목에 있다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-007",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "바이올린 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-007",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "최고음이 정해지지 않았다는 말이라 과장이 아니다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-011",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 3]",
+   "decision": "ok",
+   "reason": "Hugill은 바이올린 화음 쪽, Stevens는 바이올린 항목이고, UNSW는 앞 문장이 바이올린을 말한다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-012",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "011과 같은 바이올린 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-013",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Stevens의 Violin 항목이다. 둘째 단체가 없어 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-014",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "바이올린 연주 문서이고 E현의 제1포지션을 말한다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-015",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "TOR은 바로 앞 문장과 다음 문장이 바이올린이고 백과는 바이올린 문서다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-016",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "백과 바이올린 문서다. 보류 상태다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-016",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "원문에 widest가 있다. 백과뿐이라 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-017",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['모두']",
+   "decision": "ok",
+   "reason": "'모두'는 두 줄을 가리킬 뿐 전칭이 아니다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-018",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "TOR은 바이올린을 포함한 활현악기 전체의 규칙이고 Stevens는 바이올린 항목이다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-018",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['모든']",
+   "decision": "ok",
+   "reason": "원문이 'almost any interval'이고 문장도 '거의'로 한정했다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-019",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [2, 3]",
+   "decision": "ok",
+   "reason": "Yamaha 바이올린 안내와 바이올린 연주 문서다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-019",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "'보다'는 개방현과의 음정 차이이고 두 음 이름으로 확인된다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-020",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "활현악기 전체를 말하는 왼손 기법 글이라 바이올린이 들어간다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-020",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "원문에 'easier than' 비교가 있다. 한 단체뿐이라 보류한 것도 맞다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-021",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "TOR은 활현악기 전체, Stevens는 바이올린 항목이다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-022",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Stevens Violin 항목과 백과 바이올린 문서다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-023",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Stevens Violin 항목이다. 한 단체라 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-024",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Philharmonia 바이올린 쪽이 G현과 A현으로 말한다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-024",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "두 자료 모두 darker라고 견준다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-025",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽이고 sul E까지 든다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-026",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "백과 바이올린 문서가 있고 TOR 설명도 바이올린에 맞는다",
+   "by": "비교 검토 세션(violin/review.json). 더한 근거는 본 조사 세션. 비교 검토 뒤에 더한 근거를 본문에서 확인"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-028",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "UNSW 바이올린 음향 쪽과 Hugill 바이올린 왼손 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-029",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "UNSW의 바이올린 비브라토 쪽이다. 한 단체라 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-030",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "UNSW는 활로 긋는 줄의 일반 원리이고 Wikipedia는 바이올린을 직접 말한다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-031",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 3]",
+   "decision": "ok",
+   "reason": "TOR과 Stevens는 활현악기 전체, Hugill은 바이올린 활 쓰기 쪽이다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-032",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 3]",
+   "decision": "ok",
+   "reason": "Hugill은 바이올린 화음 쪽이고 MYMT는 앞 문장이 바이올린 파트를 말한다. TOR 규칙은 더블베이스만 뺀다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-032",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['만']",
+   "decision": "ok",
+   "reason": "Hugill의 'only work at loud dynamics'와 TOR의 'must be forte or higher'가 '만'을 받친다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-033",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 화음 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-035",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽이다. Stevens와 문구가 겹치는 점은 따로 적었다",
+   "by": "비교 검토 세션(violin/review.json). 더한 근거는 본 조사 세션. 비교 검토 뒤에 더한 근거를 본문에서 확인"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-036",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "악기군 자료뿐이라 조건부로 둔 것이 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-037",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "바로 앞 문장이 'for violin and viola'라고 한다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-038",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "악기군 자료 하나라 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-039",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-040",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "활현악기 전체 자료이고 그 사실을 조건에 적었다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-041",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-042",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-043",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "TOR 악기군 자료 하나라 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-044",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 4]",
+   "decision": "ok",
+   "reason": "PHIL은 바이올린 쪽이고 TOR은 활현악기 전체다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-045",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "UNSW와 Hugill 모두 바이올린 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-046",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Hugill의 바이올린 뜯기 쪽이다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-047",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 쪽과 백과 바이올린 연주 문서다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-048",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "TOR 악기군 자료 하나라 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-048",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "원문의 faster than을 옮긴 견줌이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-049",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "악기군 자료이고 상충이 있어 보류가 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-050",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 3]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽과 백과 바이올린 문서가 있다",
+   "by": "비교 검토 세션(violin/review.json). 더한 근거는 본 조사 세션. 비교 검토 뒤에 더한 근거를 본문에서 확인"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-051",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 왼손 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-051",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "원문의 more than a tone apart와 같다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-052",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2]",
+   "decision": "ok",
+   "reason": "Stevens는 현악기 표 뒤에 바이올린 자연 하모닉스를 이어 다루고 UNSW는 줄 일반의 표다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-053",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "TOR이 On violin이라고 직접 말하고 Stevens도 Sul G on Violin을 든다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-054",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "Hugill은 바이올린 쪽, Stevens 03a는 'violins can do'로 시작한다. 02b는 현악기 전체다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-054",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "'보다'는 짚은 음과의 음정 차이이고 원문 'above the stopped note'와 같다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-055",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Hugill의 바이올린 약음기·하모닉스 쪽이다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-056",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 왼손 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-057",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "악기군 자료라 조건부로 둔 것이 맞다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-058",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 3]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽과 백과 바이올린 문서다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-059",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 3]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 활 쪽이고 UNSW는 violinist를 말한다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-060",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill은 바이올린 쪽이고 TOR은 활현악기 전체다.",
+   "by": "재검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-061",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "PHIL의 바이올린 쪽이고 앞 문장이 제1·제2바이올린을 말한다.",
+   "by": "재검토 세션(violin/review.json). 더한 근거는 본 조사 세션. 비교 검토 뒤에 더한 근거를 본문에서 확인"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-062",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "Hugill 바이올린 화음 쪽이다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "VLN-I-063",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "TOR 바이올린 쪽이고 바로 앞 문장이 the violin is다",
+   "by": "비교 검토 세션(violin/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "VLN-I-063",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "두 자료가 most agile이라고 하고 평가라고 밝혔다",
+   "by": "비교 검토 세션(violin/review.json)"
+  }
+ ]
+}

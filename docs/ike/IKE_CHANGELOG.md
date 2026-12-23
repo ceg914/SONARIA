@@ -2,6 +2,16 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-A (2026-12-23)
+
+내용과 결과는 [IKE_P2A_VIOLIN_REPORT.md](IKE_P2A_VIOLIN_REPORT.md), 계획은 [IKE_P2A_PLAN.md](IKE_P2A_PLAN.md).
+
+- 프로토콜 3판 → 4판(`fbcff89`, 바이올린 조사 전). 기초 지식, 악기군 자료, 출처 편중 기준을 정했다. 플루트, 하프, 클라리넷에는 적용하지 않는다. 3판은 `archive/`에 있다.
+- 바이올린의 주장, 규칙, 승인 데이터와 활현악기 공통 후보를 만들었다. 본체에는 넣지 않았다.
+- 음원 명세는 4판 그대로다. 비브라토(`ike_vibrato.py`)와 무작위 변주의 빈틈(`ike_variant_gap.py`)을 따로 쟀다.
+- `ike_validate.py`와 `ike_release.py`에 4판 기준을 더했다. 이전 악기의 판정과 배포 파일은 바뀌지 않는다.
+- 새 기술 부채 TD-41~45. 생성 스크립트는 `archive/p2a_build/`에 있다.
+
 ## P1.5 (2026-12-23)
 
 내용과 결과는 [IKE_P15_REPORT.md](IKE_P15_REPORT.md), 기준은 [IKE_P15_PLAN.md](IKE_P15_PLAN.md). 프로토콜은 3판 그대로다.
