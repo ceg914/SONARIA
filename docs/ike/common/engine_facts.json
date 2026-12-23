@@ -1,0 +1,19 @@
+{
+ "schema": "ike.engine_facts.v1",
+ "date": "2026-12-23",
+ "applies_to": "native 모듈 sha256 6b3fe68e465a1430c6c0be8d0695a7170f8c5d960f0a041ec1937b24f65d5973 (sfizz 1.2.3 + AD-41 + AD-42), liquidsfz 0.4.2, 48 kHz 오프라인",
+ "how_to_use": "모듈 해시가 같으면 다시 재지 않는다. 엔진이나 바인딩이 바뀌면 전부 무효이고 다시 잰다. 악기 주장의 근거로 쓰지 않는다",
+ "facts": [
+  {"id": "ENG-01", "fact": "같은 WAV를 벨로시티 127로 냈을 때의 고정 이득은 sfizz -11.51 dB, liquidsfz -7.16 dB다. 벨로시티 민감도를 0으로 두거나 스테레오 WAV를 써도 0.01 dB 안에서 같다", "seen_on": ["flute", "harp"], "evidence": ["docs/ike/flute/cause_results.json#fixed_gain_db", "docs/ike/harp/patch_results.json#cause_evidence.fixed_gain_db"]},
+  {"id": "ENG-02", "fact": "liquidsfz가 sfizz보다 4.36 dB 크게 낸다. 그 차이를 빼면 두 엔진의 건반별 크기는 0.1 dB 안에서, 발음 지연은 0.02 ms 안에서 같다", "seen_on": ["flute", "harp"], "evidence": ["docs/ike/flute/patch_results_spec2_trial.json#render_checks.PE-12", "docs/ike/harp/patch_results.json#render_checks.PE-12"], "note": "무작위 샘플을 쓰는 연주법은 비교하지 않았다"},
+  {"id": "ENG-03", "fact": "liquidsfz는 ampeg_dynamic opcode를 모른다고 알린다. sfizz는 두 패치에서 하나도 알리지 않았거나 라벨용 opcode만 알렸다", "seen_on": ["flute", "harp"], "evidence": ["docs/ike/harp/patch_results.json#engines"]},
+  {"id": "ENG-04", "fact": "모든 소리를 끊은 뒤(panic) 0.5초에는 잔여가 없고, 이어서 친 음은 새 엔진에서 친 음과 비트까지 같다", "seen_on": ["harp"], "evidence": ["docs/ike/harp/patch_results.json#render_checks.PE-00"], "note": "샘플을 차례로 돌려 쓰는 패치는 panic 뒤에도 순번이 이어진다(명세 3판 PE-08)"},
+  {"id": "ENG-05", "fact": "동시 발음 한도 256(제품의 렌더 설정)에서는 하프 222음을 겹쳐도 빠지는 음이 없다. 한도를 64로 낮추면 하프를 세 번 훑을 때 음이 빠진다(잔차 -45.1 dB)", "seen_on": ["harp"], "evidence": ["docs/ike/harp/patch_results.json#render_checks.PE-13"]},
+  {"id": "ENG-06", "fact": "내보내기 부하 시험의 결과: 수정된 엔진에서 플루트 136번, 하프 178번 모두 메모리에 올려 렌더한 파일과 비트까지 같다", "seen_on": ["flute", "harp"], "evidence": ["docs/ike/p051_export_matrix.json", "docs/ike/harp/export_matrix.json"], "note": "이 컨테이너에서만 쟀다. Windows는 미검증"}
+ ],
+ "tool_limits": [
+  {"id": "TL-01", "limit": "기본음이 거의 없는 낮은 음을 PE-02가 한 옥타브 높게 읽는다", "check": "docs/ike/tools/ike_sample_check.py로 원본 WAV의 배음 간격을 함께 잰다"},
+  {"id": "TL-02", "limit": "PE-08의 '발음하지 않음'에는 '너무 작음'이 섞인다", "check": "PE-09의 건반별 크기를 함께 본다"},
+  {"id": "TL-03", "limit": "PE-07은 여운이 남은 채 끊긴 녹음을 잡지 못한다", "check": "ike_sample_check.py의 last_50ms_minus_start_db를 본다"}
+ ]
+}

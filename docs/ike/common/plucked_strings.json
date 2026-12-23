@@ -1,0 +1,15 @@
+{
+ "schema": "ike.family_candidates.v1",
+ "family": "plucked_strings",
+ "date": "2026-12-23",
+ "status": "candidate",
+ "how_to_use": "기타, 류트, 만돌린, 하프시코드처럼 줄을 뜯는 악기를 조사할 때 확인할 것의 목록이다. 하프에서만 확인했으므로 다른 악기에서는 승인된 사실이 아니다. 악기마다 근거를 찾아 다시 판정한다. AI와 제품이 직접 읽지 않는다",
+ "candidates": [
+  {"id": "PLK-01", "statement": "뜯은 뒤에는 소리를 이어 줄 수단이 없어 저절로 잦아든다.", "confirmed_on": {"harp": "HRP-I-022"}, "check_on_new_instrument": "전기 기타의 피드백, 하프시코드의 댐퍼처럼 예외가 있는지", "patch_checks": ["PF-06 루프 없음", "PE-07 감쇠", "PE-11 끝"]},
+  {"id": "PLK-02", "statement": "낮은 줄이 높은 줄보다 오래 울린다.", "confirmed_on": {"harp": "HRP-I-023"}, "check_on_new_instrument": "줄의 재질이 음역마다 바뀌는지"},
+  {"id": "PLK-03", "statement": "음을 끊으려면 연주자가 줄을 막아야 한다.", "confirmed_on": {"harp": "HRP-I-024"}, "check_on_new_instrument": "하프시코드처럼 건반을 떼면 댐퍼가 막는 악기는 반대다", "patch_checks": ["PE-06 건반을 뗀 효과"]},
+  {"id": "PLK-04", "statement": "한 줄에서는 한 번에 한 음만 난다. 함께 낼 음은 서로 다른 줄에 놓여야 한다.", "confirmed_on": {"harp": "HRP-I-012(페달 때문에 더 좁다)"}, "check_on_new_instrument": "기타는 프렛 위치와 손가락 폭이 더해진다. ike_harp_rules.py의 assign·hands를 줄과 프렛에 맞게 바꿔 쓸 수 있다"},
+  {"id": "PLK-05", "statement": "줄의 가운데를 막고 뜯으면 한 옥타브 위의 하모닉스가 난다.", "confirmed_on": {"harp": "HRP-I-021"}, "check_on_new_instrument": "다른 마디(3배음, 4배음)를 흔히 쓰는지, 악보에 적는 방법이 무엇인지"}
+ ],
+ "harp_only": ["페달과 반음 변경(HRP-I-008~015)", "글리산도의 일곱 줄 제약(HRP-I-020)", "한 손 네 손가락과 오른손의 낮은 한계(HRP-I-007, 016)", "이명동음 두 줄로 되풀이하기(HRP-I-025)"]
+}

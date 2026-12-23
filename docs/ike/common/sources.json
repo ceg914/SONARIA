@@ -1,0 +1,744 @@
+{
+ "schema": "ike.sources.v1",
+ "generated_by": "docs/ike/tools/ike_sources.py",
+ "generated_from": [
+  "docs/ike/flute/claims.json",
+  "docs/ike/harp/research.json"
+ ],
+ "note": "출처가 등록됐다고 새 악기의 주장이 승인되는 것은 아니다. 악기마다 문장을 찾아 다시 대조한다",
+ "sites": {
+  "timbreandorchestration.org": "Freund·Cutler(Extreme Orchestration)는 악기군마다 introduction·scoring 쪽이 있다. Prout 전사본도 여기 있다. 저자가 달라도 한 그룹으로 센다",
+  "personal.stevens.edu": "관현악법 강의록. 03b 현악·하프, 06b 목관. 옥타브 표기가 c3=가운데 도",
+  "philharmonia.co.uk": "악기별 소개(음역, 음역별 성격, 표기). www를 빼야 열린다",
+  "andrewhugill.com": "The Orchestra: A User's Manual. /manuals/<악기>/index.html에 이조 여부 칸이 있다. Philharmonia와 같은 그룹",
+  "www.berklee.edu": "악기별 작곡 안내 기사",
+  "harpspectrum.org": "하프 전문. www를 빼야 열린다",
+  "www.camac-harps.com": "하프 제작사 사양. 줄 번호는 하프 고유 방식",
+  "phys.unsw.edu.au": "악기 음향학(관악기 중심). www를 빼야 열린다",
+  "www.yamaha.com": "악기 안내. 하프 안내는 404",
+  "intmus.github.io": "음악이론 교재. 이조하는 악기와 하지 않는 악기 목록",
+  "mymusictheory.com": "관현악 악기 전체의 음자리표·이조 목록. 하프의 종류는 밝히지 않는다",
+  "www.vsl.co.at": "본문이 스크립트로만 그려져 읽지 못함"
+ },
+ "sources": [
+  {
+   "title": "The Orchestra: A User's Manual — Harp Range (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/OrchestraManual/harp_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "hugill_harp_range",
+   "text_sha256": "85f50368d964157246c44c34664d00b3aeefcb3df9071321b70f36f6ab7dfb7f",
+   "accessed": "2026-12-23",
+   "note": "Philharmonia와 함께 만든 자료이고 음역 구분이 같아 같은 그룹으로 센다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-HUGILL-RANGE",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "The Orchestra: A User's Manual — Harp Hand Techniques (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/OrchestraManual/harp_techniques.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "hugill_harp_techniques",
+   "text_sha256": "990275ca928b3cdf102ef3f3dc9f93d6a27a34aa6fdb929023977fe61c1e20fc",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-HUGILL-TECH",
+     "fields": []
+    }
+   }
+  },
+  {
+   "title": "The Orchestra: A User's Manual — Harp (Andrew Hugill, 2005 site)",
+   "url": "https://andrewhugill.com/manuals/harps/index.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "hugill2005_harp_index",
+   "text_sha256": "e191fc6dbc2db2e1e9c0eb2315db8719c1f480080c53d7ba9f8428c23e8c73ac",
+   "accessed": "2026-12-23",
+   "note": "블라인드 세션이 찾음. 현대 하프를 더블 액션, 47줄, 페달 7개로 설명한다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-HUGILL-2005",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clef — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Clef",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Clef",
+   "text_sha256": "ce667955dc5e4c314f8878f0363171a5b71dfca9c325a05fdd2ff01e084d0fbc",
+   "accessed": "2026-12-15",
+   "permalink": "https://en.wikipedia.org/w/index.php?title=Clef&oldid=1389333273",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-WP-CLEF",
+     "fields": [
+      "notation"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Tonguing (redirect from Double-tonguing) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Double-tonguing",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Double-tonguing",
+   "text_sha256": "facad23f80a52b105ab2302995745db70687c986bd46b9f2f539b8250434954f",
+   "accessed": "2026-12-15",
+   "permalink": "https://en.wikipedia.org/w/index.php?title=Double-tonguing&oldid=1389648363",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-WP-TONGUING",
+     "fields": [
+      "envelope",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Flutter-tonguing — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flutter-tonguing",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Flutter-tonguing",
+   "text_sha256": "f6f33909ac51c334ccb317b702eb5ae8df4bba747c88177b8d776f33cb0fa835",
+   "accessed": "2026-12-15",
+   "permalink": "https://en.wikipedia.org/w/index.php?title=Flutter-tonguing&oldid=1384965097",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-WP-FLUTTER",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Multiphonic — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Multiphonic",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Multiphonic",
+   "text_sha256": "2a81badca9724a6cebf53af2a58cf20fda8dc5f9c863f76047158360d5f8e587",
+   "accessed": "2026-12-15",
+   "permalink": "https://en.wikipedia.org/w/index.php?title=Multiphonic&oldid=1380008214",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-WP-MULTI",
+     "fields": [
+      "polyphony"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Pedal harp — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Pedal_harp",
+   "text_sha256": "837744b64477bd4dff6e901d36e9222f02c20dd31bd2a31fd035908f089349de",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-WP-PEDALHARP",
+     "fields": [
+      "polyphony",
+      "structure.pedal_vs_lever"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Transposing instrument — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transposing_instrument",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Transposing_instrument",
+   "text_sha256": "4bb51d5b871e3160c8a2ecf84942bdea05b657a1c41b6f35ef6e37b50b7eeee0",
+   "accessed": "2026-12-15",
+   "permalink": "https://en.wikipedia.org/w/index.php?title=Transposing_instrument&oldid=1384599386",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-WP-TRANSP",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Western concert flute — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Western_concert_flute",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "wiki_Western_concert_flute",
+   "text_sha256": "a2f48d4b07cbbe74e99344d3ac2b7d1bb0f455f5154f6e60db3c9c6a0582ecef",
+   "accessed": "2026-12-15",
+   "permalink": "https://en.wikipedia.org/w/index.php?title=Western_concert_flute&oldid=1390567526",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-WP-WCF",
+     "fields": [
+      "family",
+      "physical_limits",
+      "range_general_midi",
+      "range_recommended_midi",
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Composing for the Harp (Joyce Rice, Harp Spectrum)",
+   "url": "https://harpspectrum.org/harpworks/composing_for_harp/composing_for_harp.shtml",
+   "kind": "secondary",
+   "origin_group": "harpspectrum_rice",
+   "cache_stem": "harpspectrum_composing",
+   "text_sha256": "ac44b6e3974b1a261b0896dd390a255297b3562d45c41e707eb36579a70aa440",
+   "accessed": "2026-12-23",
+   "note": "페달 하프와 레버 하프를 함께 다룬다. 근거마다 종류를 확인해 note에 적었다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-HARPSPECTRUM",
+     "fields": [
+      "difficulty",
+      "envelope",
+      "expression.pedal_noise",
+      "expression.sustain_by_register",
+      "family",
+      "physical_limits.hand_span",
+      "physical_limits.pedal_change",
+      "physical_limits.right_hand_low",
+      "polyphony",
+      "range_general_midi",
+      "structure.enharmonic_strings",
+      "structure.pedal_vs_lever",
+      "structure.strings_without_pedal",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Integrated Music Theory 12a — Instrumental Transpositions and Ranges",
+   "url": "https://intmus.github.io/inttheory/12-reading-scores/a1-insttransandrange.html",
+   "kind": "secondary",
+   "origin_group": "intmus",
+   "cache_stem": "intmus_transp",
+   "text_sha256": "0321e3490285e757055cb33382e67cb58c4cbbd11a0f1ec3c0fd3abed2fdccb3",
+   "accessed": "2026-12-23",
+   "note": "음악이론 교재. 하프의 종류를 말하지 않는다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-INTMUS",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Instruments Transposition and Clefs (Victoria Williams)",
+   "url": "https://mymusictheory.com/instruments-transposition-and-clefs/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "cache_stem": "mymusictheory_transp",
+   "text_sha256": "fd441a43a0ad86e1ac8f5d54555ef6e8550c62678bf8ffa5abcf3b3bf825b05c",
+   "accessed": "2026-12-23",
+   "note": "관현악 악기 목록. 하프의 종류를 말하지 않는다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-MYMUSICTHEORY",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397 Orchestration notes 03b: Orchestral Double Action Harp",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03b.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "cache_stem": "stevens_HMU397_03b",
+   "text_sha256": "a0cfb5a79be350ea84fb06e3a9220b7b605687129e77b52d29472f442ebdc3b4",
+   "accessed": "2026-12-23",
+   "note": "하프 절의 제목이 'Orchestral Double Action Harp'. 옥타브 표기는 c3=mid",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-STEVENS-03B",
+     "fields": [
+      "difficulty.player_level",
+      "expression.rolled_chords",
+      "expression.timbre_by_register",
+      "physical_limits",
+      "physical_limits.hand_span",
+      "range_general_midi",
+      "structure.pedal_layout",
+      "structure.pedal_positions",
+      "structure.pedal_scope",
+      "structure.strings_without_pedal",
+      "techniques",
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397A Orchestration, Class Notes 6a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06a.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "cache_stem": "stevens_HMU397_06a",
+   "text_sha256": "9702d652a4d2d45ba41e2f801b3983870fab2f7b9ff8d9947262b2f3d7615fdd",
+   "accessed": "2026-12-15",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-STEVENS-06A",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397A Orchestration, Class Notes 6b (Andy Brick, Stevens Institute of Technology; based on Adler, The Study of Orchestration)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_06b.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "cache_stem": "stevens_HMU397_06b",
+   "text_sha256": "78ebdd556735c9b8baa9849855bdf39568a20f480500bfe17df2c09a9a7f9548",
+   "accessed": "2026-12-15",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-STEVENS-06B",
+     "fields": [
+      "family",
+      "physical_limits",
+      "range_general_midi",
+      "range_recommended_midi",
+      "techniques",
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397A Orchestration, Class Notes 15 (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_15.html",
+   "kind": "secondary",
+   "origin_group": "stevens_abrick",
+   "cache_stem": "stevens_HMU397_15",
+   "text_sha256": "9744e72c501dac0451792387129280aa521d5b944f7a93de7b966ff94cfc77c1",
+   "accessed": "2026-12-15",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-STEVENS-15",
+     "fields": [
+      "envelope",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Harp — Philharmonia Orchestra instrument guide",
+   "url": "https://philharmonia.co.uk/resources/instruments/harp/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "phil_harp",
+   "text_sha256": "3601a092c8a1c4872e94f279fa97abed54576be97994397742e6b6628207ffc3",
+   "accessed": "2026-12-23",
+   "note": "연주자가 'the concert pedal harp'를 소개한다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-PHIL-HARP",
+     "fields": [
+      "envelope",
+      "expression.orchestral_use",
+      "expression.sustain_by_register",
+      "polyphony",
+      "range_general_midi",
+      "structure.pedal_scope",
+      "structure.string_count"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Air speed, pressure and flow — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/air-speed.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_air",
+   "text_sha256": "7eea34f095f9f11030a3488aedee7c0759e581bfa75a495190034e2511b5c852",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-AIR",
+     "fields": [
+      "envelope",
+      "physical_limits"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Flute acoustics: an introduction — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/fluteacoustics.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_flute",
+   "text_sha256": "88d9b62827e1d8dcff145c815e24b5d80558a54f2d0283f0be50094903b0ed16",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-FLUTE",
+     "fields": [
+      "envelope",
+      "polyphony",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Music Acoustics FAQ — UNSW",
+   "url": "https://phys.unsw.edu.au/jw/musFAQ.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_faq",
+   "text_sha256": "bfeed3f3d1a3107f1e9b35cac635042e81b331618ab0d2768ddee55a869554ca",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-FAQ",
+     "fields": []
+    }
+   }
+  },
+  {
+   "title": "Almeida, Chow, Smith & Wolfe (2009), The kinetics and acoustics of fingering and note transitions on the flute",
+   "url": "https://phys.unsw.edu.au/jw/reprints/AlmeidaetalJASA09.pdf",
+   "kind": "primary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_almeida09",
+   "text_sha256": "0384f91bbcb536c258207de6f2fb1726adee45cca2c45709ae216b426ae6f616",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-ALMEIDA",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "The anatomy and evolution of the flute — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/music/flute/anatomy.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_anatomy",
+   "text_sha256": "1df2c638e82acf6a6d449ea0423c44ba07b79994abe7bf76f2a4a41da03cc2ef",
+   "accessed": "2026-12-15",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-ANATOMY",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Acoustic measurements of a modern flute B foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+   "url": "https://phys.unsw.edu.au/music/flute/modernB/results.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_modernB_results",
+   "text_sha256": "f440d5e4fc45ce1ff54874bb4693eb1d9812910cb2c98448398cd5df68c375c5",
+   "accessed": "2026-12-15",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-B",
+     "fields": [
+      "polyphony",
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Acoustic measurements of a modern flute C foot — UNSW Music Acoustics (Wolfe, Smith, Tann, Fletcher)",
+   "url": "https://phys.unsw.edu.au/music/flute/modernC/results.html",
+   "kind": "secondary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_modernC_results",
+   "text_sha256": "241f5393fe0c4ccc969e599e5f30a88bcf6cb388a2befd7291d16b2d8621ea7e",
+   "accessed": "2026-12-15",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-C",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Botros, Smith & Wolfe (2002), The Virtual Boehm Flute",
+   "url": "https://phys.unsw.edu.au/~jw/Botrosetal2002.pdf",
+   "kind": "primary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_botros",
+   "text_sha256": "97b1b95e8501694ca0209c46a68651ec2ed9141c3da91dff9f1e3a5d5b37bac2",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-BOTROS",
+     "fields": [
+      "polyphony",
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Wolfe, Smith, Tann & Fletcher (2001), Acoustic impedance spectra of classical and modern flutes",
+   "url": "https://phys.unsw.edu.au/~jw/JSV.pdf",
+   "kind": "primary",
+   "origin_group": "unsw_wolfe",
+   "cache_stem": "unsw_jsv",
+   "text_sha256": "d4101b00f553b69c0e8d1aad63831272836202936e3702cdd7fc99763678ba4c",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-UNSW-JSV",
+     "fields": [
+      "polyphony",
+      "range_general_midi",
+      "range_recommended_midi",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "MuseScore 3.x instruments.xml",
+   "url": "https://raw.githubusercontent.com/musescore/MuseScore/3.x/share/instruments/instruments.xml",
+   "kind": "tertiary",
+   "origin_group": "musescore",
+   "cache_stem": "ms_instruments",
+   "text_sha256": "f37539beccde5bccce49d1d3a00d99ad26a0a3f7c38a59f2f30ea96d5e780fa6",
+   "accessed": "2026-12-23",
+   "note": "악보 프로그램의 악기 정의 데이터. 백과류와 같은 급으로 센다",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-MUSESCORE",
+     "fields": [
+      "notation"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Harp | Introduction — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/harp/introduction",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "tor_isfee_harp_intro",
+   "text_sha256": "ad0f73dafbb6ed8f9183c18a2680475f55ffc1d20771abcb7f4bdbcf54356605",
+   "accessed": "2026-12-23",
+   "note": "본문이 'The modern harp, known as the double-action harp'로 시작한다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-TOR-HARP-INTRO",
+     "fields": [
+      "difficulty",
+      "envelope",
+      "expression.pedal_noise",
+      "expression.sustain_by_register",
+      "expression.timbre_by_register",
+      "family",
+      "physical_limits",
+      "physical_limits.pedal_change",
+      "physical_limits.right_hand_low",
+      "structure.pedal_layout",
+      "structure.pedal_positions",
+      "structure.pedal_scope",
+      "structure.string_count",
+      "structure.strings_without_pedal"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Harp | Scoring — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/harp/scoring",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "tor_isfee_harp_scoring",
+   "text_sha256": "c81aa08085fa329e206a8991d789869aabc8c100c9e59530346df2b7de3986e6",
+   "accessed": "2026-12-23",
+   "note": "Introduction과 한 저작. 페달 순서를 전제로 쓴다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-TOR-HARP-SCORING",
+     "fields": [
+      "expression.orchestral_use",
+      "expression.rolled_chords",
+      "physical_limits.hand_span",
+      "polyphony",
+      "techniques",
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Woodwinds | The Flute Family — Don Freund & David Cutler, Extreme Orchestration (Timbre and Orchestration Resource), published Feb 2024",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/flute-family",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "timbre_flute_family",
+   "text_sha256": "38f4a3f18c71aaefe7cac1aeb5da38a568192978aa17271ec8a4a33481e7b128",
+   "accessed": "2026-12-15",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-TOR-FLUTE",
+     "fields": [
+      "envelope",
+      "family",
+      "physical_limits",
+      "range_general_midi",
+      "range_recommended_midi",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Prout (1899), The Orchestra I, 6장 그림과 새 설명 — Timbre and Orchestration Resource",
+   "url": "https://timbreandorchestration.org/treatises/figures/prout/volume-1/chapter-vi",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "tor_prout",
+   "text_sha256": "aa826b194a6741f1acd367125ba0cd6a94518b17aac79f1521b084956f6d6105",
+   "accessed": "2026-12-23",
+   "note": "설명 문장은 운영 주체(TOR)가 붙였다. SRC-TOR-FLUTE와 같은 그룹",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-TOR-PROUT",
+     "fields": [
+      "range_general_midi",
+      "techniques",
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Prout (1899), The Orchestra I 본문 — Timbre and Orchestration Resource",
+   "url": "https://timbreandorchestration.org/treatises/prout/volume-1",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "tor_prout1",
+   "text_sha256": "8315b6b6b965978733d9c0b19c33b543fc6d97aa4aa92311f9f13af5ddc10467",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-TOR-PROUT-TEXT",
+     "fields": [
+      "polyphony"
+     ]
+    },
+    "harp": {
+     "source_id": "SRC-TOR-PROUT-TEXT",
+     "fields": [
+      "expression.orchestral_use",
+      "structure.enharmonic_strings",
+      "structure.string_count",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Writing for the Harp (Felice Pomeranz, Berklee)",
+   "url": "https://www.berklee.edu/news/writing-harp",
+   "kind": "secondary",
+   "origin_group": "berklee_pomeranz",
+   "cache_stem": "berklee_harp",
+   "text_sha256": "58780de1a12d3536281a7f308493933af03565e03162ea71a92ae4c875739d62",
+   "accessed": "2026-12-23",
+   "note": "페달 7개를 전제로 쓴다",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-BERKLEE-HARP",
+     "fields": [
+      "difficulty",
+      "expression.rolled_chords",
+      "physical_limits.hand_span",
+      "physical_limits.pedal_change",
+      "polyphony",
+      "structure.pedal_layout",
+      "structure.pedal_positions",
+      "structure.pedal_scope",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Trianon 47 — Camac Harps",
+   "url": "https://www.camac-harps.com/en/harps-en/pedal/trianon-47/",
+   "kind": "primary",
+   "origin_group": "camac",
+   "cache_stem": "camac_trianon",
+   "text_sha256": "cb5477bb1f7c72aa7a834404dfa310a881487f4c0831aa01beb32b05996017c4",
+   "accessed": "2026-12-23",
+   "note": "제작사 제품 설명",
+   "used_by": {
+    "harp": {
+     "source_id": "SRC-CAMAC-TRIANON",
+     "fields": [
+      "structure.string_count"
+     ]
+    }
+   }
+  },
+  {
+   "title": "How to Play the Flute — Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/flute/play/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "yam_play",
+   "text_sha256": "8b4a5cda2dcd5c962170317013703ee26232b376fe5a05ab69b0c9eb93c763cc",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "flute": {
+     "source_id": "SRC-YAMAHA-PLAY",
+     "fields": [
+      "envelope"
+     ]
+    }
+   }
+  }
+ ]
+}
