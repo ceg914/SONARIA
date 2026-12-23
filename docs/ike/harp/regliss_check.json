@@ -1,0 +1,31 @@
+{
+ "schema": "ike.regliss_check.v1",
+ "patch": "Harp.sfz",
+ "patch_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
+ "module_sha256": "6b3fe68e465a1430c6c0be8d0695a7170f8c5d960f0a041ec1937b24f65d5973",
+ "script": "docs/ike/tools/ike_regliss_check.py",
+ "script_sha256": "8fce95225e7b858763cd8aeb6ff218c355f0b340722f81a86fc22fd34acb9612",
+ "note": "판정 아님. 잔차가 아주 작으면 같은 건반을 잇달아 쳐도 앞 음이 끊기거나 빠지지 않는다는 뜻",
+ "cases": {
+  "감7화음(같은 건반이 잇달아 나옴), 50 ms씩 끊어 적음": {
+   "notes": 31,
+   "same_key_in_a_row": 13,
+   "residual_db": -106.3
+  },
+  "감7화음(같은 건반이 잇달아 나옴), 1초씩 겹쳐 적음": {
+   "notes": 31,
+   "same_key_in_a_row": 13,
+   "residual_db": -107.9
+  },
+  "다장조(대조군, 겹침 없음), 50 ms씩 끊어 적음": {
+   "notes": 31,
+   "same_key_in_a_row": 0,
+   "residual_db": -102.3
+  },
+  "다장조(대조군, 겹침 없음), 1초씩 겹쳐 적음": {
+   "notes": 31,
+   "same_key_in_a_row": 0,
+   "residual_db": -116.0
+  }
+ }
+}
