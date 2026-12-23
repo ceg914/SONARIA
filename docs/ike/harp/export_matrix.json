@@ -1,0 +1,42 @@
+{
+ "schema": "ike.export_matrix.v1",
+ "script": "docs/ike/tools/ike_export_matrix.py",
+ "engines": {
+  "P1": {
+   "module_sha256": "6b3fe68e465a1430c6c0be8d0695a7170f8c5d960f0a041ec1937b24f65d5973",
+   "patches": {
+    "Harp.sfz": {
+     "patch_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
+     "cases": {
+      "I 전 음역 훑기+화음 2트랙+stem, CPU 부하": {
+       "exports": 24,
+       "files_per_export": 3,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 90.0,
+       "truth_sha256": "2180ebcd9dd0b4ca",
+       "truth_rms_dbfs": -39.25
+      },
+      "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하": {
+       "exports": 18,
+       "files_per_export": 1,
+       "status": {
+        "done": 18
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 27.5,
+       "truth_sha256": "831cd3cda80d681e",
+       "truth_rms_dbfs": -39.25
+      }
+     }
+    }
+   }
+  }
+ }
+}

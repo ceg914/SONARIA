@@ -1,0 +1,644 @@
+{
+ "schema": "ike.sample_check.v1",
+ "patch": "Harp.sfz",
+ "patch_sha256": "25b553eb756a94f833b1cc1239fe3e6dced3ebc83335bac95d05c951589f7da9",
+ "script": "docs/ike/tools/ike_sample_check.py",
+ "script_sha256": "e3d2ffead4f1c6b79bc0072dc4f546fb8852fb212b538f69f9b8b0fcee6bb4e7",
+ "note": "판정 아님. 원본 WAV를 직접 잰 값",
+ "samples": [
+  {
+   "sample": "KSHarp_E1_f.wav",
+   "keys": [
+    28,
+    29
+   ],
+   "root": 28,
+   "seconds": 22.68,
+   "peak_dbfs": -31.1,
+   "first_half_second_rms_dbfs": -41.9,
+   "last_50ms_minus_start_db": -42.9,
+   "harmonics_db": [
+    -7.1,
+    -25.3,
+    -12.9,
+    -24.8,
+    0.0,
+    -14.3,
+    -17.9
+   ],
+   "pitch_error_cents_from_harmonics": -25.1,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "sample": "KSHarp_G1_mp.wav",
+   "keys": [
+    30,
+    32
+   ],
+   "root": 31,
+   "seconds": 6.75,
+   "peak_dbfs": -46.9,
+   "first_half_second_rms_dbfs": -62.4,
+   "last_50ms_minus_start_db": -20.8,
+   "harmonics_db": [
+    0.0,
+    -27.3,
+    -14.0,
+    -7.1,
+    -0.5,
+    -9.8,
+    -10.0
+   ],
+   "pitch_error_cents_from_harmonics": -27.1,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "sample": "KSHarp_B1_mf.wav",
+   "keys": [
+    33,
+    36
+   ],
+   "root": 35,
+   "seconds": 12.95,
+   "peak_dbfs": -40.3,
+   "first_half_second_rms_dbfs": -50.9,
+   "last_50ms_minus_start_db": -44.0,
+   "harmonics_db": [
+    -63.4,
+    -15.2,
+    0.0,
+    -6.2,
+    -16.6,
+    -9.9,
+    -22.5
+   ],
+   "pitch_error_cents_from_harmonics": -16.2,
+   "harmonics_used": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "sample": "KSHarp_D2_mf.wav",
+   "keys": [
+    37,
+    39
+   ],
+   "root": 38,
+   "seconds": 9.87,
+   "peak_dbfs": -33.0,
+   "first_half_second_rms_dbfs": -45.1,
+   "last_50ms_minus_start_db": -44.2,
+   "harmonics_db": [
+    -22.1,
+    -19.8,
+    -3.3,
+    0.0,
+    -23.6,
+    -3.5,
+    -11.7
+   ],
+   "pitch_error_cents_from_harmonics": -7.1,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "sample": "KSHarp_F2_mf.wav",
+   "keys": [
+    40,
+    42
+   ],
+   "root": 41,
+   "seconds": 17.5,
+   "peak_dbfs": -36.5,
+   "first_half_second_rms_dbfs": -48.1,
+   "last_50ms_minus_start_db": -26.8,
+   "harmonics_db": [
+    -5.0,
+    -14.2,
+    0.0,
+    -8.7,
+    -55.5,
+    -18.7,
+    -26.3
+   ],
+   "pitch_error_cents_from_harmonics": -7.9,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "sample": "KSHarp_A2_mf.wav",
+   "keys": [
+    43,
+    46
+   ],
+   "root": 45,
+   "seconds": 11.38,
+   "peak_dbfs": -28.5,
+   "first_half_second_rms_dbfs": -39.8,
+   "last_50ms_minus_start_db": -42.9,
+   "harmonics_db": [
+    0.0,
+    -16.1,
+    -6.5,
+    -10.2,
+    -17.9,
+    -24.4,
+    -55.3
+   ],
+   "pitch_error_cents_from_harmonics": -4.3,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "sample": "KSHarp_C3_mf.wav",
+   "keys": [
+    47,
+    49
+   ],
+   "root": 48,
+   "seconds": 8.96,
+   "peak_dbfs": -36.0,
+   "first_half_second_rms_dbfs": -44.7,
+   "last_50ms_minus_start_db": -45.4,
+   "harmonics_db": [
+    -4.3,
+    -7.8,
+    0.0,
+    -35.0,
+    -19.0,
+    -60.0,
+    -35.6
+   ],
+   "pitch_error_cents_from_harmonics": -2.6,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "sample": "KSHarp_E3_mf.wav",
+   "keys": [
+    50,
+    53
+   ],
+   "root": 52,
+   "seconds": 13.95,
+   "peak_dbfs": -27.2,
+   "first_half_second_rms_dbfs": -40.5,
+   "last_50ms_minus_start_db": -53.1,
+   "harmonics_db": [
+    0.0,
+    -7.3,
+    -8.0,
+    -9.2,
+    -16.8,
+    -25.8,
+    -33.3
+   ],
+   "pitch_error_cents_from_harmonics": -5.0,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "sample": "KSHarp_G3_mf.wav",
+   "keys": [
+    54,
+    56
+   ],
+   "root": 55,
+   "seconds": 10.24,
+   "peak_dbfs": -23.6,
+   "first_half_second_rms_dbfs": -34.5,
+   "last_50ms_minus_start_db": -59.7,
+   "harmonics_db": [
+    0.0,
+    -25.1,
+    -16.6,
+    -39.6,
+    -32.2,
+    -51.4,
+    -45.1
+   ],
+   "pitch_error_cents_from_harmonics": -9.0,
+   "harmonics_used": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "sample": "KSHarp_B3_mf.wav",
+   "keys": [
+    57,
+    60
+   ],
+   "root": 59,
+   "seconds": 11.23,
+   "peak_dbfs": -24.4,
+   "first_half_second_rms_dbfs": -34.3,
+   "last_50ms_minus_start_db": -60.5,
+   "harmonics_db": [
+    0.0,
+    -26.5,
+    -25.2,
+    -46.0,
+    -37.3,
+    -56.7,
+    -61.7
+   ],
+   "pitch_error_cents_from_harmonics": -13.2,
+   "harmonics_used": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "sample": "KSHarp_D4_mf.wav",
+   "keys": [
+    61,
+    63
+   ],
+   "root": 62,
+   "seconds": 10.89,
+   "peak_dbfs": -20.5,
+   "first_half_second_rms_dbfs": -33.9,
+   "last_50ms_minus_start_db": -58.2,
+   "harmonics_db": [
+    0.0,
+    -10.8,
+    -9.3,
+    -44.4,
+    -24.6,
+    -65.1,
+    -47.0
+   ],
+   "pitch_error_cents_from_harmonics": -13.3,
+   "harmonics_used": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "sample": "KSHarp_F4_mf.wav",
+   "keys": [
+    64,
+    66
+   ],
+   "root": 65,
+   "seconds": 10.85,
+   "peak_dbfs": -20.3,
+   "first_half_second_rms_dbfs": -30.4,
+   "last_50ms_minus_start_db": -62.3,
+   "harmonics_db": [
+    0.0,
+    -23.8,
+    -25.9,
+    -50.9,
+    -55.7,
+    -55.2,
+    -78.8
+   ],
+   "pitch_error_cents_from_harmonics": -1.7,
+   "harmonics_used": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "sample": "KSHarp_A4_mf.wav",
+   "keys": [
+    67,
+    70
+   ],
+   "root": 69,
+   "seconds": 12.15,
+   "peak_dbfs": -15.7,
+   "first_half_second_rms_dbfs": -34.0,
+   "last_50ms_minus_start_db": -60.0,
+   "harmonics_db": [
+    0.0,
+    -24.8,
+    -15.6,
+    -41.0,
+    -50.0,
+    -68.7,
+    -65.6
+   ],
+   "pitch_error_cents_from_harmonics": -11.3,
+   "harmonics_used": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "sample": "KSHarp_C5_mf.wav",
+   "keys": [
+    71,
+    73
+   ],
+   "root": 72,
+   "seconds": 7.01,
+   "peak_dbfs": -17.2,
+   "first_half_second_rms_dbfs": -31.6,
+   "last_50ms_minus_start_db": -56.3,
+   "harmonics_db": [
+    0.0,
+    -27.2,
+    -37.8,
+    -55.5,
+    -48.6,
+    -78.6,
+    -81.0
+   ],
+   "pitch_error_cents_from_harmonics": -11.2,
+   "harmonics_used": [
+    1,
+    2
+   ]
+  },
+  {
+   "sample": "KSHarp_E5_mf.wav",
+   "keys": [
+    74,
+    77
+   ],
+   "root": 76,
+   "seconds": 6.64,
+   "peak_dbfs": -19.8,
+   "first_half_second_rms_dbfs": -30.8,
+   "last_50ms_minus_start_db": -62.4,
+   "harmonics_db": [
+    0.0,
+    -30.6,
+    -21.6,
+    -52.6,
+    -66.9,
+    -84.9,
+    -81.0
+   ],
+   "pitch_error_cents_from_harmonics": -10.3,
+   "harmonics_used": [
+    1,
+    3
+   ]
+  },
+  {
+   "sample": "KSHarp_G5_mf.wav",
+   "keys": [
+    78,
+    80
+   ],
+   "root": 79,
+   "seconds": 5.95,
+   "peak_dbfs": -21.1,
+   "first_half_second_rms_dbfs": -37.2,
+   "last_50ms_minus_start_db": -57.5,
+   "harmonics_db": [
+    0.0,
+    -17.1,
+    -29.8,
+    -71.5,
+    -71.9,
+    -71.2,
+    -70.6
+   ],
+   "pitch_error_cents_from_harmonics": -6.2,
+   "harmonics_used": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "sample": "KSHarp_B5_mf.wav",
+   "keys": [
+    81,
+    84
+   ],
+   "root": 83,
+   "seconds": 4.42,
+   "peak_dbfs": -25.3,
+   "first_half_second_rms_dbfs": -38.3,
+   "last_50ms_minus_start_db": -56.0,
+   "harmonics_db": [
+    0.0,
+    -25.0,
+    -40.3,
+    -65.4,
+    -70.4,
+    -70.3,
+    -70.7
+   ],
+   "pitch_error_cents_from_harmonics": -9.6,
+   "harmonics_used": [
+    1,
+    2
+   ]
+  },
+  {
+   "sample": "KSHarp_D6_mf.wav",
+   "keys": [
+    85,
+    87
+   ],
+   "root": 86,
+   "seconds": 3.9,
+   "peak_dbfs": -21.8,
+   "first_half_second_rms_dbfs": -37.9,
+   "last_50ms_minus_start_db": -57.2,
+   "harmonics_db": [
+    0.0,
+    -28.7,
+    -44.5,
+    -65.6,
+    -68.2,
+    -65.7,
+    -68.3
+   ],
+   "pitch_error_cents_from_harmonics": -9.4,
+   "harmonics_used": [
+    1,
+    2
+   ]
+  },
+  {
+   "sample": "KSHarp_F6_mf.wav",
+   "keys": [
+    88,
+    90
+   ],
+   "root": 89,
+   "seconds": 2.34,
+   "peak_dbfs": -25.8,
+   "first_half_second_rms_dbfs": -42.8,
+   "last_50ms_minus_start_db": -50.8,
+   "harmonics_db": [
+    0.0,
+    -34.4,
+    -62.5,
+    -62.3,
+    -61.9,
+    -60.9,
+    -62.0
+   ],
+   "pitch_error_cents_from_harmonics": -6.3,
+   "harmonics_used": [
+    1
+   ]
+  },
+  {
+   "sample": "KSHarp_A6_mf.wav",
+   "keys": [
+    91,
+    93
+   ],
+   "root": 93,
+   "seconds": 3.61,
+   "peak_dbfs": -25.0,
+   "first_half_second_rms_dbfs": -43.4,
+   "last_50ms_minus_start_db": -51.6,
+   "harmonics_db": [
+    0.0,
+    -35.4,
+    -53.8,
+    -53.4,
+    -50.9,
+    -52.4,
+    -51.7
+   ],
+   "pitch_error_cents_from_harmonics": -19.0,
+   "harmonics_used": [
+    1
+   ]
+  },
+  {
+   "sample": "KSHarp_B6_mf.wav",
+   "keys": [
+    94,
+    96
+   ],
+   "root": 95,
+   "seconds": 2.74,
+   "peak_dbfs": -26.1,
+   "first_half_second_rms_dbfs": -46.8,
+   "last_50ms_minus_start_db": -45.8,
+   "harmonics_db": [
+    0.0,
+    -40.6,
+    -49.7,
+    -48.2,
+    -47.2,
+    -47.0,
+    -45.7
+   ],
+   "pitch_error_cents_from_harmonics": -10.2,
+   "harmonics_used": [
+    1
+   ]
+  },
+  {
+   "sample": "KSHarp_D7_f.wav",
+   "keys": [
+    97,
+    99
+   ],
+   "root": 98,
+   "seconds": 2.25,
+   "peak_dbfs": -16.4,
+   "first_half_second_rms_dbfs": -37.0,
+   "last_50ms_minus_start_db": -57.3,
+   "harmonics_db": [
+    0.0,
+    -29.7,
+    -47.8,
+    -46.6,
+    -46.8,
+    -47.6,
+    -46.2
+   ],
+   "pitch_error_cents_from_harmonics": -7.8,
+   "harmonics_used": [
+    1,
+    2
+   ]
+  },
+  {
+   "sample": "KSHarp_F7_f.wav",
+   "keys": [
+    100,
+    101
+   ],
+   "root": 101,
+   "seconds": 1.88,
+   "peak_dbfs": -15.4,
+   "first_half_second_rms_dbfs": -36.4,
+   "last_50ms_minus_start_db": -58.2,
+   "harmonics_db": [
+    0.0,
+    -34.8,
+    -43.4,
+    -44.1,
+    -44.3,
+    -43.9,
+    -45.2
+   ],
+   "pitch_error_cents_from_harmonics": -30.3,
+   "harmonics_used": [
+    1
+   ]
+  }
+ ]
+}

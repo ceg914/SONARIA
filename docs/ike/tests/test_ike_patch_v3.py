@@ -142,3 +142,14 @@ def test_pitch_estimate_on_plucked_tones(tmp_path, midi):
     x, _ = sf.read(tmp_path / "x.wav", dtype="float32")
     f = v3.estimate_f0(x[int(0.3 * SR): SR])
     assert abs(1200 * np.log2(f / (440 * 2 ** ((midi - 69) / 12)))) < 5
+
+
+@pytest.mark.parametrize("midi", (33, 35, 38))
+def test_known_limit_missing_fundamental(tmp_path, midi):
+    """알려진 한계(명세 7장): 기본음이 거의 없는 낮은 음을 렌더 시험은 한 옥타브 높게 읽는다. 원본 점검 도구는 맞게 읽는다."""
+    import ike_sample_check as raw
+    pluck(tmp_path / "x.wav", midi, 2.4, harm=(0.0007, 0.18, 1, 0.5, 0.14, 0.3, 0.07))
+    x, _ = sf.read(tmp_path / "x.wav", dtype="float32", always_2d=True)
+    f = v3.estimate_f0(x[int(0.3 * SR): SR])
+    assert abs(1200 * np.log2(f / (440 * 2 ** ((midi - 69) / 12))) - 1200) < 5
+    assert abs(raw.harmonics(x[4800:].mean(axis=1), SR, midi)[1]) < 2
