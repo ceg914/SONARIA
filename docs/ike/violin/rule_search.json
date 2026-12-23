@@ -1,0 +1,220 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "violin",
+ "rules_rev": 1,
+ "model": {
+  "length_mm": [
+   320,
+   325,
+   330,
+   335
+  ],
+  "easy_mm": [
+   60,
+   70,
+   80
+  ],
+  "never_mm": [
+   130,
+   150,
+   170
+  ],
+  "status": "가정. 승인된 값이 아님"
+ },
+ "checks": {
+  "VLN-R-01": {
+   "question": "가장 낮은 줄보다 낮은 음을 낼 수 없다고 하는가",
+   "cases": 128,
+   "judged": 55,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-02 두 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 261,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-02 세 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 4114,
+   "judged": 1591,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-02 네 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 2772,
+   "judged": 1630,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-02 다섯 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 21,
+   "judged": 21,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-04": {
+   "question": "손 폭이 좁다고 한 겹음이 모형에서도 닿는가",
+   "cases": 1275,
+   "judged": 445,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-04 (버린 문장: 옥타브 넘으면 불가)": {
+   "question": "두 음의 간격만 보면",
+   "cases": 1275,
+   "judged": 796,
+   "blocks_possible": 107,
+   "passes_impossible": 81,
+   "examples": {
+    "blocks_possible": [
+     [
+      55,
+      68
+     ],
+     [
+      55,
+      69
+     ],
+     [
+      55,
+      70
+     ],
+     [
+      55,
+      71
+     ],
+     [
+      55,
+      72
+     ]
+    ],
+    "passes_impossible": [
+     [
+      50,
+      51
+     ],
+     [
+      50,
+      52
+     ],
+     [
+      50,
+      53
+     ],
+     [
+      50,
+      54
+     ],
+     [
+      50,
+      55
+     ]
+    ]
+   }
+  },
+  "VLN-R-04 (버린 문장: 옥타브 안이면 가능)": {
+   "question": "두 음의 간격만 보면",
+   "cases": 1275,
+   "judged": 488,
+   "blocks_possible": 0,
+   "passes_impossible": 81,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": [
+     [
+      50,
+      51
+     ],
+     [
+      50,
+      52
+     ],
+     [
+      50,
+      53
+     ],
+     [
+      50,
+      54
+     ],
+     [
+      50,
+      55
+     ]
+    ]
+   }
+  },
+  "VLN-R-09 자연": {
+   "question": "승인 값이 줄을 나눈 비율에서 나오는 음과 같은가",
+   "cases": 4,
+   "judged": 4,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-09 인공": {
+   "question": "건드린 자리에서 나는 음이 승인 값과 같은가",
+   "cases": 3,
+   "judged": 3,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VLN-R-05": {
+   "question": "배정한 줄과 손 자리에서 그 음이 나고 손이 닿는가",
+   "cases": 531,
+   "judged": 531,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  }
+ },
+ "not_searchable": [
+  "VLN-R-03",
+  "VLN-R-06",
+  "VLN-R-07",
+  "VLN-R-08",
+  "VLN-R-10",
+  "VLN-R-11",
+  "VLN-R-12"
+ ],
+ "note": "not_searchable은 셀 수 있는 조건이 없는 규칙이다. 반례가 없다는 뜻이 아니라 찾아보지 못했다는 뜻이다. '버린 문장'의 반례는 그 문장을 규칙으로 쓰지 않은 까닭이다"
+}

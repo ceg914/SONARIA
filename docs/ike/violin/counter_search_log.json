@@ -1,0 +1,349 @@
+{
+ "date": "2026-12-23",
+ "note": "반대 근거와 악기군 예외를 찾은 검색의 결과 전체. 결론은 나온 문장을 읽고 적었다",
+ "exceptions": {
+  "vn_tor_left-hand-techniques": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "View fullsize Figure 1: Fingerings for the violin Figure 1: Fingerings for the violin As can be expected, the notes on cello and bass are further apart than on violin and viola.",
+    "For this reason, notes are further apart on the cello and bass than they are on violin or viola, and the lower instruments are restricted to a narrower range in comparable positions.",
+    "Because their timbre is substantially different, and vibrato cannot be applied to these notes, they tend to stick out in melodic passages.",
+    "The obvious exception to this is the open IV string, the lowest tone attainable on the instrument.",
+    "However, multiple stops can sacrifice the clear tone and refined vibrato that is possible with single pitches, and can be harder to play.",
+    "However, higher double stops are more difficult to play in tune.",
+    "Double basses cannot play triple stops in this manner, and quadruple stops are possible only on violin and viola.",
+    "Stacked perfect fifths are not feasible, since it requires a single finger to stop more than two strings.",
+    "The sound quality of bassoons, however, differs significantly enough from the oboes to merit a family of their own.",
+    "However, following the guidelines set below will allow you to deliver comprehensible, easy to read percussion parts."
+   ],
+   "conclusion": "첼로·베이스의 간격, 더블베이스의 세 음 불가, 네 음은 바이올린·비올라만이라는 예외가 있음. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_unsw_bows": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "However, the maximum amplitude of the string's motion is greatest at the middle.",
+    "However, there are two kinks travelling at any time, L/2 apart.",
+    "The sharp corner of the kink produces all of the harmonics, except for those that have a node at the bowing point.",
+    "However, because a string has a certain stiffness, the kink is never perfectly sharp and the finite curvature limits the number of upper harmonics."
+   ],
+   "conclusion": "줄의 꺾임 운동에 관한 물리 설명 4문장. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_tor_right-hand-techniques": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "However, when playing a down- bow on cello or bass, because of the position in which the instrument is held, the bow actually travels to the right side rather than downwards.",
+    "However, this is only to illustrate a point.",
+    "However, try to be as specific and accurate as possible, so that players will adopt your bowings, making the music sound as you envisioned.",
+    "Such is the case for prolonged notes, which cannot possibly be performed in one bow direction.",
+    "This technique is not feasible with pitches in rapid succession.",
+    "When adding bowings, keep the following guidelines in mind: With the exception of special effects or contrasting dynamics, try to have approximately equal durations of down- and up-bows in a given passage.",
+    "Long slurs that cannot be played in one bow direction, at a given dynamic and tempo, should not be notated with a slur.",
+    "However, some solutions are more successful than others.",
+    "As an orchestrator, however, be as specific as possible about your goals so the player will better understand how to achieve them.",
+    "The sound quality of bassoons, however, differs significantly enough from the oboes to merit a family of their own.",
+    "However, following the guidelines set below will allow you to deliver comprehensible, easy to read percussion parts."
+   ],
+   "conclusion": "첼로·베이스의 내림활 방향 설명이 있음. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_st_02a": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "mov (note how it is impossible to play all 4 notes exactly at the same time."
+   ],
+   "conclusion": "네 음을 정확히 동시에 낼 수 없다는 문장 하나. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_wiki_Double_stop": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "Playing four notes at once is almost impossible.",
+    "In forte, however, it is possible to play three notes at once, especially when bowed toward the fingerboard.",
+    "With this technique more pressure than usual is needed on the bow, so this cannot be practiced in softer passages."
+   ],
+   "conclusion": "네 음 동시는 거의 불가능, 세 음은 포르테에서 가능. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_st_02b": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "Similar to a fingered tremolo, the undulating tremolo is a fast alternation between two notes greater than a 2nd (trill) However in an undulating tremolo, the player creates the undulation by crossing or playing two different strings very rapidly.",
+    "HOWEVER: Sul Ponticello is played close to the bridge but not literally on it."
+   ],
+   "conclusion": "트레몰로 구분과 술 폰티첼로 위치 설명. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_tor_alternative-timbres": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "However, with harmonics, it is possible to sound higher partials in the overtone series.",
+    "Transposing the chart down a perfect 5th gives harmonics for the viola; down an octave and a fifth gives cello harmonics (but remember that touch-5 is impossible on cello).",
+    "Harmonics are easier to play and speak more clearly on cello and bass, due to the longer and thicker strings.",
+    "However, quite high natural harmonic partials are possible.",
+    "Vibrato is usually not possible with harmonics.",
+    "However, occasionally, you may find yourself at a rehearsal with a muteless participant.",
+    "Some reasons for retuning the string are: to expand the range of the instrument lower than the normal lowest string; to change the timbre (tuning the strings higher makes the sound brighter, tuning lower makes it darker); to have a different open string note, perhaps to be used as a drone; to allow for different natural harmonics; to facilitate new multiple stops that are not possible with standard tuning.",
+    "However, this device creates some challenges.",
+    "Vibrato cannot be applied to open strings, though these notes are so naturally resonant that their vibrations simulate a stopped vibrato pitch.",
+    "Almost without exception, string glissandos should be marked with a slur, since they are usually performed in one bow stroke.",
+    "The sound quality of bassoons, however, differs significantly enough from the oboes to merit a family of their own.",
+    "However, following the guidelines set below will allow you to deliver comprehensible, easy to read percussion parts."
+   ],
+   "conclusion": "다섯도 건드리기는 첼로에서 불가능하다는 예외가 있음. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_mymt_g7": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "This is not an exhaustive list however, and you should strive to increase your knowledge by studying musical scores as you listen along, and look up any unfamiliar words or symbols you find.",
+    "However, since the range of the piano is so wide, it is quite common to find the treble clef used for the left hand, when it is playing high notes, or for the bass clef to be used for the right hand, for low notes."
+   ],
+   "conclusion": "피아노 음자리표 설명 등 2문장. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_unsw3": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "Travelling waves in strings The strings in the violin, piano and so on are stretched tightly and vibrate so fast that it is impossible to see what is going on.",
+    "However, reflection with any phase change will give a standing wave.",
+    "However, the high frequency components of the motion (the sharp bends in the string) quickly disappear – which is why the sound of a guitar note becomes more mellow a second or more after you pluck it.",
+    "On this page, however, we'll concentrate on the musical implications.",
+    "If you pluck the low E string anywhere except one third of the way along, the B string should start to vibrate, driven by the vibrations in the bridge from the harmonic of the first string.",
+    "If you pluck the low E string anywhere except one quarter of the way along, the top E string should be driven similarly.",
+    "This method cannot be extended succesfully to the G string because it is usually too thick and stiff, so it is better tuned by octaves, using the frets.",
+    "However, the fat strings are usually composite: a thin core wrapped with windings to make them more massive without making them harder to bend."
+   ],
+   "conclusion": "정상파와 기타 조율 설명 8문장. 바이올린을 뺀 문장은 없음"
+  },
+  "vn_mymt_strings": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|cello and bass|however)\\b[^.]*\\.",
+   "hits": [
+    "= use an open string Notice that the viola and cello are tuned to the same notes, except the cello is an octave lower."
+   ],
+   "conclusion": "첼로와 비올라 조율 비교 한 곳. 바이올린을 뺀 문장은 없음"
+  }
+ },
+ "counter": [
+  {
+   "pattern": "piccolo violin|smallest|violino piccolo",
+   "files": 106,
+   "hits": [
+    {
+     "file": "vn_tor_left-hand-techniques",
+     "text": "open string pitch is available on an adjacent string. The chart below lists the smallest and largest possible intervals for double stops in low positions that do not in"
+    },
+    {
+     "file": "vn_tor_violin",
+     "text": "ullsize Violin Violin View fullsize View fullsize THE VIOLIN. The violin is the smallest and highest of the bowed strings. Placed under the chin, supported by the left "
+    },
+    {
+     "file": "vn_wiki_Violin",
+     "text": "olin, sometimes referred to as a fiddle,[a] is a wooden chordophone, and is the smallest, and thus highest-pitched instrument (soprano) in regular use in the violin fam"
+    },
+    {
+     "file": "vn_wiki_Violin",
+     "text": " use in the violin family. Smaller violin-type instruments exist, including the violino piccolo and the pochette, but these are virtually unused. Most violins have a hollow wo"
+    },
+    {
+     "file": "vn_wiki_Violin_octet",
+     "text": "⁄4 violin Soprano violin C4–G4–D5–A5, tuned a fourth above the violin, like the violino piccolo About the size of a 3⁄4 violin Mezzo violin G3–D4–A4–E5, tuned the same as the "
+    },
+    {
+     "file": "vn_wiki_Violin_octet",
+     "text": "2020. v t e Violin family Instruments Violin Electric violin Five-string violin Violino piccolo Alexander violin Stroh violin Viola Vertical viola Viola pomposa Tenor violin C"
+    }
+   ],
+   "conclusion": "더 작은 비올리노 피콜로와 포셰트가 있으나 거의 쓰지 않는다고 함(백과). 범위를 관현악의 네 악기로 좁힘"
+  },
+  {
+   "pattern": "bridge[^.]{0,60}(transmit|transfer|vibrat)",
+   "files": 106,
+   "hits": [
+    {
+     "file": "vn_st_02b",
+     "text": "(play Threnody by Penderecki look at score) a. Tapping and slapping, behind the bridge, wide vibrato, highest possible note, wrong side bowing, microtones, bowing the tailpiece b."
+    },
+    {
+     "file": "vn_st_04a",
+     "text": "y Techniques (play Threnody by Penderecki look at score) a. Tapping, behind the bridge, wide vibrato, highest possible note, wrong side bowing b. Its fair to ask anything and you "
+    },
+    {
+     "file": "vn_unsw",
+     "text": "more technical introduction to sound and hearing.) The violin: strings and bow, bridge and body Strings The pitch of a vibrating string depends on four things. Thicker, more massive strings vibrate more sl"
+    },
+    {
+     "file": "vn_unsw",
+     "text": "or an electric guitar played without an amplifier makes little noise. It is the bridge and body of the acoustic violin that transmit some of the energy of vibration of the strings into sound in the air. This diag"
+    },
+    {
+     "file": "vn_unsw",
+     "text": "e anatomy and nomenclature of the violin is provided by Atelier Labussiere. The bridge The bridge transfers some of the energy of vibration of the string to the body of the violin. The bridge itself is very effective"
+    },
+    {
+     "file": "vn_unsw",
+     "text": "rs some of the energy of vibration of the string to the body of the violin. The bridge itself is very effective at transmitting power to the body at frequencies from about one to four kHz, which is where"
+    },
+    {
+     "file": "vn_unsw",
+     "text": "ons for the bright timbre of the violin.You can reduce the effectiveness of the bridge at transmitting power by attaching a mass to it — the mass is usually called a mute, and it"
+    },
+    {
+     "file": "vn_unsw",
+     "text": "lates, the sides and the air inside: all serve to transmit the vibration of the bridge into vibration of the air around the instrument. For this, the violin needs a relatively la"
+    },
+    {
+     "file": "vn_wiki_D_tach_",
+     "text": " violin alters the tone, softening the instrument's sound by adding mass to the bridge and therefore reducing its ability to vibrate freely, decreasing volume and giving a more mellow tone, with fewer audible ov"
+    },
+    {
+     "file": "vn_wiki_Playing_the_violin",
+     "text": " violin alters the tone, softening the instrument's sound by adding mass to the bridge and therefore reducing its ability to vibrate freely, decreasing volume and giving a more mellow tone, with fewer audible ov"
+    },
+    {
+     "file": "vn_wiki_Violin_technique",
+     "text": " violin alters the tone, softening the instrument's sound by adding mass to the bridge and therefore reducing its ability to vibrate freely, decreasing volume and giving a more mellow tone, with fewer audible ov"
+    },
+    {
+     "file": "vn_yam_mechanism004",
+     "text": "is complex movement of the string is transmitted to the body by the bridge. The bridge transmits this vibration to the top plate of the violin through two fundamental movements; one in whi"
+    },
+    {
+     "file": "vn_yam_mechanism004",
+     "text": "and the other in which both feet push down on the top plate simultaneously. The bridge transmits the vibrations of the strings There is another small yet important part: the sound post. T"
+    },
+    {
+     "file": "vn_yam_mechanism004",
+     "text": " is a post sandwiched between the top plate and the bottom plate underneath the bridge, and it transmits the vibrations from the top plate to the bottom plate. It also serves to preserve the shap"
+    }
+   ],
+   "conclusion": "어긋나는 말 없음. 약음기를 달면 덜 전해진다고 함"
+  },
+  {
+   "pattern": "(synthetic|nylon|other material)[^.]{0,40}hair|hair[^.]{0,40}(synthetic|other material)",
+   "files": 106,
+   "hits": [
+    {
+     "file": "vn_hug_constr",
+     "text": "d pin = attaches tailpiece to body of instrument Tip = the end point of the bow Hairs = the stretched horsehair (or other material) which normally makes contact with the strings Wood = flexible, and usually sup"
+    },
+    {
+     "file": "vn_unsw_bows",
+     "text": "harmonic spectrum. The part of the bow that touches the strings is made of horsehair (or a synthetic substitute). In the contemporary bow, the wooden support for the hair is bent t"
+    },
+    {
+     "file": "vn_wiki_Bow__music_",
+     "text": "d fiberglass. For the frog,[3] which holds and adjusts the near end of the horsehair, ebony is most often used, but other materials, often decorative, were used as well, such as ivory and tortoiseshell. Materia"
+    },
+    {
+     "file": "vn_wiki_Bow__music_",
+     "text": "and thus produces a \"rougher\" sound. Lower quality (inexpensive) bows often use nylon or synthetic hair, and some use bleached horse hair to give the appearance of higher quality. Ros"
+    },
+    {
+     "file": "vn_wiki_Bow__music_",
+     "text": "[6] for example, has a straight stick cambered only by the fixed tension of the synthetic hair. Types [edit] French (top) and German (bottom) double bass bows Slightly differ"
+    }
+   ],
+   "conclusion": "합성 활털도 쓴다고 함(UNSW, Hugill, 백과). 범위에 적음"
+  },
+  {
+   "pattern": "violin[^.]{0,60}(alto|bass|tenor) clef|(alto|bass|tenor) clef[^.]{0,40}violin",
+   "files": 106,
+   "hits": [
+    {
+     "file": "vn_mymt_std",
+     "text": "ote. Clefs The following instruments use the treble clef: Flute, oboe, clarinet Violin Trumpet, French horn These instruments use the bass clef: Bassoon Cello, double bass Trombone, tuba Timpani The viola uses the alto clef"
+    },
+    {
+     "file": "vn_mymt_std",
+     "text": "e the highest sounding instrument in the string family. Viola Cello Double bass Violin 5 / 10 Which clef does the viola normally use? Bass clef Alto clef Treble clef 6 / 10 Which orchestral family does not have 4 standard instruments"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": " 29 August 2023 by Victoria Williams ABRSM6, Orchestration Standard Instruments Violin (treble clef) Viola (alto clef) Cello (bass clef, also tenor/treble clefs for high pitched sections) Double bass (bass clef, sou"
+    }
+   ],
+   "conclusion": "모두 다른 악기의 음자리표를 적은 곳. 바이올린이 다른 음자리표를 쓴다는 말 없음"
+  },
+  {
+   "pattern": "\\bsul [GDAE]\\b|una corda",
+   "files": 106,
+   "hits": [
+    {
+     "file": "vn_hug_bowing",
+     "text": "led bouncing on the string. Sometimes notated with multiple dots over the note. sul G Played on a single string until otherwise indicated, thus sul G, sul D, sul A, "
+    },
+    {
+     "file": "vn_hug_bowing",
+     "text": " over the note. sul G Played on a single string until otherwise indicated, thus sul G, sul D, sul A, sul E. Lends a particular colour to the timbre. Copyright © 2015"
+    },
+    {
+     "file": "vn_hug_bowing",
+     "text": "he note. sul G Played on a single string until otherwise indicated, thus sul G, sul D, sul A, sul E. Lends a particular colour to the timbre. Copyright © 2015 Andrew"
+    },
+    {
+     "file": "vn_hug_bowing",
+     "text": ". sul G Played on a single string until otherwise indicated, thus sul G, sul D, sul A, sul E. Lends a particular colour to the timbre. Copyright © 2015 Andrew Hugill"
+    },
+    {
+     "file": "vn_hug_bowing",
+     "text": " Played on a single string until otherwise indicated, thus sul G, sul D, sul A, sul E. Lends a particular colour to the timbre. Copyright © 2015 Andrew Hugill. All r"
+    },
+    {
+     "file": "vn_mymt_g7",
+     "text": "f a particular string, to indicate that that string must be used. For example, “sul G” means “use the G string”. Open string. String players get many different notes"
+    },
+    {
+     "file": "vn_mymt_g7",
+     "text": " string’s fundamental pitch. For example, a notated D includes the instruction “sul D”. Look at these example viola notes, and consider whether the player has to use"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": " if their instrument has a string tuned to that particular pitch. String Words “sul A” = use the A string “arco” = use the bow as normal “una corda” = 1st string “pi"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": " pitch. String Words “sul A” = use the A string “arco” = use the bow as normal “una corda” = 1st string “pizzicato” = pluck with the finger “due corde” = 2nd string “div"
+    },
+    {
+     "file": "vn_st_02b",
+     "text": "t go beyond 5th partial. c. Must specify string on which harmonic is played (ie Sul G or IV on Violin) d. Most common notation is a little circle above the SOUNDING "
+    },
+    {
+     "file": "vn_st_04a",
+     "text": "Unlikely- weak register... lackluster (adler audio 2-8) 2. 2nd Violin- Unlikely-Sul G... better choice Sul G but 2 fewer players than V1(adler audio 2-9) 3 Viola - U"
+    },
+    {
+     "file": "vn_st_04a",
+     "text": "... lackluster (adler audio 2-8) 2. 2nd Violin- Unlikely-Sul G... better choice Sul G but 2 fewer players than V1(adler audio 2-9) 3 Viola - Unlikely -again weak reg"
+    },
+    {
+     "file": "vn_st_04a",
+     "text": "hony 6 Mvt 3 Rehearsal K On youtube As we saw in the brahms, the \"earthy, rich\" Sul G helped what was otherwise a very weak line played on the middle strings of the "
+    },
+    {
+     "file": "vn_tor_left-hand-techniques",
+     "text": "e the Roman numeral (ex. IV), or the word sul, followed by the string name (ex. sul G). If no indication is made, the choice of strings is left to the performer. Thi"
+    },
+    {
+     "file": "vn_unsw_artic",
+     "text": " 76� 283-291 (1992).) Let's see how important it is. Tricia plays the note A#4 (sul A) first without and then with vibrato. A#4 senza vibrato. A#4 con vibrato. Here "
+    },
+    {
+     "file": "vn_wiki_D_tach_",
+     "text": "ld otherwise be taken on the D-string to be played on the G-string, they write \"sul G\", \"G-Saite\", \"auf G\", \"G corde\", or \"on G\" in the part, the first two being the"
+    },
+    {
+     "file": "vn_wiki_Playing_the_violin",
+     "text": "ld otherwise be taken on the D-string to be played on the G-string, they write \"sul G\", \"G-Saite\", \"auf G\", \"G corde\", or \"on G\" in the part, the first two being the"
+    },
+    {
+     "file": "vn_wiki_Position__string_technique_",
+     "text": " Pos\", or just \"III\").[2][3] The string can be indicated by string name (e.g., \"sul G\") or by a roman number[4] (counting from high to low pitches, e.g., \"II\" for th"
+    },
+    {
+     "file": "vn_wiki_Violin",
+     "text": "mantic music. This is often indicated in the music by the marking, for example, sul G or IV (a Roman numeral indicating to play on the fourth string; by convention, "
+    },
+    {
+     "file": "vn_wiki_Violin_technique",
+     "text": "ld otherwise be taken on the D-string to be played on the G-string, they write \"sul G\", \"G-Saite\", \"auf G\", \"G corde\", or \"on G\" in the part, the first two being the"
+    }
+   ],
+   "conclusion": "로마 숫자(IV)나 una corda로 적는 방법도 있음. 어긋나는 말 없음"
+  }
+ ]
+}
