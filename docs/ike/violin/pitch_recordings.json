@@ -1,0 +1,2431 @@
+{
+ "schema": "ike.pitch_recordings.v1",
+ "patch": "SViolin-KS.sfz",
+ "patch_sha256": "f1132aa28f4956668f003d39f3c4f7b46e3bb367003010225a5557fc8dab91ea",
+ "script": "docs/ike/tools/ike_pitch_recordings.py",
+ "script_sha256": "7392a9e07cb6b4b8b1bf54fb1da31815ae774ebaba9bf2926bf2ebbd4f9eb8ea",
+ "pitch_script_sha256": "771504417ff343c6a84b2320e17116bb81a1598176a38de82614eab38343402c",
+ "within_cents": 50,
+ "recordings": 161,
+ "right": {
+  "pe02": 157,
+  "loud": 157
+ },
+ "rows": [
+  {
+   "sample": "LLVln_ArcoVib_A3_f.wav",
+   "pitch_keycenter": 57,
+   "seconds": 16.24,
+   "pe02": {
+    "cents": 3.6,
+    "score": 0.027,
+    "fundamental_db": -4.3
+   },
+   "loud": {
+    "cents": 3.6,
+    "score": 0.027,
+    "fundamental_db": -4.3
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_A3_p.wav",
+   "pitch_keycenter": 57,
+   "seconds": 16.5,
+   "pe02": {
+    "cents": 3.4,
+    "score": 0.25,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 3.1,
+    "score": 0.201,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_A4_f.wav",
+   "pitch_keycenter": 69,
+   "seconds": 14.11,
+   "pe02": {
+    "cents": 13.2,
+    "score": 0.021,
+    "fundamental_db": -0.7
+   },
+   "loud": {
+    "cents": 13.5,
+    "score": 0.028,
+    "fundamental_db": -1.1
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_A4_p.wav",
+   "pitch_keycenter": 69,
+   "seconds": 14.81,
+   "pe02": {
+    "cents": 3.2,
+    "score": 0.064,
+    "fundamental_db": -6.1
+   },
+   "loud": {
+    "cents": 3.1,
+    "score": 0.145,
+    "fundamental_db": -6.3
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_A5_f.wav",
+   "pitch_keycenter": 81,
+   "seconds": 11.26,
+   "pe02": {
+    "cents": -5.5,
+    "score": 0.429,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -5.5,
+    "score": 0.432,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_A5_p.wav",
+   "pitch_keycenter": 81,
+   "seconds": 14.52,
+   "pe02": {
+    "cents": -9.1,
+    "score": 0.245,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -6.5,
+    "score": 0.634,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_A6_f.wav",
+   "pitch_keycenter": 93,
+   "seconds": 11.63,
+   "pe02": {
+    "cents": 9.0,
+    "score": 0.028,
+    "fundamental_db": -3.0
+   },
+   "loud": {
+    "cents": 9.0,
+    "score": 0.022,
+    "fundamental_db": -3.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_A6_p.wav",
+   "pitch_keycenter": 93,
+   "seconds": 14.82,
+   "pe02": {
+    "cents": -2.9,
+    "score": 0.053,
+    "fundamental_db": -3.0
+   },
+   "loud": {
+    "cents": -3.4,
+    "score": 0.1,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C4_f.wav",
+   "pitch_keycenter": 60,
+   "seconds": 13.23,
+   "pe02": {
+    "cents": -14.9,
+    "score": 0.449,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -14.9,
+    "score": 0.45,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C4_p.wav",
+   "pitch_keycenter": 60,
+   "seconds": 17.55,
+   "pe02": {
+    "cents": 17.9,
+    "score": 0.923,
+    "fundamental_db": -4.6
+   },
+   "loud": {
+    "cents": 22.4,
+    "score": 0.93,
+    "fundamental_db": -4.4
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C5_f.wav",
+   "pitch_keycenter": 72,
+   "seconds": 14.16,
+   "pe02": {
+    "cents": -1.9,
+    "score": 0.927,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.7,
+    "score": 0.969,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C5_p.wav",
+   "pitch_keycenter": 72,
+   "seconds": 14.17,
+   "pe02": {
+    "cents": -0.9,
+    "score": 0.643,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.1,
+    "score": 0.642,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C6_f.wav",
+   "pitch_keycenter": 84,
+   "seconds": 12.26,
+   "pe02": {
+    "cents": -19.9,
+    "score": 0.12,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -19.8,
+    "score": 0.12,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C6_p.wav",
+   "pitch_keycenter": 84,
+   "seconds": 13.37,
+   "pe02": {
+    "cents": -9.5,
+    "score": 0.067,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -10.1,
+    "score": 0.072,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C7_f.wav",
+   "pitch_keycenter": 96,
+   "seconds": 12.34,
+   "pe02": {
+    "cents": -6.2,
+    "score": 0.061,
+    "fundamental_db": -5.7
+   },
+   "loud": {
+    "cents": -6.1,
+    "score": 0.079,
+    "fundamental_db": -5.8
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_C7_p.wav",
+   "pitch_keycenter": 96,
+   "seconds": 12.89,
+   "pe02": {
+    "cents": 4.7,
+    "score": 0.091,
+    "fundamental_db": -1.5
+   },
+   "loud": {
+    "cents": 5.0,
+    "score": 0.058,
+    "fundamental_db": -1.8
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_E4_f.wav",
+   "pitch_keycenter": 64,
+   "seconds": 13.7,
+   "pe02": {
+    "cents": 4.6,
+    "score": 0.584,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 4.6,
+    "score": 0.585,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_E4_p.wav",
+   "pitch_keycenter": 64,
+   "seconds": 14.74,
+   "pe02": {
+    "cents": 6.8,
+    "score": 0.994,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 6.1,
+    "score": 0.984,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_E5_f.wav",
+   "pitch_keycenter": 76,
+   "seconds": 13.41,
+   "pe02": {
+    "cents": -0.7,
+    "score": 0.007,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -0.7,
+    "score": 0.007,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_E5_p.wav",
+   "pitch_keycenter": 76,
+   "seconds": 14.27,
+   "pe02": {
+    "cents": 6.1,
+    "score": 0.547,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 4.3,
+    "score": 0.611,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_E6_f.wav",
+   "pitch_keycenter": 88,
+   "seconds": 13.4,
+   "pe02": {
+    "cents": 17.1,
+    "score": 0.007,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 17.1,
+    "score": 0.007,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_E6_p.wav",
+   "pitch_keycenter": 88,
+   "seconds": 14.26,
+   "pe02": {
+    "cents": 13.2,
+    "score": 0.219,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 12.6,
+    "score": 0.208,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G3_f.wav",
+   "pitch_keycenter": 55,
+   "seconds": 16.65,
+   "pe02": {
+    "cents": -4.7,
+    "score": 0.904,
+    "fundamental_db": -27.6
+   },
+   "loud": {
+    "cents": -4.7,
+    "score": 0.904,
+    "fundamental_db": -27.6
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G3_p.wav",
+   "pitch_keycenter": 55,
+   "seconds": 15.81,
+   "pe02": {
+    "cents": -2.9,
+    "score": 1.0,
+    "fundamental_db": -36.9
+   },
+   "loud": {
+    "cents": -2.9,
+    "score": 0.999,
+    "fundamental_db": -34.4
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G4_f.wav",
+   "pitch_keycenter": 67,
+   "seconds": 13.41,
+   "pe02": {
+    "cents": 3.6,
+    "score": 0.045,
+    "fundamental_db": -3.7
+   },
+   "loud": {
+    "cents": 3.7,
+    "score": 0.036,
+    "fundamental_db": -3.6
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G4_p.wav",
+   "pitch_keycenter": 67,
+   "seconds": 14.71,
+   "pe02": {
+    "cents": -4.3,
+    "score": 0.244,
+    "fundamental_db": -5.5
+   },
+   "loud": {
+    "cents": 16.9,
+    "score": 0.061,
+    "fundamental_db": -4.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G5_f.wav",
+   "pitch_keycenter": 79,
+   "seconds": 12.6,
+   "pe02": {
+    "cents": -3.3,
+    "score": 0.016,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -3.1,
+    "score": 0.015,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G5_p.wav",
+   "pitch_keycenter": 79,
+   "seconds": 14.72,
+   "pe02": {
+    "cents": -5.4,
+    "score": 0.268,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -8.5,
+    "score": 0.153,
+    "fundamental_db": -4.1
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G6_f.wav",
+   "pitch_keycenter": 91,
+   "seconds": 12.27,
+   "pe02": {
+    "cents": -2.5,
+    "score": 0.003,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -2.5,
+    "score": 0.003,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_ArcoVib_G6_p.wav",
+   "pitch_keycenter": 91,
+   "seconds": 13.7,
+   "pe02": {
+    "cents": -1.5,
+    "score": 0.263,
+    "fundamental_db": -3.7
+   },
+   "loud": {
+    "cents": -1.2,
+    "score": 0.046,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A3_f_RR1.wav",
+   "pitch_keycenter": 57,
+   "seconds": 2.58,
+   "pe02": {
+    "cents": -8.1,
+    "score": 0.993,
+    "fundamental_db": -4.5
+   },
+   "loud": {
+    "cents": -5.8,
+    "score": 0.998,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A3_f_RR2.wav",
+   "pitch_keycenter": 57,
+   "seconds": 2.0,
+   "pe02": {
+    "cents": -8.6,
+    "score": 0.988,
+    "fundamental_db": -4.0
+   },
+   "loud": {
+    "cents": -5.0,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A3_p_RR1.wav",
+   "pitch_keycenter": 57,
+   "seconds": 1.43,
+   "pe02": {
+    "cents": -4.8,
+    "score": 0.443,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -8.6,
+    "score": 0.741,
+    "fundamental_db": -1.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A3_p_RR2.wav",
+   "pitch_keycenter": 57,
+   "seconds": 1.34,
+   "pe02": {
+    "cents": -4.9,
+    "score": 0.663,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -6.1,
+    "score": 0.902,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A4_f_RR1.wav",
+   "pitch_keycenter": 69,
+   "seconds": 2.31,
+   "pe02": {
+    "cents": -6.0,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -2.7,
+    "score": 0.999,
+    "fundamental_db": -0.8
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A4_f_RR2.wav",
+   "pitch_keycenter": 69,
+   "seconds": 2.76,
+   "pe02": {
+    "cents": -6.5,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -4.6,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A4_p_RR1.wav",
+   "pitch_keycenter": 69,
+   "seconds": 2.31,
+   "pe02": {
+    "cents": -3.2,
+    "score": 0.994,
+    "fundamental_db": -1.1
+   },
+   "loud": {
+    "cents": -2.8,
+    "score": 0.993,
+    "fundamental_db": -1.4
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A4_p_RR2.wav",
+   "pitch_keycenter": 69,
+   "seconds": 2.23,
+   "pe02": {
+    "cents": -4.5,
+    "score": 0.99,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -3.4,
+    "score": 0.983,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A5_f_RR1.wav",
+   "pitch_keycenter": 81,
+   "seconds": 1.87,
+   "pe02": {
+    "cents": -18.3,
+    "score": 0.992,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -3.9,
+    "score": 0.962,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A5_f_RR2.wav",
+   "pitch_keycenter": 81,
+   "seconds": 2.01,
+   "pe02": {
+    "cents": -25.0,
+    "score": 0.986,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -4.4,
+    "score": 0.751,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A5_p_RR1.wav",
+   "pitch_keycenter": 81,
+   "seconds": 1.31,
+   "pe02": {
+    "cents": -19.5,
+    "score": 0.989,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -18.8,
+    "score": 0.979,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A5_p_RR2.wav",
+   "pitch_keycenter": 81,
+   "seconds": 1.47,
+   "pe02": {
+    "cents": -12.3,
+    "score": 0.995,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -18.0,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A6_f_RR1.wav",
+   "pitch_keycenter": 93,
+   "seconds": 0.9,
+   "pe02": {
+    "cents": -3997.7,
+    "score": 0.15,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -21.1,
+    "score": 0.48,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_A6_f_RR2.wav",
+   "pitch_keycenter": 93,
+   "seconds": 0.97,
+   "pe02": {
+    "cents": 0.5,
+    "score": 0.201,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -20.8,
+    "score": 0.484,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C4_f_RR1.wav",
+   "pitch_keycenter": 60,
+   "seconds": 1.51,
+   "pe02": {
+    "cents": -18.9,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -10.9,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C4_f_RR2.wav",
+   "pitch_keycenter": 60,
+   "seconds": 1.38,
+   "pe02": {
+    "cents": -15.6,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -21.3,
+    "score": 0.998,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C4_p_RR1.wav",
+   "pitch_keycenter": 60,
+   "seconds": 1.15,
+   "pe02": {
+    "cents": -6.5,
+    "score": 0.992,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -16.8,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C4_p_RR2.wav",
+   "pitch_keycenter": 60,
+   "seconds": 1.02,
+   "pe02": {
+    "cents": -15.6,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -17.6,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C5_f_RR1.wav",
+   "pitch_keycenter": 72,
+   "seconds": 1.78,
+   "pe02": {
+    "cents": -28.9,
+    "score": 0.979,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -3373.4,
+    "score": 0.653,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C5_f_RR2.wav",
+   "pitch_keycenter": 72,
+   "seconds": 1.39,
+   "pe02": {
+    "cents": -33.5,
+    "score": 0.963,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -46.3,
+    "score": 0.978,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C5_p_RR1.wav",
+   "pitch_keycenter": 72,
+   "seconds": 0.83,
+   "pe02": {
+    "cents": -35.3,
+    "score": 0.963,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -39.0,
+    "score": 0.966,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C5_p_RR2.wav",
+   "pitch_keycenter": 72,
+   "seconds": 0.75,
+   "pe02": {
+    "cents": -31.0,
+    "score": 0.914,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -42.4,
+    "score": 0.943,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_C7_f.wav",
+   "pitch_keycenter": 96,
+   "seconds": 1.06,
+   "pe02": {
+    "cents": -5308.8,
+    "score": 0.401,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -6512.4,
+    "score": 0.346,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E4_f_RR1.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.95,
+   "pe02": {
+    "cents": -14.8,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -14.0,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E4_f_RR2.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.93,
+   "pe02": {
+    "cents": -12.5,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -12.0,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E4_p_RR1.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.25,
+   "pe02": {
+    "cents": -12.5,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -14.0,
+    "score": 0.997,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E4_p_RR2.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.39,
+   "pe02": {
+    "cents": -11.2,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -12.4,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E5_f_RR1.wav",
+   "pitch_keycenter": 76,
+   "seconds": 3.11,
+   "pe02": {
+    "cents": 4.8,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 4.5,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E5_f_RR2.wav",
+   "pitch_keycenter": 76,
+   "seconds": 3.33,
+   "pe02": {
+    "cents": 5.3,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 5.1,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E5_p_RR1.wav",
+   "pitch_keycenter": 76,
+   "seconds": 1.75,
+   "pe02": {
+    "cents": 3.5,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 3.5,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E5_p_RR2.wav",
+   "pitch_keycenter": 76,
+   "seconds": 2.12,
+   "pe02": {
+    "cents": 3.9,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 3.9,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E6_f_RR1.wav",
+   "pitch_keycenter": 88,
+   "seconds": 1.26,
+   "pe02": {
+    "cents": 15.7,
+    "score": 0.249,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -5080.7,
+    "score": 0.467,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_E6_f_RR2.wav",
+   "pitch_keycenter": 88,
+   "seconds": 1.02,
+   "pe02": {
+    "cents": -15.0,
+    "score": 0.853,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -8.2,
+    "score": 0.399,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G3_f_RR1.wav",
+   "pitch_keycenter": 55,
+   "seconds": 4.02,
+   "pe02": {
+    "cents": -11.6,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -11.5,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G3_f_RR2.wav",
+   "pitch_keycenter": 55,
+   "seconds": 4.84,
+   "pe02": {
+    "cents": -11.6,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -11.6,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G3_p_RR1.wav",
+   "pitch_keycenter": 55,
+   "seconds": 3.8,
+   "pe02": {
+    "cents": -13.6,
+    "score": 0.986,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -13.6,
+    "score": 0.987,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G4_f_RR1.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.3,
+   "pe02": {
+    "cents": -18.6,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -20.2,
+    "score": 0.986,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G4_f_RR2.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.39,
+   "pe02": {
+    "cents": -18.6,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -20.3,
+    "score": 0.993,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G4_p_RR1.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.35,
+   "pe02": {
+    "cents": -19.0,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -19.8,
+    "score": 0.995,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G4_p_RR2.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.16,
+   "pe02": {
+    "cents": -19.6,
+    "score": 0.998,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -21.3,
+    "score": 0.993,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G5_f_RR1.wav",
+   "pitch_keycenter": 79,
+   "seconds": 1.19,
+   "pe02": {
+    "cents": -0.8,
+    "score": 0.983,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -9.8,
+    "score": 0.989,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G5_f_RR2.wav",
+   "pitch_keycenter": 79,
+   "seconds": 1.4,
+   "pe02": {
+    "cents": 4.6,
+    "score": 0.975,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -10.1,
+    "score": 0.989,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G5_p_RR1.wav",
+   "pitch_keycenter": 79,
+   "seconds": 0.91,
+   "pe02": {
+    "cents": -1.2,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -5.4,
+    "score": 0.983,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_Pizz_G5_p_RR2.wav",
+   "pitch_keycenter": 79,
+   "seconds": 0.93,
+   "pe02": {
+    "cents": -3.8,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -8.1,
+    "score": 0.985,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_A2_v1_rr1.wav",
+   "pitch_keycenter": 57,
+   "seconds": 7.04,
+   "pe02": {
+    "cents": -8.6,
+    "score": 0.061,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -3.6,
+    "score": 0.078,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_A2_v2_rr1.wav",
+   "pitch_keycenter": 57,
+   "seconds": 8.13,
+   "pe02": {
+    "cents": -6.6,
+    "score": 0.142,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -6.7,
+    "score": 0.142,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_A3_v1_rr1.wav",
+   "pitch_keycenter": 69,
+   "seconds": 7.51,
+   "pe02": {
+    "cents": -22.1,
+    "score": 0.095,
+    "fundamental_db": -4.0
+   },
+   "loud": {
+    "cents": -21.7,
+    "score": 0.077,
+    "fundamental_db": -3.7
+   }
+  },
+  {
+   "sample": "LLVln_trem_A3_v2_rr1.wav",
+   "pitch_keycenter": 69,
+   "seconds": 7.0,
+   "pe02": {
+    "cents": -3.7,
+    "score": 0.059,
+    "fundamental_db": -4.3
+   },
+   "loud": {
+    "cents": -3.9,
+    "score": 0.074,
+    "fundamental_db": -4.4
+   }
+  },
+  {
+   "sample": "LLVln_trem_A4_v1_rr1.wav",
+   "pitch_keycenter": 81,
+   "seconds": 7.6,
+   "pe02": {
+    "cents": -21.2,
+    "score": 0.129,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -21.1,
+    "score": 0.165,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_A4_v2_rr1.wav",
+   "pitch_keycenter": 81,
+   "seconds": 7.42,
+   "pe02": {
+    "cents": -16.2,
+    "score": 0.227,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -16.3,
+    "score": 0.229,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_C3_v1_rr1.wav",
+   "pitch_keycenter": 60,
+   "seconds": 6.84,
+   "pe02": {
+    "cents": -30.1,
+    "score": 0.142,
+    "fundamental_db": -4.2
+   },
+   "loud": {
+    "cents": -31.9,
+    "score": 0.144,
+    "fundamental_db": -4.1
+   }
+  },
+  {
+   "sample": "LLVln_trem_C3_v2_rr1.wav",
+   "pitch_keycenter": 60,
+   "seconds": 7.19,
+   "pe02": {
+    "cents": -29.9,
+    "score": 0.285,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -29.7,
+    "score": 0.282,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_C4_v1_rr1.wav",
+   "pitch_keycenter": 72,
+   "seconds": 6.72,
+   "pe02": {
+    "cents": -13.2,
+    "score": 0.119,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -12.7,
+    "score": 0.104,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_C4_v2_rr1.wav",
+   "pitch_keycenter": 72,
+   "seconds": 7.86,
+   "pe02": {
+    "cents": -8.0,
+    "score": 0.331,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -7.9,
+    "score": 0.331,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_C5_v1_rr1.wav",
+   "pitch_keycenter": 84,
+   "seconds": 6.55,
+   "pe02": {
+    "cents": -11.0,
+    "score": 0.093,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -11.0,
+    "score": 0.054,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_C5_v2_rr1.wav",
+   "pitch_keycenter": 84,
+   "seconds": 5.91,
+   "pe02": {
+    "cents": -17.0,
+    "score": 0.128,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -17.0,
+    "score": 0.13,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_C6_v2_rr1.wav",
+   "pitch_keycenter": 96,
+   "seconds": 9.45,
+   "pe02": {
+    "cents": 0.7,
+    "score": 0.145,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 0.7,
+    "score": 0.147,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_E3_v1_rr1.wav",
+   "pitch_keycenter": 64,
+   "seconds": 7.69,
+   "pe02": {
+    "cents": -19.8,
+    "score": 0.101,
+    "fundamental_db": -1.2
+   },
+   "loud": {
+    "cents": -19.8,
+    "score": 0.091,
+    "fundamental_db": -0.9
+   }
+  },
+  {
+   "sample": "LLVln_trem_E3_v2_rr1.wav",
+   "pitch_keycenter": 64,
+   "seconds": 7.7,
+   "pe02": {
+    "cents": -32.8,
+    "score": 0.276,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -32.9,
+    "score": 0.277,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_E4_v1_rr1.wav",
+   "pitch_keycenter": 76,
+   "seconds": 5.61,
+   "pe02": {
+    "cents": 5.4,
+    "score": 0.052,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 5.3,
+    "score": 0.052,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_E4_v2_rr1.wav",
+   "pitch_keycenter": 76,
+   "seconds": 7.08,
+   "pe02": {
+    "cents": 3.0,
+    "score": 0.022,
+    "fundamental_db": -1.1
+   },
+   "loud": {
+    "cents": 2.9,
+    "score": 0.021,
+    "fundamental_db": -1.2
+   }
+  },
+  {
+   "sample": "LLVln_trem_E5_v1_rr1.wav",
+   "pitch_keycenter": 88,
+   "seconds": 6.84,
+   "pe02": {
+    "cents": 0.6,
+    "score": 0.095,
+    "fundamental_db": -7.6
+   },
+   "loud": {
+    "cents": 0.7,
+    "score": 0.094,
+    "fundamental_db": -7.6
+   }
+  },
+  {
+   "sample": "LLVln_trem_E5_v2_rr1.wav",
+   "pitch_keycenter": 88,
+   "seconds": 7.6,
+   "pe02": {
+    "cents": 5.8,
+    "score": 0.439,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 5.7,
+    "score": 0.447,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_G2_v1_rr1.wav",
+   "pitch_keycenter": 55,
+   "seconds": 6.62,
+   "pe02": {
+    "cents": 1.7,
+    "score": 0.09,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": 1.7,
+    "score": 0.111,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_G2_v2_rr1.wav",
+   "pitch_keycenter": 55,
+   "seconds": 5.99,
+   "pe02": {
+    "cents": 5.5,
+    "score": 0.282,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": 5.6,
+    "score": 0.285,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_G3_v1_rr1.wav",
+   "pitch_keycenter": 67,
+   "seconds": 6.62,
+   "pe02": {
+    "cents": -28.8,
+    "score": 0.039,
+    "fundamental_db": -2.7
+   },
+   "loud": {
+    "cents": -29.3,
+    "score": 0.036,
+    "fundamental_db": -2.5
+   }
+  },
+  {
+   "sample": "LLVln_trem_G3_v2_rr1.wav",
+   "pitch_keycenter": 67,
+   "seconds": 7.99,
+   "pe02": {
+    "cents": -11.0,
+    "score": 0.057,
+    "fundamental_db": -1.0
+   },
+   "loud": {
+    "cents": -11.0,
+    "score": 0.027,
+    "fundamental_db": -1.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_G4_v1_rr1.wav",
+   "pitch_keycenter": 79,
+   "seconds": 6.27,
+   "pe02": {
+    "cents": -15.0,
+    "score": 0.077,
+    "fundamental_db": -5.4
+   },
+   "loud": {
+    "cents": -22.1,
+    "score": 0.096,
+    "fundamental_db": -5.5
+   }
+  },
+  {
+   "sample": "LLVln_trem_G4_v2_rr1.wav",
+   "pitch_keycenter": 79,
+   "seconds": 6.56,
+   "pe02": {
+    "cents": -1.8,
+    "score": 0.037,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.8,
+    "score": 0.037,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_trem_G5_v1_rr1.wav",
+   "pitch_keycenter": 91,
+   "seconds": 8.44,
+   "pe02": {
+    "cents": -4.6,
+    "score": 0.216,
+    "fundamental_db": -5.1
+   },
+   "loud": {
+    "cents": -4.6,
+    "score": 0.173,
+    "fundamental_db": -5.5
+   }
+  },
+  {
+   "sample": "LLVln_trem_G5_v2_rr1.wav",
+   "pitch_keycenter": 91,
+   "seconds": 6.27,
+   "pe02": {
+    "cents": 10.6,
+    "score": 0.038,
+    "fundamental_db": -5.8
+   },
+   "loud": {
+    "cents": 10.2,
+    "score": 0.024,
+    "fundamental_db": -4.5
+   }
+  },
+  {
+   "sample": "LLVln_spic_A2_v1_rr1.wav",
+   "pitch_keycenter": 57,
+   "seconds": 1.2,
+   "pe02": {
+    "cents": -1900.3,
+    "score": 0.599,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -1896.4,
+    "score": 0.023,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A2_v1_rr2.wav",
+   "pitch_keycenter": 57,
+   "seconds": 0.84,
+   "pe02": {
+    "cents": -7.1,
+    "score": 0.97,
+    "fundamental_db": -13.4
+   },
+   "loud": {
+    "cents": -13.5,
+    "score": 0.961,
+    "fundamental_db": -19.2
+   }
+  },
+  {
+   "sample": "LLVln_spic_A2_v2_rr1.wav",
+   "pitch_keycenter": 57,
+   "seconds": 1.66,
+   "pe02": {
+    "cents": -3.0,
+    "score": 0.962,
+    "fundamental_db": -2.9
+   },
+   "loud": {
+    "cents": -3.2,
+    "score": 0.853,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A2_v2_rr2.wav",
+   "pitch_keycenter": 57,
+   "seconds": 1.9,
+   "pe02": {
+    "cents": -2.3,
+    "score": 0.951,
+    "fundamental_db": -2.3
+   },
+   "loud": {
+    "cents": -0.1,
+    "score": 0.993,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A3_v1_rr1.wav",
+   "pitch_keycenter": 69,
+   "seconds": 1.03,
+   "pe02": {
+    "cents": -6.0,
+    "score": 0.979,
+    "fundamental_db": -1.1
+   },
+   "loud": {
+    "cents": -9.4,
+    "score": 0.959,
+    "fundamental_db": -1.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A3_v1_rr2.wav",
+   "pitch_keycenter": 69,
+   "seconds": 0.93,
+   "pe02": {
+    "cents": -3.2,
+    "score": 0.976,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -8.1,
+    "score": 0.911,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A3_v2_rr1.wav",
+   "pitch_keycenter": 69,
+   "seconds": 1.39,
+   "pe02": {
+    "cents": -4.5,
+    "score": 0.99,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -5.8,
+    "score": 0.989,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A3_v2_rr2.wav",
+   "pitch_keycenter": 69,
+   "seconds": 1.79,
+   "pe02": {
+    "cents": -14.8,
+    "score": 0.984,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 1.9,
+    "score": 0.966,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A4_v1_rr1.wav",
+   "pitch_keycenter": 81,
+   "seconds": 1.38,
+   "pe02": {
+    "cents": -2.7,
+    "score": 0.995,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -3.8,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A4_v1_rr2.wav",
+   "pitch_keycenter": 81,
+   "seconds": 1.34,
+   "pe02": {
+    "cents": -9.1,
+    "score": 0.993,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -10.3,
+    "score": 0.99,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A4_v2_rr1.wav",
+   "pitch_keycenter": 81,
+   "seconds": 1.39,
+   "pe02": {
+    "cents": -3.6,
+    "score": 0.98,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -4.9,
+    "score": 0.985,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A4_v2_rr2.wav",
+   "pitch_keycenter": 81,
+   "seconds": 1.94,
+   "pe02": {
+    "cents": 3.2,
+    "score": 0.96,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.2,
+    "score": 0.98,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A5_v1_rr1.wav",
+   "pitch_keycenter": 93,
+   "seconds": 1.08,
+   "pe02": {
+    "cents": -5.9,
+    "score": 0.743,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -5.0,
+    "score": 0.988,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A5_v1_rr2.wav",
+   "pitch_keycenter": 93,
+   "seconds": 0.91,
+   "pe02": {
+    "cents": -2.6,
+    "score": 0.283,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -11.6,
+    "score": 0.366,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A5_v2_rr1.wav",
+   "pitch_keycenter": 93,
+   "seconds": 1.36,
+   "pe02": {
+    "cents": -0.4,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -0.8,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_A5_v2_rr2.wav",
+   "pitch_keycenter": 93,
+   "seconds": 0.96,
+   "pe02": {
+    "cents": 2.2,
+    "score": 0.932,
+    "fundamental_db": -3.2
+   },
+   "loud": {
+    "cents": 3.1,
+    "score": 0.992,
+    "fundamental_db": -5.5
+   }
+  },
+  {
+   "sample": "LLVln_spic_C3_v1_rr1.wav",
+   "pitch_keycenter": 60,
+   "seconds": 0.83,
+   "pe02": {
+    "cents": -8.1,
+    "score": 0.978,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -9.0,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C3_v1_rr2.wav",
+   "pitch_keycenter": 60,
+   "seconds": 0.81,
+   "pe02": {
+    "cents": -5.3,
+    "score": 0.953,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -6.3,
+    "score": 0.752,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C3_v2_rr1.wav",
+   "pitch_keycenter": 60,
+   "seconds": 1.14,
+   "pe02": {
+    "cents": -10.7,
+    "score": 0.984,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -11.4,
+    "score": 0.997,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C3_v2_rr2.wav",
+   "pitch_keycenter": 60,
+   "seconds": 1.18,
+   "pe02": {
+    "cents": -5.3,
+    "score": 0.978,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -7.9,
+    "score": 0.997,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C4_v1_rr1.wav",
+   "pitch_keycenter": 72,
+   "seconds": 0.85,
+   "pe02": {
+    "cents": -10.2,
+    "score": 0.95,
+    "fundamental_db": -0.2
+   },
+   "loud": {
+    "cents": -6.3,
+    "score": 0.978,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C4_v1_rr2.wav",
+   "pitch_keycenter": 72,
+   "seconds": 0.9,
+   "pe02": {
+    "cents": 1203.9,
+    "score": 0.952,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 13.0,
+    "score": 0.987,
+    "fundamental_db": -5.4
+   }
+  },
+  {
+   "sample": "LLVln_spic_C4_v2_rr1.wav",
+   "pitch_keycenter": 72,
+   "seconds": 1.2,
+   "pe02": {
+    "cents": 27.0,
+    "score": 0.722,
+    "fundamental_db": -8.1
+   },
+   "loud": {
+    "cents": 2.4,
+    "score": 0.997,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C4_v2_rr2.wav",
+   "pitch_keycenter": 72,
+   "seconds": 1.19,
+   "pe02": {
+    "cents": -32.9,
+    "score": 0.715,
+    "fundamental_db": -3.6
+   },
+   "loud": {
+    "cents": -11.1,
+    "score": 0.989,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C5_v1_rr1.wav",
+   "pitch_keycenter": 84,
+   "seconds": 1.26,
+   "pe02": {
+    "cents": 7.9,
+    "score": 0.983,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 0.5,
+    "score": 0.993,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C5_v1_rr2.wav",
+   "pitch_keycenter": 84,
+   "seconds": 0.94,
+   "pe02": {
+    "cents": -5.3,
+    "score": 0.489,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 4.2,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C5_v2_rr1.wav",
+   "pitch_keycenter": 84,
+   "seconds": 1.23,
+   "pe02": {
+    "cents": 7.8,
+    "score": 0.919,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.1,
+    "score": 0.699,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C5_v2_rr2.wav",
+   "pitch_keycenter": 84,
+   "seconds": 1.29,
+   "pe02": {
+    "cents": 10.9,
+    "score": 0.985,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 10.9,
+    "score": 0.981,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C6_v1_rr1.wav",
+   "pitch_keycenter": 96,
+   "seconds": 1.23,
+   "pe02": {
+    "cents": -0.6,
+    "score": 0.353,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 0.1,
+    "score": 0.544,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C6_v1_rr2.wav",
+   "pitch_keycenter": 96,
+   "seconds": 1.09,
+   "pe02": {
+    "cents": 2.8,
+    "score": 0.413,
+    "fundamental_db": -2.3
+   },
+   "loud": {
+    "cents": -3.2,
+    "score": 0.687,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C6_v2_rr1.wav",
+   "pitch_keycenter": 96,
+   "seconds": 1.12,
+   "pe02": {
+    "cents": 3.2,
+    "score": 0.546,
+    "fundamental_db": -1.1
+   },
+   "loud": {
+    "cents": -1.5,
+    "score": 0.738,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_C6_v2_rr2.wav",
+   "pitch_keycenter": 96,
+   "seconds": 1.17,
+   "pe02": {
+    "cents": -2.6,
+    "score": 0.528,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -4.4,
+    "score": 0.738,
+    "fundamental_db": -4.4
+   }
+  },
+  {
+   "sample": "LLVln_spic_E3_v1_rr1.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.28,
+   "pe02": {
+    "cents": -1.2,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -3.8,
+    "score": 0.998,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E3_v1_rr2.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.25,
+   "pe02": {
+    "cents": -1.4,
+    "score": 1.0,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.5,
+    "score": 0.992,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E3_v2_rr1.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.65,
+   "pe02": {
+    "cents": -4.3,
+    "score": 0.998,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 5.1,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E3_v2_rr2.wav",
+   "pitch_keycenter": 64,
+   "seconds": 1.22,
+   "pe02": {
+    "cents": -3.0,
+    "score": 0.997,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -7.2,
+    "score": 0.985,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E4_v1_rr1.wav",
+   "pitch_keycenter": 76,
+   "seconds": 1.65,
+   "pe02": {
+    "cents": 2.3,
+    "score": 0.663,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 4.5,
+    "score": 0.999,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E4_v1_rr2.wav",
+   "pitch_keycenter": 76,
+   "seconds": 1.69,
+   "pe02": {
+    "cents": -2.0,
+    "score": 0.959,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 9.6,
+    "score": 0.996,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E4_v2_rr1.wav",
+   "pitch_keycenter": 76,
+   "seconds": 1.85,
+   "pe02": {
+    "cents": 5.2,
+    "score": 0.987,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 18.1,
+    "score": 0.579,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E4_v2_rr2.wav",
+   "pitch_keycenter": 76,
+   "seconds": 2.01,
+   "pe02": {
+    "cents": 1.7,
+    "score": 0.982,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 6.7,
+    "score": 0.972,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E5_v1_rr1.wav",
+   "pitch_keycenter": 88,
+   "seconds": 1.33,
+   "pe02": {
+    "cents": 4.3,
+    "score": 0.631,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 5.7,
+    "score": 0.682,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E5_v1_rr2.wav",
+   "pitch_keycenter": 88,
+   "seconds": 1.34,
+   "pe02": {
+    "cents": 6.7,
+    "score": 0.571,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 7.8,
+    "score": 0.61,
+    "fundamental_db": -0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E5_v2_rr1.wav",
+   "pitch_keycenter": 88,
+   "seconds": 1.16,
+   "pe02": {
+    "cents": 3.9,
+    "score": 0.96,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 4.9,
+    "score": 0.686,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_E5_v2_rr2.wav",
+   "pitch_keycenter": 88,
+   "seconds": 0.98,
+   "pe02": {
+    "cents": 10.0,
+    "score": 0.55,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 11.2,
+    "score": 0.401,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G2_v1_rr1.wav",
+   "pitch_keycenter": 55,
+   "seconds": 0.91,
+   "pe02": {
+    "cents": -15.9,
+    "score": 0.905,
+    "fundamental_db": -27.9
+   },
+   "loud": {
+    "cents": -4.6,
+    "score": 0.434,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G2_v1_rr2.wav",
+   "pitch_keycenter": 55,
+   "seconds": 1.18,
+   "pe02": {
+    "cents": -6.2,
+    "score": 0.971,
+    "fundamental_db": -11.6
+   },
+   "loud": {
+    "cents": -10.6,
+    "score": 0.986,
+    "fundamental_db": -24.3
+   }
+  },
+  {
+   "sample": "LLVln_spic_G2_v2_rr1.wav",
+   "pitch_keycenter": 55,
+   "seconds": 2.22,
+   "pe02": {
+    "cents": -6.9,
+    "score": 0.984,
+    "fundamental_db": -21.0
+   },
+   "loud": {
+    "cents": -6.4,
+    "score": 0.768,
+    "fundamental_db": -3.1
+   }
+  },
+  {
+   "sample": "LLVln_spic_G2_v2_rr2.wav",
+   "pitch_keycenter": 55,
+   "seconds": 2.09,
+   "pe02": {
+    "cents": -6.5,
+    "score": 0.991,
+    "fundamental_db": -18.0
+   },
+   "loud": {
+    "cents": -6.6,
+    "score": 0.999,
+    "fundamental_db": -1.4
+   }
+  },
+  {
+   "sample": "LLVln_spic_G3_v1_rr1.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.49,
+   "pe02": {
+    "cents": -14.1,
+    "score": 0.936,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -14.3,
+    "score": 0.84,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G3_v1_rr2.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.01,
+   "pe02": {
+    "cents": -17.6,
+    "score": 0.96,
+    "fundamental_db": -0.4
+   },
+   "loud": {
+    "cents": -7.1,
+    "score": 0.754,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G3_v2_rr1.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.18,
+   "pe02": {
+    "cents": -2.8,
+    "score": 0.971,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -2.0,
+    "score": 0.942,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G3_v2_rr2.wav",
+   "pitch_keycenter": 67,
+   "seconds": 1.11,
+   "pe02": {
+    "cents": -5.3,
+    "score": 0.982,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -3.1,
+    "score": 0.962,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G4_v1_rr1.wav",
+   "pitch_keycenter": 79,
+   "seconds": 1.25,
+   "pe02": {
+    "cents": -3.8,
+    "score": 0.987,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.1,
+    "score": 0.991,
+    "fundamental_db": -1.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G4_v1_rr2.wav",
+   "pitch_keycenter": 79,
+   "seconds": 1.13,
+   "pe02": {
+    "cents": -4.4,
+    "score": 0.998,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -1.8,
+    "score": 0.998,
+    "fundamental_db": -2.1
+   }
+  },
+  {
+   "sample": "LLVln_spic_G4_v2_rr1.wav",
+   "pitch_keycenter": 79,
+   "seconds": 1.28,
+   "pe02": {
+    "cents": 1.9,
+    "score": 0.978,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 3.8,
+    "score": 0.585,
+    "fundamental_db": -0.6
+   }
+  },
+  {
+   "sample": "LLVln_spic_G4_v2_rr2.wav",
+   "pitch_keycenter": 79,
+   "seconds": 1.38,
+   "pe02": {
+    "cents": 0.9,
+    "score": 0.989,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 2.5,
+    "score": 0.995,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "LLVln_spic_G5_v1_rr1.wav",
+   "pitch_keycenter": 91,
+   "seconds": 0.82,
+   "pe02": {
+    "cents": 3.2,
+    "score": 0.7,
+    "fundamental_db": -1.6
+   },
+   "loud": {
+    "cents": 3.8,
+    "score": 0.538,
+    "fundamental_db": -3.8
+   }
+  },
+  {
+   "sample": "LLVln_spic_G5_v1_rr2.wav",
+   "pitch_keycenter": 91,
+   "seconds": 1.02,
+   "pe02": {
+    "cents": 1.1,
+    "score": 0.94,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 1.3,
+    "score": 0.75,
+    "fundamental_db": -1.3
+   }
+  },
+  {
+   "sample": "LLVln_spic_G5_v2_rr1.wav",
+   "pitch_keycenter": 91,
+   "seconds": 0.93,
+   "pe02": {
+    "cents": 6.5,
+    "score": 0.952,
+    "fundamental_db": -0.7
+   },
+   "loud": {
+    "cents": 5.6,
+    "score": 0.981,
+    "fundamental_db": -7.3
+   }
+  },
+  {
+   "sample": "LLVln_spic_G5_v2_rr2.wav",
+   "pitch_keycenter": 91,
+   "seconds": 1.2,
+   "pe02": {
+    "cents": -5.3,
+    "score": 0.977,
+    "fundamental_db": -4.9
+   },
+   "loud": {
+    "cents": -4.7,
+    "score": 0.988,
+    "fundamental_db": -8.9
+   }
+  }
+ ]
+}

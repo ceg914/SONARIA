@@ -1,0 +1,351 @@
+{
+ "schema": "ike.listening_key.v1",
+ "instrument": "violin",
+ "note": "평가를 마친 뒤에 여는 정답지. 숫자는 측정값이고 들어 본 결과가 아니다",
+ "patch_sha256": {
+  "Vib": "a2ca3611463547ac9371aa9d13a693af9cd10804f9232d2c602d65937387a992",
+  "Trem": "d82634898428a3174723c33b4e28d4fd784a38e4a56959c8f55059719756757f",
+  "Spic": "d427568b0998f193be2145182d732ccf8507a75d8f933c1a47393e41107cd9c1",
+  "Pizz": "bb4c2fe7892fea7d4081a52805f4f08902dda8d7c27fa4c18af7987a1cb3532c"
+ },
+ "script": "docs/ike/tools/ike_violin_listening.py",
+ "seed": 20261224,
+ "results": "미실시",
+ "files": {
+  "V1_melody.wav": {
+   "item": "VL-01",
+   "seconds": 15.5,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 17.5,
+   "answer": {
+    "patch": "지속음",
+    "reason": "대표 구절",
+    "tests": "PE-10·11·13 합격"
+   },
+   "file_check": {
+    "sha256": "58967e57735a3cd59c9a19591eb32275842ec96918131a69f170098afc5e7d14",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.21,
+    "sample_rate": 48000
+   }
+  },
+  "V2_short_phrase.wav": {
+   "item": "VL-02",
+   "seconds": 10.8,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 14.2,
+   "answer": {
+    "order": [
+     "스피카토",
+     "피치카토"
+    ],
+    "reason": "대표 구절"
+   },
+   "file_check": {
+    "sha256": "cd7d97e14957b45e641d3bb1d4e2b67166c07e7739b94ab30f69670aa36e3b20",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.5,
+    "sample_rate": 48000
+   }
+  },
+  "V3_count.wav": {
+   "item": "VL-03",
+   "seconds": 15.6,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 13.1,
+   "answer": {
+    "order_midi": [
+     95,
+     91,
+     96,
+     93
+    ],
+    "silent_hits": {
+     "95": [
+      3,
+      4,
+      6
+     ],
+     "91": [],
+     "96": [
+      5,
+      6
+     ],
+     "93": []
+    },
+    "each": "한 묶음에 0.45초마다 6번, 묶음 사이 1초"
+   },
+   "file_check": {
+    "sha256": "9892e4185a4de372a9bfde3392f94148dc47ac8e4526d8fecc3e29c0b7322a31",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.47,
+    "sample_rate": 48000
+   }
+  },
+  "V4_steps_a.wav": {
+   "item": "VL-04",
+   "seconds": 16.0,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 15.9,
+   "answer": {
+    "patch": "지속음",
+    "order_midi": [
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90
+    ],
+    "steps_over_6db": [
+     [
+      58,
+      59
+     ],
+     [
+      85,
+      86
+     ]
+    ]
+   },
+   "file_check": {
+    "sha256": "2e119b189575382fa737780756f823b8fe00675ec9d70d13d2c6dc9bee0839e3",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.4,
+    "sample_rate": 48000
+   }
+  },
+  "V5_steps_b.wav": {
+   "item": "VL-04",
+   "seconds": 10.6,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 13.3,
+   "answer": {
+    "patch": "스피카토",
+    "order_midi": [
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90
+    ],
+    "steps_over_6db": [
+     [
+      55,
+      56
+     ],
+     [
+      58,
+      59
+     ],
+     [
+      89,
+      90
+     ]
+    ]
+   },
+   "file_check": {
+    "sha256": "a8446b5efe67150dc2f3c959fd374e74f47c0eb6ebe1a25803deba947d533f3b",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.46,
+    "sample_rate": 48000
+   }
+  },
+  "V6_louder.wav": {
+   "item": "VL-05",
+   "seconds": 19.6,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 14.8,
+   "answer": {
+    "order": [
+     "트레몰로",
+     "지속음"
+    ],
+    "midi": 57,
+    "velocities": [
+     41,
+     45,
+     49,
+     53,
+     57,
+     61,
+     65,
+     69,
+     73,
+     77,
+     81,
+     85
+    ],
+    "layer_boundary": 63,
+    "tremolo_drops_db": 5.4
+   },
+   "file_check": {
+    "sha256": "405ba987dfa79ef09a7c31026facdb2c4d751ae2b0adb0e171e6476dbb8351c6",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.4,
+    "sample_rate": 48000
+   }
+  },
+  "V7_tuning.wav": {
+   "item": "VL-06",
+   "seconds": 39.2,
+   "level": "기준음과 음원의 크기를 맞춤",
+   "file_gain_db": 6.7,
+   "answer": {
+    "order_midi": [
+     59,
+     74,
+     77,
+     65,
+     62,
+     69
+    ],
+    "over_20_cents": [
+     59,
+     62,
+     65,
+     77
+    ],
+    "each_seconds": 6.4
+   },
+   "file_check": {
+    "sha256": "fe0a9211603d7bb4babb48755d94d0c41c2f3cd2a003a9e1848b971165382520",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.6,
+    "sample_rate": 48000
+   }
+  },
+  "V8_ends.wav": {
+   "item": "VL-07",
+   "seconds": 23.3,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 22.5,
+   "answer": {
+    "order_midi": [
+     69,
+     57,
+     72
+    ],
+    "sound_ends_at_s": [
+     14.8,
+     16.5,
+     14.2
+    ]
+   },
+   "file_check": {
+    "sha256": "7c00af7a20d474e72d47781f26768d1d3e331f288e547e2dbce8ec9b86f49323",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 2.05,
+    "sample_rate": 48000
+   }
+  },
+  "V9_repeat.wav": {
+   "item": "VL-08",
+   "seconds": 14.5,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 23.4,
+   "answer": {
+    "order": [
+     "지속음 250ms",
+     "스피카토 250ms",
+     "지속음 125ms",
+     "스피카토 125ms"
+    ],
+    "distinct_recordings": {
+     "지속음": 1,
+     "스피카토": 2
+    }
+   },
+   "file_check": {
+    "sha256": "2d9de0f71d8acddcfc836e4e4bedef635d4c39596c1f9078faddcbf5216340cf",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.94,
+    "sample_rate": 48000
+   }
+  },
+  "V10_double.wav": {
+   "item": "VL-09",
+   "seconds": 9.2,
+   "level": "파일마다 피크를 맞춤. 파일 안의 크기 차이는 그대로",
+   "file_gain_db": 16.6,
+   "answer": {
+    "pairs_midi": [
+     [
+      55,
+      62
+     ],
+     [
+      62,
+      69
+     ],
+     [
+      64,
+      69
+     ],
+     [
+      62,
+      71
+     ],
+     [
+      66,
+      69
+     ],
+     [
+      62,
+      69
+     ],
+     [
+      62,
+      74
+     ],
+     [
+      55,
+      62
+     ]
+    ],
+    "reason": "따로 렌더해 더한 것과 같음(PE-13)이 자연스럽게 들리는지는 모름"
+   },
+   "file_check": {
+    "sha256": "f82d74634a65c882050459c6637d86895c8ac1e67f7dfe8c7646901960f68aa9",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.15,
+    "sample_rate": 48000
+   }
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "SViolin-KS.sfz",
+ "patch_sha256": "f1132aa28f4956668f003d39f3c4f7b46e3bb367003010225a5557fc8dab91ea",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": [
+  {
+   "keyswitch": 39,
+   "key": 55,
+   "velocity": [
+    0,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 63,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 40
+  },
+  {
+   "keyswitch": 39,
+   "key": 77,
+   "velocity": [
+    0,
+    62
+   ],
+   "covered": 0.5,
+   "played_velocity": 31,
+   "times": 40,
+   "silent": 21,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": 39,
+   "key": 95,
+   "velocity": [
+    0,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 63,
+   "times": 40,
+   "silent": 24,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": 39,
+   "key": 96,
+   "velocity": [
+    0,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 63,
+   "times": 40,
+   "silent": 20,
+   "silent_on_neighbour": 14
+  }
+ ]
+}

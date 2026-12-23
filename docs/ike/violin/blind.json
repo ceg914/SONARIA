@@ -1,0 +1,1012 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "violin",
+ "profile_id": "profile.violin.modern_acoustic",
+ "date": "2026-12-23",
+ "questions_sha256": "49800a05c9328112f967125d6bea1ab2057f927852d227a25b3e308df71208f3",
+ "files": {
+  "vn_hug_index.txt": "eafcc99488c37c5efc2cd8ff52502cbacb2e420c9e243d88b9b147e483f1aeae",
+  "vn_hug_violins.txt": "7b249c424926ede9bb293781aa687d8e39f8e55ebc2af2627c58bd660574265d",
+  "vn_mymt_g7.txt": "d114f85713f8531da30c0682d8ddacadce8bbdbe6c870e708b466882429cdee8",
+  "vn_mymt_ranges.txt": "8994c79a905db8efa69f4c0f3b48a9d5f006158ab58765a25c12a0d7d5aaa015",
+  "vn_mymt_std.txt": "057327aab39cffc4b2a700182299298e01b5dec49d7447fd30fea76315c7fb99",
+  "vn_mymt_strings.txt": "0544d5887345544f787bbb05aed13ad5a4b2da9674e9d1b4f3c33766927ef379",
+  "vn_phil.txt": "ee7ace0ff89d69900dde5e4fee715780bf934abfa0bf187397326c25a8b2f127",
+  "vn_st_01a.txt": "6b161ba0589f09c3fd3610bcc796c94442bce4caed743a94c9326e9f7a8f6674",
+  "vn_st_02a.txt": "33522e81eaf467c899835d515e7e46f2072cd7e347460639888a0d558585f2ae",
+  "vn_st_02b.txt": "b5f4edf5c4c8b0c5666a4d2abf5d00f699677b3ed58c81e803a6935ce38faace",
+  "vn_st_03a.txt": "0a4641b617550e0bca380d74e49d291e8703f1f14b758b5f7bee88fa25dfdc94",
+  "vn_tor_alternative-timbres.txt": "388e0db6b9cf6e1e20e9b1365c4d64c6e19a742daa2795f05b6f69ead057a12b",
+  "vn_tor_left-hand-techniques.txt": "dfbb90a304ad697a5d6abb612120bbf92db68a1b57a87146b0103ea8a8b0955d",
+  "vn_tor_right-hand-techniques.txt": "3e014bfb8163200539cf9f60f954c81c0ac8677e61a71d3ce7ee251a39461ef8",
+  "vn_tor_string-basics.txt": "16bec7dbea381b68d8409a04d5dcdaa1f1bc0abc2c28dd550fbb743e3925d5e2",
+  "vn_tor_violin.txt": "dbb75e35a38af45d4db12c5c7394c06e7ef925b0fb9ade76ac7161e935fa7cc8",
+  "vn_unsw.txt": "44cf01fb2dc261a6b1ce35724e96dcbdf0c5f3cc3b3b3a4eb906d06269796003",
+  "vn_unsw3.txt": "624e5fa782fa7c544ff3d73d133eb97aac079b7958a949f33316c655cdbb78c4",
+  "vn_unsw_artic.txt": "6cf888abb8d99139280d4518507d3b8d22efa7578b64804d5ae6d21421926d06",
+  "vn_unsw_bows.txt": "f9373b65410388832d2035c3c4981ba8e026541f9c7c3d7daf0808d5a20b0701",
+  "vn_wiki_Bariolage.txt": "d365da1a3fa934522d3563aa64472d88b97aaee2a9e65003433af5bdde50ac87",
+  "vn_wiki_Bow__music_.txt": "18310798c695ca12c124d4a3f56d9f78f54c38db08cf1373f6ccc948a228dd46",
+  "vn_wiki_Bow_stroke.txt": "cf40cc8ee3e7d83484668d26c9ca81d6d817356e9d53d1880d7836730e14c4f1",
+  "vn_wiki_Col_legno.txt": "ee03847a5cf37bdd691f99cded82d65d0a3e07e6ea7b9e276e4c95dc19939803",
+  "vn_wiki_Double_stop.txt": "22f41228ec26676497c21df8713a9e89e1492ac58f5a1e01b3ef8eec408997f5",
+  "vn_wiki_Glissando.txt": "fae1b1ab3663220d7d412fa827fade16fc75141c9d3547fb03ead6f64e48d188",
+  "vn_wiki_Playing_the_violin.txt": "0a0abf0b40e982a1f2652987c72f0d00851bd1df8b815edcb7ae688ef431949c",
+  "vn_wiki_Spiccato.txt": "f205949e030814dfe2195257446c46224ed23c54751f86ca95d76653bbd6d1f7",
+  "vn_wiki_Vibrato.txt": "f015dda1458dab1b8233327c2a28d1548d3db6e0f01e5af99a2e32efee0eb4bb",
+  "vn_wiki_Violin.txt": "e6c2a292ef9d24633b900cad4fb62d23faeeb7ede245d16d2788abef379cbe94",
+  "vn_wiki_Violin_family.txt": "08005b1199b1d3b83c51e3cab35d7911c1656a25e65568046b69e42f5e0399bf",
+  "vn_yam_mechanism003.txt": "16591e1821c33d458d18d4233fd39f3c60c087f96db60f3aa4984a1ba4784e1f",
+  "vn_yam_mechanism004.txt": "49c936c2751da032cc1e0c4845befcc41659745ee51ce4796a03d9e966745f6a",
+  "vn_yam_play003.txt": "b277cfa9817e771f53f7df241d690031f5260d757a8b57068353e67dfef615ab"
+ },
+ "files_note": "근거로 쓴 본문의 해시. 준 자료는 source_pool.json의 61개와 발췌 묶음이다",
+ "snippets_sha256": "08c5008706cbd4658e4f161e972470b94cfc59e1794e7c6b19c502a4c97f1230",
+ "answers": [
+  {
+   "question": "V01",
+   "status": "answered",
+   "answer": "네 줄이고 G3, D4, A4, E5다(낮은 줄부터, 완전5도 간격). 번호는 높은 줄부터 I, II, III, IV로 매긴다.",
+   "evidence": [
+    {
+     "file": "vn_phil.txt",
+     "excerpt": "There are four strings, usually tuned to G3, D4, A4, E5.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "A violin is tuned in fifths, in the notes G3, D4, A4, E5.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_string-basics.txt",
+     "excerpt": "The open strings of violins, violas, and cellos are tuned a perfect fifth apart, while the strings of the double bass are tuned in perfect fourths.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "a. Violin G-D-A-E",
+     "about": "violin",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "없음. 다섯 줄 악기와 스코르다투라는 예외로 따로 언급된다.",
+   "not_directly_stated": "Stevens와 TOR의 해당 문장에는 옥타브가 적혀 있지 않다."
+  },
+  {
+   "question": "V02",
+   "status": "answered",
+   "answer": "표준 조율에서는 G3(MIDI 55), 곧 가장 낮은 개방현의 음이다. 더 낮은 음은 변칙 조율(스코르다투라)에서만 나온다.",
+   "evidence": [
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "The lowest note of a violin, tuned normally, is G3, or G below middle C (C4).",
+     "about": "violin",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "1. Clef, Range G2-E6 (c3=mid) (note adler uses c4=mid)",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "The obvious exception to this is the open IV string, the lowest tone attainable on the instrument.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_mymt_strings.txt",
+     "excerpt": "The note produced by the open string is the lowest note possible on that string, and it is the note which the string is tuned to.",
+     "about": "family",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "Stevens의 G2는 가운데 도를 C3로 적은 표기라 환산하면 G3이며 어긋나지 않는다. 백과는 드물게 최저현을 D3까지 내린다고 하지만 표준 조율이 아니다.",
+   "not_directly_stated": "MIDI 번호는 질문 규칙(C4=60)으로 환산한 값이다."
+  },
+  {
+   "question": "V03",
+   "status": "answered",
+   "answer": "정해진 최고음은 없고 연주자의 기량에 달렸다. 관현악 파트의 실용 한계는 E7이고, Stevens의 범위도 환산하면 E7까지다. 백과의 악기군 문서는 A7까지 가능하다고 하고, 바이올린 문서는 지판 끝에서 짚거나 인공 하모닉스를 쓰면 C8까지 가능하다고 한다. Stevens는 제7포지션 위를 위험하다고 경고한다.",
+   "evidence": [
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "E7, the E two octaves above the open string (which is tuned to E5) may be considered a practical limit for orchestral violin parts,[27] but it is often possible to play higher, depending on the length of the fingerboard and the skill of the violinist.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "Yet higher notes (up to C8) can be sounded by stopping the string, reaching the limit of the fingerboard, and/or by using artificial harmonics.",
+     "about": "violin",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "1. Clef, Range G2-E6 (c3=mid) (note adler uses c4=mid) 2. warning above 7th position risky",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_phil.txt",
+     "excerpt": "As with many orchestral instruments there is no definite top note – it all depends on the skill of the player.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_mymt_ranges.txt",
+     "excerpt": "Much higher notes can be obtained by virtuoso players.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "실용 상한 E7과 달리 vn_phil은 주파수 범위를 '195 Hz – 1.6 kHz'로 적는데, 1.6 kHz는 E7보다 낮다. 같은 백과 안에서도 A7과 C8로 갈린다. TOR은 하모닉스로 피아노 최고음보다 높은 음도 가능하다고 한다.",
+   "not_directly_stated": "독주자의 상한을 음 이름으로 따로 밝힌 문장은 찾지 못했다. MyMT는 제시 범위가 상급 연주자의 보통 범위라고만 하며, 음 이름은 본문에서 확인하지 못했다."
+  },
+  {
+   "question": "V04",
+   "status": "answered",
+   "answer": "적힌 음 그대로 나며 이조악기가 아니다. 높은음자리표를 쓴다.",
+   "evidence": [
+    {
+     "file": "vn_hug_index.txt",
+     "excerpt": "VIOLIN Section: Strings Transposing? No",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_string-basics.txt",
+     "excerpt": "The only transposing instrument in the bowed string family is the double bass, which sounds one octave lower than notated.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_mymt_std.txt",
+     "excerpt": "The following instruments use the treble clef: Flute, oboe, clarinet Violin Trumpet, French horn",
+     "about": "violin",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "없음. 스코르다투라에서는 소리가 아니라 짚는 자리대로 적는다(TOR).",
+   "not_directly_stated": "'적힌 대로 소리 난다'는 긍정문은 없고, 이조하지 않는다는 표시에서 읽은 것이다."
+  },
+  {
+   "question": "V05",
+   "status": "answered",
+   "answer": "두 음은 이웃한 두 줄에서 함께 낼 수 있다. 세 음은 강한 셈여림과 충분한 활 압력이 있으면 잠깐 동시에 낼 수 있지만 보통은 펼친다. 네 음을 정확히 동시에 내는 것은 '불가능' 또는 '거의 불가능'하다고 하며, 활을 나누어 긋는다.",
+   "evidence": [
+    {
+     "file": "vn_mymt_g7.txt",
+     "excerpt": "When the player sounds two notes simultaneously, he/she draws the bow across two strings at the same time.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "For all the pitches to sound at the same time, the less common method, the dynamic must be forte or higher, and the pitches can only be held for no more than approximately a half a second.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "The bow will not naturally strike three strings at once, but if there is sufficient bow speed and pressure when the violinist \"breaks\" (sounds) a three note chord, the bow hair can be bent temporarily onto three strings, allowing each to sound simultaneously.",
+     "about": "violin",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_wiki_Double_stop.txt",
+     "excerpt": "Playing four notes at once is almost impossible.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "note how it is impossible to play all 4 notes exactly at the same time. The player must break the bow across the strings",
+     "about": "family",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "TOR은 'two, three, or even four notes at the same time'이 가능하고 네 음 화음은 바이올린과 비올라에서만 된다고 한다. Stevens는 네 음 동시 발음을 불가능하다고 하고 백과는 거의 불가능하다고 한다.",
+   "not_directly_stated": "TOR의 '모두 동시에' 조건이 세 음과 네 음에 똑같이 적용되는지는 나누어 밝히지 않는다."
+  },
+  {
+   "question": "V06",
+   "status": "answered",
+   "answer": "두 음은 서로 이웃한 줄에 하나씩 놓고 같은 포지션에서 잡혀야 한다. 개방현이 끼면 쉽고 거의 모든 음정이 가능하다. Stevens는 3도, 6도, 옥타브를 되는 음정으로 든다. 짚은 완전5도는 한 손가락으로 두 줄을 막아야 해서 음정 맞추기가 가장 어렵다. 유니즌은 대체로 한 줄이 개방현일 때만 실용적이다. 한 포지션에서 자연스러운 최대 음정은 옥타브이고, 10도 이상은 손을 늘리는 고급 기법이다. 세 줄 이상에 완전5도를 쌓는 것은 할 수 없다고 한다.",
+   "evidence": [
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "If one of the pitches is an open string, almost any interval between the two notes is possible, provided that the non-open string pitch is available on an adjacent string.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "The most difficult double stop to play in tune on violin, viola, and cello is the perfect fifth, since it requires both pitches to be stopped with the same finger",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "Stacked perfect fifths are not feasible, since it requires a single finger to stop more than two strings.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "1. any single note on a string different from and adjacent to open string 2. All 3rds, 6ths, octaves",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "the widest interval that can be double-stopped naturally in one position is an octave (with the index finger on the lower string and the pinky finger on the higher string)",
+     "about": "violin",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "직접 충돌은 없다. 다만 Stevens는 개방현과 관련해 'non playable stops'를 경고한다. 개방현이 쉽다는 TOR의 말도 다른 음을 이웃 줄에서 잡을 수 있을 때로 한정된다.",
+   "not_directly_stated": "TOR의 최소·최대 음정표는 그림이라 값을 확인할 수 없다. 2도, 4도, 7도의 난이도도 확인하지 못했다. 같은 줄의 두 음이 불가능하다는 점은 이웃 줄 규칙에서 따라 나올 뿐 따로 적힌 문장은 찾지 못했다."
+  },
+  {
+   "question": "V07",
+   "status": "answered",
+   "answer": "제1포지션에서 1번부터 4번 손가락까지 한 줄에서 약 4도를 덮고, 네 줄을 합치면 두 옥타브가 넘는다. 위로 갈수록 음 간격이 좁아져 더 넓은 음정이 닿는다. 포지션 이동 없이 보통 범위 밖의 음을 잡는 것이 익스텐션이며, 한두 음만 벗어날 때 흔히 쓴다.",
+   "evidence": [
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "On violin, in first position (the lowest position), a span of about a fourth is possible from first to fourth finger.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "Pitches get closer together as the hand moves higher on the fingerboard, so even larger intervals may be reached.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "A note played outside of the normal compass of a position, without any shift, is referred to as an extension.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "Extensions are commonly used where one or two notes are slightly out of an otherwise solid position, and give the benefit of being less intrusive than a shift or string crossing.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_yam_play003.txt",
+     "excerpt": "The index finger is 1, the middle finger is 2, the ring finger 3, and the little finger 4.",
+     "about": "violin",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "백과의 제3포지션 예(D부터 G 또는 G♯)는 4도 또는 증4도여서 TOR의 '약 4도'와 대체로 맞는다.",
+   "not_directly_stated": "손가락 간격의 물리적 길이나 익스텐션의 최대 음정은 찾지 못했다."
+  },
+  {
+   "question": "V08",
+   "status": "partial",
+   "answer": "포지션은 손을 옮기지 않고 닿는 음들의 자리다. 총수를 못 박은 자료는 없다. Stevens는 다섯을 적고, 백과는 하프 포지션부터 이름을 붙이되 제7포지션보다 높은 이름은 드물게 듣는다고 하면서 다른 문서에서는 제13포지션까지 언급한다. 이동에서는 정확한 음정과 매끄러운 연결이 관건이다. 높은 포지션은 음정 맞추기가 더 어렵고 유연성이 떨어져 빠른 악구가 어려워진다.",
+   "evidence": [
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "The notes that can be reached without moving the location of the hand on the fingerboard constitute a position.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "Position names are mostly used for the lower positions and in method books and etudes; for this reason, it is uncommon to hear references to anything higher than seventh position.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "Fingering 1. 5 positions Finger positions on the Violin",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "A change of positions, with its associated movement of the hand, is referred to as a shift, and effective shifting maintaining accurate intonation and a smooth legato (connected) sound is a key element of technique at all levels.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "Pitches in higher positions are generally more difficult to play in tune than those in lower positions, and higher positions have less flexibility, making rapid passages more difficult.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "포지션 수가 자료마다 다르다(Stevens 5, 백과 제7까지가 흔한 이름이고 제13도 언급). 어느 것도 물리적 한계라고 하지 않는다.",
+   "not_directly_stated": "이동에 걸리는 시간이나 안전한 도약 폭은 찾지 못했다."
+  },
+  {
+   "question": "V09",
+   "status": "answered",
+   "answer": "E현은 화려하고 강렬하며 여리게는 신비롭다. A현은 더 부드럽고 서정적이며, D현도 부드럽고 서정적이나 강하지 않다. G현은 두텁고 울림이 풍부하다. 같은 음도 낮은 줄의 높은 포지션에서 더 어둡고 강렬하다. 줄 지정은 'sul G' 또는 로마 숫자 'IV'로 적고, 낮은 두 줄에 가장 흔하다. 지시가 없으면 연주자가 고른다.",
+   "evidence": [
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "I. E String = Brilliant, Intense at FF, Luminous, mysterious at PP",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "IV G String = Bottom Thick Earthy, Resonant",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "For instance, the G string is often regarded as having a very full, sonorous sound which is particularly appropriate to late Romantic music.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "To indicate that music should be played on a particular string, write the Roman numeral (ex. IV), or the word sul, followed by the string name (ex. sul G).",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_mymt_g7.txt",
+     "excerpt": "For example, “sul G” means “use the G string”.",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "없음. vn_phil도 G현 높은 자리의 소리가 A현 낮은 자리보다 어둡고 두텁다고 한다.",
+   "not_directly_stated": "D현과 A현의 성격을 줄별로 적은 것은 확인한 범위에서 Stevens뿐이다."
+  },
+  {
+   "question": "V10",
+   "status": "partial",
+   "answer": "이웃한 줄을 오가는 이동은 흔한 기법이며, 개방현과 빠르게 번갈아 긋는 바리올라주가 대표적이다. 이웃하지 않은 줄의 두 음은 이음줄로 잇지 말라고 한다. 활을 들거나 멈춰야 하기 때문이다. 줄을 바꾸면 음색도 달라져 연주자가 이동을 피하기도 한다.",
+   "evidence": [
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "In this case, the bow will need to be lifted or stopped to move to the other string.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_wiki_Playing_the_violin.txt",
+     "excerpt": "This string crossing is often rapid and is best executed with a sinuous movement of the bow arm.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Playing_the_violin.txt",
+     "excerpt": "For this reason, violinists often avoid playing a single note on the E-string within a phrase of notes on the A-string, as one E-string note would stand out with a different timbre.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Bariolage.txt",
+     "excerpt": "Bariolage is a musical technique used with bowed string instruments that involves rapidly playing alternated notes on adjacent strings, one of which is generally left open",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "없음",
+   "not_directly_stated": "줄 이동의 빠르기 한계나 떨어진 줄로 건너뛰는 데 걸리는 시간은 찾지 못했다."
+  },
+  {
+   "question": "V11",
+   "status": "answered",
+   "answer": "개방현은 더 자유롭게 진동해 짚은 음과 음색이 다르고 더 두드러진다. 관현악 연주자는 드러나는 선율에서 피하는 편이고 아래 줄에서 같은 음을 짚는다. 최저음 G, 겹음, 드론·바리올라주 같은 효과나 작곡가의 지시가 있을 때는 쓰며 '0'으로 표시한다. 개방현 자체에는 비브라토를 걸 수 없고, 이웃 줄의 한 옥타브 위 음을 짚고 흔들어 부분적인 효과만 낼 수 있다.",
+   "evidence": [
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "Because their timbre is substantially different, and vibrato cannot be applied to these notes, they tend to stick out in melodic passages.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "This gives a different sound from a stopped string, since the string vibrates more freely at the nut than under a finger.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "Further, it is impossible to use vibrato fully on an open string (though a partial effect can be achieved by stopping a note an octave up on an adjacent string and vibrating that, which introduces an element of vibrato into the overtones).",
+     "about": "violin",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_unsw.txt",
+     "excerpt": "On the open string, it will have no vibrato.",
+     "about": "violin",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "TOR은 비브라토를 걸 수 없다고 하고, 백과는 '완전히는' 불가능하지만 부분 효과는 가능하다고 한다.",
+   "not_directly_stated": "음량 차이를 수치로 적은 자료는 찾지 못했다."
+  },
+  {
+   "question": "V12",
+   "status": "answered",
+   "answer": "짚은 손가락을 앞뒤로 흔들어 진동하는 줄 길이를 바꾼다. 손가락, 손목, 팔을 쓰는 방식이 있다. UNSW는 초당 약 6회를 전형적인 빠르기로 든다. 폭은 관악기와 활현악기에서 보통 위아래 각각 반음의 절반 미만이다. 'non-vib.' 지시나 여린 특수 음색, 개방현에서는 쓰지 않으며, 얼마나 계속 쓸지는 시대와 양식에 따라 논란이 있다.",
+   "evidence": [
+    {
+     "file": "vn_unsw_artic.txt",
+     "excerpt": "Note the regular changes in the envelope, which varies about six times per second - a typical rate for vibrato and a comfortable rate to rock one's finger.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Vibrato.txt",
+     "excerpt": "Wind and bowed instruments generally use vibratos with an extent of less than half a semitone either side.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Playing_the_violin.txt",
+     "excerpt": "There are several different styles of vibrato ranging from the use of just the fingers to the use of the wrist or even the whole forearm.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "At times, it is effective to ask for a passage to be played straight tone, without any vibrato.",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "TOR은 모든 지속음에 자연스럽게 넣는다고 하고 백과는 표시가 없으면 넣는 것으로 가르친다고 한다. 반면 백과의 비브라토 문서는 고전음악에서의 사용이 논란거리라고 한다.",
+   "not_directly_stated": "바이올린만의 폭을 센트로 잰 값과 빠르기의 상·하한은 찾지 못했다."
+  },
+  {
+   "question": "V13",
+   "status": "answered",
+   "answer": "활 속도를 높이거나, 활에 무게를 더 싣거나, 브리지 가까이 그으면 커진다. 속도와 압력은 음색을 다르게 바꾼다. 활의 부분도 영향을 주어 활끝은 가볍고 섬세한 악구, 프로그는 무겁고 단호한 음형에 맞는다. 현대 활은 옛 활보다 음량 범위가 넓다.",
+   "evidence": [
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "The violin produces louder notes with greater bow speed or more weight on the string.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_unsw_bows.txt",
+     "excerpt": "So, if you bow with greater speed, the stick point will travel further and the amplitude will be greater.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "One can also achieve a louder sound by placing the bow closer to the bridge.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Lighter, more delicate passages are often performed ‘at the tip,’ while heavy, deliberate figures are more effective ‘at the frog.’",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "백과의 연주법 문서는 압력을 주된 방법으로 꼽고, UNSW는 활 속도를 음량의 원인으로 설명한다. UNSW는 힘을 늘리면 고배음이 늘어 음색이 밝아진다고 한다.",
+   "not_directly_stated": "바이올린 음량의 데시벨 범위는 확인하지 못했다."
+  },
+  {
+   "question": "V14",
+   "status": "answered",
+   "answer": "이음줄 안의 음들을 활 방향을 바꾸지 않고 한 활에 끊김 없이 잇는다. 한 활에 담을 양은 빠르기와 셈여림에 달려 있다. TOR은 한 줄에서 피아니시모라면 ♩=60으로 15박 이상도 가능하다고 한다. 한 활로 할 수 없는 긴 이음줄은 적지 말라고 한다.",
+   "evidence": [
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "In a single bow, without breaks... successive notes in performance, connected without any intervening silence of articulation.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "b. Limit to how many notes can be slurred (tempi, dynamic)",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Regardless of how many pitches are played, a passage on one string at q=60 could feasibly last 15 or more beats played under one bow with a pianissimo dynamic.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_wiki_Bow_stroke.txt",
+     "excerpt": "Multiple notes in one bow stroke are indicated by the use of slurs.",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "없음",
+   "not_directly_stated": "강한 셈여림에서 한 활이 버티는 시간은 이번에 확인한 문장에 없다. 음 개수의 고정 상한도 찾지 못했다."
+  },
+  {
+   "question": "V15",
+   "status": "answered",
+   "answer": "데타셰: 음마다 활을 바꾸며 보통 활의 중간이나 윗부분을 쓴다. 모든 셈여림에서 가능하고 대략 ♩=160의 16분음표까지다. 마르텔레: 활을 줄에서 떼지 않고 갑자기 당겨 강한 악센트를 낸 뒤 멈춘다. 백과는 활의 어느 부분에서나 가능하다고 한다. 스타카토: 대체로 줄 위에서 음을 짧게 끊고 뒤를 침묵으로 둔다. 스피카토: 활을 튀겨 줄에서 떨어지게 한다. 균형점(프로그에서 약 1/3)에서는 느리고 중간 위로 가면 빨라진다. 아주 느린 템포에서는 효과가 없고 ♩=120의 16분음표보다 빠르면 까다로워 소티예로 대신한다.",
+   "evidence": [
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Ordinarily, détaché is played with the middle or upper portion of the bow.",
+     "about": "family",
+     "nature": "convention",
+     "quote_check": "본문에 그대로 없음"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "The bow is never lifted from the string.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "Martelé can be played in any part of the bow.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "Staccato notes are sounded in a detached and distinctly separate manner, with silence making up the latter part of the time allocated to each note.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Spiccato.txt",
+     "excerpt": "At the balance point – about a third from the frog – the spiccato will be slow, while above the middle of the bow the speed will increase.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "소티예에서 TOR은 활털이 줄에 남고 활대만 튄다고 하지만, 백과는 활이 줄에서 아주 조금 튀어 오른다고 한다. saltando의 뜻도 다르다. Stevens는 자발적 스피카토, TOR은 한 내림활의 2~8음, 백과는 소티예의 이탈리아어 이름으로 쓴다. 마르텔레의 세기도 '강한 악센트'(TOR)와 'lightly hammered attack'(백과)으로 갈린다.",
+   "not_directly_stated": "마르텔레와 줄 위 스타카토의 빠르기 상한은 확인하지 못했다."
+  },
+  {
+   "question": "V16",
+   "status": "answered",
+   "answer": "내림활은 프로그에서 활끝으로, 올림활은 활끝에서 프로그로 간다. 내림활은 더 무거워 강박, 악센트, 디미누엔도, 화음에 쓰고, 올림활은 여린박과 크레셴도에 쓴다. 숙련자는 둘을 거의 구별되지 않게 켤 수 있어 관례이지 한계는 아니다. 활 길이의 제약으로 한 활에 담을 음과 시간이 제한된다.",
+   "evidence": [
+    {
+     "file": "vn_phil.txt",
+     "excerpt": "The up bow (traveling from point to frog) has a weaker sound than the down bow, and therefore is often used on upbeats.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_phil.txt",
+     "excerpt": "However, when a particularly heavy attack is required there is no substitute for a strong downbow.",
+     "about": "violin",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Down-bows move from a heavier portion of the bow to a lighter part, making them the natural choice for diminuendos and accents.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Bow__music_.txt",
+     "excerpt": "Generally, the player uses down-bow for strong musical beats and up-bow for weak beats.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Long slurs that cannot be played in one bow direction, at a given dynamic and tempo, should not be notated with a slur.",
+     "about": "family",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "vn_phil은 두 방향을 고르게 켤 수 있다고 하면서도 특히 무거운 어택은 내림활을 대신할 것이 없다고 한다.",
+   "not_directly_stated": "활 길이와 가능한 시간을 직접 수식이나 표로 이은 자료는 찾지 못했다."
+  },
+  {
+   "question": "V17",
+   "status": "answered",
+   "answer": "보통 오른손 손가락 살로 줄을 뜯는다. TOR은 ♩=84의 16분음표보다 빠르게 쓰지 말라고 권하고, 활과 바꿀 때 적어도 1초의 쉼을 두라고 한다. 왼손 피치카토는 '+'로 적고 주로 개방현에서 하며, 오른손으로 활을 긋는 동안에도 할 수 있다. 바르톡(스냅) 피치카토는 줄을 당겼다 놓아 지판에 부딪히게 한다. 바이올린의 뜯은 음은 큰 현악기보다 빨리 사라진다.",
+   "evidence": [
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "While some players can play pizzicato faster and more consistently than others, as a rule of thumb, don’t write pizzicato sixteenth notes faster than q=84.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Before making this switch, try to leave at least a second of rest.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "a. most successful on open string while RH is bowing",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Playing_the_violin.txt",
+     "excerpt": "requires the player to pull the string away from the fingerboard so that when it is released it rebounds with force onto the fingerboard, yielding a sharp, percussive snapping sound",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_unsw_artic.txt",
+     "excerpt": "Pizzicato means plucked with the finger. The fleshy ball of the finger is used, rather than the nail.",
+     "about": "violin",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "전환 시간에 대해 TOR은 1초 이상을 권하지만 Stevens는 'Not as much time needed as you might think to set up'이라고 한다. 백과는 활을 쥔 채 검지로 뜯으면 빠르게 오갈 수 있다고 한다.",
+   "not_directly_stated": "빠르기 권고는 관례이며 물리적 상한으로 적힌 값은 찾지 못했다."
+  },
+  {
+   "question": "V18",
+   "status": "answered",
+   "answer": "활 트레몰로는 한 음을 활을 짧고 아주 빠르게 오가며 되풀이하고 보통 활끝에서 한다. 손가락 트레몰로는 트릴보다 넓은 두 음을 빠르게 번갈아 내며 한 줄에서 이음줄로 켤 때 효과적이다. 잰 트레몰로는 박을 정확히 나눈 반복의 줄임표기이고, 물결(undulating) 트레몰로는 두 줄을 빠르게 오간다.",
+   "evidence": [
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Bowed tremolos are usually played at the tip.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "a. Fingered tremolo resembles a trill, but with a larger interval between the fingers.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "However in an undulating tremolo, the player creates the undulation by crossing or playing two different strings very rapidly.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_mymt_g7.txt",
+     "excerpt": "Tremolando (or tremolo, or trem.) is a shimmering effect created by quickly alternating between up and down bows.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "Tremolo is the very rapid repetition (typically of a single note, but occasionally of multiple notes), usually played at the tip of the bow.",
+     "about": "violin",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "물결 트레몰로의 뜻이 다르다. Stevens는 두 줄을 오가는 것으로, 백과는 활 압력을 번갈아 주고 빼는 옛 기법으로 설명한다. 활 위치도 활끝(TOR·백과 바이올린)과 활의 위쪽 절반(백과 연주법)으로 조금 다르다.",
+   "not_directly_stated": "손가락 트레몰로의 최대 음정은 TOR의 그림에만 있어 확인할 수 없다."
+  },
+  {
+   "question": "V19",
+   "status": "answered",
+   "answer": "자연 하모닉스는 개방현의 마디를 가볍게 건드려 낸다. 줄의 1/2은 한 옥타브 위, 1/3은 옥타브+완전5도, 1/4은 두 옥타브, 1/5은 두 옥타브+장3도가 난다. 인공 하모닉스는 한 음을 짚고 그 위를 건드린다. 완전4도 위는 두 옥타브, 완전5도 위는 옥타브+5도, 장3도 위는 두 옥타브+장3도가 난다. 4도가 가장 쉽고 흔하다. 5도는 많은 연주자에게 벌림이 부담스럽고, 3도는 드물고 위험하며 덜 또렷하다. 빠르게 바뀌는 긴 악구, 다른 음정의 인공 하모닉스를 섞는 것, 큰 포지션 이동은 피하라고 한다.",
+   "evidence": [
+    {
+     "file": "vn_unsw3.txt",
+     "excerpt": "This position is one quarter of the way along the string, so it produces the fourth harmonic of the stopped note.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "2nd 1/2 way 8va 3rd 1/3 way 8va + p5 4th 1/4 way 15ma 5th 1/5 way 15ma + M3",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Playing_the_violin.txt",
+     "excerpt": "The sounding pitch of the major third harmonic is two octaves and a major third above the lower note, and in the case of the fifth, it is an octave and a fifth above the lower note.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "Note: Touch 5ths are possible with professional violinists but risky with amateurs. Touch 3rds are rare and risky and not as clear sounding.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Extended passages of rapidly changing harmonics are difficult to execute, and should be avoided.",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "표기법에서 MyMT와 백과는 작은 원을 하모닉스 표시로 들고, Stevens는 인공 하모닉스에는 작은 'o'를 쓰지 말라고 한다. 소리의 관계는 서로 맞는다.",
+   "not_directly_stated": "바이올린에서 절대로 불가능하다고 한 인공 하모닉스는 찾지 못했다. touch-5가 불가능하다는 말은 첼로에 관한 것이다. TOR의 바이올린 하모닉스 표는 그림이라 확인할 수 없다. Stevens의 상한은 최고현 위 완전5도를 짚는 정도다."
+  },
+  {
+   "question": "V20",
+   "status": "answered",
+   "answer": "글리산도는 손가락을 줄 위에서 미끄러뜨리는 것이고, 포르타멘토는 음을 잇는 표현으로서 더 여리고 짧으며 덜 두드러진 미끄러짐이다. 한 줄에서는 매끄럽지만 여러 줄에 걸치면 끊긴다. 12도 상행도 가능할 수 있으나 끝소리가 조인다. 보통 한 활에 이음줄로 켠다. 손가락을 하나씩 옮기는 반음계식 글리산도는 하행이 더 쉽고, 여럿이 하면 흐려진다. Stevens는 개방현이 낀 글리산도를 주의하라고 한다.",
+   "evidence": [
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "Portamento.mov = connectedness of pitches minimal slide.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Sliding into a pitch for expressive purposes, is similar to a glissando, though the slide is softer, less emphasized, and rhythmically shorter.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Though glissing up a 12th may be possible, such actions move into very high positions, ending on a pinched and strangled sound.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "c. Warning of gliss over open string",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_wiki_Glissando.txt",
+     "excerpt": "In some contexts, it is equivalent to portamento, which is a continuous, seamless glide between notes.",
+     "about": "other",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "TOR과 Stevens는 둘을 구별하지만 백과는 맥락에 따라 같은 뜻으로 쓴다고 한다.",
+   "not_directly_stated": "개방현 글리산도가 왜 문제인지는 Stevens가 설명하지 않는다."
+  },
+  {
+   "question": "V21",
+   "status": "answered",
+   "answer": "보통 아래 음부터 펼친다. 아래 한두 음을 먼저 짧게 울리고 활은 위 음으로 옮겨 가며, 울림이 남아 함께 들리는 듯한 효과를 낸다. 모두 동시에 내는 방식은 덜 흔하고 포르테 이상에서 약 0.5초까지만 가능하다고 한다. 활은 보통 내림활이다. 합주에서는 divisi로 나누기도 한다.",
+   "evidence": [
+    {
+     "file": "vn_wiki_Double_stop.txt",
+     "excerpt": "The normal way of playing three or four note chords is to sound the lower notes briefly and allow them to ring while the bow plays the upper notes (a broken chord).",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Chords are usually played down-bow, since they are rolled from the bottom to the top string.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "For all the pitches to sound at the same time, the less common method, the dynamic must be forte or higher, and the pitches can only be held for no more than approximately a half a second.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_mymt_g7.txt",
+     "excerpt": "A triple-stop chord is normally played in an arpeggiated manner, starting at the lowest note.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_string-basics.txt",
+     "excerpt": "If string multiple stops should not be divided, write non div",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "네 음의 동시 발음은 V05와 같이 갈린다. 역사주의 연주(주로 바로크)에서는 나눈 화음과 세 음 동시 화음을 모두 맞지 않는다고 보고 펼치기도 한다는데, 현대 표준 관행과는 구별된다.",
+   "not_directly_stated": "펼치는 데 걸리는 시간은 찾지 못했다."
+  },
+  {
+   "question": "V22",
+   "status": "answered",
+   "answer": "현악기군에서 가장 민첩하다고 여러 자료가 말한다. 빠른 도약, 음계, 아르페지오, 트릴과 서정적 선율이 모두 가능하다고 한다. 표현력은 활 속도와 비브라토의 미세한 변화, 지속되는 소리에서 나온다고 설명한다. 개방현이 낀 겹음은 쉽다. 높은 포지션의 음정과 빠른 악구, 짚은 완전5도, 긴 하모닉스 악구, 빠르고 긴 피치카토는 어렵다.",
+   "evidence": [
+    {
+     "file": "vn_hug_violins.txt",
+     "excerpt": "The violin is the highest pitched and most agile member of the string family.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "3. Most agile. Virtually anything possible.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_violin.txt",
+     "excerpt": "able to perform rapid leaps, scales, arpeggios, trills, tremolos, glissandos, and all the techniques discussed in this chapter.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_string-basics.txt",
+     "excerpt": "Nuances in bow speed and vibrato allow for great variety of intensity and expression.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "Double stops that include one or two open strings are easy to play.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "Stevens는 'Virtually anything possible'이라면서 바로 앞에서 제7포지션 위는 위험하다고 한다. vn_phil은 현대 전문 관현악단에서는 모두가 비르투오소라 '전통적으로 더 민첩한' 바이올린에 덜 의존해도 된다고 한다.",
+   "not_directly_stated": "민첩하다는 말은 평가이며, 견줄 측정값은 찾지 못했다."
+  },
+  {
+   "question": "V23",
+   "status": "answered",
+   "answer": "대체로 현악의 소프라노 역할을 맡고 제1과 제2로 나뉜다. 제1은 흔히 선율과 더 높은 자리를, 제2는 화성, 반주나 한 옥타브 아래 선율을 맡는다. 큰 편성은 흔히 제1 16명, 제2 14명이며 둘씩 한 보면대에 앉는다. divisi는 파트를 반으로 나누어 위아래 음을 맡기고, 셋이면 'div. a3', 해제는 'unis.'다. 합주는 많은 사람이 함께 내는 떠 있는 듯한 울림이 특징이다. 스코르다투라와 손가락 글리산도는 독주에서 더 알맞다고 한다.",
+   "evidence": [
+    {
+     "file": "vn_phil.txt",
+     "excerpt": "Numbers vary, but usually there are sixteen Firsts and fourteen Seconds, seated two to a ‘desk’.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "In contrast, second violins play harmony, accompaniment patterns or the melody an octave lower than the first violins.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_violin.txt",
+     "excerpt": "The violin generally takes the soprano role of the strings, though it is possible to score violin below viola, or even upper register cello.",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_st_01a.txt",
+     "excerpt": "Thus if an orchestra has 16 1st Violins it will likely have 14 2nd violins, 12 Violas, 10 Celli, and 8 Basses",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Performed by sections, this technique becomes blurred, canceling out the effect.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "인원은 Philharmonia와 Stevens가 16·14, TOR은 예로 12·10을 든다. 모두 달라질 수 있는 수다. 백과는 선율을 흔히 제1에 준다고 하지만, vn_phil은 20세기 초부터 작곡가들이 관현악의 각 부를 동등하게 다룬다고 한다.",
+   "not_directly_stated": "독주와 합주를 정면으로 견준 문장은 적고, 기법별 언급에서 모은 것이다. Stevens는 술 타스토와 술 폰티첼로에서 독주와 합주의 차이에 주의하라고만 한다."
+  },
+  {
+   "question": "V24",
+   "status": "answered",
+   "answer": "스크롤, 줄감개집, 줄감개, 너트, 목, 지판, 줄, f홀, 브리지, 줄걸이틀, 앞판으로 이루어지고, 안에 사운드포스트와 베이스바가 있다. 앞판은 가문비나무, 뒤판은 흔히 단풍나무, 목·브리지·옆판은 단풍나무, 너트는 흔히 흑단이다. 활은 나무 막대에 말총을 맨 것으로 약 75 cm, 60 g이다. 송진을 바른 활털이 붙었다 미끄러지기를 되풀이해 줄을 떨게 하고, 그 진동이 브리지를 거쳐 앞판과 뒤판으로 전해져 공기로 나간다.",
+   "evidence": [
+    {
+     "file": "vn_wiki_Violin_family.txt",
+     "excerpt": "The top of the instrument, crafted from spruce, is thinner at the edges than the center.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "A typical violin bow may be 75 cm (30 in) overall, and weigh about 60 g (2.1 oz).",
+     "about": "violin",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_yam_mechanism003.txt",
+     "excerpt": "A single violin bow will use between 160 and 180 individual hairs.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_yam_mechanism004.txt",
+     "excerpt": "Vibrations from the strings are transmitted to the top plate and bottom plate through the bridge, and this reverberates within the hollow body, producing the rich, brilliant tone characteristic of the violin.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_unsw_bows.txt",
+     "excerpt": "The action of the bow which drives the strings is a regular cycle of stick-slip-stick-slip.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "없음. UNSW는 활털에 합성 대용품도 쓴다고 덧붙인다.",
+   "not_directly_stated": "활의 길이는 백과에서만 확인했다. 실제로 그을 수 있는 활털의 길이는 찾지 못했다. 재료 문장은 바이올린족 전체에 관한 것이다."
+  },
+  {
+   "question": "V25",
+   "status": "answered",
+   "answer": "술 폰티첼로: 브리지 가까이 그어 고배음이 강조된 유리 같고 으스스한 소리를 낸다. 빠른 음형, 트릴, 트레몰로에 효과적이다. 술 타스토: 지판 위를 그어 고배음이 약한 부드럽고 플루트 같은 소리를 낸다. 콜 레뇨: 활대로 치거나(battuto) 긋는다(tratto). 치는 쪽이 더 흔하고, 긋는 쪽은 여린 소리만 난다. 약음기: 브리지에 달아 소리를 부드럽게 하며, 다는 데 4초, 떼는 데 2초 이상 두라고 한다. 원래대로는 'ord.'나 'normale', 약음기는 'senza sord.'로 적는다.",
+   "evidence": [
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "By bowing near the bridge, an eerie, scratchy, glassy tone emerges.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_wiki_Violin.txt",
+     "excerpt": "playing with the bow over the end of the fingerboard (sul tasto) makes for a delicate, ethereal sound, emphasizing the fundamental frequency.",
+     "about": "violin",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "HOWEVER: Sul Ponticello is played close to the bridge but not literally on it.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Col_legno.txt",
+     "excerpt": "Battuto involves striking the wood of the bow onto the strings, creating a percussive effect.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "leave at least four seconds of silence to enable a player to attach the mute, and two seconds to remove the mute",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "약음기 시간은 TOR이 종류에 따라 다르되 4초와 2초를 권하고, Stevens는 미끄럼식이 가장 흔하며 빨리 달고 뗀다고 한다. TOR은 활대로 치는 항목의 지시어도 'col legno tratto'로 적었는데, Stevens와 백과는 치는 쪽을 battuto라 하므로 TOR의 오기로 보인다.",
+   "not_directly_stated": "약음기가 줄이는 음량의 측정값은 찾지 못했다."
+  }
+ ],
+ "extra_searches": [
+  "음역·제7포지션·제시 범위",
+  "유니즌·완전5도 쌓기·높은 포지션",
+  "martelé·spiccato·ricochet·saltando·sautillé",
+  "자연/인공 하모닉스·touch-5",
+  "트레몰로 음정·글리산도·약음기·col legno",
+  "피치카토 빠르기",
+  "비브라토 폭(semitone, cents)",
+  "활 속도·브리지 근처·최대 진폭",
+  "활털·송진·재료·활 길이",
+  "제1·제2 바이올린·인원·desk",
+  "sul G·G string",
+  "한 활의 음 수·tempo·q="
+ ],
+ "wanted": [
+  "TOR의 겹음 최소·최대 음정표, 손가락 트레몰로 음정표, 바이올린 하모닉스 표(그림): 본문에는 값이 없어 V06, V18, V19의 수치를 확인할 수 없다",
+  "MyMusicTheory의 음역 악보 그림: 상급 연주자의 보통 최고음을 확인하려고",
+  "독주자와 관현악 단원의 음역을 음 이름으로 나누어 적은 관현악법 자료: V03의 독주자 범위가 비어 있다",
+  "바이올린 셈여림의 데시벨 측정과 셈여림별 한 활의 지속 시간 자료: V13과 V14를 수치로 답하려고",
+  "줄 이동과 포지션 이동의 빠르기·소요 시간을 잰 연구: V08과 V10의 제약이 말로만 되어 있다"
+ ],
+ "independence": {
+  "level": "full",
+  "checked_by": "본 조사 세션",
+  "how": "저장소와 웹을 볼 수 없는 별도 폴더에서 읽기 도구(Read, Grep, Glob)만 주었다. 발췌는 조사 전에 커밋한 낱말로 도구가 뽑았다. 본 세션은 이 답을 커밋할 때까지 본문을 읽지 않았다",
+  "tool_calls": 28,
+  "outside_folder_hits": 0,
+  "limits": "같은 모델이다. 자료와 낱말은 본 세션이 골랐다",
+  "session_output_sha256": "0adca711044210a66b08bbe43700a285c0e6008ba99c3951898679d26b4fbe6b",
+  "usage": {
+   "label": "바이올린 블라인드",
+   "started": "2026-12-23T22:32:50.328Z",
+   "seconds": 178,
+   "tool_uses": 28,
+   "permission_denials": [],
+   "responses": 5,
+   "start_context": 5028,
+   "last_context": 151389,
+   "new_tokens": 154773,
+   "output_tokens": 25738,
+   "cache_read": 351432
+  }
+ }
+}
