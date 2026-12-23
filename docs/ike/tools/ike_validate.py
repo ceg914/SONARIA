@@ -91,6 +91,18 @@ def leaf_floats(o):
         yield round(o, 3)
 
 
+def ms_as_seconds(o, ms=False):
+    """이름에 ms가 든 칸의 숫자를 초로 바꾼 값. 측정은 밀리초로 남기고 문장은 초로 쓰는 일이 많다."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from ms_as_seconds(v, ms or "ms" in str(k).split("_"))
+    elif isinstance(o, list):
+        for v in o:
+            yield from ms_as_seconds(v, ms)
+    elif ms and isinstance(o, float):
+        yield o / 1000
+
+
 def measured_mismatch(c, m) -> list[str]:
     """측정 주장이 측정 파일과 다른 점(X08). 비교할 줄 모르는 필드는 그렇다고 말한다."""
     bad, name, v = [], c["profile_field"].split(".", 1)[-1], c["approved_value"]
@@ -130,6 +142,10 @@ def measured_mismatch(c, m) -> list[str]:
         elif name == "sample_map":
             want("녹음한 음", val.get("sample_roots"), sorted({r for a in arts for r in a["sample_roots"]}))
             want("최대 이동 폭", val.get("max_shift_semitones"), max(a["max_shift_semitones"] for a in arts))
+        elif name == "techniques_named":
+            found = sorted(k for k, x in named.items() if x)
+            want("이름이 있는 연주법", val.get("techniques_named"), found)
+            want_cap(("present", "partial") if found else ("absent", "unknown"), "PF-08")
         elif name in named or name == "sustain_velocity":
             if name in named:
                 want_cap(("present", "partial") if named[name] else ("absent", "unknown"), "PF-08")
@@ -177,7 +193,7 @@ def measured_mismatch(c, m) -> list[str]:
         bad.append(f"측정 파일에 없는 숫자 {lost[:5]}")
     # 문장과 설명글 속의 소수. 값이 많은 per_key까지 뒤지면 우연히 맞으므로 그 시험의 결과 안에서만 찾는다
     section = tests.get(ENGINE_TEST.get(name)) or {k: x for k, x in m.items() if k != "per_key"}
-    known = [abs(x) for x in leaf_floats(section)]
+    known = [abs(x) for x in (*leaf_floats(section), *ms_as_seconds(section))]
     lost = [t for t in text_decimals([c["statement"], v]) if not any(abs(x - float(t)) <= 0.5 * 10 ** -len(t.split(".")[1]) + 1e-9 for x in known)]
     if lost:
         bad.append(f"글 속의 숫자 {lost[:5]}이 측정 결과에 없음")

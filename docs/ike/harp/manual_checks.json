@@ -1,0 +1,312 @@
+{
+ "schema": "ike.manual_checks.v1",
+ "note": "도구가 판단하지 못하는 항목(프로토콜 11장 M01~M04)의 확인 기록. 문장이나 목록이 바뀌면 그 기록은 무효다",
+ "checks": [
+  {
+   "code": "M01",
+   "claim": "HRP-I-001",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "TOR 문서가 'The modern harp, known as the double-action harp'로 시작하고 같은 문단이 손가락과 줄을 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-002",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [2]",
+   "decision": "ok",
+   "reason": "Camac의 콘서트 그랜드 제품 설명이고 47줄·음역이 콘서트 페달 하프와 맞는다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-003",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [2, 3]",
+   "decision": "ok",
+   "reason": "근거 2는 레버 하프 쪽 근거로 주어가 'folk, lever or Celtic harps'이고, 근거 3은 Pedal harp 문서의 페달 설명이다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-003",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['만', '모든']",
+   "decision": "ok",
+   "reason": "'그 줄 하나만'은 'each string by one half-tone', '모든'은 'all octaves'·'all strings of one pitch-class'에 있고 양 끝 줄 예외는 범위에 있다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-004",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [2]",
+   "decision": "ok",
+   "reason": "바로 앞 문장이 'Concert grand PEDAL HARPS have 47 strings'이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-004",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "'The bottom string'과 'range is from C1'이 가장 낮은 줄을 직접 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-005",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "같은 문단의 앞 문장이 'Concert grand PEDAL HARPS have 47 strings'이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-005",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "'The top string is G'와 'to G7'이 가장 높은 줄을 직접 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-007",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 3, 4]",
+   "decision": "ok",
+   "reason": "근거 0은 더블 액션 하프 문서, 근거 3은 두 하프 공통 대목, 근거 4는 바로 앞 문장의 주어가 'The pedal harp'다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-008",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "셋 다 페달 일곱 개를 설명하는 대목이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-009",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "세 인용문이 모두 페달의 세 위치를 말하며 더블 액션 하프를 다루는 문서에 있다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-010",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 2, 3]",
+   "decision": "ok",
+   "reason": "셋 다 페달과 줄의 관계를 설명하는 대목이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-011",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 페달 장치를 설명하는 대목이고 페달과 이어지지 않았다고 직접 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-011",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "'The lowest C and D and highest G'가 그대로 있다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-012",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "A 페달의 위치를 말하는 문장이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-013",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "Prout의 더블 액션 하프 절에서 이명동음을 다루는 대목이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-013",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['만']",
+   "decision": "ok",
+   "reason": "세 음만 이명동음이 없다고 Prout와 HarpSpectrum이 직접 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-014",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "세 인용문이 모두 페달 조작을 말하므로 페달 하프다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-015",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 페달 변경 때 울리는 줄을 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-016",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "'can only extend down to the pitch G2', 'shouldn't be asked to reach below'가 비교의 기준점까지 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-017",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "문서의 하프 절 제목이 'Orchestral Double Action Harp'이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-018",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "TOR와 Stevens 모두 더블 액션 하프 문서의 화음 대목이다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-019",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "[0]·[2]는 더블 액션 하프 문서이고 [1]은 두 하프에 공통인 대목이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-020",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "근거 0·1은 페달 하프 문서이고, 근거 2는 'In both cases'로 페달·레버 하프를 함께 가리킨다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-021",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2, 3]",
+   "decision": "ok",
+   "reason": "[0]~[2]는 페달 하프 문서의 하모닉스 대목이고 [3]은 바로 뒤에서 페달 하프의 플랫 위치를 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-021",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "'one octave higher', 'an octave above the designated string'이 비교 대상까지 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-022",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 2]",
+   "decision": "ok",
+   "reason": "[0]은 더블 액션 하프 문서이고 [2]는 하프 공통의 울림을 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-023",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "[0]은 더블 액션 하프 문서이고 [1]은 하프 공통의 울림을 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-023",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "'sustain longer than higher ones'가 비교를 직접 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-024",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "[0]·[1]은 페달 하프 문서이고 [2]는 하프 공통의 댐핑을 말한다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-025",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "근거 0은 'pedals or levers'로 페달 하프를 포함하고, 근거 1은 'Orchestral Double Action Harp' 절이다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-028",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "'the concert pedal harp'를 소개하는 Philharmonia 문서의 글리산도 대목이다.",
+   "by": "비교 검토 세션(harp/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "HRP-I-030",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "TOR Introduction은 'double-action harp'를 다루는 문서이고 앞 문장도 이 하프의 줄을 말한다",
+   "by": "재확인 세션(harp/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "HRP-I-030",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "인용문이 낮은 줄과 견주어 'substantially brighter'라고 직접 비교한다",
+   "by": "재확인 세션(harp/review.json)"
+  }
+ ]
+}

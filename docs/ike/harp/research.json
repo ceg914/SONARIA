@@ -4,7 +4,7 @@
  "profile_id": "profile.harp.concert_pedal",
  "default_subject": "관현악용 47현 콘서트 페달 하프(더블 액션), 표준 연주",
  "criteria_version": "v3",
- "revision": 2,
+ "revision": 3,
  "revision_history": [
   {
    "rev": 1,
@@ -14,7 +14,12 @@
   {
    "rev": 2,
    "date": "2026-12-23",
-   "note": "비교 검토 반영. 문장이나 범위를 고친 주장 13개는 재확인 전"
+   "note": "비교 검토 반영. 문장이나 범위를 고친 주장 13개는 재확인 세션이 읽음"
+  },
+  {
+   "rev": 3,
+   "date": "2026-12-23",
+   "note": "재확인 반영. 문장이나 범위를 고친 주장 1개"
   }
  ],
  "baseline": {
@@ -433,10 +438,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -469,6 +474,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "레버 하프는 줄마다 달린 레버를 손으로 움직여 그 줄 하나만 반음 바꾸고, 페달 하프는 페달 하나로 같은 이름의 줄을 모든 옥타브에서 함께 바꾼다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -900,16 +915,16 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "H03",
      "match": "same",
      "ref": "docs/ike/harp/blind.json",
      "note": "블라인드도 한 손 네 음. 두 손 합계 여덟은 계산값이라고 했으나 TOR에 직접 적혀 있다"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -952,6 +967,16 @@
      "by": "claude-research(P1 조정)",
      "criteria_version": "v3",
      "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -1094,10 +1119,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -1130,6 +1155,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "페달마다 세 위치가 있고 맨 위가 내림표, 가운데가 제자리, 맨 아래가 올림표다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -1505,10 +1540,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -1551,6 +1586,16 @@
      "by": "claude-research(P1 조정)",
      "criteria_version": "v3",
      "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -1829,10 +1874,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -1865,6 +1910,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "따로 적지 않으면 화음은 대개 아래에서 위로 살짝 굴려서 친다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -1995,10 +2050,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/harp/review.json"
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -2031,6 +2086,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "글리산도는 줄을 건너뛰지 못해서, 빼고 싶은 음은 이명동음으로 겹쳐 없앤다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "technique": "glissando"
@@ -2407,10 +2472,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -2453,6 +2518,16 @@
      "by": "claude-research(P1 조정)",
      "criteria_version": "v3",
      "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "technique": "repetition"
@@ -2762,10 +2837,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -2798,6 +2873,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "낮은 음역은 어둡고, 높은 음역은 밝고 타악적으로 들린다고 한다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -3048,10 +3133,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "script_read",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -3084,6 +3169,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "하프 패치는 음 23개를 녹음해 두고 나머지 건반은 위아래로 두 반음까지 옮겨서 낸다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -3185,10 +3280,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "script_read",
+    "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/harp/review.json"
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -3221,6 +3316,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "하프 패치의 라벨과 샘플 이름에는 하모닉스라는 표시가 없다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "capability": "unknown",
@@ -3341,10 +3446,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "script_read",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -3377,6 +3482,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "음높이 시험은 불합격이다. 판정한 건반의 중앙값은 -9.0센트이고, 20센트를 넘은 건반은 28~36번이다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "capability": "partial",
@@ -3559,8 +3674,8 @@
    "profile_field": "engine.max_sustain",
    "tier": "M",
    "claim_type": "fact",
-   "statement": "계속 누르고 있으면 렌더는 녹음이 끝날 때까지 소리를 낸다(건반 30·65·98 합격). 40 dB 작아지는 데 걸리는 시간은 49~73번에서 4~9초, 79번 이상에서 2초 안이다.",
-   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 감쇠 시간은 3반음 간격 25개 건반에서 쟀고, 순서가 뒤바뀌는 곳이 있다. 28~46번에서 잰 일곱 건반은 녹음이 끝나기 0.5초 안쪽에서야 40 dB 작아지므로 줄이 잦아드는 시간이 아니라 녹음 길이를 뜻한다. G1(30~32번)과 F2(40~42번) 녹음은 시작보다 20.8 dB, 26.8 dB 작을 때 끝난다",
+   "statement": "계속 누르고 있으면 렌더는 녹음이 끝날 때까지 소리를 낸다(건반 30·65·98 합격). 40 dB 작아지는 데 걸리는 시간은 49~73번 가운데 잰 아홉 건반에서 4.1~9.1초, 79번 이상에서 2초 안이다.",
+   "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 감쇠 시간은 3반음 간격 25개 건반에서 쟀고, 순서가 뒤바뀌는 곳이 있다. 재지 않은 50·51번은 52번과 같은 녹음을 더 낮게 옮긴 것이라 10초 안팎으로 계산된다. 28~46번에서 잰 일곱 건반은 녹음이 끝나기 0.5초 안쪽에서야 40 dB 작아지므로 줄이 잦아드는 시간이 아니라 녹음 길이를 뜻한다. G1(30~32번)과 F2(40~42번) 녹음은 시작보다 20.8 dB, 26.8 dB 작을 때 끝난다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -3609,12 +3724,12 @@
     }
    },
    "conditions": [],
-   "wording_rev": 2,
+   "wording_rev": 3,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "script_read",
+    "wording_rev": 3,
     "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -3647,6 +3762,37 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "자연 감쇠 시험은 합격이다. 계속 누르고 있으면 낮은 건반일수록 대체로 오래 울리고, 가장 높은 건반들은 1초 안에 40 dB 작아진다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 restate(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인: 재지 않은 50·51번까지 범위에 들어 있었다(계산으로는 10.2초, 9.6초)",
+     "by": "claude-research(P1 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "계속 누르고 있으면 렌더는 녹음이 끝날 때까지 소리를 낸다(건반 30·65·98 합격). 40 dB 작아지는 데 걸리는 시간은 49~73번에서 4~9초, 79번 이상에서 2초 안이다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 세션이 쓴 문장을 글자 그대로 넣었다. 숫자는 주장을 쓴 세션이 다시 계산해 맞춰 봤다",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "capability": "present",
@@ -3849,10 +3995,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/harp/review.json"
+    "state": "script_read",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/harp/review.json#reread"
    },
    "history": [
     {
@@ -3885,6 +4031,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "화음과 겹침 시험은 합격이다. 건반 74개를 함께 눌러도 모두 났고, 51 ms 간격으로 세 번 훑은 222음에서도 빠진 음이 없었다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer2(P1)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "capability": "present",

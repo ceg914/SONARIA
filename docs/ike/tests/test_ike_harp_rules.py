@@ -61,6 +61,15 @@ def test_derived_tables_match_literature():
     assert d["impossible_three_notes"] == [[7, 8, 9]] and d["playable_pitch_class_sets"]["8"][0] == 0
 
 
+def test_only_impossible_trio():
+    """28~101번 안에서 안 되는 세 음은 솔·솔#·라뿐이다. 끝 줄 옆에는 예외가 있다(재확인이 찾은 반례)."""
+    bad = {tuple(sorted(x % 12 for x in (a, b, c))) for a in range(28, 102) for b in range(a + 1, min(a + 12, 102)) for c in range(b + 1, min(a + 13, 102)) if not H.assign([a, b, c])}
+    assert bad == {(7, 8, 9)}
+    for trio in ([27, 28, 29], [100, 101, 102]):
+        assert not H.assign(trio) and H.assign(trio, retune=True)
+    assert H.assign([24, 28, 31, 36, 40])[0]["grip"] == "right_hand_low"  # 양손 모두 10도 안이지만 오른손이 G2 줄 아래
+
+
 def test_short_glissando():
     """일곱 줄보다 짧으면 일곱 글자를 다 채우지 않아도 된다(비교 검토의 반례: C#장3화음 음만으로 C~A 여섯 줄)."""
     cs = {1, 5, 8}
