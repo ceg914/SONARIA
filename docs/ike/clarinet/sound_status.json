@@ -14,7 +14,7 @@
    "where": "https://github.com/sgossner/VSCO-2-CE",
    "installed": false,
    "known_from": "docs/research/INSTRUMENT_SOURCES.md",
-   "not_known": "클라리넷의 종류, 연주법 목록, 음역, 세기 층. 파일을 받지 않아 확인하지 못했다"
+   "not_known": "클라리넷의 종류, 연주법 목록, 음역, 세기 층. 파일을 받지 못해 확인하지 못했다. 세션에 이 저장소의 읽기 권한이 없다"
   }
  ],
  "substitutes": [

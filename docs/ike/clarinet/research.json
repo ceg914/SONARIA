@@ -24,7 +24,7 @@
   {
    "revision": 4,
    "date": "2026-12-23",
-   "what": "최고음(CLR-I-006) 승인. 새 자료 octatone.com"
+   "what": "최고음(CLR-I-006) 조건부 승인. 새 자료 octatone.com"
   }
  ],
  "baseline": {
@@ -290,7 +290,7 @@
    "accessed": "2026-12-23",
    "cache_stem": "cl_octatone_ranges",
    "text_sha256": "24f6bf13abbe98100ba53b7e20808f50fceb60ebdf3da20427ae29a6d27ceea9",
-   "note": "한 쪽짜리 음역표. 음이름 글자만 글로 있고 옥타브는 오선의 음표 자리로 나타낸다. 음표 자리를 화면 좌표로 계산했고(E3, C7), 검토 세션이 그림을 따로 읽어 같은 값을 얻었다. 무엇을 보고 엮었는지는 밝히지 않는다"
+   "note": "한 쪽짜리 음역표. 음이름 글자만 글로 있고 옥타브는 오선의 음표 자리로 나타낸다. 음표 자리를 화면 좌표로 계산했다(E3, C7). 검토 세션은 이 값이 적힌 질문을 받고 그림을 읽어 맞다고 했다. 값을 모른 채 읽은 것은 아니다. 종류를 secondary로 둔 까닭: 엮은이를 밝힌 관현악 교육 자료다. 같은 성격의 SRC-MYMUSICTHEORY, SRC-INTMUS와 같은 급이고 SRC-INTMUS가 음역 자료로 이 표를 쓴다. 그 교재는 표의 음역이 적는 음이라고 밝히고, 더블베이스 줄에 음자리표 하나가 빠졌다고 적었다. SRC-MUSESCORE는 악보 프로그램의 설정값이라 tertiary다. 무엇을 보고 엮었는지는 밝히지 않으므로 근거로는 약한 편이다"
   }
  ],
  "claims": [
@@ -838,14 +838,27 @@
      "found_by": "review",
      "note": "종류 B♭: 쪽 제목 아래에 Bb clarinet이라고 적혀 있다. 연주한 소리를 싣고 있다",
      "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
+    },
+    {
+     "source_id": "SRC-INTMUS",
+     "locator": "Range and transposition handout",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The ranges on this sheet are the written ranges for each of the instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "종류 밝히지 않음: 악기 전체에 대한 말. SRC-OCTATONE의 표가 적는 음이라는 것을 밝힌다. 값은 말하지 않는다"
     }
    ],
    "conflicts": [],
-   "verdict": "approved",
+   "verdict": "conditional",
    "approved_value": {
     "midi": 94
    },
-   "conditions": [],
+   "conditions": [
+    "보통 쓰는 윗끝으로 쓰지 않음(보통 윗끝은 CLR-I-005, 보류)",
+    "나는 음 B5(83)부터는 다루기 어려움(CLR-I-019)"
+   ],
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
@@ -919,9 +932,29 @@
      "by": "claude-reviewer(P1.5, 이어서)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "status_change",
+     "from": "approved",
+     "to": "conditional",
+     "reason": "프로토콜 4장의 둘째 물음(조건을 떼고 값만 제품에 넣으면 틀리는가)을 다시 적용했다. 값만 내보내면 보통 음역의 끝으로 읽힌다. 플루트의 FLT-I-007·008도 같은 까닭으로 조건부다. 조건 둘은 검토한 적용 범위에 이미 있던 말이고 문장은 그대로다. 이 판정 변경은 검토 세션에 다시 묻지 않았다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "음역표가 적는 음이라는 교재의 문장을 더함",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ],
-   "notes": "어디가 끝인지 말한 자료는 없다"
+   "notes": "세 자료(octatone.com, 위키백과, MuseScore)가 표의 맨 위에 이 음을 두지만 그 위로는 낼 수 없다고 말한 자료는 없다. 보통 쓰는 윗끝이 아니다. range_general_midi는 낼 수 있는 음을 가리는 필드(프로토콜 3장)라 여기에 둔다"
   },
   {
    "id": "CLR-I-007",

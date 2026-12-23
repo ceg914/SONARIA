@@ -306,6 +306,7 @@
      "source_id": "SRC-INTMUS",
      "fields": [
       "notation",
+      "range_general_midi",
       "structure.transposition_by_type",
       "transposition_semitones"
      ]
@@ -346,7 +347,7 @@
    "cache_stem": "cl_octatone_ranges",
    "text_sha256": "24f6bf13abbe98100ba53b7e20808f50fceb60ebdf3da20427ae29a6d27ceea9",
    "accessed": "2026-12-23",
-   "note": "한 쪽짜리 음역표. 음이름 글자만 글로 있고 옥타브는 오선의 음표 자리로 나타낸다. 음표 자리를 화면 좌표로 계산했고(E3, C7), 검토 세션이 그림을 따로 읽어 같은 값을 얻었다. 무엇을 보고 엮었는지는 밝히지 않는다",
+   "note": "한 쪽짜리 음역표. 음이름 글자만 글로 있고 옥타브는 오선의 음표 자리로 나타낸다. 음표 자리를 화면 좌표로 계산했다(E3, C7). 검토 세션은 이 값이 적힌 질문을 받고 그림을 읽어 맞다고 했다. 값을 모른 채 읽은 것은 아니다. 종류를 secondary로 둔 까닭: 엮은이를 밝힌 관현악 교육 자료다. 같은 성격의 SRC-MYMUSICTHEORY, SRC-INTMUS와 같은 급이고 SRC-INTMUS가 음역 자료로 이 표를 쓴다. 그 교재는 표의 음역이 적는 음이라고 밝히고, 더블베이스 줄에 음자리표 하나가 빠졌다고 적었다. SRC-MUSESCORE는 악보 프로그램의 설정값이라 tertiary다. 무엇을 보고 엮었는지는 밝히지 않으므로 근거로는 약한 편이다",
    "used_by": {
     "clarinet": {
      "source_id": "SRC-OCTATONE",

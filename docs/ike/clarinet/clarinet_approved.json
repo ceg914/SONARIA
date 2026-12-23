@@ -5,7 +5,7 @@
  "criteria_version": "v3",
  "generated_from": {
   "file": "research.json",
-  "sha256": "0568304b71c14b2f93142a6e91b1a8775ae32aa24a8d148df507f25157f7f5b4",
+  "sha256": "a91c165693fb8875331e48f4c73c0fe2a152ee9029eabb0a47042223cb70a9ed",
   "revision": 4
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
@@ -58,13 +58,16 @@
     "claim_id": "CLR-I-006",
     "field": "range_general_midi[1]",
     "tier": "T1",
-    "verdict": "approved",
+    "verdict": "conditional",
     "statement": "B♭ 클라리넷으로 나는 음 B♭6(94, 적는 음 C7)까지 낼 수 있다.",
     "value": {
      "midi": 94
     },
     "scope": "B♭ 소프라노 클라리넷. 이 위로 못 낸다는 뜻이 아니다. UNSW는 한 연주자가 적는 음 C♯7을 낸 소리도 싣는다. 보통 쓰는 음역의 윗끝을 적는 음 G6으로 보는 자료가 있고(TOR, CLR-I-005 보류), 나는 음 B5(83)부터는 다루기 어렵다고 한다(CLR-I-019)",
-    "conditions": []
+    "conditions": [
+     "보통 쓰는 윗끝으로 쓰지 않음(보통 윗끝은 CLR-I-005, 보류)",
+     "나는 음 B5(83)부터는 다루기 어려움(CLR-I-019)"
+    ]
    },
    {
     "claim_id": "CLR-I-007",
@@ -333,7 +336,7 @@
    "unconfirmed": [
     "CLR-I-005"
    ],
-   "status": "usable",
+   "status": "usable_with_conditions",
    "values": [
     {
      "claim_id": "CLR-I-004",
@@ -350,7 +353,10 @@
      "value": {
       "midi": 94
      },
-     "conditions": []
+     "conditions": [
+      "보통 쓰는 윗끝으로 쓰지 않음(보통 윗끝은 CLR-I-005, 보류)",
+      "나는 음 B5(83)부터는 다루기 어려움(CLR-I-019)"
+     ]
     }
    ]
   },
