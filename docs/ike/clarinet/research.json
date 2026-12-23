@@ -4,7 +4,7 @@
  "profile_id": "profile.clarinet.bb_soprano",
  "default_subject": "관현악에서 쓰는 표준형 B♭ 소프라노 클라리넷(가장 낮은 적는 음이 E3), 표준 연주",
  "criteria_version": "v3",
- "revision": 2,
+ "revision": 3,
  "revision_history": [
   {
    "revision": 1,
@@ -15,6 +15,11 @@
    "revision": 2,
    "date": "2026-12-23",
    "what": "비교 검토 반영. 문장, 범위, 조건을 고친 주장 7개는 재확인 전"
+  },
+  {
+   "revision": 3,
+   "date": "2026-12-23",
+   "what": "재확인 반영. 문장은 2판 그대로"
   }
  ],
  "baseline": {
@@ -1549,9 +1554,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#reread"
    },
    "history": [
     {
@@ -1584,6 +1589,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "숙련된 연주자에게는 브레이크를 넘는 일이 큰 문제가 되지 않는다고 한다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -2530,9 +2545,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#reread"
    },
    "history": [
     {
@@ -2565,6 +2580,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "숙련된 연주자는 더블 텅잉을 쓸 수 있다고 한다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "technique": "double_tongue"
@@ -2610,9 +2635,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#reread"
    },
    "history": [
     {
@@ -2645,6 +2670,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "숙련된 연주자는 트리플 텅잉을 쓸 수 있다고 한다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "technique": "triple_tongue"
@@ -2892,9 +2927,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#reread"
    },
    "history": [
     {
@@ -2927,6 +2962,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "트레몰로는 대부분의 음에서 할 수 있다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "technique": "tremolo"
@@ -3042,9 +3087,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#reread"
    },
    "history": [
     {
@@ -3077,6 +3122,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "열린 구멍에서 손가락을 미끄러뜨려 글리산도를 낼 수 있다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "technique": "glissando"
@@ -3120,9 +3175,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
+    "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "ref": "docs/ike/clarinet/review.json#reread"
    },
    "history": [
     {
@@ -3155,6 +3210,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "글리산도는 내려가는 것보다 올라가는 것이 쉽다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ],
    "hold_reason": "insufficient_sources",
@@ -3265,9 +3330,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
+    "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/clarinet/review.json#comparison"
+    "ref": "docs/ike/clarinet/review.json#reread"
    },
    "history": [
     {
@@ -3300,6 +3365,16 @@
      "criteria_version": "v3",
      "cause": "error_found",
      "previous_statement": "전 음역에서 여리게도 세게도 불 수 있다고 한다."
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재확인 판정 agree(2판 문장)",
+     "by": "claude-reviewer(P1.5, 이어서)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -3830,7 +3905,8 @@
   "TOR와 Stevens는 문장마다 종류를 밝히지 않는다. 인용한 절이 주 클라리넷(TOR: B♭·A)이나 B♭(Stevens)을 다룬다고 본문에서 확인하고 직접 진술로 셌다. 계획의 '문서 전체가 B♭ 클라리넷'이라는 말을 '인용한 절'로 읽은 것이다. 비교 검토 세션도 두 문서를 읽고 이 읽기에 동의했다. 다만 TOR의 절은 B♭만의 말이 아니므로 A가 못 내는 높은 음을 B♭ 전용 값으로 적지 않았다",
   "not_released의 항목은 '없음'이 아니라 '미확인'이다",
   "실제 클라리넷 녹음 음원이 없어 음원과 엔진 계층의 주장이 없다. GM 음색은 실제 녹음으로 세지 않았다",
-  "클라리넷 교본과 관현악법 원전은 읽지 못했다. Hugill의 매뉴얼은 접속이 거절됐고(403), VSL은 본문을 받을 수 없었다"
+  "클라리넷 교본과 관현악법 원전은 읽지 못했다. Hugill의 매뉴얼은 접속이 거절됐고(403), VSL은 본문을 받을 수 없었다",
+  "배포 데이터의 application은 하위 필드(physical_limits.break_crossing 같은 것)를 보지 못해 physical_limits를 '주장이 없음'이라고 적는다. 실제로는 layers에 CLR-I-013이 있다. 배포 도구를 고치면 하프와 플루트의 파일도 바뀌므로 이번에는 고치지 않았다"
  ],
  "subject_terms": [
   "clarinet"

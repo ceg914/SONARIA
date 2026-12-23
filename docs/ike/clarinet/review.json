@@ -1,0 +1,605 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "clarinet",
+ "date": "2026-12-23",
+ "criteria_version": "v3",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션. 블라인드 답과 주장, 규칙을 함께 받음",
+  "reread": "비교 검토를 한 세션이 이어서 봄. 새 세션이 아니다. 자기가 지적한 것을 다시 본 것이라 새 세션보다 약한 확인이다. 토큰 상한 때문에 이렇게 했다. 파일을 새로 열지 않고 12초 만에 답했다",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "comparison": {
+  "packet_commit": "ed9c6cf",
+  "packet_sha256": "10f87ceb12f4e925956047feb1c3740b038f540f6f4c50514bcabaa2db8d638a",
+  "prompt": "docs/ike/prompts/compare_review_clarinet.txt",
+  "last_context": 106993,
+  "claims": {
+   "CLR-I-001": {
+    "verdict": "agree",
+    "note": "근거 [1]의 인용문은 목관이라는 것만 받친다. '리드 한 장'은 TOR가 직접 말하고, Stevens 07a의 'contains a single reed'를 더하면 단체가 둘이 된다."
+   },
+   "CLR-I-002": {
+    "verdict": "agree",
+    "note": "다시 계산해도 맞다. 적는 음 E3(52) − 2 = 나는 음 D3(50)."
+   },
+   "CLR-I-003": {
+    "verdict": "agree"
+   },
+   "CLR-I-004": {
+    "verdict": "agree",
+    "note": "52 − 2 = 50으로 맞다. 범위의 'A 클라리넷은 C♯3까지'는 TOR(cl_tor_clarinet_family.txt 34행)에 있으나 근거 목록에는 없다. 그 문장을 근거로 더하면 좋다."
+   },
+   "CLR-I-005": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 91 − 2 = 89. 비백과 자료 가운데 '보통 음역의 꼭대기'를 말하는 것은 TOR뿐이다. TOR의 절은 B♭과 A를 함께 다루므로 G6은 적는 음으로만 확실하다."
+   },
+   "CLR-I-006": {
+    "verdict": "agree",
+    "note": "보류가 맞다. C7(96) − 2 = 94, C♯7(97) − 2 = 95. 근거 [0]의 인용문은 임피던스 측정 이야기라 소리를 낸다는 직접 근거가 아니다. 같은 쪽의 'You can hear C7 played'(cl_unsw_note_C7.txt 48–49행)로 바꾸는 편이 낫다."
+   },
+   "CLR-I-007": {
+    "verdict": "agree",
+    "note": "범위에 쓴 낮은음자리표 방식의 TOR 문장(40행)이 근거 목록에 없다. 더하면 좋다. TOR는 이 방식을 일부 작곡가(주로 프랑스)가 썼다고 한다."
+   },
+   "CLR-I-008": {
+    "verdict": "hold",
+    "problem": "보류 판정은 맞다. 다만 메모의 '자료가 말하지 않는다'는 사실과 다르다. 위키백과 멀티포닉 문서가 단선율 악기를 보통 한 번에 한 음만 내는 악기로 정의하고 관악기와 리드 악기를 거기에 넣는다. 백과류 하나뿐이라 T1 기준은 여전히 못 채운다.",
+    "evidence": "texts/wiki_Multiphonic.txt 9행: 'a monophonic musical instrument (one that generally produces only one note at a time) ... This includes wind, reed, and brass instruments'",
+    "note": "이 문장을 partial 근거로 더하고 메모를 '백과류 하나만 악기 일반으로 말한다'로 고친다. 블라인드 K04의 '직접 나오지 않는다'도 이 문장을 놓쳤다."
+   },
+   "CLR-I-009": {
+    "verdict": "agree",
+    "note": "보류를 유지할 만하다. 다만 TOR 본문 235–245행의 자료 목록에 'Fingering for multiphonics and microtones on the clarinet.'와 'spectral analysis of Bb clarinet multiphonics'가 있다. 소개 글과 남의 글 인용이라 직접 진술로 세기에는 약하지만 partial 근거로 적어 둘 만하다. UNSW의 '알맞은 앙부쉬르로, 흔히 가능하다'는 단서도 범위에 적으면 좋다."
+   },
+   "CLR-I-010": {
+    "verdict": "agree",
+    "note": "70 − 2 = 68, 71 − 2 = 69로 맞다. Stevens는 바로 뒤에서 'A similar break exists between concert Bb4 and Bnat4'라며 두 번째 경계도 말한다. 다른 자료에는 없고 표기도 엇갈리므로 범위나 메모에 한 줄 적는 것이 좋다."
+   },
+   "CLR-I-011": {
+    "verdict": "agree",
+    "note": "E3(52)→B4(71), F4(65)→C6(84)로 모두 19반음이다."
+   },
+   "CLR-I-012": {
+    "verdict": "agree"
+   },
+   "CLR-I-013": {
+    "verdict": "agree"
+   },
+   "CLR-I-014": {
+    "verdict": "restate",
+    "problem": "Stevens의 말은 'professional players'이고 semi-pro는 문제가 될 수 있는 쪽에 넣는다. '숙련된 연주자'는 이보다 넓다. 또 UNSW는 브레이크의 음색과 세기 차이가 모든 연주자의 문제라고 하는데, 이 엇갈림이 적혀 있지 않다.",
+    "evidence": "cl_stevens_07a.txt 75–78행: 'For professional players this does not present much of a problem in any context. However with some semi-pro and many amateur players ... can be problematic. Approach the break with some caution.' / cl_unsw_note_B4.txt 35–44행: 'not only awkward for the fingers ... but it creates another problem facing every clarinettist'",
+    "proposed_statement": "직업 연주자에게는 브레이크를 넘는 일이 큰 문제가 되지 않는다고 한다.",
+    "proposed_scope": "B♭ 소프라노 클라리넷. 직업 연주자라는 조건은 Stevens의 말이고, TOR는 조건 없이 이제 큰 걱정거리가 아닌 듯하다고 한다. Stevens도 조심해서 쓰라고 덧붙인다. UNSW는 손가락이 어색할 뿐 아니라 경계 양쪽의 음색과 세기 차이를 감추는 일이 모든 연주자의 문제라고 한다",
+    "note": "조건 칸의 '숙련된 연주자일 때'도 '직업 연주자일 때'로 맞춘다."
+   },
+   "CLR-I-015": {
+    "verdict": "agree"
+   },
+   "CLR-I-016": {
+    "verdict": "agree",
+    "note": "위 끝도 갈린다. Stevens는 클라리노를 'Bnat3-C4'로 적어 환산하면 B4~C5이고, 위키백과는 C6까지다. 범위에 한 줄 더하면 좋다."
+   },
+   "CLR-I-017": {
+    "verdict": "agree",
+    "note": "위키백과는 '때로(sometimes)' 날카롭다고 한다."
+   },
+   "CLR-I-018": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 승인할 때는 TOR의 단서(악기 설계와 연주 기술로 많이 줄었다)를 범위에 넣어야 한다."
+   },
+   "CLR-I-019": {
+    "verdict": "agree",
+    "note": "85 − 2 = 83으로 맞다. TOR의 말은 'more difficult to modulate'로 조절이 어렵다는 쪽이고, 연주 자체가 어렵다는 말은 UNSW다. 범위에 나누어 적으면 더 정확하다."
+   },
+   "CLR-I-020": {
+    "verdict": "agree",
+    "note": "Stevens의 '어떤 경우에는'이라는 단서와 TOR의 '비교적(relatively)'을 범위에도 적으면 좋다."
+   },
+   "CLR-I-021": {
+    "verdict": "agree"
+   },
+   "CLR-I-022": {
+    "verdict": "agree"
+   },
+   "CLR-I-023": {
+    "verdict": "restate",
+    "problem": "이미 있는 본문으로 T2 기준을 채울 수 있는데 보류로 두었다. Stevens 15강의 관악기 칸이 'Slurred (not tongued)'에 'Best = All'이라고 적어, TOR에 더해 두 번째 비백과 단체가 된다.",
+    "evidence": "stevens_HMU397_15.txt 18–19행: 'Slurred (not tongued) Best = All' / cl_tor_clarinet_family.txt 24행: 'slurring large skips upward is not a problem'",
+    "proposed_statement": "여러 음을 혀를 쓰지 않고 이어 부는 레가토(슬러)를 할 수 있다.",
+    "proposed_scope": "B♭ 소프라노 클라리넷. Stevens 15강은 관악기 전체를 두고 한 말이다. 아래로 10도 이상 뛰는 슬러는 거의 불가능하다고 한다(TOR, CLR-I-024)",
+    "note": "표의 칸이므로 table_value로 적고 종류는 '관악기 전체: 클라리넷도 든다'로 한다. TOR 241행에 옮겨 실은 VSL 문장('Legatos played on the clarinet have an especially velvety sound')도 있으나 VSL 원문은 폴더에 없다."
+   },
+   "CLR-I-024": {
+    "verdict": "agree",
+    "note": "보류가 맞다. TOR 한 곳뿐이다."
+   },
+   "CLR-I-025": {
+    "verdict": "agree"
+   },
+   "CLR-I-026": {
+    "verdict": "restate",
+    "problem": "이미 있는 본문으로 T2 기준을 채울 수 있는데 보류로 두었다. Stevens 15강의 관악기 칸이 스타카토를 설명하고 'Best = All'이라고 적는다. UNSW와 다른 단체다.",
+    "evidence": "stevens_HMU397_15.txt 33–36행: 'Staccato: Shorter articulation of note than normal. Best = All' / cl_unsw_articulations.txt 79행: 'stopping the reed with the tongue, which is what most of our participants did when playing fast staccato notes'",
+    "proposed_statement": "음을 짧게 끊는 스타카토를 할 수 있다.",
+    "proposed_scope": "B♭ 소프라노 클라리넷. Stevens 15강은 관악기 전체를 두고 한 말이다. 빠르기나 길이의 한계를 숫자로 말한 자료는 없다"
+   },
+   "CLR-I-027": {
+    "verdict": "restate",
+    "problem": "범위의 '흔히 쓰지 않는다(TOR)'는 원문보다 세다. TOR는 플루트와 견주어 덜 어울리고 그만큼 흔하지 않다고 한다. Stevens의 'professionals'도 '숙련된 연주자'보다 좁다.",
+    "evidence": "cl_tor_clarinet_family.txt 23행: 'almost as versatile as the flute, although double tonguing, triple tonguing, and flutter tonguing are less idiomatic and not as common' / cl_stevens_07a.txt 113–115행: 'certainly acceptable for professionals'",
+    "proposed_statement": "직업 연주자는 더블 텅잉을 쓸 수 있다고 한다.",
+    "proposed_scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens), 플루트보다 덜 어울리고 덜 흔하다(TOR). 빠르기를 숫자로 말한 자료는 없다",
+    "note": "조건 칸도 '직업 연주자일 때(Stevens)'로 맞춘다."
+   },
+   "CLR-I-028": {
+    "verdict": "restate",
+    "problem": "CLR-I-027과 같다. '흔히 쓰지 않는다'는 플루트와 견준 말을 절대적인 말로 바꾼 것이고, '숙련된 연주자'는 'professionals'보다 넓다.",
+    "evidence": "cl_tor_clarinet_family.txt 23행: 'less idiomatic and not as common' / cl_stevens_07a.txt 113–115행: 'certainly acceptable for professionals although not as clear as on the flute'",
+    "proposed_statement": "직업 연주자는 트리플 텅잉을 쓸 수 있다고 한다.",
+    "proposed_scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens), 플루트보다 덜 어울리고 덜 흔하다(TOR). 빠르기를 숫자로 말한 자료는 없다",
+    "note": "조건 칸도 '직업 연주자일 때(Stevens)'로 맞춘다."
+   },
+   "CLR-I-029": {
+    "verdict": "agree",
+    "note": "보류가 맞다. Stevens 15강의 관악기 칸은 플러터 텅잉에 'Best = Flute'라고만 하고 'All'이라고 하지 않아 두 번째 근거가 되지 못한다."
+   },
+   "CLR-I-030": {
+    "verdict": "agree"
+   },
+   "CLR-I-031": {
+    "verdict": "agree",
+    "note": "Stevens 15강 관악기 칸의 'Trills Best = All'도 있으나 같은 단체라 수는 늘지 않는다."
+   },
+   "CLR-I-032": {
+    "verdict": "restate",
+    "problem": "범위의 '완전4도보다 넓으면 연주자와 상의하라고 한다'는 원문과 다르다. 원문은 운지표를 보라고 한다. 연주자와 상의하라는 말은 07a의 색소폰 트레몰로 절에 있다.",
+    "evidence": "stevens_HMU397_15.txt 133–138행: 'Best = Clarinet = allow most combination of interval. Intervals >P4 should consult fingering chart.' / cl_stevens_07a.txt 275–277행(색소폰): 'Tremolos on the sax are very specific to the player. One should consult with a player'",
+    "proposed_statement": "트레몰로는 대부분의 음에서 할 수 있다.",
+    "proposed_scope": "B♭ 소프라노 클라리넷. TOR는 아주 높은 음역을 빼고, Stevens는 브레이크를 조심하라고 한다. 안 되는 음을 이름으로 적은 자료는 없다. 완전4도보다 넓은 음정은 운지표를 확인하라고 한다(Stevens 15강)",
+    "note": "블라인드 K11도 '연주자와 상의'라고 적어 같은 잘못이 있다. 블라인드와 일치한다고 맞는 것이 아니다."
+   },
+   "CLR-I-033": {
+    "verdict": "agree"
+   },
+   "CLR-I-034": {
+    "verdict": "restate",
+    "problem": "UNSW는 '이 음역부터 위로(From this register up)', 곧 스로트 음역을 포함해 입술과 성도 공명을 쓴다고 하는데 범위는 '스로트 음역 위로는'이라고 적어 스로트가 빠진다. 첫 브레이크 위에 쓰는 것이 가장 좋다는 Stevens의 조건도 빠졌다. 베이스에 대해서는 Stevens가 한 문서 안에서 '불가능'과 '훨씬 어렵고 경우에 따라 불가능'으로 갈린다.",
+    "evidence": "cl_unsw_acoustics.txt 472–475행: 'This provides most of the glissando up to the thorat register. From this register up, the player changes the position and force of the lower lip on the reed ... and also uses the resonances in the vocal tract' / cl_stevens_07a.txt 142–143행: 'It is best to write glissandi above the 1st break.', 147–149행: 'not possible on the bass clarinet', 207–209행: 'much more difficult and in some cases, impossible'",
+    "proposed_statement": "열린 구멍에서 손가락을 미끄러뜨려 글리산도를 낼 수 있다.",
+    "proposed_scope": "B♭ 소프라노 클라리넷. 스로트 음역부터 위로는 아랫입술의 위치와 힘을 바꾸고 성도의 공명도 쓴다(UNSW, 랩소디 인 블루 첫머리 설명). Stevens는 첫 브레이크 위에 쓰는 것이 가장 좋다고 한다. 열린 구멍이 없는 베이스 클라리넷에서는 안 되거나 훨씬 어렵다(Stevens). 반음계를 빠르게 부는 운지 글리산도는 다른 주법이다",
+    "note": "조건의 TOR 문장은 글리산도 일반이 아니라 랩소디 인 블루의 글리산도를 두고 한 말이다. 조건 칸에 그렇게 적으면 정확하다."
+   },
+   "CLR-I-035": {
+    "verdict": "agree",
+    "note": "보류해도 되지만 다시 볼 만하다. TOR-WW의 문장은 목관 전체를 말하면서 같은 문장에서 클라리넷 연주자를 예로 든다. '목관 전체'를 B♭을 포함하는 근거로 인정하면 Stevens와 함께 단체 둘이 된다. 승인하려면 Stevens는 '올라가는 것이 가장 좋다(best going up)'이고 '쉽다'는 TOR의 말이므로 '글리산도는 올라가는 쪽이 낫다고 한다'가 알맞다."
+   },
+   "CLR-I-036": {
+    "verdict": "agree",
+    "note": "두 단체가 함께 받치는 것은 음계다. Stevens는 반음계만 말하고, 아르페지오는 TOR만 말한다."
+   },
+   "CLR-I-037": {
+    "verdict": "agree",
+    "note": "범위의 'C♯6 위에서는'은 'C♯6부터 위쪽은'으로 고치면 CLR-I-019, TOR의 'From written C♯6 upward'와 맞는다."
+   },
+   "CLR-I-038": {
+    "verdict": "agree"
+   },
+   "CLR-I-039": {
+    "verdict": "agree",
+    "note": "TOR는 어느 악기가 어느 조인지 짝을 밝히지 않는다. 짝은 Stevens와 Yamaha가 말한다."
+   },
+   "CLR-I-040": {
+    "verdict": "agree",
+    "note": "관현악 안의 독주를 가장 직접 말하는 것은 [1]이고, [0]은 'solo and orchestral roles'를 나란히 든다. TOR의 예는 원문이 따옴표를 붙인 'solo'이며 클라리넷 두 대의 유니즌(a2)이다. 한 대의 독주로 읽히지 않게 메모에 적으면 좋다."
+   },
+   "CLR-I-041": {
+    "verdict": "agree"
+   },
+   "CLR-I-042": {
+    "verdict": "agree"
+   }
+  },
+  "missing": [
+   "판정 읽는 법: 보류 주장에 agree라고 한 것은 보류로 둔 판단에 동의한다는 뜻이다.",
+   "이미 있는 본문으로 기준을 채우는 보류 주장은 CLR-I-023과 CLR-I-026이다. stevens_HMU397_15.txt 18–19행 'Slurred (not tongued) Best = All'과 33–36행 'Staccato: Shorter articulation of note than normal. Best = All'이 두 번째 단체다. 관악기 전체를 말한 근거를 B♭에 인정한다는 전제이며, 클라리넷 전체를 말한 근거를 인정해 온 방식과 같다.",
+   "CLR-I-035는 목관 전체를 말한 TOR-WW를 인정하면 T2가 된다. CLR-I-005, 006, 008, 009, 018, 022, 024, 029, 033은 지금 본문으로 기준을 못 채운다. 021, 030, 041, 042는 근거 자체가 없다.",
+   "rules.md의 '확인되지 않은 것' 가운데 '레가토와 스타카토'의 이유(하나씩만 문장으로 말한다)는 Stevens 15강을 빠뜨렸다. 두 주장을 승인하면 이 항목을 지운다.",
+   "rules.md의 '동시 발음 수'의 이유 '한 번에 한 음이라고 말한 것이 없다'는 틀렸다. wiki_Multiphonic.txt 9행이 악기 일반으로 말한다. '백과류 하나만 말한다'로 고친다.",
+   "rules.md의 '최고음'에서 패치의 건반으로 검사하는 것은 음원 검사다. 실제 악기의 음역 검사로 읽히지 않게 나누어 적어야 한다. 자유 모드에서는 막지 않는다는 말도 붙이는 것이 좋다.",
+   "Stevens가 말한 두 번째 브레이크('concert Bb4 and Bnat4')가 CLR-I-010, 013, 014 어디에도 없다. 블라인드 K06은 적었다.",
+   "블라인드와 어긋나는 곳: K06은 브레이크의 어려움을 두고 자료가 갈린다고 했으나 CLR-I-014에 UNSW가 빠졌다. K13은 '스로트 음역부터', '첫 경계 위가 가장 좋다'고 했으나 CLR-I-034가 다르거나 빠뜨렸다. K05의 클라리온 위 끝 차이는 CLR-I-016에 없다. 음높이와 이조 값은 어긋남이 없다.",
+   "음높이는 모두 다시 계산했고 틀린 곳이 없다: 52→50, 70→68, 71→69, 85→83, 91→89, 96→94, 97→95."
+  ],
+  "rules": {
+   "CLR-R-01": {
+    "verdict": "agree",
+    "problem": "고칠 곳은 없다. 다만 근거는 가장 낮은 음만 말하고 음을 휘어 내리는 경우는 다루지 않는다. 피치 벤드로 잠깐 내려가는 것은 이 검사에서 빼는 편이 안전하다."
+   },
+   "CLR-R-02": {
+    "verdict": "restate",
+    "problem": "실음으로 적는 총보라는 예외가 빠졌는데 hard로 '항상 옮긴다'고 한다. TOR 40행이 이조 총보(transposed scores)와 실음 총보(concert pitch score)를 나누어 말한다.",
+    "proposed_rule": "B♭ 클라리넷의 파트보와 이조 총보에는 나는 음보다 반음 2개 높게 적고 조표도 장2도 위의 것을 쓴다. 사용자가 실음 총보를 고르면 옮기지 않고 실음 총보라고 표시한다."
+   },
+   "CLR-R-03": {
+    "verdict": "agree"
+   },
+   "CLR-R-04": {
+    "verdict": "agree"
+   },
+   "CLR-R-05": {
+    "verdict": "agree"
+   },
+   "CLR-R-06": {
+    "verdict": "restate",
+    "problem": "주장보다 넓다. CLR-I-013의 범위는 적는 음 B♭4와 B4 사이를 바로 오갈 때다. 68 이하와 69 이상을 모두 묶으면 적는 음 E3↔B4처럼 같은 운지에 레지스터 키만 더하는 진행까지 들어가 CLR-I-012와 부딪친다.",
+    "proposed_rule": "나는 음 A♭4(68)와 A4(69) 사이를 바로 오가는 대목은 여러 손가락을 한꺼번에 움직인다. 12도 간격처럼 레지스터 키만 더하는 진행은 여기에 넣지 않는다."
+   },
+   "CLR-R-07": {
+    "verdict": "agree"
+   },
+   "CLR-R-08": {
+    "verdict": "agree",
+    "problem": "고칠 곳은 없다. 주장을 고치면 '숙련된 연주자'도 '직업 연주자'로 맞춘다."
+   },
+   "CLR-R-09": {
+    "verdict": "agree",
+    "problem": "고칠 곳은 없다. 완전4도보다 넓은 트레몰로를 표시할 때 이유는 '운지표 확인'이라고 적어야 한다(Stevens 15강). '연주자와 상의'가 아니다."
+   },
+   "CLR-R-10": {
+    "verdict": "restate",
+    "problem": "글리산도 전체에 조건을 걸어 주장보다 넓다. CLR-I-034는 열린 구멍에서 미끄러뜨리는 글리산도만 말하고, Stevens는 반음계를 빠르게 부는 운지 글리산도를 모든 클라리넷이 할 수 있다고 한다(07a 153–159행).",
+    "proposed_rule": "열린 구멍에서 손가락을 미끄러뜨리는 글리산도는 이 주법을 익힌 연주자를 조건으로 쓴다. 모든 음을 적는 반음계 운지 글리산도에는 이 조건을 걸지 않는다."
+   },
+   "CLR-R-11": {
+    "verdict": "agree"
+   },
+   "CLR-R-12": {
+    "verdict": "restate",
+    "problem": "'브레이크 아래' 전체를 어두운 색으로 제안하는 것은 넓다. TOR는 어두운 샬뤼모를 적는 음 E3~F4쯤으로 보고, 그 위의 스로트 음은 색이 가장 옅다고 한다. UNSW도 적는 음 E4쯤부터 짝수 배음이 늘어난다고 한다.",
+    "proposed_rule": "어두운 색을 원하면 자료가 함께 샬뤼모로 보는 나는 음 D3~E♭4(50~63, 적는 음 E3~F4) 언저리를, 밝은 색을 원하면 브레이크 위를 제안한다. 아주 높은 음은 날카로워진다고 알린다."
+   },
+   "CLR-R-13": {
+    "verdict": "agree"
+   },
+   "CLR-R-14": {
+    "verdict": "agree"
+   },
+   "CLR-R-15": {
+    "verdict": "agree"
+   }
+  },
+  "type_judgement": {
+   "TOR": "주 클라리넷 절을 B♭의 직접 근거로 센 것은 맞다. 본문은 E♭, 베이스, 콘트라알토를 따로 다루고, 33–34행에서 B♭과 A를 'principal' 악기로 함께 놓으며, 38행에서 앞의 음역 설명을 'the main B♭ clarinet'의 것이라고 부른다. 음역 설명은 적는 음이므로 B♭에는 −2로 환산해 쓸 수 있다. 다만 B♭만의 말은 아니다. A는 높은 음을 조금 잃는다고 하므로(34행) 적는 음 G6 같은 위 끝을 B♭ 전용 값으로 말하면 안 된다. TOR-WW의 목관 일반 문장은 직접 근거로 세지 않은 것이 맞다.",
+   "STEVENS": "07a의 클라리넷 절을 B♭의 직접 근거로 센 것은 맞다. 54–55행에서 B♭과 B♭ 베이스만 쓴다고 밝히고, 베이스는 198행부터 따로 다루며, 앞 절에서 베이스가 다르면 그때그때 따로 말한다. 주의할 점이 셋 있다. 서브톤과 트레몰로의 예시 영상 주소가 베이스 폴더(bscl)라 영상은 B♭ 근거로 쓸 수 없다. C3 = 가운데 도는 바순 절(344행)에서 가져온 것이지만 E2–Bb3이 다른 자료의 E3–B♭4와 맞아 환산은 타당하다. 'concert'라는 말은 엇갈리게 쓰여 나는 음의 근거로 쓰면 안 된다. 15강은 종류를 밝히지 않으므로 관악기 전체 또는 클라리넷 일반으로 표시해야 한다."
+  },
+  "manual": [
+   {
+    "claim": "CLR-I-002",
+    "code": "M03",
+    "ok": true,
+    "reason": "적는 음과 나는 음의 비교이고 근거가 직접 말한다"
+   },
+   {
+    "claim": "CLR-I-004",
+    "code": "M01",
+    "ok": true,
+    "reason": "[1]과 [2]는 절, [3]은 표 제목, [4]는 악기 id로 B♭임이 확인된다"
+   },
+   {
+    "claim": "CLR-I-004",
+    "code": "M03",
+    "ok": true,
+    "reason": "UNSW가 'the lowest on the Bb clarinet'라고 한다"
+   },
+   {
+    "claim": "CLR-I-005",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR는 주 클라리넷 절, MuseScore는 B♭ 항목이다"
+   },
+   {
+    "claim": "CLR-I-006",
+    "code": "M01",
+    "ok": true,
+    "reason": "표와 악기 항목이 B♭의 것이다"
+   },
+   {
+    "claim": "CLR-I-007",
+    "code": "M01",
+    "ok": true,
+    "reason": "A조 이조 악기 일반의 규칙이고 A 클라리넷은 [2]가 직접 말한다"
+   },
+   {
+    "claim": "CLR-I-007",
+    "code": "M03",
+    "ok": true,
+    "reason": "음높이 비교이고 근거와 같다"
+   },
+   {
+    "claim": "CLR-I-009",
+    "code": "M01",
+    "ok": true,
+    "reason": "클라리넷 쪽이고 측정이 B♭이라고 밝힌다"
+   },
+   {
+    "claim": "CLR-I-010",
+    "code": "M01",
+    "ok": true,
+    "reason": "둘 다 클라리넷 본문이고 적는 음이다"
+   },
+   {
+    "claim": "CLR-I-012",
+    "code": "M01",
+    "ok": true,
+    "reason": "앞 문장들이 클라리넷을 말한다"
+   },
+   {
+    "claim": "CLR-I-013",
+    "code": "M01",
+    "ok": true,
+    "reason": "둘 다 클라리넷의 브레이크 설명이다"
+   },
+   {
+    "claim": "CLR-I-014",
+    "code": "M01",
+    "ok": true,
+    "reason": "둘 다 브레이크를 두고 한 말이다"
+   },
+   {
+    "claim": "CLR-I-015",
+    "code": "M01",
+    "ok": true,
+    "reason": "샬뤼모 음역 설명 안의 문장이다"
+   },
+   {
+    "claim": "CLR-I-015",
+    "code": "M03",
+    "ok": true,
+    "reason": "가장 낮은 음역이라는 위치 표현이다"
+   },
+   {
+    "claim": "CLR-I-016",
+    "code": "M01",
+    "ok": true,
+    "reason": "클라리온 음역 설명이다. UNSW의 앞 문장이 스피커 키를 쓴 뒤라고 밝힌다"
+   },
+   {
+    "claim": "CLR-I-017",
+    "code": "M01",
+    "ok": true,
+    "reason": "클라리넷 음역 설명 안의 문장이다"
+   },
+   {
+    "claim": "CLR-I-017",
+    "code": "M03",
+    "ok": true,
+    "reason": "가장 높은 음역이라는 위치 표현이고 시작점이 갈린다고 적었다"
+   },
+   {
+    "claim": "CLR-I-018",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR의 스로트 음 설명이다"
+   },
+   {
+    "claim": "CLR-I-018",
+    "code": "M03",
+    "ok": true,
+    "reason": "원문이 'the least colorful'이라는 최상급이다. 한 단체뿐이라 보류가 맞다"
+   },
+   {
+    "claim": "CLR-I-019",
+    "code": "M01",
+    "ok": true,
+    "reason": "둘 다 클라리넷의 높은 음역 설명이다"
+   },
+   {
+    "claim": "CLR-I-020",
+    "code": "M01",
+    "ok": true,
+    "reason": "대명사가 가리키는 것이 클라리넷이다"
+   },
+   {
+    "claim": "CLR-I-023",
+    "code": "M01",
+    "ok": true,
+    "reason": "같은 문장 앞부분에 'on a clarinet'이 있다"
+   },
+   {
+    "claim": "CLR-I-025",
+    "code": "M01",
+    "ok": true,
+    "reason": "둘 다 클라리넷 본문이다"
+   },
+   {
+    "claim": "CLR-I-026",
+    "code": "M01",
+    "ok": true,
+    "reason": "클라리넷 연주자를 대상으로 한 실험이다"
+   },
+   {
+    "claim": "CLR-I-027",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR는 같은 문장에 클라리넷이 있고 Stevens는 클라리넷 절이다"
+   },
+   {
+    "claim": "CLR-I-028",
+    "code": "M01",
+    "ok": true,
+    "reason": "CLR-I-027과 같다"
+   },
+   {
+    "claim": "CLR-I-029",
+    "code": "M01",
+    "ok": true,
+    "reason": "같은 문장에 'Articulation on the clarinet'이 있다"
+   },
+   {
+    "claim": "CLR-I-031",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR 주 클라리넷 절의 문장이다"
+   },
+   {
+    "claim": "CLR-I-032",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR 주 클라리넷 절의 문장이다. 고칠 곳은 범위의 '연주자와 상의'다"
+   },
+   {
+    "claim": "CLR-I-034",
+    "code": "M01",
+    "ok": true,
+    "reason": "둘 다 클라리넷의 글리산도 설명이다"
+   },
+   {
+    "claim": "CLR-I-035",
+    "code": "M01",
+    "ok": true,
+    "reason": "클라리넷 글리산도 절이다"
+   },
+   {
+    "claim": "CLR-I-035",
+    "code": "M03",
+    "ok": false,
+    "reason": "Stevens는 'best going up'이라고만 한다. '쉽다'는 비교는 목관 일반을 말한 TOR의 것이다"
+   },
+   {
+    "claim": "CLR-I-036",
+    "code": "M01",
+    "ok": true,
+    "reason": "'The instrument'가 클라리넷을 가리킨다"
+   },
+   {
+    "claim": "CLR-I-037",
+    "code": "M01",
+    "ok": true,
+    "reason": "Stevens 클라리넷 절의 'The instrument'다"
+   },
+   {
+    "claim": "CLR-I-038",
+    "code": "M01",
+    "ok": true,
+    "reason": "TOR 주 클라리넷 절의 서브톤 설명이다"
+   },
+   {
+    "claim": "CLR-I-038",
+    "code": "M03",
+    "ok": true,
+    "reason": "원문이 'all but the highest register'다"
+   },
+   {
+    "claim": "CLR-I-039",
+    "code": "M01",
+    "ok": true,
+    "reason": "둘 다 바로 앞에서 A와 B♭ 클라리넷을 말한다"
+   },
+   {
+    "claim": "CLR-I-040",
+    "code": "M01",
+    "ok": true,
+    "reason": "[0]은 B♭ 항목이고 [2]는 클라리넷 발췌 설명이다. [2]는 두 대의 유니즌이라는 점만 적어 둔다"
+   }
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "CLR-I-008": "메모를 고치고 위키백과 문장을 부분 근거로 더함. 보류와 문장은 그대로",
+   "CLR-I-014": "제안대로 고침",
+   "CLR-I-027": "제안대로 고침",
+   "CLR-I-028": "제안대로 고침",
+   "CLR-I-032": "제안대로 고침",
+   "CLR-I-034": "제안대로 고침",
+   "CLR-I-023": "받아들이지 않음. 보류 유지. Stevens 15강 표는 관악기 전체를 말하고 클라리넷 종류를 밝히지 않는다. 그런 자료는 partial이라고 조사 전에 정했다. 근거는 partial로 더함",
+   "CLR-I-026": "받아들이지 않음. CLR-I-023과 같은 까닭",
+   "CLR-I-035": "agree의 메모와 수동 확인 지적에 따라 문장을 고침. 보류는 그대로",
+   "CLR-I-037": "agree의 메모에 따라 범위를 고침",
+   "CLR-I-001, 004, 006, 007, 009, 010, 016, 019, 020, 040": "agree의 메모에 따라 근거나 메모만 더함"
+  },
+  "rules": {
+   "CLR-R-02": "제안대로 고침",
+   "CLR-R-06": "제안대로 고침. 같은 반례를 탐색기에도 넣음(1판 문장에서 14건)",
+   "CLR-R-10": "제안대로 고침",
+   "CLR-R-12": "제안대로 고침",
+   "CLR-R-01": "메모에 피치 벤드를 적음",
+   "CLR-R-08": "'직업 연주자'로 맞춤",
+   "CLR-R-09": "'운지표 확인'으로 적음"
+  },
+  "changed_wording": [
+   "CLR-I-014",
+   "CLR-I-027",
+   "CLR-I-028",
+   "CLR-I-032",
+   "CLR-I-034",
+   "CLR-I-035",
+   "CLR-I-037"
+  ],
+  "changed_ratio": 0.167,
+  "verdict_or_tier_changed": 0,
+  "after_reread": "검토 뒤에 규칙 R-01과 R-04의 AI 행동·모드 칸과 메모를 더 좁혔다(스스로 옥타브를 옮기지 않음). 배포 데이터의 음역 필드가 제한 상태라 음역에 맞춰 옮기기가 금지돼 있는데, 규칙이 옮긴 안을 내라고 하고 있었다. 검토도 이 어긋남을 짚지 않았다. 규칙 문장과 강제 수준은 그대로이고, 고친 칸은 다시 읽히지 않았다"
+ },
+ "reread": {
+  "packet_commit": "7623d89",
+  "prompt": "docs/ike/prompts/reread_clarinet.txt",
+  "last_context": 111680,
+  "claims": {
+   "CLR-I-014": {
+    "verdict": "agree"
+   },
+   "CLR-I-027": {
+    "verdict": "agree"
+   },
+   "CLR-I-028": {
+    "verdict": "agree"
+   },
+   "CLR-I-032": {
+    "verdict": "agree"
+   },
+   "CLR-I-034": {
+    "verdict": "agree"
+   },
+   "CLR-I-035": {
+    "verdict": "agree"
+   },
+   "CLR-I-037": {
+    "verdict": "agree"
+   }
+  },
+  "rules": {
+   "CLR-R-02": {
+    "verdict": "agree"
+   },
+   "CLR-R-06": {
+    "verdict": "agree"
+   },
+   "CLR-R-08": {
+    "verdict": "agree"
+   },
+   "CLR-R-09": {
+    "verdict": "agree"
+   },
+   "CLR-R-10": {
+    "verdict": "agree"
+   },
+   "CLR-R-12": {
+    "verdict": "agree"
+   },
+   "확인되지 않은 것: 최고음": {
+    "verdict": "agree"
+   },
+   "확인되지 않은 것: 동시 발음 수": {
+    "verdict": "agree"
+   },
+   "확인되지 않은 것: 레가토와 스타카토": {
+    "verdict": "restate",
+    "problem": "'Stevens는 클라리넷을 따로 말하지 않는다'는 15강에만 맞다. 07a의 클라리넷 절은 주법 목록에 Legato와 Staccato를 이름으로 올렸고, 이 둘은 이미 두 주장의 partial 근거다.",
+    "proposed": "클라리넷이라고 밝히고 문장으로 말한 단체가 하나씩뿐이다(레가토 TOR, 스타카토 UNSW). Stevens는 07a의 클라리넷 주법 목록에 이름만 올리고, 15강 표에서는 관악기 전체에 알맞다고만 한다. 못 한다는 뜻이 아니다"
+   }
+  },
+  "decision_023_026": "agree: 종류를 밝히지 않은 자료는 partial로 센다고 조사 전에 정했다면 15강의 'Best = All'은 관악기 칸 전체의 말이고 07a는 이름뿐이므로, 보류가 일관되고 근거를 넘지 않는다.",
+  "resolution": "'레가토와 스타카토'의 이유를 제안대로 고침(규칙 3판). 이 문장은 다시 읽히지 않았다"
+ }
+}

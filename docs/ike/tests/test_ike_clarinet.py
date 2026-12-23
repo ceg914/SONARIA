@@ -68,9 +68,9 @@ def test_rule_checks_catch_mistakes():
 
 def test_no_counterexample_and_search_catches_wrong_numbers(monkeypatch):
     saved = load("clarinet/rule_search.json")
-    assert R.checks() == saved["checks"] and not any(found(v) for v in saved["checks"].values())
+    assert R.checks() == saved["checks"] and not any(found(v) for k, v in saved["checks"].items() if "1판" not in k)
     monkeypatch.setattr(R, "BREAK", 70)  # 적는 음과 나는 음을 섞은 경우
-    assert found(R.checks()["CLR-R-06"])
+    assert found(R.checks()["CLR-R-09"])
     monkeypatch.setattr(R, "LOWEST", 49)  # A 클라리넷의 최저음을 쓴 경우
     assert found(R.checks()["CLR-R-01"])
     monkeypatch.setattr(R, "HARD_HIGH", 85)
@@ -93,6 +93,21 @@ def test_held_core_fields_are_restricted():
     held = {f for f in ("transposition_semitones", "range_general_midi", "polyphony") if not all(
         any(C[i]["verdict"] in ("approved", "conditional") for i in C if C[i]["profile_field"] == f + p) for p in (("[0]", "[1]") if f.startswith("range") else ("",)))}
     assert held and all(app[f]["status"] == "restricted" for f in held)
+    # 음역이 제한 상태인 동안 규칙은 스스로 옥타브를 옮기지 않는다
+    if app["range_general_midi"]["status"] == "restricted":
+        for r in RULES["rules"]:
+            assert "옥타브" not in r["ai_action"] or "스스로 옥타브를 옮기지 않는다" in r["ai_action"], r["id"]
+
+
+def test_first_rule_wording_had_counterexamples():
+    """비교 검토가 찾은 반례: 12도 진행은 경계를 걸쳐도 손가락을 여럿 움직이지 않는다."""
+    c = R.checks()
+    assert found(c["CLR-R-06 (1판 문장)"]) == 14 and not found(c["CLR-R-06"])
+
+
+def test_release_is_built_from_the_claims():
+    out = load("clarinet/clarinet_approved.json")
+    assert ike_release.build(DATA, out["generated_from"]) == out
 
 
 def tiny_sf2(tmp_path, pad: bytes) -> Path:

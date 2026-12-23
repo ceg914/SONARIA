@@ -3,21 +3,22 @@
  "generated_by": "docs/ike/tools/ike_sources.py",
  "generated_from": [
   "docs/ike/flute/claims.json",
-  "docs/ike/harp/research.json"
+  "docs/ike/harp/research.json",
+  "docs/ike/clarinet/research.json"
  ],
  "note": "출처가 등록됐다고 새 악기의 주장이 승인되는 것은 아니다. 악기마다 문장을 찾아 다시 대조한다",
  "sites": {
   "timbreandorchestration.org": "Freund·Cutler(Extreme Orchestration)는 악기군마다 introduction·scoring 쪽이 있다. Prout 전사본도 여기 있다. 저자가 달라도 한 그룹으로 센다",
-  "personal.stevens.edu": "관현악법 강의록. 03b 현악·하프, 06b 목관. 옥타브 표기가 c3=가운데 도",
+  "personal.stevens.edu": "관현악법 강의록. 03b 현악·하프, 06b 목관, 07a 클라리넷, 15 주법 표(현·관·타악 칸, 종류를 밝히지 않음). 옥타브 표기가 c3=가운데 도",
   "philharmonia.co.uk": "악기별 소개(음역, 음역별 성격, 표기). www를 빼야 열린다",
   "andrewhugill.com": "The Orchestra: A User's Manual. /manuals/<악기>/index.html에 이조 여부 칸이 있다. Philharmonia와 같은 그룹",
   "www.berklee.edu": "악기별 작곡 안내 기사",
   "harpspectrum.org": "하프 전문. www를 빼야 열린다",
   "www.camac-harps.com": "하프 제작사 사양. 줄 번호는 하프 고유 방식",
-  "phys.unsw.edu.au": "악기 음향학(관악기 중심). www를 빼야 열린다",
-  "www.yamaha.com": "악기 안내. 하프 안내는 404",
-  "intmus.github.io": "음악이론 교재. 이조하는 악기와 하지 않는 악기 목록",
-  "mymusictheory.com": "관현악 악기 전체의 음자리표·이조 목록. 하프의 종류는 밝히지 않는다",
+  "phys.unsw.edu.au": "악기 음향학(관악기 중심). www를 빼야 열린다. 클라리넷은 음마다 쪽이 따로 있고(/music/clarinet/<음>.html) 음 이름은 B♭ 클라리넷의 적는 음",
+  "www.yamaha.com": "악기 안내. 한 쪽에 한 주제라 여러 쪽을 받아야 한다. 하프 안내는 404",
+  "intmus.github.io": "음악이론 교재. 이조하는 악기와 하지 않는 악기 목록. 음역표는 octatone.com으로 넘긴다",
+  "mymusictheory.com": "관현악 악기 전체의 음자리표·이조 목록. 클라리넷은 종류를 나눠 적고, 하프의 종류는 밝히지 않는다",
   "www.vsl.co.at": "본문이 스크립트로만 그려져 읽지 못함"
  },
  "sources": [
@@ -68,6 +69,27 @@
      "source_id": "SRC-HUGILL-2005",
      "fields": [
       "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Clarinet",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "cl_wiki_Clarinet",
+   "text_sha256": "1945fe1549a2d363620069b44f50601f0585060c0f153c5b6321f4aace0cbe5c",
+   "accessed": "2026-12-23",
+   "note": "클라리넷 가족 전체를 다룬다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-WIKI-CL",
+     "fields": [
+      "expression.timbre.altissimo",
+      "expression.timbre.chalumeau",
+      "structure.register_interval",
+      "techniques"
      ]
     }
    }
@@ -124,6 +146,12 @@
      "fields": [
       "techniques"
      ]
+    },
+    "clarinet": {
+     "source_id": "SRC-WIKI-FLUTTER",
+     "fields": [
+      "techniques"
+     ]
     }
    }
   },
@@ -139,6 +167,12 @@
    "used_by": {
     "flute": {
      "source_id": "SRC-WP-MULTI",
+     "fields": [
+      "polyphony"
+     ]
+    },
+    "clarinet": {
+     "source_id": "SRC-WIKI-MULTI",
      "fields": [
       "polyphony"
      ]
@@ -159,6 +193,24 @@
      "fields": [
       "polyphony",
       "structure.pedal_vs_lever"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Soprano clarinet — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Soprano_clarinet",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "cl_wiki_Soprano",
+   "text_sha256": "34d81d13f0be47d301dc1263a0f80f62faa28a8f6e7be4301812e9440b3b802f",
+   "accessed": "2026-12-23",
+   "note": "음역 표는 B♭ 클라리넷의 것이다(적는 음과 나는 음의 차이가 장2도)",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-WIKI-SOPRANO",
+     "fields": [
+      "range_general_midi"
      ]
     }
    }
@@ -249,6 +301,14 @@
      "fields": [
       "transposition_semitones"
      ]
+    },
+    "clarinet": {
+     "source_id": "SRC-INTMUS",
+     "fields": [
+      "notation",
+      "structure.transposition_by_type",
+      "transposition_semitones"
+     ]
     }
    }
   },
@@ -265,6 +325,14 @@
     "harp": {
      "source_id": "SRC-MYMUSICTHEORY",
      "fields": [
+      "transposition_semitones"
+     ]
+    },
+    "clarinet": {
+     "source_id": "SRC-MYMUSICTHEORY",
+     "fields": [
+      "notation",
+      "structure.transposition_by_type",
       "transposition_semitones"
      ]
     }
@@ -339,6 +407,53 @@
    }
   },
   {
+   "title": "HMU 397 Orchestration notes 07a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_07a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "cache_stem": "cl_stevens_07a",
+   "text_sha256": "715f10ae4858707c38bf91149cb5f4f3a1714f8a6c08eb5a12fc6c56c8db9844",
+   "accessed": "2026-12-23",
+   "note": "'In Orch 1 we will use only the Bb and Bb Bass Clarinets'라고 밝히고 베이스는 따로 절을 둔다. 옥타브는 C3 = 가운데 도로 적는다(같은 문서의 바순 절에 밝힘)",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-STEVENS-07A",
+     "fields": [
+      "breath",
+      "difficulty.break_crossing",
+      "difficulty.fast_scales",
+      "difficulty.key_choice",
+      "expression.dynamic_range",
+      "expression.timbre.altissimo",
+      "expression.timbre.chalumeau",
+      "expression.timbre.clarion",
+      "family",
+      "physical_limits.break_crossing",
+      "physical_limits.glissando_direction",
+      "range_general_midi",
+      "structure.break",
+      "techniques",
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "HMU 397 Orchestration notes 07b (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_07b.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "cache_stem": "cl_stevens_07b",
+   "text_sha256": "93eaf61fafedeb4e2cc5898f13b38f2e6f549d80c64c83e38b23f1eca26bb96d",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-STEVENS-07B",
+     "fields": []
+    }
+   }
+  },
+  {
    "title": "HMU 397A Orchestration, Class Notes 15 (Andy Brick, Stevens Institute of Technology)",
    "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_15.html",
    "kind": "secondary",
@@ -352,6 +467,32 @@
      "fields": [
       "envelope",
       "techniques"
+     ]
+    },
+    "clarinet": {
+     "source_id": "SRC-STEVENS-15",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet — Philharmonia Orchestra instrument guide",
+   "url": "https://philharmonia.co.uk/resources/instruments/clarinet/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "cl_phil",
+   "text_sha256": "53d1d8d8480b143bdd4def47dd5497ed041e3fa81d1ecfe20b6d93aaaee86b35",
+   "accessed": "2026-12-23",
+   "note": "종류를 밝히지 않는다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-PHIL",
+     "fields": [
+      "expression.orchestral_use",
+      "expression.timbre.clarion",
+      "range_general_midi"
      ]
     }
    }
@@ -394,6 +535,51 @@
      "fields": [
       "envelope",
       "physical_limits"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet (and saxophone) articulations — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/articulations.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "cl_unsw_articulations",
+   "text_sha256": "6947a43dd33b7e5e234480538771427a8de66c2c35d55b9800a1743dcf48d66c",
+   "accessed": "2026-12-23",
+   "note": "사람이 연주한 예는 'The note is D3 (written E3), the lowest on the Bb clarinet'와 'C5 (sounding Bb4 on this transposing instrument)'로 B♭ 악기다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-UNSW-ARTIC",
+     "fields": [
+      "range_general_midi",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet acoustics: an introduction — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/jw/clarinetacoustics.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "cl_unsw_acoustics",
+   "text_sha256": "4e5258d3681ffb3df6a7763fa18eb798b578fdbe94b43c9200576f7ff98d3374",
+   "accessed": "2026-12-23",
+   "note": "'D3 is written as E3 for the Bb clarinet. Hereafter we refer only to the written pitch.'라고 밝힌 뒤로는 B♭ 클라리넷의 적는 음으로 설명한다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-UNSW-INTRO",
+     "fields": [
+      "difficulty.altissimo",
+      "expression.timbre.clarion",
+      "expression.timbre.throat",
+      "physical_limits.break_crossing",
+      "polyphony",
+      "structure.break",
+      "structure.register_fingering",
+      "techniques",
+      "transposition_semitones"
      ]
     }
    }
@@ -445,6 +631,81 @@
      "source_id": "SRC-UNSW-ALMEIDA",
      "fields": [
       "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet acoustics — B4 — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/music/clarinet/B4.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "cl_unsw_note_B4",
+   "text_sha256": "94637f012d1d82389f59e47bff00064bb008239ca7219b7a294b9ea0bba12881",
+   "accessed": "2026-12-23",
+   "note": "첫 줄이 'Bb clarinet'. 음 이름은 적는 음",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-UNSW-B4",
+     "fields": [
+      "difficulty.break_crossing",
+      "expression.timbre.chalumeau",
+      "structure.register_interval"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet acoustics — C7 — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/music/clarinet/C7.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "cl_unsw_note_C7",
+   "text_sha256": "f727fb5ab52513324ace7af358bb79519f7370aa3ef7abff235155bb7d77030c",
+   "accessed": "2026-12-23",
+   "note": "첫 줄이 'Bb clarinet'. 음 이름은 적는 음",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-UNSW-C7",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet acoustics — C#7 — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/music/clarinet/Csharp7.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "cl_unsw_note_Csharp7",
+   "text_sha256": "ac7c5178edf2fedfe67257eaa71a05a0244056f7df7182738161fdcbf2f3e474",
+   "accessed": "2026-12-23",
+   "note": "첫 줄이 'Bb clarinet'. 음 이름은 적는 음",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-UNSW-CS7",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Clarinet acoustics (index) — UNSW Music Acoustics",
+   "url": "https://phys.unsw.edu.au/music/clarinet/index.html",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "cache_stem": "cl_unsw_index",
+   "text_sha256": "c0e1f447e5b9f6ee81f757c26b57206ef704256ecabd0f60938b8d260551ba42",
+   "accessed": "2026-12-23",
+   "note": "'We have measured these for standard fingerings on a Bb clarinet'",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-UNSW-INDEX",
+     "fields": [
+      "physical_limits.awkward_fingerings",
+      "polyphony"
      ]
     }
    }
@@ -554,6 +815,12 @@
      "fields": [
       "notation"
      ]
+    },
+    "clarinet": {
+     "source_id": "SRC-MUSESCORE",
+     "fields": [
+      "range_general_midi"
+     ]
     }
    }
   },
@@ -607,6 +874,63 @@
       "polyphony",
       "techniques",
       "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Woodwinds — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "cl_tor_woodwinds",
+   "text_sha256": "2d18209fc8fd414ef1bd69540590ee56b10def6e5c1152d42ae7f9d107b59021",
+   "accessed": "2026-12-23",
+   "note": "목관 전체를 다루는 글",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-TOR-WW",
+     "fields": [
+      "physical_limits.glissando_direction",
+      "polyphony",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Woodwinds | The Clarinet Family — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/clarinet-family",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "cl_tor_clarinet_family",
+   "text_sha256": "320f0b0385f0e790752148bf5484be76b7de7c3d49e81f155f9550f61177fb28",
+   "accessed": "2026-12-23",
+   "note": "주 클라리넷(B♭·A)을 먼저 다루고 E♭, 베이스, 콘트라알토를 절을 나눠 따로 다룬다. 베이스 절이 앞의 음역 설명을 'the main B♭ clarinet'의 것이라고 부른다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-TOR-CL",
+     "fields": [
+      "breath",
+      "difficulty.altissimo",
+      "difficulty.break_crossing",
+      "difficulty.fast_scales",
+      "difficulty.key_choice",
+      "expression.dynamic_range",
+      "expression.orchestral_use",
+      "expression.timbre.altissimo",
+      "expression.timbre.chalumeau",
+      "expression.timbre.clarion",
+      "expression.timbre.throat",
+      "family",
+      "physical_limits.downward_slur",
+      "polyphony",
+      "range_general_midi",
+      "structure.break",
+      "structure.register_fingering",
+      "structure.register_interval",
+      "structure.transposition_by_type",
+      "techniques"
      ]
     }
    }
@@ -719,6 +1043,76 @@
      "source_id": "SRC-CAMAC-TRIANON",
      "fields": [
       "structure.string_count"
+     ]
+    }
+   }
+  },
+  {
+   "title": "The clarinet—unique among wind instruments? — Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/mechanism/mechanism005.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "cl_yam_mechanism005",
+   "text_sha256": "3c62880264f3a1f0174cf1b9cdeab423d46d331d3d8f8b08d1668b5a162a204c",
+   "accessed": "2026-12-23",
+   "note": "A와 B♭ 클라리넷을 나누어 설명한다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-YAM-AB",
+     "fields": [
+      "difficulty.key_choice"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Fingering diagram for the clarinet — Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/play/play002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "cl_yam_play002",
+   "text_sha256": "b022cb4661f1057c3e7e760ef5774c01591643efbb4dc50a2aeaba4b04103601",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-YAM-FINGER",
+     "fields": [
+      "physical_limits.awkward_fingerings"
+     ]
+    }
+   }
+  },
+  {
+   "title": "The birth of the clarinet — Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/structure/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "cl_yam_structure",
+   "text_sha256": "790abc451167f3f2018c94a8bdb22f537987c2d7b35e0f2d924a20c28a9fb392",
+   "accessed": "2026-12-23",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-YAM-ORIGIN",
+     "fields": [
+      "family"
+     ]
+    }
+   }
+  },
+  {
+   "title": "The modern clarinet — Yamaha Musical Instrument Guide",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/clarinet/structure/structure002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "cache_stem": "cl_yam_structure002",
+   "text_sha256": "75727aafff14e12e117ca6bf75c45f57ad3a10ac4a594d537472742b0581c052",
+   "accessed": "2026-12-23",
+   "note": "종류마다 항목을 나눈다",
+   "used_by": {
+    "clarinet": {
+     "source_id": "SRC-YAM-FAMILY",
+     "fields": [
+      "expression.orchestral_use"
      ]
     }
    }

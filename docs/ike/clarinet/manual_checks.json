@@ -1,0 +1,348 @@
+{
+ "schema": "ike.manual_checks.v1",
+ "note": "도구가 판단하지 못하는 항목(프로토콜 11장 M01~M04)의 확인 기록. 문장이나 목록이 바뀌면 그 기록은 무효다",
+ "checks": [
+  {
+   "code": "M01",
+   "claim": "CLR-I-001",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [2]",
+   "decision": "ok",
+   "reason": "Stevens 07a 클라리넷 절의 Sound Production 설명이다. 비교 검토가 더하라고 짚은 근거다",
+   "by": "본 세션(근거를 더한 뒤 본문에서 확인)"
+  },
+  {
+   "code": "M03",
+   "claim": "CLR-I-002",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "적는 음과 나는 음의 비교이고 근거가 직접 말한다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-004",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2, 3, 4]",
+   "decision": "ok",
+   "reason": "[1]과 [2]는 절, [3]은 표 제목, [4]는 악기 id로 B♭임이 확인된다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "CLR-I-004",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "UNSW가 'the lowest on the Bb clarinet'라고 한다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-005",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "TOR는 주 클라리넷 절, MuseScore는 B♭ 항목이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-006",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [2, 3]",
+   "decision": "ok",
+   "reason": "표와 악기 항목이 B♭의 것이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-007",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [4]",
+   "decision": "ok",
+   "reason": "A조 이조 악기 일반의 규칙이고 A 클라리넷은 [2]가 직접 말한다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "CLR-I-007",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "음높이 비교이고 근거와 같다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-009",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "클라리넷 쪽이고 측정이 B♭이라고 밝힌다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-010",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 클라리넷 본문이고 적는 음이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-012",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "앞 문장들이 클라리넷을 말한다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-013",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 클라리넷의 브레이크 설명이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-014",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 브레이크를 두고 한 말이다",
+   "by": "비교 검토 세션(clarinet/review.json). 문장은 바뀌었으나 가리키는 인용문은 1판과 같음"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-015",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "샬뤼모 음역 설명 안의 문장이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "CLR-I-015",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "가장 낮은 음역이라는 위치 표현이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-016",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1, 2]",
+   "decision": "ok",
+   "reason": "클라리온 음역 설명이다. UNSW의 앞 문장이 스피커 키를 쓴 뒤라고 밝힌다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-017",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "클라리넷 음역 설명 안의 문장이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "CLR-I-017",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "가장 높은 음역이라는 위치 표현이고 시작점이 갈린다고 적었다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-018",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "TOR의 스로트 음 설명이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "CLR-I-018",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "원문이 'the least colorful'이라는 최상급이다. 한 단체뿐이라 보류가 맞다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-019",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 클라리넷의 높은 음역 설명이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-020",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "대명사가 가리키는 것이 클라리넷이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-023",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "같은 문장 앞부분에 'on a clarinet'이 있다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-025",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 클라리넷 본문이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-026",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "클라리넷 연주자를 대상으로 한 실험이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-027",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "TOR는 같은 문장에 클라리넷이 있고 Stevens는 클라리넷 절이다",
+   "by": "비교 검토 세션(clarinet/review.json). 문장은 바뀌었으나 가리키는 인용문은 1판과 같음"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-028",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "CLR-I-027과 같다",
+   "by": "비교 검토 세션(clarinet/review.json). 문장은 바뀌었으나 가리키는 인용문은 1판과 같음"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-029",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "같은 문장에 'Articulation on the clarinet'이 있다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-031",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "TOR 주 클라리넷 절의 문장이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-032",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "TOR 주 클라리넷 절의 문장이다",
+   "by": "비교 검토 세션(clarinet/review.json). 문장은 바뀌었으나 가리키는 인용문은 1판과 같음"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-034",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "둘 다 클라리넷의 글리산도 설명이다",
+   "by": "비교 검토 세션(clarinet/review.json). 문장은 바뀌었으나 가리키는 인용문은 1판과 같음"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-035",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "클라리넷 글리산도 절이다",
+   "by": "비교 검토 세션(clarinet/review.json). 문장은 바뀌었으나 가리키는 인용문은 1판과 같음"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-036",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "'The instrument'가 클라리넷을 가리킨다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-037",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "Stevens 클라리넷 절의 'The instrument'다",
+   "by": "비교 검토 세션(clarinet/review.json). 문장은 바뀌었으나 가리키는 인용문은 1판과 같음"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-038",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "TOR 주 클라리넷 절의 서브톤 설명이다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "CLR-I-038",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "원문이 'all but the highest register'다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-039",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 2]",
+   "decision": "ok",
+   "reason": "둘 다 바로 앞에서 A와 B♭ 클라리넷을 말한다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "CLR-I-040",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 2]",
+   "decision": "ok",
+   "reason": "[0]은 B♭ 항목이고 [2]는 클라리넷 발췌 설명이다. [2]는 두 대의 유니즌이라는 점만 적어 둔다",
+   "by": "비교 검토 세션(clarinet/review.json)"
+  }
+ ]
+}

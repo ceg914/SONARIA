@@ -16,8 +16,8 @@
   },
   {
    "profile_id": "profile.clarinet.bb_soprano",
-   "data": null,
-   "status": "not_researched"
+   "data": "docs/ike/clarinet/clarinet_approved.json",
+   "status": "partial"
   }
  ],
  "patches": [
@@ -79,6 +79,19 @@
    "sha256": "916aaca6b0eb9f9083eb42399614acb2ff4ec72ce28dffff1814592a9696b479",
    "library": "MuseScore General Lite",
    "license": "MIT(일부 PD·CC0)",
+   "knowledge": "profile.clarinet.bb_soprano",
+   "kinship": "substitute",
+   "recorded_instrument": null,
+   "measurement": null,
+   "claims": null,
+   "note": "SoundFont의 GM 71번. 위와 같다"
+  },
+  {
+   "patch_id": "gm.timgm6mb.clarinet",
+   "file": "/usr/share/sounds/sf2/TimGM6mb.sf2",
+   "sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+   "library": "TimGM6mb",
+   "license": "GPL-2.0",
    "knowledge": "profile.clarinet.bb_soprano",
    "kinship": "substitute",
    "recorded_instrument": null,
