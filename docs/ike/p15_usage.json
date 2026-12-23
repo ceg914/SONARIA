@@ -131,21 +131,21 @@
  },
  "main_session": {
   "note": "이 대화. 도구 개발, 시험, 문서가 섞여 있다. 이 파일을 만든 때까지의 값이고 마지막 전달까지 쓴 몫은 들어 있지 않다",
-  "responses": 224,
-  "new_tokens": 2652865,
-  "output_tokens": 437813,
-  "cache_read": 57537348
+  "responses": 229,
+  "new_tokens": 2673297,
+  "output_tokens": 442589,
+  "cache_read": 58596318
  },
  "all": {
-  "new_tokens": 3297472,
-  "output_tokens": 526980,
-  "cache_read": 58623574
+  "new_tokens": 3317904,
+  "output_tokens": 531756,
+  "cache_read": 59682544
  },
  "compare_harp_p1": {
   "independent_last_context": 504895,
   "independent_new_tokens": 613896,
   "start_context": 183736,
   "main_new_tokens": 1124291,
-  "note": "하프는 주장 45개(음원·엔진 문장 15개 포함), 블라인드 질문 10개. 클라리넷은 42개(음원 문장 0), 질문 16개. 일의 양이 다르다"
+  "note": "하프는 주장 45개(음원·엔진 문장 15개 포함), 블라인드 질문 10개. 클라리넷은 문헌 주장 42개, 질문 16개이고 음원 문장 22개는 도구가 찍어 검토에 보내지 않았다. 일의 양이 다르다"
  }
 }
