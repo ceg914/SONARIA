@@ -421,5 +421,5 @@ S2-07g에서 판정 대상이 아닌 스레드 1·64트랙의 늦은 콜백이 8
 
 ### 13.3 확인하지 않은 것
 
-- Windows 실기기. CI 결과는 `docs/step2_evidence/ci_runs.md`에 적는다.
+- Windows 실기기. Linux·Windows CI에서는 S2-10l이 합성 음원으로 PASS했다. CI 전체는 두 플랫폼 모두 실패 상태인데, 실패한 시험은 수정 전과 같다(`docs/step2_evidence/ci_runs.md`).
 - 실시간 재생. 재생 중에는 읽기를 기다릴 수 없어 같은 원리로 음이 끊길 가능성이 남아 있다. 재지 않았다(TD-33).
