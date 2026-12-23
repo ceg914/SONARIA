@@ -34,6 +34,13 @@ is_hard_high = lambda m: m >= HARD_HIGH  # noqa: E731
 crosses_break = lambda a, b: (a <= BREAK) != (b <= BREAK)  # noqa: E731
 
 
+def break_fingers(a: int, b: int) -> bool | None:
+    """여러 손가락을 한꺼번에 움직이는가. 자료가 말하는 것은 경계 바로 양쪽의 두 음과, 레지스터 키만 더하는 12도뿐이다."""
+    if {a, b} == {BREAK, BREAK + 1}:
+        return True
+    return False if abs(a - b) == TWELFTH and crosses_break(a, b) and not is_hard_high(max(a, b)) else None  # 12도 운지는 적는 음 C6까지다(CLR-I-012)
+
+
 def written_key(fifths: int) -> int:
     """나는 조의 조표(올림표 +, 내림표 −) → 적는 조의 조표. 장2도 위는 5도 두 번 위다. 7개를 넘으면 이명동음 조."""
     k = fifths + 7 * -SHIFT % 12
@@ -74,6 +81,15 @@ def register_key_open(m: int) -> bool | None:
     return None if m < first else m >= first + 19
 
 
+def fingers(a: int, b: int) -> bool | None:
+    """운지표로 본 경우. 경계 아래 음은 구멍을 다 연 자리, 위 음은 다 막은 자리다(UNSW B4 쪽: 손가락 여덟과 엄지). 12도는 같은 운지에 키 하나만 더한다."""
+    low, high = sorted((a, b))
+    if register_key_open(low) is False and register_key_open(high):
+        same_holes, all_open, all_closed = high - low == 19 and high <= 84 - 2, bool(register_key_open(low + 1)), not register_key_open(high - 1)
+        return False if same_holes else True if all_open and all_closed else None
+    return None
+
+
 def scale(fifths: int) -> list[tuple[int, int]]:
     """조표의 장음계를 (글자 번호, 음 이름)으로."""
     tonic, letter = fifths * 7 % 12, fifths * 4 % 7
@@ -93,7 +109,8 @@ def checks() -> dict:
     add("CLR-R-02 조표", "적는 조의 음계를 장2도 내리면 나는 조의 음계인가, 조표가 7개 이내인가", range(-7, 8),
         lambda f: abs(written_key(f)) <= 7 and [(p - 2) % 12 for _, p in scale(written_key(f))] == [p for _, p in scale(f)], lambda f: True)
     pairs = list(itertools.combinations(MEASURED, 2))
-    add("CLR-R-06", "두 음 사이에서 레지스터 키가 바뀌는가", pairs, lambda c: crosses_break(*c), lambda c: register_key_open(c[0]) != register_key_open(c[1]))
+    add("CLR-R-06", "여러 손가락을 한꺼번에 움직이는가", pairs, lambda c: break_fingers(*c), lambda c: fingers(*c))
+    add("CLR-R-06 (1판 문장)", "68 이하와 69 이상을 오가면 여러 손가락을 한꺼번에 움직이는가", pairs, lambda c: crosses_break(*c) or None, lambda c: fingers(*c))
     add("CLR-R-09", "브레이크 표시가 레지스터 키가 바뀌는 음정에만 붙는가", pairs, lambda c: "브레이크를 걸침" in trill_flags(*c), lambda c: register_key_open(c[0]) != register_key_open(c[1]))
     add("CLR-R-04", "알티시모(12도 운지가 끝난 다음 음부터)인가", MEASURED, is_hard_high, lambda m: m >= round(69 + 12 * math.log2(147 / 440)) + 19 + 14)
     return out
@@ -117,7 +134,7 @@ def main() -> int:
         a.search.write_text(json.dumps({"schema": "ike.rule_search.v2", "instrument": "clarinet", "rules_rev": rules["rev"], "checks": c, "not_searchable": no,
                                         "note": "not_searchable은 셀 수 있는 조건이 없는 규칙이다. 반례가 없다는 뜻이 아니라 찾아보지 못했다는 뜻이다"}, ensure_ascii=False, indent=1), encoding="utf-8")
         print({k: (v["judged"], found(v)) for k, v in c.items()}, "탐색하지 못한 규칙", no)
-        bad += [k for k, v in c.items() if found(v)]
+        bad += [k for k, v in c.items() if found(v) and "1판" not in k]
     return bool(bad)
 
 

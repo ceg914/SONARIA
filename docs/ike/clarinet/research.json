@@ -4,16 +4,21 @@
  "profile_id": "profile.clarinet.bb_soprano",
  "default_subject": "관현악에서 쓰는 표준형 B♭ 소프라노 클라리넷(가장 낮은 적는 음이 E3), 표준 연주",
  "criteria_version": "v3",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-23",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-23",
+   "what": "비교 검토 반영. 문장, 범위, 조건을 고친 주장 7개는 재확인 전"
   }
  ],
  "baseline": {
-  "git_commit": "f2a9f61",
+  "git_commit": "ed9c6cf",
   "frozen_files": {
    "docs/ike/clarinet/blind_questions.json": "ba12796aa8bb0cf916a0d012a08debc447881475ce75f69918598c0d5232d072",
    "docs/ike/clarinet/blind.json": "ba1873c163e70ca3b4d964ff328e5d7ee5ab2d12adb810ab1b44b6503b0201ea",
@@ -298,6 +303,16 @@
      "excerpt_type": "sentence",
      "found_by": "research",
      "note": "종류 클라리넷 전체: B♭도 든다"
+    },
+    {
+     "source_id": "SRC-STEVENS-07A",
+     "locator": "Sound Production 절",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "contains a  single reed",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "종류 B♭(강의가 B♭과 베이스만 쓴다고 밝히고 베이스는 따로 둠): 리드가 한 장이라는 부분"
     }
    ],
    "conflicts": [],
@@ -306,8 +321,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -319,6 +336,26 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 리드 한 장을 직접 말하는 둘째 단체를 더함. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ],
    "counter_search": "읽은 문서에서 클라리넷을 겹리드나 금관으로 분류한 문장을 찾았으나 없었다"
@@ -382,13 +419,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "K01",
      "match": "same",
      "ref": "docs/ike/clarinet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -398,6 +437,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -442,8 +491,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -453,6 +504,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -536,6 +597,17 @@
      "excerpt_type": "table_value",
      "found_by": "research",
      "note": "종류 밝히지 않음: 146 Hz는 D3(146.8 Hz)에 가깝다. 음 이름은 자료에 없다"
+    },
+    {
+     "source_id": "SRC-TOR-CL",
+     "locator": "B♭ and A Clarinets 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the A clarinet does allow for writing a concert C♯3",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "종류 A: B♭과 나누는 근거",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
     }
    ],
    "conflicts": [],
@@ -547,13 +619,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "K02",
      "match": "same",
      "ref": "docs/ike/clarinet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -565,6 +639,26 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 범위에 쓴 A 클라리넷의 최저음 근거를 더함. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ]
   },
@@ -610,13 +704,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "K03",
      "match": "same",
      "ref": "docs/ike/clarinet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -626,6 +722,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -700,6 +806,17 @@
      "excerpt_type": "table_value",
      "found_by": "research",
      "note": "종류 밝히지 않음: 2.1 kHz는 C7 근처다. 적는 음인지 나는 음인지, 어느 종류인지 밝히지 않는다"
+    },
+    {
+     "source_id": "SRC-UNSW-C7",
+     "locator": "Sound Clip",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "You can hear C7 \n played",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "종류 B♭: 운지의 임피던스가 아니라 연주한 소리라는 근거. 같은 단체라 수는 늘지 않는다",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
     }
    ],
    "conflicts": [],
@@ -708,13 +825,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "K03",
      "match": "same",
      "ref": "docs/ike/clarinet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -726,6 +845,26 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토: 소리를 들을 수 있다는 문장을 더함. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ],
    "hold_reason": "insufficient_sources",
@@ -792,6 +931,16 @@
      "excerpt_type": "sentence",
      "found_by": "research",
      "note": "종류 A"
+    },
+    {
+     "source_id": "SRC-TOR-CL",
+     "locator": "Bass Clarinet 절",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "notes written in bass clef sound down a M2nd",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "종류 B♭ 베이스: 일부 작곡가(주로 프랑스)가 쓴 방식"
     }
    ],
    "conflicts": [],
@@ -804,8 +953,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -817,6 +968,26 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 범위에 쓴 낮은음자리표 방식의 근거를 더함. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ]
   },
@@ -840,6 +1011,16 @@
      "excerpt_type": "sentence",
      "found_by": "research",
      "note": "종류 B♭: 리드의 진동을 말한다. 한 번에 한 음이라는 연주 규칙으로 말하지는 않는다"
+    },
+    {
+     "source_id": "SRC-WIKI-MULTI",
+     "locator": "첫 문단",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "one that generally produces only one note at a time",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "종류 목관 전체: 단선율 악기의 정의이고 관악기와 리드 악기를 거기에 넣는다. 클라리넷을 따로 말하지는 않는다"
     }
    ],
    "conflicts": [],
@@ -848,14 +1029,16 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "K04",
      "match": "not_found",
      "ref": "docs/ike/clarinet/blind.json",
      "note": "블라인드도 '보통 연주에서는 한 번에 한 음'이라는 말을 자료에서 찾지 못했다"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -867,11 +1050,31 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 hold(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토: 단선율 악기를 정의하는 문장을 더함. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ],
    "hold_reason": "insufficient_sources",
    "needed": "클라리넷이 보통 한 번에 한 음을 낸다고 직접 말하는 비백과 자료 둘",
-   "notes": "플루트 때와 같다. 너무 당연해서 자료가 말하지 않는다. 규칙에 따라 추론으로 채우지 않는다"
+   "notes": "악기 일반을 두고 말한 백과류가 하나 있을 뿐이다. 클라리넷이 보통 한 번에 한 음을 낸다고 말한 비백과 자료는 찾지 못했다. 규칙에 따라 추론으로 채우지 않는다"
   },
   {
    "id": "CLR-I-009",
@@ -913,6 +1116,16 @@
      "excerpt_type": "sentence",
      "found_by": "blind",
      "note": "종류 목관 전체: 클라리넷을 따로 말하지 않는다"
+    },
+    {
+     "source_id": "SRC-TOR-CL",
+     "locator": "자료 목록",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Fingering for multiphonics and microtones on the clarinet.",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "종류 밝히지 않음: 바깥 자료를 소개하는 말이라 직접 진술로 세지 않는다"
     }
    ],
    "conflicts": [],
@@ -921,14 +1134,16 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "K04",
      "match": "same",
      "ref": "docs/ike/clarinet/blind.json",
      "note": "블라인드는 '낼 수 있다'고 답했다. 근거 단체 수가 모자라 보류"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -940,11 +1155,32 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토: TOR가 소개하는 바깥 자료의 제목을 부분 근거로 더함. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ],
    "hold_reason": "insufficient_sources",
    "needed": "B♭ 클라리넷의 멀티포닉을 직접 말하는 비백과 자료 하나 더",
-   "technique": "multiphonics"
+   "technique": "multiphonics",
+   "notes": "UNSW는 알맞은 앙부쉬르로 흔히 가능하다고 한다"
   },
   {
    "id": "CLR-I-010",
@@ -1008,8 +1244,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1021,8 +1259,29 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 둘째 경계를 말하는 자료가 하나 있음을 적음. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
-   ]
+   ],
+   "notes": "Stevens는 'concert Bb4 and Bnat4'에도 비슷한 경계가 있다고 한다. 다른 자료에는 없고 이 문서의 concert 표기는 엇갈리게 쓰여 승인하지 않는다"
   },
   {
    "id": "CLR-I-011",
@@ -1072,8 +1331,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1083,6 +1344,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1129,8 +1400,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1140,6 +1413,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1185,8 +1468,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1198,6 +1483,16 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
     }
    ]
   },
@@ -1207,8 +1502,8 @@
    "profile_field": "difficulty.break_crossing",
    "tier": "T2",
    "claim_type": "fact",
-   "statement": "숙련된 연주자에게는 브레이크를 넘는 일이 큰 문제가 되지 않는다고 한다.",
-   "scope": "B♭ 소프라노 클라리넷",
+   "statement": "직업 연주자에게는 브레이크를 넘는 일이 큰 문제가 되지 않는다고 한다.",
+   "scope": "B♭ 소프라노 클라리넷. 직업 연주자라는 조건은 Stevens의 말이다. TOR는 조건 없이 이제 큰 걱정거리가 아닌 듯하다고 한다. Stevens도 조심해서 쓰라고 덧붙인다. UNSW는 경계 양쪽의 음색과 세기 차이를 감추는 일이 모든 연주자의 문제라고 한다",
    "basis": "direct",
    "premises": [
     "CLR-I-010"
@@ -1233,18 +1528,30 @@
      "excerpt_type": "sentence",
      "found_by": "research",
      "note": "종류 B♭·A(주 클라리넷 절): 브레이크를 두고 한 말"
+    },
+    {
+     "source_id": "SRC-UNSW-B4",
+     "locator": "첫 문단",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The break is not only awkward for the fingers",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "종류 B♭: 손가락이 어색하고, 경계 양쪽의 음색과 세기 차이를 감추는 일이 모든 연주자의 문제라고 한다. 문장과 엇갈리는 쪽의 근거"
     }
    ],
    "conflicts": [],
    "verdict": "conditional",
    "approved_value": "not_a_problem_for_professionals",
    "conditions": [
-    "숙련된 연주자일 때. 준프로와 많은 아마추어에게는 문제가 될 수 있다(Stevens)"
+    "직업 연주자일 때. 준프로와 많은 아마추어에게는 문제가 될 수 있다(Stevens)"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1256,6 +1563,27 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 근거는 직업 연주자(professional)만 말한다. 경계 양쪽의 소리 차이를 감추는 일이 모든 연주자의 문제라는 UNSW의 말도 빠져 있었다 (문장과 적용 범위을 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "숙련된 연주자에게는 브레이크를 넘는 일이 큰 문제가 되지 않는다고 한다."
     }
    ]
   },
@@ -1317,8 +1645,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1328,6 +1658,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1393,8 +1733,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1406,8 +1748,29 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 위 끝이 갈린다는 것을 적음. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
-   ]
+   ],
+   "notes": "Stevens는 클라리노를 'Bnat3-C4'(환산하면 적는 음 B4~C5)로 적는다. 위키백과는 C6까지다"
   },
   {
    "id": "CLR-I-017",
@@ -1458,8 +1821,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1469,6 +1834,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1512,8 +1887,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1523,6 +1900,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1574,8 +1961,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1587,8 +1976,29 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 두 자료가 말하는 어려움이 다르다는 것을 적음. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
-   ]
+   ],
+   "notes": "TOR는 소리를 조절하기 어렵다고 하고, 연주하기 어렵다는 말은 UNSW가 한다"
   },
   {
    "id": "CLR-I-020",
@@ -1628,8 +2038,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1641,8 +2053,29 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 단서를 적음. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
-   ]
+   ],
+   "notes": "TOR는 '비교적' 긴 음이라고 하고, Stevens는 '어떤 경우에는'이라는 단서를 붙인다"
   },
   {
    "id": "CLR-I-021",
@@ -1661,8 +2094,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1672,6 +2107,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1708,8 +2153,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1719,6 +2166,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1757,6 +2214,16 @@
      "excerpt_type": "heading",
      "found_by": "research",
      "note": "종류 B♭(강의가 B♭과 베이스만 쓴다고 밝히고 베이스는 따로 둠): 주법 목록에 이름만 있다"
+    },
+    {
+     "source_id": "SRC-STEVENS-15",
+     "locator": "관악기 칸",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Slurred (not tongued)\n Best = All",
+     "excerpt_type": "table_value",
+     "found_by": "review",
+     "note": "종류 밝히지 않음: 관악기 전체를 말한다. 모든 관악기에 알맞다고 한다. 클라리넷을 따로 말하지는 않는다"
     }
    ],
    "conflicts": [],
@@ -1765,8 +2232,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1778,11 +2247,32 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토: 둘째 자료를 찾았으나 종류를 밝히지 않아 부분 근거로 둠. 승인하자는 제안은 받아들이지 않음: 종류를 밝히지 않은 자료는 직접 근거로 세지 않는다고 조사 전에 정했다. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ],
    "hold_reason": "insufficient_sources",
    "needed": "클라리넷의 슬러를 문장으로 말하는 비백과 자료 하나 더(TOR와 다른 단체)",
-   "technique": "legato"
+   "technique": "legato",
+   "notes": "할 수 없다는 뜻이 아니다. 관악기 전체를 말한 자료를 근거로 셀지는 기준을 바꾸는 일이라 사용자가 정할 문제다"
   },
   {
    "id": "CLR-I-024",
@@ -1812,8 +2302,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1823,6 +2315,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1868,8 +2370,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1879,6 +2383,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -1915,6 +2429,16 @@
      "excerpt_type": "heading",
      "found_by": "research",
      "note": "종류 B♭(강의가 B♭과 베이스만 쓴다고 밝히고 베이스는 따로 둠): 주법 목록에 이름만 있다"
+    },
+    {
+     "source_id": "SRC-STEVENS-15",
+     "locator": "관악기 칸",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Staccato: \n Shorter articulation of\n note than normal. \n Best = All",
+     "excerpt_type": "table_value",
+     "found_by": "review",
+     "note": "종류 밝히지 않음: 관악기 전체를 말한다. 모든 관악기에 알맞다고 한다. 클라리넷을 따로 말하지는 않는다"
     }
    ],
    "conflicts": [],
@@ -1923,8 +2447,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1936,11 +2462,32 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토: 둘째 자료를 찾았으나 종류를 밝히지 않아 부분 근거로 둠. 승인하자는 제안은 받아들이지 않음: 종류를 밝히지 않은 자료는 직접 근거로 세지 않는다고 조사 전에 정했다. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
    ],
    "hold_reason": "insufficient_sources",
    "needed": "클라리넷의 스타카토를 문장으로 말하는 비백과 자료 하나 더(UNSW와 다른 단체)",
-   "technique": "staccato"
+   "technique": "staccato",
+   "notes": "할 수 없다는 뜻이 아니다. 관악기 전체를 말한 자료를 근거로 셀지는 기준을 바꾸는 일이라 사용자가 정할 문제다"
   },
   {
    "id": "CLR-I-027",
@@ -1948,8 +2495,8 @@
    "profile_field": "techniques",
    "tier": "T2",
    "claim_type": "fact",
-   "statement": "숙련된 연주자는 더블 텅잉을 쓸 수 있다고 한다.",
-   "scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens) 흔히 쓰지 않는다(TOR). 빠르기를 숫자로 말한 자료는 없다",
+   "statement": "직업 연주자는 더블 텅잉을 쓸 수 있다고 한다.",
+   "scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens), 플루트보다 덜 어울리고 덜 흔하다(TOR). 빠르기를 숫자로 말한 자료는 없다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1978,12 +2525,14 @@
    "verdict": "conditional",
    "approved_value": "possible",
    "conditions": [
-    "숙련된 연주자일 때(Stevens)"
+    "직업 연주자일 때(Stevens)"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -1995,6 +2544,27 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: '숙련된'은 근거의 professionals보다 넓고, '흔히 쓰지 않는다'는 플루트와 견준 말을 절대적인 말로 바꾼 것이었다 (문장과 적용 범위을 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "숙련된 연주자는 더블 텅잉을 쓸 수 있다고 한다."
     }
    ],
    "technique": "double_tongue"
@@ -2005,8 +2575,8 @@
    "profile_field": "techniques",
    "tier": "T2",
    "claim_type": "fact",
-   "statement": "숙련된 연주자는 트리플 텅잉을 쓸 수 있다고 한다.",
-   "scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens) 흔히 쓰지 않는다(TOR). 빠르기를 숫자로 말한 자료는 없다",
+   "statement": "직업 연주자는 트리플 텅잉을 쓸 수 있다고 한다.",
+   "scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens), 플루트보다 덜 어울리고 덜 흔하다(TOR). 빠르기를 숫자로 말한 자료는 없다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -2035,12 +2605,14 @@
    "verdict": "conditional",
    "approved_value": "possible",
    "conditions": [
-    "숙련된 연주자일 때(Stevens)"
+    "직업 연주자일 때(Stevens)"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2052,6 +2624,27 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: '숙련된'은 근거의 professionals보다 넓고, '흔히 쓰지 않는다'는 플루트와 견준 말을 절대적인 말로 바꾼 것이었다 (문장과 적용 범위을 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "숙련된 연주자는 트리플 텅잉을 쓸 수 있다고 한다."
     }
    ],
    "technique": "triple_tongue"
@@ -2104,8 +2697,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2115,6 +2710,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2140,8 +2745,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2151,6 +2758,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2197,8 +2814,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2208,6 +2827,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2221,7 +2850,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "statement": "트레몰로는 대부분의 음에서 할 수 있다.",
-   "scope": "B♭ 소프라노 클라리넷. TOR는 아주 높은 음역을 빼고, Stevens는 브레이크를 조심하라고 한다. 안 되는 음을 이름으로 적은 자료는 없다. 완전4도보다 넓으면 연주자와 상의하라고 한다(Stevens)",
+   "scope": "B♭ 소프라노 클라리넷. TOR는 아주 높은 음역을 빼고, Stevens는 브레이크를 조심하라고 한다. 안 되는 음을 이름으로 적은 자료는 없다. 완전4도보다 넓은 음정은 운지표를 확인하라고 한다(Stevens 15강)",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -2260,10 +2889,12 @@
    "verdict": "approved",
    "approved_value": "mostly_possible",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2275,6 +2906,27 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 완전4도보다 넓으면 운지표를 보라는 말을 '연주자와 상의하라'로 잘못 옮겼다. 상의하라는 말은 색소폰 절에 있다. 블라인드도 같은 잘못을 했다 (적용 범위을 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "트레몰로는 대부분의 음에서 할 수 있다."
     }
    ],
    "technique": "tremolo"
@@ -2307,8 +2959,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2318,6 +2972,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2334,7 +2998,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "statement": "열린 구멍에서 손가락을 미끄러뜨려 글리산도를 낼 수 있다.",
-   "scope": "B♭ 소프라노 클라리넷. 스로트 음역 위로는 입술과 성도의 모양도 함께 바꾼다(UNSW). 열린 구멍이 없는 베이스 클라리넷에는 맞지 않는다(Stevens)",
+   "scope": "B♭ 소프라노 클라리넷. 스로트 음역부터 위로는 아랫입술의 위치와 힘을 바꾸고 성도의 공명도 쓴다(UNSW, 랩소디 인 블루 첫머리 설명). Stevens는 첫 브레이크 위에 쓰는 것이 가장 좋다고 한다. 열린 구멍이 없는 베이스 클라리넷에서는 안 되거나 훨씬 어렵다(Stevens). 반음계를 빠르게 부는 운지 글리산도는 다른 주법이고 여기에 들지 않는다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -2373,12 +3037,14 @@
    "verdict": "conditional",
    "approved_value": "possible",
    "conditions": [
-    "이 주법을 익힌 연주자일 때. 모든 클라리넷 연주자가 할 줄 안다고 기대할 수는 없다(TOR)"
+    "이 주법을 익힌 연주자일 때. TOR는 랩소디 인 블루의 글리산도를 모든 클라리넷 연주자가 할 줄 안다고 기대할 수는 없다고 한다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2390,6 +3056,27 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: UNSW는 스로트 음역부터라고 하는데 '스로트 음역 위로는'이라고 적었다. 첫 브레이크 위가 가장 좋다는 말과 운지 글리산도의 구분이 빠져 있었다 (적용 범위와 조건을 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "열린 구멍에서 손가락을 미끄러뜨려 글리산도를 낼 수 있다."
     }
    ],
    "technique": "glissando"
@@ -2400,7 +3087,7 @@
    "profile_field": "physical_limits.glissando_direction",
    "tier": "T2",
    "claim_type": "fact",
-   "statement": "글리산도는 내려가는 것보다 올라가는 것이 쉽다.",
+   "statement": "글리산도는 올라가는 쪽이 낫다고 한다.",
    "scope": "B♭ 소프라노 클라리넷",
    "basis": "direct",
    "premises": [],
@@ -2430,10 +3117,12 @@
    "verdict": "held",
    "approved_value": null,
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2445,6 +3134,27 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토: Stevens는 올라가는 쪽이 가장 좋다고만 한다. '쉽다'는 목관 전체를 말한 TOR의 것이다. 보류는 그대로다 (문장을 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "글리산도는 내려가는 것보다 올라가는 것이 쉽다."
     }
    ],
    "hold_reason": "insufficient_sources",
@@ -2488,8 +3198,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2499,6 +3211,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2511,7 +3233,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "statement": "전 음역에서 여리게도 세게도 불 수 있다고 한다.",
-   "scope": "B♭ 소프라노 클라리넷. 셈여림의 폭을 데시벨로 말한 자료는 읽지 못했다. 적는 음 C♯6 위에서는 조절이 어렵다(CLR-I-019)",
+   "scope": "B♭ 소프라노 클라리넷. 셈여림의 폭을 데시벨로 말한 자료는 읽지 못했다. 적는 음 C♯6부터 위쪽은 조절이 어렵다(CLR-I-019)",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -2540,10 +3262,12 @@
    "verdict": "approved",
    "approved_value": "soft_and_loud_in_all_registers",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2555,6 +3279,27 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 근거는 적는 음 C♯6부터라고 한다 (적용 범위을 고침)",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "error_found",
+     "previous_statement": "전 음역에서 여리게도 세게도 불 수 있다고 한다."
     }
    ]
   },
@@ -2603,8 +3348,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2614,6 +3361,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2668,8 +3425,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2679,6 +3438,16 @@
      "to": "approved",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2742,8 +3511,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2755,8 +3526,29 @@
      "by": "claude-research(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: TOR의 예가 한 대의 독주가 아님을 적음. 문장과 판정은 그대로다",
+     "by": "claude-research(P1.5 조정)",
+     "criteria_version": "v3",
+     "cause": "new_evidence"
     }
-   ]
+   ],
+   "notes": "TOR의 'solo'는 두 대가 같은 선율을 부는 대목(a2)이다. 관현악 안의 독주를 가장 직접 말하는 것은 Yamaha다"
   },
   {
    "id": "CLR-I-041",
@@ -2775,8 +3567,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2786,6 +3580,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -2832,8 +3636,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/clarinet/review.json#comparison"
    },
    "history": [
     {
@@ -2843,6 +3649,16 @@
      "to": "held",
      "reason": "클라리넷 본 조사 1판",
      "by": "claude-research(P1.5)",
+     "criteria_version": "v3",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-23",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "claude-reviewer(P1.5)",
      "criteria_version": "v3",
      "cause": "none"
     }
@@ -3011,7 +3827,7 @@
  ],
  "limitations": [
   "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
-  "TOR와 Stevens는 문장마다 종류를 밝히지 않는다. 인용한 절이 주 클라리넷(TOR: B♭·A)이나 B♭(Stevens)을 다룬다고 본문에서 확인하고 직접 진술로 셌다. 계획의 '문서 전체가 B♭ 클라리넷'이라는 말을 '인용한 절'로 읽은 것이다",
+  "TOR와 Stevens는 문장마다 종류를 밝히지 않는다. 인용한 절이 주 클라리넷(TOR: B♭·A)이나 B♭(Stevens)을 다룬다고 본문에서 확인하고 직접 진술로 셌다. 계획의 '문서 전체가 B♭ 클라리넷'이라는 말을 '인용한 절'로 읽은 것이다. 비교 검토 세션도 두 문서를 읽고 이 읽기에 동의했다. 다만 TOR의 절은 B♭만의 말이 아니므로 A가 못 내는 높은 음을 B♭ 전용 값으로 적지 않았다",
   "not_released의 항목은 '없음'이 아니라 '미확인'이다",
   "실제 클라리넷 녹음 음원이 없어 음원과 엔진 계층의 주장이 없다. GM 음색은 실제 녹음으로 세지 않았다",
   "클라리넷 교본과 관현악법 원전은 읽지 못했다. Hugill의 매뉴얼은 접속이 거절됐고(403), VSL은 본문을 받을 수 없었다"

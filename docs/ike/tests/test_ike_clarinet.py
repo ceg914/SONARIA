@@ -1,0 +1,115 @@
+"""클라리넷 데이터와 규칙의 시험.
+
+  python -m pytest -q -p no:cacheprovider docs/ike/tests/test_ike_clarinet.py
+"""
+import copy
+import json
+import struct
+import sys
+from pathlib import Path
+
+import pytest
+
+IKE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(IKE / "tools"))
+import ike_clarinet_rules as R  # noqa: E402
+import ike_release  # noqa: E402
+import ike_sf2_info  # noqa: E402
+from ike_rules import check_rules, found  # noqa: E402
+
+load = lambda n: json.loads((IKE / n).read_text(encoding="utf-8"))  # noqa: E731
+DATA, RULES, SOUND = load("clarinet/research.json"), load("clarinet/composition_rules.json"), load("clarinet/sound_status.json")
+C = {c["id"]: c for c in DATA["claims"]}
+TOPICS = {  # 사용자가 적은 14항목 → 그 항목을 다루는 필드 머리말
+    "이조·기보 음역": ("transposition_semitones", "notation"), "실제 음역": ("range_general_midi",), "음역별 음색": ("expression.timbre",), "호흡·프레이징": ("breath",),
+    "레지스터 전환": ("structure.break", "structure.register", "physical_limits.break"), "운지": ("physical_limits.awkward_fingerings", "structure.register_fingering"),
+    "레가토·스타카토": ("legato", "staccato"), "반복음·텅잉": ("single_tongue", "double_tongue", "physical_limits.repetition"), "트릴": ("trill",), "비브라토": ("vibrato",),
+    "글리산도": ("glissando",), "다이내믹": ("expression.dynamic", "subtone"), "난이도": ("difficulty",), "관현악·판타지": ("expression.orchestral", "expression.fantasy")}
+
+
+@pytest.mark.parametrize("topic", TOPICS)
+def test_every_requested_topic_has_a_claim_or_a_hold(topic):
+    for want in TOPICS[topic]:
+        assert any(c["profile_field"].startswith(want) or c.get("technique") == want for c in DATA["claims"]), want
+
+
+def test_direct_evidence_names_the_clarinet_type():
+    """종류를 밝히지 않은 인용문은 직접 진술(yes)이 될 수 없다. 다른 종류의 값은 종류를 나누는 주장에만 쓴다."""
+    for c in DATA["claims"]:
+        for e in c["evidence"]:
+            head = e["note"].split(":")[0]
+            assert head.startswith("종류 "), (c["id"], e["note"])
+            if e["supports"] == "yes":
+                assert not head.startswith(("종류 밝히지 않음", "종류 목관")), c["id"]
+                if c["id"] != "CLR-I-007":
+                    assert head.startswith(("종류 B♭", "종류 클라리넷 전체")) and "베이스" not in head.split("(")[0], c["id"]
+
+
+def test_written_and_sounding_pitch_agree_everywhere():
+    assert R.to_written(50) == 52 and R.to_sounding(85) == 83
+    b, h = C["CLR-I-010"]["approved_value"], C["CLR-I-019"]["approved_value"]
+    assert [R.to_sounding(m) for m in b["written_midi"]] == b["sounding_midi"]
+    assert R.to_sounding(h["written_from"]) == h["sounding_from"]
+    assert all(R.to_sounding(R.to_written(m)) == m for m in range(128))
+
+
+def test_rules_stay_within_claims_and_modes():
+    assert R.check_extra(RULES) == []
+    assert check_rules(RULES, DATA) == []
+
+
+def test_rule_checks_catch_mistakes():
+    for change, word in ((lambda r: r["rules"][0]["modes"].update(free="거절한다"), "자유 모드"), (lambda r: r["rules"][6].update(enforcement="conditional"), "musical"),
+                         (lambda r: r["rules"][3].update(enforcement="hard"), "hard"), (lambda r: r["unconfirmed"][0].update(why=""), "미확인")):
+        r = copy.deepcopy(RULES)
+        change(r)
+        assert any(word in x for x in R.check_extra(r)), word
+
+
+def test_no_counterexample_and_search_catches_wrong_numbers(monkeypatch):
+    saved = load("clarinet/rule_search.json")
+    assert R.checks() == saved["checks"] and not any(found(v) for v in saved["checks"].values())
+    monkeypatch.setattr(R, "BREAK", 70)  # 적는 음과 나는 음을 섞은 경우
+    assert found(R.checks()["CLR-R-06"])
+    monkeypatch.setattr(R, "LOWEST", 49)  # A 클라리넷의 최저음을 쓴 경우
+    assert found(R.checks()["CLR-R-01"])
+    monkeypatch.setattr(R, "HARD_HIGH", 85)
+    assert found(R.checks()["CLR-R-04"])
+    monkeypatch.setattr(R, "written_key", lambda f: f - 10)  # 처음에 있던 계산 오류
+    assert found(R.checks()["CLR-R-02 조표"])
+
+
+def test_no_sound_claims_without_a_real_recording():
+    assert SOUND["state"] == "no_real_recording" and not SOUND["installed_real_recordings"]
+    assert all(c["layer"] in ("physical", "performance") for c in DATA["claims"])
+    assert all((r["patch"], r["engine"], r["usable"]) == ("unknown", "unknown", "unknown") for r in DATA["capability_matrix"])
+    for p in load("common/knowledge_map.json")["patches"]:
+        if p["knowledge"] == DATA["profile_id"]:
+            assert p["kinship"] == "substitute" and p["measurement"] is None
+
+
+def test_held_core_fields_are_restricted():
+    app = ike_release.application(DATA)
+    held = {f for f in ("transposition_semitones", "range_general_midi", "polyphony") if not all(
+        any(C[i]["verdict"] in ("approved", "conditional") for i in C if C[i]["profile_field"] == f + p) for p in (("[0]", "[1]") if f.startswith("range") else ("",)))}
+    assert held and all(app[f]["status"] == "restricted" for f in held)
+
+
+def tiny_sf2(tmp_path, pad: bytes) -> Path:
+    """음색 하나, 샘플 하나짜리 SF2. pad: 홀수 길이 덩어리 뒤의 채움."""
+    ck = lambda n, b: n + struct.pack("<I", len(b)) + b  # noqa: E731
+    name = lambda s: s.encode().ljust(20, b"\0")  # noqa: E731
+    pdta = b"".join((ck(b"phdr", name("Clar") + struct.pack("<HHH3I", 71, 0, 0, 0, 0, 0) + name("EOP") + struct.pack("<HHH3I", 0, 0, 1, 0, 0, 0)), ck(b"pbag", struct.pack("<4H", 0, 0, 1, 0)), ck(b"pmod", b""),
+                     ck(b"pgen", struct.pack("<HH", 41, 0) + b"\0" * 4), ck(b"inst", name("I") + struct.pack("<H", 0) + name("EOI") + struct.pack("<H", 1)), ck(b"ibag", struct.pack("<4H", 0, 0, 3, 0)), ck(b"imod", b""),
+                     ck(b"igen", struct.pack("<HBB", 43, 50, 60) + struct.pack("<HH", 54, 1) + struct.pack("<HH", 53, 0) + b"\0" * 4),
+                     ck(b"shdr", name("S") + struct.pack("<5IBbHH", 0, 22050, 0, 0, 44100, 55, 0, 0, 1) + name("EOS") + b"\0" * 26)))
+    body = b"sfbk" + ck(b"LIST", b"INFO" + ck(b"INAM", b"t\0")) + ck(b"LIST", b"sdta" + ck(b"smpl", b"x" * 5)) + pad + ck(b"LIST", b"pdta" + pdta)
+    p = tmp_path / "t.sf2"
+    p.write_bytes(b"RIFF" + struct.pack("<I", len(body)) + body)
+    return p
+
+
+@pytest.mark.parametrize("pad", [b"\0", b""])
+def test_sf2_reader(tmp_path, pad):
+    d = ike_sf2_info.inspect(tiny_sf2(tmp_path, pad), 71)
+    assert d["regions"] == [{"instrument": "I", "sample": "S", "keys": [50, 60], "velocities": [0, 127], "root": 55, "rate": 44100, "seconds": 0.5, "looped": True}]

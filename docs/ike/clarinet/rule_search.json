@@ -1,7 +1,7 @@
 {
  "schema": "ike.rule_search.v2",
  "instrument": "clarinet",
- "rules_rev": 1,
+ "rules_rev": 2,
  "checks": {
   "CLR-R-01": {
    "question": "표준 B♭ 클라리넷으로 나는 음인가",
@@ -48,14 +48,46 @@
    }
   },
   "CLR-R-06": {
-   "question": "두 음 사이에서 레지스터 키가 바뀌는가",
+   "question": "여러 손가락을 한꺼번에 움직이는가",
    "cases": 1035,
-   "judged": 1035,
+   "judged": 15,
    "blocks_possible": 0,
    "passes_impossible": 0,
    "examples": {
     "blocks_possible": [],
     "passes_impossible": []
+   }
+  },
+  "CLR-R-06 (1판 문장)": {
+   "question": "68 이하와 69 이상을 오가면 여러 손가락을 한꺼번에 움직이는가",
+   "cases": 1035,
+   "judged": 15,
+   "blocks_possible": 0,
+   "passes_impossible": 14,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": [
+     [
+      50,
+      69
+     ],
+     [
+      51,
+      70
+     ],
+     [
+      52,
+      71
+     ],
+     [
+      53,
+      72
+     ],
+     [
+      54,
+      73
+     ]
+    ]
    }
   },
   "CLR-R-09": {

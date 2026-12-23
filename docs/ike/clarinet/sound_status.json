@@ -1,0 +1,152 @@
+{
+ "schema": "ike.sound_status.v1",
+ "instrument": "clarinet",
+ "profile_id": "profile.clarinet.bb_soprano",
+ "date": "2026-12-23",
+ "script": "docs/ike/tools/ike_sf2_info.py",
+ "state": "no_real_recording",
+ "installed_real_recordings": [],
+ "candidates": [
+  {
+   "library": "VSCO 2 CE",
+   "file": "Clarinet-KS.sfz",
+   "license": "CC0-1.0",
+   "where": "https://github.com/sgossner/VSCO-2-CE",
+   "installed": false,
+   "known_from": "docs/research/INSTRUMENT_SOURCES.md",
+   "not_known": "클라리넷의 종류, 연주법 목록, 음역, 세기 층. 파일을 받지 않아 확인하지 못했다"
+  }
+ ],
+ "substitutes": [
+  {
+   "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+   "sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+   "bank": 0,
+   "program": 71,
+   "preset": "Clarinet",
+   "font_info": {
+    "INAM": "Fluid R3 GM",
+    "IENG": "Frank Wen",
+    "ICOP": "Frank Wen 2000-2002, 2008; Toby Smithe 2008"
+   },
+   "samples": 28,
+   "sample_names": [
+    "Clarinet A#5(L)",
+    "Clarinet A#5(R)",
+    "Clarinet A#6(L)",
+    "Clarinet A#6(R)",
+    "Clarinet B4(L)",
+    "Clarinet B4(R)",
+    "Clarinet C#5(L)",
+    "Clarinet C#5(R)",
+    "Clarinet C6(L)",
+    "Clarinet C6(R)",
+    "Clarinet C7(L)",
+    "Clarinet C7(R)",
+    "Clarinet D6(L)",
+    "Clarinet D6(R)",
+    "Clarinet E4(L)",
+    "Clarinet E4(R)",
+    "Clarinet E6(L)",
+    "Clarinet E6(R)",
+    "Clarinet F#6(L)",
+    "Clarinet F#6(R)",
+    "Clarinet F5(L)",
+    "Clarinet F5(R)",
+    "Clarinet G#4(L)",
+    "Clarinet G#4(R)",
+    "Clarinet G#5(L)",
+    "Clarinet G#5(R)",
+    "Clarinet G#6(L)",
+    "Clarinet G#6(R)"
+   ],
+   "keys": [
+    0,
+    127
+   ],
+   "velocity_layers": 1,
+   "looped_regions": 252,
+   "license": "MIT",
+   "regions": 252,
+   "sample_seconds": {
+    "min": 0.05,
+    "max": 0.74
+   },
+   "below_lowest_note": true
+  },
+  {
+   "file": "/usr/share/sounds/sf2/TimGM6mb.sf2",
+   "sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+   "bank": 0,
+   "program": 71,
+   "preset": "Clarinet",
+   "font_info": {
+    "INAM": "TimGM6mb1.sf2"
+   },
+   "samples": 8,
+   "sample_names": [
+    "BB ff Clar D4",
+    "Bb ff Clar B3",
+    "Bb ff Clar B4",
+    "Bb ff Clar D3",
+    "Bb ff Clar F3",
+    "Bb ff Clar F4",
+    "Bb ff Clar G#2",
+    "Bb ff Clar Gb6"
+   ],
+   "keys": [
+    0,
+    108
+   ],
+   "velocity_layers": 1,
+   "looped_regions": 9,
+   "license": "GPL-2.0",
+   "regions": 9,
+   "sample_seconds": {
+    "min": 0.01,
+    "max": 0.04
+   },
+   "below_lowest_note": true
+  },
+  {
+   "file": "/usr/share/sounds/sf3/MuseScore_General_Lite.sf3",
+   "sha256": "916aaca6b0eb9f9083eb42399614acb2ff4ec72ce28dffff1814592a9696b479",
+   "bank": 0,
+   "program": 71,
+   "preset": "Clarinet",
+   "font_info": {
+    "INAM": "MuseScore_General_Lite.sf3 (MuseScore_General v0.2.1)",
+    "IENG": "MuseScore_General by S. Christian Collins; based on Fluid (R3) Mono GM by Church Organist; based on Fluid (R3) SoundFont by Frank Wen",
+    "ICOP": "Copyright (c) Frank Wen, Michael Cowgill, S. Christian Collins and others; see ICMT chunk or Debian source package musescore-general-soundfont-small (= 0.2.1-1) for entire terms and the MIT licence"
+   },
+   "samples": 14,
+   "sample_names": [
+    "Clarinet A#5",
+    "Clarinet A#6",
+    "Clarinet B4",
+    "Clarinet C#5",
+    "Clarinet C6",
+    "Clarinet C7",
+    "Clarinet D6",
+    "Clarinet E4",
+    "Clarinet E6",
+    "Clarinet F#6",
+    "Clarinet F5",
+    "Clarinet G#4",
+    "Clarinet G#5",
+    "Clarinet G#6"
+   ],
+   "keys": [
+    0,
+    127
+   ],
+   "velocity_layers": 1,
+   "looped_regions": 14,
+   "license": "MIT(일부 PD·CC0)",
+   "regions": 14,
+   "below_lowest_note": true
+  }
+ ],
+ "substitute_rule": "GM 음색은 대체 음색이다. 무엇을 어떤 조건에서 녹음했는지 파일이 밝히지 않는다. 샘플 이름에 Clarinet이나 Bb가 들어 있어도 실제 녹음 음원으로 세지 않고, 음원·엔진 능력의 근거로 쓰지 않는다",
+ "measured_with_spec4": null
+}
