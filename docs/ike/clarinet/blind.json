@@ -1,0 +1,1064 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "clarinet",
+ "profile_id": "profile.clarinet.bb_soprano",
+ "date": "2026-12-23",
+ "questions_sha256": "ba12796aa8bb0cf916a0d012a08debc447881475ce75f69918598c0d5232d072",
+ "files": {
+  "mymusictheory_transp.txt": "16fb82292fa284ddc4a16d39eaa9520b479d2eabe588b186273404a50c93d873",
+  "intmus_transp.txt": "2f8f0bb6b76c531e2266027d5c2d2c330d6a8d82d1d677c8ca1584de9257034d",
+  "cl_stevens_07a.txt": "8a5fcb718be34d80f6f141a9173b215d7f02a64d8c31f91fcc9d6ff2d69e3bc0",
+  "ms_instruments.txt": "44dfb47c5a5ccd8efba299f7e512648fefd1eb294d3fd3dddabae0443325a156",
+  "wiki_Transposing_instrument.txt": "1010d1bb78b740179d72b047a491c22a03997701156209a6007878861e99f4be",
+  "cl_wiki_Clarinet.txt": "9e830cbd4dd35901c2b8dcfb4fe11c0672e44b0ce10698d3ff50a04a9a623d0f",
+  "cl_wiki_Bass.txt": "a76f5d3e58643d55d2809cee53d94c34a8f91af00d2c0c89004b6aeacd6459da",
+  "stevens_HMU397_06a.txt": "7d99ca42bc5eb32cca4b5d315f2a60d8924f5087eb059526985d3b99a7846c25",
+  "cl_unsw_acoustics.txt": "7e2cd086ec78d8c228e0898a376d61d8ea02d9d8c3c62453473977013c725e64",
+  "cl_wiki_Soprano.txt": "b233beaeccaddc7431201628173ee66e89bb7ae817123e0edde596e1f040432c",
+  "cl_unsw_flutes_v_clarinets.txt": "19575d2843006c5f1efbe48005ddb24c09660c388cc9e7b207d397a8308a386a",
+  "cl_tor_clarinet_family.txt": "c5189fef1aa5d9955c0f7e8edc4eb7863aa308be0ecb4a170366a858c30a9952",
+  "cl_phil.txt": "f9a550398fa4e4b93cc82eca4b3d3954ff630f0142b55e5e3affc8f0930aa615",
+  "cl_yam_mechanism006.txt": "685851bf7100694e380503546d4aa79e976bd69435b99f912685cb1b734116fb",
+  "cl_unsw_index.txt": "507ae874e8b1ae8009de21c53762486e31e9afb5ebd455b50ab670b9d728a99a",
+  "wiki_Multiphonic.txt": "9dc7cf2bcdd4b4c65ed5d945431570214b35ae0bbc694cf2340c3acbcf320cf0",
+  "cl_tor_woodwinds.txt": "0076d25a4d0d2060be839126da969f44812838c63877de582cd911c9c21fe63f",
+  "cl_yam_mechanism002.txt": "0d3df0e5eb29069189370d81c0204b5e2aeeac6acfefaec2f9a5beb82dbf03a2",
+  "cl_yam_mechanism003.txt": "f312023ca02a1e2b2b3a6c9639d2a4c2c5d6df3744e1ac1325341b64891a2c7a",
+  "cl_yam_play002.txt": "e85eda28eac2d6409c2918700aeccbc4587f2322a639cb28f0b26e4861b9a70e",
+  "cl_yam_trivia003.txt": "051b9aaa69176a99028fc3a1075bc547d09e96e541b77c910d5c5ecffc382ef1",
+  "wiki_Double-tonguing.txt": "87636b7c24d4af530d574712304254b3f6d6095bb5e0655d02b783ad093afec5",
+  "wiki_Flutter-tonguing.txt": "27df32ea6e2b9613940b4d74e4da5b47a8af0c9c5b951842bfb8b100a0151cb8",
+  "stevens_HMU397_15.txt": "4090c1ec6deb53517d9bb4a384fb69ccf74410524f5612221d13bbc501032dc7",
+  "cl_yam_play.txt": "4cf43b2e4e53b102cf26944de042f9d9795f6478e1e8e27cda974056b880db02",
+  "cl_stevens_07b.txt": "74b7aa024b676cabbd1b54412c98374082bdda9103da71ec304a0c2f916720a2",
+  "cl_yam_play003.txt": "a3070420e76a255f8fd2e4cc67d6b6311faec5075ffd1a35a7b513dd644cd172",
+  "cl_yam_mechanism005.txt": "7969ab41821f204b469d65d5d383c7e17a9b0361c97748bf78928451602e9018",
+  "cl_yam_structure002.txt": "8aebfa4c5a6d2506373b6e8ba0ff4beb58c1773c83464b879f03fbd91775e71f"
+ },
+ "files_note": "세션에 준 파일의 해시. 주소와 출처 그룹은 source_pool.json. 폴더에 넣은 파일은 모두 43개다",
+ "answers": [
+  {
+   "question": "K01",
+   "status": "answered",
+   "answer": "B♭: 적은 음보다 장2도 낮게 난다. A: 단3도 낮게. E♭(소형): 단3도 높게. B♭ 베이스: 장9도(옥타브+장2도) 낮게. C: 적은 대로 난다. D: 장2도 높게. A♭: 6도 높게. B♭ 콘트라베이스: 두 옥타브+한 음 낮게. 베이스를 낮은음자리표로 적는 독일식에서는 장2도만 낮다.",
+   "evidence": [
+    {
+     "file": "mymusictheory_transp.txt",
+     "excerpt": "Clarinet Bb sounds a major 2nd lower than written, clarinet in A sounds a minor 3rd lower and clarinet in Eb sounds a minor 3rd higher.",
+     "clarinet_type": "bb",
+     "pitch_form": "written",
+     "says": "B♭ 장2도 아래, A 단3도 아래, E♭ 단3도 위(세 종류를 함께 말함)"
+    },
+    {
+     "file": "mymusictheory_transp.txt",
+     "excerpt": "Bass clarinet in Bb sounds a compound major 2nd lower than written.",
+     "clarinet_type": "bass",
+     "pitch_form": "written",
+     "says": "베이스는 옥타브+장2도 아래"
+    },
+    {
+     "file": "intmus_transp.txt",
+     "excerpt": "Clarinet in B-flat (sounds down a M2 from written)",
+     "clarinet_type": "bb",
+     "pitch_form": "written",
+     "says": "B♭은 장2도 아래로 난다"
+    },
+    {
+     "file": "intmus_transp.txt",
+     "excerpt": "To find concert pitch from a part in A, transpose down a m3 from the written pitch.",
+     "clarinet_type": "a",
+     "pitch_form": "written",
+     "says": "A는 단3도 아래로 난다"
+    },
+    {
+     "file": "intmus_transp.txt",
+     "excerpt": "Clarinet in E-flat (sounds up a m3 from written)",
+     "clarinet_type": "eb",
+     "pitch_form": "written",
+     "says": "E♭은 단3도 위로 난다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "The Bb Bass Clarinet will sound an octave + M2  (M9th) below written.",
+     "clarinet_type": "bass",
+     "pitch_form": "written",
+     "says": "베이스는 장9도 아래로 난다"
+    },
+    {
+     "file": "ms_instruments.txt",
+     "excerpt": "<transposeDiatonic>-1</transposeDiatonic> <transposeChromatic>-2</transposeChromatic>",
+     "clarinet_type": "bb",
+     "pitch_form": "not_pitch",
+     "says": "bb-clarinet 항목의 이조값은 반음 -2. 같은 파일에서 A는 -3, E♭은 3, B♭ 베이스는 -14"
+    },
+    {
+     "file": "wiki_Transposing_instrument.txt",
+     "excerpt": "Playing a written C produces a concert B♭ on a B♭ clarinet, a concert A on an A clarinet, and a concert C on a C clarinet (this last example is a non-transposing instrument).",
+     "clarinet_type": "bb",
+     "pitch_form": "written",
+     "says": "적은 C가 B♭·A·C 악기에서 각각 무엇으로 나는지(세 종류를 함께 말함)"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "The instruments above the C clarinet sound higher than notated, such as the aforementioned A♭ clarinet, a sixth higher; the longer instruments sound lower, such as the B♭ clarinet by one tone and the B♭ contrabass clarinet by two octaves and one tone.",
+     "clarinet_type": "other",
+     "pitch_form": "written",
+     "says": "C보다 짧은 악기는 높게, 긴 악기는 낮게 난다"
+    },
+    {
+     "file": "cl_wiki_Bass.txt",
+     "excerpt": "Bass clef in B♭ (German notation). This sounds a major second (tone, or whole step) lower than written.",
+     "clarinet_type": "bass",
+     "pitch_form": "written",
+     "says": "독일식 낮은음자리표 기보에서는 장2도만 낮다"
+    },
+    {
+     "file": "stevens_HMU397_06a.txt",
+     "excerpt": "instrument transposes up a M2.",
+     "clarinet_type": "other",
+     "pitch_form": "written",
+     "says": "D 클라리넷은 장2도 위로 난다"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "(For a Bb clarinet, written C4 = sounding Bb3, the lowest note on a flute is B3 or C4.)",
+     "clarinet_type": "bb",
+     "pitch_form": "written",
+     "says": "B♭에서 적는 C4는 나는 B♭3"
+    }
+   ],
+   "conflicts": "B♭·A·E♭의 이조 관계에는 어긋남이 없다. 베이스는 기보 방식에 따라 장9도 또는 장2도 아래로 달라진다. tor는 프랑스 작곡가들이 쓴 낮은음자리표 관습을 'German system'이라 부른다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "K02",
+   "status": "answered",
+   "answer": "B♭: 적는 음 E3, 나는 음 D3(MIDI 50). A: 적는 E3, 나는 C♯3. E♭: 적는 E3, 나는 G3. 베이스는 모델에 따라 다르다: 적는 E♭3(나는 D♭2)까지인 것과 적는 C3(나는 B♭1)까지인 것이 있다. 바셋 클라리넷과 바셋 호른은 적는 C3까지 내려간다. 자료는 낮은 악기에 대체로 아래로 넓히는 키가 더 있다고 한다.",
+   "evidence": [
+    {
+     "file": "cl_wiki_Soprano.txt",
+     "excerpt": "Written: E₃ to C₇",
+     "clarinet_type": "other",
+     "pitch_form": "written",
+     "says": "소프라노 클라리넷의 적는 최저음 E3"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "D3 – B♭6",
+     "clarinet_type": "bb",
+     "pitch_form": "sounding",
+     "says": "B♭ 항목의 나는 범위: 최저 D3(적는 범위 줄은 E3 – C7)"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "D3 on a Bb clarinet. (See standard note names, and remember that clarinets are transposing instruments, so that D3 is written as E3 for the Bb clarinet.",
+     "clarinet_type": "bb",
+     "pitch_form": "sounding",
+     "says": "B♭의 최저음은 나는 D3, 적는 E3"
+    },
+    {
+     "file": "ms_instruments.txt",
+     "excerpt": "<aPitchRange>50-89</aPitchRange> <pPitchRange>50-94</pPitchRange>",
+     "clarinet_type": "bb",
+     "pitch_form": "unspecified",
+     "says": "bb-clarinet 항목의 두 범위 모두 최저 50. 적는 음인지 나는 음인지 파일은 밝히지 않으나 다른 자료의 나는 D3과 맞는다"
+    },
+    {
+     "file": "cl_unsw_flutes_v_clarinets.txt",
+     "excerpt": "In practice, the A clarinet plays a series starting on C#3 and the Bb clarinet D3 and higher notes, because their cylindrical sections are shorter than the flute.",
+     "clarinet_type": "a",
+     "pitch_form": "sounding",
+     "says": "A는 C♯3, B♭은 D3에서 시작한다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Since the B♭ is more widespread, most composers write for it, though the A clarinet does allow for writing a concert C♯3, while sacrificing some higher notes.",
+     "clarinet_type": "a",
+     "pitch_form": "sounding",
+     "says": "A는 실음 C♯3까지 낼 수 있다"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "G3 – C7",
+     "clarinet_type": "eb",
+     "pitch_form": "sounding",
+     "says": "E♭ 항목의 나는 범위: 최저 G3"
+    },
+    {
+     "file": "cl_wiki_Bass.txt",
+     "excerpt": "written: C3 / E♭3 – E7, sounding: B♭1 / D♭2 – D6",
+     "clarinet_type": "bass",
+     "pitch_form": "written",
+     "says": "베이스의 최저음은 low C 모델과 low E♭ 모델이 다르다(한 줄에 적는 음과 나는 음이 함께 있음)"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Most bass clarinets extend down to low written C's (sounding B♭2), allowing it to substitute for the cello and bassoon.",
+     "clarinet_type": "bass",
+     "pitch_form": "written",
+     "says": "베이스 대부분이 적는 낮은 C까지 내려간다"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "Low clarinets generally have extra keys to extend the range downward.",
+     "clarinet_type": "other",
+     "pitch_form": "not_pitch",
+     "says": "낮은 악기는 아래로 넓히는 키가 더 있다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "to the first break E2-Bb3 is called the Chalumeau Register",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "적는 최저음을 E2로 표기. 같은 파일의 바순 항목이 'C3=Middle C'라고 밝히므로 scientific E3"
+    },
+    {
+     "file": "cl_phil.txt",
+     "excerpt": "146 Hz – 2.1 kHz",
+     "clarinet_type": "unspecified",
+     "pitch_form": "unspecified",
+     "says": "최저 주파수 146 Hz"
+    }
+   ],
+   "conflicts": "베이스의 낮은 C가 나는 음을 tor는 B♭2, wiki는 B♭1이라고 적는다. ms_instruments의 34(B♭1)는 wiki와 맞는다. Stevens의 E2는 옥타브 표기 방식이 다른 것이지 다른 음이 아니다.",
+   "not_directly_stated": "146 Hz가 D3이라는 말은 Philharmonia 자료에 없다. UNSW는 B♭의 적는 E3을 약 147 Hz라고 적는다. B♭ 모델 가운데 E3보다 낮은 키를 단 것이 있는지는 음역표에 나오지 않는다."
+  },
+  {
+   "question": "K03",
+   "status": "answered",
+   "answer": "B♭: wiki는 적는 C7, 나는 B♭6(MIDI 94)까지로 적는다. tor는 적는 G6을 '보통' 범위의 꼭대기로 보고 그 위는 날카롭다고 한다. ms_instruments는 B♭에 두 범위(위 끝 89=F6, 94=B♭6)를 둔다. A: 적는 C7, 나는 A6. E♭: 적는 A6, 나는 C7(wiki). 베이스는 자료마다 크게 다르고, tor는 전문 연주자라야 적는 G7(나는 F6)까지 간다고 한다.",
+   "evidence": [
+    {
+     "file": "cl_wiki_Soprano.txt",
+     "excerpt": "Sounding: D₃ to B♭₆",
+     "clarinet_type": "bb",
+     "pitch_form": "sounding",
+     "says": "소프라노 항목의 나는 최고음 B♭6. 문서가 수식어 없는 클라리넷은 B♭이라고 하며, 값도 적는 C7의 장2도 아래다"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "E3 – C7",
+     "clarinet_type": "bb",
+     "pitch_form": "written",
+     "says": "B♭ 항목의 적는 범위: 최고 C7"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "From written C♯6 upward the tone becomes more difficult to modulate, and beyond G6, considered the top of the \"normal\" range, the quality is shrill and piercing.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "보통 범위의 위 끝은 G6이고 그 위도 있다"
+    },
+    {
+     "file": "ms_instruments.txt",
+     "excerpt": "<aPitchRange>50-89</aPitchRange> <pPitchRange>50-94</pPitchRange>",
+     "clarinet_type": "bb",
+     "pitch_form": "unspecified",
+     "says": "두 범위의 위 끝이 89와 94로 다르다. a·p의 뜻은 파일에 설명이 없다"
+    },
+    {
+     "file": "cl_phil.txt",
+     "excerpt": "146 Hz – 2.1 kHz",
+     "clarinet_type": "unspecified",
+     "pitch_form": "unspecified",
+     "says": "최고 주파수 2.1 kHz"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "C♯3 – A6",
+     "clarinet_type": "a",
+     "pitch_form": "sounding",
+     "says": "A의 나는 최고음 A6"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "G3 – C7",
+     "clarinet_type": "eb",
+     "pitch_form": "sounding",
+     "says": "E♭의 나는 최고음 C7"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "fills the need for an extra wind instrument that can play high expressively, up to concert B♭6",
+     "clarinet_type": "eb",
+     "pitch_form": "sounding",
+     "says": "E♭은 실음 B♭6까지 표정 있게 쓸 수 있다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "It takes a dedicated specialist, however, to mine the really spectacular high range of the instrument with an altissimo all the way up to written G7 (sounding F6).",
+     "clarinet_type": "bass",
+     "pitch_form": "written",
+     "says": "베이스는 전문 연주자라야 적는 G7까지 간다"
+    },
+    {
+     "file": "cl_wiki_Bass.txt",
+     "excerpt": "As with all wind instruments, the upper limit of the range depends on the quality of the instrument and skill of the clarinetist.",
+     "clarinet_type": "bass",
+     "pitch_form": "not_pitch",
+     "says": "위 한계는 악기 품질과 연주자 실력에 달렸다"
+    },
+    {
+     "file": "cl_yam_mechanism006.txt",
+     "excerpt": "The clarinet has a range of four octaves!",
+     "clarinet_type": "unspecified",
+     "pitch_form": "unspecified",
+     "says": "음역이 네 옥타브라고만 말한다"
+    }
+   ],
+   "conflicts": "B♭ 또는 종류를 밝히지 않은 클라리넷: wiki는 적는 C7(나는 B♭6)까지, tor는 적는 G6을 보통 범위의 끝으로 본다. Philharmonia의 2.1 kHz는 A4=440 Hz로 계산하면 약 C7로, 나는 음이라면 wiki의 B♭6보다 높다. E♭: wiki는 나는 C7, tor는 실음 B♭6, ms_instruments는 94와 99(E♭7). 베이스: wiki 베이스 문서는 적는 E7(나는 D6), wiki 클라리넷 표는 적는 C7(나는 B♭5), tor는 적는 G7(나는 F6), 운지표는 적는 C8까지 있다고 한다.",
+   "not_directly_stated": "ms_instruments의 두 범위가 숙련도 구분이라는 설명은 폴더에 없다. B♭에서 숙련도별 최고음을 문장으로 나눈 자료도 없다."
+  },
+  {
+   "question": "K04",
+   "status": "answered",
+   "answer": "중음 주법(멀티포닉스)으로 둘 이상을 낼 수 있다. UNSW는 두 음에서 네 음까지의 조합표를 싣는다. 방법은 특수 운지, 앙부쉬르 조절, 목 안 모양 조절이다. 알맞은 앙부쉬르가 필요하고, 같은 운지도 악기·연주자·리드가 바뀌면 안 될 수 있다. 불면서 목소리를 더하는 그로울링도 따로 나온다.",
+   "evidence": [
+    {
+     "file": "cl_unsw_index.txt",
+     "excerpt": "With suitable embouchure, it is often possible to sound the two notes with frequencies g and f simultaneously.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "알맞은 앙부쉬르면 두 음을 함께 낼 수 있는 때가 많다"
+    },
+    {
+     "file": "cl_unsw_index.txt",
+     "excerpt": "F#4, G#5, D6 & G6",
+     "clarinet_type": "unspecified",
+     "pitch_form": "unspecified",
+     "says": "표에 있는 네 음 조합의 예"
+    },
+    {
+     "file": "cl_unsw_index.txt",
+     "excerpt": "Useful in finding easier fingerings in awkward passages, or microtuning, or for playing chords in modern compositions.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "현대 작품의 화음 연주용 운지를 찾을 수 있다"
+    },
+    {
+     "file": "wiki_Multiphonic.txt",
+     "excerpt": "On woodwind instruments—e.g., saxophone, clarinet, oboe, bassoon, flute, and recorder—multiphonics can be produced either with new fingerings, by using different embouchures, or voicing the throat with conventional fingerings.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "새 운지, 다른 앙부쉬르, 목 조절의 세 방법"
+    },
+    {
+     "file": "wiki_Multiphonic.txt",
+     "excerpt": "A multiphonic fingering that works for one player may not work for that same player on a different instrument, or a different player on the same instrument, or even after switching reeds.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "운지가 악기·연주자·리드에 따라 안 통할 수 있다"
+    },
+    {
+     "file": "cl_tor_woodwinds.txt",
+     "excerpt": "some of which serendipitously create unusually colored pitches, microtones, or even collections of pitches called “multiphonics.”",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "목관의 운지 조합에서 중음이 나온다(목관 일반)"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "The most common and effective method of woodwind growling is to hum or sing into the mouthpiece of the instrument",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "그로울링은 불면서 목소리를 더하는 방법이다"
+    }
+   ],
+   "conflicts": "wiki 멀티포닉 문서는 연주자마다 똑같이 재현할 수 없다는 말이 '완전히 맞지는 않다'고 하면서, 같은 운지가 안 통할 수 있다고도 한다.",
+   "not_directly_stated": "보통 연주에서는 한 번에 한 음이라는 말은 직접 나오지 않는다. 중음의 음량이나 준비 시간도 나오지 않는다."
+  },
+  {
+   "question": "K05",
+   "status": "answered",
+   "answer": "크게 셋으로 나눈다(적는 음). 샬뤼모 E3–B♭4: 어둡고 풍부하고 속이 빈 듯하다. 클라리온(클라리노) B4–C6: 밝고 맑다. 알티시모 C♯6 이상: 강렬하고 날카롭다. 샬뤼모 위쪽(약 E4/F4–B♭4)을 '스로트'로 따로 떼는 자료는 이곳이 가장 색이 옅다고 한다. 까다롭다고 하는 곳은 스로트, B♭4–B4 경계(break), 알티시모다.",
+   "evidence": [
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "The low chalumeau register extends from the notated E3 (C3 if available) to the notated B♭4. The middle clarion register covers a little more than an octave (from the written B4 to C6). The high altissimo register consists of the notes above it.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "세 음역의 경계"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "the chalumeau is full and dark, the clarion register is brighter and sweet, like a high trumpet from a distance, and the altissimo can be piercing and sometimes shrill.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "음역별 음색"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "The next higher 4 or 5 pitches, called \"throat tones,\" are notoriously the least colorful portion of the range of the instrument, but instrument design and the technique of good clarinetists have gone a long way towards minimizing this pocket of dullness.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "스로트 음은 가장 색이 없지만 많이 개선되었다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "extends from written E3 to around F4. This register is where the predominance of the 3rd partial is most obvious, creating a wonderfully dark, rich, but hollow quality.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "샬뤼모는 E3–약 F4, 어둡고 풍부하고 속이 빈 음색"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "above the Clarino is called the Altissima Register and is intense and piercing and shrill.  Intensely flute-like when soft.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "알티시모는 날카롭고, 여리면 플루트 같다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "above the break Bnat3-C4 is called the Clarino Register and is bright, incisive, warm and expressive \"Little Trumpet\"",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "클라리노는 밝고 또렷하고 따뜻하다. C3=가운데 도 방식이면 B4–C5"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "The notes in this range have only two bore resonances that coincide well with harmonics, and so pitch of notes in this range is easier to 'bend' than that of notes in the chalumeau register.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "스로트(약 E4–A♯4)는 음높이가 휘기 쉽다"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "Which is why the altissimo register is hard to play.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "알티시모는 다루기 어렵다"
+    },
+    {
+     "file": "cl_phil.txt",
+     "excerpt": "warm and resonant low down, bright and clear up high.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "아래는 따뜻하고 울리며 위는 밝고 맑다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "the E♭ clarinet (the accepted generic name) has little of the B♭ clarinet's warmth and mystery in the chalumeau register, and its clarion register is definitely brighter than its lower sibling.",
+     "clarinet_type": "eb",
+     "pitch_form": "not_pitch",
+     "says": "E♭은 저음의 따뜻함이 적고 클라리온이 더 밝다"
+    }
+   ],
+   "conflicts": "스로트: tor는 샬뤼모(E3–약 F4) 위로 따로 떼고, UNSW는 약 E4–A♯4와 대략 겹친다고 하며, wiki와 Stevens는 샬뤼모에 넣는다. 클라리온의 시작을 tor는 C5, wiki와 UNSW는 B4로 적는다. 위 끝은 Stevens가 C4로 적어 환산하면 C5인데, 다른 자료는 C6이다.",
+   "not_directly_stated": "음역별 세기를 수치로 적은 자료는 없다."
+  },
+  {
+   "question": "K06",
+   "status": "answered",
+   "answer": "엄지로 여는 레지스터(스피커) 키로 넘어간다. 같은 운지에서 음은 옥타브가 아니라 12도(옥타브+완전5도) 오른다. 알티시모에서는 왼손 집게손가락 구멍도 레지스터 구멍으로 쓴다. 적는 B♭4(A♯4)–B4 경계에서는 여러 손가락과 엄지를 한꺼번에 움직여야 하고 음색도 달라진다.",
+   "evidence": [
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "The open register key stops the fundamental frequency from being reinforced, making the reed vibrate at three times the frequency, which produces a note a twelfth above the original note.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "레지스터 키를 열면 12도 위가 난다"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "This difference in timbre is one awkwardness associated with the 'break' between A#4 and B4; the other is the fingering difficulty 'to cross the break' – moving several fingers and a thumb simultaneously.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "경계의 두 어려움은 음색 차이와 손가락이다. 이 문서는 앞에서 적는 음만 쓴다고 밝힌다"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "The altissimo register uses the hole for the left index finger as a register hole as well.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "알티시모로 넘어가는 장치"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "However  with some semi-pro and many amateur players writing across \"the break\" can be problematic.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "아마추어와 일부 준프로에게 경계가 문제가 된다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "For professional players this does not present much of a problem in any context.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "프로에게는 큰 문제가 아니다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "The same can be said of the potentially treacherous \"break\" between written B♭4 and B4, a major preoccupation in traditional orchestration texts, which no longer seems to be a matter of much concern.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "경계는 이제 큰 걱정거리가 아니다"
+    },
+    {
+     "file": "cl_yam_mechanism006.txt",
+     "excerpt": "On the clarinet, playing C and blowing hard produces a high G.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "unspecified",
+     "says": "운지를 그대로 두고 세게 불면 C에서 높은 G로 오른다(관의 성질 실험)"
+    }
+   ],
+   "conflicts": "경계의 어려움: tor는 더는 큰 걱정거리가 아니라고 하고, Stevens는 프로에게는 괜찮지만 조심하라고 하며, UNSW는 운지와 음색의 어색함을 그대로 든다. Stevens는 두 번째 경계도 있다고 적고(concert Bb4–Bnat4), 첫 경계를 concert라고 부르면서 괄호에 실음 A♭–A를 다시 적어 표기가 엇갈린다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "K07",
+   "status": "partial",
+   "answer": "적는 B4–C6의 표준 운지는 12도 아래와 같은 손가락에 레지스터 키를 더한 것이다. 음마다 대체 운지가 있고 크로스 핑거링은 음색이 어둡고 덜 크다. 새끼손가락 키는 연동 장치로 묶여 있고, 욀러식은 롤러를 달아 미끄러지기 쉽게 한다. 경계에서는 손가락을 거의 다 떼었다가 다시 막아야 한다. 먼 조는 손가락이 어렵고, B♭ 하나로 이조해 불면 운지 때문에 못 부는 곳도 생긴다.",
+   "evidence": [
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Thus, pitches from written B4 to C6 have standard fingerings which match pitches a 12th below",
+     "clarinet_type": "unspecified",
+     "pitch_form": "written",
+     "says": "B4–C6은 12도 아래 음과 같은 운지"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "the player must switch from all fingers up to all fingers down.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "경계에서 손가락을 모두 뗀 상태에서 모두 막은 상태로 바꾼다"
+    },
+    {
+     "file": "cl_yam_mechanism002.txt",
+     "excerpt": "These fittings are connected to the upper keys, so that pressing the lower keys activates the upper keys as well.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "오른손 새끼손가락 키들이 연동된다"
+    },
+    {
+     "file": "cl_yam_mechanism003.txt",
+     "excerpt": "The keys for the little finger are of a flat design and have rollers attached to them to enable the little finger to glide over the keys more easily.",
+     "clarinet_type": "other",
+     "pitch_form": "not_pitch",
+     "says": "욀러식 악기는 새끼손가락 키에 롤러가 있다"
+    },
+    {
+     "file": "cl_yam_play002.txt",
+     "excerpt": "When there are alternate fingerings, you can change the fingering displayed by clicking on \"alternate fingerings.\"",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "대체 운지가 있는 음이 있다(뵘식)"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "cross fingerings in general are less loud and have darker or more mellow timbre than do the notes on either side.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "크로스 핑거링은 양옆 음보다 작고 어둡다"
+    },
+    {
+     "file": "cl_yam_trivia003.txt",
+     "excerpt": "However, it also means that there are occasionally places where they cannot play, due to fingering discrepancies for example, and that manufacturers receive orders such as \"Please make a lever for trilling\" or \"Please make extra keys.\"",
+     "clarinet_type": "bb",
+     "pitch_form": "not_pitch",
+     "says": "B♭ 하나로 이조해 불면 운지 때문에 못 부는 곳이 가끔 있다"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "the technical difficulty of playing in remote keys persisted, and the A has remained a standard orchestral instrument.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "먼 조의 기술적 어려움이 남아 있다"
+    }
+   ],
+   "conflicts": "운지 난이도: yam은 뵘식이 욀러식보다 훨씬 쉽다고 한다. tor가 옮긴 VSL 글은 클라리넷의 운지가 특히 어렵다고 한다. 비교 대상이 서로 다르다.",
+   "not_directly_stated": "같은 손가락을 잇달아 미끄러뜨려야 하는 음의 목록, 새끼손가락 좌우 교대 규칙, 피해야 할 음 진행은 나오지 않는다."
+  },
+  {
+   "question": "K08",
+   "status": "partial",
+   "answer": "초나 마디 수를 적은 자료는 없다. tor는 플루트보다 공기가 덜 들어 비교적 긴 음과 긴 선율을 한 호흡에 이을 수 있다고 하고, Stevens는 경우에 따라 아주 긴 음도 된다고 한다. 숨을 끊지 않는 방법으로 순환 호흡이 이름만 나온다. 숨 쉴 자리를 어떻게 두라는 말은 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Throughout its range, the clarinet needs less air to produce a full sound than the flute does, so it can sustain relatively long notes and extended melodies on one breath.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "한 호흡에 비교적 긴 음과 선율이 된다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "On the other hand, air flows more freely than on the oboe.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "공기는 오보에보다 더 자유롭게 흐른다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "In certain circumstances it can hold extremely long notes on a single breath.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "경우에 따라 아주 긴 음도 된다"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "Other effects are glissando, growling, trumpet sounds, double tongue, flutter tongue and circular breathing.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "순환 호흡이 특수 효과의 하나로 나온다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "구체적인 지속 시간, 음역·세기별 차이, 숨표 두는 법, 순환 호흡의 난이도와 방법은 나오지 않는다."
+  },
+  {
+   "question": "K09",
+   "status": "answered",
+   "answer": "슬러는 묶음의 첫 음만 혀로 시작하고, 표시가 없으면 음마다 혀를 쓴다. 넓은 도약의 슬러는 위로는 문제없고, 아래로 10도 이상은 거의 불가능하다고 한다. 아티큘레이션은 플루트에 가깝게 다양하지만 오보에만큼 날카롭게 시작되지는 않는다. 텅잉은 혀로 리드를 막았다 놓아 음을 시작하는 것이다.",
+   "evidence": [
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Downward leaps of a 10th or more are nearly impossible to slur on a clarinet, but slurring large skips upward is not a problem.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "하행 10도 이상 슬러는 거의 불가, 상행은 괜찮다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Since a tongued note does not kick into full volume as immediately as on the oboe, clarinet articulation is not naturally as incisive, but the large dynamic range of the clarinet makes sforzatos and forte-pianos particularly effective.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "어택은 오보에보다 덜 날카롭지만 sfz와 fp가 잘 산다"
+    },
+    {
+     "file": "wiki_Double-tonguing.txt",
+     "excerpt": "When a group of notes is slurred together, the player is expected to tongue the first note of the group and not tongue any of the other notes, unless those notes have accent marks.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "슬러는 첫 음만 텅잉한다(관악기 일반)"
+    },
+    {
+     "file": "stevens_HMU397_06a.txt",
+     "excerpt": "Without any special markings (default notation) Each individual note is tongued and separated.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "표시가 없으면 음마다 텅잉한다(바로 위에 clarinet 예시 표시)"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "The tongue can completely or partially interrupt the air flow by displacing and releasing the reed, which is how most notes are started.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "혀로 리드를 눌렀다 놓아 음을 시작한다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Legatos played on the clarinet have an especially velvety sound which makes it the perfect instrument for the performance of trills and tremolos, arpeggios, scales and legato phrases.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "레가토가 벨벳 같다(tor가 옮긴 VSL 글)"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "스타카토의 길이와 속도 한계, 음역별 차이는 나오지 않는다. Stevens는 Legato, Staccato, Staccatissimo를 가능한 주법 목록에 이름만 적는다."
+  },
+  {
+   "question": "K10",
+   "status": "partial",
+   "answer": "홑텅잉이 기본이다. 더블·트리플 텅잉은 쓸 수 있지만 플루트만큼 또렷하지 않고 덜 자연스러우며 덜 흔하다. wiki는 클라리넷이 특히 어려운 축이라고 한다. 더블 텅잉은 익히면 공기를 두 배 빨리 끊는다고 한다(관악기 일반). 빠르기를 숫자로 적은 자료는 없다.",
+   "evidence": [
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "is most common but double and triple tonguing are certainly acceptable for professionals although not as clear as on the flute.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "홑텅잉이 가장 흔하고, 더블·트리플은 프로에게 가능하나 플루트보다 덜 또렷하다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Articulation on the clarinet is almost as versatile as the flute, although double tonguing, triple tonguing, and flutter tonguing are less idiomatic and not as common.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "더블·트리플·플러터는 덜 자연스럽고 덜 흔하다"
+    },
+    {
+     "file": "wiki_Double-tonguing.txt",
+     "excerpt": "Double tonguing is easiest on brass instruments, and it is more difficult for some woodwind instruments, primarily the clarinet and saxophone.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "더블 텅잉은 클라리넷과 색소폰에서 더 어렵다"
+    },
+    {
+     "file": "wiki_Double-tonguing.txt",
+     "excerpt": "Double-articulation allows the tongue to stop the airflow twice as fast when mastered.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "익히면 두 배 빠르게 끊는다(관악기 일반)"
+    },
+    {
+     "file": "wiki_Flutter-tonguing.txt",
+     "excerpt": "The effect has since been called for in many classical compositions, where it is most often used on flutes, recorders, clarinets, saxophones, bassoons, trumpets, and trombones",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "플러터 텅잉이 자주 쓰이는 악기에 클라리넷이 든다"
+    }
+   ],
+   "conflicts": "플러터 텅잉: tor는 덜 자연스럽고 덜 흔하다고 하고, wiki는 가장 자주 쓰이는 악기들에 클라리넷을 넣는다. 더블 텅잉은 Stevens가 '프로에게 받아들일 만하다', wiki가 '더 어렵다'고 해 강조점이 다르다.",
+   "not_directly_stated": "홑텅잉의 최고 빠르기, 이어서 할 수 있는 시간, 음역별 차이는 나오지 않는다."
+  },
+  {
+   "question": "K11",
+   "status": "answered",
+   "answer": "거의 모든 트릴과 트레몰로가 잘 된다. 어렵다고 하는 곳은 아주 높은 음역(tor)과 경계(break, Stevens)다. 특히 베이스에서 경계를 조심하라고 한다. 완전4도보다 넓은 트레몰로는 연주자와 상의하라고 한다.",
+   "evidence": [
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Trills and tremolos are very playable and effective excepting those in the extreme high range.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "아주 높은 음역만 빼고 잘 된다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "Wonderful on the Clarinet and mostly all are playable.  Again be careful of the break.  Especially on the Bass Clarinet.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "대부분 되지만 경계를 조심하라. 베이스에서 특히 그렇다"
+    },
+    {
+     "file": "stevens_HMU397_15.txt",
+     "excerpt": "Best = Clarinet = allow most combination of interval.  Intervals >P4 should consult",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "트레몰로에 가장 좋은 목관이며, 완전4도 초과는 상의하라(뒤가 잘린 자료)"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "The cluster of keys at the bottom of the upper joint (protruding slightly beyond the cork of the joint) are known as the trill keys and are operated by the right hand.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "오른손으로 누르는 트릴 키가 있다"
+    }
+   ],
+   "conflicts": "제한으로 드는 곳이 다르다: tor는 아주 높은 음역, Stevens는 경계와 완전4도보다 넓은 음정. 서로 부정하지는 않는다.",
+   "not_directly_stated": "안 되는 트릴을 음 이름으로 적은 목록은 없다."
+  },
+  {
+   "question": "K12",
+   "status": "partial",
+   "answer": "클래식 문헌에서는 드물다고 한다. 다만 리처드 스톨츠먼 같은 일부 연주자는 클래식에서도 쓴다. 재즈 등 다른 음악에서 어떤지는 폴더에서 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "Vibrato, a pulsating change of pitch, is rare in classical literature; however, certain performers, such as Richard Stoltzman, use vibrato in classical music.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "클래식에서는 드물지만 쓰는 연주자도 있다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "출처가 하나뿐이다. tor에는 'Tonguing & Vibrato'라는 예시 제목만 있고 설명이 없다. 재즈·클레즈머에서의 비브라토 사용은 나오지 않는다."
+  },
+  {
+   "question": "K13",
+   "status": "answered",
+   "answer": "글리산도는 열린 구멍에서 손가락을 천천히 미끄러뜨려 내고, 스로트 음역부터는 아랫입술 위치·힘과 성도 공명을 함께 바꾼다. 위로 가는 쪽이 쉽다. Stevens는 첫 경계 위에 쓰는 것이 가장 좋다고 한다. 음 휘기는 스로트 음역이 샬뤼모보다 쉽고, 성도 공명은 높은 음역에서 쓰기 쉽다. 열린 구멍이 없는 베이스에서는 미끄러지는 글리산도가 안 되거나 매우 어렵다. 빠른 반음계로 내는 운지 글리산도는 모든 클라리넷이 된다.",
+   "evidence": [
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "It is best to write glissandi above the 1st break.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "첫 경계 위에 쓰는 것이 가장 좋다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "Since the Bass Clarinet does not have open holes, this effect is not possible on the bass clarinet.",
+     "clarinet_type": "bass",
+     "pitch_form": "not_pitch",
+     "says": "베이스에서는 안 된다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "They are best going up.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "올라가는 쪽이 가장 좋다"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "This provides most of the glissando up to the thorat register. From this register up, the player changes the position and force of the lower lip on the reed, thereby changing its natural frequency and also uses the resonances in the vocal tract.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "스로트까지는 주로 손가락, 그 위로는 입술과 성도"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "This is easier to do in the higher registers, where the instrument's resonances are weaker.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "성도 공명을 쓰는 것은 높은 음역에서 더 쉽다"
+    },
+    {
+     "file": "cl_tor_woodwinds.txt",
+     "excerpt": "Upward glissandos are easier to fake than downward ones, but even such a familiar glissando as the one found at the beginning of Gershwin’s Rhapsody in Blue is not something every clarinetist can be expected to have mastered.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "상행이 쉽지만 모든 연주자가 익힌 것은 아니다"
+    },
+    {
+     "file": "cl_tor_woodwinds.txt",
+     "excerpt": "(tone-bending is limited to about a half-step downward from the fingered note)",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "음 휘기는 아래로 약 반음까지(목관 일반)"
+    },
+    {
+     "file": "cl_yam_play.txt",
+     "excerpt": "Try loosening your mouth while playing this note to, and try to bring it down a major second interval to A♭.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "unspecified",
+     "says": "입을 풀어 B♭을 장2도 아래 A♭까지 내리는 연습"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "play chromatic scales very quickly thereby producing effective fingered glissandi.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "빠른 반음계로 내는 운지 글리산도"
+    }
+   ],
+   "conflicts": "입으로 내릴 수 있는 폭: tor는 목관 일반에서 약 반음, Yamaha 연습은 장2도. 베이스: Stevens는 한 곳에서 불가능, 다른 곳에서 '훨씬 어렵고 어떤 때는 불가능'이라고 적는다. 음역: Stevens는 첫 경계 위를 권하고, UNSW는 스로트까지도 손가락으로 낸다고 설명한다.",
+   "not_directly_stated": "글리산도가 되는 음의 정확한 범위는 음 이름으로 나오지 않는다."
+  },
+  {
+   "question": "K14",
+   "status": "answered",
+   "answer": "여린 소리는 이 악기의 강점이고 거의 전 음역에서 된다. 서브톤은 샬뤼모에서 특히 좋다. tor는 가장 높은 음역에서는 안 된다고 하고, Stevens는 어느 음역이나 된다고 한다. 센 소리로는 샬뤼모의 ff가 오보에보다 클 수 있고, 클라리온 이상은 플루트를 누를 수 있다. 세게 불면 높은 배음이 늘어 더 밝아진다.",
+   "evidence": [
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "This technique is especially effective in the chalumeau register, but can be used in all but the highest register.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "서브톤은 샬뤼모에서 특히 좋고 가장 높은 음역만 빼고 된다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "ff in the chalumeau region can surpass the volume of the oboe (though not a brass ƒ), and the clarinet in the clarion register and above can overpower a flute.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "음역별 센 소리의 상대적 크기"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "The clarinet is capable of producing extremely soft notes in any register like no other woodwind.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "어느 음역에서나 극히 여린 음이 된다"
+    },
+    {
+     "file": "cl_stevens_07b.txt",
+     "excerpt": "PP very suitable for Clar in any register",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "PP는 어느 음역에서나 알맞다"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "Conversely, playing in the linear range of this playing curve gives few high harmonics, so the minimum playing level of the clarinet can be very quiet indeed, a feature often used by composers.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "최소 음량이 아주 작다"
+    },
+    {
+     "file": "cl_yam_play003.txt",
+     "excerpt": "A specialty of the clarinet is producing notes that are right on the edge of audibility.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "들릴락 말락 한 음이 장기다"
+    }
+   ],
+   "conflicts": "극히 여린 소리의 범위: Stevens는 'any register', tor는 'all but the highest register'. tor는 같은 글에서 전 음역에서 아주 여리고 세게 불 수 있다고도 한다.",
+   "not_directly_stated": "음역별 데시벨 수치는 읽은 파일에 없다."
+  },
+  {
+   "question": "K15",
+   "status": "answered",
+   "answer": "쉽다고 하는 것: 빠른 패시지, 여러 옥타브의 음계와 아르페지오, 위로 가는 넓은 슬러, B♭ 악기의 플랫 조, A 악기의 샤프 조. 어렵다고 하는 것: 아래로 10도 이상 슬러, 알티시모, 경계 넘기(특히 아마추어), 먼 조, 더블 텅잉, 배음 주법. E♭ 악기는 음을 맞히기 어렵다고 한다.",
+   "evidence": [
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "The instrument responds very well to fast passages, and because it can maintain a dynamic posture over a large range, fast scales and arpeggios covering multiple octaves sound idiomatic.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "빠른 음계와 아르페지오가 잘 맞는다"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "Downward leaps of a 10th or more are nearly impossible to slur on a clarinet, but slurring large skips upward is not a problem.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "하행 넓은 슬러는 어렵고 상행은 쉽다"
+    },
+    {
+     "file": "cl_yam_mechanism005.txt",
+     "excerpt": "In short, the A clarinet is intended for pieces with sharp notes, while the B♭ clarinet is intended for pieces with flat notes.",
+     "clarinet_type": "bb",
+     "pitch_form": "not_pitch",
+     "says": "B♭은 플랫 곡, A는 샤프 곡에 맞는다(두 종류를 함께 말함)"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "often a player will choose between the A and Bb instruments based on the key signature of the piece favoring the A for Sharps and Bb for flats.",
+     "clarinet_type": "bb",
+     "pitch_form": "not_pitch",
+     "says": "조표에 따라 악기를 고른다(두 종류를 함께 말함)"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "It made sense to have two different clarinets, one for flat keys and one for sharp keys, in the days before improvements in the fingering system made these issues a moot point.",
+     "clarinet_type": "bb",
+     "pitch_form": "not_pitch",
+     "says": "운지 개량으로 조표 문제는 의미가 줄었다(B♭·A 절)"
+    },
+    {
+     "file": "cl_unsw_acoustics.txt",
+     "excerpt": "Which is why the altissimo register is hard to play.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "알티시모는 어렵다"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "Are tricky on clarinet and very rare.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "배음(Harmonics) 주법은 까다롭고 드물다"
+    },
+    {
+     "file": "cl_yam_structure002.txt",
+     "excerpt": "Since the E♭clarinet has a high pitch (a fourth higher than the B♭clarinet), it is difficult to hit the right notes.",
+     "clarinet_type": "eb",
+     "pitch_form": "not_pitch",
+     "says": "E♭은 음을 맞히기 어렵다"
+    }
+   ],
+   "conflicts": "조표: tor는 운지 개량으로 더는 문제가 아니라고 하고, wiki는 먼 조의 기술적 어려움이 남았다고 하며, Yamaha와 Stevens는 지금도 조에 따라 악기를 고른다고 한다. 경계: tor는 큰 걱정거리가 아니라 하고 Stevens는 조심하라고 한다.",
+   "not_directly_stated": "빠르기의 한계나 조표별 난이도 순서는 숫자로 나오지 않는다."
+  },
+  {
+   "question": "K16",
+   "status": "answered",
+   "answer": "독주, 목관의 가운데 음역, 현의 화성 배경, 다른 악기 겹치기, 색 대비로 쓴다. 분위기로는 낭만적인 선율, 날카로운 악센트 효과(Philharmonia), 눈물 나는 우수와 따뜻하고 익살스러운 소리(Yamaha), 저음의 어둡고 때로 위협적이고 극적인 느낌(Stevens), 낭만 오페라의 서정적 역할(wiki)이 나온다. E♭은 기괴하고 조롱하는 성격이나 극적 효과, 베이스는 바그너에서 슬픔과 우울, A는 조용한 곡, B♭은 춤곡과 활기찬 곡에 쓴다고 한다.",
+   "evidence": [
+    {
+     "file": "cl_yam_structure002.txt",
+     "excerpt": "In an orchestra, the clarinet takes on both solo roles and the middle register of the woodwind part",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "독주와 목관의 가운데 음역"
+    },
+    {
+     "file": "cl_phil.txt",
+     "excerpt": "The clarinet’s plaintive, clear sound can be perfect for a romantic melody or when agitated for creating angular accented textures and effects.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "낭만적 선율과 모난 악센트 효과"
+    },
+    {
+     "file": "cl_yam_play003.txt",
+     "excerpt": "The clarinet can produce both a tear-jerking, melancholy sound and warm, comical-sounding notes.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "우수 어린 소리와 익살스러운 소리"
+    },
+    {
+     "file": "cl_stevens_07a.txt",
+     "excerpt": "rich, dark, at times menacing, dramatic & a bit hollow",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "샬뤼모 음역의 성격"
+    },
+    {
+     "file": "cl_stevens_07b.txt",
+     "excerpt": "provide a harmonic background for a string foreground",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "목관 전체의 역할 가운데 하나"
+    },
+    {
+     "file": "cl_stevens_07b.txt",
+     "excerpt": "the clarinet smoothes the nasal quality of the oboe while adding a very noticeable layer of color.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "오보에와 겹치면 콧소리를 부드럽게 한다"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "In Romantic opera orchestration, the clarinet frequently takes on expressive, lyrical roles.",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "낭만 오페라에서 서정적 역할"
+    },
+    {
+     "file": "cl_wiki_Clarinet.txt",
+     "excerpt": "It embodies the cat in Peter and the Wolf by Sergei Prokofiev",
+     "clarinet_type": "unspecified",
+     "pitch_form": "not_pitch",
+     "says": "'피터와 늑대'의 고양이"
+    },
+    {
+     "file": "cl_yam_mechanism005.txt",
+     "excerpt": "Since the A clarinet possesses a deep, sonorous sound, it is used for quiet pieces, and since the B♭ clarinet has a bright sound, it is used for dances and stirring pieces.",
+     "clarinet_type": "bb",
+     "pitch_form": "not_pitch",
+     "says": "B♭은 춤곡과 활기찬 곡, A는 조용한 곡(두 종류를 함께 말함)"
+    },
+    {
+     "file": "cl_tor_clarinet_family.txt",
+     "excerpt": "This instrument has been typecast as having a grotesquely bright, mocking, extroverted character, due to famous solos in Berlioz's Symphonie Fantastique and Strauss's Till Eulenspiegel's Merry Pranks.",
+     "clarinet_type": "eb",
+     "pitch_form": "not_pitch",
+     "says": "E♭의 굳어진 성격"
+    },
+    {
+     "file": "cl_wiki_Bass.txt",
+     "excerpt": "Wagner pioneered in exploiting the instrument's dark, somber tone to represent sadness and melancholy.",
+     "clarinet_type": "bass",
+     "pitch_form": "not_pitch",
+     "says": "베이스로 슬픔과 우울을 나타냈다"
+    }
+   ],
+   "conflicts": "A와 B♭의 음색 차이: Yamaha는 본래 차이가 있어 쓰임이 갈린다고 하고, wiki는 거의 같고 A가 보통 조금 더 따뜻하다고 하며, tor는 차이가 뚜렷한지 의견이 갈린다고 한다.",
+   "not_directly_stated": ""
+  }
+ ],
+ "wanted_urls": [
+  "UNSW 클라리넷의 음별 페이지(E3, B4, C#6): 음역별 세기와 음색의 측정값 확인",
+  "UNSW의 'tonguing and articulation' 페이지: 텅잉의 측정 자료 확인",
+  "Andrew Hugill, The Orchestra: A User's Manual의 클라리넷 편(http://andrewhugill.com/manuals/clarinet/extended.html): 텅잉 빠르기, 글리산도와 중음의 범위",
+  "VSL(Vienna Symphonic Library)의 클라리넷 Playing Techniques: 트릴·레가토·텅잉 한계(tor 파일에 일부만 인용됨)",
+  "Heather Roche의 클라리넷 확장 주법 사이트: 중음, 순환 호흡, 더블 텅잉",
+  "Yamaha 클라리넷 운지표 PDF: 대체 운지와 새끼손가락 키 배치",
+  "ms_instruments.txt가 나온 프로그램의 형식 설명: aPitchRange와 pPitchRange의 뜻 확인",
+  "Prout, The Orchestra 1권의 클라리넷 장(Chap. VIII, §295 근처): 폴더의 발췌본에는 그 장이 빠져 있음"
+ ],
+ "independence": {
+  "level": "full",
+  "checked_by": "본 조사 세션",
+  "how": "저장소와 웹을 볼 수 없는 별도 폴더에서 읽기 도구(Read, Grep, Glob)만 주었다. 지시가 아니라 권한으로 막았다",
+  "tool_calls": 46,
+  "outside_folder_hits": 0,
+  "limits": "같은 모델이다. 읽을 자료는 본 조사 세션이 골랐다(본문을 보기 전에 목록을 커밋했다). 본 조사 세션은 이 세션이 도는 동안 같은 자료를 읽기 시작했다. 질문과 자료 묶음은 그 전에 정해져 있었다",
+  "session_output_sha256": "f69e64f9ee413005a396b9f94a25d7c2dfe9d66f7d27b5f333bd955f65de9e6c",
+  "usage": {
+   "label": "클라리넷 블라인드",
+   "started": "2026-12-23T13:56:52.441Z",
+   "seconds": 190,
+   "tool_uses": 46,
+   "permission_denials": [],
+   "responses": 4,
+   "start_context": 5002,
+   "last_context": 181278,
+   "new_tokens": 182640,
+   "output_tokens": 28327,
+   "cache_read": 116861
+  }
+ }
+}
