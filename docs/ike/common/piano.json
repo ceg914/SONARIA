@@ -2,8 +2,8 @@
  "schema": "ike.family_candidates.v2",
  "family": "piano",
  "date": "2026-12-24",
- "status": "held_by_correction_ratio",
- "how_to_use": "공통 주장의 비교 검토 수정 비율이 38.1%로 상한 30%를 넘었다. 그래서 두 악기에서 모두 확인된 후보도 confirmed_common이 아니라 waiting_for_decision에 둔다. 사용자가 정하기 전에는 배포하거나 다른 악기의 근거로 쓰지 않는다",
+ "status": "partially_confirmed",
+ "how_to_use": "confirmed_common만 두 피아노의 공통 지식이다. 배포 데이터는 악기마다 그 악기의 주장에서만 만든다. 공통 주장의 비교 검토 수정 비율은 1차 38.1%(상한 30% 초과로 보류), 2차 14.3%다. 2차 결과로 확정했다",
  "candidates": [
   {
    "id": "PIA-01",
@@ -19,7 +19,7 @@
    },
    "exception_search": "85건·97건·108건 악기가 있다(백과, Yamaha). 표준 88건의 말로 좁혔다. 종류를 가리지 않는 예외다",
    "both_confirmed": true,
-   "common": false
+   "common": true
   },
   {
    "id": "PIA-02",
@@ -62,7 +62,7 @@
    },
    "exception_search": "업라이트에서 다르다는 말을 찾지 못했다",
    "both_confirmed": true,
-   "common": false
+   "common": true
   },
   {
    "id": "PIA-05",
@@ -74,7 +74,7 @@
     "grand_piano": "조건부 적용",
     "upright_piano": "조건부 적용"
    },
-   "exception_search": "맨 위쪽 음에는 댐퍼가 없을 수 있다",
+   "exception_search": "맨 위쪽 음에는 댐퍼가 없을 수 있다. 페달로 댐퍼를 들어 두면 건반을 떼어도 멈추지 않는다",
    "both_confirmed": false,
    "common": false
   },
@@ -94,17 +94,17 @@
   },
   {
    "id": "PIA-07",
-   "statement": "음 하나에 줄이 하나에서 셋까지 있고 낮은 줄은 구리선을 감는다",
+   "statement": "보통 음 하나에 줄이 하나에서 셋까지 있고 낮은 줄은 구리선을 감는다",
    "claims": [
     "PNO-I-012",
     "PNO-I-013"
    ],
    "status": {
-    "grand_piano": "확인",
-    "upright_piano": "확인"
+    "grand_piano": "조건부 적용",
+    "upright_piano": "조건부 적용"
    },
-   "exception_search": "Blüthner의 넷째 줄은 공명용으로 더한 줄이고 한 제조사의 것이다. 음역 숫자는 콘서트 그랜드의 값이라 공통으로 쓰지 않는다",
-   "both_confirmed": true,
+   "exception_search": "블뤼트너 알리쿼트의 넷째 줄은 해머가 치지 않는, 울림을 위해 더한 줄이고 한 제조사의 것이다. 2차 검토에서 이 예외가 주장에 없다고 나와 조건으로 적었다. 음역 숫자는 콘서트 그랜드의 값이라 공통으로 쓰지 않는다",
+   "both_confirmed": false,
    "common": false
   },
   {
@@ -148,7 +148,7 @@
    },
    "exception_search": "업라이트에서 다르다는 말을 찾지 못했다",
    "both_confirmed": true,
-   "common": false
+   "common": true
   },
   {
    "id": "PIA-11",
@@ -158,9 +158,9 @@
    ],
    "status": {
     "grand_piano": "조건부 적용",
-    "upright_piano": "확인"
+    "upright_piano": "조건부 적용"
    },
-   "exception_search": "그랜드에서는 음색 변화가 주된 효과이고 센 소리는 거의 그대로라는 자료가 있다",
+   "exception_search": "그랜드에서는 음색 변화가 주된 효과이고 센 소리는 거의 그대로라는 자료가 있다. 그랜드와 비슷하게 작동하는 고급 업라이트가 조금 있다",
    "both_confirmed": false,
    "common": false
   },
@@ -232,15 +232,15 @@
    },
    "exception_search": "경향이다. 자료의 말은 탁하다가 아니라 어둡고 무겁다이다",
    "both_confirmed": true,
-   "common": false
+   "common": true
   }
  ],
- "confirmed_common": [],
- "waiting_for_decision": [
+ "confirmed_common": [
   "PIA-01",
   "PIA-04",
-  "PIA-07",
   "PIA-10",
   "PIA-16"
- ]
+ ],
+ "waiting_for_decision": [],
+ "scope_of_common": "현대 표준 어쿠스틱 그랜드와 업라이트. 다른 건반악기에는 적용하지 않는다"
 }

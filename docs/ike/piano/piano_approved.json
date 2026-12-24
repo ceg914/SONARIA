@@ -5,8 +5,8 @@
  "criteria_version": "v4",
  "generated_from": {
   "file": "research.json",
-  "sha256": "5cfb96fa60e73a0f36c5e90fcbb1a00c603b71fd065e73a1744324e30e6c6a25",
-  "revision": 2
+  "sha256": "7bed65d677c6a910b14a96fd5929d18891db28326a5eee1b1c6322d2229c08af",
+  "revision": 3
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
  "layers": {
@@ -82,10 +82,11 @@
     "field": "physical_limits.damper",
     "tier": "T2",
     "verdict": "approved",
-    "statement": "댐퍼가 있는 음은 건반을 누르면 댐퍼가 줄에서 들리고, 건반을 놓으면 내려와 소리를 멈춘다. 맨 위쪽 음에는 댐퍼가 없을 수 있다.",
-    "value": "댐퍼가 있는 음은 건반을 놓으면 멈춤",
+    "statement": "댐퍼가 있는 음은 건반을 누르면 댐퍼가 줄에서 들리고, 페달로 댐퍼를 들어 두지 않았다면 건반을 놓을 때 내려와 소리를 멈춘다. 맨 위쪽 음에는 댐퍼가 없을 수 있다.",
+    "value": "댐퍼가 있는 음은 페달을 쓰지 않으면 건반을 놓을 때 멈춤",
     "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것). 어느 음까지 댐퍼가 있는지는 악기마다 다르다",
     "conditions": [
+     "페달로 댐퍼를 들어 두지 않은 경우다",
      "맨 위쪽 음에는 댐퍼가 없을 수 있다. 시작하는 음은 확인하지 못했다(PNO-I-011 보류)"
     ],
     "nature": "fact"
@@ -95,7 +96,7 @@
     "field": "structure.strings",
     "tier": "T3",
     "verdict": "approved",
-    "statement": "음 하나에 줄이 하나에서 셋까지 있다. 가장 낮은 음들은 한 줄, 그 위는 두 줄, 가운데와 높은 음은 세 줄이다. 바뀌는 자리는 설계마다 다르다.",
+    "statement": "보통 음 하나에 줄이 하나에서 셋까지 있다. 가장 낮은 음들은 한 줄, 그 위는 두 줄, 가운데와 높은 음은 세 줄이다. 바뀌는 자리는 설계마다 다르다.",
     "value": {
      "strings_per_note": [
       1,
@@ -104,7 +105,9 @@
      ]
     },
     "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
-    "conditions": [],
+    "conditions": [
+     "보통의 경우다. 블뤼트너 알리쿼트 방식은 높은 음역에 해머가 치지 않는 넷째 줄을 더한다"
+    ],
     "nature": "fact"
    },
    {
@@ -223,10 +226,12 @@
     "field": "techniques",
     "tier": "T2",
     "verdict": "approved",
-    "statement": "왼쪽(소프트) 페달은 보통 소리를 여리게 하는 데 쓴다. 작동 방식은 그랜드와 업라이트가 다르고, 그랜드에서는 음색도 바뀐다.",
+    "statement": "왼쪽(소프트) 페달은 보통 소리를 여리게 하는 데 쓴다. 작동 방식은 대개 그랜드와 업라이트가 다르고, 그랜드에서는 음색도 바뀐다.",
     "value": "가능",
     "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
-    "conditions": [],
+    "conditions": [
+     "그랜드와 비슷하게 작동하는 고급 업라이트가 조금 있다"
+    ],
     "nature": "fact"
    },
    {
@@ -366,8 +371,9 @@
     {
      "claim_id": "PNO-I-010",
      "field": "physical_limits.damper",
-     "value": "댐퍼가 있는 음은 건반을 놓으면 멈춤",
+     "value": "댐퍼가 있는 음은 페달을 쓰지 않으면 건반을 놓을 때 멈춤",
      "conditions": [
+      "페달로 댐퍼를 들어 두지 않은 경우다",
       "맨 위쪽 음에는 댐퍼가 없을 수 있다. 시작하는 음은 확인하지 못했다(PNO-I-011 보류)"
      ]
     },

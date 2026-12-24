@@ -1,0 +1,27 @@
+{
+ "schema": "ike.usage.p2c2.v1",
+ "date": "2026-12-24",
+ "unit": "새 토큰(캐시에서 읽은 것은 뺌)",
+ "main": 165569,
+ "independent": 84746,
+ "total": 250315,
+ "sessions": {
+  "2차 비교 검토": {
+   "new_tokens": 74023,
+   "output_tokens": 10143,
+   "cache_read": 141907,
+   "seconds": 77
+  },
+  "2차 재검토": {
+   "new_tokens": 10723,
+   "output_tokens": 1137,
+   "cache_read": 7701,
+   "seconds": 11
+  }
+ },
+ "limits": {
+  "target": 200000,
+  "stop": 300000
+ },
+ "previous_session_total": 1284491
+}

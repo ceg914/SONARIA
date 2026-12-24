@@ -1,4 +1,5 @@
 """피아노 공통·그랜드·업라이트 데이터의 시험(P2-C)."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -28,23 +29,57 @@ def test_ids_validation_and_rules(inst):
     assert all("그대로 둔다" in x["modes"]["free"] for x in r["rules"])
 
 
+def rounds(inst):
+    """비교 검토 기록을 순서대로. 공통만 두 번 검토했다. 배포는 마지막 검토가 정한다."""
+    r = load(f"{inst}/review.json")
+    return [r] + ([r["second_review"]] if "second_review" in r else [])
+
+
 @pytest.mark.parametrize("inst", CODE)
 def test_ratio_over_the_limit_is_not_released(inst):
-    c = load(f"{inst}/review.json")["correction"]
-    assert c["within_limit"] == (c["ratio"] <= 0.3) == (IKE / f"{inst}/{inst}_approved.json").exists()
+    for r in rounds(inst):  # 비율은 적어 둔 값이 아니라 판정에서 다시 센다
+        c, v = r["correction"], r["comparison"]["claims"]
+        bad = [i for i, x in v.items() if x["verdict"] != "agree"]
+        assert bad == c["changed_by_verdict"] and len(v) == c["claims"] and c["ratio"] == round(len(bad) / len(v), 3)
+        assert c["limit"] == 0.3 and c["within_limit"] == (c["ratio"] <= 0.3)
+    assert c["within_limit"] == (IKE / f"{inst}/{inst}_approved.json").exists()
+    assert c["within_limit"] != (IKE / f"{inst}/{inst}_draft_held.json").exists()
+
+
+def test_both_common_reviews_are_kept_and_the_second_covers_every_released_claim():
+    first, second = rounds("piano")
+    assert (first["correction"]["ratio"], first["correction"]["within_limit"], len(first["correction"]["changed_by_verdict"])) == (0.381, False, 8)
+    assert set(second["comparison"]["claims"]) == {c["id"] for c in DATA["piano"]["claims"] if c["verdict"] in ("approved", "conditional")}
+    assert [len(rounds(i)) for i in ("grand_piano", "upright_piano")] == [1, 1]
 
 
 @pytest.mark.parametrize("inst", CODE)
 def test_changed_claims_were_read_again(inst):
     by = {c["id"]: c for c in DATA[inst]["claims"]}
-    for i in load(f"{inst}/review.json")["correction"]["reworded_after_review"]:
+    last = rounds(inst)[-1]
+    for r in rounds(inst):
+        read = {**r["reread"]["claims"], **r["reread"].get("second", {}).get("claims", {})}  # 한 번 더 고친 것은 둘째 재검토가 마지막이다
+        assert all(read[i]["verdict"] == "agree" for i in r["correction"]["reworded_after_review"])
+    for i in last["correction"]["reworded_after_review"] + last["correction"].get("evidence_changed", []):
         r = by[i]["review"]
-        assert r["verdict"] == "agree" and r["ref"].endswith("#reread") and r["wording_rev"] == by[i]["wording_rev"]
+        assert r["verdict"] == "agree" and r["ref"].endswith("reread") and r["wording_rev"] == by[i]["wording_rev"]
+    assert all(by[i]["review"]["verdict"] == "agree" for i in last["comparison"]["claims"])
 
 
-def test_nothing_is_confirmed_as_common_while_the_common_set_is_held():
-    assert COMMON["confirmed_common"] == [] and not any(x["common"] for x in COMMON["candidates"])
-    assert COMMON["waiting_for_decision"] == [x["id"] for x in COMMON["candidates"] if set(x["status"].values()) == {"확인"}]
+def test_release_is_built_from_the_current_claims():
+    raw = (IKE / "piano/research.json").read_bytes()
+    r = load("piano/piano_approved.json")
+    assert r["generated_from"]["sha256"] == hashlib.sha256(raw).hexdigest() and r["generated_from"]["revision"] == DATA["piano"]["revision"]
+    out = [x["claim_id"] for v in r["layers"].values() for x in v]
+    assert sorted(out) == sorted(c["id"] for c in DATA["piano"]["claims"] if c["verdict"] in ("approved", "conditional"))
+
+
+def test_only_candidates_confirmed_on_both_pianos_are_common():
+    both = [x["id"] for x in COMMON["candidates"] if set(x["status"].values()) == {"확인"}]
+    assert COMMON["confirmed_common"] == both == ["PIA-01", "PIA-04", "PIA-10", "PIA-16"] and COMMON["waiting_for_decision"] == []
+    assert all(x["common"] == x["both_confirmed"] == (x["id"] in both) for x in COMMON["candidates"])
+    ok = {c["id"]: c for c in DATA["piano"]["claims"]}  # 조건이 붙은 주장은 공통 확정의 근거가 되지 않는다
+    assert all(ok[i]["verdict"] == "approved" and not ok[i]["conditions"] for x in COMMON["candidates"] if x["common"] for i in x["claims"])
     assert [x["id"] for x in COMMON["candidates"]] == [f"PIA-{n:02}" for n in range(1, 17)]
 
 

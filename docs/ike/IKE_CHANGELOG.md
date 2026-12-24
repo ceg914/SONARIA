@@ -2,6 +2,15 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-C 후속: 공통 주장의 2차 검토 (2026-12-24)
+
+내용과 결과는 [IKE_P2C_PIANO_REPORT.md](IKE_P2C_PIANO_REPORT.md) 11장, 기준은 [IKE_P2C_COMMON_REVIEW2_PLAN.md](IKE_P2C_COMMON_REVIEW2_PLAN.md).
+
+- 피아노 공통 주장 21개를 새 세션에서 다시 비교 검토했다. 고칠 것이 3개(14.3%)라 공통 데이터를 확정했다. 1차의 38.1%는 `review.json`에 그대로 있고 2차는 `second_review`에 있다.
+- 문장 셋(PNO-I-010·012·021)과 근거 하나(PNO-I-014)를 고쳤다. `piano_approved.json`이 `piano_draft_held.json`을 대신한다.
+- 공통 지식은 PIA-01·04·10·16이다. PIA-07은 조건부로 바뀌어 넣지 않았다.
+- `test_ike_piano.py`의 보류 전제를 새 상태로 바꾸고, 비율을 판정에서 다시 세는 검사와 배포본이 지금 주장에서 나왔는지 보는 검사를 더했다. 도구와 프로토콜은 그대로다. 스크립트는 `archive/p2c2_build/`에 있다.
+
 ## P2-C (2026-12-24)
 
 내용과 결과는 [IKE_P2C_PIANO_REPORT.md](IKE_P2C_PIANO_REPORT.md), 계획은 [IKE_P2C_PIANO_PLAN.md](IKE_P2C_PIANO_PLAN.md).

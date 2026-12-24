@@ -309,5 +309,190 @@
    "claims": {},
    "rules": {}
   }
+ },
+ "second_review": {
+  "date": "2026-12-24",
+  "criteria": "docs/ike/IKE_P2C_COMMON_REVIEW2_PLAN.md",
+  "decides_release": true,
+  "independence": {
+   "model": "1차와 같은 Claude 모델",
+   "comparison": "1차 판정, 비율, 상한, 재검토하는 까닭을 모르는 새 세션 하나가 공통 주장만 보았다",
+   "reread": "바뀐 주장만 받은 새 세션 하나",
+   "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다. 1차에서 찾은 오류를 고친 문장을 다시 본 비율이라 1차 비율과 뜻이 똑같지 않다"
+  },
+  "correction": {
+   "claims": 21,
+   "changed_by_verdict": [
+    "PNO-I-010",
+    "PNO-I-012",
+    "PNO-I-021"
+   ],
+   "ratio": 0.143,
+   "limit": 0.3,
+   "within_limit": true,
+   "reworded_after_review": [
+    "PNO-I-010",
+    "PNO-I-012",
+    "PNO-I-021"
+   ],
+   "evidence_changed": [
+    "PNO-I-014"
+   ],
+   "note": "분모는 승인 주장 전부, 분자는 agree가 아닌 판정. 주석을 보고 근거만 고친 PNO-I-014는 분자에 넣지 않았다. 작곡 규칙은 다시 검토하지 않았다"
+  },
+  "comparison": {
+   "prompt": "docs/ike/prompts/compare_review_piano_common.txt",
+   "usage_all": {
+    "seconds": 77,
+    "new_tokens": 74023,
+    "output_tokens": 10143
+   },
+   "claims": {
+    "PNO-I-001": {
+     "verdict": "agree",
+     "note": "다시 계산함: st_13은 'All ranges use C3 = Middle C'라고 적으므로 A-1은 A0(21)이다. 27.5 Hz와도 맞는다."
+    },
+    "PNO-I-002": {
+     "verdict": "agree",
+     "note": "다시 계산함: C3을 가운데 도로 쓰는 표기의 C7은 C8(108)이다. 4,186 Hz와도 맞는다."
+    },
+    "PNO-I-003": {
+     "verdict": "agree"
+    },
+    "PNO-I-007": {
+     "verdict": "agree"
+    },
+    "PNO-I-008": {
+     "verdict": "agree",
+     "note": "'튕겨 나온다'는 붙은 인용문에 없다. eu_11_2.txt의 'When it rebounds, it falls back to a resting position slightly away from the strings'를 근거로 더하면 좋다. 풀려나는 순서의 직접 근거인 kth_aske_measure는 그랜드를 잰 글이다."
+    },
+    "PNO-I-009": {
+     "verdict": "agree"
+    },
+    "PNO-I-010": {
+     "verdict": "restate",
+     "problem": "건반을 놓으면 소리가 멈춘다고 조건 없이 적었다. 댐퍼 페달을 밟고 있으면 건반을 놓아도 댐퍼가 들린 채라 소리가 이어지므로 PNO-I-016과 부딪친다. 값도 같은 조건이 빠졌다.",
+     "evidence": "texts/yam_selection1.txt: \"Dampers remain lifted even if the fingers are taken off the keys, sustaining all played notes.\" / texts/tor_piano.txt: 소스테누토 페달은 \"holds in a raised position only those dampers that are raised from the strings at the time the sostenuto pedal is depressed\"",
+     "proposed_statement": "댐퍼가 있는 음은 건반을 누르면 댐퍼가 줄에서 들리고, 페달로 댐퍼를 들어 두지 않았다면 건반을 놓을 때 내려와 소리를 멈춘다. 맨 위쪽 음에는 댐퍼가 없을 수 있다.",
+     "proposed_scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것). 페달로 댐퍼를 들어 두지 않은 경우. 어느 음까지 댐퍼가 있는지는 악기마다 다르다",
+     "note": "값도 '댐퍼가 있는 음은 페달을 쓰지 않으면 건반을 놓을 때 멈춤'으로 맞춘다."
+    },
+    "PNO-I-012": {
+     "verdict": "restate",
+     "problem": "한 음의 줄이 하나에서 셋까지라고 예외 없이 적었다. 받아 둔 본문에는 높은 음역에 넷째 줄을 더한 블뤼트너 알리쿼트 방식이 있고, 반증 탐색 기록은 이것을 빠뜨린 채 네 줄 언급이 한 곳뿐이라고 적었다.",
+     "evidence": "texts/wiki_Piano.txt: \"except the Blüthner Aliquot stringing, which uses an additional fourth string in the upper two treble sections.\"",
+     "proposed_statement": "보통 음 하나에 줄이 하나에서 셋까지 있다. 가장 낮은 음들은 한 줄, 그 위는 두 줄, 가운데와 높은 음은 세 줄이다. 바뀌는 자리는 설계마다 다르다.",
+     "proposed_scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것). 높은 음역에 넷째 줄을 더한 블뤼트너 알리쿼트 같은 예외는 뺀다",
+     "note": "값 [1, 2, 3]은 보통의 경우로 두면 된다. 반증 탐색 기록에 'additional fourth string'을 더한다. wiki_Piano_pedals.txt에는 1824년 베토벤을 위한 그라프의 네 줄 피아노도 있으나 현대 악기는 아니다."
+    },
+    "PNO-I-013": {
+     "verdict": "agree",
+     "note": "eu_11_2.txt의 'single strings, with a steel core over-wound with copper'도 같은 말을 한다."
+    },
+    "PNO-I-014": {
+     "verdict": "agree",
+     "note": "근거 [2]의 Fig. 6은 피아노 줄을 잰 것이 아니다. eu_7_3.txt에 'based approximately on the second course of a 12-string guitar'라고 적힌 모형이므로 메모를 고쳐야 한다. 피아노를 직접 말하는 euphonics 문장은 eu_11_2.txt에 있다: 이중 감쇠와 팬텀 배음을 두고 'Both effects are known to be clearly audible, and to contribute to the sound of a piano.' 이것으로 바꾸면 단체 둘 기준이 더 분명해진다."
+    },
+    "PNO-I-016": {
+     "verdict": "agree"
+    },
+    "PNO-I-017": {
+     "verdict": "agree",
+     "note": "wiki_Piano.txt도 오른쪽 페달이 'allowing all strings, including those not directly played, to reverberate sympathetically'라고 한다."
+    },
+    "PNO-I-018": {
+     "verdict": "agree"
+    },
+    "PNO-I-020": {
+     "verdict": "agree"
+    },
+    "PNO-I-021": {
+     "verdict": "restate",
+     "problem": "작동 방식이 그랜드와 업라이트에서 늘 다른 것처럼 적었다. 근거로 쓴 FPP II.24의 같은 절은 그랜드와 비슷하게 작동하는 업라이트가 조금 있다고 하고, 업라이트의 방식도 '대부분'으로 한정한다.",
+     "evidence": "texts/fpp_II24.txt: \"In most uprights, the soft pedal causes all the hammers to move closer to the strings\" / \"There are a few upscale uprights in which the soft pedal works similarly to that of the grands.\"",
+     "proposed_statement": "왼쪽(소프트) 페달은 보통 소리를 여리게 하는 데 쓴다. 작동 방식은 대개 그랜드와 업라이트가 다르고, 그랜드에서는 음색도 바뀐다.",
+     "proposed_scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것). 그랜드와 비슷하게 작동하는 고급 업라이트가 조금 있다",
+     "note": "FPP는 그랜드에서 여리게 치려고만 이 페달을 쓰는 것을 'incorrect usage'라고 한다. eu_7_3.txt도 'the difference of loudness with and without this pedal is not very great'라고 하므로, 상충 기록에 euphonics도 더하는 편이 정확하다."
+    },
+    "PNO-I-022": {
+     "verdict": "agree"
+    },
+    "PNO-I-025": {
+     "verdict": "agree"
+    },
+    "PNO-I-026": {
+     "verdict": "agree",
+     "note": "높은 음을 조금 낮게 듣는 귀의 성향을 까닭으로 든 근거는 Piano Buyer 하나다. FPP와 위키백과는 비조화성으로 설명한다. wiki_Piano.txt의 'The inharmonicity of piano strings requires that octaves be stretched'를 더하면 스트레치 조율의 근거가 는다."
+    },
+    "PNO-I-027": {
+     "verdict": "agree",
+     "note": "첫 문장(두 음을 빠르게 번갈아 침)을 정의로 직접 말하는 인용문은 붙어 있지 않다. fpp_III3.txt의 '2323…. trill' 예에서 드러날 뿐이다."
+    },
+    "PNO-I-028": {
+     "verdict": "agree",
+     "note": "'앞 음을 놓지 않는다'는 손가락 레가토 방법은 FPP 하나가 말한다. 위키백과는 부드럽게 잇는다는 정의만 받친다."
+    },
+    "PNO-I-032": {
+     "verdict": "agree",
+     "note": "둘째 문장은 TOR가 베토벤 비창 첫 화음 하나를 두고 한 말이다. '들릴 수 있다'로 적어 넘치지는 않는다."
+    }
+   },
+   "mixing": [
+    "PNO-I-021: 그랜드와 업라이트의 작동 차이를 예외 없이 적었다. 그랜드와 비슷하게 작동하는 고급 업라이트가 조금 있다(texts/fpp_II24.txt).",
+    "PNO-I-008: 잭이 풀려나는 시점을 잰 근거(texts/kth_aske_measure.txt)는 그랜드 액션이다. 주장은 일반적인 말에 머물러 고칠 정도는 아니지만, 업라이트의 렛오프를 직접 말하는 인용문은 붙어 있지 않다."
+   ],
+   "missing": [
+    "PNO-I-010과 PNO-I-016이 어긋난다. 010은 건반을 놓으면 소리가 멈춘다고 하고, 016은 페달을 밟으면 이어진다고 한다. 010에 페달 조건이 필요하다.",
+    "PNO-I-012의 반증 탐색 기록이 texts/wiki_Piano.txt의 블뤼트너 넷째 줄을 빠뜨렸다.",
+    "PNO-I-014의 메모는 Euphonics 7.3의 Fig. 6을 피아노 줄 묶음처럼 적었지만, 원문은 12현 기타의 둘째 코스를 본뜬 모형이라고 한다.",
+    "가운데 페달을 다룬 주장이 이 묶음에 없다. 블라인드 답 P12는 그랜드의 소스테누토와 업라이트의 약음 페달을 말한다. 악기별 묶음에 있는지는 이 폴더에서 확인할 수 없다.",
+    "블라인드 답과 주장이 정면으로 부딪치는 곳은 찾지 못했다. P10은 댐퍼 페달을 밟으면 건반을 놓아도 소리가 이어진다고 해 010에 빠진 조건을 뒷받침한다."
+   ]
+  },
+  "resolution": {
+   "claims": {
+    "PNO-I-010": [
+     "2차 비교 검토: 페달로 댐퍼를 들어 둔 경우가 빠져 PNO-I-016과 부딪친다"
+    ],
+    "PNO-I-012": [
+     "2차 비교 검토: 넷째 줄을 더한 블뤼트너 악기의 예외가 빠졌다"
+    ],
+    "PNO-I-014": [
+     "2차 비교 검토의 주석: Euphonics 7.3의 그래프는 기타 줄의 모형이다. 피아노를 말하는 문장을 근거로 더했다"
+    ],
+    "PNO-I-021": [
+     "2차 비교 검토: 그랜드처럼 작동하는 업라이트가 조금 있다는 예외가 빠졌다"
+    ]
+   },
+   "not_accepted": {
+    "PNO-I-008·026·027·028의 주석": "판정이 agree라 문장과 근거를 그대로 두었다. 근거를 더 붙이라는 제안은 여기 기록으로 남긴다",
+    "가운데 페달": "악기마다 달라 그랜드·업라이트 데이터에 따로 있다"
+   }
+  },
+  "reread": {
+   "prompt": "docs/ike/prompts/reread_piano_common.txt",
+   "usage_all": {
+    "seconds": 11,
+    "new_tokens": 10723,
+    "output_tokens": 1137
+   },
+   "claims": {
+    "PNO-I-010": {
+     "verdict": "agree",
+     "note": "댐퍼가 들리고 내려오는 동작은 TOR, Euphonics, FPP 세 단체가 받친다. 맨 위쪽 음에 댐퍼가 없다는 말은 TOR 하나뿐이고, 이어지는 원문의 수치는 그랜드 것이다. 문장이 '없을 수 있다'로 약하게 말하므로 문제로 보지 않는다."
+    },
+    "PNO-I-012": {
+     "verdict": "agree"
+    },
+    "PNO-I-014": {
+     "verdict": "agree",
+     "note": "조건의 '두 단계가 흐릿한 음도 있다'를 직접 받치는 인용문은 packet에 없어 확인할 수 없다. 주장을 좁히는 단서이므로 판정은 바꾸지 않는다. '곧바로 줄어들기 시작한다'는 KTH의 'an initial attack part with a fast decay'에 기댄다."
+    },
+    "PNO-I-021": {
+     "verdict": "agree",
+     "note": "업라이트에서 소리가 여려진다는 직접 인용은 Yamaha [1]이고, FPP [5]의 앞 문맥도 업라이트에서는 이 페달을 밟으면 센 소리를 낼 수 없다고 한다. 음색 변화는 그랜드에만 한정해 적어 두 악기의 말이 섞이지 않았다."
+    }
+   }
+  }
  }
 }
