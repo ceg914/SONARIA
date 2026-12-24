@@ -1,0 +1,169 @@
+{
+ "schema": "ike.blind_questions.v3",
+ "instrument": "grand_piano",
+ "profile_id": "profile.grand_piano.modern_acoustic",
+ "date": "2026-12-24",
+ "criteria_version": "v4",
+ "subject": "현대 그랜드 피아노와 업라이트(수직형) 피아노의 차이. 디지털·하이브리드·스퀘어 피아노는 그 종류를 적고 섞지 않는다. 두 악기의 답을 answer 안에서 \"그랜드:\", \"업라이트:\"로 나누어 적는다.",
+ "rules": [
+  "읽은 문서의 문장으로만 답한다. 기억은 근거가 아니다",
+  "답을 찾지 못하면 not_found로 둔다",
+  "근거마다 about을 적는다: grand, upright, both(한 문장이 둘을 다 이름으로 말함), piano(종류를 밝히지 않음), model(제조사나 모델 하나), other. 업라이트를 vertical, console, spinet 등으로 부르는 문장은 그 이름을 note에 적는다",
+  "음높이는 옥타브 표기를 확인하고 scientific(C4=가운데 도=MIDI 60)으로 환산한다. 확인하지 못하면 환산하지 않고 원문대로 적는다",
+  "질문의 전제를 믿지 않는다. 자료가 반대로 말하면 그대로 적는다",
+  "질문마다 서로 다른 단체의 자료로 답한다. 서로 다르게 말하면 둘 다 적는다",
+  "'보통 그렇게 한다'와 '그 이상은 할 수 없다'를 구별해 nature에 convention, limit, fact 가운데 하나로 적는다"
+ ],
+ "snippets": {
+  "before": 160,
+  "after": 320,
+  "per_question": 9,
+  "note": "낱말은 영어 정규식이고 대소문자를 가리지 않는다. 본문을 읽기 전에 정했다. 한 단체에서 질문마다 세 곳까지만 뽑는다",
+  "per_group": 3
+ },
+ "questions": [
+  {
+   "id": "D01",
+   "tier": "T2",
+   "ask": "줄과 울림판은 각각 어떤 방향으로 놓이는가? 해머는 어느 방향으로 움직이는가?",
+   "words": [
+    "(vertical|upright)[^.]{0,80}(string|soundboard|hammer)",
+    "(horizontal)[^.]{0,80}(string|soundboard|hammer|grand)",
+    "hammers? (move|strike|swing)[^.]{0,60}(up|side|horizontal|forward)"
+   ]
+  },
+  {
+   "id": "D02",
+   "tier": "T2",
+   "ask": "해머는 무엇의 힘으로 제자리에 돌아오는가?",
+   "words": [
+    "gravity",
+    "\\bsprings?\\b[^.]{0,60}(hammer|return|action|damper)",
+    "bridle|strap|back ?check|catcher"
+   ]
+  },
+  {
+   "id": "D03",
+   "tier": "T2",
+   "ask": "빠른 반복 타건은 어떻게 다른가? 이중 이스케이프먼트(반복 레버)는 무엇이고 어디에 있는가? 초당 횟수를 말하는 자료는?",
+   "words": [
+    "repetition (lever|spring)|double escapement|double[- ]repetition",
+    "(repeat|repetition)[^.]{0,80}(fast|quick|rapid|speed|per second|times)",
+    "\\b(\\d+|seven|fourteen) times (a|per) second|per second"
+   ]
+  },
+  {
+   "id": "D04",
+   "tier": "T2",
+   "ask": "건반이 얼마나 올라와야 같은 음을 다시 칠 수 있다고 하는가?",
+   "words": [
+    "(key|keys)[^.]{0,80}(all the way|fully|halfway|half way|partially|return)",
+    "rest position|before (the|a) (note|key)[^.]{0,40}repeat",
+    "without (fully )?releas|full(y)? releas"
+   ]
+  },
+  {
+   "id": "D05",
+   "tier": "T2",
+   "ask": "왼쪽(소프트, 우나 코르다) 페달은 각각 어떻게 작동하는가? 음색은 어떻게 달라진다고 하는가?",
+   "words": [
+    "una corda|soft pedal",
+    "(shift|shifts|moves?)[^.]{0,60}(action|keyboard|hammers?|side|right|left)",
+    "(hammers?|rail)[^.]{0,60}(closer|nearer|toward)",
+    "two (of the three )?strings|one string"
+   ]
+  },
+  {
+   "id": "D06",
+   "tier": "T2",
+   "ask": "가운데 페달은 각각 무엇을 하는가? 소스테누토가 있는 것과 없는 것은? 두 페달 악기는?",
+   "words": [
+    "sostenuto|middle pedal|center pedal",
+    "practice pedal|muffler|mute|celeste",
+    "bass sustain|bass[^.]{0,40}dampers?",
+    "two pedals|three pedals|third pedal"
+   ]
+  },
+  {
+   "id": "D07",
+   "tier": "T2",
+   "ask": "오른쪽(댐퍼) 페달의 작동이나 댐퍼의 위치는 어떻게 다른가?",
+   "words": [
+    "dampers?[^.]{0,80}(above|below|under|top of|gravity|spring|in front)",
+    "damper pedal|sustain pedal",
+    "overdamp|birdcage|damper (head|felt|lever)"
+   ]
+  },
+  {
+   "id": "D08",
+   "tier": "T2",
+   "ask": "터치(건반의 무게와 길이, 조절)는 어떻게 다르다고 하는가?",
+   "words": [
+    "touch[ -]?weight|down ?weight|key ?weight|heavier|lighter",
+    "\\btouch\\b[^.]{0,80}(grand|upright|vertical)",
+    "key(s)? (length|are longer|longer|shorter)|longer keys",
+    "control|responsive|sensitiv"
+   ]
+  },
+  {
+   "id": "D09",
+   "tier": "T2",
+   "ask": "크기(높이, 길이)와 줄의 길이는 각각 어떠한가? 소리에 주는 영향은?",
+   "words": [
+    "\\b(inches|feet|cm|centimet\\w+|metres|meters|\\d+'\\d*)\\b[^.]{0,80}(grand|upright|vertical|console|spinet|studio)",
+    "(longer|shorter|length)[^.]{0,60}strings?|strings?[^.]{0,60}(longer|shorter)",
+    "spinet|console|studio"
+   ]
+  },
+  {
+   "id": "D10",
+   "tier": "T2",
+   "ask": "음색, 셈여림의 폭, 울림은 어떻게 다르다고 하는가? 조건이나 예외는?",
+   "words": [
+    "(grand|upright|vertical)[^.]{0,100}(tone|sound|dynamic|volume|resonan|sustain)",
+    "dynamic range",
+    "(large|tall|better|good)[^.]{0,40}(upright|vertical)[^.]{0,80}(grand)"
+   ]
+  },
+  {
+   "id": "D11",
+   "tier": "T2",
+   "ask": "소리가 나오는 방향과 놓는 자리, 뚜껑은 어떻게 다른가?",
+   "words": [
+    "\\blid\\b",
+    "(against|near|away from)[^.]{0,30}wall",
+    "project|direction|radiat"
+   ]
+  },
+  {
+   "id": "D12",
+   "tier": "T2",
+   "ask": "연주자에게 어떤 악기를 어떤 때 권하는가? 수준과 쓰임에 관해 무엇이라 하는가?",
+   "words": [
+    "(advanced|classical|professional|beginner|concert|jazz|popular)[^.]{0,80}(grand|upright|vertical)",
+    "(grand|upright|vertical)[^.]{0,80}(advanced|classical|professional|beginner|concert|jazz|practice)"
+   ]
+  },
+  {
+   "id": "D13",
+   "tier": "T3",
+   "ask": "액션의 부품은 무엇이고 두 악기에서 이름이나 구조가 어떻게 다른가? 스피넷의 드롭 액션은?",
+   "words": [
+    "wippen|whippen|repetition",
+    "\\bjack\\b|sticker|capstan",
+    "drop action|indirect",
+    "action (of|in|is|parts|differ)"
+   ]
+  },
+  {
+   "id": "D14",
+   "tier": "T3",
+   "ask": "그랜드와 업라이트를 각각 어떻게 정의하고 부르는가?",
+   "words": [
+    "(grand|upright|vertical) pianos? (is|are|has|have)",
+    "also (called|known)",
+    "baby grand|concert grand|parlou?r"
+   ]
+  }
+ ]
+}

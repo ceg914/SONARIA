@@ -1,0 +1,209 @@
+{
+ "schema": "ike.blind_questions.v3",
+ "instrument": "piano",
+ "profile_id": "profile.piano.modern_acoustic",
+ "date": "2026-12-24",
+ "criteria_version": "v4",
+ "subject": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것). 디지털·포르테피아노·장난감·확장 건반은 그 종류를 적고 섞지 않는다.",
+ "rules": [
+  "읽은 문서의 문장으로만 답한다. 기억은 근거가 아니다",
+  "답을 찾지 못하면 not_found로 둔다",
+  "근거마다 about을 적는다: piano(종류를 밝히지 않고 피아노를 말함), grand, upright, both(둘을 다 이름으로 말함), model(제조사나 모델 하나), other(다른 악기나 디지털)",
+  "음높이는 옥타브 표기를 확인하고 scientific(C4=가운데 도=MIDI 60)으로 환산한다. 확인하지 못하면 환산하지 않고 원문대로 적는다",
+  "질문의 전제를 믿지 않는다. 자료가 반대로 말하면 그대로 적는다",
+  "질문마다 서로 다른 단체의 자료로 답한다. 서로 다르게 말하면 둘 다 적는다",
+  "'보통 그렇게 한다'와 '그 이상은 할 수 없다'를 구별해 nature에 convention, limit, fact 가운데 하나로 적는다"
+ ],
+ "snippets": {
+  "before": 160,
+  "after": 320,
+  "per_question": 9,
+  "note": "낱말은 영어 정규식이고 대소문자를 가리지 않는다. 본문을 읽기 전에 정했다. 한 단체에서 질문마다 세 곳까지만 뽑는다",
+  "per_group": 3
+ },
+ "questions": [
+  {
+   "id": "P01",
+   "tier": "T1",
+   "ask": "건반은 몇 개인가? 가장 낮은 음과 가장 높은 음은 무엇인가? 예외는?",
+   "words": [
+    "\\b88\\b",
+    "\\bA0\\b|\\bC8\\b|27\\.5",
+    "lowest (note|key)|highest (note|key)",
+    "\\brange\\b"
+   ]
+  },
+  {
+   "id": "P02",
+   "tier": "T1",
+   "ask": "적은 음과 나는 음은 어떤 관계인가? 어떤 보표와 음자리표를 쓰는가?",
+   "words": [
+    "transpos",
+    "grand staff|great stave|two (staves|staffs)",
+    "sound(s)? (as|at) (written|pitch)|pitch written"
+   ]
+  },
+  {
+   "id": "P03",
+   "tier": "T1",
+   "ask": "동시에 몇 음까지 낼 수 있는가? 무엇이 그 수를 정한다고 하는가?",
+   "words": [
+    "polyphon",
+    "ten (notes|fingers)",
+    "notes? (simultaneously|at (once|the same time))",
+    "number of notes"
+   ]
+  },
+  {
+   "id": "P04",
+   "tier": "T2",
+   "ask": "건반을 누르면 해머가 어떻게 줄을 치는가? 해머가 풀려나는 것(이스케이프먼트)은 무엇인가?",
+   "words": [
+    "escapement|let[- ]?off",
+    "hammer (is|flies|strikes|hits|rebounds)",
+    "free flight|thrown",
+    "\\bjack\\b"
+   ]
+  },
+  {
+   "id": "P05",
+   "tier": "T2",
+   "ask": "세게 치면 크기 말고 무엇이 달라지는가? 왜 그런가?",
+   "words": [
+    "(louder|loud|harder|forte)[^.]{0,80}(bright|partials|harmonic|spectr|timbre)",
+    "hammer (velocity|speed)",
+    "stiffness|harden|nonlinear",
+    "timbre|tone colou?r"
+   ]
+  },
+  {
+   "id": "P06",
+   "tier": "T2",
+   "ask": "댐퍼는 언제 어떻게 소리를 멈추는가? 댐퍼가 없는 음은 어디인가?",
+   "words": [
+    "damper(s)? (fall|return|stop|lift|rest)",
+    "(no|without) dampers?|undamped",
+    "release(s|d)? (the|a) key",
+    "highest[^.]{0,60}damper|treble[^.]{0,60}damper"
+   ]
+  },
+  {
+   "id": "P07",
+   "tier": "T2",
+   "ask": "음 하나에 줄이 몇 개인가? 음역마다 어떻게 다르고 낮은 줄은 어떻게 만드는가?",
+   "words": [
+    "three strings|two strings|one string|unison(s)? strings?|trichord|bichord",
+    "copper|wound|wrapped",
+    "number of strings"
+   ]
+  },
+  {
+   "id": "P08",
+   "tier": "T2",
+   "ask": "조율은 어떻게 하는가? 기준음, 평균율, 스트레치 조율, 비조화성에 관해 무엇이라 하는가?",
+   "words": [
+    "A440|440 ?Hz|concert pitch",
+    "equal temperament",
+    "stretch",
+    "inharmonic"
+   ]
+  },
+  {
+   "id": "P09",
+   "tier": "T2",
+   "ask": "친 음은 어떻게 줄어드는가? 처음과 나중의 빠르기, 음역에 따른 길이, 그 까닭은?",
+   "words": [
+    "decay",
+    "aftersound|after[- ]sound|prompt sound",
+    "sustain (time|is|of)|dies? (away|out)",
+    "double decay|two[- ]stage"
+   ]
+  },
+  {
+   "id": "P10",
+   "tier": "T2",
+   "ask": "오른쪽 페달은 무엇을 하는가? 반 페달, 페달 갈아 밟기, 흐려지는 화음에 관해 무엇이라 하는가?",
+   "words": [
+    "damper pedal|sustain(ing)? pedal|right pedal",
+    "half[- ]pedal",
+    "legato pedal|syncopated|chang(e|ing) (the )?pedal",
+    "blur|mud"
+   ]
+  },
+  {
+   "id": "P11",
+   "tier": "T2",
+   "ask": "페달로 댐퍼를 들었을 때 치지 않은 줄의 울림(공명)에 관해 무엇이라 하는가?",
+   "words": [
+    "sympathetic",
+    "resona(te|nce|ting)[^.]{0,80}(string|pedal|damper)",
+    "all (of )?the (strings|dampers)"
+   ]
+  },
+  {
+   "id": "P12",
+   "tier": "T2",
+   "ask": "왼쪽 페달과 가운데 페달은 무엇을 하는가? 종류에 따라 무엇이 다른가?",
+   "words": [
+    "soft pedal|una corda|left pedal",
+    "sostenuto|middle pedal|center pedal",
+    "practice pedal|mute rail|muffler"
+   ]
+  },
+  {
+   "id": "P13",
+   "tier": "T2",
+   "ask": "한 손이 닿는 폭은 얼마라고 하는가? 손 크기와 숙련도에 관해 무엇이라 하는가?",
+   "words": [
+    "(reach|stretch|span)[^.]{0,60}(octave|ninth|tenth|hand|9th|10th)",
+    "small(er)? hands?|hand (size|span)|large hands?",
+    "\\btenths?\\b|\\bninths?\\b"
+   ]
+  },
+  {
+   "id": "P14",
+   "tier": "T2",
+   "ask": "화음을 두 손에 어떻게 나누고 펼치는가? 낮은 음역의 촘촘한 화음, 겹치기, 롤은?",
+   "words": [
+    "(left|right) hand[^.]{0,80}chord",
+    "roll(ed|ing)? (the )?chord|arpeggiat|broken chord",
+    "low (register|range|notes)[^.]{0,80}(muddy|thick|unclear|close)",
+    "voic(e|ing)[^.]{0,40}(chord|spac)|doubling"
+   ]
+  },
+  {
+   "id": "P15",
+   "tier": "T2",
+   "ask": "아르페지오와 음계, 트릴, 빠른 반복음은 어떻게 치는가? 손가락, 엄지, 한계나 어려움은?",
+   "words": [
+    "thumb (over|under)",
+    "\\btrill",
+    "repeated notes?|repetition",
+    "arpeggio",
+    "\\bfingering"
+   ]
+  },
+  {
+   "id": "P16",
+   "tier": "T2",
+   "ask": "레가토와 스타카토는 어떻게 만드는가? 손가락과 페달의 몫은?",
+   "words": [
+    "\\blegato",
+    "\\bstaccato",
+    "overlap",
+    "connect(ed|ing)?[^.]{0,40}(note|finger)"
+   ]
+  },
+  {
+   "id": "P17",
+   "tier": "T3",
+   "ask": "피아노는 어떤 종류의 악기로 분류하는가? 그랜드와 업라이트에 공통된 부품은 무엇인가?",
+   "words": [
+    "percussion|chordophone|keyboard instrument|string(ed)? instrument",
+    "soundboard|sound board",
+    "cast[- ]iron|\\bplate\\b",
+    "\\bbridge\\b"
+   ]
+  }
+ ]
+}
