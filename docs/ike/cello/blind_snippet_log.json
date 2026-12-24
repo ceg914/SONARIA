@@ -1,0 +1,345 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "questions_sha256": "e59c2b5238bb38f0cad0a7f15b8af88d751e49b21ef0dae015c4aae9ca0b6ad9",
+ "files_searched": 38,
+ "chars_all": 375120,
+ "chars_given": 157324,
+ "by_question": {
+  "C01": {
+   "found": 97,
+   "given": 9,
+   "files_with_hits": 28,
+   "given_files": [
+    "vc_wiki",
+    "vn_mymt_g7",
+    "vn_mymt_ranges",
+    "vn_mymt_strings",
+    "vn_st_02a",
+    "vn_st_03a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_string-basics"
+   ]
+  },
+  "C02": {
+   "found": 76,
+   "given": 9,
+   "files_with_hits": 33,
+   "given_files": [
+    "vc_hug_construction",
+    "vc_wiki",
+    "vn_st_01a",
+    "vn_st_03a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_wiki_Violin_family"
+   ]
+  },
+  "C03": {
+   "found": 86,
+   "given": 9,
+   "files_with_hits": 32,
+   "given_files": [
+    "vc_tor",
+    "vn_st_01a",
+    "vn_st_02a",
+    "vn_st_03a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_wiki_Violin_family"
+   ]
+  },
+  "C04": {
+   "found": 34,
+   "given": 9,
+   "files_with_hits": 22,
+   "given_files": [
+    "vn_mymt_std",
+    "vn_st_02b",
+    "vn_st_03a",
+    "vn_st_03b",
+    "vn_st_04a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics"
+   ]
+  },
+  "C05": {
+   "found": 59,
+   "given": 9,
+   "files_with_hits": 28,
+   "given_files": [
+    "vc_hug_chords",
+    "vc_wiki",
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_mymt_g7",
+    "vn_st_02a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_wiki_Double_stop"
+   ]
+  },
+  "C06": {
+   "found": 54,
+   "given": 9,
+   "files_with_hits": 21,
+   "given_files": [
+    "vc_tor",
+    "vc_wiki",
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_st_02a",
+    "vn_st_03b",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_wiki_Double_stop"
+   ]
+  },
+  "C07": {
+   "found": 82,
+   "given": 9,
+   "files_with_hits": 27,
+   "given_files": [
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_st_02a",
+    "vn_st_02b",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_unsw3"
+   ]
+  },
+  "C08": {
+   "found": 43,
+   "given": 9,
+   "files_with_hits": 13,
+   "given_files": [
+    "vc_tor",
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vc_wiki_thumb",
+    "vn_st_03a",
+    "vn_st_04a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_wiki_String_harmonic"
+   ]
+  },
+  "C09": {
+   "found": 148,
+   "given": 9,
+   "files_with_hits": 31,
+   "given_files": [
+    "vn_mymt_g7",
+    "vn_mymt_strings",
+    "vn_st_02b",
+    "vn_st_03a",
+    "vn_st_04a",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_unsw3",
+    "vn_unsw_bows"
+   ]
+  },
+  "C10": {
+   "found": 42,
+   "given": 9,
+   "files_with_hits": 17,
+   "given_files": [
+    "vc_hug_lefthand",
+    "vc_hugm_lefthand",
+    "vn_mymt_strings",
+    "vn_st_02a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_unsw3"
+   ]
+  },
+  "C11": {
+   "found": 24,
+   "given": 9,
+   "files_with_hits": 16,
+   "given_files": [
+    "vc_hug_lefthand",
+    "vc_hugm_lefthand",
+    "vn_st_02b",
+    "vn_st_04a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_unsw3",
+    "vn_unsw_bows"
+   ]
+  },
+  "C12": {
+   "found": 76,
+   "given": 9,
+   "files_with_hits": 23,
+   "given_files": [
+    "vc_hug_muteharmonics",
+    "vc_wiki",
+    "vc_wiki_play",
+    "vn_st_02a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_unsw_bows",
+    "vn_wiki_Double_stop"
+   ]
+  },
+  "C13": {
+   "found": 46,
+   "given": 9,
+   "files_with_hits": 14,
+   "given_files": [
+    "vc_hug_bowing",
+    "vc_wiki",
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_st_02b",
+    "vn_st_03b",
+    "vn_tor_alternative-timbres",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics"
+   ]
+  },
+  "C14": {
+   "found": 54,
+   "given": 9,
+   "files_with_hits": 23,
+   "given_files": [
+    "vc_hug_bowing",
+    "vc_hug_lefthand",
+    "vc_hug_plucking",
+    "vc_hugm_lefthand",
+    "vn_mymt_g7",
+    "vn_mymt_strings",
+    "vn_st_02b",
+    "vn_st_04a",
+    "vn_tor_alternative-timbres"
+   ]
+  },
+  "C15": {
+   "found": 15,
+   "given": 9,
+   "files_with_hits": 11,
+   "given_files": [
+    "vc_hug_bowing",
+    "vc_hug_lefthand",
+    "vc_hugm_lefthand",
+    "vn_mymt_g7",
+    "vn_st_02b",
+    "vn_st_03b",
+    "vn_tor_alternative-timbres",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics"
+   ]
+  },
+  "C16": {
+   "found": 113,
+   "given": 9,
+   "files_with_hits": 31,
+   "given_files": [
+    "vc_tor",
+    "vc_wiki",
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_st_02b",
+    "vn_st_03a",
+    "vn_tor_alternative-timbres",
+    "vn_unsw3",
+    "vn_wiki_String_harmonic"
+   ]
+  },
+  "C17": {
+   "found": 27,
+   "given": 9,
+   "files_with_hits": 18,
+   "given_files": [
+    "vc_hug_lefthand",
+    "vc_hugm_lefthand",
+    "vc_wiki",
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_st_02a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_string-basics"
+   ]
+  },
+  "C18": {
+   "found": 55,
+   "given": 9,
+   "files_with_hits": 28,
+   "given_files": [
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_mymt_g7",
+    "vn_st_02b",
+    "vn_st_03b",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_wiki_Double_stop"
+   ]
+  },
+  "C19": {
+   "found": 179,
+   "given": 9,
+   "files_with_hits": 36,
+   "given_files": [
+    "vc_hug_chords",
+    "vc_tor",
+    "vc_wiki",
+    "vn_st_02a",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_wiki_String_section"
+   ]
+  },
+  "C20": {
+   "found": 51,
+   "given": 9,
+   "files_with_hits": 24,
+   "given_files": [
+    "vc_hug_bowing",
+    "vc_wiki",
+    "vc_wiki_play",
+    "vc_wiki_tech",
+    "vn_st_02b",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics"
+   ]
+  },
+  "C21": {
+   "found": 129,
+   "given": 9,
+   "files_with_hits": 26,
+   "given_files": [
+    "vc_tor",
+    "vc_wiki",
+    "vn_tor_alternative-timbres",
+    "vn_tor_left-hand-techniques",
+    "vn_tor_right-hand-techniques",
+    "vn_tor_string-basics",
+    "vn_unsw3",
+    "vn_wiki_String_harmonic",
+    "vn_wiki_Violin_family"
+   ]
+  }
+ }
+}

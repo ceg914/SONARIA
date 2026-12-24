@@ -1,0 +1,12 @@
+`blind_questions.json`의 질문에 답한다. 다른 사람이 같은 악기를 조사하지만 너는 그 결과를 볼 수 없다. 둘을 견주려고 따로 묻는 것이다.
+
+- `snippets.md`를 먼저 읽는다. 질문마다 정해 둔 낱말로 뽑은 발췌다. 파일 이름의 앞부분이 단체다: ..tor, ..st(Stevens), ..phil·..hug·..hugm(같은 단체), ..unsw, ..mymt, ..wiki(백과). vn_로 시작하는 파일은 활현악기 전체나 여러 악기를 다룬 문서이고 va_로 시작하는 파일은 이 악기의 문서다.
+- 발췌만으로 답할 수 없거나 앞뒤가 잘렸거나 반대되는 말이 있을 것 같을 때만 `texts/`를 Grep으로 찾는다. 한 번에 앞뒤 2줄까지만 본다. 본문을 통째로 열지 않는다. Grep은 모두 15번까지 쓴다.
+- 규칙은 질문 파일의 rules를 따른다.
+- 인용문은 글자 그대로 한 문장 안팎으로 옮긴다. 줄임표로 잇지 않는다. 질문 하나에 근거 2~4개. 서로 다른 단체를 먼저 고른다.
+- 답은 짧게 쓴다.
+
+답 형식(JSON 하나)
+{"answers": [{"question": "A01", "status": "answered|partial|not_found", "answer": "", "evidence": [{"file": "", "excerpt": "", "about": "viola|family|other", "nature": "fact|convention|limit"}], "conflicts": "", "not_directly_stated": ""}], "extra_searches": ["더 찾아본 낱말"], "wanted": ["더 보고 싶은 자료와 이유"]}
+
+- 질문의 악기 이름을 밝히지 않은 표나 목록은 그 줄이 어느 악기의 것인지 앞뒤로 확인한다. 다른 악기의 값이면 쓰지 않는다.

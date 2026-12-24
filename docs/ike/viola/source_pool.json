@@ -1,0 +1,338 @@
+{
+ "schema": "ike.source_pool.v1",
+ "date": "2026-12-24",
+ "note": "블라인드 세션과 본 조사가 함께 쓰는 자료. 본문을 읽기 전에 정했다. vn_로 시작하는 것은 바이올린 조사 때 받은 활현악기 공통 문서와 여러 악기를 다루는 문서다",
+ "groups_nonencyclopedic": [
+  "mymusictheory",
+  "philharmonia",
+  "stevens",
+  "tor",
+  "unsw"
+ ],
+ "given": [
+  {
+   "stem": "vn_tor_string-basics",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/string-basics",
+   "title": "Bowed Strings | string-basics — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "d839bb8250a904eeefc772bdddf57cff55083a260af9503302646183455e3cf1",
+   "chars": 22748
+  },
+  {
+   "stem": "vn_tor_left-hand-techniques",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/left-hand-techniques",
+   "title": "Bowed Strings | left-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "2fced9b57b4ac179a1681aa81f99c70267f988522f17c24215175ce61d145d04",
+   "chars": 23828
+  },
+  {
+   "stem": "vn_tor_right-hand-techniques",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/right-hand-techniques",
+   "title": "Bowed Strings | right-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "a6040ae8c40da89f4c3f90e9d89125c77edff386611b09b7a1d71041178c4c6d",
+   "chars": 29102
+  },
+  {
+   "stem": "vn_tor_alternative-timbres",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/alternative-timbres",
+   "title": "Bowed Strings | alternative-timbres — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "d7ddd6910a2c424938b4304615100a8e2f868254fb295e23a2b93d79da8ff308",
+   "chars": 36575
+  },
+  {
+   "stem": "vn_st_01a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_01a.html",
+   "title": "HMU 397 Orchestration notes 01a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "61c59b17d71252ca78b603e92a257cd39cd832f663dc6932b8353116e0ef4e7a",
+   "chars": 4354
+  },
+  {
+   "stem": "vn_st_02a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02a.html",
+   "title": "HMU 397 Orchestration notes 02a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "ad7a844e5aea53d0f2e063c6ced862ba9edb4606999437f4b10a95e45811a229",
+   "chars": 3591
+  },
+  {
+   "stem": "vn_st_02b",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02b.html",
+   "title": "HMU 397 Orchestration notes 02b (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "102e4c0a9e18d4f057642de448b1c78a9c5eccb257d070929deca4864f755e16",
+   "chars": 11717
+  },
+  {
+   "stem": "vn_st_03a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03a.html",
+   "title": "HMU 397 Orchestration notes 03a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "65db12a6149b3c0f482ae2bbda6a5b3d494e8ca3b9d53d29b9caa225de1173aa",
+   "chars": 4207
+  },
+  {
+   "stem": "vn_st_03b",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03b.html",
+   "title": "HMU 397 Orchestration notes 03b (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "a0cfb5a79be350ea84fb06e3a9220b7b605687129e77b52d29472f442ebdc3b4",
+   "chars": 10436
+  },
+  {
+   "stem": "vn_st_04a",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_04a.html",
+   "title": "HMU 397 Orchestration notes 04a (Andy Brick, Stevens Institute of Technology)",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "text_sha256": "4007a50b34dd440f3081b1fc37132f742ddb6257e5507312ff3d28ced44f0814",
+   "chars": 6750
+  },
+  {
+   "stem": "vn_mymt_strings",
+   "url": "https://mymusictheory.com/orchestration/the-strings/",
+   "title": "The Strings — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "97088ff6d668a5996f6a9cfb84709b73535026bce7cd08fbe61c358a5d3f4dfb",
+   "chars": 3064
+  },
+  {
+   "stem": "vn_mymt_ranges",
+   "url": "https://mymusictheory.com/composition/instrument-ranges-2/",
+   "title": "Instrument Ranges — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "8fbb5e1eac9c36355874dc00d575e5dbefdab8a688beecc015770419662291f5",
+   "chars": 1908
+  },
+  {
+   "stem": "vn_mymt_std",
+   "url": "https://mymusictheory.com/orchestration/standard-orchestral-instruments/",
+   "title": "Standard Orchestral Instruments — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "ef28d30a3391a20757ea05228194f6ba954c67db1b8b9d0887a3feb0b29480cb",
+   "chars": 9507
+  },
+  {
+   "stem": "vn_mymt_g7",
+   "url": "https://mymusictheory.com/orchestration/instruments-abrsm-grade-7/",
+   "title": "Instruments (ABRSM Grade 7) — My Music Theory",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "text_sha256": "ac982562ae4e953b9a00cc1dd4c6a694d7e0823ca46a99509561e5a1b8a8a818",
+   "chars": 8407
+  },
+  {
+   "stem": "vn_unsw3",
+   "url": "https://phys.unsw.edu.au/jw/strings.html",
+   "title": "Strings, standing waves and harmonics — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "0014de2a8d5e7a6ae06d64470c4aecbdb92694289121af91ee2df6e036d3a3be",
+   "chars": 23455
+  },
+  {
+   "stem": "vn_unsw_bows",
+   "url": "https://phys.unsw.edu.au/jw/Bows.html",
+   "title": "The bowed string — UNSW Music Acoustics",
+   "kind": "secondary",
+   "origin_group": "unsw",
+   "text_sha256": "8009dcd029cfd81885c11258aaea8cb3acebab4e7f1af09931eff06707d30bcc",
+   "chars": 12270
+  },
+  {
+   "stem": "vn_wiki_Double_stop",
+   "url": "https://en.wikipedia.org/wiki/Double_stop",
+   "title": "Double stop — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "60bd7625498ab8dee2e8eadcafb3ff47e49b7afeb7d32b1646ca7452884bdf90",
+   "chars": 5014
+  },
+  {
+   "stem": "vn_wiki_String_harmonic",
+   "url": "https://en.wikipedia.org/wiki/String_harmonic",
+   "title": "String harmonic — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "942d778bfccc5e657968f6930e2ff916275fc48fea1efb31708d7802b6d32b43",
+   "chars": 10721
+  },
+  {
+   "stem": "vn_wiki_Violin_family",
+   "url": "https://en.wikipedia.org/wiki/Violin_family",
+   "title": "Violin family — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "6368cb26e82e7a69cbbe8821886e238b7b462eed3d212d8de1ae11ee29cfb4f8",
+   "chars": 6341
+  },
+  {
+   "stem": "vn_wiki_String_section",
+   "url": "https://en.wikipedia.org/wiki/String_section",
+   "title": "String section — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "7a1a83d67f190fb4868a3967272de458a58cd950cb9f512b11cc4f3dc5383cdf",
+   "chars": 7829
+  },
+  {
+   "stem": "va_hug_bowing",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_bowing.html",
+   "title": "Viola bowing — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "2ebda017083ca6935414070ba842eba844456db86418e8e5f567188a512fb028",
+   "chars": 3429
+  },
+  {
+   "stem": "va_hug_chords",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_chords.html",
+   "title": "Viola chords — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "19f8975c74de0919e874388aed2d37511af06a634492ff17d5567ab674cb3d42",
+   "chars": 1184
+  },
+  {
+   "stem": "va_hug_construction",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_construction.html",
+   "title": "Viola construction — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "faab8dcf9dfb13b0a48c9e828f19825a62756f633ab2e82209146e3fe6b9aa42",
+   "chars": 1345
+  },
+  {
+   "stem": "va_hug_extended",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_extended.html",
+   "title": "Viola extended — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "d6312ba933cf44a47b4d08844f393c7041c12f9421ddd57956a93a9355ada8a5",
+   "chars": 2219
+  },
+  {
+   "stem": "va_hug_lefthand",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_lefthand.html",
+   "title": "Viola lefthand — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "3e00319cb5140888299ae0723f59b4d7ef562e40265a684803ff974a653d7a87",
+   "chars": 2421
+  },
+  {
+   "stem": "va_hug_muteharmonics",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_muteharmonics.html",
+   "title": "Viola muteharmonics — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "84d629b897fe2d6d00d265d46a9cfe01a4cd4f047d09f8c2db3f8994adacbf8c",
+   "chars": 2471
+  },
+  {
+   "stem": "va_hug_player",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_player.html",
+   "title": "Viola player — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "49f70d5016af0f9bd5de452cf5464b7db7a6edaeb72bff03b1997f3cec1d119a",
+   "chars": 480
+  },
+  {
+   "stem": "va_hug_plucking",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_plucking.html",
+   "title": "Viola plucking — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "c10203686eea211a003cc96d7cf67166921824276af183e658e83451ea7f5637",
+   "chars": 1324
+  },
+  {
+   "stem": "va_hug_range",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_range.html",
+   "title": "Viola range — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "cb08f0371b0d8d99da71f28da5c33ee52e37962350d63413b1c77d564a454d0f",
+   "chars": 703
+  },
+  {
+   "stem": "va_hug_s",
+   "url": "https://andrewhugill.com/OrchestraManual/violas.html",
+   "title": "Violas — The Orchestra: A User's Manual (Andrew Hugill)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "65638c14c52f474a24414049d8d2904803e97df6517bd43114afd5c6df3763ce",
+   "chars": 1007
+  },
+  {
+   "stem": "va_hugm_index",
+   "url": "https://andrewhugill.com/manuals/viola/index.html",
+   "title": "Viola index — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "aadca3e415226af15a1bba87d463b6a8830fa3e701b6cab20860a2c9093212c4",
+   "chars": 1691
+  },
+  {
+   "stem": "va_hugm_lefthand",
+   "url": "https://andrewhugill.com/manuals/viola/lefthand.html",
+   "title": "Viola lefthand — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "c3be0d72c91dda9951381350b17698c5927b8c60a2331783e4b541b4f3148ec3",
+   "chars": 3184
+  },
+  {
+   "stem": "va_phil",
+   "url": "https://philharmonia.co.uk/resources/instruments/viola/",
+   "title": "Viola — Philharmonia Orchestra",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "text_sha256": "18d8e186d682e63ebce25c843b02a3886a3adba78310b885ff9634703f7bfea9",
+   "chars": 4530
+  },
+  {
+   "stem": "va_tor",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/viola",
+   "title": "Bowed Strings | viola — Extreme Orchestration (Don Freund, David Cutler)",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "text_sha256": "74acd07b119d00d3e202e0a14997a38a450849bdffa58b0fbf3fc18c4952ed9a",
+   "chars": 18412
+  },
+  {
+   "stem": "va_wiki",
+   "url": "https://en.wikipedia.org/wiki/Viola",
+   "title": "Viola — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "d946f8f6e909a13d644380f6e27eee64ca7630fc6827a7ba6d000c61b8a7bc33",
+   "chars": 25838
+  },
+  {
+   "stem": "va_wiki_scord",
+   "url": "https://en.wikipedia.org/wiki/Scordatura",
+   "title": "Scordatura — Wikipedia",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "text_sha256": "845e0b400428ea811ba4c110084c0a9db0d67ab8cee04b81ca9c160d3ac3c089",
+   "chars": 14159
+  }
+ ]
+}
