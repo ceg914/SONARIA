@@ -1,0 +1,249 @@
+{
+ "date": "2026-12-24",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "timpani[^.]{0,80}two heads|both heads",
+   "files": 49,
+   "count": 0,
+   "hits": [],
+   "conclusion": "막이 둘이라는 말은 팀파니가 아니라 다른 북의 이야기다"
+  },
+  {
+   "pattern": "\\bbrass\\b[^.]{0,40}(bowl|kettle|shell)|(bowl|kettle|shell)[^.]{0,40}\\bbrass\\b",
+   "files": 49,
+   "count": 1,
+   "hits": [
+    {
+     "file": "vsl_brief",
+     "text": "rcussion instrument, membranophone, skin-covered instrument with definite pitch Bowl Copper, brass Diameter From 52 cm (piccolo kettledrum) to 76 cm (bass kettledrum) Height Appr"
+    }
+   ],
+   "conclusion": "음원 제작사(VSL)가 황동도 적는다. 구리가 보통이라는 말과 어긋나지 않는다"
+  },
+  {
+   "pattern": "calf|goat|donkey",
+   "files": 49,
+   "count": 8,
+   "hits": [
+    {
+     "file": "hyp_timpani",
+     "text": "nnects to the lugs which control the tension in the membrane. Early timpani had calfskin heads. Modern timpani heads are usually made of mylar. Index Percussion ins"
+    },
+    {
+     "file": "phil_timpani",
+     "text": "or changing pitch, a copper shell (with fiberglass a contemporary option) and a calfskin drumhead. Drumsticks and mallets come in a wide selection of sizes and mate"
+    },
+    {
+     "file": "tor_drums",
+     "text": " congas, as the drum can be damaged. Sticks should never be used on bongos with calf-skin heads. Non-specialists can also achieve a large variety of sounds with the"
+    },
+    {
+     "file": "vsl_brief",
+     "text": "6 cm (bass kettledrum) Height Approx. 80 cm Wall thickness 0.5 mm Skin (vellum) Calf, goat or donkey skin. Plastic Skin thickness 0.12 – 0.17 mm Mallets Handle, hea"
+    },
+    {
+     "file": "vsl_brief",
+     "text": "bass kettledrum) Height Approx. 80 cm Wall thickness 0.5 mm Skin (vellum) Calf, goat or donkey skin. Plastic Skin thickness 0.12 – 0.17 mm Mallets Handle, head, cov"
+    },
+    {
+     "file": "vsl_brief",
+     "text": "tledrum) Height Approx. 80 cm Wall thickness 0.5 mm Skin (vellum) Calf, goat or donkey skin. Plastic Skin thickness 0.12 – 0.17 mm Mallets Handle, head, covering” htt"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "drumheads, timpani heads can be made from two materials: animal skin (typically calfskin or goatskin)[7] or plastic (typically PET film). Plastic heads are durable,"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "impani heads can be made from two materials: animal skin (typically calfskin or goatskin)[7] or plastic (typically PET film). Plastic heads are durable, weather-res"
+    }
+   ],
+   "conclusion": "Philharmonia와 VSL이 가죽 막을 적는다. 합성 막만 있다고 하지 않고 \"보통\"으로 적었다"
+  },
+  {
+   "pattern": "hydraulic|friction clutch",
+   "files": 49,
+   "count": 3,
+   "hits": [
+    {
+     "file": "wiki_Timpani",
+     "text": "um by means of a fine-tuning handle. In the balanced action system, a spring or hydraulic cylinder is used to balance the tension on the head so the pedal will stay in p"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "times called a floating pedal since there is no clutch holding it in place. The friction clutch or post and clutch system uses a clutch that moves along a post. Disengaging th"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "s, though the balanced action system is by far the most common, followed by the friction clutch system. Many professionals also use these drums for outdoor performances due to"
+    }
+   ],
+   "conclusion": "백과는 균형을 스프링이나 유압으로 잡는다고 하고 래칫과 마찰 클러치를 따로 센다. 나눔은 어긋나지 않는다"
+  },
+  {
+   "pattern": "(yarn|rubber|plastic)[^.]{0,60}(head|timpani)",
+   "files": 49,
+   "count": 5,
+   "hits": [
+    {
+     "file": "st_13",
+     "text": "rmine how brittle the resulting sound will be. Mallets and Beaters usually have Yarn (soft), Rubber (medium) and Plastic (hard) heads. Sticks usually have wood (soft) or plastic (hard) heads. Bushes are usually m"
+    },
+    {
+     "file": "st_13",
+     "text": "), Rubber (medium) and Plastic (hard) heads. Sticks usually have wood (soft) or plastic (hard) heads. Bushes are usually made of plastic or wire. Like the percussion instruments t"
+    },
+    {
+     "file": "st_13",
+     "text": "\"Soft Beater\". It is unusual to request hard or soft sticks but you may request plastic or wood stick heads. As previously stated, we will disregard the symbolic representation for these"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "nimal skin (typically calfskin or goatskin)[7] or plastic (typically PET film). Plastic heads are durable, weather-resistant, and relatively inexpensive. Thus, they are mor"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "on techniques and materials, in particular machine and pedal tuning mechanisms. Plastic heads were introduced in the mid-20th century, led by Remo.[34] Role in orchestra [e"
+    }
+   ],
+   "conclusion": "건반 타악기의 말렛 이야기다. 팀파니 말렛이라고 말한 곳은 없다"
+  },
+  {
+   "pattern": "treble clef",
+   "files": 49,
+   "count": 6,
+   "hits": [
+    {
+     "file": "tor_drums",
+     "text": "and staff, similar to piano music. Most of the time, the top staff should be in treble clef, and the bottom staff in bass clef. Read more → Bowed Strings | String Basics T"
+    },
+    {
+     "file": "tor_introduction",
+     "text": "and staff, similar to piano music. Most of the time, the top staff should be in treble clef, and the bottom staff in bass clef. Read more → Bowed Strings | String Basics T"
+    },
+    {
+     "file": "tor_mallet-percussion",
+     "text": "and staff, similar to piano music. Most of the time, the top staff should be in treble clef, and the bottom staff in bass clef. Read more → Bowed Strings | String Basics T"
+    },
+    {
+     "file": "tor_scoring",
+     "text": "and staff, similar to piano music. Most of the time, the top staff should be in treble clef, and the bottom staff in bass clef. Read more → Bowed Strings | String Basics T"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "(the C below the bass clef), and specialty piccoli timpani can play up into the treble clef. In Darius Milhaud's 1923 ballet score La création du monde, the timpanist must"
+    },
+    {
+     "file": "wiki_Timpani",
+     "text": "t score La création du monde, the timpanist must play F♯4 (at the bottom of the treble clef). Each drum typically has a range of a perfect fifth, or seven semitones.[7] Ma"
+    }
+   ],
+   "conclusion": "백과가 피콜로 팀파니의 높은 음이 높은음자리표의 음역에 든다고 적었다. 보통 낮은음자리표라는 말과 어긋나지 않는다"
+  },
+  {
+   "pattern": "timpani[^.]{0,60}(indefinite|unpitched|non-pitched)",
+   "files": 49,
+   "count": 10,
+   "hits": [
+    {
+     "file": "tor_drums",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_drums",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_introduction",
+     "text": ". Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_introduction",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_introduction",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_mallet-percussion",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_mallet-percussion",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_scoring",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "tor_scoring",
+     "text": "n Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched (such as snare drum, triangle, and cymbals) there is often a fine line between "
+    },
+    {
+     "file": "wiki_Percussion_instrument",
+     "text": " (Learn how and when to remove this message) Orchestral percussion section with timpani, unpitched auxiliary percussion and pitched tubular bells Djembé and balafon played by Sus"
+    }
+   ],
+   "conclusion": "팀파니를 음높이가 없는 악기로 분류한 곳은 없다"
+  },
+  {
+   "pattern": "kettledrum",
+   "files": 49,
+   "count": 21,
+   "hits": [
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": " the natural frequencies. However, the first of our tuned drums, the orchestral kettledrum, makes ingenious use of air motion in order to do exactly that. The shape of th"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "ful adjustment of the tension distribution in the membrane. Figure 3. A typical kettledrum. This type has a foot pedal that allows the membrane tension, and thus the pitc"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "thesised sound examples. Christian et al. [1] measured natural frequencies of a kettledrum membrane both with and without the presence of the kettle. The case without ket"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "om the sense of definite pitch. For that reason, a percussionist does not hit a kettledrum near the centre, which would maximise the sound from these modes while giving l"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "1, but are shown here via nodal line patterns for greater clarity. Red figures: kettledrum, taken from Christian et al. [1] and reproduced in Table 18.2 of Fletcher and R"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "ane as in Fig. 2. Sound 2. Synthesised sound based on measured frequencies of a kettledrum membrane without the kettle, from Christian et al. [1] Sound 3. Synthesised sou"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "istian et al. [1] Sound 3. Synthesised sound based on measured frequencies of a kettledrum membrane with the kettle, from Christian et al. [1] To my ears, at least, the s"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "ch of Sound 3 with confidence, whereas the other two are more ambiguous. So the kettledrum has illustrated one way to apply some acoustic engineering to the design of a d"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "t 8 of the natural frequencies into harmonic relations: twice as many as in the kettledrum. Figure 5. A tabla. Image: Lestat, CC BY-SA 3.0, via Wikimedia Commons The smal"
+    },
+    {
+     "file": "eu_3_6_tuned_drums",
+     "text": "he blue numbers in Fig. 4. In addition to the four modes that were tuned in the kettledrum, the three axisymmetric modes in the top row were tuned. At least one other mod"
+    },
+    {
+     "file": "phil_timpani",
+     "text": "insights to our players. Find out more here: Find out more About These pairs of kettledrums feature foot pedals for changing pitch, a copper shell (with fiberglass a cont"
+    },
+    {
+     "file": "phil_timpani",
+     "text": " G D A Did you know? Although timpani were not scored for orchestra until 1675, kettledrums of this type have existed for thousands of years. More about the timpani Video"
+    }
+   ],
+   "conclusion": "백과는 팀파니를 케틀드럼의 한 종류로 넣는다. 케틀드럼이 더 넓은 말일 수 있다"
+  }
+ ]
+}

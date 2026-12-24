@@ -1,0 +1,545 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "date": "2026-12-24",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "instrument": "timpani",
+ "profile_id": "profile.timpani.modern_pedal",
+ "patch": null,
+ "settings": {
+  "single": "북 한 대에서 생기는 일",
+  "set": "한 사람이 여러 대를 쓸 때"
+ },
+ "defaults": {
+  "application_first": "배포 데이터(timpani_approved.json)의 application이 이 규칙보다 먼저다. 동시 발음은 application.polyphony.voices를 따른다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다",
+  "hard": "강제 규칙은 없다. 낼 수 없는 음을 가를 음역이 승인되지 않았기 때문이다"
+ },
+ "rules": [
+  {
+   "id": "TMP-R-01",
+   "topic": "북에 음 나누기",
+   "rule": "곡에 필요한 음을 세트의 북에 나눌 수 있는지 살핀다. 북마다의 음역은 사용자가 쓰는 악기의 값을 받는다. 값이 없으면 판정하지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "TMP-I-001",
+    "TMP-I-025"
+   ],
+   "ai_action": "북의 수와 음역을 묻고 배정표를 만든다. 스스로 음역을 정하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "set",
+   "note": "크기별 음역(TMP-I-002)과 세트의 음역(TMP-I-004)은 보류다"
+  },
+  {
+   "id": "TMP-R-02",
+   "topic": "함께 치는 음",
+   "rule": "함께 울리는 두 음은 두 대에 나누어 칠 수 있다. 막지 않는다. 셋 이상이면 말렛을 더 쥐거나 연주자를 늘려야 할 수 있다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TMP-I-006"
+   ],
+   "ai_action": "셋 이상을 새로 넣기 전에 묻는다. 최대 음 수를 말하지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "set",
+   "note": "한 사람이 낼 수 있는 최대 음 수(TMP-I-008)는 보류다"
+  },
+  {
+   "id": "TMP-R-03",
+   "topic": "연주 중 다시 조율하기",
+   "rule": "한 대로 다른 음을 내려면 페달로 다시 조율해야 한다. 다시 조율하는 자리와 횟수를 보이고, 쉴 틈이 있는지는 사용자가 정하게 한다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-015",
+    "TMP-I-017"
+   ],
+   "ai_action": "다시 조율하는 자리를 표시하고 다른 북에 맡기는 안을 낸다. 몇 초라는 숫자로 막지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 알리고 경고한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": "시간(TMP-I-018)은 자료가 갈려 보류다"
+  },
+  {
+   "id": "TMP-R-04",
+   "topic": "글리산도의 방향",
+   "rule": "글리산도는 올라가게 쓰거나 롤과 함께 쓰는 것을 먼저 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-020",
+    "TMP-I-022"
+   ],
+   "ai_action": "롤 없이 내려가는 글리산도에는 소리가 빨리 사라질 수 있다고 덧붙인다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": "폭의 권고(TMP-I-021)는 보류다. 사용자가 북의 음역을 주면 한 북에 드는지 계산해 보인다"
+  },
+  {
+   "id": "TMP-R-05",
+   "topic": "긴 음",
+   "rule": "소리를 이어야 하는 긴 음에는 롤을 제안한다. 한 번 치고 울리게 두는 것과 뜻이 다르다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "TMP-I-033",
+    "TMP-I-039"
+   ],
+   "ai_action": "롤인지 한 번 치는 것인지 묻는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": "롤의 빠르기(TMP-I-034)는 보류라 횟수를 정하지 않는다"
+  },
+  {
+   "id": "TMP-R-06",
+   "topic": "두 대를 오가는 트레몰로",
+   "rule": "두 음을 빠르게 오가는 소리는 두 대에 나누어 쓸 수 있다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-035"
+   ],
+   "ai_action": "두 음을 서로 다른 북에 배정해 보인다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "set",
+   "note": "온음 트릴은 두 대를 한 음 차이로 맞춰야 해 제한된다는 말이 한 단체에 있다"
+  },
+  {
+   "id": "TMP-R-07",
+   "topic": "말렛",
+   "rule": "원하는 소리를 말로 적거나 말렛의 종류를 적는다. 또렷한 타격음을 원하면 단단한 말렛을 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-028",
+    "TMP-I-029"
+   ],
+   "ai_action": "말렛을 스스로 바꾸지 않는다. 제안만 한다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": "굳기의 말은 타악기 전체의 자료에서 왔다"
+  },
+  {
+   "id": "TMP-R-08",
+   "topic": "치는 자리",
+   "rule": "따로 적지 않으면 보통의 자리(가장자리 쪽)를 친다고 본다. 가운데를 치는 것은 특별한 음색으로 적는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-030",
+    "TMP-I-031"
+   ],
+   "ai_action": "가운데를 치게 하면 낮고 긴 울림이 없다고 알린다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": ""
+  },
+  {
+   "id": "TMP-R-09",
+   "topic": "울림 멈추기",
+   "rule": "음의 길이를 멈출 자리까지 정확히 적는다. 화음이 바뀌는 자리에 앞 음의 울림이 남을 수 있다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "TMP-I-037",
+    "TMP-I-039"
+   ],
+   "ai_action": "쉼표마다 손으로 멈출지 울리게 둘지 묻는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": "울림이 몇 초인지는 모른다"
+  },
+  {
+   "id": "TMP-R-10",
+   "topic": "덮어서 치기",
+   "rule": "울림을 줄인 소리가 필요하면 막에 천이나 뮤트를 얹는 안을 낼 수 있다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-038"
+   ],
+   "ai_action": "악보에 말로 적는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": ""
+  },
+  {
+   "id": "TMP-R-11",
+   "topic": "북의 수",
+   "rule": "북의 수를 적지 않았으면 몇 대인지 묻는다. 보통은 두 대에서 다섯 대다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-023"
+   ],
+   "ai_action": "묻지 못하면 네 대를 임시로 놓고 임시라고 적는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "set",
+   "note": "넷이 보통이라는 자료가 있다. 한계가 아니다"
+  },
+  {
+   "id": "TMP-R-12",
+   "topic": "음자리표",
+   "rule": "악보로 낼 때는 보통 낮은음자리표를 쓴다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TMP-I-047"
+   ],
+   "ai_action": "다른 음자리표를 쓰면 그대로 둔다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": "이조 여부(TMP-I-046)는 보류다"
+  },
+  {
+   "id": "TMP-R-13",
+   "topic": "몸통 치기",
+   "rule": "몸통을 치는 지시는 악기가 상할 수 있다고 경고한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-032"
+   ],
+   "ai_action": "다른 효과를 제안한다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "single",
+   "note": ""
+  },
+  {
+   "id": "TMP-R-14",
+   "topic": "연주자 배정",
+   "rule": "직업 관현악단을 위한 곡이면 팀파니 연주자에게 다른 타악기를 함께 맡기지 않는 것이 보통이라고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TMP-I-051"
+   ],
+   "ai_action": "다른 타악기는 타악기 연주자에게 나눈다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "set",
+   "note": "학교 악단이나 녹음에서는 다를 수 있다"
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "조율을 바꾸는 시간",
+   "enforcement": "none",
+   "why": "한 단체는 적어도 5초, 다른 단체는 거의 즉시라고 한다",
+   "claims": [
+    "TMP-I-018"
+   ],
+   "if_user_asks": "두 말을 출처와 함께 보인다"
+  },
+  {
+   "topic": "크기별 음역과 세트의 음역",
+   "enforcement": "none",
+   "why": "자료가 모자라거나 높은 끝이 갈린다",
+   "claims": [
+    "TMP-I-002",
+    "TMP-I-004",
+    "TMP-I-005"
+   ],
+   "if_user_asks": "값을 출처와 함께 보이고 쓰는 악기의 사양을 묻는다"
+  },
+  {
+   "topic": "한 대에서 동시에 나는 음",
+   "enforcement": "none",
+   "why": "직접 말한 자료가 없다",
+   "claims": [
+    "TMP-I-007"
+   ],
+   "if_user_asks": "확인되지 않았다고 답한다"
+  },
+  {
+   "topic": "한 사람이 칠 수 있는 최대 음 수",
+   "enforcement": "none",
+   "why": "말렛 넷을 말한 단체가 하나다",
+   "claims": [
+    "TMP-I-008"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "롤의 빠르기와 손의 차례",
+   "enforcement": "none",
+   "why": "백과뿐이다",
+   "claims": [
+    "TMP-I-034"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "타격의 최고 속도, 팔을 엇갈리는 연주, 악센트",
+   "enforcement": "none",
+   "why": "말한 자료를 찾지 못했다",
+   "claims": [],
+   "if_user_asks": "확인되지 않았다고 답한다. 막지 않는다"
+  },
+  {
+   "topic": "셈여림의 폭과 여린 소리의 난이도",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "TMP-I-042",
+    "TMP-I-043"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "치지 않은 북의 울림",
+   "enforcement": "none",
+   "why": "백과뿐이다",
+   "claims": [
+    "TMP-I-041"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "게임 음악에서의 쓰임",
+   "enforcement": "none",
+   "why": "말한 자료를 찾지 못했다",
+   "claims": [],
+   "if_user_asks": "확인되지 않았다고 답한다"
+  }
+ ],
+ "patch_rules": {
+  "patch": "VSCO 2 CE Timpani, TimpaniRolls",
+  "kind": "음원의 이야기. 실제 팀파니의 규칙과 섞지 않는다",
+  "measured_in": "docs/ike/timpani/patch",
+  "rules": [
+   {
+    "id": "TPE-R-01",
+    "topic": "단타와 롤",
+    "rule": "VSCO의 단타와 롤은 서로 다른 SFZ 파일이다. 키스위치로 바꿀 수 없다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TMP-P-002",
+     "TMP-E-006"
+    ],
+    "ai_action": "롤이 필요하면 롤 파일을 다른 트랙에 불러오는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "단타를 빠르게 되풀이해도 모든 음이 나지만 롤 녹음과 같은 소리라는 뜻은 아니다"
+   },
+   {
+    "id": "TPE-R-02",
+    "topic": "건반을 뗄 때",
+    "rule": "VSCO 단타는 건반을 떼도 바로 멎지 않는다. 롤은 거의 바로 멎는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TMP-E-004"
+    ],
+    "ai_action": "단타를 끊어야 하면 음량을 따로 내리는 안을 낸다. 실제 연주자가 손으로 멈출 수 있다는 말과 섞지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": ""
+   },
+   {
+    "id": "TPE-R-03",
+    "topic": "음높이",
+    "rule": "VSCO의 단타와 롤은 같은 건반에서 음높이가 반음 안팎 다르게 재어진다. 어느 쪽이 맞게 들리는지는 듣기 전에는 모른다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TMP-E-002"
+    ],
+    "ai_action": "단타와 롤을 이어 쓰는 자리에 표시한다. 음높이를 스스로 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "청취 전"
+   },
+   {
+    "id": "TPE-R-04",
+    "topic": "세기",
+    "rule": "VSCO 단타는 38번과 57번에서 속도층이 바뀔 때 14 dB, 23 dB 뛴다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TMP-E-003"
+    ],
+    "ai_action": "점점 세게 하는 자리에 표시한다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": ""
+   },
+   {
+    "id": "TPE-R-05",
+    "topic": "말렛",
+    "rule": "어느 음원도 말렛의 종류를 밝히지 않는다. 음원 안에서 말렛을 고를 수 없다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TMP-P-004"
+    ],
+    "ai_action": "말렛을 바꾸라는 지시는 소리로 들리지 않는다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,3652 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "timpani",
+ "profile_id": "profile.timpani.modern_pedal",
+ "default_subject": "현대 관현악용 페달 팀파니",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-24",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/timpani/blind.json": "e8ab286f70f53c094791c5ae7c8d736624c08550defbea97333e11e4f04358f6",
+   "docs/ike/timpani/blind_questions.json": "39c03e2ca0083a2c19691e9f40048ec904a292ae68bcdc4c35aca9c63872bbc2",
+   "docs/ike/timpani/source_pool.json": "5b9e9d207755fdabc72f1a802d85e3cfb9711ec2cb17c8824519fbc75d252b54"
+  },
+  "git_commit": "fdae677"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-EU-3-6-TUNED-DRUMS",
+   "title": "3-6-tuned-drums — Euphonics (Jim Woodhouse)",
+   "url": "https://euphonics.org/3-6-tuned-drums/",
+   "kind": "secondary",
+   "origin_group": "euphonics",
+   "accessed": "2026-12-24",
+   "cache_stem": "eu_3_6_tuned_drums",
+   "text_sha256": "b910add98d4a509bec98c42edaf8ccafe43e349419c995a84a23f2e6a5edacd2"
+  },
+  {
+   "source_id": "SRC-HYP-TIMPANI",
+   "title": "HyperPhysics — timpani (C. R. Nave, Georgia State University)",
+   "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Music/timpani.html",
+   "kind": "secondary",
+   "origin_group": "hyperphysics",
+   "accessed": "2026-12-24",
+   "cache_stem": "hyp_timpani",
+   "text_sha256": "b837210bf59db4067b5d7bb6ba8c3de95f62c9689b060954bb55b990f1dbf108"
+  },
+  {
+   "source_id": "SRC-PHIL-TIMPANI",
+   "title": "Timpani — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/timpani/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "phil_timpani",
+   "text_sha256": "15ad2b43a695bf4296082d2f3202ee4e1d62016b8f88b1eb76e7bf9667b43efd"
+  },
+  {
+   "source_id": "SRC-ST-13",
+   "title": "HMU397 notes 13 (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_13.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-24",
+   "cache_stem": "st_13",
+   "text_sha256": "cb159724753a29f641d7882524cd3cdfe4da3e801e816463d3e9f09baca2826c"
+  },
+  {
+   "source_id": "SRC-TOR-DRUMS",
+   "title": "Percussion | drums — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/percussion/drums",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "tor_drums",
+   "text_sha256": "176543b3aca41c5ef18322dba5e93eba0c1f5c981b761fb5e8322ac89557c283"
+  },
+  {
+   "source_id": "SRC-TOR-INTRODUCTION",
+   "title": "Percussion | introduction — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/percussion/introduction",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "tor_introduction",
+   "text_sha256": "8a64e43909c5746f9d5b186ef0e88489c7adc79e7799978396766481e326ed0a"
+  },
+  {
+   "source_id": "SRC-TOR-SCORING",
+   "title": "Percussion | scoring — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/percussion/scoring",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "tor_scoring",
+   "text_sha256": "c51ffedc325d552de03fa51307e7484271fe7d91672009614786f1ccc7e4e559"
+  },
+  {
+   "source_id": "SRC-TORMOD-OM",
+   "title": "Timpani — Orchestre Métropolitain, Timbre and Orchestration Resource",
+   "url": "https://timbreandorchestration.org/tor/modules/instruments/resources/timpani/orchestre-metropolitain-2c53a-b6y3w-5tdhe-75nrb-7jrt4-t6wdn-sgg3x",
+   "kind": "secondary",
+   "origin_group": "orchestre_metropolitain",
+   "accessed": "2026-12-24",
+   "cache_stem": "tormod_om",
+   "text_sha256": "1d27a697b61bafcf026abb0d31703716a5d7fd29648e68b5971c92551a0d5dee"
+  },
+  {
+   "source_id": "SRC-VSL-BRIEF",
+   "title": "Timpani: Brief Description — Vienna Symphonic Library(Timbre and Orchestration Resource에 실림)",
+   "url": "https://timbreandorchestration.org/tor/modules/instruments/resources/timpani/brief-description",
+   "kind": "vendor_library",
+   "origin_group": "vsl",
+   "accessed": "2026-12-24",
+   "cache_stem": "vsl_brief",
+   "text_sha256": "98d1b8e62019b9929329133ffcfeb156ff270fdbb0c10fcb0769cd6bff401c55"
+  },
+  {
+   "source_id": "SRC-WIKI-DRUM-ROLL",
+   "title": "Drum roll — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Drum_roll",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1390717027",
+   "cache_stem": "wiki_Drum_roll",
+   "text_sha256": "db18e62fc494d26a0d2ebcfcc70b71ccedda845b7a3ecc2e7d5a8157e306d9be"
+  },
+  {
+   "source_id": "SRC-WIKI-TIMPANI",
+   "title": "Timpani — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Timpani",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1390544561",
+   "cache_stem": "wiki_Timpani",
+   "text_sha256": "db7e85b3fc0bd92c4beca7776d2e05ce60e6c50eb0d476bdaf94da14199d09a0"
+  },
+  {
+   "source_id": "SRC-YAM-MANUFACTURING",
+   "title": "Musical Instrument Guide: Timpani — manufacturing (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/manufacturing/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_manufacturing",
+   "text_sha256": "3a143255e76600d56fbe1431caa9490ea6ef86048e25208e03417e644fac76a1"
+  },
+  {
+   "source_id": "SRC-YAM-MECHANISM002",
+   "title": "Musical Instrument Guide: Timpani — mechanism002 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/mechanism/mechanism002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_mechanism002",
+   "text_sha256": "e2b638ac22727239e70065895d8b21a65ec5bd34a793c552013492cf0e65e467"
+  },
+  {
+   "source_id": "SRC-YAM-PLAY002",
+   "title": "Musical Instrument Guide: Timpani — play002 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/play/play002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_play002",
+   "text_sha256": "8604974eb9a8bc9689a6afb0f862fee06237646d0b02b0f2172720f4e4a5ed54"
+  },
+  {
+   "source_id": "SRC-YAM-PLAY003",
+   "title": "Musical Instrument Guide: Timpani — play003 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/play/play003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_play003",
+   "text_sha256": "a175af5f46af691558ff2c833b3a6802b18a1fee5c4f3da352a4ad0df30b098e"
+  },
+  {
+   "source_id": "SRC-YAM-PLAY006",
+   "title": "Musical Instrument Guide: Timpani — play006 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/play/play006.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_play006",
+   "text_sha256": "2620a17ca5b521b3e2abffcbc290840fb6ced342d4ba37fedde9fadb1bcbf63f"
+  },
+  {
+   "source_id": "SRC-YAM-SELECTION",
+   "title": "Musical Instrument Guide: Timpani — selection (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/selection/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_selection",
+   "text_sha256": "77b3bba4b5b503cfe2f7ca57df8300b7a97094375750205c5670741c674f756b"
+  },
+  {
+   "source_id": "SRC-YAM-STRUCTURE",
+   "title": "Musical Instrument Guide: Timpani — structure (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/structure/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_structure",
+   "text_sha256": "6a24e415d7dc4b2fd6081291736de117d426e68be29c16397b8ccf5892a2832f"
+  },
+  {
+   "source_id": "SRC-YAM-STRUCTURE003",
+   "title": "Musical Instrument Guide: Timpani — structure003 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/structure/structure003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_structure003",
+   "text_sha256": "b9ea64526e5be825d2b72e1b9d0745c3888d0c06cad3709ad1188005a55b604d"
+  },
+  {
+   "source_id": "SRC-YAM-STRUCTURE004",
+   "title": "Musical Instrument Guide: Timpani — structure004 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/structure/structure004.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_structure004",
+   "text_sha256": "f513daa7a1827e73b4794e36e99db794ff5a838fc3bf24d2059299d1152203af"
+  },
+  {
+   "source_id": "SRC-YAM-TRIVIA",
+   "title": "Musical Instrument Guide: Timpani — trivia (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/trivia/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_trivia",
+   "text_sha256": "caf6d10c82c877bcce88f18437f50392681036949a9bc9879ffa7560499188b9"
+  },
+  {
+   "source_id": "SRC-YAM-TRIVIA003",
+   "title": "Musical Instrument Guide: Timpani — trivia003 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/trivia/trivia003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_trivia003",
+   "text_sha256": "d9e406f8a35a38acde41d55a8ae75e1c218cadbd0efe28dfefec4af9d83acbc7"
+  },
+  {
+   "source_id": "SRC-YAM-TRIVIA008",
+   "title": "Musical Instrument Guide: Timpani — trivia008 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/timpani/trivia/trivia008.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_trivia008",
+   "text_sha256": "9f75f4a566b815b13c0c2b21fc406e2caa7eaf84f245b675c93e36cd344d1943"
+  }
+ ],
+ "subject_terms": [
+  "timpani",
+  "timpanist",
+  "timpanists",
+  "kettledrum",
+  "kettledrums",
+  "timpano"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "double_stop",
+   "label": "두 대를 함께 치기",
+   "instrument_claim": "TMP-I-006",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "pedal_tuning",
+   "label": "페달로 음 바꾸기",
+   "instrument_claim": "TMP-I-015",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TMP-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mallet_change",
+   "label": "말렛 바꾸기",
+   "instrument_claim": "TMP-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "strike_spot",
+   "label": "치는 자리 바꾸기",
+   "instrument_claim": "TMP-I-031",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "roll",
+   "label": "롤",
+   "instrument_claim": "TMP-I-033",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tremolo",
+   "label": "두 대를 오가는 트레몰로",
+   "instrument_claim": "TMP-I-035",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "damping",
+   "label": "손으로 울림 멈추기",
+   "instrument_claim": "TMP-I-037",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "coperto",
+   "label": "천이나 뮤트를 얹기",
+   "instrument_claim": "TMP-I-038",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "objects",
+   "label": "막 위에 물건 얹기",
+   "instrument_claim": "TMP-I-045",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "TMP-I-001",
+   "layer": "physical",
+   "profile_field": "physical_limits.drum_compass",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "한 대가 낼 수 있는 폭은 크기와 모델에 따라 다르다. 자료가 적은 폭은 좁게는 완전5도쯤, 넓게는 한 옥타브쯤이다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-STRUCTURE004",
+     "locator": "본문 227번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There is a difference depending on the size and model, but one timpani covers a range of about a sixth interval to one octave.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25452번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Large Drum: 32 Inches- C1-A1 (Bb1)",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "문서가 'C3 = Middle C'라고 밝힘(음높이가 있는 이디오폰 절). 한 옥타브 올려 읽는다",
+     "note": "32인치 장6도. 괄호까지 단7도"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25491번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Mid Drum(low): 28 Inches F1-C2 (D2)",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "문서가 'C3 = Middle C'라고 밝힘(음높이가 있는 이디오폰 절). 한 옥타브 올려 읽는다",
+     "note": "28인치 완전5도. 괄호까지 장6도"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 4885번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Each drum typically has a range of a perfect fifth, or seven semitones.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "완전5도가 보통",
+     "source": "Wikipedia",
+     "reason": "Yamaha는 6도에서 옥타브라고 함. 두 끝을 모두 범위로 적음",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": "완전5도쯤~한 옥타브쯤",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T01",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "크기 하나의 폭을 이 값으로 정하지 않는다"
+  },
+  {
+   "id": "TMP-I-002",
+   "layer": "physical",
+   "profile_field": "range_general_midi.by_size",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "북의 지름마다 정해진 음역이 있다. Stevens 강의록은 32인치 C2~A2(B♭2), 28인치 F2~C3(D3), 25인치 B♭2~F3(G♭3), 23인치 D3~A3(B♭3), 21인치 F3~C4(D4)로 적는다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25452번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Large Drum: 32 Inches- C1-A1 (Bb1)",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "문서가 'C3 = Middle C'라고 밝힘(음높이가 있는 이디오폰 절). 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25577번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "High Drum 23 Inches (D2-A2) (Bb2)",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "문서가 'C3 = Middle C'라고 밝힘(음높이가 있는 이디오폰 절). 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-YAM-STRUCTURE004",
+     "locator": "본문 945번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "There is a tonal range that is suitable for each size, and multiple drums are often used in order to create the best sound for the notes specified in the score.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "값은 그림에만 있어 읽지 못함"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 4638번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "A 33-inch drum can produce C2 (the C below the bass clef), and specialty piccoli timpani can play up into the treble clef.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "옥타브는 C4=가운데 도"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T01",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "제조사나 교본의 크기별 음역표 하나 더",
+   "notes": "Stevens도 음역이 제조사와 연주자에 따라 다르다고 적는다. 음원의 건반 범위로 이 값을 채우지 않는다"
+  },
+  {
+   "id": "TMP-I-003",
+   "layer": "physical",
+   "profile_field": "physical_limits.size_order",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "큰 북일수록 낮은 음을 낸다.",
+   "scope": "[세트] 크기가 다른 북을 견줄 때",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-STRUCTURE004",
+     "locator": "본문 894번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The larger the drum, the lower the sound produced.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 2429번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Usually, sets of three to five drums are used, with larger drums producing lower pitches than smaller ones.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "클수록 낮음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T01",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-004",
+   "layer": "physical",
+   "profile_field": "range_general_midi.set4",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "네 대로 된 세트의 음역은 D2쯤부터 G3이나 A3쯤까지다.",
+   "scope": "[세트] 네 대",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TRIVIA008",
+     "locator": "본문 244번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the case of a four-timpani set, however, the tonal range is generally from around D (on the second space below the bass clef staff) to G (on the fourth space of the bass clef staff).",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "낮은음자리표의 자리로 적음. 아래 둘째 칸 D2, 넷째 칸 G3"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 12787번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The range of this set is roughly D2 to A3.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "옥타브는 C4=가운데 도"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25452번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Large Drum: 32 Inches- C1-A1 (Bb1)",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "문서가 'C3 = Middle C'라고 밝힘(음높이가 있는 이디오폰 절). 한 옥타브 올려 읽는다",
+     "note": "네 북의 표를 이으면 C2~A3. 세트의 음역이라고 말한 것은 아님"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "G3",
+     "source": "Yamaha",
+     "reason": "높은 끝이 다름",
+     "resolved": false
+    },
+    {
+     "value": "A3",
+     "source": "Wikipedia, Stevens의 표",
+     "reason": "높은 끝이 다름",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T02",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "세트의 음역을 직접 말하는 비백과 단체 하나 더. 낮은 끝(C2, D2)과 높은 끝(G3, A3)이 자료마다 다름"
+  },
+  {
+   "id": "TMP-I-005",
+   "layer": "physical",
+   "profile_field": "range_general_midi.set5",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "피콜로 팀파니까지 다섯 대면 두 옥타브쯤이다.",
+   "scope": "[세트] 피콜로를 넣은 다섯 대",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 2537번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A full set of five timpani, including the high piccolo timpani, extends up to about a two-octave range.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T02",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-006",
+   "layer": "physical",
+   "profile_field": "polyphony.set",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "여러 대를 함께 쳐 둘 이상의 음을 함께 낼 수 있다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 4222번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Two drums may also be articulated simultaneously.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 9893번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Although 2 mallets are most common, 4 mallets can be requested for multiple notes and chords",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 22637번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is typical for only one timpani to be struck at a time, but occasionally composers will ask for two notes.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T04",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "double_stop",
+   "notes": "최대 몇 음인지는 TMP-I-008에서 따로 다룬다. 한 번에 한 대만 치는 것이 보통이다(백과)"
+  },
+  {
+   "id": "TMP-I-007",
+   "layer": "physical",
+   "profile_field": "polyphony.drum",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "한 대는 한 번에 한 음높이만 낸다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 3132번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "A pivoting foot pedal controls the specific pitch of each drum by adjusting the tension of the head.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "북마다 음 하나라는 말로 읽히지만 두 음을 낼 수 없다고 말한 것은 아님"
+    },
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 4222번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Two drums may also be articulated simultaneously.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T04",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "inference_only",
+   "needed": "한 대로 두 음을 함께 낼 수 없다고 직접 말하는 자료"
+  },
+  {
+   "id": "TMP-I-008",
+   "layer": "performance",
+   "profile_field": "polyphony.set_max",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "한 사람이 말렛 네 개를 쥐면 네 음까지 칠 수 있다. 한 손의 두 말렛은 이웃한 두 대만 칠 수 있다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 28263번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "4 mallets can be requested for multiple notes and chords Note that the player will always have to execute the two mallets on adjacent drums.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 23089번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "In this case, a timpanist can hold two sticks in one hand, much like a marimbist, or more than one timpanist can be employed.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T04",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "한계(limit)는 비백과 단체 둘이 필요"
+  },
+  {
+   "id": "TMP-I-009",
+   "layer": "physical",
+   "profile_field": "structure",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "그릇 모양의 몸통(케틀)에 막을 씌운 악기다. 말렛으로 막을 친다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-STRUCTURE",
+     "locator": "본문 514번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A skin (drumhead) is placed over the kettle-shaped body (shell) of the timpani, and the player uses a mallet to strike the drumhead.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HYP-TIMPANI",
+     "locator": "본문 24번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The timpani has a round head stretched over a sealed enclosure.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "케틀과 막 하나",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 팀파니와 두 막 / 범위: 받아 둔 본문 49개 / 결과: 0곳. 막이 둘이라는 말은 팀파니가 아니라 다른 북의 이야기다"
+  },
+  {
+   "id": "TMP-I-010",
+   "layer": "physical",
+   "profile_field": "structure.kettle_material",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "몸통은 보통 구리로 만든다. 유리섬유(FRP)나 알루미늄으로 만든 것도 있다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-MANUFACTURING",
+     "locator": "본문 236번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Fiber-reinforced plastic (FRP) and aluminum are also used to make some kettles.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-MANUFACTURING",
+     "locator": "본문 198번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The timpani kettle is made of copper.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PHIL-TIMPANI",
+     "locator": "본문 700번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "These pairs of kettledrums feature foot pedals for changing pitch, a copper shell (with fiberglass a contemporary option) and a calfskin drumhead.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 3462번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The basic timpano consists of a drum head stretched across the opening of a bowl typically made of copper",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "구리가 보통",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 놋쇠 몸통 / 범위: 받아 둔 본문 49개 / 결과: 1곳. 음원 제작사(VSL)가 황동도 적는다. 구리가 보통이라는 말과 어긋나지 않는다"
+  },
+  {
+   "id": "TMP-I-011",
+   "layer": "physical",
+   "profile_field": "structure.head_material",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "현대 악기의 막은 보통 마일라 같은 합성 재료다. 송아지 가죽 막도 쓴다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HYP-TIMPANI",
+     "locator": "본문 1428번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Modern timpani heads are usually made of mylar.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PHIL-TIMPANI",
+     "locator": "본문 826번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "a calfskin drumhead",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "이 단체는 가죽 막을 소개함"
+    },
+    {
+     "source_id": "SRC-HYP-TIMPANI",
+     "locator": "본문 1394번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Early timpani had calfskin heads.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "합성 막이 보통, 가죽도 있음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 가죽 막 / 범위: 받아 둔 본문 49개 / 결과: 8곳. Philharmonia와 VSL이 가죽 막을 적는다. 합성 막만 있다고 하지 않고 \"보통\"으로 적었다"
+  },
+  {
+   "id": "TMP-I-012",
+   "layer": "physical",
+   "profile_field": "physical_limits.size",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "현대 팀파니의 지름은 대략 50~80 cm(20~32인치)다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-STRUCTURE004",
+     "locator": "본문 838번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Timpani come in sizes of about 50 to 80 cm in diameter.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25452번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Large Drum: 32 Inches- C1-A1 (Bb1)",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "note": "가장 큰 북"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25627번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Piccolo Timpani 21 Inch F2-C3 (D3)",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "note": "가장 작은 북"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 4505번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Timpani come in a variety of sizes from about 33 inches (84 cm) in diameter down to piccoli timpani of 12 inches (30 cm) or less.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "더 작은 특수 악기까지 넣은 말"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "30~84 cm",
+     "source": "Wikipedia",
+     "reason": "특수한 피콜로까지 넣은 범위",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": "약 50~80 cm",
+   "conditions": [
+    "세트에 흔히 쓰는 크기다. 33인치나 12인치 같은 특수한 크기도 있다(백과)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T09",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-013",
+   "layer": "physical",
+   "profile_field": "physical_limits.pitch_from_kettle",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 다른 북보다 음높이가 뚜렷하다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-EU-3-6-TUNED-DRUMS",
+     "locator": "본문 4257번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The result is that a few of the natural frequencies fall close to harmonic relationships.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-MECHANISM002",
+     "locator": "본문 2653번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Timpani kettles are designed so that these vibrations occur at integral multiple frequencies, which adds a sense of pitch to the sound of the timpani.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HYP-TIMPANI",
+     "locator": "본문 261번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The sounded frequencies are further influenced by the enclosed air cavity.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "정수배",
+     "source": "Yamaha",
+     "reason": "Euphonics는 몇 개만 가깝고 축대칭 진동은 맞지 않는다고 함. 좁은 쪽으로 적음",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": "몇몇 진동만 배음 관계에 가까움",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T06",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-014",
+   "layer": "physical",
+   "profile_field": "physical_limits.partial_ratio",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음높이로 듣는 진동(지름 마디 하나)의 1.5배와 2배에 가까운 진동이 있다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HYP-TIMPANI",
+     "locator": "본문 2252번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is remarkable that the tones actually produced include the musical intervals of a fifth and octave above the fundamental (P, Q, S).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-EU-3-6-TUNED-DRUMS",
+     "locator": "본문 5344번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It can be seen in the figure that three other modes fall into harmonic relations to this one, with relative frequencies close to 3 and (for two different modes) 4.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "기준 진동을 2로 놓은 값. 1.5배와 2배"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "1 : 약 1.5 : 약 2",
+   "conditions": [
+    "잰 악기 두 대의 값이다. 악기와 조율에 따라 달라질 수 있다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T06",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "1.742배처럼 맞지 않는 것도 함께 나온다(HyperPhysics). 녹음에서 가장 큰 봉우리가 적은 음이 아닐 수 있다"
+  },
+  {
+   "id": "TMP-I-015",
+   "layer": "performance",
+   "profile_field": "techniques.pedal_tuning",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "페달로 막의 장력을 바꿔 음높이를 바꾼다. 막이 조이면 음이 오르고 느슨해지면 내려간다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-MECHANISM002",
+     "locator": "본문 702번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On pedal-type timpani, the head will tighten when the pedal is depressed (producing a higher pitch), and the head will loosen when the pedal is loosened (producing a lower pitch).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 3233번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "By depressing the pedal, the head tightens and the pitch ascends, while raising it loosens the head and lowers the pitch.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-EU-3-6-TUNED-DRUMS",
+     "locator": "본문 4506번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This type has a foot pedal that allows the membrane tension, and thus the pitch of the drum, to be changed by the performer.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "장력을 올리면 음이 오름",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T07",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "pedal_tuning"
+  },
+  {
+   "id": "TMP-I-016",
+   "layer": "physical",
+   "profile_field": "structure.pedal_types",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "페달을 제자리에 붙드는 방식은 잠그는 것(래칫, 클러치)과 스프링으로 균형을 잡는 것(밸런스 액션)으로 나뉜다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-STRUCTURE003",
+     "locator": "본문 975번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The two pedal systems used in pedal timpani are the locking system and the balanced action system.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-STRUCTURE003",
+     "locator": "본문 1074번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There are two kinds of locking mechanisms, ratchet and clutch.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "잠금식과 밸런스 액션",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 유압, 마찰 클러치 / 범위: 받아 둔 본문 49개 / 결과: 3곳. 백과는 균형을 스프링이나 유압으로 잡는다고 하고 래칫과 마찰 클러치를 따로 센다. 나눔은 어긋나지 않는다"
+  },
+  {
+   "id": "TMP-I-017",
+   "layer": "performance",
+   "profile_field": "physical_limits.retune_faster",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "페달식은 볼트를 하나씩 조이는 방식보다 음을 빨리 바꾼다. 곡 중간에 조율을 바꾸는 음악에도 쓴다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION",
+     "locator": "본문 866번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The pedal-type timpani is ideal for music like brass band music, which often changes the pitch in the middle of a piece.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-SELECTION",
+     "locator": "본문 335번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "With hand-tightened timpani, changing the pitch takes time since each tuning bolt must be adjusted individually.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 24828번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Retuning a timpani was a time consuming event until the advent of the pedal and gauge system allowed for almost instantaneous tuning.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "페달식이 핸드 스크루보다 빠름",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T08",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "몇 초라는 값은 TMP-I-018"
+  },
+  {
+   "id": "TMP-I-018",
+   "layer": "performance",
+   "profile_field": "physical_limits.retune_time",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "한 대의 조율을 바꾸는 데 적어도 5초를 두는 것이 좋다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 3528번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "To ensure in-tune pedal changes, it is advisable to leave at least five seconds for a timpanist to change the tuning of each drum.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 27086번째 글자부터",
+     "read": "full",
+     "supports": "no",
+     "excerpt": "Since the drums can be tuned relatively quickly, orchestrators should not be too shy about writing melodically for the drums.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "시간을 말하지 않지만 겁내지 말라고 함"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "거의 즉시",
+     "source": "Stevens",
+     "reason": "기구의 빠르기를 말한 것인지 정확한 음까지의 시간인지 밝히지 않음",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T08",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "조율 시간을 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-019",
+   "layer": "physical",
+   "profile_field": "physical_limits.pitch_drift",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "날씨나 습도에 따라 음높이가 달라져 조율을 다시 맞춰야 할 때가 있다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 3355번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Though great advancements have been made in timpani technology, even fairly reliable drums often require slight fine-tuning due to factors such as the weather and humidity.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 19340번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The pitch can also be changed by room temperature and humidity.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "다시 맞춰야 할 때가 있음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T08",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-020",
+   "layer": "performance",
+   "profile_field": "techniques.glissando",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "치면서 페달을 움직여 글리산도를 낼 수 있다. 롤을 하면서도 할 수 있다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 4965번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Rolled and non-rolled timpani glissandos are possible by adjusting the pedal while playing.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 28407번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Glissandi are quite effective and should be contained to nothing larger than a 6th",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-STRUCTURE003",
+     "locator": "본문 541번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This type of timpani is suitable for more advanced performance, including glissandos.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "밸런스 스프링식을 말함"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T14",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "glissando",
+   "notes": "폭의 권고는 TMP-I-021"
+  },
+  {
+   "id": "TMP-I-021",
+   "layer": "performance",
+   "profile_field": "physical_limits.gliss_range",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "글리산도의 양 끝 음은 한 북에서 낼 수 있어야 한다. 6도 안쪽이 좋다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 5057번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Glissandos may be rolled or unrolled, and the highest and lowest pitches of the gliss must be playable on the same drum, though it is possible to transfer a gliss to a neighboring drum.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 28407번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Glissandi are quite effective and should be contained to nothing larger than a 6th",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "같은 북이라는 말은 없음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T14",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 북 안이라는 말과 6도라는 말이 각각 한 단체뿐"
+  },
+  {
+   "id": "TMP-I-022",
+   "layer": "performance",
+   "profile_field": "techniques.gliss_direction",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "올라가는 글리산도나 롤을 하면서 내는 글리산도가 보통 더 효과적이다. 롤 없이 내려가면 소리가 빨리 사라진다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 5243번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Unrolled downward glissandos should be avoided, since the sound will quickly disappear as the head loosens.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 20013번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The most effective glissandos are those from low to high notes and those performed during rolls.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "올라가거나 롤과 함께",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T14",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-023",
+   "layer": "performance",
+   "profile_field": "physical_limits.set_count",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "한 사람이 보통 두 대에서 다섯 대를 함께 놓고 연주한다. 네 대를 보통으로 꼽는 자료가 있다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-STRUCTURE004",
+     "locator": "본문 755번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Timpanists generally perform with anywhere from two to five drums placed together.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 2429번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Usually, sets of three to five drums are used, with larger drums producing lower pitches than smaller ones.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TORMOD-OM",
+     "locator": "본문 205번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A timpanist usually has four drums in front of them and uses different sticks to create the wide range of sounds required by the repertoire.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 12514번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A standard set of timpani consists of four drums.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "2~5대",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T09",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-024",
+   "layer": "performance",
+   "profile_field": "physical_limits.layout",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "놓는 차례는 두 가지다. 독일어권에서는 전통적으로 큰 북을 연주자의 오른쪽에 놓고, 다른 지역에서는 왼쪽에 놓는 일이 많다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-PLAY002",
+     "locator": "본문 278번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In German-speaking countries such as Germany and Austria, large timpani are traditionally placed at the right side of the performer with smaller timpani to the left.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-PLAY002",
+     "locator": "본문 500번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In other regions, it is common to reverse direction and lay out the timpani so that the pitch increases from left to right",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 13963번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Traditionally, North American, British, and French timpanists set their drums up with the lowest drum on the left and the highest on the right",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "두 방식",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T09",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "Yamaha의 trivia007은 제목과 첫 문장이 서로 어긋나 근거로 쓰지 않았다"
+  },
+  {
+   "id": "TMP-I-025",
+   "layer": "performance",
+   "profile_field": "physical_limits.assign",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "곡에 필요한 음들을 세트의 북에 나눌 수 있는지 작곡할 때 미리 살피는 것이 좋다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 2749번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Determine the number of drums needed in a piece, and space the required combinations of pitches so they are all possible with a standard set of timpani (for example, the drums could never be tuned to a set of five adjacent half steps).",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 26064번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As such, the orchestrator should be aware of the most likely drums on which any note will be executed.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "북마다 음을 배정해 본다",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T02",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-026",
+   "layer": "physical",
+   "profile_field": "physical_limits.overlap",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "북마다 음역이 겹쳐 같은 음을 여러 북에서 낼 수 있고, 막이 팽팽한 정도에 따라 소리가 다르다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 25825번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "That is, certain notes like F2 exist on multiple drums.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "문서가 'C3 = Middle C'라고 밝힘(음높이가 있는 이디오폰 절). 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 26167번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As well the quality of a given note will vary based on the drum.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-STRUCTURE004",
+     "locator": "본문 945번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "There is a tonal range that is suitable for each size, and multiple drums are often used in order to create the best sound for the notes specified in the score.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-027",
+   "layer": "physical",
+   "profile_field": "structure.mallets",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "말렛의 머리에는 펠트, 플란넬, 코르크 같은 재료를, 자루에는 나무나 대나무를 흔히 쓴다. 나무 머리의 말렛도 있다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-PLAY006",
+     "locator": "본문 468번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Material like felt, flannel, or cork is used for the mallet head that comes into contact with the timpani head surface, while wood or bamboo is often used for the handle.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-PLAY006",
+     "locator": "본문 886번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Mallets with wooden and felt heads, and wooden handles",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "펠트·플란넬·코르크·나무",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 실, 고무, 플라스틱 머리 / 범위: 받아 둔 본문 49개 / 결과: 5곳. 건반 타악기의 말렛 이야기다. 팀파니 말렛이라고 말한 곳은 없다"
+  },
+  {
+   "id": "TMP-I-028",
+   "layer": "performance",
+   "profile_field": "techniques.mallet_change",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "연주자는 말렛을 바꿔 음색을 바꾼다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-PLAY006",
+     "locator": "본문 194번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There are various kinds of mallets used to strike the timpani, and the player can change mallets to change the tone during the performance.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TORMOD-OM",
+     "locator": "본문 205번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A timpanist usually has four drums in front of them and uses different sticks to create the wide range of sounds required by the repertoire.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "말렛에 따라 음색이 다름",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T10",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "mallet_change"
+  },
+  {
+   "id": "TMP-I-029",
+   "layer": "performance",
+   "profile_field": "techniques.mallet_hardness",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "단단한 말렛은 부드러운 말렛보다 때리는 소리가 또렷하다.",
+   "scope": "[일반] 타악기 말렛 전체의 말을 팀파니에 옮긴 것",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 5007번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Hard beaters have a percussive and direct attack when compared to softer, mellower ones.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "타악기",
+      "includes": "Though percussion instruments can be pitched (such as marimba, xylophone, and timpani1) or non-pitched",
+      "exceptions": "받아 둔 본문에서 hard·soft와 timpani가 가까이 있는 곳을 찾음. 팀파니가 예외라는 말 없음"
+     }
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 6777번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The hardness of the head will determine how brittle the resulting sound will be.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "타악기",
+      "includes": "Percussion is often classified into those instruments that are pitched (xylophone, vibes, timpani etc..)",
+      "exceptions": "받아 둔 본문에서 hard·soft와 timpani가 가까이 있는 곳을 찾음. 팀파니가 예외라는 말 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "단단할수록 타격음이 또렷함",
+   "conditions": [
+    "타악기 전체를 말하는 자료만 있다. 팀파니만 따로 견준 자료는 찾지 못했다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T10",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-030",
+   "layer": "performance",
+   "profile_field": "techniques.beating_spot",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "보통 막의 가운데가 아니라 가장자리에 가까운 곳을 친다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-PLAY003",
+     "locator": "본문 217번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The timpani is not struck in the center of the head, but rather close to the rim and towards the player.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HYP-TIMPANI",
+     "locator": "본문 836번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The head is struck about halfway to three quarters of the way out from the center.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 16787번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For general playing, a timpanist will beat the head approximately 4 inches (10 cm) in from the edge.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가운데와 가장자리 사이, 가장자리 쪽",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T11",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "자리의 숫자는 자료마다 조금 다르다: 테두리에서 반지름의 1/3(Yamaha), 가운데에서 절반~3/4(HyperPhysics), 테두리에서 10 cm(백과)"
+  },
+  {
+   "id": "TMP-I-031",
+   "layer": "performance",
+   "profile_field": "techniques.strike_spot",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "가운데를 치면 음높이를 만드는 진동이 약해져 팀파니다운 낮고 긴 울림이 나지 않는다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-PLAY003",
+     "locator": "본문 951번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When the center of the head is struck, the harmonic tones will ring out clearer than the fundamental tone, but without the sustained bass that is associated with the timpani.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-EU-3-6-TUNED-DRUMS",
+     "locator": "본문 5771번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For that reason, a percussionist does not hit a kettledrum near the centre, which would maximise the sound from these modes while giving little sound from the tuned modes",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 23652번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When the timpani are struck directly in the center, they have a sound that is almost completely devoid of tone and resonance.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "배음이 없는 둔한 소리",
+     "source": "Extreme Orchestration(북 전체)",
+     "reason": "Yamaha는 배음이 더 또렷하다고 함. 배음의 많고 적음은 문장에 넣지 않음",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": "낮고 긴 울림이 없음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T11",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "strike_spot"
+  },
+  {
+   "id": "TMP-I-032",
+   "layer": "performance",
+   "profile_field": "techniques.shell",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "몸통(케틀)을 치는 것은 악기가 상할 수 있어 보통 피한다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 1347번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "While rim playing can be effective on most rimmed drums, playing on the shell cam damage instruments, and should never be applied to timpani or expensive snare drums.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 25984번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Timpanists tend to be reluctant to strike the bowls at loud levels or with hard sticks since copper can be dented easily due to its soft nature.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "피함",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T15",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-033",
+   "layer": "performance",
+   "profile_field": "techniques.roll",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "빠르게 되풀이해 쳐서 소리를 잇는 롤을 흔히 쓴다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 4049번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Rolls are quite common, effectively sustaining pedal tones.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 9796번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "\"Rolls\" or Extremely fast unison repeated notes similar to bowed tremolos are quite effective",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "빠른 반복 타격으로 소리를 이음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T12",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "roll"
+  },
+  {
+   "id": "TMP-I-034",
+   "layer": "performance",
+   "profile_field": "techniques.roll_speed",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "롤은 거의 한 손씩 번갈아 치고, 높게 조율한 북일수록 더 빠르게 친다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-WIKI-DRUM-ROLL",
+     "locator": "본문 8565번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Rolls on timpani are almost exclusively single-stroked.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 17115번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the speed of the strokes is determined by the pitch of the drum, with higher pitched timpani requiring a quicker roll than timpani tuned to a lower pitch.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T12",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "tertiary_only",
+   "needed": "롤의 빠르기와 손의 차례를 말하는 비백과 자료"
+  },
+  {
+   "id": "TMP-I-035",
+   "layer": "performance",
+   "profile_field": "techniques.tremolo",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "두 대를 빠르게 오가는 트레몰로도 할 수 있다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 4109번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Though rolls are usually performed on a single drum, it is possible to tremolo between the pitches of two drums.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 28054번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tremolos of many more interval are quite effective and much more common.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바로 앞에서 온음 트릴은 두 대를 한 음 차이로 맞춰야 해 제한된다고 함"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T12",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "tremolo"
+  },
+  {
+   "id": "TMP-I-036",
+   "layer": "performance",
+   "profile_field": "notation.roll",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "롤을 trill 기호로 적지 않는다.",
+   "scope": "[일반] 팀파니 롤의 기보",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-SCORING",
+     "locator": "본문 7902번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In some scores, a trill sign is used to indicate a roll for timpani and snare drum, but this is inaccurate and should not be used, since a trill is technically an alternation between two separate pitches.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 16982번째 글자부터",
+     "read": "full",
+     "supports": "no",
+     "excerpt": "A timpani roll (most commonly signaled in a score by tr or three slashes) is executed by striking the timpani at varying velocities",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "tr이나 빗금 셋이 가장 흔함",
+     "source": "Wikipedia",
+     "reason": "실제 악보에서 쓴다는 말과 쓰지 말라는 권고",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T12",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "팀파니 기보를 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-037",
+   "layer": "performance",
+   "profile_field": "techniques.damping",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "막에 손을 가볍게 대어 울림을 멈춘다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 26947번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Upon the completion of a notes written duration, the timpanist will lightly touch the head of the drum to dampen any remaining vibrations.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 22001번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The typical method of muffling is to place the pads of the fingers against the head while holding onto the timpani stick with the thumb and index finger.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "손으로 막을 눌러 멈춤",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T13",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "damping"
+  },
+  {
+   "id": "TMP-I-038",
+   "layer": "performance",
+   "profile_field": "techniques.coperto",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "막에 천이나 작은 펠트, 가죽을 얹어 울림을 줄이는 연주법이 있다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 5351번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Other special effects include muting the head with a cloth, striking the instrument dead center, playing the rim of the drum, bouncing coins on the head, or lightly tapping it with the fingertips.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 24517번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "in some cases composers will specify that timpani be played con sordino (with mute) or coperti (covered), both of which indicate that mutes – typically small pieces of felt or leather – should be placed on the head.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "천이나 뮤트를 얹음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T13",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "coperto"
+  },
+  {
+   "id": "TMP-I-039",
+   "layer": "physical",
+   "profile_field": "envelope.sustain",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "친 뒤 울림이 꽤 이어진다. 멈출 때를 악보의 길이로 정확히 적는 것이 좋다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 26762번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "With such a large head, the timpani can ring out for some time.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 26826번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As such, the orchestrator must be careful to write durations exactly as long as intended even if the note is not rolled.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 21545번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Since timpani have a long sustain, muffling or damping is an inherent part of playing.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "울림이 이어짐. 초 단위 값은 모름",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T16",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TMP-I-040",
+   "layer": "physical",
+   "profile_field": "envelope.size_effect",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "큰 북일수록 더 오래 울리고, 막을 팽팽하게 당기면 더 짧고 또렷하게 들린다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 26232번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The larger the drum head the more the the drum will ring.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 26290번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "If the drum is played at a very high pitch with the pedal down and the skin drawn tightly, the drum will produce a more staccato and defined sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-SELECTION",
+     "locator": "본문 1191번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "24-inch and 27-inch timpani have more resonance especially around the lower notes in comparison with 23-inch and 26-inch drums.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "1인치 차이의 두 조합만 말함"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T16",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-041",
+   "layer": "physical",
+   "profile_field": "physical_limits.sympathetic",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "치지 않은 팀파니가 다른 소리에 함께 울릴 수 있다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 24192번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Resonance can cause timpani not in use to vibrate, causing a quieter sound to be produced.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T14",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "tertiary_only",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-042",
+   "layer": "performance",
+   "profile_field": "techniques.dynamics",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "거의 들리지 않는 여린 소리부터 합주 전체를 덮는 센 소리까지 셈여림의 폭이 넓다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 2985번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "An enormous dynamic range, from an almost inaudible pianissimo to a ferocious fortissimo, capable of covering up an entire ensemble, is available.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TRIVIA003",
+     "locator": "본문 273번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "since the instrument is large and made of material that easily reverberates, a large volume can be efficiently created with just a small amount of force.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "큰 소리만 말함"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T15",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-043",
+   "layer": "performance",
+   "profile_field": "techniques.soft_difficulty",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "여린 소리가 오히려 어렵고 섬세함이 필요하다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TRIVIA003",
+     "locator": "본문 580번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Therefore, it may instead feel more difficult and require playing with sensitivity when creating soft sounds.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T15",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-044",
+   "layer": "performance",
+   "profile_field": "techniques.interval_clarity",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "두 음을 함께 칠 때 음정이 좁으면 음을 알아듣기 어렵고, 3도보다 넓으면 따로 들린다.",
+   "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 4272번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When the two pitches are a small interval apart it is difficult to perceive the exact notes (best for loud booming effects), but intervals over a third will produce separate comprehensible pitches.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TMP-I-045",
+   "layer": "performance",
+   "profile_field": "techniques.objects",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "막 위에 심벌 같은 물건을 올려놓고 내는 효과가 있다.",
+   "scope": "[한 대] 현대 페달 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 5548번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is also possible to roll a cymbal or gong placed upside down on the head of the timpani while adjusting the foot pedal, producing a strange, ethereal tone highlighting changing overtones.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 28493번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Placing various objects on the drum head is a common contemporary technique",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "심벌 등을 막에 올림",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T14",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "objects"
+  },
+  {
+   "id": "TMP-I-046",
+   "layer": "physical",
+   "profile_field": "transposition_semitones",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "적은 음과 나는 음이 같다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 34706번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the 2010s, even though they are written at concert pitch, timpani parts continue to be most often",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "이조 여부를 말하는 문장이라 옥타브 표기가 필요 없음"
+    },
+    {
+     "source_id": "SRC-YAM-TRIVIA008",
+     "locator": "본문 158번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The tonal range of timpani notes written on a score is the same as that of the piano.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "옥타브 이름 없음",
+     "note": "무엇이 같다는 말인지 분명하지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T03",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "tertiary_only",
+   "needed": "이조하지 않는다고 직접 말하는 비백과 단체 둘",
+   "notes": "옛 악보에는 실제 음을 따로 적고 악보에는 으뜸음과 딸림음 자리로 적은 것이 있다(백과)"
+  },
+  {
+   "id": "TMP-I-047",
+   "layer": "physical",
+   "profile_field": "notation.clef",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "보통 낮은음자리표로 적는다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TRIVIA008",
+     "locator": "본문 430번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Although there are some pieces that feature timpani notes that go even lower, the notes are generally written using the bass clef staff.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "낮은음자리표",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T03",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 높은음자리표 / 범위: 받아 둔 본문 49개 / 결과: 6곳. 백과가 피콜로 팀파니의 높은 음이 높은음자리표의 음역에 든다고 적었다. 보통 낮은음자리표라는 말과 어긋나지 않는다"
+  },
+  {
+   "id": "TMP-I-048",
+   "layer": "physical",
+   "profile_field": "family",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음높이가 있는 타악기이고 막을 울리는 악기다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-STRUCTURE",
+     "locator": "본문 203번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Timpani are categorized as percussion instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-STRUCTURE",
+     "locator": "본문 931번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This makes the timpani a pitched percussion instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-VSL-BRIEF",
+     "locator": "본문 261번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Percussion instrument, membranophone, skin-covered instrument with definite pitch",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "음높이가 있는 막 타악기",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T17",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 음높이가 없는 팀파니 / 범위: 받아 둔 본문 49개 / 결과: 10곳. 팀파니를 음높이가 없는 악기로 분류한 곳은 없다"
+  },
+  {
+   "id": "TMP-I-049",
+   "layer": "physical",
+   "profile_field": "name",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "timpani는 이탈리아어 timpano의 복수형이다. 독일어로는 Pauken이라 한다. 케틀드럼이라고도 부른다.",
+   "scope": "[일반] 현대 관현악 팀파니",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TRIVIA",
+     "locator": "본문 172번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The word \"timpani\" is the plural form of the Italian timpano, derived from the Latin tympanum which is thought to come from the ancient Greek tupto (\"beat\" or \"strike\").",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TRIVIA",
+     "locator": "본문 342번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In modern German as well, they are called pauken, from the medieval German puken meaning \"beat,\" so there is truly a connection with modern and ancient languages.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PHIL-TIMPANI",
+     "locator": "본문 700번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "These pairs of kettledrums feature foot pedals for changing pitch",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "팀파니(timpani), 파우켄, 케틀드럼",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T17",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 케틀드럼 / 범위: 받아 둔 본문 49개 / 결과: 21곳. 백과는 팀파니를 케틀드럼의 한 종류로 넣는다. 케틀드럼이 더 넓은 말일 수 있다"
+  },
+  {
+   "id": "TMP-I-050",
+   "layer": "performance",
+   "profile_field": "role",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "관현악에서 박과 화음의 바탕음을 받치거나 낮은 선율을 겹치는 일을 흔히 맡는다. 앞에 나서기도 한다.",
+   "scope": "[일반] 관현악",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PHIL-TIMPANI",
+     "locator": "본문 919번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The timpani buttress the beat and the fundamental bottom notes of chords, but they also take charge, as when Berlioz propels the March to the Scaffold with two timpanists using sponge-headed drumsticks.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 3903번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "They often double slow moving bass lines, or at least highlight important pitches.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "박과 바탕음을 받침",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "T17",
+     "match": "same",
+     "ref": "docs/ike/timpani/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "게임 음악과 영화 음악에서의 쓰임을 말하는 자료는 찾지 못했다"
+  },
+  {
+   "id": "TMP-I-051",
+   "layer": "performance",
+   "profile_field": "role.player",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "직업 관현악단의 팀파니 연주자에게는 보통 다른 악기를 맡기지 않는다.",
+   "scope": "[일반] 직업 관현악단",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-DRUMS",
+     "locator": "본문 4638번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Unlike the other percussionists, who are the busiest doublers of the ensemble, timpanists should not be asked to play any additional instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TIMPANI",
+     "locator": "본문 14648번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "However, when appointed to a principal timpani chair in a professional ensemble, a timpanist is not normally required to play any other instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "팀파니만 맡음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  }
+ ]
+}

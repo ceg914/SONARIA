@@ -1,0 +1,113 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "timpani",
+ "model": {
+  "assumed": {
+   "drum_ranges": [
+    [
+     [
+      38,
+      45
+     ],
+     [
+      41,
+      48
+     ],
+     [
+      46,
+      53
+     ],
+     [
+      50,
+      57
+     ]
+    ],
+    [
+     [
+      41,
+      48
+     ],
+     [
+      45,
+      52
+     ],
+     [
+      50,
+      57
+     ]
+    ],
+    [
+     [
+      36,
+      45
+     ],
+     [
+      41,
+      50
+     ],
+     [
+      46,
+      54
+     ],
+     [
+      50,
+      58
+     ],
+     [
+      53,
+      62
+     ]
+    ],
+    [
+     [
+      41,
+      48
+     ],
+     [
+      45,
+      52
+     ]
+    ]
+   ]
+  },
+  "status": "가정. 북의 범위는 계산을 견주려고 정한 값이고 승인된 음역이 아니다"
+ },
+ "results": {
+  "함께 치는 음(TMP-R-02)": {
+   "question": "북에 나눌 수 있다고 한 음 묶음을 정말 나눌 수 있는가",
+   "cases": 6000,
+   "judged": 6000,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "다시 조율하는 횟수(TMP-R-03)": {
+   "question": "가장 적은 횟수가 모든 배정을 하나씩 센 값과 같은가",
+   "cases": 480,
+   "different": 0,
+   "not_playable": 209
+  },
+  "글리산도(TMP-R-04)": {
+   "question": "한 북에서 이어진다고 한 폭이 지나는 모든 장력에서 범위 안인가",
+   "cases": 3600,
+   "judged": 3600,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "범위를 모를 때": {
+   "question": "북의 범위를 주지 않으면 세 계산 모두 판단을 미루는가",
+   "answers": [
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

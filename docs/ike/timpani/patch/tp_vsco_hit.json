@@ -1,0 +1,641 @@
+{
+ "schema": "ike.timpani_probe.v1",
+ "date": "2026-12-24",
+ "plan": "docs/ike/IKE_P2D_TIMPANI_PLAN.md 3장",
+ "name": "vsco_hit",
+ "script": "docs/ike/tools/ike_timpani_probe.py",
+ "script_sha256": "97471f0916b679de855537ef54c2fd0c3e34aaa4dd074cbbc895fa930b8a4dd4",
+ "listening": "미실시",
+ "patch": "Timpani.sfz",
+ "patch_sha256": "8debc0fa6da4344abb48b625cbaaa85ffcf3a7d0a946fe57ddbb16a49aab9fa5",
+ "render_conditions": "offline, 48000 Hz, 동시 발음 256, 렌더마다 새 엔진",
+ "tests": {
+  "TP-01": {
+   "result": "FAIL",
+   "counts": {
+    "FAIL": 2,
+    "판단하지 않음": 15
+   },
+   "keys": {
+    "41": {
+     "main_cents": -54.7,
+     "harmonic_method_cents": -1238.5,
+     "nearest_peak_cents": -54.7,
+     "nearest_peak_db": 0.0,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.54,
+       -7.6
+      ],
+      [
+       2.021,
+       -8.6
+      ],
+      [
+       2.837,
+       -17.8
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "42": {
+     "main_cents": -54.5,
+     "harmonic_method_cents": -1239.0,
+     "nearest_peak_cents": -54.5,
+     "nearest_peak_db": 0.0,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       2.02,
+       -8.3
+      ],
+      [
+       1.538,
+       -8.4
+      ],
+      [
+       2.837,
+       -17.7
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "43": {
+     "main_cents": -54.9,
+     "harmonic_method_cents": -1239.3,
+     "nearest_peak_cents": -54.9,
+     "nearest_peak_db": 0.0,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       2.02,
+       -8.0
+      ],
+      [
+       1.538,
+       -9.0
+      ],
+      [
+       2.837,
+       -17.7
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "44": {
+     "main_cents": 754.9,
+     "harmonic_method_cents": -1146.8,
+     "nearest_peak_cents": 80.4,
+     "nearest_peak_db": -11.6,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.343,
+       -8.5
+      ],
+      [
+       0.677,
+       -11.6
+      ],
+      [
+       1.637,
+       -15.7
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "45": {
+     "main_cents": 754.7,
+     "harmonic_method_cents": -1146.9,
+     "nearest_peak_cents": 80.9,
+     "nearest_peak_db": -12.4,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.343,
+       -8.5
+      ],
+      [
+       0.678,
+       -12.4
+      ],
+      [
+       1.637,
+       -15.7
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "46": {
+     "main_cents": 754.3,
+     "harmonic_method_cents": -1147.0,
+     "nearest_peak_cents": 79.8,
+     "nearest_peak_db": -13.2,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.343,
+       -8.4
+      ],
+      [
+       0.677,
+       -13.2
+      ],
+      [
+       1.637,
+       -15.6
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "47": {
+     "main_cents": 754.3,
+     "harmonic_method_cents": -1147.1,
+     "nearest_peak_cents": 80.7,
+     "nearest_peak_db": -14.1,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.343,
+       -8.4
+      ],
+      [
+       0.678,
+       -14.1
+      ],
+      [
+       1.637,
+       -15.5
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "48": {
+     "main_cents": 728.2,
+     "harmonic_method_cents": -1202.0,
+     "nearest_peak_cents": 49.2,
+     "nearest_peak_db": -11.3,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.676,
+       -11.3
+      ],
+      [
+       1.312,
+       -13.2
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "49": {
+     "main_cents": 728.7,
+     "harmonic_method_cents": 728.4,
+     "nearest_peak_cents": 48.8,
+     "nearest_peak_db": -12.1,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.675,
+       -12.1
+      ],
+      [
+       1.311,
+       -13.2
+      ]
+     ],
+     "result": "FAIL"
+    },
+    "50": {
+     "main_cents": 728.6,
+     "harmonic_method_cents": 728.3,
+     "nearest_peak_cents": 48.1,
+     "nearest_peak_db": -12.9,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.675,
+       -12.9
+      ],
+      [
+       1.311,
+       -13.1
+      ]
+     ],
+     "result": "FAIL"
+    },
+    "51": {
+     "main_cents": 694.6,
+     "harmonic_method_cents": -1218.6,
+     "nearest_peak_cents": 41.1,
+     "nearest_peak_db": -13.0,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.316,
+       -6.8
+      ],
+      [
+       0.686,
+       -13.0
+      ],
+      [
+       1.437,
+       -16.8
+      ],
+      [
+       1.929,
+       -19.6
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "52": {
+     "main_cents": 694.0,
+     "harmonic_method_cents": -1218.7,
+     "nearest_peak_cents": 40.7,
+     "nearest_peak_db": -13.8,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       1.317,
+       -6.5
+      ],
+      [
+       0.686,
+       -13.8
+      ],
+      [
+       1.438,
+       -17.6
+      ],
+      [
+       1.93,
+       -19.4
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "53": {
+     "main_cents": 1187.5,
+     "harmonic_method_cents": -1208.9,
+     "nearest_peak_cents": 733.2,
+     "nearest_peak_db": -0.9,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.769,
+       -0.9
+      ],
+      [
+       1.225,
+       -13.8
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "54": {
+     "main_cents": 1187.4,
+     "harmonic_method_cents": -1208.8,
+     "nearest_peak_cents": 733.1,
+     "nearest_peak_db": -1.0,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.769,
+       -1.0
+      ],
+      [
+       1.225,
+       -13.8
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "55": {
+     "main_cents": 1187.2,
+     "harmonic_method_cents": -1208.8,
+     "nearest_peak_cents": 732.8,
+     "nearest_peak_db": -1.0,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.769,
+       -1.0
+      ],
+      [
+       1.225,
+       -13.7
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "56": {
+     "main_cents": 1186.9,
+     "harmonic_method_cents": -1208.9,
+     "nearest_peak_cents": 733.1,
+     "nearest_peak_db": -1.0,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.769,
+       -1.0
+      ],
+      [
+       1.225,
+       -13.4
+      ]
+     ],
+     "result": "판단하지 않음"
+    },
+    "57": {
+     "main_cents": 1187.0,
+     "harmonic_method_cents": -1209.0,
+     "nearest_peak_cents": 732.7,
+     "nearest_peak_db": -0.9,
+     "partials_vs_main": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.769,
+       -0.9
+      ],
+      [
+       1.225,
+       -13.1
+      ]
+     ],
+     "result": "판단하지 않음"
+    }
+   }
+  },
+  "TP-02": {
+   "result": "부분",
+   "keys": {
+    "42": {
+     "centroid_hz": {
+      "20": 95,
+      "45": 95,
+      "70": 95,
+      "95": 108,
+      "120": 108
+     },
+     "rms_db": {
+      "20": -87.5,
+      "45": -73.5,
+      "70": -65.8,
+      "95": -43.0,
+      "120": -39.0
+     },
+     "ratio": 1.14
+    },
+    "46": {
+     "centroid_hz": {
+      "20": 127,
+      "45": 127,
+      "70": 222,
+      "95": 222,
+      "120": 295
+     },
+     "rms_db": {
+      "20": -72.9,
+      "45": -58.8,
+      "70": -44.9,
+      "95": -39.6,
+      "120": -37.6
+     },
+     "ratio": 2.32
+    },
+    "49": {
+     "centroid_hz": {
+      "20": 147,
+      "45": 147,
+      "70": 192,
+      "95": 192,
+      "120": 254
+     },
+     "rms_db": {
+      "20": -67.5,
+      "45": -53.4,
+      "70": -47.6,
+      "95": -42.3,
+      "120": -37.5
+     },
+     "ratio": 1.73
+    },
+    "52": {
+     "centroid_hz": {
+      "20": 182,
+      "45": 182,
+      "70": 234,
+      "95": 234,
+      "120": 402
+     },
+     "rms_db": {
+      "20": -72.3,
+      "45": -58.3,
+      "70": -47.3,
+      "95": -42.0,
+      "120": -35.9
+     },
+     "ratio": 2.21
+    },
+    "54": {
+     "centroid_hz": {
+      "20": 114,
+      "45": 114,
+      "70": 254,
+      "95": 254,
+      "120": 338
+     },
+     "rms_db": {
+      "20": -91.4,
+      "45": -77.3,
+      "70": -50.5,
+      "95": -45.2,
+      "120": -42.5
+     },
+     "ratio": 2.96
+    }
+   }
+  },
+  "TP-03": {
+   "result": "천천히 줄어듦",
+   "level_loss_db": {
+    "42": 4.4,
+    "46": 4.3,
+    "49": 4.5,
+    "52": 4.2,
+    "54": 4.2
+   }
+  },
+  "TP-04": {
+   "result": "측정",
+   "keys": {
+    "42": {
+     "to_-20db_s": 0.9,
+     "to_-40db_s": 2.5,
+     "to_-60db_s": 6.1,
+     "length_s": 26.0
+    },
+    "46": {
+     "to_-20db_s": 0.6,
+     "to_-40db_s": 2.9,
+     "to_-60db_s": 5.4,
+     "length_s": 26.0
+    },
+    "49": {
+     "to_-20db_s": 0.9,
+     "to_-40db_s": 2.75,
+     "to_-60db_s": 4.55,
+     "length_s": 26.0
+    },
+    "52": {
+     "to_-20db_s": 0.6,
+     "to_-40db_s": 2.0,
+     "to_-60db_s": 3.95,
+     "length_s": 26.0
+    },
+    "54": {
+     "to_-20db_s": 0.8,
+     "to_-40db_s": 2.1,
+     "to_-60db_s": 3.65,
+     "length_s": 26.0
+    }
+   }
+  },
+  "TP-05": {
+   "result": "측정",
+   "distinct_waveforms_of_4": {
+    "42": 2,
+    "46": 2,
+    "49": 2,
+    "52": 2,
+    "54": 2
+   }
+  },
+  "TP-06": {
+   "result": "반복 가능",
+   "keys": {
+    "42": {
+     "quietest_db": -38.4,
+     "loudest_db": -36.8,
+     "late_minus_early_db": -20.6
+    },
+    "46": {
+     "quietest_db": -32.2,
+     "loudest_db": -31.8,
+     "late_minus_early_db": -14.5
+    },
+    "49": {
+     "quietest_db": -36.2,
+     "loudest_db": -35.9,
+     "late_minus_early_db": -18.4
+    },
+    "52": {
+     "quietest_db": -36.7,
+     "loudest_db": -35.7,
+     "late_minus_early_db": -25.6
+    },
+    "54": {
+     "quietest_db": -38.9,
+     "loudest_db": -38.4,
+     "late_minus_early_db": -23.4
+    }
+   }
+  },
+  "TP-07": {
+   "result": "측정",
+   "shift_cents": {
+    "42": 200.0,
+    "46": 200.0,
+    "49": 200.5,
+    "52": 199.9,
+    "54": 200.1
+   }
+  },
+  "TP-08": {
+   "result": "FAIL",
+   "pinned_variant": true,
+   "diff_vs_sum_db": {
+    "두 음": -146.9,
+    "세 음": -145.9,
+    "네 음": -145.1,
+    "울리는 중에 같은 음": -24.8
+   }
+  },
+  "TP-09": {
+   "result": "PASS"
+  },
+  "TP-10": {
+   "result": "PASS",
+   "worst": {
+    "keys": [
+     52,
+     53
+    ],
+    "db": -2.42
+   },
+   "over_4db": {},
+   "range_db": 9.5
+  }
+ },
+ "engine": {
+  "engine": "sfizz",
+  "engine_version": "1.2.3",
+  "unknown_opcodes": [
+   "group_label"
+  ]
+ }
+}
