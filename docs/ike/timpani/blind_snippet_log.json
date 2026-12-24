@@ -1,0 +1,378 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "files_searched": 49,
+ "chars_given": 91023,
+ "by_question": {
+  "T01": {
+   "found": 36,
+   "given": 8,
+   "groups": {
+    "wikipedia": 15,
+    "yamaha": 4,
+    "stevens": 14,
+    "hyperphysics": 1,
+    "tor": 1,
+    "vsl": 1
+   },
+   "given_files": [
+    "hyp_timpani",
+    "st_13",
+    "tor_drums",
+    "vsl_brief",
+    "wiki_Timpani",
+    "yam_trivia005"
+   ]
+  },
+  "T02": {
+   "found": 87,
+   "given": 8,
+   "groups": {
+    "wikipedia": 17,
+    "tor": 10,
+    "stevens": 18,
+    "yamaha": 35,
+    "philharmonia": 2,
+    "orchestre_metropolitain": 1,
+    "euphonics": 3,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_cirmem",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "tormod_om",
+    "wiki_Timpani",
+    "yam_structure004"
+   ]
+  },
+  "T03": {
+   "found": 54,
+   "given": 8,
+   "groups": {
+    "wikipedia": 10,
+    "yamaha": 17,
+    "tor": 15,
+    "stevens": 11,
+    "philharmonia": 1
+   },
+   "given_files": [
+    "hug_percussion_beatersadvice",
+    "st_13",
+    "tor_drums",
+    "wiki_Timpani",
+    "yam_manufacturing",
+    "yam_trivia005"
+   ]
+  },
+  "T04": {
+   "found": 44,
+   "given": 8,
+   "groups": {
+    "wikipedia": 15,
+    "tor": 7,
+    "stevens": 15,
+    "philharmonia": 1,
+    "yamaha": 5,
+    "orchestre_metropolitain": 1
+   },
+   "given_files": [
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "tormod_om",
+    "wiki_Timpani",
+    "yam_trivia005"
+   ]
+  },
+  "T05": {
+   "found": 114,
+   "given": 8,
+   "groups": {
+    "wikipedia": 34,
+    "yamaha": 29,
+    "philharmonia": 1,
+    "vsl": 1,
+    "euphonics": 9,
+    "tor": 21,
+    "stevens": 14,
+    "hyperphysics": 5
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_timpani",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "vsl_brief",
+    "wiki_Timpani",
+    "yam_manufacturing"
+   ]
+  },
+  "T06": {
+   "found": 136,
+   "given": 8,
+   "groups": {
+    "euphonics": 11,
+    "stevens": 25,
+    "yamaha": 24,
+    "hyperphysics": 5,
+    "wikipedia": 43,
+    "tor": 25,
+    "philharmonia": 1,
+    "vsl": 1,
+    "orchestre_metropolitain": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_timpani",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "vsl_brief",
+    "wiki_Timpani",
+    "yam_trivia007"
+   ]
+  },
+  "T07": {
+   "found": 38,
+   "given": 8,
+   "groups": {
+    "wikipedia": 21,
+    "yamaha": 6,
+    "stevens": 4,
+    "tor": 2,
+    "philharmonia": 1,
+    "hyperphysics": 2,
+    "euphonics": 2
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_timpani",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "wiki_Timpani",
+    "yam_mechanism002"
+   ]
+  },
+  "T08": {
+   "found": 46,
+   "given": 8,
+   "groups": {
+    "wikipedia": 23,
+    "tor": 6,
+    "yamaha": 8,
+    "stevens": 5,
+    "philharmonia": 3,
+    "euphonics": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "wiki_Timpani",
+    "yam_mechanism002",
+    "yam_selection"
+   ]
+  },
+  "T09": {
+   "found": 87,
+   "given": 8,
+   "groups": {
+    "wikipedia": 36,
+    "tor": 8,
+    "stevens": 17,
+    "yamaha": 22,
+    "euphonics": 1,
+    "orchestre_metropolitain": 1,
+    "philharmonia": 2
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hug_percussion_beatersadvice",
+    "st_13",
+    "tor_drums",
+    "tormod_om",
+    "wiki_Timpani",
+    "yam_trivia"
+   ]
+  },
+  "T10": {
+   "found": 105,
+   "given": 8,
+   "groups": {
+    "wikipedia": 26,
+    "stevens": 26,
+    "yamaha": 20,
+    "tor": 28,
+    "philharmonia": 3,
+    "euphonics": 1,
+    "vsl": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "vsl_brief",
+    "wiki_Percussion_mallet",
+    "wiki_Timpani",
+    "yam_play006"
+   ]
+  },
+  "T11": {
+   "found": 86,
+   "given": 8,
+   "groups": {
+    "wikipedia": 32,
+    "yamaha": 10,
+    "tor": 23,
+    "stevens": 17,
+    "hyperphysics": 2,
+    "euphonics": 2
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_timpani",
+    "st_13",
+    "tor_drums",
+    "wiki_Timpani",
+    "yam_play003",
+    "yam_selection"
+   ]
+  },
+  "T12": {
+   "found": 58,
+   "given": 8,
+   "groups": {
+    "wikipedia": 23,
+    "tor": 15,
+    "stevens": 17,
+    "yamaha": 3
+   },
+   "given_files": [
+    "st_13",
+    "tor_drums",
+    "tor_scoring",
+    "wiki_Drum_roll",
+    "yam_manufacturing",
+    "yam_trivia005"
+   ]
+  },
+  "T13": {
+   "found": 52,
+   "given": 8,
+   "groups": {
+    "wikipedia": 20,
+    "tor": 10,
+    "yamaha": 2,
+    "stevens": 14,
+    "hyperphysics": 4,
+    "euphonics": 1,
+    "vsl": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_timpani",
+    "st_13",
+    "tor_drums",
+    "vsl_brief",
+    "wiki_Timpani",
+    "yam_manufacturing"
+   ]
+  },
+  "T14": {
+   "found": 117,
+   "given": 8,
+   "groups": {
+    "tor": 27,
+    "stevens": 26,
+    "wikipedia": 32,
+    "hyperphysics": 2,
+    "euphonics": 9,
+    "yamaha": 20,
+    "philharmonia": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hug_percussion_beatersadvice",
+    "hyp_timpani",
+    "st_13",
+    "tor_drums",
+    "tor_mallet-percussion",
+    "wiki_Timpani",
+    "yam_trivia005"
+   ]
+  },
+  "T15": {
+   "found": 67,
+   "given": 8,
+   "groups": {
+    "wikipedia": 24,
+    "tor": 20,
+    "stevens": 17,
+    "yamaha": 4,
+    "euphonics": 1,
+    "philharmonia": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hug_percussion_beatersadvice",
+    "st_13",
+    "tor_drums",
+    "wiki_Drum_roll",
+    "wiki_Timpani",
+    "yam_trivia005"
+   ]
+  },
+  "T16": {
+   "found": 143,
+   "given": 8,
+   "groups": {
+    "wikipedia": 31,
+    "tor": 41,
+    "stevens": 28,
+    "euphonics": 6,
+    "yamaha": 31,
+    "philharmonia": 3,
+    "hyperphysics": 2,
+    "vsl": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_timpani",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "vsl_brief",
+    "wiki_Timpani",
+    "yam_trivia005"
+   ]
+  },
+  "T17": {
+   "found": 72,
+   "given": 8,
+   "groups": {
+    "philharmonia": 3,
+    "wikipedia": 31,
+    "yamaha": 1,
+    "tor": 26,
+    "stevens": 9,
+    "hyperphysics": 1,
+    "euphonics": 1
+   },
+   "given_files": [
+    "eu_3_6_tuned_drums",
+    "hyp_timpani",
+    "phil_timpani",
+    "st_13",
+    "tor_drums",
+    "wiki_Drum_roll",
+    "yam_mechanism002"
+   ]
+  }
+ }
+}

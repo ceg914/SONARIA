@@ -1,0 +1,200 @@
+{
+ "schema": "ike.blind_questions.v3",
+ "instrument": "timpani",
+ "profile_id": "profile.timpani.modern_pedal",
+ "date": "2026-12-24",
+ "criteria_version": "v4",
+ "subject": "현대 관현악용 페달 팀파니. 한 대의 이야기와 여러 대로 이룬 세트의 이야기를 섞지 않는다. 옛 악기, 핸드 스크루·로터리·체인 방식, 군악대 말 위의 북은 종류를 적고 섞지 않는다.",
+ "rules": [
+  "읽은 문서의 문장으로만 답한다. 기억은 근거가 아니다",
+  "답을 찾지 못하면 not_found로 둔다",
+  "근거마다 about을 적는다: drum(한 대), set(세트), general(가르지 않고 팀파니를 말함), model(제조사나 모델 하나), historical(옛 악기나 다른 방식), other(다른 악기나 타악기 전체)",
+  "음높이는 옥타브 표기를 확인하고 scientific(C4=가운데 도=MIDI 60)으로 환산한다. 확인하지 못하면 환산하지 않고 원문대로 적는다",
+  "질문의 전제를 믿지 않는다. 자료가 반대로 말하면 그대로 적는다",
+  "질문마다 서로 다른 단체의 자료로 답한다. 서로 다르게 말하면 둘 다 적는다",
+  "'보통 그렇게 한다'와 '그 이상은 할 수 없다'를 구별해 nature에 convention, limit, fact 가운데 하나로 적는다"
+ ],
+ "snippets": {
+  "before": 150,
+  "after": 300,
+  "per_question": 8,
+  "note": "낱말은 영어 정규식이고 대소문자를 가리지 않는다. 본문을 읽기 전에 정했다. 한 단체에서 질문마다 세 곳까지만 뽑는다",
+  "per_group": 3
+ },
+ "questions": [
+  {
+   "id": "T01",
+   "tier": "T1",
+   "ask": "한 대의 팀파니가 낼 수 있는 음의 범위(폭과 가장 낮은·높은 음)는? 지름(크기)마다 어떻게 다르다고 하는가? 자료마다 값이 다르면 모두 적는다.",
+   "words": [
+    "\\b\\d\\d(½|\\.5|-| )?[^.]{0,12}(inch|inches|in\\b|cm|″|\")",
+    "(range|compass|interval)[^.]{0,80}(fifth|fourth|sixth|octave|semitone)",
+    "perfect fifth",
+    "\\b[A-G][♭♯b#]?[2-4]\\b"
+   ]
+  },
+  {
+   "id": "T02",
+   "tier": "T1",
+   "ask": "여러 대로 이룬 세트 전체의 음역은? 몇 대일 때인가? 자료마다 다르면 모두 적는다.",
+   "words": [
+    "(set|pair|four|five|three|two) (of )?(timpani|drums|kettle)",
+    "range of|overall range|total range|\\brange\\b",
+    "lowest|highest"
+   ]
+  },
+  {
+   "id": "T03",
+   "tier": "T1",
+   "ask": "적은 음과 나는 음은 어떤 관계인가? 어떤 음자리표와 조표를 쓰는가?",
+   "words": [
+    "transpos|concert pitch|sounds? as written",
+    "bass clef",
+    "key signature|accidental|notat"
+   ]
+  },
+  {
+   "id": "T04",
+   "tier": "T1",
+   "ask": "한 대에서 동시에 다른 두 음을 낼 수 있는가? 한 사람이 여러 대를 동시에 치는 것, 여러 사람이 치는 것에 관해 무엇이라 하는가? 몇 음까지라고 하는가?",
+   "words": [
+    "(two|three|four) (notes|drums|pitches|mallets|sticks|players|timpanists)",
+    "simultaneous|at (once|the same time)|chord|double stop",
+    "one (note|pitch)|single (note|pitch)"
+   ]
+  },
+  {
+   "id": "T05",
+   "tier": "T2",
+   "ask": "몸통(케틀)과 막은 무엇으로 만들고 어떻게 생겼는가? 소리는 어떻게 나는가?",
+   "words": [
+    "kettle|bowl[^.]{0,80}(copper|fib|shape|material)",
+    "\\b(head|membrane|calfskin|calf|plastic|mylar)\\b",
+    "copper|fiberglass|aluminium|aluminum"
+   ]
+  },
+  {
+   "id": "T06",
+   "tier": "T2",
+   "ask": "음높이가 뚜렷하게 들리는 까닭은 무엇이라 하는가? 막의 진동 모드와 배음 비율, 공기와 케틀의 몫은?",
+   "words": [
+    "mode",
+    "harmonic|overtone|partial",
+    "air|kettle[^.]{0,60}(resona|frequen)",
+    "1\\.5|3:2|ratio|2:3"
+   ]
+  },
+  {
+   "id": "T07",
+   "tier": "T2",
+   "ask": "페달은 음을 어떻게 바꾸는가? 페달의 종류, 튜닝 게이지, 다른 조율 방식(핸드 스크루, 로터리, 체인)은?",
+   "words": [
+    "pedal[^.]{0,80}(tension|pitch|tune|tuning|head)",
+    "gauge",
+    "(balanced|ratchet|berlin|dresden|clutch|spring|friction)",
+    "hand[- ]?(screw|tuned)|chain|rotary|T-handle"
+   ]
+  },
+  {
+   "id": "T08",
+   "tier": "T2",
+   "ask": "연주하는 도중 조율을 바꾸는 데 얼마나 걸리고 무엇이 필요하다고 하는가? 작곡가에게 권하는 것, 귀로 확인하는 것, 한계는?",
+   "words": [
+    "(time|seconds|bars|measures|rests?|quick|fast)[^.]{0,80}(tun|pitch|pedal|change)",
+    "(chang|retun)\\w*[^.]{0,80}(pitch|tuning|note)",
+    "by ear|intonation|hum"
+   ]
+  },
+  {
+   "id": "T09",
+   "tier": "T2",
+   "ask": "관현악에서는 보통 몇 대를 쓰고 어떻게 늘어놓는가? 어떤 크기인가? 지역에 따른 차이는?",
+   "words": [
+    "(set of|usually|typically|standard)[^.]{0,80}(two|three|four|five|drums|timpani)",
+    "arrang|layout|left to right|right to left|german|american",
+    "(32|29|26|23|20)"
+   ]
+  },
+  {
+   "id": "T10",
+   "tier": "T2",
+   "ask": "말렛은 무엇으로 만들고 굳기나 재질에 따라 소리가 어떻게 달라지는가?",
+   "words": [
+    "(felt|flannel|wood|leather|cork|sponge|bamboo)",
+    "(hard|soft|medium)(er)?[^.]{0,60}(mallet|stick|beater|sound|attack|tone)",
+    "mallet|beater"
+   ]
+  },
+  {
+   "id": "T11",
+   "tier": "T2",
+   "ask": "막의 어디를 치는가? 가운데나 가장자리를 치면 소리가 어떻게 달라지는가?",
+   "words": [
+    "(center|centre|middle|edge|rim)",
+    "(strik|hit|play)\\w*[^.]{0,60}(spot|inch|cm|from the|point|area|position)",
+    "beating spot|playing spot"
+   ]
+  },
+  {
+   "id": "T12",
+   "tier": "T2",
+   "ask": "롤은 어떻게 치는가? 스네어 드럼의 롤과 무엇이 다른가? 빠르기를 정하는 것, 음높이와 크기에 따른 차이, 두 대에 걸친 롤은?",
+   "words": [
+    "\\broll",
+    "tremolo|trill",
+    "single[- ]stroke|double[- ]stroke|alternat"
+   ]
+  },
+  {
+   "id": "T13",
+   "tier": "T2",
+   "ask": "소리를 멈추는 것(댐핑)은 어떻게 하는가? 천이나 추를 얹어 여리게 하는 것(코페르토, 뮤트)은?",
+   "words": [
+    "damp|muffl|\\bmute|coperto|coperti|dampen",
+    "(finger|hand|palm)[^.]{0,60}(head|sound|drum)",
+    "staccato|secco|let ring|laissez"
+   ]
+  },
+  {
+   "id": "T14",
+   "tier": "T2",
+   "ask": "글리산도와 페달을 쓰는 특별한 효과는? 치지 않고 조율이 움직이는 소리는? 그 밖의 특수 주법은?",
+   "words": [
+    "gliss|slid",
+    "harmonic|cymbal|superball|sympathetic",
+    "effect"
+   ]
+  },
+  {
+   "id": "T15",
+   "tier": "T2",
+   "ask": "셈여림, 악센트, 빠른 반복 타격, 여러 대를 오가는 연주, 엇갈려 치기에 관해 무엇이라 하는가? 어렵다고 하는 것은?",
+   "words": [
+    "(cross[- ]?(stick|hand|over)|crossing|sticking)",
+    "accent|dynamic|fortissimo|pianissimo|\\bloud",
+    "(rapid|fast|repeated)[^.]{0,60}(note|stroke|rhythm|passage)",
+    "difficult|virtuos|solo"
+   ]
+  },
+  {
+   "id": "T16",
+   "tier": "T2",
+   "ask": "울림은 얼마나 이어지고 어떻게 줄어드는가? 치는 자리, 크기, 막에 따른 차이는?",
+   "words": [
+    "decay|sustain|ring|resonan|die(s)? away|long[- ]lasting",
+    "second(s)?\\b",
+    "dampen|radiat"
+   ]
+  },
+  {
+   "id": "T17",
+   "tier": "T3",
+   "ask": "팀파니는 어떤 종류의 악기로 분류하고 무엇이라 부르는가? 관현악에서 맡는 일은 무엇이라 하는가? 게임 음악이나 영화 음악을 말하는 자료가 있는가?",
+   "words": [
+    "(is|are) (a|an)? ?(percussion|membranophone|drum|musical instrument)",
+    "(tonic|dominant|bass line|climax|support|trumpet|punctuat)",
+    "film|video game|game music|cinema"
+   ]
+  }
+ ]
+}
