@@ -1,0 +1,696 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "timpani",
+ "profile_id": "profile.timpani.modern_pedal",
+ "date": "2026-12-24",
+ "questions_sha256": "39c03e2ca0083a2c19691e9f40048ec904a292ae68bcdc4c35aca9c63872bbc2",
+ "files": {
+  "eu_3_6_tuned_drums.txt": "854b4b0e155968ad288a04a342582eb7a8956e31a34d98d74e41bab1d80f907b",
+  "hyp_timpani.txt": "f988c29f3ddd3e31f099d42ac638936075f4a5007adaf2dec789ae31c08e7c1d",
+  "phil_timpani.txt": "d56b67f1ac1412cc26506ecaa5d17e92e989aa8680c4f8483d2c7282f5a2a4ae",
+  "st_13.txt": "15197996ccf5d560d70069f43d73b781be143effc2129baa8c12a56eb0441e75",
+  "tor_drums.txt": "de33963c8e9e0fad7fda46cfeabf786c90af566609a3b8a44e4afd325819654f",
+  "tormod_om.txt": "6d1a767610a54759a524dd23ef7f55f5665f9940d7e5f5279601a2c1c98bde8f",
+  "vsl_brief.txt": "27e56538a4097791df51c3f63c3b3ef7132544022ae89ef7f526821f061caff1",
+  "wiki_Timpani.txt": "829c0d581a9cf13c33fda4f7b82b552858130e3ab04c98a9cae7cd40c15d6cdf",
+  "yam_manufacturing.txt": "9ccff05b14a65f3e5f3b5b40acd20918d4dda5a6c56a231a8f8776627b1ef8e6",
+  "yam_mechanism002.txt": "7d0fbb8d20f5baafb8669b80a50ba0450d27a4d3d3e1ed9d4cdbe1b21e83c136",
+  "yam_play002.txt": "d37b5b40e060eb1554021f3b3c74c328357197aa1887fd83d055d0310b284620",
+  "yam_play003.txt": "a3c2cb729b41674c89960598b096f1ff16d933f22c1c1f671ee4742a224de1ef",
+  "yam_play006.txt": "dd7854bbffff9f1639b6ba34837d2d43e384e1bcb5f7216df64b42b0b3150b27",
+  "yam_selection.txt": "23803b8b210cc11fa41a3a58b6fd4de2ccc0d857666e37fb57489a7859c3f3be",
+  "yam_structure004.txt": "da2d84ee01bbd0d90188e3584955bfc90224c0e302f201ad9486959099d794dd"
+ },
+ "snippets_sha256": "30edf43b94f4bca3d454069401e77b9385029b3f7315e5d1dd11124043818488",
+ "answers": [
+  {
+   "question": "T01",
+   "status": "answered",
+   "answer": "한 대의 폭은 자료마다 다르다. Yamaha는 크기와 모델에 따라 약 6도~1옥타브, 백과는 보통 완전5도(7반음)라 한다. Stevens의 지름별 범위(원문 표기, 괄호는 원문의 추가 음): 32인치 C1–A1(Bb1), 28인치 F1–C2(D2), 25인치 Bb1–F2(Gb2), 23인치 D2–A2(Bb2), 21인치 피콜로 F2–C3(D3). 백과는 33인치가 C2까지 내려가고 20인치 피콜로는 C4까지 올라간다고 하며, F♯4를 요구한 작품도 든다. 클수록 낮다.",
+   "evidence": [
+    {
+     "file": "yam_structure004.txt",
+     "excerpt": "There is a difference depending on the size and model, but one timpani covers a range of about a sixth interval to one octave.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "같은 글이 지정 범위를 벗어나면 성능과 소리에 나쁠 수 있다고 주의한다. 음역 도표의 음 이름은 글에 없다."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "Large Drum: 32 Inches- C1-A1 (Bb1) II.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "Adler의 정의를 따른 값이며 제조사와 연주자에 따라 다르다고 밝힌다. 옥타브 기준을 확인하지 못해 환산하지 않았다."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "Less common: Piccolo Timpani 21 Inch F2-C3 (D3)",
+     "about": "drum",
+     "nature": "convention",
+     "note": "원문 표기 그대로다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "A 33-inch drum can produce C2 (the C below the bass clef), and specialty piccoli timpani can play up into the treble clef.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "C2가 낮은음자리표 아래의 C라는 설명이 있어 scientific 표기로 본다(MIDI 36). 완전5도 폭은 같은 문서의 다른 문장에 있다."
+    }
+   ],
+   "conflicts": "폭: 6도~옥타브(Yamaha) 대 완전5도(백과). Stevens 값도 드럼마다 5도~6도 이상으로 갈린다. 옥타브 표기: Stevens의 32인치 C1과 백과의 33인치 C2는 숫자가 한 옥타브 다르며, 표기법 차이일 수 있으나 문서에서 확정하지 못했다.",
+   "not_directly_stated": "Stevens의 옥타브 표기 기준. Yamaha 도표의 실제 음 이름."
+  },
+  {
+   "question": "T02",
+   "status": "answered",
+   "answer": "다섯 대(높은 피콜로 포함)는 약 2옥타브라고 한다(Extreme Orchestration). 백과는 표준 네 대(32·29·26·23인치)를 대략 D2–A3, 두세 대짜리 세트(29·26·23인치)는 아래로 F2까지라 한다. 20인치 피콜로를 더하면 C4까지 닿는다. Philharmonia는 대수 없이 130 Hz–1.8 kHz로 적는다.",
+   "evidence": [
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "A full set of five timpani, including the high piccolo timpani, extends up to about a two-octave range.",
+     "about": "set",
+     "nature": "fact",
+     "note": "다섯 대. 음 이름은 없다."
+    },
+    {
+     "file": "phil_timpani.txt",
+     "excerpt": "Frequency Range 130 Hz – 1.8 kHz",
+     "about": "general",
+     "nature": "fact",
+     "note": "몇 대인지, 기음인지 배음까지인지 설명이 없다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "The range of this set is roughly D2 to A3.",
+     "about": "set",
+     "nature": "convention",
+     "note": "표준 네 대. 같은 문서의 C2 설명에 따라 scientific 표기로 본다(MIDI 38–57)."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Its range extends down only to F2.",
+     "about": "set",
+     "nature": "fact",
+     "note": "두세 대짜리 세트. 나열한 크기는 세 대다."
+    }
+   ],
+   "conflicts": "Philharmonia의 하한 130 Hz는 HyperPhysics가 C3로 적은 130.8 Hz와 비슷해, 백과의 D2 하한보다 훨씬 높다. 무엇을 잰 값인지 확인할 수 없다.",
+   "not_directly_stated": "다섯 대 세트의 정확한 최저음과 최고음."
+  },
+  {
+   "question": "T03",
+   "status": "partial",
+   "answer": "오늘날은 실음(concert pitch)으로 적고, 조표 없이 임시표를 음마다 붙이는 경우가 가장 많지만 늘 그렇지는 않다(백과). 옛 악보에는 실제 음을 악보 머리에 따로 적는 방식이 있었으나 보편적이지 않았다. 음자리표는 Yamaha가 팀파니 음역이 낮은음자리표 안에 있다고 하는 정도다.",
+   "evidence": [
+    {
+     "file": "yam_manufacturing.txt",
+     "excerpt": "The timpani tonal range is within the bass clef",
+     "about": "general",
+     "nature": "fact",
+     "note": "차례에 나온 다른 글의 제목이다. 그 본문은 확인하지 못했다."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "Instruments of definite pitch will appear on a staff of 5 ledger lines (or a grand staff) in a clef most appropriate to the instruments range.",
+     "about": "other",
+     "nature": "convention",
+     "note": "음높이가 있는 타악기 전체에 대한 말이다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "In the 2010s, even though they are written at concert pitch, timpani parts continue to be most often[39] but not always[40] written with no key signature, no matter what key the work is in: accidentals are written in the staff, both in the timpanist's part and the conductor's score.",
+     "about": "general",
+     "nature": "convention",
+     "note": "조표와 실음 표기에 대한 직접 근거다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "This notation style however was not universal: Bach, Mozart, and Schubert (in his early works) used it, but their respective contemporaries Handel, Haydn, and Beethoven wrote for the timpani at concert pitch.[38]",
+     "about": "historical",
+     "nature": "convention",
+     "note": "옛 이조식 표기에 대한 말이다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "팀파니를 낮은음자리표로 적는다고 바로 말한 문장은 찾지 못했다. 실음과 조표에 관한 근거는 백과뿐이다."
+  },
+  {
+   "question": "T04",
+   "status": "partial",
+   "answer": "한 대에서 두 음을 동시에 낼 수 있는지 바로 말한 문장은 없다. 자료는 두 음을 두 대로 낸다고 설명한다. 한 사람이 두 대를 함께 칠 수 있고, 말렛 네 개로 여러 음과 화음도 요구할 수 있다. 백과는 한 번에 한 대가 보통이고, 두 음을 넘으면 한 손에 채 두 개를 쥐거나 연주자를 늘린다고 한다. 베를리오즈는 열 명이 열여섯 대로 3~4성부 화음을 내게 했다.",
+   "evidence": [
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "Two drums may also be articulated simultaneously.",
+     "about": "set",
+     "nature": "fact",
+     "note": "두 음 간격이 좁으면 음을 알아듣기 어렵고, 3도가 넘으면 따로 들린다고 잇는다."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "Although 2 mallets are most common, 4 mallets can be requested for multiple notes and chords Note that the player will always have to execute the two mallets on adjacent drums.",
+     "about": "set",
+     "nature": "limit",
+     "note": "두 말렛은 이웃한 드럼에 써야 한다는 제한이다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "It is typical for only one timpani to be struck at a time, but occasionally composers will ask for two notes.",
+     "about": "set",
+     "nature": "convention",
+     "note": "관행이지 상한이 아니다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "In this case, a timpanist can hold two sticks in one hand, much like a marimbist, or more than one timpanist can be employed.",
+     "about": "set",
+     "nature": "fact",
+     "note": "두 음을 넘을 때의 방법이다."
+    }
+   ],
+   "conflicts": "백과에는 한 독주자가 여덟 대를 동시에(simultaneously) 친다는 문장이 있으나, 한 순간에 여덟 음을 낸다는 뜻인지 확인할 수 없다.",
+   "not_directly_stated": "한 대는 한 번에 한 음이라는 직접 진술. 한 사람이 낼 수 있는 최대 음 수."
+  },
+  {
+   "question": "T05",
+   "status": "answered",
+   "answer": "몸통은 주로 구리로 만든 그릇 모양이고 FRP(유리섬유)와 알루미늄도 쓴다. VSL은 황동도 든다. 막은 송아지·염소·당나귀 가죽이나 플라스틱이며, 요즘은 대개 마일라라고 한다. 둥근 막을 그릇 위에 씌우고, 막을 치면 그 진동이 케틀 안 공기의 진동과 서로 작용해 소리가 난다.",
+   "evidence": [
+    {
+     "file": "yam_manufacturing.txt",
+     "excerpt": "The timpani kettle is made of copper. Fiber-reinforced plastic (FRP) and aluminum are also used to make some kettles.",
+     "about": "general",
+     "nature": "fact",
+     "note": "몸통 재료."
+    },
+    {
+     "file": "vsl_brief.txt",
+     "excerpt": "Skin (vellum) Calf, goat or donkey skin. Plastic Skin thickness 0.12 – 0.17 mm",
+     "about": "general",
+     "nature": "fact",
+     "note": "같은 표에 몸통은 구리·황동, 벽 두께 0.5 mm, 높이 약 80 cm로 적혀 있다."
+    },
+    {
+     "file": "hyp_timpani.txt",
+     "excerpt": "Modern timpani heads are usually made of mylar.",
+     "about": "general",
+     "nature": "convention",
+     "note": "바로 앞 문장은 초기 팀파니가 송아지 가죽 막이었다고 한다."
+    },
+    {
+     "file": "yam_mechanism002.txt",
+     "excerpt": "Conversely, in timpani the vibration when the head is struck interferes with the vibration of the air inside the kettle.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "소리가 나는 원리."
+    }
+   ],
+   "conflicts": "Philharmonia는 막을 송아지 가죽으로만 소개하지만 HyperPhysics는 현대 막이 대개 마일라라고 한다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "T06",
+   "status": "answered",
+   "answer": "케틀 속 공기의 공명이 막 진동수를 바꿔 몇몇 모드가 배음 관계에 가까워지기 때문이라 한다. Euphonics는 네 모드가 대략 2:3:4:4이고 1에 해당하는 모드는 없다(없는 기음)고 한다. HyperPhysics가 인용한 Benade의 측정값은 기준음 대비 1.00, 1.504, 1.742, 2.00, 2.245, 2.494 등으로 5도와 옥타브를 포함한다. 가장 낮은 01 모드는 강하게 감쇠되어 음높이로 쓰지 않고, 11·21·31 등의 모드를 쓴다.",
+   "evidence": [
+    {
+     "file": "eu_3_6_tuned_drums.txt",
+     "excerpt": "It can be seen in the figure that three other modes fall into harmonic relations to this one, with relative frequencies close to 3 and (for two different modes) 4.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "기준 모드를 2로 본 것은 1에 해당하는 모드가 없다는 다음 문장에서 읽은 것이다."
+    },
+    {
+     "file": "hyp_timpani.txt",
+     "excerpt": "It is remarkable that the tones actually produced include the musical intervals of a fifth and octave above the fundamental (P, Q, S).",
+     "about": "drum",
+     "nature": "fact",
+     "note": "C3(130.8 Hz)로 조율한 Cloyd Duff의 팀파니 한 대를 잰 값이다."
+    },
+    {
+     "file": "yam_mechanism002.txt",
+     "excerpt": "Timpani kettles are designed so that these vibrations occur at integral multiple frequencies, which adds a sense of pitch to the sound of the timpani.",
+     "about": "general",
+     "nature": "fact",
+     "note": "케틀의 몫."
+    },
+    {
+     "file": "eu_3_6_tuned_drums.txt",
+     "excerpt": "This added-mass effect from loading by the surrounding air does not, of itself, create harmonic relations between the natural frequencies.",
+     "about": "general",
+     "nature": "fact",
+     "note": "공기의 부하만으로는 부족하고 케틀 안 공명이 필요하다고 이어진다."
+    }
+   ],
+   "conflicts": "Yamaha는 정수배라고 단순하게 말하지만, Euphonics는 몇 개만 배음 관계에 가깝다고 하고 축대칭 모드는 맞지 않는다고 한다. HyperPhysics는 없는 기음 때문에 C3 조율 악기가 C2로 들릴 수도 있다고 추정한다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "T07",
+   "status": "answered",
+   "answer": "페달을 밟으면 막이 조여 음이 오르고, 풀면 느슨해져 내려간다. 음을 붙드는 방식은 밸런스 액션(스프링), 래칫 클러치, 마찰 클러치다. 페달 모양은 드레스덴식과 베를린식이 있다. 게이지는 음높이를 눈으로 보여 주지만 악기를 옮기거나 하면 어긋날 수 있다. 다른 방식은 볼트를 하나씩 돌리는 핸드 스크루, 핸들로 한꺼번에 돌리는 방식, 체인 방식이다.",
+   "evidence": [
+    {
+     "file": "yam_mechanism002.txt",
+     "excerpt": "On pedal-type timpani, the head will tighten when the pedal is depressed (producing a higher pitch), and the head will loosen when the pedal is loosened (producing a lower pitch).",
+     "about": "drum",
+     "nature": "fact",
+     "note": "페달식."
+    },
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "By depressing the pedal, the head tightens and the pitch ascends, while raising it loosens the head and lowers the pitch.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "페달식. Yamaha와 같다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Some timpani are equipped with tuning gauges, which provide a visual indication of the pitch.",
+     "about": "general",
+     "nature": "fact",
+     "note": "모든 악기에 있다고 하지 않는다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "On chain timpani, a chain links the tension rods so a master handle can be used to turn them all at once.",
+     "about": "other",
+     "nature": "fact",
+     "note": "체인 방식으로, 페달식과 다르다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "드럼 몸통을 돌리는 로터리 팀파니에 대한 설명은 찾지 못했다. 돌리는 방식으로 나온 로토톰은 다른 악기다."
+  },
+  {
+   "question": "T08",
+   "status": "answered",
+   "answer": "Extreme Orchestration은 정확한 음을 위해 드럼마다 적어도 5초를 두라고 권한다. Stevens는 페달과 게이지로 거의 즉시 조율된다고 하며, 작곡가가 선율적으로 쓰기를 너무 겁낼 필요는 없다고 한다. 게이지가 있어도 좋은 연주자는 치기 전에 귀로 확인한다. 날씨, 온도, 습도 때문에 미세 조정이 필요하다. 핸드 스크루식은 볼트를 하나씩 돌려 오래 걸린다.",
+   "evidence": [
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "To ensure in-tune pedal changes, it is advisable to leave at least five seconds for a timpanist to change the tuning of each drum.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "권고이지 물리적 한계가 아니다."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "Retuning a timpani was a time consuming event until the advent of the pedal and gauge system allowed for almost instantaneous tuning.",
+     "about": "general",
+     "nature": "fact",
+     "note": "기구의 빠르기를 말한다."
+    },
+    {
+     "file": "yam_selection.txt",
+     "excerpt": "With hand-tightened timpani, changing the pitch takes time since each tuning bolt must be adjusted individually.",
+     "about": "other",
+     "nature": "fact",
+     "note": "핸드 스크루식. 페달식은 더 빠르고 두 손이 자유롭다고 한다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Even when gauges are available, good timpanists will check their intonation by ear before playing.",
+     "about": "general",
+     "nature": "convention",
+     "note": "빠른 조율 변경에서 새 음을 들어 볼 수 없을 때 게이지가 특히 쓸모 있다고도 한다."
+    }
+   ],
+   "conflicts": "적어도 5초(Extreme Orchestration) 대 거의 즉시(Stevens). 앞은 정확한 음을 위한 여유, 뒤는 기구의 빠르기라 서로 다른 것을 말하는 듯하다.",
+   "not_directly_stated": "가능한 최소 시간. 여러 대를 함께 바꿀 때의 시간."
+  },
+  {
+   "question": "T09",
+   "status": "answered",
+   "answer": "한 사람 앞에 보통 네 대라는 자료가 있고(Orchestre Métropolitain, 백과), 3~5대(Extreme Orchestration), 2~5대(Yamaha)라고도 한다. 백과의 표준 크기는 32·29·26·23인치이고 20인치 피콜로를 더하기도 한다. 연주자를 둘러 호 모양으로 놓는다. 북미·영국·프랑스는 왼쪽이 낮은 드럼, 독일·오스트리아(백과는 그리스도 포함)는 오른쪽이 큰 드럼이다.",
+   "evidence": [
+    {
+     "file": "tormod_om.txt",
+     "excerpt": "A timpanist usually has four drums in front of them and uses different sticks to create the wide range of sounds required by the repertoire.",
+     "about": "set",
+     "nature": "convention",
+     "note": "관현악단의 설명이다."
+    },
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "Usually, sets of three to five drums are used, with larger drums producing lower pitches than smaller ones.",
+     "about": "set",
+     "nature": "convention",
+     "note": ""
+    },
+    {
+     "file": "yam_play002.txt",
+     "excerpt": "In German-speaking countries such as Germany and Austria, large timpani are traditionally placed at the right side of the performer with smaller timpani to the left.",
+     "about": "set",
+     "nature": "convention",
+     "note": "독일식 배치."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Traditionally, North American, British, and French timpanists set their drums up with the lowest drum on the left and the highest on the right (commonly called the American system)",
+     "about": "set",
+     "nature": "convention",
+     "note": "미국식 배치. 문장 뒷부분은 독일·오스트리아·그리스의 배치를 말한다."
+    }
+   ],
+   "conflicts": "대수가 4대, 3~5대, 2~5대로 다르다. Yamaha의 trivia007은 제목에서 독일식을 왼쪽부터 높은 음으로 적고도 본문 첫머리에서는 낮은 음이 왼쪽이라 해 스스로 어긋난다. 같은 글의 작은 드럼이 왼쪽이라는 설명과 play002는 제목과 맞는다. 크기는 Yamaha가 23·26·29·32인치 외에 20·24·27·29·32인치 조합도 들고, Stevens는 32·28·25·23·21인치를 든다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "T10",
+   "status": "answered",
+   "answer": "머리는 펠트, 플란넬, 코르크, 가죽, 나무, 스펀지 등이고 자루는 나무나 대나무가 많다. 백과는 알루미늄과 탄소섬유 자루도 든다. 연주 중에 말렛을 바꿔 음색을 바꾼다. 타악기 채 전체에 대해서는 머리의 굳기가 소리의 날카로움(brittle)을 정한다고 한다. 나무 채는 특수 효과로 쓴다.",
+   "evidence": [
+    {
+     "file": "yam_play006.txt",
+     "excerpt": "Material like felt, flannel, or cork is used for the mallet head that comes into contact with the timpani head surface, while wood or bamboo is often used for the handle.",
+     "about": "general",
+     "nature": "convention",
+     "note": "재료."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "The hardness of the head will determine how brittle the resulting sound will be.",
+     "about": "other",
+     "nature": "fact",
+     "note": "타악기 채 전체에 대한 말이다. 여기서 head는 채의 머리다."
+    },
+    {
+     "file": "phil_timpani.txt",
+     "excerpt": "Drumsticks and mallets come in a wide selection of sizes and materials.",
+     "about": "general",
+     "nature": "fact",
+     "note": "다음 문장에 베를리오즈의 스펀지 머리 채가 나온다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Wooden sticks are used as a special effect[20]—specifically requested by composers as early as the Romantic era—and in authentic performances of Baroque music.",
+     "about": "general",
+     "nature": "convention",
+     "note": "나무 채의 쓰임."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "팀파니 말렛의 굳기별 소리 차이를 자세히 견준 문장은 읽은 범위에서 찾지 못했다."
+  },
+  {
+   "question": "T11",
+   "status": "answered",
+   "answer": "가운데가 아니라 테두리에 가까운 곳을 친다. Yamaha는 후프에서 반지름의 약 1/3, 백과는 가장자리에서 약 10 cm(4인치), HyperPhysics는 중심에서 바깥으로 절반~3/4 지점이라 한다. 가운데를 치면 음높이 느낌과 울림이 거의 없고 둔하며, 가장자리에 바짝 붙여 치면 얇고 빈 소리가 난다.",
+   "evidence": [
+    {
+     "file": "yam_play003.txt",
+     "excerpt": "Striking the head about one-third of the radius from the hoop will produce a full tone with orderly vibrations.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "치는 곳이 달라도 음높이는 변하지 않고 배음과 음색이 달라진다고 한다."
+    },
+    {
+     "file": "hyp_timpani.txt",
+     "excerpt": "The head is struck about halfway to three quarters of the way out from the center.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "같은 글에 테두리에서 몇 인치 안쪽을 치면 기본 모드가 울리지 않는다는 말도 있다."
+    },
+    {
+     "file": "eu_3_6_tuned_drums.txt",
+     "excerpt": "For that reason, a percussionist does not hit a kettledrum near the centre, which would maximise the sound from these modes while giving little sound from the tuned modes (which all have at least one nodal line through the centre).",
+     "about": "drum",
+     "nature": "convention",
+     "note": "가운데를 피하는 까닭."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "When the timpani are struck directly in the center, they have a sound that is almost completely devoid of tone and resonance.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "거슈윈이 효과로 쓴 예를 든다."
+    }
+   ],
+   "conflicts": "치는 자리의 수치가 조금씩 다르다. 가운데를 칠 때 Yamaha는 배음이 기음보다 또렷하고 지속되는 저음이 없다고 하고, Extreme Orchestration은 드럼 일반에 대해 위 배음이 없는 어둡고 둔한 소리라고 해 서로 어긋난다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "T12",
+   "status": "partial",
+   "answer": "롤은 빠르게 거듭 쳐서 소리를 잇는 것이다. 스네어 드럼처럼 여러 번 튀기는 롤은 보통 쓰지 않는데, 부드러운 채가 덜 튀어 소리가 뭉개지기 때문이다. 다만 나무 채로는 쓰기도 한다. 빠르기는 드럼의 음높이가 정하며 높을수록 빠르게 친다. 롤은 보통 한 대에서 하지만 두 대를 오가는 트레몰로도 가능하다.",
+   "evidence": [
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "Though rolls are usually performed on a single drum, it is possible to tremolo between the pitches of two drums.",
+     "about": "set",
+     "nature": "convention",
+     "note": "한 대가 관행이고 두 대도 가능하다."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "\"Rolls\" or Extremely fast unison repeated notes similar to bowed tremolos are quite effective",
+     "about": "general",
+     "nature": "fact",
+     "note": "팀파니 항목의 f. 두 대로 하는 트릴은 가능하지만 매우 제한된다고도 한다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "the speed of the strokes is determined by the pitch of the drum, with higher pitched timpani requiring a quicker roll than timpani tuned to a lower pitch.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "음높이에 따른 차이."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "In general, timpanists do not use multiple bounce rolls like those played on the snare drum, as the soft nature of timpani sticks causes the rebound of the stick to be reduced, causing multiple bounce rolls to sound muffled.[7]",
+     "about": "general",
+     "nature": "convention",
+     "note": "스네어 드럼과의 차이."
+    }
+   ],
+   "conflicts": "기보: 백과는 롤을 tr이나 세 줄 빗금으로 적는다고 하지만, Extreme Orchestration(tor_scoring)은 tr로 적는 것이 부정확하니 쓰지 말라고 한다.",
+   "not_directly_stated": "한 손씩 번갈아 치는 단타 롤이라는 직접 진술과, 음높이와 별개로 드럼 크기에 따른 롤 빠르기는 찾지 못했다. 빠르기와 스네어 비교의 근거는 백과뿐이다."
+  },
+  {
+   "question": "T13",
+   "status": "answered",
+   "answer": "채를 엄지와 검지로 쥔 채 나머지 손가락 바닥을 막에 가볍게 대어 멈춘다. 울림이 길어서 적힌 길이에 맞춰 끊는 것이 연주의 일부다. 뮤트는 작은 펠트나 가죽 조각을 막에 얹는 것이며 악보에는 con sordino나 coperti로 적는다. 천으로 막을 덮는 효과도 있다.",
+   "evidence": [
+    {
+     "file": "st_13.txt",
+     "excerpt": "Upon the completion of a notes written duration, the timpanist will lightly touch the head of the drum to dampen any remaining vibrations.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "그래서 음 길이를 정확히 적으라고 권한다."
+    },
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "Other special effects include muting the head with a cloth, striking the instrument dead center, playing the rim of the drum, bouncing coins on the head, or lightly tapping it with the fingertips.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "천으로 뮤트하는 것을 특수 효과로 꼽는다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "The typical method of muffling is to place the pads of the fingers against the head while holding onto the timpani stick with the thumb and index finger.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "손동작."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "in some cases composers will specify that timpani be played con sordino (with mute) or coperti (covered), both of which indicate that mutes – typically small pieces of felt or leather – should be placed on the head.",
+     "about": "general",
+     "nature": "convention",
+     "note": "뮤트 지시어."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "추를 얹는 방법, 뮤트로 줄어드는 음량의 크기."
+  },
+  {
+   "question": "T14",
+   "status": "answered",
+   "answer": "치면서 페달을 움직여 글리산도를 내며, 롤과 함께 할 수도 있다. 양 끝 음은 한 드럼의 범위 안이어야 하지만 이웃 드럼으로 넘길 수도 있다. Stevens는 6도 이내로 쓰라고 한다. 롤 없는 하행은 소리가 빨리 사라져 피하라고 한다. 그 밖에 막 위에 심벌이나 공을 뒤집어 놓고 롤하며 페달 움직이기, 동전 튕기기, 테 치기, 손끝으로 두드리기, 관악기를 막에 대고 불기, 엄지로 문지르는 고래 소리, 몸통 치기가 있다.",
+   "evidence": [
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "Unrolled downward glissandos should be avoided, since the sound will quickly disappear as the head loosens.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "권고와 그 이유."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "Glissandi are quite effective and should be contained to nothing larger than a 6th",
+     "about": "drum",
+     "nature": "limit",
+     "note": "폭의 제한."
+    },
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "It is also possible to roll a cymbal or gong placed upside down on the head of the timpani while adjusting the foot pedal, producing a strange, ethereal tone highlighting changing overtones.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "페달을 쓰는 특수 효과."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "The most effective glissandos are those from low to high notes and those performed during rolls.",
+     "about": "drum",
+     "nature": "convention",
+     "note": "하행을 피하라는 말과 맞는다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "치지 않고 페달만 움직일 때 나는 소리에 대한 직접 진술은 찾지 못했다."
+  },
+  {
+   "question": "T15",
+   "status": "partial",
+   "answer": "셈여림은 거의 들리지 않는 pp부터 합주 전체를 덮는 ff까지 매우 넓다고 한다. 여러 대에 걸친 트릴은 두 대를 한 음 차이로 맞춰야 해 매우 제한되지만, 더 넓은 음정의 트레몰로는 효과적이고 흔하다. 음이 많이 바뀌는 악구에서는 연주 동작을 미리 그려 보라고 권한다. 엇갈려 치기에 대한 말은 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "An enormous dynamic range, from an almost inaudible pianissimo to a ferocious fortissimo, capable of covering up an entire ensemble, is available.",
+     "about": "general",
+     "nature": "fact",
+     "note": "셈여림."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "all trills are possible but very limited since the would require two drums to be tuned a step apart.",
+     "about": "set",
+     "nature": "limit",
+     "note": "두 대를 오가는 트릴의 제한."
+    },
+    {
+     "file": "st_13.txt",
+     "excerpt": "To this extent, be sure to visualize the ergonomics of very pitched timpani passages.",
+     "about": "set",
+     "nature": "convention",
+     "note": "음이 많이 바뀌는 악구에 대한 권고."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Timpanists tend to be reluctant to strike the bowls at loud levels or with hard sticks since copper can be dented easily due to its soft nature.",
+     "about": "general",
+     "nature": "convention",
+     "note": "몸통을 세게 치는 일을 꺼리는 까닭."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "엇갈려 치기, 악센트, 빠른 반복 타격의 속도 한계."
+  },
+  {
+   "question": "T16",
+   "status": "partial",
+   "answer": "팀파니는 울림이 길어 음 길이를 정확히 적고 손으로 멈춰야 한다고 한다. 큰 막은 꽤 오래 울린다. 가운데를 치면 지속되는 저음이 없고 울림이 거의 없다. 가장 낮은 기본 모드는 강하게 감쇠된다. 24·27인치는 23·26인치보다 특히 낮은 음에서 더 울린다고 한다. 옛 팀파니는 현대 악기만큼 오래 울리지 않았다. 초 단위 값은 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "st_13.txt",
+     "excerpt": "With such a large head, the timpani can ring out for some time.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "시간 수치는 없다."
+    },
+    {
+     "file": "yam_selection.txt",
+     "excerpt": "24-inch and 27-inch timpani have more resonance especially around the lower notes in comparison with 23-inch and 26-inch drums.",
+     "about": "model",
+     "nature": "fact",
+     "note": "제조사의 크기 고르기 안내다. 지속 시간을 잰 값이 아니다."
+    },
+    {
+     "file": "hyp_timpani.txt",
+     "excerpt": "The fundamental is not generally used in music; it is highly damped and does not produce as pleasing a sound as some other modes.",
+     "about": "drum",
+     "nature": "fact",
+     "note": "모드에 따른 감쇠 차이."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Since timpani have a long sustain, muffling or damping is an inherent part of playing.",
+     "about": "general",
+     "nature": "fact",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "울림의 초 단위 길이, 줄어드는 곡선, 막 재질에 따른 지속 차이. Euphonics의 Q값 100은 합성음에 똑같이 준 가정이지 측정값이 아니다."
+  },
+  {
+   "question": "T17",
+   "status": "partial",
+   "answer": "음높이가 있는 타악기이자 막울림악기로 분류하고, 케틀드럼이라고도 부른다. 독일어 이름은 파우켄이고 팀파니는 복수형이다. 관현악에서는 심장 박동 같은 바탕이 되어 박과 화음의 밑음을 받치고, 느린 베이스 선율을 겹치거나 앞에 나서기도 한다. 초기에는 으뜸음과 딸림음에 머문 경우가 많았다. 게임 음악이나 영화 음악을 말하는 자료는 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "vsl_brief.txt",
+     "excerpt": "Percussion instrument, membranophone, skin-covered instrument with definite pitch",
+     "about": "general",
+     "nature": "fact",
+     "note": "분류."
+    },
+    {
+     "file": "phil_timpani.txt",
+     "excerpt": "The timpani buttress the beat and the fundamental bottom notes of chords, but they also take charge, as when Berlioz propels the March to the Scaffold with two timpanists using sponge-headed drumsticks.",
+     "about": "general",
+     "nature": "convention",
+     "note": "관현악에서 맡는 일."
+    },
+    {
+     "file": "tor_drums.txt",
+     "excerpt": "Early timpani parts were often restricted to tonics and dominants, but the sophistication of timpani writing has increased dramatically in the last hundred year",
+     "about": "historical",
+     "nature": "convention",
+     "note": "발췌가 단어 중간에서 끊겨 그대로 옮겼다."
+    },
+    {
+     "file": "wiki_Timpani.txt",
+     "excerpt": "Thus, timpani are an example of kettledrums, also known as vessel drums and semispherical drums, whose body is similar to a section of a sphere whose cut conforms the head.",
+     "about": "general",
+     "nature": "fact",
+     "note": "Hornbostel–Sachs 번호는 211.11로 적혀 있다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "게임·영화 음악에서의 쓰임. Philharmonia의 film은 악기 소개 영상을 뜻한다."
+  }
+ ],
+ "extra_searches": [
+  "Stevens의 크기별 음역, F2, bass clef, retun, double stop",
+  "Yamaha의 sense of pitch, harmonic, sustain, damp, mute",
+  "roll, cross, alternat",
+  "2:3, ratio, decay, radiat, cavity (Euphonics, HyperPhysics)",
+  "German layout, American, two to five, cm in diameter",
+  "mute, coperti, chain, gauge, transpos, sympathetic, without striking",
+  "Stevens의 팀파니 문장(low 32, two drums, lightly touch, Glissandi)",
+  "harmonic relation, definite pitch, air damping, kettledrum",
+  "Yamaha의 larger, smaller, layout diagram, indicator",
+  "timpani와 film, video game, cross-stick, dampen, laissez가 함께 나오는 문장"
+ ],
+ "wanted": [
+  "Yamaha의 음역 도표와 'The timpani tonal range is within the bass clef' 본문: 크기별 실제 음 이름과 음자리표를 확인하려고",
+  "제조사 사양표(크기별 음역): 5도, 6도, 옥타브로 갈리는 폭을 가리려고",
+  "Stevens의 옥타브 표기 기준이나 악보 그림: C1–A1을 scientific으로 환산하려고",
+  "팀파니 감쇠 시간 측정 논문: 치는 자리, 크기, 막에 따른 울림을 초 단위로 알려고",
+  "팀파니 교본: 단타 롤, 엇갈려 치기, 악센트, 빠른 반복의 한계를 백과가 아닌 자료로 확인하려고",
+  "로터리 팀파니와, 치지 않고 페달만 움직일 때의 소리를 다룬 자료: 직접 진술이 없어서",
+  "게임·영화 음악 관현악법 자료: 해당 문장을 찾지 못해서"
+ ],
+ "independence": {
+  "level": "full",
+  "checked_by": "본 조사 세션",
+  "how": "저장소와 웹을 볼 수 없는 별도 폴더에서 읽기 도구만 주었다. 발췌는 조사 전에 커밋한 낱말로 도구가 뽑았다",
+  "outside_paths": [],
+  "usage": {
+   "label": "P2-D 블라인드",
+   "started": "2026-12-24T14:03:27.485Z",
+   "seconds": 120,
+   "tool_uses": 12,
+   "permission_denials": [],
+   "responses": 4,
+   "start_context": 5074,
+   "last_context": 68296,
+   "new_tokens": 67985,
+   "output_tokens": 17031,
+   "cache_read": 100439
+  }
+ }
+}
