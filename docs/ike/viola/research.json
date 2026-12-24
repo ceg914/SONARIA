@@ -4,7 +4,7 @@
  "instrument": "viola",
  "profile_id": "profile.viola.modern_acoustic",
  "default_subject": "현대 표준 어쿠스틱 비올라(네 줄, 표준 조율, 현대 활)",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
@@ -315,7 +315,7 @@
    "instrument_claim": "VLA-I-026",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "unknown",
+   "instrument": "yes",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -363,7 +363,7 @@
    "instrument_claim": "VLA-I-033",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "unknown",
+   "instrument": "yes",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -554,13 +554,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "A01",
      "match": "same",
      "ref": "docs/ike/viola/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -570,6 +572,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -624,16 +636,20 @@
     "midi": 48,
     "note": "C3"
    },
-   "conditions": [],
+   "conditions": [
+    "표준 조율일 때의 값이다. 줄을 낮춰 매는 스코르다투라에는 쓰지 않는다"
+   ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "A02",
      "match": "same",
      "ref": "docs/ike/viola/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -643,6 +659,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -706,7 +732,8 @@
    "verdict": "conditional",
    "approved_value": {
     "midi": 93,
-    "note": "A6"
+    "note": "A6",
+    "meaning": "낼 수 있다고 확인된 음. 최고 한계가 아님"
    },
    "conditions": [
     "가장 높은 한계가 아니다. C7까지 소리를 싣는 자료가 있다",
@@ -714,13 +741,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "A03",
      "match": "same",
      "ref": "docs/ike/viola/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -730,6 +759,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -828,13 +867,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "A04",
      "match": "same",
      "ref": "docs/ike/viola/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -844,6 +885,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -899,8 +950,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -910,6 +963,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -953,8 +1016,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -964,6 +1029,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1018,8 +1093,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1029,6 +1106,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1251,13 +1338,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "A05",
      "match": "same",
      "ref": "docs/ike/viola/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1267,6 +1356,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1311,8 +1410,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1322,6 +1423,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1391,8 +1502,8 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "세 음 화음은 세게 켤 때만 잠깐 함께 울리고, 그 밖에는 보통 펼쳐서 낸다.",
-   "scope": "현대 표준 어쿠스틱 비올라",
+   "statement": "한 연주자가 활로 켜는 세 음 화음은 세게 켤 때만 잠깐 함께 울리고, 그 밖에는 보통 펼쳐서 낸다.",
+   "scope": "현대 표준 어쿠스틱 비올라. 한 연주자가 활로 켤 때(합주에서는 보통 나눈다)",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1439,15 +1550,17 @@
    "verdict": "approved",
    "approved_value": "가능(펼침 또는 센 소리)",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "A05",
      "match": "same",
      "ref": "docs/ike/viola/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#reread"
    },
    "history": [
     {
@@ -1457,6 +1570,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 독주에서 활로 켤 때의 말인데 범위가 넓음",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "세 음 화음은 세게 켤 때만 잠깐 함께 울리고, 그 밖에는 보통 펼쳐서 낸다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1510,8 +1654,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1521,6 +1667,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1616,12 +1772,14 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "바이올린과 거의 같음",
+   "approved_value": "바이올린과 거의 같되 간격을 더 벌림",
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1631,6 +1789,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1673,8 +1841,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1684,6 +1854,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1696,7 +1876,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "C현은 개성이 뚜렷하고 어둡다. 낮은 두 줄은 소리가 풍부하고 어두워 일부러 지정해 쓴다.",
+   "statement": "C현은 개성이 뚜렷하고 어둡다. Philharmonia는 낮은 줄들이 풍부하고 어두워 줄을 지정해 쓰는 일이 흔하다고 하지만, Stevens는 G현을 특징이 적은 줄로 적는다.",
    "scope": "현대 표준 어쿠스틱 비올라",
    "basis": "direct",
    "premises": [],
@@ -1724,10 +1904,12 @@
    "verdict": "approved",
    "approved_value": "어둡고 풍부함",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#reread"
    },
    "history": [
     {
@@ -1737,6 +1919,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 두 단체가 함께 받치는 것은 C현뿐이다. G현은 자료가 다르다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "C현은 개성이 뚜렷하고 어둡다. 낮은 두 줄은 소리가 풍부하고 어두워 일부러 지정해 쓴다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1885,8 +2098,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1896,6 +2111,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1944,8 +2169,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -1955,6 +2182,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2037,16 +2274,32 @@
      "excerpt": "Most staccato passages are performed on-the-string.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-02B",
+     "locator": "본문 2235번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Staccato notes are sounded in a detached and distinctly separate",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "d. Bass and Celli bows shorter",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 3문장. 찾은 세 문장은 베이스와 첼로의 활이 짧다는 말, 물결 트레몰로 설명, 술 폰티첼로 설명이었다. 비올라를 뺀 문장은 없음"
+     }
     }
    ],
    "conflicts": [],
-   "verdict": "held",
-   "approved_value": null,
+   "verdict": "approved",
+   "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#reread"
    },
    "history": [
     {
@@ -2058,10 +2311,49 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "previous_statement": "스타카토는 음을 짧게 끊어 다음 음과 떼는 연주법이다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "status_change",
+     "from": "held",
+     "to": "approved",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
-   "hold_reason": "insufficient_sources",
-   "needed": "비올라나 악기군의 스타카토를 음 길이로 말하는 다른 단체의 자료",
    "technique": "staccato"
   },
   {
@@ -2164,8 +2456,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2175,6 +2469,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2233,8 +2537,10 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2244,6 +2550,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2306,8 +2622,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2317,6 +2635,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2372,8 +2700,10 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2383,6 +2713,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2464,16 +2804,32 @@
      "excerpt": "Long slurs that cannot be played in one bow direction, at a given dynamic and tempo, should not be notated with a slur.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-02B",
+     "locator": "본문 1361번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "bow, without breaks... successive notes in performance, connected",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "d. Bass and Celli bows shorter",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 3문장. 찾은 세 문장은 베이스와 첼로의 활이 짧다는 말, 물결 트레몰로 설명, 술 폰티첼로 설명이었다. 비올라를 뺀 문장은 없음"
+     }
     }
    ],
    "conflicts": [],
-   "verdict": "held",
-   "approved_value": null,
+   "verdict": "approved",
+   "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#reread"
    },
    "history": [
     {
@@ -2485,10 +2841,49 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂. 첼로와 같은 기준으로 맞춤",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂. 첼로와 같은 기준으로 맞춤",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "previous_statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "status_change",
+     "from": "held",
+     "to": "approved",
+     "reason": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂. 첼로와 같은 기준으로 맞춤",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2판 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
-   "hold_reason": "insufficient_sources",
-   "needed": "비올라나 비올라를 포함한 악기군의 레가토를 말하는 다른 단체의 자료",
    "technique": "legato"
   },
   {
@@ -2534,8 +2929,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2545,6 +2942,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2601,8 +3008,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2612,6 +3021,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2661,8 +3080,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2672,6 +3093,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2735,8 +3166,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2746,6 +3179,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2894,8 +3337,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2905,6 +3350,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2981,8 +3436,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -2992,6 +3449,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3053,8 +3520,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3064,6 +3533,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3115,8 +3594,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3126,6 +3607,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3201,8 +3692,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3212,6 +3705,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3490,8 +3993,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3501,6 +4006,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3549,8 +4064,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3560,6 +4077,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3659,8 +4186,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3670,6 +4199,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3880,8 +4419,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3891,6 +4432,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3930,6 +4481,20 @@
       "includes": "Notice that the viola and cello are tuned to the same notes, except the cello is an octave lower.",
       "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 3문장. 더블베이스만 4도 조율이라는 예외. 비올라를 뺀 문장은 없음"
      }
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 9260번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most orchestras will convert multiple stops into divisi",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
     }
    ],
    "conflicts": [],
@@ -3938,8 +4503,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -3951,6 +4518,26 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 메모: My Music Theory는 divisi의 낱말 뜻만 말해 TOR 근거를 더함",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ]
   },
@@ -4065,8 +4652,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/viola/review.json#comparison"
    },
    "history": [
     {
@@ -4076,6 +4665,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

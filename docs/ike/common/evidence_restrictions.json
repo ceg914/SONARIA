@@ -1,0 +1,56 @@
+{
+ "schema": "ike.evidence_restrictions.v1",
+ "date": "2026-12-24",
+ "debt": "TD-46",
+ "note": "하프의 데이터와 판정은 고치지 않았다. 이 목록은 다시 쓰는 것만 막는다",
+ "restricted": [
+  {
+   "claim": "HRP-I-004",
+   "sources": [
+    "SRC-HARPSPECTRUM",
+    "SRC-HUGILL-RANGE",
+    "SRC-PHIL-HARP",
+    "SRC-STEVENS-03B"
+   ],
+   "problem": "받아 둔 본문과 인용문이 그대로 맞지 않음(P2-A에서 찾음)",
+   "restriction": "다른 악기의 근거, 공통 후보, 규칙의 강제 근거로 다시 쓰지 않는다",
+   "release_condition": "원문을 다시 받아 인용문을 대조하고 결과를 하프 데이터에 적은 때",
+   "status": "open"
+  },
+  {
+   "claim": "HRP-I-005",
+   "sources": [
+    "SRC-HARPSPECTRUM",
+    "SRC-PHIL-HARP",
+    "SRC-STEVENS-03B"
+   ],
+   "problem": "받아 둔 본문과 인용문이 그대로 맞지 않음(P2-A에서 찾음)",
+   "restriction": "다른 악기의 근거, 공통 후보, 규칙의 강제 근거로 다시 쓰지 않는다",
+   "release_condition": "원문을 다시 받아 인용문을 대조하고 결과를 하프 데이터에 적은 때",
+   "status": "open"
+  },
+  {
+   "claim": "HRP-I-014",
+   "sources": [
+    "SRC-BERKLEE-HARP",
+    "SRC-HARPSPECTRUM",
+    "SRC-TOR-HARP-INTRO"
+   ],
+   "problem": "받아 둔 본문과 인용문이 그대로 맞지 않음(P2-A에서 찾음)",
+   "restriction": "다른 악기의 근거, 공통 후보, 규칙의 강제 근거로 다시 쓰지 않는다",
+   "release_condition": "원문을 다시 받아 인용문을 대조하고 결과를 하프 데이터에 적은 때",
+   "status": "open"
+  },
+  {
+   "claim": "HRP-I-016",
+   "sources": [
+    "SRC-HARPSPECTRUM",
+    "SRC-TOR-HARP-INTRO"
+   ],
+   "problem": "받아 둔 본문과 인용문이 그대로 맞지 않음(P2-A에서 찾음)",
+   "restriction": "다른 악기의 근거, 공통 후보, 규칙의 강제 근거로 다시 쓰지 않는다",
+   "release_condition": "원문을 다시 받아 인용문을 대조하고 결과를 하프 데이터에 적은 때",
+   "status": "open"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "ike.listening_key.v1",
+ "instrument": "viola",
+ "status": "not_done",
+ "note": "평가를 마친 뒤에 여는 정답지. 숫자는 측정값이고 들어 본 결과가 아니다",
+ "library": "vsco2ce",
+ "solo_candidate": "Sonatina Symphonic Orchestra 825e240 (CC Sampling Plus 1.0)",
+ "seed": 20261225,
+ "files": {
+  "A1_melody.wav": {
+   "item": "AL-01",
+   "seconds": 29.4,
+   "file_gain_db": 5.8,
+   "answer": {
+    "order": [
+     "독주 후보(SSO)",
+     "합주(VSCO 2 CE)"
+    ],
+    "level": "두 구절의 크기를 맞춤"
+   },
+   "file_check": {
+    "sha256": "952dcffa14123c118048b59c7b936431439c78d19699f5f751d799fc9066c4a6",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.09,
+    "sample_rate": 48000
+   },
+   "sha256": "952dcffa14123c118048b59c7b936431439c78d19699f5f751d799fc9066c4a6"
+  },
+  "A2_short.wav": {
+   "item": "AL-02",
+   "seconds": 10.8,
+   "file_gain_db": 13.0,
+   "answer": {
+    "order": [
+     "스피카토",
+     "피치카토"
+    ]
+   },
+   "file_check": {
+    "sha256": "8018a42e7899641c622f2eda835584a3dce5730514ad9826ee16e2af8b72c096",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.4,
+    "sample_rate": 48000
+   },
+   "sha256": "8018a42e7899641c622f2eda835584a3dce5730514ad9826ee16e2af8b72c096"
+  },
+  "A3_steps.wav": {
+   "item": "AL-03",
+   "seconds": 17.0,
+   "file_gain_db": 11.3,
+   "answer": {
+    "order": [
+     "지속음",
+     "피치카토"
+    ],
+    "midi": [
+     [
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+     ],
+     [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+     ]
+    ]
+   },
+   "file_check": {
+    "sha256": "1133551d62775c089d380db7c394813bddf20f300828e28cce15e2f06ad2d121",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.4,
+    "sample_rate": 48000
+   },
+   "sha256": "1133551d62775c089d380db7c394813bddf20f300828e28cce15e2f06ad2d121"
+  },
+  "A4_tuning.wav": {
+   "item": "AL-04",
+   "seconds": 39.2,
+   "file_gain_db": 6.9,
+   "answer": {
+    "patch": "트레몰로",
+    "order_midi": [
+     64,
+     54,
+     71,
+     56,
+     76,
+     60
+    ],
+    "over_20_cents": [
+     54,
+     56,
+     71
+    ]
+   },
+   "file_check": {
+    "sha256": "f02ab2035baaaf8479ae880044ab6e201ae589d55edde01c07a8927f4004659e",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.6,
+    "sample_rate": 48000
+   },
+   "sha256": "f02ab2035baaaf8479ae880044ab6e201ae589d55edde01c07a8927f4004659e"
+  },
+  "A5_octave.wav": {
+   "item": "AL-05",
+   "seconds": 18.4,
+   "file_gain_db": 0.1,
+   "answer": {
+    "patch": "피치카토",
+    "order_midi": [
+     49,
+     48,
+     50,
+     55
+    ],
+    "suspect": [
+     48,
+     49
+    ]
+   },
+   "file_check": {
+    "sha256": "5e82171563701c2346ddb15ec6e0a53560e42a9ce474d8c3ad599352c05f4cfd",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.61,
+    "sample_rate": 48000
+   },
+   "sha256": "5e82171563701c2346ddb15ec6e0a53560e42a9ce474d8c3ad599352c05f4cfd"
+  },
+  "A6_louder.wav": {
+   "item": "AL-06",
+   "seconds": 9.9,
+   "file_gain_db": 10.3,
+   "answer": {
+    "patch": "지속음",
+    "midi": 67,
+    "velocity": [
+     22,
+     29,
+     36,
+     43,
+     50,
+     57,
+     64,
+     71,
+     78,
+     85,
+     92,
+     99,
+     106
+    ]
+   },
+   "file_check": {
+    "sha256": "fbef70f4571165972c83eeb1f9f7d4ccffc9ea79dadac5cae31dcc557488208f",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.4,
+    "sample_rate": 48000
+   },
+   "sha256": "fbef70f4571165972c83eeb1f9f7d4ccffc9ea79dadac5cae31dcc557488208f"
+  },
+  "A7_repeat_double.wav": {
+   "item": "AL-07",
+   "seconds": 18.1,
+   "file_gain_db": 13.7,
+   "answer": {
+    "order": [
+     "지속음 반복",
+     "스피카토 반복",
+     "피치카토 반복",
+     "독주 후보의 겹음"
+    ],
+    "pairs_midi": [
+     [
+      48,
+      55
+     ],
+     [
+      55,
+      62
+     ],
+     [
+      57,
+      62
+     ],
+     [
+      55,
+      64
+     ],
+     [
+      59,
+      62
+     ],
+     [
+      62,
+      69
+     ],
+     [
+      62,
+      67
+     ],
+     [
+      48,
+      55
+     ]
+    ]
+   },
+   "file_check": {
+    "sha256": "29f4cde7aaa4abddc069f8384ae81d8cfee2ba253d4f30301d3362d4fc0ef722",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.31,
+    "sample_rate": 48000
+   },
+   "sha256": "29f4cde7aaa4abddc069f8384ae81d8cfee2ba253d4f30301d3362d4fc0ef722"
+  }
+ }
+}

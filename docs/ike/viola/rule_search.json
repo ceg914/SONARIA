@@ -1,7 +1,7 @@
 {
  "schema": "ike.rule_search.v2",
  "instrument": "viola",
- "rules_rev": 1,
+ "rules_rev": 2,
  "model": {
   "assumed": {
    "length": [
@@ -81,7 +81,7 @@
    }
   },
   "VLA-R-04 (버린 문장: 바이올린의 반음 5 폭을 그대로 씀)": {
-   "question": "닿기 쉽다고 한 겹음이 이 악기의 길이에서도 닿는가",
+   "question": "닿기 쉽다고 한 겹음이 이 악기의 길이에서도 닿는가(판단 보류도 어긋남으로 셈)",
    "cases": 510,
    "judged": 510,
    "blocks_possible": 0,

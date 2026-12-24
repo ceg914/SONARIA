@@ -1,0 +1,144 @@
+{
+ "schema": "ike.usage.v2",
+ "since": "",
+ "agents": {
+  "session:p2a_smoke": {
+   "started": "2026-12-23T22:26:00.030Z",
+   "type": "ike_session",
+   "description": "세션 도구 확인",
+   "tool_uses": 1,
+   "responses": 2,
+   "start_context": 4323,
+   "last_context": 4370,
+   "new_tokens": 4453,
+   "output_tokens": 98,
+   "cache_read": 4240
+  },
+  "session:vn_blind": {
+   "started": "2026-12-23T22:32:50.328Z",
+   "type": "ike_session",
+   "description": "바이올린 블라인드",
+   "tool_uses": 28,
+   "responses": 5,
+   "start_context": 5028,
+   "last_context": 151389,
+   "new_tokens": 154773,
+   "output_tokens": 25738,
+   "cache_read": 351432
+  },
+  "session:vn_cmp": {
+   "started": "2026-12-23T22:47:29.909Z",
+   "type": "ike_session",
+   "description": "vn_cmp",
+   "tool_uses": 35,
+   "responses": 7,
+   "start_context": 6809,
+   "last_context": 168468,
+   "new_tokens": 183707,
+   "output_tokens": 35248,
+   "cache_read": 569930
+  },
+  "session:vn_re": {
+   "started": "2026-12-23T22:54:33.925Z",
+   "type": "ike_session",
+   "description": "vn_reread",
+   "tool_uses": 17,
+   "responses": 5,
+   "start_context": 5207,
+   "last_context": 49633,
+   "new_tokens": 51979,
+   "output_tokens": 9772,
+   "cache_read": 105409
+  },
+  "session:p2b_blind_viola": {
+   "started": "2026-12-24T00:19:19.119Z",
+   "type": "ike_session",
+   "description": "p2b_blind_viola",
+   "tool_uses": 18,
+   "responses": 6,
+   "start_context": 5124,
+   "last_context": 103901,
+   "new_tokens": 108380,
+   "output_tokens": 16471,
+   "cache_read": 321449
+  },
+  "session:p2b_blind_cello": {
+   "started": "2026-12-24T00:19:19.203Z",
+   "type": "ike_session",
+   "description": "p2b_blind_cello",
+   "tool_uses": 18,
+   "responses": 5,
+   "start_context": 5174,
+   "last_context": 108629,
+   "new_tokens": 112752,
+   "output_tokens": 19187,
+   "cache_read": 240750
+  },
+  "session:p2b_cmp": {
+   "started": "2026-12-24T00:32:32.691Z",
+   "type": "ike_session",
+   "description": "p2b_cmp",
+   "tool_uses": 38,
+   "responses": 8,
+   "start_context": 6740,
+   "last_context": 170220,
+   "new_tokens": 184317,
+   "output_tokens": 26771,
+   "cache_read": 652667
+  },
+  "session:p2b_re": {
+   "started": "2026-12-24T00:37:26.287Z",
+   "type": "ike_session",
+   "description": "p2b_re",
+   "tool_uses": 4,
+   "responses": 4,
+   "start_context": 4921,
+   "last_context": 18300,
+   "new_tokens": 15679,
+   "output_tokens": 3380,
+   "cache_read": 18173
+  },
+  "session:p2b_re2": {
+   "started": "2026-12-24T00:38:13.206Z",
+   "type": "ike_session",
+   "description": "p2b_re2",
+   "tool_uses": 4,
+   "responses": 4,
+   "start_context": 4899,
+   "last_context": 8495,
+   "new_tokens": 4684,
+   "output_tokens": 1923,
+   "cache_read": 19302
+  },
+  "session:p2b_re3": {
+   "started": "2026-12-24T00:39:16.418Z",
+   "type": "ike_session",
+   "description": "p2b_re3",
+   "tool_uses": 4,
+   "responses": 4,
+   "start_context": 4899,
+   "last_context": 8166,
+   "new_tokens": 4387,
+   "output_tokens": 1598,
+   "cache_read": 19302
+  }
+ },
+ "agents_total": {
+  "start_context": 53124,
+  "last_context": 791571,
+  "new_tokens": 825111,
+  "output_tokens": 140186,
+  "cache_read": 2302654
+ },
+ "main": {
+  "responses": 125,
+  "start_context": 84422,
+  "last_context": 254039,
+  "new_tokens": 1671221,
+  "output_tokens": 318803,
+  "cache_read": 28532586
+ },
+ "all_new_tokens": 2496332,
+ "all_output_tokens": 458989,
+ "all_cache_read": 30835240
+}

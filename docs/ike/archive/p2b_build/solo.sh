@@ -1,0 +1,1 @@
+i=$1; a=$2; python3 docs/ike/tools/ike_patch_probe.py build/ike_bowed/sso/$i/${i}Solo$a.sfz --date 2026-12-24 --note "Sonatina Symphonic Orchestra '$i Solo $a.sfz'(커밋 825e240)를 ike_flatten_sfz.py로 푼 사본(FLAC을 WAV로). 패치 해시는 사본의 것이다" --out build/ike_bowed/patch/${i}Solo$a.json > build/ike_bowed/patch/${i}Solo$a.log 2>&1

@@ -182,3 +182,10 @@ SONARIA 본체의 내보내기 결함을 고쳤다(AD-41). IKE에서 바뀐 것�
 ## P0 (2026-12-15)
 
 `fb1fca7`(프로토콜 1판) → `44f3be3`(주장 32개) → `c1f5245`(명세) → `2709a62`(검토 반영, 35개) → `5946319`(보고서). 이전 다중 모델 단계의 기록은 저장소에 없다.
+
+## 2026-12-24 P2-B 비올라·첼로
+
+- 데이터 추가: `viola/`, `cello/`. 바이올린·하프·클라리넷·플루트 데이터는 고치지 않음
+- `common/bowed_strings.json`: 공통 확정 4개(BOW-07·12·13·14), 악기별 판정 추가
+- `common/evidence_restrictions.json`: 하프 인용문 4건의 다시 쓰기 제한(TD-46)
+- 도구 추가: `ike_flatten_sfz.py`, `ike_octave_check.py`, `ike_bowed_rules.py`, `ike_bowed_listening.py`. 프로토콜과 명세는 4판 그대로

@@ -97,13 +97,13 @@ def test_stored_search_has_no_counterexample():
         assert v["judged"] and (found(v) > 0) == ("버린" in k), k
 
 
-def test_bowed_candidates_are_not_approved_for_other_instruments():
+def test_bowed_candidates_never_cover_the_double_bass():
     for x in COMMON["candidates"]:
         ids = x["confirmed_on"]["violin"].split(", ")
-        assert set(x["confirmed_on"]) == {"violin"} and set(x["status"].values()) == {"unverified"}, x["id"]
+        assert "double_bass" not in x["confirmed_on"] and x["status"]["double_bass"] == "unverified", x["id"]
         assert all(C[i]["verdict"] in ("approved", "conditional") for i in ids), x["id"]
     assert all(C[i]["verdict"] == "held" for i in COMMON["held_on_violin"])
-    assert COMMON["status"] == "candidate"
+    assert COMMON["status"] == "partially_confirmed"  # P2-B에서 비올라·첼로의 판정이 더해짐(test_ike_bowed.py)
 
 
 def test_low_octave_reading_is_caught():

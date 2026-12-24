@@ -5,7 +5,9 @@
   "docs/ike/flute/claims.json",
   "docs/ike/harp/research.json",
   "docs/ike/clarinet/research.json",
-  "docs/ike/violin/research.json"
+  "docs/ike/violin/research.json",
+  "docs/ike/viola/research.json",
+  "docs/ike/cello/research.json"
  ],
  "note": "출처가 등록됐다고 새 악기의 주장이 승인되는 것은 아니다. 악기마다 문장을 찾아 다시 대조한다",
  "sites": {
@@ -23,6 +25,139 @@
   "www.vsl.co.at": "본문이 스크립트로만 그려져 읽지 못함"
  },
  "sources": [
+  {
+   "title": "Cello bowing — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/cello_bowing.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hug_bowing",
+   "text_sha256": "5e421f45cdb71a8cc90b25b4b395d622eea0beb0c1dae453739c6304fcceeaa9",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUG-BOWING",
+     "fields": [
+      "notation",
+      "techniques",
+      "techniques.bow_direction",
+      "techniques.col_legno",
+      "techniques.sul_ponticello"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Cello chords — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/cello_chords.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hug_chords",
+   "text_sha256": "f52507c48a2163aa064335ac403aa88dcfab86fd0e7573268636dff6857d5e1a",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUG-CHORDS",
+     "fields": [
+      "physical_limits.four_at_once",
+      "physical_limits.three_at_once",
+      "section_use.chords_fast",
+      "section_use.divisi",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Cello construction — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/cello_construction.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hug_construction",
+   "text_sha256": "195d233e4b1763513587526ce6d7876d08b4f35209e3ed694c2439dd02c0a924",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUG-CONSTRUCTION",
+     "fields": [
+      "open_strings",
+      "range_general_midi",
+      "structure.posture"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Cello lefthand — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/cello_lefthand.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hug_lefthand",
+   "text_sha256": "02524b7bf51d01c46191e9e30cfdb49704e3fd411b38c1270145e0e77102fd18",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUG-LEFTHAND",
+     "fields": [
+      "physical_limits.open_vibrato",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Cello muteharmonics — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/cello_muteharmonics.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hug_muteharmonics",
+   "text_sha256": "81dd0c04590f12b74ba08e318e77bd6775b4488a1348cfac1efa7fa43716ba96",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUG-MUTEHARMONICS",
+     "fields": [
+      "physical_limits.natural_partials",
+      "physical_limits.touch_fifth",
+      "techniques",
+      "techniques.mute_time"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Cello plucking — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/cello_plucking.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hug_plucking",
+   "text_sha256": "80ab646ec4ef8c2a064f6fddc21f1cd69ac25def93894ff38ad61b2e453affa9",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUG-PLUCKING",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Cello range — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/cello_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hug_range",
+   "text_sha256": "ab46505dbbc2e00e71172ef768222c0e5e260214329b6688e4d596a7091318a8",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUG-RANGE",
+     "fields": [
+      "range_general_midi"
+     ]
+    }
+   }
+  },
   {
    "title": "The Orchestra: A User's Manual — Harp Range (Andrew Hugill, Philharmonia)",
    "url": "https://andrewhugill.com/OrchestraManual/harp_range.html",
@@ -53,6 +188,138 @@
     "harp": {
      "source_id": "SRC-HUGILL-TECH",
      "fields": []
+    }
+   }
+  },
+  {
+   "title": "Viola bowing — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_bowing.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hug_bowing",
+   "text_sha256": "2ebda017083ca6935414070ba842eba844456db86418e8e5f567188a512fb028",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "fields": [
+      "notation",
+      "techniques",
+      "techniques.bow_direction",
+      "techniques.col_legno",
+      "techniques.sul_ponticello"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola chords — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_chords.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hug_chords",
+   "text_sha256": "19f8975c74de0919e874388aed2d37511af06a634492ff17d5567ab674cb3d42",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "fields": [
+      "physical_limits.one_note_per_string",
+      "physical_limits.open_double_stop",
+      "polyphony",
+      "section_use.divisi",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola construction — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_construction.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hug_construction",
+   "text_sha256": "faab8dcf9dfb13b0a48c9e828f19825a62756f633ab2e82209146e3fe6b9aa42",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUG-CONSTRUCTION",
+     "fields": [
+      "open_strings"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola lefthand — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_lefthand.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hug_lefthand",
+   "text_sha256": "3e00319cb5140888299ae0723f59b4d7ef562e40265a684803ff974a653d7a87",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUG-LEFTHAND",
+     "fields": [
+      "physical_limits.open_vibrato",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola muteharmonics — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_muteharmonics.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hug_muteharmonics",
+   "text_sha256": "84d629b897fe2d6d00d265d46a9cfe01a4cd4f047d09f8c2db3f8994adacbf8c",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+     "fields": [
+      "physical_limits.natural_partials",
+      "physical_limits.touch_fifth",
+      "techniques",
+      "techniques.mute_time"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola plucking — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_plucking.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hug_plucking",
+   "text_sha256": "c10203686eea211a003cc96d7cf67166921824276af183e658e83451ea7f5637",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUG-PLUCKING",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola range — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hug_range",
+   "text_sha256": "cb08f0371b0d8d99da71f28da5c33ee52e37962350d63413b1c77d564a454d0f",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUG-RANGE",
+     "fields": [
+      "range_general_midi",
+      "range_recommended_midi"
+     ]
     }
    }
   },
@@ -151,6 +418,23 @@
    }
   },
   {
+   "title": "Cello lefthand — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/manuals/cello/lefthand.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_hugm_lefthand",
+   "text_sha256": "be074a10c662e772f3af5ae846afed9ecb470874f26bdac9e293101d01bc6060",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-HUGM-LEFTHAND",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
    "title": "The Orchestra: A User's Manual — Harp (Andrew Hugill, 2005 site)",
    "url": "https://andrewhugill.com/manuals/harps/index.html",
    "kind": "secondary",
@@ -162,6 +446,23 @@
    "used_by": {
     "harp": {
      "source_id": "SRC-HUGILL-2005",
+     "fields": [
+      "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola lefthand — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/manuals/viola/lefthand.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_hugm_lefthand",
+   "text_sha256": "c3be0d72c91dda9951381350b17698c5927b8c60a2331783e4b541b4f3148ec3",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-HUGM-LEFTHAND",
      "fields": [
       "transposition_semitones"
      ]
@@ -216,6 +517,31 @@
      "source_id": "SRC-WIKI-BOW-MUSIC",
      "fields": [
       "techniques.bow_direction"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Cello — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cello",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vc_wiki",
+   "text_sha256": "cea0318a9f5268eb8e83141469ad3dbd171e31d5fde11d56de4d9b8d5942c457",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-WIKI",
+     "fields": [
+      "dimensions.string_mm",
+      "open_strings",
+      "physical_limits.one_note_per_string",
+      "physical_limits.position_spacing",
+      "polyphony",
+      "range_general_midi",
+      "structure.bow_weight",
+      "structure.vs_upper",
+      "techniques"
      ]
     }
    }
@@ -292,6 +618,10 @@
      "fields": [
       "techniques"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-WIKI-DOUBLE-STOP",
+     "fields": []
     }
    }
   },
@@ -362,6 +692,24 @@
    }
   },
   {
+   "title": "Playing the cello — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Playing_the_cello",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vc_wiki_play",
+   "text_sha256": "94bc9edd89247277e9ace29f08e696d4361ec6f54bc0c5b3e67fe9c385d6a400",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-WIKI-PLAY",
+     "fields": [
+      "structure.posture",
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
    "title": "Playing the violin — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Playing_the_violin",
    "kind": "tertiary",
@@ -399,6 +747,23 @@
    }
   },
   {
+   "title": "Thumb position — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thumb_position",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vc_wiki_thumb",
+   "text_sha256": "a0d9a6d38f16e7fda90cf35d4ea1744bcb03b69d4a9926fc36c35a280435ef99",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-WIKI-THUMB",
+     "fields": [
+      "techniques"
+     ]
+    }
+   }
+  },
+  {
    "title": "Transposing instrument — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Transposing_instrument",
    "kind": "tertiary",
@@ -412,6 +777,30 @@
      "source_id": "SRC-WP-TRANSP",
      "fields": [
       "transposition_semitones"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Viola",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "va_wiki",
+   "text_sha256": "d946f8f6e909a13d644380f6e27eee64ca7630fc6827a7ba6d000c61b8a7bc33",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-WIKI",
+     "fields": [
+      "dimensions.body_mm",
+      "envelope.vibrato_width",
+      "notation",
+      "open_strings",
+      "physical_limits.fingering",
+      "section_use",
+      "structure.response",
+      "structure.vs_violin"
      ]
     }
    }
@@ -438,6 +827,29 @@
       "techniques.sul_ponticello",
       "timbre.g_string",
       "timbre.open_string"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Violin family — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Violin_family",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "cache_stem": "vn_wiki_Violin_family",
+   "text_sha256": "6368cb26e82e7a69cbbe8821886e238b7b462eed3d212d8de1ae11ee29cfb4f8",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-WIKI-VIOLIN-FAMILY",
+     "fields": [
+      "range_general_midi"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-WIKI-VIOLIN-FAMILY",
+     "fields": [
+      "range_general_midi"
      ]
     }
    }
@@ -525,6 +937,18 @@
      "fields": [
       "transposition_semitones"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-INTMUS-TRANSP",
+     "fields": [
+      "transposition_semitones"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-INTMUS-TRANSP",
+     "fields": [
+      "transposition_semitones"
+     ]
     }
    }
   },
@@ -585,6 +1009,20 @@
      "fields": [
       "techniques"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-MYMT-G7",
+     "fields": [
+      "notation",
+      "techniques"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-MYMT-G7",
+     "fields": [
+      "notation",
+      "techniques"
+     ]
     }
    }
   },
@@ -602,6 +1040,19 @@
      "fields": [
       "notation"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-MYMT-STD",
+     "fields": [
+      "notation"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-MYMT-STD",
+     "fields": [
+      "notation",
+      "transposition_semitones"
+     ]
     }
    }
   },
@@ -618,6 +1069,19 @@
      "source_id": "SRC-MYMT-STRINGS",
      "fields": [
       "range_general_midi",
+      "section_use.divisi"
+     ]
+    },
+    "viola": {
+     "source_id": "SRC-MYMT-STRINGS",
+     "fields": [
+      "section_use.divisi"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-MYMT-STRINGS",
+     "fields": [
+      "open_strings",
       "section_use.divisi"
      ]
     }
@@ -655,6 +1119,12 @@
      "fields": [
       "section_use"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-ST-01A",
+     "fields": [
+      "section_use"
+     ]
     }
    }
   },
@@ -676,6 +1146,20 @@
       "physical_limits.slur_capacity",
       "techniques"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-ST-02A",
+     "fields": [
+      "open_strings",
+      "techniques"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-ST-02A",
+     "fields": [
+      "structure.bow",
+      "techniques"
+     ]
     }
    }
   },
@@ -695,6 +1179,21 @@
       "physical_limits.pizz_switch",
       "techniques",
       "techniques.col_legno"
+     ]
+    },
+    "viola": {
+     "source_id": "SRC-ST-02B",
+     "fields": [
+      "physical_limits.natural_partials",
+      "techniques"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-ST-02B",
+     "fields": [
+      "physical_limits.natural_partials",
+      "physical_limits.slur_capacity",
+      "techniques"
      ]
     }
    }
@@ -722,6 +1221,28 @@
       "techniques",
       "timbre.e_string",
       "timbre.g_string"
+     ]
+    },
+    "viola": {
+     "source_id": "SRC-ST-03A",
+     "fields": [
+      "physical_limits.adjacent_strings",
+      "physical_limits.fingering",
+      "physical_limits.hand_span",
+      "physical_limits.one_note_per_string",
+      "polyphony",
+      "range_general_midi",
+      "structure.vs_violin",
+      "timbre.a_string",
+      "timbre.c_string"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-ST-03A",
+     "fields": [
+      "range_general_midi",
+      "timbre.a_string",
+      "timbre.c_string"
      ]
     }
    }
@@ -866,6 +1387,30 @@
    }
   },
   {
+   "title": "Cello — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/cello/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "vc_phil",
+   "text_sha256": "670f33b9ce5a470a083738d977b541c20c184f59f23a294f03772ccdabf071a4",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-PHIL",
+     "fields": [
+      "envelope.vibrato_width",
+      "family",
+      "notation",
+      "range_general_midi",
+      "range_recommended_midi",
+      "section_use",
+      "timbre.c_string",
+      "timbre.lower_string"
+     ]
+    }
+   }
+  },
+  {
    "title": "Clarinet — Philharmonia Orchestra instrument guide",
    "url": "https://philharmonia.co.uk/resources/instruments/clarinet/",
    "kind": "secondary",
@@ -905,6 +1450,30 @@
       "range_general_midi",
       "structure.pedal_scope",
       "structure.string_count"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Viola — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/viola/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "cache_stem": "va_phil",
+   "text_sha256": "18d8e186d682e63ebce25c843b02a3886a3adba78310b885ff9634703f7bfea9",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-PHIL",
+     "fields": [
+      "dimensions.body_mm",
+      "family",
+      "range_general_midi",
+      "section_use",
+      "section_use.solo",
+      "timbre.c_string",
+      "timbre.lower_string",
+      "timbre.overall"
      ]
     }
    }
@@ -1328,6 +1897,93 @@
       "techniques.mute_time",
       "techniques.sul_ponticello"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "fields": [
+      "physical_limits.gliss_across",
+      "physical_limits.natural_partials",
+      "physical_limits.open_vibrato",
+      "physical_limits.pizz_speed",
+      "physical_limits.touch_fifth",
+      "techniques",
+      "techniques.col_legno",
+      "techniques.mute_time",
+      "techniques.sul_ponticello"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "fields": [
+      "envelope.pizz_sustain",
+      "physical_limits.gliss_across",
+      "physical_limits.natural_partials",
+      "physical_limits.open_vibrato",
+      "physical_limits.pizz_speed",
+      "physical_limits.touch_fifth",
+      "techniques",
+      "techniques.col_legno",
+      "techniques.mute_time",
+      "techniques.sul_ponticello",
+      "timbre.harmonics"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bowed Strings | cello — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/cello",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "vc_tor",
+   "text_sha256": "e5b26fb3a83d40ef9d6baf6a6a44f538b5e3b5db5b0c894e07dbb10dc6101234",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "cello": {
+     "source_id": "SRC-VC-TOR",
+     "fields": [
+      "expression.agility",
+      "family",
+      "notation",
+      "open_strings",
+      "physical_limits.hand_span",
+      "physical_limits.leaps",
+      "physical_limits.thumb_low_octave",
+      "physical_limits.thumb_span",
+      "section_use",
+      "structure.posture",
+      "structure.vs_upper",
+      "techniques",
+      "timbre.a_string",
+      "timbre.harmonics",
+      "timbre.low_vs_viola"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Bowed Strings | viola — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/viola",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "cache_stem": "va_tor",
+   "text_sha256": "74acd07b119d00d3e202e0a14997a38a450849bdffa58b0fbf3fc18c4952ed9a",
+   "accessed": "2026-12-24",
+   "used_by": {
+    "viola": {
+     "source_id": "SRC-VA-TOR",
+     "fields": [
+      "dimensions.string_mm",
+      "family",
+      "notation",
+      "open_strings",
+      "section_use",
+      "section_use.solo",
+      "structure.vs_violin",
+      "techniques",
+      "timbre.harmonics",
+      "timbre.overall"
+     ]
     }
    }
   },
@@ -1375,6 +2031,42 @@
       "timbre.lower_string",
       "timbre.open_string"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "fields": [
+      "physical_limits.adjacent_strings",
+      "physical_limits.hand_span",
+      "physical_limits.open_double_stop",
+      "physical_limits.position",
+      "physical_limits.position_spacing",
+      "physical_limits.stopped_fifth",
+      "polyphony",
+      "section_use.divisi",
+      "techniques",
+      "timbre.lower_string",
+      "timbre.open_string"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "fields": [
+      "physical_limits.adjacent_strings",
+      "physical_limits.four_at_once",
+      "physical_limits.hand_span",
+      "physical_limits.one_note_per_string",
+      "physical_limits.open_double_stop",
+      "physical_limits.position",
+      "physical_limits.position_spacing",
+      "physical_limits.stopped_fifth",
+      "physical_limits.three_at_once",
+      "physical_limits.thumb_span",
+      "polyphony",
+      "section_use.divisi",
+      "structure.vs_upper",
+      "techniques",
+      "timbre.open_string"
+     ]
     }
    }
   },
@@ -1398,6 +2090,27 @@
       "techniques",
       "techniques.bow_direction"
      ]
+    },
+    "viola": {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "fields": [
+      "physical_limits.bow_seconds",
+      "physical_limits.slur_across",
+      "physical_limits.slur_capacity",
+      "techniques",
+      "techniques.bow_direction"
+     ]
+    },
+    "cello": {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "fields": [
+      "physical_limits.bow_seconds",
+      "physical_limits.slur_across",
+      "physical_limits.slur_capacity",
+      "structure.bow",
+      "techniques",
+      "techniques.bow_direction"
+     ]
     }
    }
   },
@@ -1414,6 +2127,12 @@
      "source_id": "SRC-TOR-STRING-BASICS",
      "fields": [
       "section_use"
+     ]
+    },
+    "viola": {
+     "source_id": "SRC-TOR-STRING-BASICS",
+     "fields": [
+      "transposition_semitones"
      ]
     }
    }

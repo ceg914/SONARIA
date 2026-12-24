@@ -23,6 +23,16 @@
    "profile_id": "profile.violin.modern_acoustic",
    "data": "docs/ike/violin/violin_approved.json",
    "status": "partial_accepted"
+  },
+  {
+   "profile_id": "profile.viola.modern_acoustic",
+   "data": "docs/ike/viola/viola_approved.json",
+   "status": "partial_accepted"
+  },
+  {
+   "profile_id": "profile.cello.modern_acoustic",
+   "data": "docs/ike/cello/cello_approved.json",
+   "status": "partial_accepted"
   }
  ],
  "patches": [
@@ -129,6 +139,32 @@
    "measurement": "docs/ike/violin/patch_results_ks.json",
    "claims": "docs/ike/violin/patch_claims_ks.json",
    "note": "정식 판정은 명세 4판. 청취 전"
+  },
+  {
+   "patch_id": "vsco2ce.viola_ens_ks",
+   "file": "/root/step0-samples/vsco2ce/ViolaEns-KS.sfz",
+   "sha256": "212b7fc8221f77615274aa584ce1c71f5260d02077d4374e2ae08c0afb15fa3d",
+   "library": "VSCO 2 CE",
+   "license": "CC0-1.0",
+   "knowledge": "profile.viola.modern_acoustic",
+   "kinship": "same_instrument",
+   "recorded_instrument": "비올라(합주)",
+   "measurement": "docs/ike/viola/patch_results_ks.json",
+   "claims": "docs/ike/viola/patch_claims_ks.json",
+   "note": "합주 녹음. 독주 음원으로 세지 않는다. 청취 전"
+  },
+  {
+   "patch_id": "vsco2ce.cello_ens_ks",
+   "file": "/root/step0-samples/vsco2ce/CelloEns-KS.sfz",
+   "sha256": "4baba1fb28016b380fc9136d46df79299963a8077a594766028dd2c7aa42fcce",
+   "library": "VSCO 2 CE",
+   "license": "CC0-1.0",
+   "knowledge": "profile.cello.modern_acoustic",
+   "kinship": "same_instrument",
+   "recorded_instrument": "첼로(합주)",
+   "measurement": "docs/ike/cello/patch_results_ks.json",
+   "claims": "docs/ike/cello/patch_claims_ks.json",
+   "note": "합주 녹음. 독주 음원으로 세지 않는다. 청취 전"
   }
  ],
  "presets": [

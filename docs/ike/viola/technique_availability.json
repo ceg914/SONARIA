@@ -1,0 +1,160 @@
+{
+ "schema": "ike.technique_availability.v1",
+ "patch": "vsco2ce.viola_ens_ks",
+ "recording": "합주",
+ "measured_in": [
+  "docs/ike/viola/patch_results_ks.json"
+ ],
+ "note": "실제 악기로 되는 것과 이 음원으로 되는 것은 다른 칸이다. 합주 녹음을 독주 소리로 세지 않는다. 청취는 미실시",
+ "rows": [
+  {
+   "technique": "triple_stop",
+   "label": "세 음 화음",
+   "real_instrument": "됨",
+   "claim": "VLA-I-015",
+   "ensemble_patch": "소리는 남",
+   "patch_note": "여러 음을 함께 치면 난다. 합주 녹음이라 한 연주자의 겹음이 아니다"
+  },
+  {
+   "technique": "quadruple_stop",
+   "label": "네 음 화음",
+   "real_instrument": "됨",
+   "claim": "VLA-I-016",
+   "ensemble_patch": "소리는 남",
+   "patch_note": "여러 음을 함께 치면 난다. 합주 녹음이라 한 연주자의 겹음이 아니다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "real_instrument": "됨",
+   "claim": "VLA-I-024",
+   "ensemble_patch": "부분",
+   "patch_note": "지속음 녹음에 든 만큼만 들린다. 끄거나 깊이를 바꿀 수 없음(vibrato.json)"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "real_instrument": "됨",
+   "claim": "VLA-I-026",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "left_hand_pizzicato",
+   "label": "왼손 피치카토",
+   "real_instrument": "보류",
+   "claim": "VLA-I-027",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "natural_harmonics",
+   "label": "자연 하모닉스",
+   "real_instrument": "됨",
+   "claim": "VLA-I-028",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "artificial_harmonics",
+   "label": "인공 하모닉스",
+   "real_instrument": "됨",
+   "claim": "VLA-I-030",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토",
+   "real_instrument": "됨",
+   "claim": "VLA-I-033",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "detache",
+   "label": "데타셰",
+   "real_instrument": "됨",
+   "claim": "VLA-I-034",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "martele",
+   "label": "마르텔레",
+   "real_instrument": "됨",
+   "claim": "VLA-I-035",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "spiccato",
+   "label": "스피카토",
+   "real_instrument": "됨",
+   "claim": "VLA-I-036",
+   "ensemble_patch": "됨",
+   "patch_note": "키스위치 38"
+  },
+  {
+   "technique": "pizzicato",
+   "label": "피치카토",
+   "real_instrument": "됨",
+   "claim": "VLA-I-037",
+   "ensemble_patch": "됨, 결함 있음",
+   "patch_note": "키스위치 39. 이웃 건반의 크기 차가 9.29 dB까지 난다"
+  },
+  {
+   "technique": "snap_pizzicato",
+   "label": "스냅 피치카토",
+   "real_instrument": "보류",
+   "claim": "VLA-I-038",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "bowed_tremolo",
+   "label": "활 트레몰로",
+   "real_instrument": "됨",
+   "claim": "VLA-I-040",
+   "ensemble_patch": "됨, 주의",
+   "patch_note": "키스위치 37. 54~56번이 35.3~40.2센트 낮음"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "real_instrument": "됨",
+   "claim": "VLA-I-049",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "portamento",
+   "label": "포르타멘토",
+   "real_instrument": "됨",
+   "claim": "VLA-I-050",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  },
+  {
+   "technique": "fingered_tremolo",
+   "label": "손가락 트레몰로",
+   "real_instrument": "됨",
+   "claim": "VLA-I-052",
+   "ensemble_patch": "미확인",
+   "patch_note": "이 이름의 녹음을 파일에서 찾지 못함"
+  }
+ ],
+ "solo_candidate": {
+  "library": "Sonatina Symphonic Orchestra 825e240",
+  "license": "CC Sampling Plus 1.0",
+  "status": "후보. 제품에 쓸지 정하지 않음",
+  "measured": {
+   "sustain": "잼",
+   "pizzicato": "잼",
+   "harmonics": "잼",
+   "staccato": "미검증(명세 4판이 offset_random·trigger=legato를 다루지 못함)",
+   "legato": "미검증(명세 4판이 offset_random·trigger=legato를 다루지 못함)",
+   "marcato": "미검증(명세 4판이 offset_random·trigger=legato를 다루지 못함)"
+  }
+ }
+}

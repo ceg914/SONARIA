@@ -1,0 +1,288 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "viola",
+ "date": "2026-12-24",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션 하나가 두 악기를 함께 보고 악기마다 따로 판정함",
+  "reread": "바뀐 주장과 규칙만 받은 새 세션",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다. 근거가 붙은 승인·조건부 주장만 통째로 주고 보류 주장은 한 줄씩 주었다"
+ },
+ "correction": {
+  "claims": 35,
+  "changed_by_verdict": [
+   "VLA-I-015",
+   "VLA-I-020"
+  ],
+  "ratio": 0.057,
+  "limit": 0.3,
+  "rules": 12,
+  "rules_changed": [
+   "VLA-R-03",
+   "VLA-R-05"
+  ],
+  "rules_ratio": 0.167,
+  "reworded_after_review": [
+   "VLA-I-015",
+   "VLA-I-020",
+   "VLA-I-026",
+   "VLA-I-033"
+  ],
+  "note": "비율은 비교 검토의 판정이 agree가 아닌 것의 비율이다. 보류 주장은 분모에 넣지 않았다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_bowed.txt",
+  "usage_both_instruments": {
+   "seconds": 203,
+   "new_tokens": 184317,
+   "output_tokens": 26771
+  },
+  "claims": {
+   "VLA-I-001": {
+    "verdict": "agree"
+   },
+   "VLA-I-002": {
+    "verdict": "agree"
+   },
+   "VLA-I-003": {
+    "verdict": "agree",
+    "note": "Stevens A5(가운데 도=C3)는 A6(93)이 맞다. 그림은 C7(96)까지 있다."
+   },
+   "VLA-I-005": {
+    "verdict": "agree"
+   },
+   "VLA-I-006": {
+    "verdict": "agree",
+    "note": "TOR은 'may be written in treble clef'라고 하여 선택처럼 적는다."
+   },
+   "VLA-I-007": {
+    "verdict": "agree"
+   },
+   "VLA-I-008": {
+    "verdict": "agree"
+   },
+   "VLA-I-012": {
+    "verdict": "agree",
+    "note": "조건의 '서로 다른 줄'은 TOR의 'adjacent strings in the same position'보다 느슨하다. 이웃한 줄 조건은 VLA-I-014로 보류되어 있으니 조건에 그 사실을 적는 편이 안전하다. vn_st_02a.txt 55~59줄이 viola를 이름으로 들며 두 줄을 함께 긋는다고 하므로 근거로 더할 수 있다."
+   },
+   "VLA-I-013": {
+    "verdict": "agree",
+    "note": "vn_st_02a.txt의 'two separate strings are bowed or plucked simultaneously'가 지금의 Stevens 인용('Same rules as violin')보다 직접적이다."
+   },
+   "VLA-I-015": {
+    "verdict": "restate",
+    "problem": "근거는 독주 악기에 한정한 말인데 범위가 비올라 전체다. 같은 자료는 합주에서는 보통 나누어 낸다고 하므로 VLA-I-057과도 어긋나게 읽힌다. 피치카토도 범위에서 빠져야 한다.",
+    "evidence": "va_hug_chords.txt 20줄: 'A section will normally play a triple stop divisi ... On a solo instrument, triple stops only work at loud dynamics, otherwise they would be arpeggiated.' / vn_tor_alternative-timbres.txt 25줄: 뜯는 화음은 'non-arp.'로 펼치지 않게 할 수 있음",
+    "proposed_statement": "한 연주자가 활로 켜는 세 음 화음은 세게 켤 때만 잠깐 함께 울리고, 그 밖에는 보통 펼쳐서 낸다.",
+    "proposed_scope": "현대 표준 어쿠스틱 비올라. 한 연주자가 활로 켤 때(합주에서는 보통 나눈다)"
+   },
+   "VLA-I-016": {
+    "verdict": "agree",
+    "note": "적지 않은 상충이 있다. vn_st_02a.txt 69~71줄은 네 음을 정확히 동시에 내는 것이 'impossible'이라고 하고, TOR은 바이올린과 비올라에서 가능하다고 한다. 문장은 '보통'이라 틀리지 않지만 상충 칸에 적어야 한다. '바이올린보다 어렵고 효과가 적다'는 TOR 한 단체의 말이다."
+   },
+   "VLA-I-018": {
+    "verdict": "agree"
+   },
+   "VLA-I-019": {
+    "verdict": "agree"
+   },
+   "VLA-I-020": {
+    "verdict": "restate",
+    "problem": "낮은 두 줄이 풍부하고 어둡다는 말은 Philharmonia 한 단체의 말이다. Stevens는 G현을 특징이 적다고 적는데 이 차이가 빠졌다. 두 단체가 함께 받치는 것은 C현뿐이다.",
+    "evidence": "vn_st_03a.txt 51~52줄: 'III G String = Non descript good for accompanyment', 'IV C String = Characteristic, somber, austere' / va_phil.txt: 'The lower strings have a richer, darker sound ... it is quite common for composers to write that a particular phrase should be played on a particular string.'",
+    "proposed_statement": "C현은 개성이 뚜렷하고 어둡다. Philharmonia는 낮은 줄들이 풍부하고 어두워 줄을 지정해 쓰는 일이 흔하다고 하지만, Stevens는 G현을 특징이 적은 줄로 적는다."
+   },
+   "VLA-I-023": {
+    "verdict": "agree",
+    "note": "TOR은 로마 숫자(IV)로 지정하는 방법도 든다."
+   },
+   "VLA-I-024": {
+    "verdict": "agree"
+   },
+   "VLA-I-028": {
+    "verdict": "agree"
+   },
+   "VLA-I-029": {
+    "verdict": "agree",
+    "note": "Hugill의 'There are more natural harmonics, but these are relatively unreliable'은 몇째 배음 위를 말하는지 본문에서 확인할 수 없다. 조건에 적혀 있어 그대로 둔다."
+   },
+   "VLA-I-030": {
+    "verdict": "agree"
+   },
+   "VLA-I-031": {
+    "verdict": "agree"
+   },
+   "VLA-I-034": {
+    "verdict": "agree"
+   },
+   "VLA-I-035": {
+    "verdict": "agree"
+   },
+   "VLA-I-036": {
+    "verdict": "agree"
+   },
+   "VLA-I-037": {
+    "verdict": "agree"
+   },
+   "VLA-I-040": {
+    "verdict": "agree",
+    "note": "'짧고'와 '같은 음을 되풀이'는 vn_st_02b.txt 137~138줄이 직접 받친다. 근거에 더하면 좋다."
+   },
+   "VLA-I-041": {
+    "verdict": "agree"
+   },
+   "VLA-I-042": {
+    "verdict": "agree"
+   },
+   "VLA-I-043": {
+    "verdict": "agree",
+    "note": "TOR은 달 때 4초 이상, 뗄 때 2초로 나누어 적는다."
+   },
+   "VLA-I-044": {
+    "verdict": "agree"
+   },
+   "VLA-I-049": {
+    "verdict": "agree"
+   },
+   "VLA-I-050": {
+    "verdict": "agree"
+   },
+   "VLA-I-052": {
+    "verdict": "agree"
+   },
+   "VLA-I-056": {
+    "verdict": "agree",
+    "note": "'easy to play'는 TOR의 말이고, Hugill은 개방현을 되도록 쓰라고만 한다."
+   },
+   "VLA-I-057": {
+    "verdict": "agree",
+    "note": "둘째 근거(My Music Theory)는 divisi의 낱말 뜻일 뿐 '보통 나눈다'를 받치지 않는다. vn_tor_left-hand-techniques.txt 54줄 'Most orchestras will convert multiple stops into divisi'로 바꾸면 단체 둘이 제대로 선다."
+   },
+   "VLA-I-059": {
+    "verdict": "agree"
+   }
+  },
+  "rules": {
+   "VLA-R-01": {
+    "verdict": "agree"
+   },
+   "VLA-R-02": {
+    "verdict": "agree",
+    "problem": "직접 놓아 보니 맞다. C3-E3(48·52)은 둘째 음이 55보다 낮아 걸리고, C3-G3-D4-A4(48·55·62·69)는 통과한다. D4-E4-F4(62·64·65)는 통과하지만 손이 닿는지는 다른 문제이고 note가 이를 밝힌다. '네 음까지다'가 네 음 동시 발음을 보장하는 것처럼 읽히지 않게 '많아야 네 음'으로 적으면 더 낫다."
+   },
+   "VLA-R-03": {
+    "verdict": "restate",
+    "problem": "VLA-I-016은 '보통' 펼치거나 나눈다고 하는데 규칙은 '보통'을 뺐다. setting이 solo라 한 연주자는 나눌 수 없다.",
+    "proposed_rule": "한 연주자가 활로 켜는 세 음은 세게 켤 때 잠깐 함께 울릴 수 있고 보통은 펼친다. 네 음은 보통 펼치며 바이올린보다 어렵다. 나누기(divisi)는 연주자가 여럿일 때의 대안으로만 낸다. 피치카토 화음에는 적용하지 않는다."
+   },
+   "VLA-R-04": {
+    "verdict": "agree"
+   },
+   "VLA-R-05": {
+    "verdict": "restate",
+    "problem": "note에서 한 자리의 폭을 반음 5개로 가정했다. VLA-R-04는 바이올린의 반음 5개 기준을 쓰지 않는다고 하고 VLA-I-017은 보류라 서로 어긋난다.",
+    "proposed_rule": "선율은 손 자리를 덜 옮기고 가까운 줄을 쓰는 배정을 예로 먼저 보여 준다. 셈에 쓴 한 자리의 폭은 비올라에서 확인되지 않은 가정이라고 함께 알린다. 운지는 하나로 정해지지 않는다."
+   },
+   "VLA-R-06": {
+    "verdict": "agree"
+   },
+   "VLA-R-07": {
+    "verdict": "agree"
+   },
+   "VLA-R-08": {
+    "verdict": "agree"
+   },
+   "VLA-R-09": {
+    "verdict": "agree",
+    "problem": "VLA-I-045가 풀리면 nature를 첼로의 VCL-R-09(uncommon)와 맞춘다."
+   },
+   "VLA-R-10": {
+    "verdict": "agree"
+   },
+   "VLA-R-11": {
+    "verdict": "agree"
+   },
+   "VLA-R-12": {
+    "verdict": "agree"
+   }
+  },
+  "mixing": [
+   "VLA-R-05: 비올라의 한 자리 폭을 반음 5개로 가정했다. VLA-R-04가 쓰지 않겠다고 한 바이올린 기준과 같은 숫자다.",
+   "VCL-I-016의 근거 [2](vn_mymt_g7.txt)는 바이올린 파트의 예를 설명하는 글이다. 악기군 자료로만 세어야 한다. VLA-I-015의 근거 [2]도 같다."
+  ],
+  "image": "가장 낮은 음 C3(48, 알토 음자리표), 가장 높은 음 C7(96, 높은음자리표의 덧줄 음). 8va 표시는 보이지 않는다.",
+  "release": [
+   "두 악기의 range_general_midi[0]: conditions가 비어 있다. 주장의 범위에 있는 '표준 조율'과 스코르다투라 제외가 빠져 절대 최저음으로 읽힌다.",
+   "cello transposition_semitones: conditions가 비어 있다. 옛 악보의 높은음자리표가 한 옥타브 높게 적힌 경우가 있다는 VCL-I-005의 범위가 빠졌다.",
+   "viola physical_limits.fingering: 값 '바이올린과 거의 같음'만 나가고 '간격만 더 벌린다'가 빠졌다. 바이올린의 손 폭을 그대로 써도 된다고 읽힐 수 있다.",
+   "viola polyphony: 이웃한 줄 조건이 보류(VLA-I-014)라는 말이 없어, 떨어진 두 줄의 겹음도 활로 된다고 읽힐 수 있다.",
+   "cello polyphony: '한 번에 한 음만 쓴다'로 막혀 있다. VCL-I-013의 보류를 다시 보면 달라질 칸이다.",
+   "두 악기의 techniques.unconfirmed에 승인된 주장(VLA-I-015, VLA-I-034, VCL-I-016, VCL-I-040 등)과 보류 주장(VLA-I-026, VCL-I-044 등)이 섞여 있다. 악기 사실이 확인되지 않은 것으로 읽힌다. '음원에서 확인되지 않음'과 '주장 보류'를 나누는 것이 좋다.",
+   "두 악기의 physical_limits에 한계가 아닌 관습이나 쉬움의 정도(open_double_stop, fingering, natural_partials, slur_capacity)가 들어 있다. nature를 함께 싣지 않으면 물리 한계로 읽힌다.",
+   "두 악기의 notation: 음자리표 값과 'sul C'라는 문자열이 같은 필드에 있어 'sul C'가 무엇의 값인지 알 수 없다. 줄 지정 필드로 나누는 것이 좋다.",
+   "cello family: 값의 '테너·베이스'가 문장에 없다(VCL-I-007).",
+   "음원 규칙 VCE-R-05: 6.58 dB 작아지고 18.95 dB 커진다는 것이 무엇에 견준 값인지 적혀 있지 않다. 이웃한 velocity와의 차이인지 밝혀야 한다. 나머지 VAE-R, VCE-R은 말이 분명하다."
+  ],
+  "missing": [
+   "VCL-I-013(두 음 동시, T1)은 백과뿐이라고 보류했으나 비백과 단체 둘이 첼로를 이름으로 든다. vn_st_02a.txt 55~59줄: 'playing two notes simultaneously on a bowed stringed instrument such as a violin, a viola, a cello ... two separate strings are bowed or plucked simultaneously'. vn_tor_left-hand-techniques.txt 39줄: 'The most difficult double stop to play in tune on violin, viola, and cello is the perfect fifth'. 비올라의 VLA-I-012는 같은 TOR 문장을 직접 근거로 세었다.",
+   "VCL-I-014(서로 다른 줄에 한 음씩, limit)도 같은 Stevens 문장('two separate strings')과 TOR 32줄('All of the notes in a given multiple stop must be playable on adjacent strings in the same position'), 45줄(violin, viola, or cello 지침)로 기준을 채울 수 있다. 풀리면 VCL-R-02를 비올라처럼 hard로 올릴지 다시 봐야 한다.",
+   "VCL-I-018(네 음 동시 불가)은 다시 볼 만하다. TOR 44줄은 네 음 동시 발음이 'possible only on violin and viola'라고 하고, vn_st_02a.txt 69~71줄은 네 음을 정확히 동시에 내는 것이 'impossible'이라고 한다. 다만 Stevens의 그 문장은 활현악기 일반의 말이라 첼로를 직접 말한 것으로 셀지 정해야 한다.",
+   "VLA-I-033(레가토)은 승인할 수 있다. va_hug_bowing.txt 73줄 'slurred notes played in a single bow, without breaks'와 vn_st_02b.txt 42~45줄 'In a single bow, without breaks'가 있다. 첼로는 같은 근거로 VCL-I-039를 승인했다.",
+   "VLA-I-026(스타카토)은 승인할 수 있다. va_hug_bowing.txt 81줄 'Short notes, alternate bows.'와 vn_st_02b.txt 70~73줄 'detached and distinctly separate manner, with silence making up the latter part'가 있다.",
+   "VLA-I-045(한 활의 양)는 적어도 조건부로 풀 수 있다. TOR 29줄이 tempo와 dynamics를 들고 시간표를 violin and viola로 한정하며, vn_st_02a.txt 104줄은 'Limit to how many notes can be slurred (tempi, dynamic)'라고 한다. 첼로는 같은 자료로 VCL-I-051을 조건부로 두었다.",
+   "VLA-I-027(왼손 피치카토)의 앞부분은 va_hug_plucking.txt 55줄과 vn_st_02b.txt 214~217줄('LH Pizz', 'most successful on open string while RH is bowing')로 받칠 수 있다. + 표기는 비올라 쪽 본문에서 Hugill만 확인했으니 떼어 내야 한다.",
+   "VCL-I-021(엄지 포지션에서 4도)은 T2 기준을 채울 수 있다. vc_tor.txt 25줄 'In thumb position, however, a span of a fourth can be reached'와 vc_wiki_thumb.txt 19·24줄(엄지 A, 셋째 손가락 D)이 맞는다.",
+   "네 음 동시 발음을 두고 Stevens(불가능)와 TOR(바이올린·비올라는 가능)이 갈리는데 비올라 주장에 적혀 있지 않다.",
+   "승인·조건부 주장에는 nature 칸이 묶음에 나오지 않아 맞는지 확인할 수 없다. 보류 주장의 nature에서는 관습을 한계로 적은 뚜렷한 잘못을 찾지 못했다."
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "VLA-I-015": "비교 검토: 독주에서 활로 켤 때의 말인데 범위가 넓음",
+   "VLA-I-020": "비교 검토: 두 단체가 함께 받치는 것은 C현뿐이다. G현은 자료가 다르다",
+   "VLA-I-026": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂",
+   "VLA-I-033": "비교 검토가 찾은 둘째 단체의 근거로 보류를 풂. 첼로와 같은 기준으로 맞춤"
+  },
+  "not_accepted": {
+   "VLA-I-027": "왼손 피치카토는 보류로 둠. 표기까지 함께 말하는 문장을 나누지 않았다"
+  },
+  "release": "physical_limits와 notation 칸을 나누라는 의견은 배포 도구를 고쳐야 해서 받지 않고 보고서에 적었다"
+ },
+ "reread": {
+  "prompt": "docs/ike/prompts/reread_bowed.txt",
+  "usage_both_instruments": {
+   "seconds": 27,
+   "new_tokens": 15679,
+   "output_tokens": 3380
+  },
+  "claims": {
+   "VLA-I-015": {
+    "verdict": "agree",
+    "note": "Hugill 비올라 쪽이 독주의 세 음을 직접 말하고, TOR는 forte 이상과 약 0.5초 이하를, My Music Theory는 보통 펼친다는 점을 받친다. My Music Theory의 예는 바이올린 악보다."
+   },
+   "VLA-I-020": {
+    "verdict": "agree",
+    "note": "Stevens의 C현(Characteristic, somber, austere)과 G현(Non descript)은 비올라 항목의 값이 맞다. '풍부함'은 C현만이 아니라 Philharmonia가 낮은 줄들에 대해 한 말이다."
+   },
+   "VLA-I-026": {
+    "verdict": "agree",
+    "note": "T2를 채운다. 비백과 단체 둘(Philharmonia/Hugill, Stevens)이 정의를 받치고, Hugill은 비올라 쪽 자료라 악기군 자료뿐인 경우가 아니다. 다만 Hugill 문장은 바이올린 쪽과 같고, Stevens 인용문에는 비올라 이름이 없다. TOR 인용문은 정의가 아니라 줄 위에서 켠다는 내용이라 partial이 맞다."
+   },
+   "VLA-I-033": {
+    "verdict": "agree",
+    "note": "T2를 채운다. 비백과 단체 둘(Philharmonia/Hugill, Stevens)이 한 활과 끊김 없음을 받치고, Hugill은 비올라 쪽 자료다. 다만 Hugill 문장은 바이올린 쪽과 같고, Stevens 인용문에는 비올라 이름이 없다. TOR 인용문은 이음줄이 한 활이라는 점만 받치므로 partial이 맞다."
+   }
+  },
+  "rules": {
+   "VLA-R-03": {
+    "verdict": "agree",
+    "problem": "고칠 것은 없다. 다만 '네 음은 바이올린보다 어렵다'는 VLA-I-016에 기대는데 그 주장이 이 묶음에 없어 확인할 수 없다. 세 음 부분은 VLA-I-015와 맞는다."
+   },
+   "VLA-R-05": {
+    "verdict": "agree",
+    "problem": "고칠 것은 없다. 다만 연결된 VLA-I-053과 VLA-I-046이 이 묶음에 없어 근거와의 일치는 확인할 수 없다. 규칙은 권고이고 폭이 가정임을 밝힌다."
+   }
+  }
+ }
+}
