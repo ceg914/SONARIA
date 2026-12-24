@@ -1,0 +1,2425 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "piano",
+ "profile_id": "profile.piano.modern_acoustic",
+ "default_subject": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-24",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/piano/blind.json": "100593b65ff5c87d33e974e3a0aedef0b5ca8e475b50895843beccbc9ae05f49",
+   "docs/ike/piano/blind_questions.json": "aeeb2877fd5c4302ecbe012af1eccd53e7deeba50520277e56c050cc897bb478",
+   "docs/ike/common/piano_source_pool.json": "c9a6393ec10792889149b4ee5f7ee93fbb9f6ec016d6107ce4d16777dc0d9959"
+  },
+  "git_commit": "fa370e4"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-EU-11-2",
+   "title": "11-2-hitting-strings-the-piano-and-its-relatives — Euphonics (Jim Woodhouse)",
+   "url": "https://euphonics.org/11-2-hitting-strings-the-piano-and-its-relatives/",
+   "kind": "secondary",
+   "origin_group": "euphonics",
+   "accessed": "2026-12-24",
+   "cache_stem": "eu_11_2",
+   "text_sha256": "b58810abd68ac7b8a388bbe121d8c14b4416883e72c3e4a35aca761340579264"
+  },
+  {
+   "source_id": "SRC-EU-7-3",
+   "title": "7-3-multiple-strings-and-double-decays — Euphonics (Jim Woodhouse)",
+   "url": "https://euphonics.org/7-3-multiple-strings-and-double-decays/",
+   "kind": "secondary",
+   "origin_group": "euphonics",
+   "accessed": "2026-12-24",
+   "cache_stem": "eu_7_3",
+   "text_sha256": "6d4b8e7abe564153d7908e7b5427918e73ce50364e489d64615235e06dfb8c0d"
+  },
+  {
+   "source_id": "SRC-FPP-II23",
+   "title": "Fundamentals of Piano Practice II.23 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_procedures/II.23.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_II23",
+   "text_sha256": "4beb08300c3db4cd512a533c198c1bdd5ce58fe4fff36063ed3e754bbda266a9"
+  },
+  {
+   "source_id": "SRC-FPP-II24",
+   "title": "Fundamentals of Piano Practice II.24 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_procedures/II.24.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_II24",
+   "text_sha256": "2877da6037604c91d5a1966e1c8a5a5fc9a0786c35fe3ba924c1ff27c3831734"
+  },
+  {
+   "source_id": "SRC-FPP-III1",
+   "title": "Fundamentals of Piano Practice III.1 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_topics/III.1.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_III1",
+   "text_sha256": "1885f14c75b8db6d4b064b730b1008b029b7bc9259ad77f7cef09e457ee8e34f"
+  },
+  {
+   "source_id": "SRC-FPP-III3",
+   "title": "Fundamentals of Piano Practice III.3 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_topics/III.3.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_III3",
+   "text_sha256": "e531c959890dbf5ee3a727e779df865f89b70aa127990940abc8f81dccd941e0"
+  },
+  {
+   "source_id": "SRC-FPP-III5",
+   "title": "Fundamentals of Piano Practice III.5 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_topics/III.5.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_III5",
+   "text_sha256": "3f0ebf9e4abee5ff0682b0a9dc58eaa0ad5a54896ab9770af686352ae2d0423e"
+  },
+  {
+   "source_id": "SRC-FPP-T5",
+   "title": "Fundamentals of Piano Practice 2.5 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter2/CH2.5.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_t5",
+   "text_sha256": "1771df364252d85e39cd70a4c145b490e6db426e4ae30e1f0f074a9d9452a415"
+  },
+  {
+   "source_id": "SRC-INTMUS-TRANSP",
+   "title": "Instrument Transposition and Range — Integrated Music Theory",
+   "url": "https://intmus.github.io/inttheory/12-reading-scores/a1-insttransandrange.html",
+   "kind": "secondary",
+   "origin_group": "intmus",
+   "accessed": "2026-12-24",
+   "cache_stem": "intmus_transp",
+   "text_sha256": "0321e3490285e757055cb33382e67cb58c4cbbd11a0f1ec3c0fd3abed2fdccb3"
+  },
+  {
+   "source_id": "SRC-KTH-ASKE-KEYBOTT",
+   "title": "Five Lectures on the Acoustics of the Piano — askenflt/keybott",
+   "url": "https://www.speech.kth.se/music/5_lectures/askenflt/keybott.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_aske_keybott",
+   "text_sha256": "caf85e98a88d95d9588ef41369944817c604dc8ffc6ef8bab12dd7fcb9c3b120"
+  },
+  {
+   "source_id": "SRC-KTH-ASKE-MEASURE",
+   "title": "Five Lectures on the Acoustics of the Piano — askenflt/measure",
+   "url": "https://www.speech.kth.se/music/5_lectures/askenflt/measure.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_aske_measure",
+   "text_sha256": "caf6ba3a47153868e1469d439618aaa0107d16302e29718598a5e6e3167103b0"
+  },
+  {
+   "source_id": "SRC-KTH-ASKE-MOTIONS",
+   "title": "Five Lectures on the Acoustics of the Piano — askenflt/motions",
+   "url": "https://www.speech.kth.se/music/5_lectures/askenflt/motions.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_aske_motions",
+   "text_sha256": "8d6403dd0e10bc3fcbfea35b92eafe43d5228c49ab3d4f47889b09cd4c72ff4a"
+  },
+  {
+   "source_id": "SRC-KTH-ASKE-NONLINEA",
+   "title": "Five Lectures on the Acoustics of the Piano — askenflt/nonlinea",
+   "url": "https://www.speech.kth.se/music/5_lectures/askenflt/nonlinea.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_aske_nonlinea",
+   "text_sha256": "b2f143b99ce47f20e6795338830afab03359a8e199ec6b0e9a8f3a8c2f8125fe"
+  },
+  {
+   "source_id": "SRC-KTH-CONK-STRINGS",
+   "title": "Five Lectures on the Acoustics of the Piano — conklin/strings",
+   "url": "https://www.speech.kth.se/music/5_lectures/conklin/strings.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_conk_strings",
+   "text_sha256": "c0887e85ddd86181c3d6d6c974936930e1160c726944c0315f468ffdf18ce501"
+  },
+  {
+   "source_id": "SRC-KTH-HALL-COMPARE",
+   "title": "Five Lectures on the Acoustics of the Piano — hall/compare",
+   "url": "https://www.speech.kth.se/music/5_lectures/hall/compare.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_hall_compare",
+   "text_sha256": "6e797acf9126e4ac448db803281a1c122368326b69d1e0b40b1e5bd1e8e38dc8"
+  },
+  {
+   "source_id": "SRC-KTH-INTR-INTROD",
+   "title": "Five Lectures on the Acoustics of the Piano — introd/introd",
+   "url": "https://www.speech.kth.se/music/5_lectures/introd/introd.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_intr_introd",
+   "text_sha256": "d3d1782410947ccaa7f214610c42f0e565573c6aadf5b08c518d7eca3cfd61b8"
+  },
+  {
+   "source_id": "SRC-KTH-WEIN-MOTION",
+   "title": "Five Lectures on the Acoustics of the Piano — weinreic/motion",
+   "url": "https://www.speech.kth.se/music/5_lectures/weinreic/motion.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_wein_motion",
+   "text_sha256": "9ac3dab65c861304ceb716d00c0f6a09845868a22bb82d9e2db599172a1ffdb5"
+  },
+  {
+   "source_id": "SRC-PB-ALTERNATIVELY-SIZED-KEYBOARD",
+   "title": "alternatively sized keyboards a university experience — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/alternatively-sized-keyboards-a-university-experience",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_alternatively-sized-keyboard",
+   "text_sha256": "121feebbbcbae65868d2fb97c7fa2847f82b3212888d08234aa22f42962ed4f2"
+  },
+  {
+   "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+   "title": "digital piano basics part 1 — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/digital-piano-basics-part-1",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_digital-piano-basics-part-1",
+   "text_sha256": "1a95ed43643e5106dc9357c15a55348204a913389a5fc10d653b2b0967ad2678"
+  },
+  {
+   "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-2",
+   "title": "digital piano basics part 2 — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/digital-piano-basics-part-2",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_digital-piano-basics-part-2",
+   "text_sha256": "69cb5ddeaf2ea8931b224b43ac1cbddf018ef5338fc8bf402e4a4b78e9671c31"
+  },
+  {
+   "source_id": "SRC-PB-PIANO-TUNING-AN-INTRODUCTION",
+   "title": "piano tuning an introduction — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/piano-tuning-an-introduction",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_piano-tuning-an-introduction",
+   "text_sha256": "8bb81244ab1c290970d6a9f233dbdb1d3f8e8d5615d29ce475049922c3a5f8c1"
+  },
+  {
+   "source_id": "SRC-ST-13",
+   "title": "HMU397 notes 13 (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_13.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-24",
+   "cache_stem": "st_13",
+   "text_sha256": "cb159724753a29f641d7882524cd3cdfe4da3e801e816463d3e9f09baca2826c"
+  },
+  {
+   "source_id": "SRC-TOR-INTRODUCTION",
+   "title": "Keyboard | introduction — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/keyboard/introduction",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "tor_introduction",
+   "text_sha256": "db65c03471e31325f8c0d51d39008426b9fcdd073d911f0d6c9e9f0627541617"
+  },
+  {
+   "source_id": "SRC-TOR-PIANO",
+   "title": "Keyboard | piano — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/keyboard/piano",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "tor_piano",
+   "text_sha256": "809b4db3505f35eb34e7e52cdd88406abff495118cf338e004edd50760eedcdf"
+  },
+  {
+   "source_id": "SRC-WIKI-PIANO",
+   "title": "Piano — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Piano",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Piano",
+   "text_sha256": "0fee921830b5cbaa37126cc938b950a1720cb119bbd93a90029ddc9c922a77b7"
+  },
+  {
+   "source_id": "SRC-WIKI-PIANO-PEDALS",
+   "title": "Piano pedals — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Piano_pedals",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Piano_pedals",
+   "text_sha256": "516094ff8967013f6e4d556f357eb7f1049845d7bffe6494a81498ef49661f97"
+  },
+  {
+   "source_id": "SRC-WIKI-SUSTAIN-PEDAL",
+   "title": "Sustain pedal — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sustain_pedal",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Sustain_pedal",
+   "text_sha256": "1c69c46b17afbac3d9e971523dccf06b7290bd848d158a3ac8e3066c018b03ee"
+  },
+  {
+   "source_id": "SRC-YAM-MECHANISM3",
+   "title": "Musical Instrument Guide: Piano — mechanism 3 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_mechanism3",
+   "text_sha256": "58cbb17c15ed7eebcc0218e41556232bdce785db693e047d533ccbfcf5800bac"
+  },
+  {
+   "source_id": "SRC-YAM-MECHANISM4",
+   "title": "Musical Instrument Guide: Piano — mechanism 4 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism004.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_mechanism4",
+   "text_sha256": "87f9dd678e1d513cfc799320499b51892e89b805a4c1e332a7b187bf7e751e81"
+  },
+  {
+   "source_id": "SRC-YAM-SELECTION1",
+   "title": "Musical Instrument Guide: Piano — selection 1 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/selection/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_selection1",
+   "text_sha256": "8b3eceaa263e9d54858c276e65697738c747c05d8e5b68a0e95a920bec8bc84d"
+  },
+  {
+   "source_id": "SRC-YAM-TRIVIA7",
+   "title": "Musical Instrument Guide: Piano — trivia 7 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/trivia/trivia007.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_trivia7",
+   "text_sha256": "a6b6967c0700a5c8b3790b6a7c127fe971b004a8ba30919320d967c910365242"
+  }
+ ],
+ "subject_terms": [
+  "piano",
+  "pianos",
+  "keyboard"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "sustain_pedal",
+   "label": "서스테인(댐퍼) 페달",
+   "instrument_claim": "PNO-I-016",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "half_pedal",
+   "label": "반 페달",
+   "instrument_claim": "PNO-I-018",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato_pedal",
+   "label": "페달 갈아 밟기",
+   "instrument_claim": "PNO-I-019",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "soft_pedal",
+   "label": "소프트(왼쪽) 페달",
+   "instrument_claim": "PNO-I-021",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "trill",
+   "label": "트릴",
+   "instrument_claim": "PNO-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토",
+   "instrument_claim": "PNO-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "instrument_claim": "PNO-I-029",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "arpeggio",
+   "label": "아르페지오와 음계의 엄지 옮김",
+   "instrument_claim": "PNO-I-030",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "rolled_chord",
+   "label": "펼친 화음",
+   "instrument_claim": "PNO-I-031",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "PNO-I-001",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "표준 88건 피아노의 가장 낮은 음은 A0(21)이다.",
+   "scope": "표준 88건. 97건, 102건 같은 확장 건반과 85건은 다룸 밖",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-INTR-INTROD",
+     "locator": "본문 7117번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Today a piano with a standard setup of 88 keys will cover more than seven octaves (A0 = 27.5 Hz to C8 = 4186 Hz)",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 35450번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range A-1 to C7",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(원문 c3=mid)",
+     "note": "같은 강의의 음역 줄이 가운데 도를 c3으로 적는다"
+    },
+    {
+     "source_id": "SRC-YAM-TRIVIA7",
+     "locator": "본문 407번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "By the 1890s, today's modern keyboard had become established with 88 keys spanning 7¼ octaves (from 2A to C5; 27.5 Hz to 4,186 Hz*).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "야마하 표기. 원문에 적힌 27.5 Hz는 A0, 4,186 Hz는 C8로 환산"
+    },
+    {
+     "source_id": "SRC-WIKI-PIANO",
+     "locator": "본문 41645번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most modern pianos have 52 white keys and 36 black keys, for a total of 88 keys (seven octaves plus a minor third, from A0 to C8).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "midi": 21,
+    "note": "A0"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "P01",
+     "match": "same",
+     "ref": "docs/ike/piano/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-002",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "표준 88건 피아노의 가장 높은 음은 C8(108)이다.",
+   "scope": "표준 88건. 확장 건반과 85건은 다룸 밖",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-INTR-INTROD",
+     "locator": "본문 7117번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Today a piano with a standard setup of 88 keys will cover more than seven octaves (A0 = 27.5 Hz to C8 = 4186 Hz)",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 35450번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range A-1 to C7",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(원문 c3=mid)",
+     "note": "같은 강의의 음역 줄이 가운데 도를 c3으로 적는다"
+    },
+    {
+     "source_id": "SRC-YAM-TRIVIA7",
+     "locator": "본문 407번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "By the 1890s, today's modern keyboard had become established with 88 keys spanning 7¼ octaves (from 2A to C5; 27.5 Hz to 4,186 Hz*).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "야마하 표기. 원문에 적힌 27.5 Hz는 A0, 4,186 Hz는 C8로 환산"
+    },
+    {
+     "source_id": "SRC-WIKI-PIANO",
+     "locator": "본문 41645번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most modern pianos have 52 white keys and 36 black keys, for a total of 88 keys (seven octaves plus a minor third, from A0 to C8).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "midi": 108,
+    "note": "C8"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "P01",
+     "match": "same",
+     "ref": "docs/ike/piano/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-003",
+   "layer": "physical",
+   "profile_field": "structure.keyboard",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "현대 피아노의 건반은 보통 88개다(흰 건반 52개, 검은 건반 36개).",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-INTR-INTROD",
+     "locator": "본문 7117번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Today a piano with a standard setup of 88 keys will cover more than seven octaves (A0 = 27.5 Hz to C8 = 4186 Hz)",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TRIVIA7",
+     "locator": "본문 407번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "By the 1890s, today's modern keyboard had become established with 88 keys spanning 7¼ octaves (from 2A to C5; 27.5 Hz to 4,186 Hz*).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-PIANO",
+     "locator": "본문 41645번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most modern pianos have 52 white keys and 36 black keys, for a total of 88 keys (seven octaves plus a minor third, from A0 to C8).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "keys": 88,
+    "white": 52,
+    "black": 36
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 85·92·97·102·108건, extra keys / 범위: 받아 둔 본문 152개 / 결과: 5곳. 옛 85건과 뵈젠도르퍼 임페리얼 같은 확장 건반이 있다. 그래서 \"보통\"이라고 적는다"
+  },
+  {
+   "id": "PNO-I-004",
+   "layer": "physical",
+   "profile_field": "transposition_semitones",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "피아노는 이조하지 않는다. 적은 음과 나는 음이 같다.",
+   "scope": "보통의 악보",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-INTMUS-TRANSP",
+     "locator": "본문 6090번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "they read and sound at the pitch written. This group includes: voice piano violin viola",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "P02",
+     "match": "same",
+     "ref": "docs/ike/piano/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "피아노가 이조하지 않는다고 직접 말하는 다른 비백과 단체의 자료"
+  },
+  {
+   "id": "PNO-I-005",
+   "layer": "performance",
+   "profile_field": "notation",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "두 단으로 적고, 보통 위 단은 오른손과 높은음자리표, 아래 단은 왼손과 낮은음자리표다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 1798번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "this is normally notated on two staves, so that the right hand plays the music on the top staff, and the left hand plays the music on the bottom one.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "두 손으로 치는 건반 음악을 말함",
+     "family_scope": {
+      "family": "건반악기",
+      "includes": "Keyboard | Introduction Keyboard instruments are designed to be polyphonic",
+      "exceptions": "찾은 말: three staves, both hands, one staff / 범위: 이 문서와 tor_piano / 결과: 안쪽 성부를 오른손이 맡는 예가 있음. 피아노를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "피아노 악보의 보표를 이름으로 말하는 비백과 자료. 지금 근거는 건반악기 전체를 말함"
+  },
+  {
+   "id": "PNO-I-006",
+   "layer": "physical",
+   "profile_field": "polyphony",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "한 사람이 한꺼번에 칠 수 있는 음은 두 손의 손가락이 누를 수 있는 만큼이다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 311번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "giving one performer the ability to play as many notes simultaneously as the fingers of two hands (and in some cases two hands and feet) can manage.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "건반악기 전체를 말함. 물리 T1이라 악기군 자료로 세지 않음"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 2484번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "It is possible for the thumb to play two notes simultaneously",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "열 음이 절대 한계가 아니라는 근거"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "P03",
+     "match": "same",
+     "ref": "docs/ike/piano/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "피아노를 직접 말하는 비백과 단체 2곳. 엄지로 두 음을 칠 수 있다는 말이 있어 10음을 한계로 쓰지 않음"
+  },
+  {
+   "id": "PNO-I-007",
+   "layer": "physical",
+   "profile_field": "family",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "피아노는 해머로 줄을 쳐서 소리 내는 건반악기다. 줄을 울리므로 현악기로도, 치는 방식 때문에 타악기로도 불린다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-INTR-INTROD",
+     "locator": "본문 2915번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The piano is a representative example among the string instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 519번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The piano is a percussion mechanism masquerading as a sustaining, lyric instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 1000번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Felt hammers are thrown freely at the strings by the keyboard mechanism",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "sound": "해머로 치는 줄",
+    "control": "건반"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: piano is not a string/percussion/keyboard / 범위: 받아 둔 본문 152개 / 결과: 0곳. 부정하는 말 없음. 부르는 갈래만 다르다"
+  },
+  {
+   "id": "PNO-I-008",
+   "layer": "physical",
+   "profile_field": "structure.action",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "건반을 누르면 액션이 펠트 해머를 줄 쪽으로 던진다. 해머는 줄에 닿기 직전에 건반과 이어진 부품에서 풀려나고, 친 뒤 튕겨 나온다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 1000번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Felt hammers are thrown freely at the strings by the keyboard mechanism; the only thing the performer can control is the velocity at which the hammers are launched, and how long the resulting tone is allowed to ring.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-KTH-ASKE-MEASURE",
+     "locator": "본문 1946번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Much later, only a few milliseconds before hammer-string contact, the tail end of the jack reaches the escapement dolly, and the top of the jack starts to withdraw from the hammer roller.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "그랜드 액션을 잰 글"
+    },
+    {
+     "source_id": "SRC-KTH-ASKE-KEYBOTT",
+     "locator": "본문 3515번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This adjustment determines mainly how long the free flight of the hammer before string contact will last.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "풀려난 뒤에도 해머 자루의 휨이 풀리며 몇 mm는 가속된다",
+     "source": "Fundamentals of Piano Practice III.1",
+     "reason": "건반과 떨어진다는 점은 같다. 그 뒤가 완전히 자유로운 비행인지만 다르며 문장은 그 점을 말하지 않는다",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": "이스케이프먼트(렛오프)",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: hammer remains/stays in contact, held against / 범위: 받아 둔 본문 152개 / 결과: 8곳. 해머가 줄에 잠깐 닿아 있는 시간(접촉 시간)을 말하는 문장이었다. 친 뒤에도 눌러 붙어 있다는 말은 없음"
+  },
+  {
+   "id": "PNO-I-009",
+   "layer": "performance",
+   "profile_field": "timbre.velocity",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "세게 치면 소리가 커질 뿐 아니라 높은 배음이 늘어 더 밝아진다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-ASKE-NONLINEA",
+     "locator": "본문 311번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This means that a note in forte not only is an amplified version of the same note in piano, but also contains many more high frequency partials.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-KTH-HALL-COMPARE",
+     "locator": "본문 2934번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The first case is not merely louder, it has a brighter tone quality as well.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+     "locator": "본문 6519번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Striking a string harder results in a larger number and greater prominence of higher overtones, which, in addition to making the sound louder, give the tone more “edge.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-EU-11-2",
+     "locator": "본문 29285번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "These changes in force spectrum make it hardly surprising that the sound gets brighter as the striking speed is increased.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "세게 칠수록 밝음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-010",
+   "layer": "physical",
+   "profile_field": "physical_limits.damper",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "건반을 누르면 그 음의 댐퍼가 줄에서 들리고, 건반을 놓으면 내려와 소리를 멈춘다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 2214번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A set of dampers, one for each pitch, rests on the strings; each damper is raised by depressing the key (in tandem with the launching of the hammer), and is dropped on the string as the key is released.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-EU-11-2",
+     "locator": "본문 19878번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "At the same time, all the time the key is depressed a damper is lifted off the relevant string(s) so that vibration is possible.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-FPP-III1",
+     "locator": "본문 3849번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lift causes the damper to fall onto the strings and terminate the sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "건반을 놓으면 멈춤",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-011",
+   "layer": "physical",
+   "profile_field": "physical_limits.undamped_top",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "맨 위 한 옥타브 반쯤의 음에는 댐퍼가 없다. 어디서부터인지는 악기마다 다르다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 2417번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The strings of the top octave and a half or so do not have dampers; the top damper note on small grands is usually Eb6; on concert grands, dampers may run up to G6.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "댐퍼가 없는 높은 음을 말하는 다른 단체의 자료. 업라이트를 말한 자료도 없음"
+  },
+  {
+   "id": "PNO-I-012",
+   "layer": "physical",
+   "profile_field": "structure.strings",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음 하나에 줄이 하나에서 셋까지 있다. 가장 낮은 음들은 한 줄, 그 위는 두 줄, 가운데와 높은 음은 세 줄이다. 바뀌는 자리는 설계마다 다르다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-MECHANISM4",
+     "locator": "본문 321번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For the tenor and treble notes, three strings are strung for each key, and for bass notes, the number of strings per note decreases from three, to two, and then to one as you approach the lowest bass notes.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 6728번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pitches from around G1 to C3 are double-strung, and the bottom 10 pitches or so are created by single wound strings.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+     "locator": "본문 5164번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Depending on the piano’s scale design, a couple of octaves up from the bottom of the keyboard it switches to two strings per note, each wound with a lighter copper wire.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "strings_per_note": [
+     1,
+     2,
+     3
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: four strings per/for each / 범위: 받아 둔 본문 152개 / 결과: 1곳. 한 곳. Euphonics의 해머 계산에서 줄 묶음을 2·3·4개로 넓게 말한 문장이다. 보통의 피아노가 네 줄이라는 말은 아님"
+  },
+  {
+   "id": "PNO-I-013",
+   "layer": "physical",
+   "profile_field": "structure.bass_strings",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "낮은 줄은 강철 심에 구리선을 감아 무겁게 만든다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-INTR-INTROD",
+     "locator": "본문 22678번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "either by wrapping a rather thin steel core with copper",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+     "locator": "본문 5295번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "each wound with a lighter copper wire.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "구리선을 감은 줄",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: iron/brass/aluminum wound / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음"
+  },
+  {
+   "id": "PNO-I-014",
+   "layer": "physical",
+   "profile_field": "envelope.two_stage",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "친 음은 곧바로 줄어들기 시작한다. 처음에는 빠르게, 나중에는 느리게 줄어드는 두 단계다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-WEIN-MOTION",
+     "locator": "본문 1365번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The decay process is divided into two parts; an initial attack part with a fast decay (\"prompt sound\") followed by a sustained part with slow decay (\"aftersound\").",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-FPP-II24",
+     "locator": "본문 8839번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The horizontally polarized standing waves produce the after-sound which gives the piano its long sustain.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "느린 뒷부분만 말함"
+    },
+    {
+     "source_id": "SRC-EU-7-3",
+     "locator": "본문 16312번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Both the curves in this plot show a characteristic double decay: a fast initial decay, giving way to a much slower decay in the tail of the note.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "stages": [
+     "빠른 감쇠",
+     "느린 감쇠"
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "Euphonics의 그래프는 계산 모형과 피아노 줄 묶음을 다룬 절에 있다"
+  },
+  {
+   "id": "PNO-I-015",
+   "layer": "physical",
+   "profile_field": "envelope.register",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "높은 음일수록 빨리 사라진다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 1778번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The piano tone in the lower and middle registers decays very rapidly at louder dynamic levels",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "음역이 아니라 셈여림에 따른 차이"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "음역별 감쇠 시간을 말하는 자료. 음원에서 잰 감쇠는 악기 지식의 근거로 쓰지 않는다"
+  },
+  {
+   "id": "PNO-I-016",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "오른쪽(댐퍼·서스테인) 페달은 댐퍼를 모두 들어, 건반을 놓아도 음이 이어지게 한다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 2929번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The entire assemblage of dampers can be raised as a unit by the rightmost pedal, the damper pedal.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 2474번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Dampers remain lifted even if the fingers are taken off the keys, sustaining all played notes.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "그랜드와 업라이트의 설명에 같은 문장이 한 번씩 있다"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 35809번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When this pedal is pressed, a mechanism lifts the damper off the strings and allows them to vibrate.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "sustain_pedal"
+  },
+  {
+   "id": "PNO-I-017",
+   "layer": "physical",
+   "profile_field": "envelope.sympathetic",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "댐퍼를 모두 들면 치지 않은 줄도 함께 울려 소리에 울림을 더한다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 3256번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "but also allows all the strings of the instrument to ring in sympathetic vibration with the struck strings, adding reinforcement and ambience to the sound.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+     "locator": "본문 7677번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This results in a weak sympathetic or resonant vibration of the strings of the related notes, and adds another dimension to the sound.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-FPP-II23",
+     "locator": "본문 4618번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For example, if you want as many sympathetic strings to vibrate as possible, depress the pedal before playing the note.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "배음이 겹치는 줄이 약하게 울린다",
+     "source": "Piano Buyer",
+     "reason": "모든 줄이 울릴 수 있다는 TOR의 말과 크기를 다르게 볼 뿐이다",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": "공명",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-018",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "댐퍼 페달은 끝까지 밟는 것과 떼는 것 사이의 깊이로도 쓴다(반 페달).",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 3440번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the damper pedal can be used in differing degrees of engagement (the term “half-pedal” actually covers a wide range of possibilities)",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+     "locator": "본문 18500번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The acoustic piano’s sustain-pedal mechanism can move the dampers from a position of rest on the strings to a position completely clear of the strings — or anywhere in between.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "half_pedal"
+  },
+  {
+   "id": "PNO-I-019",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "화음이 바뀔 때 페달을 재빨리 뗐다가 다시 밟으면 흐려짐을 줄이면서 이을 수 있다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-FPP-II23",
+     "locator": "본문 5021번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "You can get a legato effect without too much blurring by rapidly lifting and depressing the pedal every time the chord changes.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "화음마다 페달을 바꾸는 법을 말하는 다른 단체의 자료",
+   "technique": "legato_pedal"
+  },
+  {
+   "id": "PNO-I-020",
+   "layer": "performance",
+   "profile_field": "techniques.pedal_connection",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "손가락으로 이을 수 없는 음도 댐퍼 페달로 이을 수 있다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-FPP-II23",
+     "locator": "본문 5021번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "You can get a legato effect without too much blurring by rapidly lifting and depressing the pedal every time the chord changes.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-PIANO-PEDALS",
+     "locator": "본문 1526번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The damper pedal has the secondary function of allowing the player to connect into a legato texture notes that otherwise could not thus be played.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-SUSTAIN-PEDAL",
+     "locator": "본문 1120번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This lets the pianist sustain notes that would otherwise be out of reach, for instance in accompanying chords",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "페달로 이음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-021",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "왼쪽(소프트) 페달은 소리를 여리게 한다. 작동 방식은 그랜드와 업라이트가 다르다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1941번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The pedals have different functions in a grand piano and an upright piano.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 2632번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When this pedal is pressed, all of the hammers are moved closer to the strings, reducing the sound volume.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 36106번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This therefore softens the tone not unlike a violin mute",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+     "locator": "본문 20126번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "it reduces the volume of the sound, and it slightly alters the t",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "그랜드의 설명"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "soft_pedal"
+  },
+  {
+   "id": "PNO-I-022",
+   "layer": "performance",
+   "profile_field": "physical_limits.hand_span",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "한 손이 닿는 폭은 사람마다 다르다. 작은 손은 옥타브가 겨우 닿고, 더 넓게 닿는 손도 있다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 2024번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "although small hands can reach only an octave, but a 10th not uncommon for larger hands.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "건반악기 전체의 이야기이지만 폭은 표준 피아노 건반의 것",
+     "family_scope": {
+      "family": "건반악기",
+      "includes": "Keyboard | Introduction Keyboard instruments are designed to be polyphonic",
+      "exceptions": "찾은 말: narrow, smaller keys, celesta, harpsichord / 범위: 이 문서 / 결과: 피아노를 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-PB-ALTERNATIVELY-SIZED-KEYBOARD",
+     "locator": "본문 5645번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "My hands can barely stretch to play an octave on a standard keyboard",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-ALTERNATIVELY-SIZED-KEYBOARD",
+     "locator": "본문 1828번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Research and much anecdotal evidence indicates that pianists with hand spans of 8.5 inches or less would benefit significantly from a smaller keyboard.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "small_hand": "옥타브쯤"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-023",
+   "layer": "performance",
+   "profile_field": "physical_limits.hand_span_typical",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "대부분의 연주자는 엄지와 새끼손가락 사이로 9도까지 닿는다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 1948번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Most performers can reach a 9th between thumb and 5th finger a little more",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "보통 닿는 폭을 음정으로 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "PNO-I-024",
+   "layer": "performance",
+   "profile_field": "physical_limits.inner_stretch",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "엄지를 뺀 이웃 손가락 사이를 3도보다 넓게, 둘째와 다섯째 사이를 6도보다 넓게 벌리는 것은 불편하다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 2324번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "stretching more than a 3rd between adjacent non-thumb fingers is awkward, and a stretch of more than a 6th between 2 and 5 is uncomfortable, if not unplayable.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "손가락 사이의 폭을 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "PNO-I-025",
+   "layer": "physical",
+   "profile_field": "structure.tuning",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "보통 A4를 440 Hz로 맞추고 12평균율로 조율한다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-CONK-STRINGS",
+     "locator": "본문 331번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The fundamental frequencies of a modern piano are known in advance because A4 has a standard frequency (440 Hz) and because the frequencies of adjacent notes all across the equally tempered scale have a ratio equal to the twelfth root of 2, about 1.05946.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-2",
+     "locator": "본문 7476번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In fact, our current practice of setting the A above Middle C at 440Hz, and the division of the octave into intervals of equal size for the purpose of tuning, are relatively recent developments.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "A4_hz": 440,
+    "temperament": "12평균율"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 415·435·442·443 Hz, slightly higher pitch / 범위: 받아 둔 본문 152개 / 결과: 4곳. 조금 높게 맞추는 관현악단이 있다는 말이 있다. 그래서 \"보통\"이라고 적는다"
+  },
+  {
+   "id": "PNO-I-026",
+   "layer": "physical",
+   "profile_field": "structure.stretch",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "줄이 뻣뻣해 배음이 정수배보다 조금 높다. 그래서 높은 쪽은 조금 높게, 낮은 쪽은 조금 낮게 옥타브를 넓혀 조율한다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-TUNING-AN-INTRODUCTION",
+     "locator": "본문 3131번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Due to the stiffness of steel strings, the frequencies of their harmonics are somewhat higher than the theoretical ideal, a property called inharmonicity.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-TUNING-AN-INTRODUCTION",
+     "locator": "본문 3423번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the tuner must tune (stretch) the octaves a bit sharper in the treble and a bit flatter in the bass than would be the case were the octaves actually perfect.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-FPP-T5",
+     "locator": "본문 30079번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Experimentally, it is found that most harmonics are sharp compared to their ideal theoretical values, although there can be a few that are flat.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "비조화성과 스트레치 조율",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: without/no stretch, exactly 2:1 / 범위: 받아 둔 본문 152개 / 결과: 0곳. 스트레치를 쓰지 않는다는 말은 전자 악기나 이론 설명이었다"
+  },
+  {
+   "id": "PNO-I-027",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "트릴은 손가락 움직임과 팔뚝의 돌림을 함께 써서 두 음을 빠르게 번갈아 치는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-FPP-III3",
+     "locator": "본문 1417번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The trill consists of 2 motions: a finger motion and forearm rotation.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 9903번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Rotating (“radial”) motion also comes from the elbow, particularly useful in trills and tremolos.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "trill"
+  },
+  {
+   "id": "PNO-I-028",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "레가토는 다음 음을 칠 때까지 앞 음을 놓지 않아 끊기지 않게 잇는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-FPP-III1",
+     "locator": "본문 31020번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This is accomplished by connecting successive notes – do not lift the first note until the second one is played.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-SUSTAIN-PEDAL",
+     "locator": "본문 1235번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "accomplish legato passages (smoothly connected notes)",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "legato"
+  },
+  {
+   "id": "PNO-I-029",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "스타카토는 건반을 짧게 쳐서 소리를 곧바로 끊는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-FPP-III1",
+     "locator": "본문 31896번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In staccato, the finger is bounced off the key so as to produce a brief sound with no sustain.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-KTH-ASKE-MOTIONS",
+     "locator": "본문 2033번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The two cases represent a staccato-touch with the finger starting its motion from some distance above the key (left)",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "음 길이가 아니라 치기 시작하는 자리를 말함"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "피아노의 스타카토를 음 길이로 말하는 다른 단체의 자료",
+   "technique": "staccato"
+  },
+  {
+   "id": "PNO-I-030",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음계와 아르페지오에서는 엄지를 손 밑으로 넣거나 손을 넘겨 자리를 옮긴다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-FPP-III5",
+     "locator": "본문 1443번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the TO method is needed for fast, technically difficult passages and the TU method is useful for slow, legato passages, or when some notes need to be held while others are being played.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "엄지 옮김을 말하는 다른 단체의 자료",
+   "technique": "arpeggio"
+  },
+  {
+   "id": "PNO-I-031",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "손이 한꺼번에 닿지 않는 화음은 아래에서 위로 펼쳐 친다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 14559번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "mysterious rolling broken chords",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "펼친 화음의 음색만 말함"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "닿지 않는 화음을 펼쳐 치라고 말하는 자료",
+   "technique": "rolled_chord"
+  },
+  {
+   "id": "PNO-I-032",
+   "layer": "performance",
+   "profile_field": "timbre.low_register",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "낮은 음역은 두껍고 무겁게 들린다. 낮은 음을 촘촘히 겹친 화음은 어둡고 무겁다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-13",
+     "locator": "본문 35466번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Although the sound is more uniform across the range than many instruments, the low register tends to be thick and heavy.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 10597번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Beethoven’s opening chord is exceptionally heavy and dark, with notes closely packed in a low range",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "두껍고 무거움",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "PNO-I-033",
+   "layer": "performance",
+   "profile_field": "physical_limits.key_return",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "같은 음을 다시 치려면 건반이 어느 만큼 올라와야 한다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-MECHANISM3",
+     "locator": "본문 458번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "This mechanism allows the pianist to quickly repeat a note without having to fully release the key.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "반복 장치가 있는 액션의 이야기. 얼마나 올라와야 하는지는 말하지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "두 종류에 함께 해당하는 자료. 그랜드의 것은 GPN 데이터에 따로 적음"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-24",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "\\b(85|92|97|102|108)[- ]?(key|note)|(nine|four) extra keys",
+   "files": 152,
+   "count": 5,
+   "hits": [
+    {
+     "file": "wiki_Piano",
+     "text": " (seven octaves plus a minor third, from A0 to C8). Some older pianos only have 85 keys (seven octaves from A0 to A7). Some piano manufacturers have extended the rang"
+    },
+    {
+     "file": "wiki_Piano",
+     "text": "ge further in one or both directions. For example, the Imperial Bösendorfer has nine extra keys at the bass end, giving a total of 97 keys and an eight octave range. These ext"
+    },
+    {
+     "file": "wiki_Piano",
+     "text": "the Imperial Bösendorfer has nine extra keys at the bass end, giving a total of 97 keys and an eight octave range. These extra keys are sometimes hidden under a small"
+    },
+    {
+     "file": "wiki_Piano",
+     "text": "d of white. In 2018, Australian manufacturer Stuart & Sons created a piano with 108 keys, going from C0 to B8, covering nine full octaves.[64] Stuart & Sons also built"
+    },
+    {
+     "file": "yam_trivia7",
+     "text": "range, and thus, musically, would be almost meaningless. Boesendorfer is making 97-key pianos with nine additional keys in the bass segment of the keyboard (2C to C5)"
+    }
+   ],
+   "conclusion": "옛 85건과 뵈젠도르퍼 임페리얼 같은 확장 건반이 있다. 그래서 \"보통\"이라고 적는다"
+  },
+  {
+   "pattern": "piano[^.]{0,60}(is not|isn.t) (a|an) (string|percussion|keyboard)",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "부정하는 말 없음. 부르는 갈래만 다르다"
+  },
+  {
+   "pattern": "hammer[^.]{0,60}(remains?|stays?|held) (in contact|against)",
+   "files": 152,
+   "count": 8,
+   "hits": [
+    {
+     "file": "eu_11_2",
+     "text": "contact is a fraction of a period of the string’s vibration. In the treble, the hammers are heavy compared to the strings, and they remain in contact for several period-lengths of string vibration. The spectral centroid more or l"
+    },
+    {
+     "file": "eu_11_2",
+     "text": "he compression of the felt is far bigger than the motion of the string, and the hammer remains in contact for several period-lengths of the string vibration (as Fig. 20 indicates). You "
+    },
+    {
+     "file": "kth_conk_thehammers",
+     "text": "rce increases noticeably with an increase in hammer weight. The heavier a piano hammer is, the longer it will stay in contact with the string(s). There is a critical region of the piano's compass, between "
+    },
+    {
+     "file": "kth_hall_hall",
+     "text": ". We see that we can only come to a correct understanding by admitting that the hammer remains in contact with the string for a finite time, during which the force exerted by the hammer"
+    },
+    {
+     "file": "kth_hall_theory",
+     "text": "rom the ends, gives rise to grandchildren (labelled 2), and so on. Thus, if the hammer remains in contact long enough, the total disturbance will include a large number of waves travell"
+    },
+    {
+     "file": "wiki_Action_piano",
+     "text": " lifted, the string(s) vibrate after the hammer has struck them; since the felt hammer itself would dampen these vibrations if it remains in contact with the string(s), the short end of the jack, called the jack toe or jack arm "
+    },
+    {
+     "file": "wiki_Action_piano",
+     "text": " lifted, the string(s) vibrate after the hammer has struck them. Since the felt hammer itself would dampen these vibrations if it remains in contact with the string(s), a hammer escapement is provided by the notched rising end o"
+    },
+    {
+     "file": "wiki_Piano",
+     "text": "g a stringed keyboard instrument in which the notes are struck by a hammer. The hammer must strike the string but not remain in contact with it, because continued contact would damp the sound and stop the string fro"
+    }
+   ],
+   "conclusion": "해머가 줄에 잠깐 닿아 있는 시간(접촉 시간)을 말하는 문장이었다. 친 뒤에도 눌러 붙어 있다는 말은 없음"
+  },
+  {
+   "pattern": "(four|4) strings (per|for each|for every)",
+   "files": 152,
+   "count": 1,
+   "hits": [
+    {
+     "file": "eu_11_2",
+     "text": " on a single string, but real instruments in this family have groups of 2, 3 or 4 strings for each note. To achieve the same effect on each string of the group, the hammer mass w"
+    }
+   ],
+   "conclusion": "한 곳. Euphonics의 해머 계산에서 줄 묶음을 2·3·4개로 넓게 말한 문장이다. 보통의 피아노가 네 줄이라는 말은 아님"
+  },
+  {
+   "pattern": "(iron|brass|aluminum|aluminium)[- ](wound|wrapped)",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "\\b(415|435|442|443) ?Hz|slightly higher pitch",
+   "files": 152,
+   "count": 4,
+   "hits": [
+    {
+     "file": "kth_wogr_stringtension",
+     "text": "t impedance (MP 7): (a) Normal tuning (A4 = 440 Hz), (b) a semitone lower (A4 = 415 Hz), (c) an octave lower (A4 = 220 Hz), (d) slack strings, and (e) strings removed"
+    },
+    {
+     "file": "pb_frequently-asked-questions-p",
+     "text": "ed, also known as “concert pitch,” although some orchestras prefer to tune to a slightly higher pitch. If a piano technician says a piano is not tunable, does that mean the piano sh"
+    },
+    {
+     "file": "wiki_Piano_tuning",
+     "text": " to 440 Hertz (vibrations per second) is played together with a string tuned to 442 Hz, the resulting tone beats at a frequency of 2 Hz, due to the constructive and d"
+    },
+    {
+     "file": "wiki_Piano_tuning",
+     "text": "to 220 Hz (with a harmonic at 440 Hz) is played together with a string tuned at 442 Hz, the same 2 Hz beat is heard.[4]: 50f Because pianos typically have multiple st"
+    }
+   ],
+   "conclusion": "조금 높게 맞추는 관현악단이 있다는 말이 있다. 그래서 \"보통\"이라고 적는다"
+  },
+  {
+   "pattern": "(without|no) stretch|exactly 2:1",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "스트레치를 쓰지 않는다는 말은 전자 악기나 이론 설명이었다"
+  }
+ ]
+}

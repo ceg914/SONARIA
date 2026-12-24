@@ -1,0 +1,343 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "date": "2026-12-24",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "instrument": "piano",
+ "profile_id": "profile.piano.common",
+ "patch": null,
+ "settings": {
+  "solo": "한 사람이 두 손으로 치는 것"
+ },
+ "defaults": {
+  "application_first": "배포 데이터(piano_approved.json)의 application이 이 규칙보다 먼저다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다",
+  "hands": "손 크기와 숙련도에 달린 것은 막지 않는다"
+ },
+ "rules": [
+  {
+   "id": "PNO-R-01",
+   "topic": "음역",
+   "rule": "표준 88건 피아노는 A0(21)보다 낮거나 C8(108)보다 높은 음을 건반으로 낼 수 없다.",
+   "enforcement": "hard",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "PNO-I-001",
+    "PNO-I-002"
+   ],
+   "ai_action": "벗어난 음을 표시한다. 스스로 옥타브를 옮기지 않는다",
+   "nature": "impossible",
+   "about": "instrument",
+   "modes": {
+    "realistic": "칠 수 없는 음이라고 알리고 고치게 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "calculator": "in_range",
+   "note": "건반이 더 많거나 적은 피아노를 사용자가 고르면 그 건반 수를 따른다"
+  },
+  {
+   "id": "PNO-R-02",
+   "topic": "한 손의 음 수",
+   "rule": "한 손에 여섯 음이 넘게 놓이면 나누기, 펼치기, 음 빼기를 제안한다. 못 친다고 말하지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "PNO-I-006"
+   ],
+   "ai_action": "한 손에 놓인 음 수를 보이고 대안을 낸다",
+   "nature": "unconfirmed",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "calculator": "one_hand",
+   "note": "손가락 하나로 두 건반을 누르는 수도 있다. 음 수의 한계는 승인된 근거가 없다(PNO-I-006 보류)"
+  },
+  {
+   "id": "PNO-R-03",
+   "topic": "한 손의 폭",
+   "rule": "한 손이 동시에 눌러야 하는 가장 낮은 음과 가장 높은 음이 한 옥타브(반음 12개)보다 벌어지면 손 크기에 따라 닿지 않을 수 있다고 알린다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "PNO-I-022"
+   ],
+   "ai_action": "벌어진 폭을 보이고 두 손으로 나누기, 펼치기, 자리 바꾸기를 안으로 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 알리고 경고한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "calculator": "one_hand",
+   "note": "양 끝만 본다. 사이의 손가락이 닿는지는 판정하지 않는다. 경고가 없다고 치기 쉽다는 뜻은 아니다"
+  },
+  {
+   "id": "PNO-R-04",
+   "topic": "두 손으로 나누기",
+   "rule": "화음을 낮은 쪽과 높은 쪽으로 갈라 두 손이 저마다 다섯 음 이하, 한 옥타브 이하가 되는 자리가 있으면 그 나눔을 예로 보여 준다. 없으면 펼치기나 페달을 함께 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "PNO-I-006",
+    "PNO-I-022"
+   ],
+   "ai_action": "나눔을 예로만 보인다. 손을 스스로 정하지 않는다",
+   "nature": "unconfirmed",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "calculator": "split",
+   "note": "손이 엇갈리거나 한 손이 비는 배치도 있다"
+  },
+  {
+   "id": "PNO-R-05",
+   "topic": "먼 음 잇기",
+   "rule": "손가락으로 이을 수 없는 음을 이으려면 댐퍼 페달을 쓸 수 있다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "PNO-I-020",
+    "PNO-I-016"
+   ],
+   "ai_action": "페달 자리를 제안한다. 스스로 넣지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo"
+  },
+  {
+   "id": "PNO-R-06",
+   "topic": "페달과 화음 바뀜",
+   "rule": "댐퍼 페달을 밟은 채 화음이 바뀌면 앞 화음의 음이 함께 남는다고 표시한다. 갈아 밟기는 제안으로만 낸다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "PNO-I-016",
+    "PNO-I-019"
+   ],
+   "ai_action": "겹치는 자리와 남는 음을 보인다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시하고 갈아 밟기를 제안한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "calculator": "pedal_clash",
+   "note": "일부러 겹치는 음악도 있다. 갈아 밟는 방법은 보류 주장(PNO-I-019)이라 제안에 그친다. 반 페달은 계산하지 않는다"
+  },
+  {
+   "id": "PNO-R-07",
+   "topic": "긴 음",
+   "rule": "친 음은 곧바로 줄어들기 시작하므로, 긴 음을 같은 크기로 이어 적었거나 음을 누른 채 크게 하라고 적었으면 알린다. 다시 치기나 트릴을 제안한다.",
+   "enforcement": "conditional",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "PNO-I-014"
+   ],
+   "ai_action": "초 단위 한계를 말하지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 알리고 경고한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "몇 초까지 들리는지는 승인된 값이 없다"
+  },
+  {
+   "id": "PNO-R-08",
+   "topic": "낮은 음의 촘촘한 화음",
+   "rule": "낮은 음역에서 가까운 음을 여럿 겹치면 어둡고 무겁게 들릴 수 있다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "PNO-I-032"
+   ],
+   "ai_action": "벌린 배치를 예로 보인다. 어느 음부터라고 숫자로 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "경계가 되는 음은 자료가 말하지 않는다"
+  },
+  {
+   "id": "PNO-R-09",
+   "topic": "세기와 음색",
+   "rule": "센 음은 더 크고 더 밝다고 보고 벨로시티를 정한다. 음량만 키우는 자동화로 센 타건을 대신하지 않도록 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "PNO-I-009"
+   ],
+   "ai_action": "벨로시티와 음량을 나누어 제안한다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "악보의 셈여림과 벨로시티 숫자를 잇는 승인된 표는 없다"
+  },
+  {
+   "id": "PNO-R-10",
+   "topic": "레가토와 트릴",
+   "rule": "레가토는 다음 음을 칠 때까지 앞 음을 잡도록 길이를 정하고, 트릴은 두 음을 번갈아 치는 것으로 적는다. 빠르기의 한계는 말하지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "PNO-I-028",
+    "PNO-I-027"
+   ],
+   "ai_action": "음 길이를 제안한다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo"
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "이조",
+   "enforcement": "none",
+   "why": "직접 말한 자료가 모자란다",
+   "claims": [
+    "PNO-I-004"
+   ],
+   "if_user_asks": "적은 음 그대로 낸다"
+  },
+  {
+   "topic": "두 단과 손",
+   "enforcement": "none",
+   "why": "근거가 모자란다",
+   "claims": [
+    "PNO-I-005"
+   ],
+   "if_user_asks": "보통의 표기라고 알리고 손을 단에 묶지 않는다"
+  },
+  {
+   "topic": "9도",
+   "enforcement": "none",
+   "why": "한 단체만 말한다",
+   "claims": [
+    "PNO-I-023"
+   ],
+   "if_user_asks": "The Orchestra: A User Manual의 말이라고 출처를 붙여 알린다"
+  },
+  {
+   "topic": "이웃 손가락의 폭",
+   "enforcement": "none",
+   "why": "한 단체만 말한다",
+   "claims": [
+    "PNO-I-024"
+   ],
+   "if_user_asks": "출처를 붙여 알리고 막지 않는다"
+  },
+  {
+   "topic": "댐퍼 없는 높은 음",
+   "enforcement": "none",
+   "why": "시작하는 건반이 자료마다 다르고 근거가 모자란다",
+   "claims": [
+    "PNO-I-011"
+   ],
+   "if_user_asks": "악기마다 다르다고 답한다"
+  },
+  {
+   "topic": "높은 음의 감쇠",
+   "enforcement": "none",
+   "why": "비백과 근거가 모자란다",
+   "claims": [
+    "PNO-I-015"
+   ],
+   "if_user_asks": "음원에서 잰 값은 음원의 값이라고 알린다"
+  },
+  {
+   "topic": "스타카토의 길이",
+   "enforcement": "none",
+   "why": "근거가 모자란다",
+   "claims": [
+    "PNO-I-029"
+   ],
+   "if_user_asks": "비율을 정해 주지 않는다"
+  },
+  {
+   "topic": "손 자리 옮기기와 펼친 화음",
+   "enforcement": "none",
+   "why": "근거가 모자란다",
+   "claims": [
+    "PNO-I-030",
+    "PNO-I-031"
+   ],
+   "if_user_asks": "흔한 방법으로 알리고 고치지 않는다"
+  },
+  {
+   "topic": "다시 치는 깊이",
+   "enforcement": "none",
+   "why": "근거가 모자란다",
+   "claims": [
+    "PNO-I-033"
+   ],
+   "if_user_asks": "그랜드와 업라이트의 규칙을 따로 본다"
+  }
+ ]
+}

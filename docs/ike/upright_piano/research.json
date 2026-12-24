@@ -1,0 +1,1017 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "upright_piano",
+ "profile_id": "profile.upright_piano.modern_acoustic",
+ "default_subject": "현대 업라이트(수직형) 피아노",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-24",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/upright_piano/blind.json": "17dab265368e2414a89fa733fddae2e37e14fbaaec051e760c80d2abb3a6e01f",
+   "docs/ike/upright_piano/blind_questions.json": "e6ba686dd3ba44b306bc2dfa335428dec3a9ab204be6e0a0c73576169f6856d8",
+   "docs/ike/common/piano_source_pool.json": "c9a6393ec10792889149b4ee5f7ee93fbb9f6ec016d6107ce4d16777dc0d9959"
+  },
+  "git_commit": "fa370e4"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-FPP-II24",
+   "title": "Fundamentals of Piano Practice II.24 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_procedures/II.24.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_II24",
+   "text_sha256": "2877da6037604c91d5a1966e1c8a5a5fc9a0786c35fe3ba924c1ff27c3831734"
+  },
+  {
+   "source_id": "SRC-FPP-III17",
+   "title": "Fundamentals of Piano Practice III.17 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_topics/III.17.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_III17",
+   "text_sha256": "d8655a25e7c104e62ef15d6a1491739686e4df942609a2a3808af91d03210609"
+  },
+  {
+   "source_id": "SRC-KTH-ASKE-TIMING",
+   "title": "Five Lectures on the Acoustics of the Piano — askenflt/timing",
+   "url": "https://www.speech.kth.se/music/5_lectures/askenflt/timing.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_aske_timing",
+   "text_sha256": "a6e8143ebe7c9e065c341e0dd9d863aaf9aa4fa6905ab18845ee20ecf62cb9f4"
+  },
+  {
+   "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+   "title": "piano buying basics — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/piano-buying-basics",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_piano-buying-basics",
+   "text_sha256": "fbac9f2083f0938c6e05a400c746d014d0b3f3a995475a7a210a89f51c692cc6"
+  },
+  {
+   "source_id": "SRC-PB-THE-VERTICAL-PIANO-IS-NOT-DE",
+   "title": "the vertical piano is not dead — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/the-vertical-piano-is-not-dead",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_the-vertical-piano-is-not-de",
+   "text_sha256": "3d4a5c638b59b4f6c0fa922975dcf4855c38b2552319327cb451ae73da0fbdf5"
+  },
+  {
+   "source_id": "SRC-PB-TWO-SCHIMMEL-REVIEWS-WILHELM",
+   "title": "two schimmel reviews wilhelm schimmel w180 grand and schimmel c121 upright — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/two-schimmel-reviews-wilhelm-schimmel-w180-grand-and-schimmel-c121-upright",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_two-schimmel-reviews-wilhelm",
+   "text_sha256": "c34433c21565e4b3180e083ad5b2fb783d99e628c4dcc674fd982ed363c5bb2d"
+  },
+  {
+   "source_id": "SRC-WIKI-ACTION-PIANO",
+   "title": "Action (piano) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Action_(piano)",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Action_piano",
+   "text_sha256": "e6ec044df7d94513a1eae97a04dfd5b90cb05e713382b1f34940fee4f4a42010"
+  },
+  {
+   "source_id": "SRC-WIKI-PIANO",
+   "title": "Piano — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Piano",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Piano",
+   "text_sha256": "0fee921830b5cbaa37126cc938b950a1720cb119bbd93a90029ddc9c922a77b7"
+  },
+  {
+   "source_id": "SRC-WIKI-PIANO-PEDALS",
+   "title": "Piano pedals — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Piano_pedals",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Piano_pedals",
+   "text_sha256": "516094ff8967013f6e4d556f357eb7f1049845d7bffe6494a81498ef49661f97"
+  },
+  {
+   "source_id": "SRC-WIKI-SOFT-PEDAL",
+   "title": "Soft pedal — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Soft_pedal",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Soft_pedal",
+   "text_sha256": "e809e540e5e93b314212b62572d6545484885db2a02943864c6752dcf37e3918"
+  },
+  {
+   "source_id": "SRC-YAM-SELECTION1",
+   "title": "Musical Instrument Guide: Piano — selection 1 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/selection/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_selection1",
+   "text_sha256": "8b3eceaa263e9d54858c276e65697738c747c05d8e5b68a0e95a920bec8bc84d"
+  }
+ ],
+ "subject_terms": [
+  "upright",
+  "uprights",
+  "vertical",
+  "verticals"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "repeated_notes",
+   "label": "빠른 반복음",
+   "instrument_claim": "UPN-I-004",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "half_blow",
+   "label": "해머를 줄 가까이 옮기는 소프트 페달",
+   "instrument_claim": "UPN-I-007",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "practice_pedal",
+   "label": "머플러(연습) 페달",
+   "instrument_claim": "UPN-I-009",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "sostenuto",
+   "label": "소스테누토",
+   "instrument_claim": "UPN-I-010",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "UPN-I-001",
+   "layer": "physical",
+   "profile_field": "structure.layout",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "줄과 울림판이 수직으로 서고 해머가 옆(앞)에서 줄을 친다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1682번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Upright piano Vertical. Hammers rely on springs",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "Vertical은 줄의 방향을 적은 칸"
+    },
+    {
+     "source_id": "SRC-WIKI-ACTION-PIANO",
+     "locator": "본문 9763번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In an upright piano, the soundboard is vertical; the hammer strikes the string(s) from the side",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-PIANO",
+     "locator": "본문 22946번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Upright pianos, also called vertical pianos, are more compact with a vertical structure of the frame and strings.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "strings": "수직",
+    "hammer": "옆에서"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: upright … horizontal string/strung / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음"
+  },
+  {
+   "id": "UPN-I-002",
+   "layer": "physical",
+   "profile_field": "structure.hammer_return",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "해머가 제자리로 돌아올 때 스프링의 도움을 받는다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1682번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Upright piano Vertical. Hammers rely on springs to return to the at-rest posit ion, and so there is a limit to fast repetition such as is used when playing trills",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-THE-VERTICAL-PIANO-IS-NOT-DE",
+     "locator": "본문 731번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "grands are typically capable of faster, more reliable repetition than verticals, which rely on springs to assist in resetting the action.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-ACTION-PIANO",
+     "locator": "본문 9864번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "a combination of gravity and springs are used to restore the damper and hammer to their resting positions.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "스프링",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: upright/vertical … without/no spring / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음. 자석을 더한 모델이 하나 있다"
+  },
+  {
+   "id": "UPN-I-003",
+   "layer": "physical",
+   "profile_field": "structure.no_double_repetition",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "보통의 업라이트 액션에는 그랜드의 이중 반복 장치가 없다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-ASKE-TIMING",
+     "locator": "본문 1983번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The action of the grand piano features a special construction for fast repetitions, the double-repetition mechanism, not incorporated in the action of the upright piano.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 4333번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Action is not as advanced as grand; repetition of notes is slower and less reliable in most cases, and damping is sometimes less efficient.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "반복 장치를 이름으로 말하지는 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "보통 없음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: upright/vertical … double repetition/escapement, repetition lever, magnet / 범위: 받아 둔 본문 152개 / 결과: 0곳. 자석이나 추가 장치로 반복을 돕는 모델이 있다. 그래서 \"보통\"이라고 적는다"
+  },
+  {
+   "id": "UPN-I-004",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "같은 음의 빠른 반복은 그랜드보다 느리고 덜 고르다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1682번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Upright piano Vertical. Hammers rely on springs to return to the at-rest posit ion, and so there is a limit to fast repetition such as is used when playing trills",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 4369번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "repetition of notes is slower and less reliable in most cases",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "그랜드보다 느림",
+   "conditions": [
+    "보통의 업라이트 액션일 때. 반복을 돕는 장치를 단 모델은 다를 수 있다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "repeated_notes"
+  },
+  {
+   "id": "UPN-I-005",
+   "layer": "performance",
+   "profile_field": "physical_limits.repetition_rate",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "같은 음을 1초에 약 7번까지 반복할 수 있다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1845번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "(key repetition as fast as about seven times per second is possible)",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "횟수를 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "UPN-I-006",
+   "layer": "performance",
+   "profile_field": "physical_limits.key_return",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "같은 음을 다시 치려면 건반을 그랜드보다 더 많이 놓아야 한다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-THE-VERTICAL-PIANO-IS-NOT-DE",
+     "locator": "본문 626번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Assisted by gravity, and able to repeat without their keys having to completely return to rest position, grands are typically capable of faster, more reliable repetition than verticals, which rely on springs to assist in resetting the action.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "그랜드는 끝까지 놓지 않아도 된다고만 말함. 업라이트가 얼마나 올라와야 하는지는 말하지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "inference_only",
+   "needed": "업라이트 건반의 되돌림을 직접 말하는 자료"
+  },
+  {
+   "id": "UPN-I-007",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "왼쪽 페달은 보통 해머 전체를 줄 가까이 옮겨 치는 거리를 줄이고, 그래서 소리가 작아진다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 2632번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When this pedal is pressed, all of the hammers are moved closer to the strings, reducing the sound volume.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-FPP-II24",
+     "locator": "본문 4204번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In most uprights, the soft pedal causes all the hammers to move closer to the strings, thus restricting hammer motion and decreasing the volume.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-SOFT-PEDAL",
+     "locator": "본문 2474번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On most upright pianos, the soft pedal operates a mechanism that moves the hammers' resting position closer to the strings.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "half_blow"
+  },
+  {
+   "id": "UPN-I-008",
+   "layer": "performance",
+   "profile_field": "timbre.soft_pedal",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "왼쪽 페달을 밟아도 음색은 거의 바뀌지 않는다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-FPP-II24",
+     "locator": "본문 936번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The soft pedal on most uprights has a negligible effect on timbre.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-PIANO",
+     "locator": "본문 46485번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "allowing the hammers to strike with less force.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "음색이 바뀌지 않는다고 말하는 다른 단체의 문장"
+  },
+  {
+   "id": "UPN-I-009",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "가운데 페달은 보통 해머와 줄 사이에 얇은 펠트를 넣어 소리를 크게 줄이는 머플러(연습) 페달이다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 2801번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A thin piece of felt is dropped between the hammers and strings, greatly muting the sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 44512번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On most new vertical pianos, the middle pedal operates a mute that reduces the sound volume by about 50%",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-TWO-SCHIMMEL-REVIEWS-WILHELM",
+     "locator": "본문 8585번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The C121’s center pedal is a moderator, or practice pedal (i.e., a felt strip is inserted between the hammers and strings)",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "모델 하나"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "가능",
+   "conditions": [
+    "머플러가 달린 악기일 때. 오래된 악기는 저음만 이어 주거나 아무 기능이 없는 페달일 수 있다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "practice_pedal"
+  },
+  {
+   "id": "UPN-I-010",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "소스테누토 페달은 업라이트에 드물다. 비싼 모델 일부에만 있다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 45094번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On most grands and a few expensive uprights, the middle pedal operates a sostenuto mechanism",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-PIANO-PEDALS",
+     "locator": "본문 7469번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "True sostenuto is rare on uprights, except for more expensive models such as those from Steinway and Bechstein.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "드묾",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "sostenuto"
+  },
+  {
+   "id": "UPN-I-011",
+   "layer": "physical",
+   "profile_field": "structure.key_length",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "건반(지렛대 전체)이 그랜드보다 짧다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 4473번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Keys are shorter than on grands, making subtle control of musical expression more difficult.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "업라이트의 단점 목록"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "그랜드보다 짧음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: upright … longer/same length keys / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음"
+  },
+  {
+   "id": "UPN-I-012",
+   "layer": "physical",
+   "profile_field": "name.size",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "크기는 바닥에서 잰 높이로 말하고, 높이에 따라 스피넷·콘솔·스튜디오·업라이트로 부른다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 6696번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Verticals less than 40″ tall are known as spinets.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 8024번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Verticals about 48″ and taller, called uprights, are the best musically.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "높이",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "경계의 숫자는 자료마다 다르다. 이 데이터의 \"업라이트\"는 수직형 전체를 말한다",
+   "counter_search": "찾은 말: studio/console 가까이의 숫자 / 범위: 받아 둔 본문 152개 / 결과: 2곳. 스튜디오의 높이를 Piano Buyer와 백과가 다르게 적는다. 문장에 숫자를 넣지 않았다"
+  },
+  {
+   "id": "UPN-I-013",
+   "layer": "physical",
+   "profile_field": "structure.spinet",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "스피넷은 액션이 건반 아래에 있고 건반 뒤의 철사로 움직인다(드롭 액션).",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-WIKI-PIANO",
+     "locator": "본문 24118번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Unlike all other pianos, the spinet action is located below the keys, operated by vertical wires that are attached to the backs of the keys.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "tertiary_only",
+   "needed": "스피넷의 액션을 말하는 비백과 자료"
+  },
+  {
+   "id": "UPN-I-014",
+   "layer": "performance",
+   "profile_field": "timbre.large_vertical",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "크고 좋은 업라이트는 작고 값싼 그랜드에 맞먹거나 나을 수 있다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 4792번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "some of the larger, more expensive verticals do musically rival smaller, less expensive grands.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-FPP-III17",
+     "locator": "본문 1411번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "good uprights are superior to low quality grands (which includes most grands under 5.2 feet).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "작은 그랜드에 맞먹음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "UPN-I-015",
+   "layer": "performance",
+   "profile_field": "timbre.player_position",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "소리가 연주자 쪽으로 되돌아와 표현을 세밀하게 조절하기 어렵다.",
+   "scope": "현대 업라이트(수직형) 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 4226번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Sound tends to bounce back into player’s face, making subtle control of musical expression more difficult.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  }
+ ]
+}

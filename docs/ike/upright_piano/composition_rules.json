@@ -1,0 +1,145 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "date": "2026-12-24",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "instrument": "upright_piano",
+ "profile_id": "profile.upright_piano.modern_acoustic",
+ "patch": null,
+ "settings": {
+  "solo": "한 사람이 두 손으로 치는 것"
+ },
+ "defaults": {
+  "application_first": "배포 데이터(upright_piano_approved.json)의 application이 이 규칙보다 먼저다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다",
+  "hands": "손 크기와 숙련도에 달린 것은 막지 않는다"
+ },
+ "rules": [
+  {
+   "id": "UPN-R-01",
+   "topic": "같은 음의 반복",
+   "rule": "같은 음의 빠른 반복이 길게 이어지면 그랜드보다 느리고 덜 고를 수 있다고 알린다. 1초에 몇 번이라는 숫자로 자르지 않는다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "UPN-I-004",
+    "UPN-I-003"
+   ],
+   "ai_action": "반복을 줄이거나 두 음으로 나누는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 알리고 경고한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "7번이라는 숫자는 보류(UPN-I-005)"
+  },
+  {
+   "id": "UPN-R-02",
+   "topic": "가운데 페달",
+   "rule": "업라이트의 가운데 페달을 소스테누토로 여기지 않는다. 소스테누토가 필요한 곳은 그 페달이 있는 모델인지 확인하게 한다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "UPN-I-009",
+    "UPN-I-010"
+   ],
+   "ai_action": "악보에 소스테누토 페달이 있으면 댐퍼 페달이나 손가락으로 잡는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 알리고 경고한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "소스테누토가 달린 업라이트도 있다"
+  },
+  {
+   "id": "UPN-R-03",
+   "topic": "왼쪽 페달",
+   "rule": "왼쪽 페달은 소리를 여리게 하는 것으로만 쓴다. 그랜드의 우나 코르다처럼 음색이 달라진다고 말하지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "UPN-I-007"
+   ],
+   "ai_action": "여리게 하는 제안에 그친다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "음색이 거의 그대로라는 말은 보류(UPN-I-008)"
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "1초 7번",
+   "enforcement": "none",
+   "why": "한 단체의 말이다",
+   "claims": [
+    "UPN-I-005"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "다시 치는 깊이",
+   "enforcement": "none",
+   "why": "추론뿐이다",
+   "claims": [
+    "UPN-I-006"
+   ],
+   "if_user_asks": "모른다고 답한다"
+  },
+  {
+   "topic": "왼쪽 페달과 음색",
+   "enforcement": "none",
+   "why": "근거가 모자란다",
+   "claims": [
+    "UPN-I-008"
+   ],
+   "if_user_asks": "모델마다 다르다고 답한다"
+  },
+  {
+   "topic": "연주자에게 들리는 소리",
+   "enforcement": "none",
+   "why": "한 단체의 말이다",
+   "claims": [
+    "UPN-I-015"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  }
+ ],
+ "extends": "docs/ike/piano/composition_rules.json"
+}

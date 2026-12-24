@@ -1,0 +1,927 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "grand_piano",
+ "profile_id": "profile.grand_piano.modern_acoustic",
+ "default_subject": "현대 그랜드 피아노",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-24",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/grand_piano/blind.json": "44a5966980ae99dbb5ecee8c59e98ceaad49be301d6ad82c7e18af33315a107c",
+   "docs/ike/grand_piano/blind_questions.json": "e6ba686dd3ba44b306bc2dfa335428dec3a9ab204be6e0a0c73576169f6856d8",
+   "docs/ike/common/piano_source_pool.json": "c9a6393ec10792889149b4ee5f7ee93fbb9f6ec016d6107ce4d16777dc0d9959"
+  },
+  "git_commit": "fa370e4"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-FPP-III14",
+   "title": "Fundamentals of Piano Practice III.14 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_topics/III.14.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_III14",
+   "text_sha256": "ff18b9a920d729fbb6bb3fbe6326cc69670f5e2cc0a6ab8d4a8a8a53cdd4e3db"
+  },
+  {
+   "source_id": "SRC-KTH-ASKE-TIMING",
+   "title": "Five Lectures on the Acoustics of the Piano — askenflt/timing",
+   "url": "https://www.speech.kth.se/music/5_lectures/askenflt/timing.html",
+   "kind": "secondary",
+   "origin_group": "kth",
+   "accessed": "2026-12-24",
+   "cache_stem": "kth_aske_timing",
+   "text_sha256": "a6e8143ebe7c9e065c341e0dd9d863aaf9aa4fa6905ab18845ee20ecf62cb9f4"
+  },
+  {
+   "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+   "title": "digital piano basics part 1 — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/digital-piano-basics-part-1",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_digital-piano-basics-part-1",
+   "text_sha256": "1a95ed43643e5106dc9357c15a55348204a913389a5fc10d653b2b0967ad2678"
+  },
+  {
+   "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+   "title": "piano buying basics — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/piano-buying-basics",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_piano-buying-basics",
+   "text_sha256": "fbac9f2083f0938c6e05a400c746d014d0b3f3a995475a7a210a89f51c692cc6"
+  },
+  {
+   "source_id": "SRC-PB-THE-VERTICAL-PIANO-IS-NOT-DE",
+   "title": "the vertical piano is not dead — Piano Buyer",
+   "url": "https://www.pianobuyer.com/post/the-vertical-piano-is-not-dead",
+   "kind": "secondary",
+   "origin_group": "pianobuyer",
+   "accessed": "2026-12-24",
+   "cache_stem": "pb_the-vertical-piano-is-not-de",
+   "text_sha256": "3d4a5c638b59b4f6c0fa922975dcf4855c38b2552319327cb451ae73da0fbdf5"
+  },
+  {
+   "source_id": "SRC-TOR-PIANO",
+   "title": "Keyboard | piano — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/keyboard/piano",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "tor_piano",
+   "text_sha256": "809b4db3505f35eb34e7e52cdd88406abff495118cf338e004edd50760eedcdf"
+  },
+  {
+   "source_id": "SRC-WIKI-ACTION-PIANO",
+   "title": "Action (piano) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Action_(piano)",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "wiki_Action_piano",
+   "text_sha256": "e6ec044df7d94513a1eae97a04dfd5b90cb05e713382b1f34940fee4f4a42010"
+  },
+  {
+   "source_id": "SRC-YAM-MECHANISM3",
+   "title": "Musical Instrument Guide: Piano — mechanism 3 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_mechanism3",
+   "text_sha256": "58cbb17c15ed7eebcc0218e41556232bdce785db693e047d533ccbfcf5800bac"
+  },
+  {
+   "source_id": "SRC-YAM-SELECTION1",
+   "title": "Musical Instrument Guide: Piano — selection 1 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/selection/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_selection1",
+   "text_sha256": "8b3eceaa263e9d54858c276e65697738c747c05d8e5b68a0e95a920bec8bc84d"
+  },
+  {
+   "source_id": "SRC-YAM-TRIVIA8",
+   "title": "Musical Instrument Guide: Piano — trivia 8 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/piano/trivia/trivia008.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-24",
+   "cache_stem": "yam_trivia8",
+   "text_sha256": "1f48ac8b146be060a472ed78bd4ee377276ef26a6acfe913ba31c4f6e335c657"
+  }
+ ],
+ "subject_terms": [
+  "grand",
+  "grands"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "repeated_notes",
+   "label": "빠른 반복음",
+   "instrument_claim": "GPN-I-005",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "una_corda",
+   "label": "우나 코르다(액션을 옆으로 옮김)",
+   "instrument_claim": "GPN-I-007",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "sostenuto",
+   "label": "소스테누토",
+   "instrument_claim": "GPN-I-008",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "GPN-I-001",
+   "layer": "physical",
+   "profile_field": "structure.layout",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "줄과 울림판이 수평으로 놓이고 해머가 아래에서 위로 줄을 친다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1133번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In contrast, the grand piano retains the shape of the original pianoforte in which the strings are strung horizontally, and has a greater potential for expression.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-ACTION-PIANO",
+     "locator": "본문 9577번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the grand piano, the soundboard is horizontal; the hammer rises and strikes the string(s) from below, and gravity is used to restore the damper and hammer to their resting positions.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "strings": "수평",
+    "hammer": "아래에서 위로"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: down-striking, strikes from above / 범위: 받아 둔 본문 152개 / 결과: 0곳. 현대 그랜드에서 위에서 친다는 말은 없음. 옛 악기의 이야기만 있을 수 있음"
+  },
+  {
+   "id": "GPN-I-002",
+   "layer": "physical",
+   "profile_field": "structure.hammer_return",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "해머는 자체 무게(중력)로 제자리에 돌아온다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1450번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Because the hammers return to their rest position under their own weight",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 5244번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Grand action has a repetition lever to aid in the speed and reliability of repetition of notes, and is gravity-assisted, rather than dependent on arti-ficial contrivances (springs, straps) to return hammers to rest.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "중력",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: grand … hammer … spring / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반복 레버를 받치는 스프링 이야기뿐. 해머를 되돌리는 스프링이라는 말은 없음"
+  },
+  {
+   "id": "GPN-I-003",
+   "layer": "physical",
+   "profile_field": "structure.double_repetition",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "반복 레버를 쓰는 이중 반복(이중 이스케이프먼트) 장치가 있어 빠른 반복에 맞게 만들어져 있다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-ASKE-TIMING",
+     "locator": "본문 1983번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The action of the grand piano features a special construction for fast repetitions, the double-repetition mechanism, not incorporated in the action of the upright piano.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 5244번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Grand action has a repetition lever to aid in the speed and reliability of repetition of notes, and is gravity-assisted, rather than dependent on arti-ficial contrivances (springs, straps) to return hammers to rest.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-MECHANISM3",
+     "locator": "본문 364번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the repetition mechanism (double escapement) invented by Sébastien Érard of France is a must.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "이중 반복 장치",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: grand … without/lack/no repetition / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음"
+  },
+  {
+   "id": "GPN-I-004",
+   "layer": "performance",
+   "profile_field": "physical_limits.key_return",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "건반을 끝까지 놓지 않아도 같은 음을 다시 칠 수 있다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-ASKE-TIMING",
+     "locator": "본문 2153번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In order to use the double-repetition feature, the key is let up only about a third of its travel after a stroke.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "3분의 1이라는 숫자는 KTH 한 곳뿐이라 문장에 넣지 않음"
+    },
+    {
+     "source_id": "SRC-PB-THE-VERTICAL-PIANO-IS-NOT-DE",
+     "locator": "본문 626번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Assisted by gravity, and able to repeat without their keys having to completely return to rest position, grands are typically capable of faster, more reliable repetition than verticals, which rely on springs to assist in resetting the action.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "끝까지 놓지 않아도 됨",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "GPN-I-005",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "같은 음을 업라이트보다 빠르고 고르게 반복하기 쉽다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-THE-VERTICAL-PIANO-IS-NOT-DE",
+     "locator": "본문 626번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Assisted by gravity, and able to repeat without their keys having to completely return to rest position, grands are typically capable of faster, more reliable repetition than verticals, which rely on springs to assist in resetting the action.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1524번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "repetition, in which the notes are repeated quickly such as when playing trills, is smooth",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-KTH-ASKE-TIMING",
+     "locator": "본문 1983번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The action of the grand piano features a special construction for fast repetitions, the double-repetition mechanism, not incorporated in the action of the upright piano.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "업라이트보다 빠름",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "repeated_notes"
+  },
+  {
+   "id": "GPN-I-006",
+   "layer": "performance",
+   "profile_field": "physical_limits.repetition_rate",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "같은 음을 1초에 약 14번까지 반복할 수 있다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 1615번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "(key repetition as fast as about 14 times per second is possible)",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-MECHANISM3",
+     "locator": "본문 1350번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Functionally, the key can be played a maximum of 15 times per second.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "종류를 밝히지 않음. 같은 단체"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "횟수를 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "GPN-I-007",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "왼쪽 페달(우나 코르다)은 건반과 액션 전체를 옆으로 옮긴다. 세 줄인 음은 보통 두 줄만 쳐서 소리가 여려지고 음색도 조금 바뀐다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 6971번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "slightly shifts the keyboard and hammers to the right, so that the only two of the triple-strung strings are struck",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 2101번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Shifts the entire action assembly to the right, changing not only the sound volume, but also making minute changes to the tone.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-DIGITAL-PIANO-BASICS-PART-1",
+     "locator": "본문 19967번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When the action is shifted to the right by the soft pedal, the hammer strikes only two of the three strings in each three-string unison.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "한 줄(때로 두 줄)만 친다",
+     "source": "Stevens",
+     "reason": "현대 그랜드를 말한 다른 세 단체는 두 줄이라고 한다. 문장에 \"보통\"을 둔다",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "una_corda"
+  },
+  {
+   "id": "GPN-I-008",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "가운데 소스테누토 페달은 밟는 순간 눌려 있던 건반의 댐퍼만 들어 둔다. 나중에 친 음은 이어지지 않는다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 2261번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Keeps the dampers raised and away from the strings of any keys played just before depressing the pedal.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 4904번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The sostenuto pedal controls a lever that grabs and holds in a raised position only those dampers that are raised from the strings at the time the sostenuto pedal is depressed.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 45094번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On most grands and a few expensive uprights, the middle pedal operates a sostenuto mechanism that selectively sustains only those notes whose keys are down at the moment the pedal is pressed.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "가운데 도 아래에서만 듣는다",
+     "source": "Stevens",
+     "reason": "다른 세 단체의 설명에는 그런 제한이 없다. 문장은 음역을 말하지 않는다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": "가능",
+   "conditions": [
+    "소스테누토가 달린 그랜드일 때. 값싼 그랜드에는 없는 것이 있다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "sostenuto"
+  },
+  {
+   "id": "GPN-I-009",
+   "layer": "physical",
+   "profile_field": "structure.damper",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "댐퍼는 줄 위에 놓여 무게로 내려앉는다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-KTH-ASKE-TIMING",
+     "locator": "본문 1104번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The damper rests on the string, pulled down by lead weights.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "그랜드 액션을 설명하는 쪽"
+    },
+    {
+     "source_id": "SRC-WIKI-ACTION-PIANO",
+     "locator": "본문 9686번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "gravity is used to restore the damper and hammer to their resting positions.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "무게로 내려앉음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: grand … damper … spring / 범위: 받아 둔 본문 152개 / 결과: 0곳. 그랜드의 댐퍼를 스프링이 누른다는 말 없음"
+  },
+  {
+   "id": "GPN-I-010",
+   "layer": "physical",
+   "profile_field": "structure.key_length",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "건반(지렛대 전체)이 업라이트보다 길다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 5460번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Longer keys provide better leverage, allowing for significantly greater control of musical expression.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "같은 쪽의 업라이트 줄에 Keys are shorter than on grands라고 적혀 있다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "업라이트보다 김",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: upright … longer/same length keys / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음"
+  },
+  {
+   "id": "GPN-I-011",
+   "layer": "performance",
+   "profile_field": "timbre.control",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "업라이트보다 셈여림과 표현을 세밀하게 조절하기 쉽다고 본다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 5460번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Longer keys provide better leverage, allowing for significantly greater control of musical expression.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-SELECTION1",
+     "locator": "본문 222번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The grand piano offers a wide dynamic range, rich resonance, diverse tonality, and responsive touch.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-FPP-III14",
+     "locator": "본문 28901번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In particular, grands are easier to play than uprights, especially for fast, difficult passages.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "조절하기 쉬움",
+   "conditions": [
+    "크기와 품질이 비슷할 때의 이야기다. 작고 싼 그랜드는 크고 좋은 업라이트보다 못할 수 있다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "GPN-I-012",
+   "layer": "performance",
+   "profile_field": "physical_limits.touch_weight",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "건반이 업라이트보다 무겁게 느껴진다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TRIVIA8",
+     "locator": "본문 550번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When playing, the keys of a grand piano feel heavier than those of an upright, because the inertia related to the rotational movement in the action of a grand piano is greater than that of the mechanism of an upright piano.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "업라이트는 큰 소리를 내려면 더 세게 눌러야 한다",
+     "source": "Fundamentals of Piano Practice III.17",
+     "reason": "건반의 관성과 음량을 얻는 힘이라 같은 양이 아니지만 어느 쪽이 무거운지는 풀리지 않았다",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "같은 양(눌림 무게나 관성)을 두 종류에서 잰 자료"
+  },
+  {
+   "id": "GPN-I-013",
+   "layer": "physical",
+   "profile_field": "name.size",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "크기는 뒤끝까지의 길이로 말한다.",
+   "scope": "현대 그랜드 피아노",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PB-PIANO-BUYING-BASICS",
+     "locator": "본문 8684번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Grand pianos are measured with the lid closed from the very front of the piano (keyboard end) to the very back (the tail).",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "길이",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: grand … measured/classified … height / 범위: 받아 둔 본문 152개 / 결과: 0곳. 높이로 잰다는 말 없음"
+  }
+ ]
+}

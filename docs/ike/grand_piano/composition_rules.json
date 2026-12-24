@@ -1,0 +1,125 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "date": "2026-12-24",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "instrument": "grand_piano",
+ "profile_id": "profile.grand_piano.modern_acoustic",
+ "patch": null,
+ "settings": {
+  "solo": "한 사람이 두 손으로 치는 것"
+ },
+ "defaults": {
+  "application_first": "배포 데이터(grand_piano_approved.json)의 application이 이 규칙보다 먼저다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다",
+  "hands": "손 크기와 숙련도에 달린 것은 막지 않는다"
+ },
+ "rules": [
+  {
+   "id": "GPN-R-01",
+   "topic": "같은 음의 반복",
+   "rule": "같은 음의 빠른 반복은 업라이트보다 치기 쉽다고 알린다. 1초에 몇 번이라는 숫자로 자르지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "GPN-I-004",
+    "GPN-I-005"
+   ],
+   "ai_action": "빠른 반복에 손가락 바꾸기나 트레몰로를 예로 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "14번이라는 숫자는 보류(GPN-I-006)"
+  },
+  {
+   "id": "GPN-R-02",
+   "topic": "소스테누토 페달",
+   "rule": "가운데 페달로 이으려는 음은 페달을 밟는 순간 건반이 눌려 있어야 한다. 그 뒤에 친 음은 이 페달로 이어지지 않는다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "GPN-I-008"
+   ],
+   "ai_action": "페달보다 늦게 친 음을 표시한다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 알리고 경고한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "소스테누토 페달이 없는 그랜드도 있다. 이미 건반을 누르고 있던 음만 잡는다"
+  },
+  {
+   "id": "GPN-R-03",
+   "topic": "왼쪽 페달",
+   "rule": "왼쪽 페달은 여리게 하면서 음색도 조금 바꾼다. 벨로시티를 낮추는 것과 같다고 보지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "GPN-I-007"
+   ],
+   "ai_action": "una corda와 tre corde 표기를 제안한다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "제안만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "음원이 CC67을 따르는지는 음원 결과를 본다"
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "1초 14번",
+   "enforcement": "none",
+   "why": "한 단체의 말이다",
+   "claims": [
+    "GPN-I-006"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "건반의 무게",
+   "enforcement": "none",
+   "why": "자료가 갈린다",
+   "claims": [
+    "GPN-I-012"
+   ],
+   "if_user_asks": "모델마다 다르다고 답한다"
+  }
+ ],
+ "extends": "docs/ike/piano/composition_rules.json"
+}

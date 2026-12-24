@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-24",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "upright[^.]{0,60}(horizontal(ly)?) (string|strung)",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "(upright|vertical)[^.]{0,80}(without|no) springs?",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "반대되는 말 없음. 자석을 더한 모델이 하나 있다"
+  },
+  {
+   "pattern": "(upright|vertical)[^.]{0,120}(double[- ](repetition|escapement)|repetition (spring|lever)|magnet)",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "자석이나 추가 장치로 반복을 돕는 모델이 있다. 그래서 \"보통\"이라고 적는다"
+  },
+  {
+   "pattern": "(upright|vertical)[^.]{0,60}(longer|same length)[^.]{0,20}keys?|keys?[^.]{0,40}same length",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "(studio|console)[^.]{0,60}(\\d\\d)",
+   "files": 152,
+   "count": 2,
+   "hits": [
+    {
+     "file": "pb_piano-buying-basics",
+     "text": "an intermediate or advanced stage, they are likely to need a larger instrument. Studio pianos, from about 44″ to 47″, are more serious instruments. They are called studios because they are common"
+    },
+    {
+     "file": "wiki_Piano",
+     "text": "than a spinet does. Console pianos are a few inches shorter than studio models. Studio pianos are around 107 to 114 cm (42–45 in) tall. This is the shortest cabinet that can accommodate a full-sized action"
+    }
+   ],
+   "conclusion": "스튜디오의 높이를 Piano Buyer와 백과가 다르게 적는다. 문장에 숫자를 넣지 않았다"
+  }
+ ]
+}

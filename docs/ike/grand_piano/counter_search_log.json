@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-24",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "(down-?strik|strikes?[^.]{0,30}from above)",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "현대 그랜드에서 위에서 친다는 말은 없음. 옛 악기의 이야기만 있을 수 있음"
+  },
+  {
+   "pattern": "grand[^.]{0,80}hammer[^.]{0,40}spring",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "반복 레버를 받치는 스프링 이야기뿐. 해머를 되돌리는 스프링이라는 말은 없음"
+  },
+  {
+   "pattern": "grand[^.]{0,60}(without|lack|no) (a )?(repetition|double)",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "grand[^.]{0,80}damper[^.]{0,40}spring",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "그랜드의 댐퍼를 스프링이 누른다는 말 없음"
+  },
+  {
+   "pattern": "(upright|vertical)[^.]{0,60}(longer|same length)[^.]{0,20}keys?|keys?[^.]{0,40}same length",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "grand[^.]{0,60}(measured|classified)[^.]{0,40}height",
+   "files": 152,
+   "count": 0,
+   "hits": [],
+   "conclusion": "높이로 잰다는 말 없음"
+  }
+ ]
+}
