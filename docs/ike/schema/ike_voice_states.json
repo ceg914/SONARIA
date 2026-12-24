@@ -17,7 +17,8 @@
   "clarinet": {"texture": "unconfirmed", "texture_claims": [], "note": "한 음만 낸다는 주장(CLR-I-008)과 멀티포닉 주장(CLR-I-009)이 모두 보류다"},
   "piano": {"texture": "polyphonic", "texture_claims": ["PNO-I-032"], "note": "낮은 음을 겹친 화음을 말하는 승인 주장에서 왔다. 두 손이 누를 수 있는 최대 음 수(PNO-I-006)는 보류다"},
   "grand_piano": {"texture": "unconfirmed", "texture_claims": [], "inherits": "piano", "note": "이 데이터만으로는 모른다. 공통 데이터(piano)의 상태를 함께 읽는다"},
-  "upright_piano": {"texture": "unconfirmed", "texture_claims": [], "inherits": "piano", "note": "이 데이터만으로는 모른다. 공통 데이터(piano)의 상태를 함께 읽는다"}
+  "upright_piano": {"texture": "unconfirmed", "texture_claims": [], "inherits": "piano", "note": "이 데이터만으로는 모른다. 공통 데이터(piano)의 상태를 함께 읽는다"},
+  "timpani": {"texture": "polyphonic", "texture_claims": ["TMP-I-006"], "note": "세트의 이야기다. 북 여러 대를 함께 쳐서 내는 음이다. 북 한 대가 한 번에 한 음높이만 내는지(TMP-I-007)와 한 사람이 칠 수 있는 최대 음 수(TMP-I-008)는 보류다. 음원의 발음 수와 엔진의 보이스 수는 다른 이야기다"}
  },
  "patch_limit": {"status": "unconfirmed", "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"},
  "engine_limit": {"status": "configured", "value": 256, "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"}
