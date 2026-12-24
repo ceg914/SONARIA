@@ -1,0 +1,246 @@
+{
+ "schema": "ike.family_candidates.v2",
+ "family": "piano",
+ "date": "2026-12-24",
+ "status": "held_by_correction_ratio",
+ "how_to_use": "공통 주장의 비교 검토 수정 비율이 38.1%로 상한 30%를 넘었다. 그래서 두 악기에서 모두 확인된 후보도 confirmed_common이 아니라 waiting_for_decision에 둔다. 사용자가 정하기 전에는 배포하거나 다른 악기의 근거로 쓰지 않는다",
+ "candidates": [
+  {
+   "id": "PIA-01",
+   "statement": "건반은 88개이고 A0부터 C8까지다",
+   "claims": [
+    "PNO-I-001",
+    "PNO-I-002",
+    "PNO-I-003"
+   ],
+   "status": {
+    "grand_piano": "확인",
+    "upright_piano": "확인"
+   },
+   "exception_search": "85건·97건·108건 악기가 있다(백과, Yamaha). 표준 88건의 말로 좁혔다. 종류를 가리지 않는 예외다",
+   "both_confirmed": true,
+   "common": false
+  },
+  {
+   "id": "PIA-02",
+   "statement": "적은 음과 나는 음이 같고, 두 단의 큰보표에 적는다",
+   "claims": [
+    "PNO-I-004",
+    "PNO-I-005"
+   ],
+   "status": {
+    "grand_piano": "보류",
+    "upright_piano": "보류"
+   },
+   "exception_search": "직접 말한 비백과 자료가 모자란다",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-03",
+   "statement": "건반이 해머를 던져 줄을 치고, 해머는 줄에 닿기 전에 건반에서 풀려난다",
+   "claims": [
+    "PNO-I-008"
+   ],
+   "status": {
+    "grand_piano": "확인",
+    "upright_piano": "조건부 적용"
+   },
+   "exception_search": "KTH가 잰 것은 그랜드 액션이다. 업라이트를 직접 말한 곳은 백과뿐이다",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-04",
+   "statement": "세게 치면 소리가 커질 뿐 아니라 밝아진다",
+   "claims": [
+    "PNO-I-009"
+   ],
+   "status": {
+    "grand_piano": "확인",
+    "upright_piano": "확인"
+   },
+   "exception_search": "업라이트에서 다르다는 말을 찾지 못했다",
+   "both_confirmed": true,
+   "common": false
+  },
+  {
+   "id": "PIA-05",
+   "statement": "건반을 떼면 댐퍼가 줄을 눌러 소리를 멈춘다",
+   "claims": [
+    "PNO-I-010"
+   ],
+   "status": {
+    "grand_piano": "조건부 적용",
+    "upright_piano": "조건부 적용"
+   },
+   "exception_search": "맨 위쪽 음에는 댐퍼가 없을 수 있다",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-06",
+   "statement": "가장 높은 음들에는 댐퍼가 없다",
+   "claims": [
+    "PNO-I-011"
+   ],
+   "status": {
+    "grand_piano": "보류",
+    "upright_piano": "보류"
+   },
+   "exception_search": "음 이름을 말한 자료는 그랜드의 예다",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-07",
+   "statement": "음 하나에 줄이 하나에서 셋까지 있고 낮은 줄은 구리선을 감는다",
+   "claims": [
+    "PNO-I-012",
+    "PNO-I-013"
+   ],
+   "status": {
+    "grand_piano": "확인",
+    "upright_piano": "확인"
+   },
+   "exception_search": "Blüthner의 넷째 줄은 공명용으로 더한 줄이고 한 제조사의 것이다. 음역 숫자는 콘서트 그랜드의 값이라 공통으로 쓰지 않는다",
+   "both_confirmed": true,
+   "common": false
+  },
+  {
+   "id": "PIA-08",
+   "statement": "소리는 친 뒤 계속 줄어들고, 처음은 빠르게 나중은 느리게 준다",
+   "claims": [
+    "PNO-I-014"
+   ],
+   "status": {
+    "grand_piano": "조건부 적용",
+    "upright_piano": "조건부 적용"
+   },
+   "exception_search": "보통의 경우다. 높은 음이 빨리 사라진다는 말은 보류(PNO-I-015)",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-09",
+   "statement": "오른쪽 페달은 댐퍼를 모두 들어 음을 이어지게 한다",
+   "claims": [
+    "PNO-I-016",
+    "PNO-I-018"
+   ],
+   "status": {
+    "grand_piano": "확인",
+    "upright_piano": "조건부 적용"
+   },
+   "exception_search": "댐퍼를 모두 드는 것은 두 악기가 같다. Piano Buyer의 Schimmel 리뷰는 섬세한 반 페달이 업라이트에서는 드물다고 적었다",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-10",
+   "statement": "댐퍼를 들면 치지 않은 줄도 함께 울린다",
+   "claims": [
+    "PNO-I-017"
+   ],
+   "status": {
+    "grand_piano": "확인",
+    "upright_piano": "확인"
+   },
+   "exception_search": "업라이트에서 다르다는 말을 찾지 못했다",
+   "both_confirmed": true,
+   "common": false
+  },
+  {
+   "id": "PIA-11",
+   "statement": "왼쪽 페달은 소리를 여리게 한다. 방식은 악기마다 다르다",
+   "claims": [
+    "PNO-I-021"
+   ],
+   "status": {
+    "grand_piano": "조건부 적용",
+    "upright_piano": "확인"
+   },
+   "exception_search": "그랜드에서는 음색 변화가 주된 효과이고 센 소리는 거의 그대로라는 자료가 있다",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-12",
+   "statement": "한 손은 다섯 음까지가 보통이고, 닿는 폭은 손 크기에 달렸다",
+   "claims": [
+    "PNO-I-022"
+   ],
+   "status": {
+    "grand_piano": "조건부 적용",
+    "upright_piano": "조건부 적용"
+   },
+   "exception_search": "폭이 사람마다 다르다는 것만 승인. 음 수(PNO-I-006), 9도(PNO-I-023), 손가락 사이(PNO-I-024)는 보류",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-13",
+   "statement": "닿지 않는 화음은 펼치거나 페달로 잇는다",
+   "claims": [
+    "PNO-I-020"
+   ],
+   "status": {
+    "grand_piano": "조건부 적용",
+    "upright_piano": "조건부 적용"
+   },
+   "exception_search": "페달로 잇는 것만 승인. 펼치기(PNO-I-031)는 보류",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-14",
+   "statement": "화음이 바뀌면 페달을 갈아 밟는다",
+   "claims": [
+    "PNO-I-019"
+   ],
+   "status": {
+    "grand_piano": "보류",
+    "upright_piano": "보류"
+   },
+   "exception_search": "방법을 말한 비백과 단체가 하나다",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-15",
+   "statement": "같은 건반을 다시 치려면 건반이 어느 만큼 돌아와야 한다",
+   "claims": [
+    "GPN-I-004"
+   ],
+   "status": {
+    "grand_piano": "예외",
+    "upright_piano": "보류"
+   },
+   "exception_search": "그랜드는 끝까지 놓지 않아도 된다. 업라이트의 깊이(UPN-I-006)와 공통 문장(PNO-I-033)은 보류",
+   "both_confirmed": false,
+   "common": false
+  },
+  {
+   "id": "PIA-16",
+   "statement": "낮은 음역의 촘촘한 화음은 탁하게 들린다",
+   "claims": [
+    "PNO-I-032"
+   ],
+   "status": {
+    "grand_piano": "확인",
+    "upright_piano": "확인"
+   },
+   "exception_search": "경향이다. 자료의 말은 탁하다가 아니라 어둡고 무겁다이다",
+   "both_confirmed": true,
+   "common": false
+  }
+ ],
+ "confirmed_common": [],
+ "waiting_for_decision": [
+  "PIA-01",
+  "PIA-04",
+  "PIA-07",
+  "PIA-10",
+  "PIA-16"
+ ]
+}

@@ -31,7 +31,7 @@
   "solo": "한 사람이 두 손으로 치는 것"
  },
  "defaults": {
-  "application_first": "배포 데이터(grand_piano_approved.json)의 application이 이 규칙보다 먼저다",
+  "application_first": "배포 데이터(grand_piano_approved.json)의 application이 이 규칙보다 먼저다. 다만 polyphony 칸은 예외다: 음 수의 한계가 보류라는 뜻이지 피아노가 단선율 악기라는 뜻이 아니다",
   "pitch": "음은 모두 나는 음(MIDI 번호)이다",
   "hands": "손 크기와 숙련도에 달린 것은 막지 않는다"
  },
@@ -39,7 +39,7 @@
   {
    "id": "GPN-R-01",
    "topic": "같은 음의 반복",
-   "rule": "같은 음의 빠른 반복은 업라이트보다 치기 쉽다고 알린다. 1초에 몇 번이라는 숫자로 자르지 않는다.",
+   "rule": "같은 음의 빠른 반복은 보통 업라이트보다 치기 쉽다고 알린다. 1초에 몇 번이라는 숫자로 자르지 않는다.",
    "enforcement": "advisory",
    "layers": [
     "performance"
@@ -48,8 +48,8 @@
     "GPN-I-004",
     "GPN-I-005"
    ],
-   "ai_action": "빠른 반복에 손가락 바꾸기나 트레몰로를 예로 낸다",
-   "nature": "uncommon",
+   "ai_action": "업라이트로 칠 때는 더 어려울 수 있다고 덧붙인다",
+   "nature": "musical",
    "about": "instrument",
    "modes": {
     "realistic": "표시만 한다",
@@ -82,7 +82,7 @@
   {
    "id": "GPN-R-03",
    "topic": "왼쪽 페달",
-   "rule": "왼쪽 페달은 여리게 하면서 음색도 조금 바꾼다. 벨로시티를 낮추는 것과 같다고 보지 않는다.",
+   "rule": "왼쪽 페달은 음색을 바꾸면서 대개 소리도 여리게 한다. 벨로시티를 낮추는 것과 같다고 보지 않는다.",
    "enforcement": "advisory",
    "layers": [
     "performance"
@@ -121,5 +121,92 @@
    "if_user_asks": "모델마다 다르다고 답한다"
   }
  ],
- "extends": "docs/ike/piano/composition_rules.json"
+ "extends": "docs/ike/piano/composition_rules.json",
+ "patch_rules": {
+  "patch": "VCSL Steinway B, Kawai",
+  "kind": "음원의 이야기. 실제 그랜드의 규칙과 섞지 않는다",
+  "measured_in": "docs/ike/grand_piano/patch",
+  "rules": [
+   {
+    "id": "GPE-R-01",
+    "topic": "소프트 페달",
+    "rule": "두 그랜드 음원은 CC67을 받아도 소리가 바뀌지 않는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [],
+    "ai_action": "왼쪽 페달을 적으면 이 음원에서는 들리지 않는다고 알리고 벨로시티를 낮추는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "CC67=0과 127의 렌더가 비트까지 같다"
+   },
+   {
+    "id": "GPE-R-02",
+    "topic": "페달의 크기",
+    "rule": "Steinway B는 CC64가 65를 넘으면 페달을 밟은 채 녹음한 다른 샘플로 바뀌어 2~9 dB 커진다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [],
+    "ai_action": "페달을 밟는 자리에서 크기가 달라질 수 있다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "네 건반(36·48·60·72)에서 잼"
+   },
+   {
+    "id": "GPE-R-03",
+    "topic": "Kawai의 낮은 음",
+    "rule": "Kawai는 21~23번이 반음 가까이 낮고 47~49번이 약 22센트 낮다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [],
+    "ai_action": "이 자리를 쓰면 다른 음원을 제안한다. 음높이를 스스로 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "청취 전"
+   },
+   {
+    "id": "GPE-R-04",
+    "topic": "Steinway의 높은 음",
+    "rule": "Steinway B는 91번과 92번의 크기가 7.57 dB 다르다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [],
+    "ai_action": "이 자리의 선율에 표시만 한다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "velocity 100"
+   }
+  ]
+ }
 }

@@ -31,7 +31,7 @@
   "solo": "한 사람이 두 손으로 치는 것"
  },
  "defaults": {
-  "application_first": "배포 데이터(upright_piano_approved.json)의 application이 이 규칙보다 먼저다",
+  "application_first": "배포 데이터(upright_piano_approved.json)의 application이 이 규칙보다 먼저다. 다만 polyphony 칸은 예외다: 음 수의 한계가 보류라는 뜻이지 피아노가 단선율 악기라는 뜻이 아니다",
   "pitch": "음은 모두 나는 음(MIDI 번호)이다",
   "hands": "손 크기와 숙련도에 달린 것은 막지 않는다"
  },
@@ -84,7 +84,7 @@
   {
    "id": "UPN-R-03",
    "topic": "왼쪽 페달",
-   "rule": "왼쪽 페달은 소리를 여리게 하는 것으로만 쓴다. 그랜드의 우나 코르다처럼 음색이 달라진다고 말하지 않는다.",
+   "rule": "보통의 업라이트에서 왼쪽 페달은 소리를 여리게 하는 데 쓴다. 그랜드의 우나 코르다와 같은 음색 변화가 있다고도 없다고도 단정하지 않는다. 그랜드처럼 움직이는 모델인지는 사용자가 알려 주면 따른다.",
    "enforcement": "advisory",
    "layers": [
     "performance"
@@ -141,5 +141,72 @@
    "if_user_asks": "출처를 붙여 알린다"
   }
  ],
- "extends": "docs/ike/piano/composition_rules.json"
+ "extends": "docs/ike/piano/composition_rules.json",
+ "patch_rules": {
+  "patch": "VCSL Knight·Yamaha, VSCO 2 CE UprightPiano",
+  "kind": "음원의 이야기. 실제 업라이트의 규칙과 섞지 않는다",
+  "measured_in": "docs/ike/upright_piano/patch",
+  "rules": [
+   {
+    "id": "UPE-R-01",
+    "topic": "왼쪽 페달과 가운데 페달",
+    "rule": "세 업라이트 음원은 CC67을 받아도 소리가 바뀌지 않는다. CC66은 소스테누토로 움직인다. 업라이트의 머플러 페달이 아니다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [],
+    "ai_action": "머플러 소리를 원하면 이 음원에는 없다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "CC66은 엔진이 하는 일이다"
+   },
+   {
+    "id": "UPE-R-02",
+    "topic": "조율",
+    "rule": "Knight는 23~44번 가운데 12개 건반이 21~45센트 낮고 Yamaha는 40·42·44·45번이 약 20센트 낮다. Yamaha 21~27번은 두 방법의 값이 어긋나 음높이를 정하지 못했다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [],
+    "ai_action": "이 자리에서 음이 어긋나 들릴 수 있다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "청취 전"
+   },
+   {
+    "id": "UPE-R-03",
+    "topic": "세기",
+    "rule": "VSCO 65번은 세게 쳐도 3.62 dB 작아지는 곳이 있고, 98번과 99번은 11.26 dB 다르다. Yamaha 105번은 속도층이 바뀌는 곳에서 8.29 dB 뛴다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [],
+    "ai_action": "점점 세게 하는 자리와 높은 선율에 표시만 한다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "청취 전"
+   }
+  ]
+ }
 }

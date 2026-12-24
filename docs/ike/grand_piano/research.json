@@ -4,12 +4,17 @@
  "instrument": "grand_piano",
  "profile_id": "profile.grand_piano.modern_acoustic",
  "default_subject": "현대 그랜드 피아노",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-24",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-24",
+   "what": "비교 검토 반영. 조사한 자료와 보류 판정은 그대로"
   }
  ],
  "baseline": {
@@ -120,6 +125,16 @@
    "accessed": "2026-12-24",
    "cache_stem": "yam_trivia8",
    "text_sha256": "1f48ac8b146be060a472ed78bd4ee377276ef26a6acfe913ba31c4f6e335c657"
+  },
+  {
+   "source_id": "SRC-FPP-II24",
+   "title": "Fundamentals of Piano Practice II.24 (Chuan C. Chang)",
+   "url": "https://fundamentals-of-piano-practice.readthedocs.io/chapter1/ch1_procedures/II.24.html",
+   "kind": "secondary",
+   "origin_group": "fpp",
+   "accessed": "2026-12-24",
+   "cache_stem": "fpp_II24",
+   "text_sha256": "2877da6037604c91d5a1966e1c8a5a5fc9a0786c35fe3ba924c1ff27c3831734"
   }
  ],
  "subject_terms": [
@@ -178,7 +193,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "줄과 울림판이 수평으로 놓이고 해머가 아래에서 위로 줄을 친다.",
+   "statement": "줄이 수평으로 놓인다.",
    "scope": "현대 그랜드 피아노",
    "basis": "direct",
    "premises": [],
@@ -205,14 +220,15 @@
    "conflicts": [],
    "verdict": "approved",
    "approved_value": {
-    "strings": "수평",
-    "hammer": "아래에서 위로"
+    "strings": "수평"
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 3,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 3,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#reread"
    },
    "history": [
     {
@@ -222,6 +238,58 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 downgrade(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 울림판이 수평이라는 말은 백과뿐이다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "줄과 울림판이 수평으로 놓이고 해머가 아래에서 위로 줄을 친다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 hold",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토: 해머가 아래에서 친다는 말도 백과뿐이다. 재검토가 낸 좁힌 문장을 쓴다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "줄이 수평으로 놓이고 해머가 아래에서 위로 줄을 친다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "좁힌 문장의 둘째 재검토 판정 agree",
+     "by": "둘째 재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -265,8 +333,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -276,6 +346,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -328,8 +408,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -339,6 +421,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -383,8 +475,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -394,6 +488,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -445,8 +549,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -456,6 +562,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -525,7 +641,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "왼쪽 페달(우나 코르다)은 건반과 액션 전체를 옆으로 옮긴다. 세 줄인 음은 보통 두 줄만 쳐서 소리가 여려지고 음색도 조금 바뀐다.",
+   "statement": "왼쪽 페달(우나 코르다)은 건반과 액션 전체를 옆으로 옮긴다. 세 줄인 음은 보통 두 줄만 쳐서 음색이 바뀌고 소리도 대개 여려진다. 얼마나 여려지는지는 자료마다 다르다.",
    "scope": "현대 그랜드 피아노",
    "basis": "direct",
    "premises": [],
@@ -556,6 +672,15 @@
      "excerpt": "When the action is shifted to the right by the soft pedal, the hammer strikes only two of the three strings in each three-string unison.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-FPP-II24",
+     "locator": "본문 13072번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Its main effect is to change the timbre of the sound. If you play a loud sound with the soft pedal depressed, it will be almost as loud as without the soft pedal.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [
@@ -564,15 +689,23 @@
      "source": "Stevens",
      "reason": "현대 그랜드를 말한 다른 세 단체는 두 줄이라고 한다. 문장에 \"보통\"을 둔다",
      "resolved": true
+    },
+    {
+     "value": "음색 변화가 주된 효과이고 센 소리는 거의 그대로 크다",
+     "source": "SRC-FPP-II24",
+     "reason": "Fundamentals of Piano Practice의 그랜드 설명. 그래서 문장에서 얼마나 여려지는지를 말하지 않는다",
+     "resolved": true
     }
    ],
    "verdict": "approved",
    "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#reread"
    },
    "history": [
     {
@@ -582,6 +715,47 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 음색 변화가 주된 효과라는 자료와의 상충이 빠졌다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 음색 변화가 주된 효과라는 자료와의 상충이 빠졌다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "왼쪽 페달(우나 코르다)은 건반과 액션 전체를 옆으로 옮긴다. 세 줄인 음은 보통 두 줄만 쳐서 소리가 여려지고 음색도 조금 바뀐다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -643,8 +817,10 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -654,6 +830,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -698,8 +884,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -709,6 +897,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -744,8 +942,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -755,6 +955,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -809,8 +1019,10 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -820,6 +1032,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -906,8 +1128,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/grand_piano/review.json#comparison"
    },
    "history": [
     {
@@ -917,6 +1141,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

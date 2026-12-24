@@ -4,12 +4,17 @@
  "instrument": "upright_piano",
  "profile_id": "profile.upright_piano.modern_acoustic",
  "default_subject": "현대 업라이트(수직형) 피아노",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-24",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-24",
+   "what": "비교 검토 반영. 조사한 자료와 보류 판정은 그대로"
   }
  ],
  "baseline": {
@@ -202,7 +207,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "줄과 울림판이 수직으로 서고 해머가 옆(앞)에서 줄을 친다.",
+   "statement": "줄이 수직으로 선다.",
    "scope": "현대 업라이트(수직형) 피아노",
    "basis": "direct",
    "premises": [],
@@ -239,14 +244,15 @@
    "conflicts": [],
    "verdict": "approved",
    "approved_value": {
-    "strings": "수직",
-    "hammer": "옆에서"
+    "strings": "수직"
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#reread"
    },
    "history": [
     {
@@ -256,6 +262,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 downgrade(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 울림판의 방향과 해머가 옆에서 친다는 말은 백과뿐이다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "줄과 울림판이 수직으로 서고 해머가 옆(앞)에서 줄을 친다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -308,8 +345,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#comparison"
    },
    "history": [
     {
@@ -319,6 +358,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -363,8 +412,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#comparison"
    },
    "history": [
     {
@@ -374,6 +425,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -419,8 +480,10 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#comparison"
    },
    "history": [
     {
@@ -430,6 +493,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -575,8 +648,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#reread"
    },
    "history": [
     {
@@ -586,6 +661,26 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "좁힌 문장의 둘째 재검토 판정 agree",
+     "by": "둘째 재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -654,7 +749,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "가운데 페달은 보통 해머와 줄 사이에 얇은 펠트를 넣어 소리를 크게 줄이는 머플러(연습) 페달이다.",
+   "statement": "새 업라이트의 가운데 페달은 대부분 소리를 크게 줄이는 머플러(연습) 페달이다. 보통 해머와 줄 사이에 얇은 펠트를 넣는다.",
    "scope": "현대 업라이트(수직형) 피아노",
    "basis": "direct",
    "premises": [],
@@ -692,12 +787,14 @@
    "verdict": "conditional",
    "approved_value": "가능",
    "conditions": [
-    "머플러가 달린 악기일 때. 오래된 악기는 저음만 이어 주거나 아무 기능이 없는 페달일 수 있다"
+    "머플러가 달린 악기일 때. 가운데 페달이 없거나, 저음만 이어 주거나, 왼쪽 페달과 같은 일을 하거나, 아무 기능이 없는 악기도 있다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 3,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 3,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#reread"
    },
    "history": [
     {
@@ -707,6 +804,58 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 새 악기 대부분이라는 근거를 업라이트 전체로 넓혔다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "가운데 페달은 보통 해머와 줄 사이에 얇은 펠트를 넣어 소리를 크게 줄이는 머플러(연습) 페달이다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토의 주석: 범위가 첫 문장과 어긋난다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "새 업라이트의 가운데 페달은 대부분 소리를 크게 줄이는 머플러(연습) 페달이다. 보통 해머와 줄 사이에 얇은 펠트를 넣는다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "좁힌 문장의 둘째 재검토 판정 agree",
+     "by": "둘째 재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -750,8 +899,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#comparison"
    },
    "history": [
     {
@@ -761,6 +912,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -796,8 +957,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#comparison"
    },
    "history": [
     {
@@ -807,6 +970,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -850,8 +1023,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#comparison"
    },
    "history": [
     {
@@ -861,6 +1036,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -947,12 +1132,14 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "작은 그랜드에 맞먹음",
+   "approved_value": "크고 좋은 업라이트는 작고 값싼 그랜드에 맞먹거나 나을 수 있음",
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/upright_piano/review.json#comparison"
    },
    "history": [
     {
@@ -962,6 +1149,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

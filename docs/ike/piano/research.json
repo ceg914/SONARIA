@@ -4,12 +4,17 @@
  "instrument": "piano",
  "profile_id": "profile.piano.modern_acoustic",
  "default_subject": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-24",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-24",
+   "what": "비교 검토 반영. 조사한 자료와 보류 판정은 그대로"
   }
  ],
  "baseline": {
@@ -517,13 +522,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "P01",
      "match": "same",
      "ref": "docs/ike/piano/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -533,6 +540,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -601,13 +618,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "P01",
      "match": "same",
      "ref": "docs/ike/piano/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -617,6 +636,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -629,7 +658,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "현대 피아노의 건반은 보통 88개다(흰 건반 52개, 검은 건반 36개).",
+   "statement": "현대 피아노의 건반은 보통 88개다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -665,15 +694,15 @@
    "conflicts": [],
    "verdict": "approved",
    "approved_value": {
-    "keys": 88,
-    "white": 52,
-    "black": 36
+    "keys": 88
    },
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -683,6 +712,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 downgrade(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 흰 건반 52개와 검은 건반 36개는 백과만 말한다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "현대 피아노의 건반은 보통 88개다(흰 건반 52개, 검은 건반 36개)."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -903,8 +963,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -914,6 +976,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -974,8 +1046,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -985,6 +1059,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1046,8 +1130,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1057,6 +1143,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1069,8 +1165,8 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "건반을 누르면 그 음의 댐퍼가 줄에서 들리고, 건반을 놓으면 내려와 소리를 멈춘다.",
-   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
+   "statement": "댐퍼가 있는 음은 건반을 누르면 댐퍼가 줄에서 들리고, 건반을 놓으면 내려와 소리를 멈춘다. 맨 위쪽 음에는 댐퍼가 없을 수 있다.",
+   "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것). 어느 음까지 댐퍼가 있는지는 악기마다 다르다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1100,16 +1196,29 @@
      "excerpt": "The lift causes the damper to fall onto the strings and terminate the sound.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 2417번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The strings of the top octave and a half or so do not have dampers",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "건반을 놓으면 멈춤",
-   "conditions": [],
-   "wording_rev": 1,
+   "approved_value": "댐퍼가 있는 음은 건반을 놓으면 멈춤",
+   "conditions": [
+    "맨 위쪽 음에는 댐퍼가 없을 수 있다. 시작하는 음은 확인하지 못했다(PNO-I-011 보류)"
+   ],
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -1119,6 +1228,47 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 댐퍼가 없는 맨 위 음의 예외가 빠졌다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 댐퍼가 없는 맨 위 음의 예외가 빠졌다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "건반을 누르면 그 음의 댐퍼가 줄에서 들리고, 건반을 놓으면 내려와 소리를 멈춘다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1223,8 +1373,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1234,6 +1386,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1269,6 +1431,15 @@
      "excerpt": "each wound with a lighter copper wire.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-MECHANISM4",
+     "locator": "본문 724번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Strings for bass notes are wound with copper wire",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
@@ -1277,8 +1448,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1290,6 +1463,26 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토의 주석: 더 직접적인 근거",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ],
    "counter_search": "찾은 말: iron/brass/aluminum wound / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음"
@@ -1301,7 +1494,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "친 음은 곧바로 줄어들기 시작한다. 처음에는 빠르게, 나중에는 느리게 줄어드는 두 단계다.",
+   "statement": "친 음은 곧바로 줄어들기 시작한다. 보통 처음에는 빠르게, 나중에는 느리게 줄어드는 두 단계를 보인다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -1343,11 +1536,15 @@
      "느린 감쇠"
     ]
    },
-   "conditions": [],
-   "wording_rev": 1,
+   "conditions": [
+    "보통의 경우다. 두 단계가 흐릿한 음도 있다"
+   ],
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -1357,6 +1554,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 전형적인 경우의 말을 모든 음의 말로 넓혔다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "친 음은 곧바로 줄어들기 시작한다. 처음에는 빠르게, 나중에는 느리게 줄어드는 두 단계다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1457,8 +1685,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1468,6 +1698,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1527,8 +1767,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1538,6 +1780,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1580,8 +1832,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1591,6 +1845,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1651,7 +1915,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "손가락으로 이을 수 없는 음도 댐퍼 페달로 이을 수 있다.",
+   "statement": "댐퍼 페달로 음을 이어 레가토 효과를 낼 수 있다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -1688,10 +1952,12 @@
    "verdict": "approved",
    "approved_value": "페달로 이음",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -1701,6 +1967,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토의 주석: 손가락으로 이을 수 없는 음이라는 말은 백과만 직접 말한다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "손가락으로 이을 수 없는 음도 댐퍼 페달로 이을 수 있다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1713,7 +2010,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "왼쪽(소프트) 페달은 소리를 여리게 한다. 작동 방식은 그랜드와 업라이트가 다르다.",
+   "statement": "왼쪽(소프트) 페달은 보통 소리를 여리게 하는 데 쓴다. 작동 방식은 그랜드와 업라이트가 다르고, 그랜드에서는 음색도 바뀐다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -1754,16 +2051,34 @@
      "excerpt_type": "sentence",
      "found_by": "research",
      "note": "그랜드의 설명"
+    },
+    {
+     "source_id": "SRC-FPP-II24",
+     "locator": "본문 13072번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Its main effect is to change the timbre of the sound. If you play a loud sound with the soft pedal depressed, it will be almost as loud as without the soft pedal.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "value": "음색 변화가 주된 효과이고 센 소리는 거의 그대로 크다",
+     "source": "SRC-FPP-II24",
+     "reason": "Fundamentals of Piano Practice의 그랜드 설명. 그래서 문장에서 얼마나 여려지는지를 말하지 않는다",
+     "resolved": true
+    }
+   ],
    "verdict": "approved",
    "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -1773,6 +2088,47 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 그랜드에서는 음색 변화가 주된 효과라는 자료와의 상충이 빠졌다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 그랜드에서는 음색 변화가 주된 효과라는 자료와의 상충이 빠졌다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "왼쪽(소프트) 페달은 소리를 여리게 한다. 작동 방식은 그랜드와 업라이트가 다르다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1830,11 +2186,15 @@
    "approved_value": {
     "small_hand": "옥타브쯤"
    },
-   "conditions": [],
+   "conditions": [
+    "사람마다 다르다. 악기의 한계가 아니며 더 넓게 닿는 손도 있다"
+   ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1844,6 +2204,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1981,8 +2351,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#comparison"
    },
    "history": [
     {
@@ -1992,6 +2364,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1판 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2005,7 +2387,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "줄이 뻣뻣해 배음이 정수배보다 조금 높다. 그래서 높은 쪽은 조금 높게, 낮은 쪽은 조금 낮게 옥타브를 넓혀 조율한다.",
+   "statement": "줄이 뻣뻣해 배음이 대개 정수배보다 조금 높다. 이것과 높은 음을 조금 낮게 듣는 귀의 성향을 메우려고, 높은 쪽은 조금 높게, 낮은 쪽은 조금 낮게 옥타브를 넓혀 조율한다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -2036,16 +2418,27 @@
      "excerpt": "Experimentally, it is found that most harmonics are sharp compared to their ideal theoretical values, although there can be a few that are flat.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PB-PIANO-TUNING-AN-INTRODUCTION",
+     "locator": "본문 3299번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the human ear tends to hear the higher pitches as a little flatter than they actually are",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": "비조화성과 스트레치 조율",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -2055,6 +2448,47 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 낮은 배음도 드물게 있고, 옥타브를 넓히는 까닭이 둘이다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 낮은 배음도 드물게 있고, 옥타브를 넓히는 까닭이 둘이다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "줄이 뻣뻣해 배음이 정수배보다 조금 높다. 그래서 높은 쪽은 조금 높게, 낮은 쪽은 조금 낮게 옥타브를 넓혀 조율한다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2068,7 +2502,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "트릴은 손가락 움직임과 팔뚝의 돌림을 함께 써서 두 음을 빠르게 번갈아 치는 연주법이다.",
+   "statement": "트릴은 두 음을 빠르게 번갈아 치는 연주법이다. 손가락 움직임과 팔뚝의 돌림을 함께 쓰는 것이 도움이 된다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -2096,10 +2530,12 @@
    "verdict": "approved",
    "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -2109,6 +2545,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 치는 방법을 트릴의 정의에 넣었다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "트릴은 손가락 움직임과 팔뚝의 돌림을 함께 써서 두 음을 빠르게 번갈아 치는 연주법이다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2122,7 +2589,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "레가토는 다음 음을 칠 때까지 앞 음을 놓지 않아 끊기지 않게 잇는 연주법이다.",
+   "statement": "레가토는 음을 끊기지 않게 부드럽게 잇는 연주법이다. 손가락으로 이을 때는 다음 음을 칠 때까지 앞 음을 놓지 않는다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -2150,10 +2617,12 @@
    "verdict": "approved",
    "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -2163,6 +2632,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 페달로 잇는 레가토(PNO-I-020)와 부딪친다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "레가토는 다음 음을 칠 때까지 앞 음을 놓지 않아 끊기지 않게 잇는 연주법이다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2328,7 +2828,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "낮은 음역은 두껍고 무겁게 들린다. 낮은 음을 촘촘히 겹친 화음은 어둡고 무겁다.",
+   "statement": "낮은 음역은 두껍고 무겁게 들리는 경향이 있다. 낮은 음을 촘촘히 겹친 화음은 어둡고 무겁게 들릴 수 있다.",
    "scope": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
    "basis": "direct",
    "premises": [],
@@ -2356,10 +2856,12 @@
    "verdict": "approved",
    "approved_value": "두껍고 무거움",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/piano/review.json#reread"
    },
    "history": [
     {
@@ -2369,6 +2871,37 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1판 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 경향을 단정으로, 한 화음의 말을 모두의 말로 넓혔다",
+     "by": "본 조사 세션(조정)",
+     "criteria_version": "v4",
+     "cause": "error_found",
+     "previous_statement": "낮은 음역은 두껍고 무겁게 들린다. 낮은 음을 촘촘히 겹친 화음은 어둡고 무겁다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "고친 문장의 재검토 판정 agree",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

@@ -1,0 +1,394 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "grand_piano",
+ "profile_id": "profile.grand_piano.modern_acoustic",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "293707488190461197f7410332b1daf426d86b8d208f3c2bd79c0cfed90445ad",
+  "revision": 2
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "GPN-I-001",
+    "field": "structure.layout",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "줄이 수평으로 놓인다.",
+    "value": {
+     "strings": "수평"
+    },
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "GPN-I-002",
+    "field": "structure.hammer_return",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "해머는 자체 무게(중력)로 제자리에 돌아온다.",
+    "value": "중력",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "GPN-I-003",
+    "field": "structure.double_repetition",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "반복 레버를 쓰는 이중 반복(이중 이스케이프먼트) 장치가 있어 빠른 반복에 맞게 만들어져 있다.",
+    "value": "이중 반복 장치",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "GPN-I-009",
+    "field": "structure.damper",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "댐퍼는 줄 위에 놓여 무게로 내려앉는다.",
+    "value": "무게로 내려앉음",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "GPN-I-010",
+    "field": "structure.key_length",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "건반(지렛대 전체)이 업라이트보다 길다.",
+    "value": "업라이트보다 김",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "GPN-I-013",
+    "field": "name.size",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "크기는 뒤끝까지의 길이로 말한다.",
+    "value": "길이",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "convention"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "GPN-I-004",
+    "field": "physical_limits.key_return",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "건반을 끝까지 놓지 않아도 같은 음을 다시 칠 수 있다.",
+    "value": "끝까지 놓지 않아도 됨",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "GPN-I-005",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "같은 음을 업라이트보다 빠르고 고르게 반복하기 쉽다.",
+    "value": "업라이트보다 빠름",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "GPN-I-007",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "왼쪽 페달(우나 코르다)은 건반과 액션 전체를 옆으로 옮긴다. 세 줄인 음은 보통 두 줄만 쳐서 음색이 바뀌고 소리도 대개 여려진다. 얼마나 여려지는지는 자료마다 다르다.",
+    "value": "가능",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "GPN-I-008",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "가운데 소스테누토 페달은 밟는 순간 눌려 있던 건반의 댐퍼만 들어 둔다. 나중에 친 음은 이어지지 않는다.",
+    "value": "가능",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [
+     "소스테누토가 달린 그랜드일 때. 값싼 그랜드에는 없는 것이 있다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "GPN-I-011",
+    "field": "timbre.control",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "업라이트보다 셈여림과 표현을 세밀하게 조절하기 쉽다고 본다.",
+    "value": "조절하기 쉬움",
+    "scope": "현대 그랜드 피아노",
+    "conditions": [
+     "크기와 품질이 비슷할 때의 이야기다. 작고 싼 그랜드는 크고 좋은 업라이트보다 못할 수 있다"
+    ],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "이조 악보 만들기",
+    "악보 음과 소리 나는 음을 서로 환산하기",
+    "이조하지 않는 악기라고 말하기"
+   ],
+   "instead": "모든 음을 실음(MIDI 번호)으로만 다룬다. 악보가 필요하면 사용자에게 묻는다"
+  },
+  "range_general_midi": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "악기 음역 안이라고 판정하기",
+    "음역에 맞춰 옥타브 옮기기"
+   ],
+   "instead": "패치에서 소리 나는 건반으로만 검사하고 '악기 음역 미확인'을 알린다"
+  },
+  "polyphony": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "화음이나 겹음 만들기",
+    "단선율 악기라고 말하기"
+   ],
+   "instead": "한 번에 한 음만 쓴다. 사용자가 정하면 따른다"
+  },
+  "techniques": {
+   "unconfirmed": [
+    "GPN-I-005",
+    "GPN-I-007",
+    "GPN-I-008"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "GPN-I-006",
+    "GPN-I-012"
+   ],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "GPN-I-004",
+     "field": "physical_limits.key_return",
+     "value": "끝까지 놓지 않아도 됨",
+     "conditions": []
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "음자리표를 자동으로 정하기"
+   ],
+   "instead": "사용자에게 묻는다"
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "GPN-I-013",
+     "field": "name.size",
+     "value": "길이",
+     "conditions": []
+    }
+   ]
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "repeated_notes",
+   "label": "빠른 반복음",
+   "instrument_claim": "GPN-I-005",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "una_corda",
+   "label": "우나 코르다(액션을 옆으로 옮김)",
+   "instrument_claim": "GPN-I-007",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "sostenuto",
+   "label": "소스테누토",
+   "instrument_claim": "GPN-I-008",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "GPN-I-006",
+   "statement": "같은 음을 1초에 약 14번까지 반복할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "횟수를 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "GPN-I-012",
+   "statement": "건반이 업라이트보다 무겁게 느껴진다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "같은 양(눌림 무게나 관성)을 두 종류에서 잰 자료"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 11,
+  "groups": {
+   "fpp": {
+    "used_by": 2,
+    "used_ratio": 0.182,
+    "fails_without": 0,
+    "fails_ratio": 0.0,
+    "claims": []
+   },
+   "kth": {
+    "used_by": 4,
+    "used_ratio": 0.364,
+    "fails_without": 2,
+    "fails_ratio": 0.182,
+    "claims": [
+     "GPN-I-004",
+     "GPN-I-009"
+    ]
+   },
+   "pianobuyer": {
+    "used_by": 9,
+    "used_ratio": 0.818,
+    "fails_without": 3,
+    "fails_ratio": 0.273,
+    "claims": [
+     "GPN-I-004",
+     "GPN-I-010",
+     "GPN-I-013"
+    ]
+   },
+   "tor": {
+    "used_by": 2,
+    "used_ratio": 0.182,
+    "fails_without": 0,
+    "fails_ratio": 0.0,
+    "claims": []
+   },
+   "wikipedia": {
+    "used_by": 2,
+    "used_ratio": 0.182,
+    "fails_without": 0,
+    "fails_ratio": 0.0,
+    "claims": []
+   },
+   "yamaha": {
+    "used_by": 6,
+    "used_ratio": 0.545,
+    "fails_without": 1,
+    "fails_ratio": 0.091,
+    "claims": [
+     "GPN-I-001"
+    ]
+   }
+  }
+ }
+}

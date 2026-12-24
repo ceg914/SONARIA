@@ -1,0 +1,273 @@
+{
+ "schema": "ike.listening_key.v1",
+ "instrument": "grand_piano, upright_piano",
+ "status": "미실시",
+ "seed": 20261226,
+ "patches": {
+  "그랜드 Steinway B": "vcsl/Chordophones/Zithers/Grand Piano, Steinway B.sfz",
+  "그랜드 Kawai": "vcsl/Chordophones/Zithers/Grand Piano, Kawai.sfz",
+  "업라이트 Knight": "vcsl/Chordophones/Zithers/Upright Piano, Knight.sfz",
+  "업라이트 Yamaha": "vcsl/Chordophones/Zithers/Upright Piano, Yamaha.sfz",
+  "업라이트 VSCO": "vsco/UprightPiano.sfz"
+ },
+ "files": {
+  "P1_melody.wav": {
+   "item": "PL-01",
+   "seconds": 49.8,
+   "file_gain_db": 0.1,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "545a07db563f5a4cc1192803d3afb563e069db4062363db025362cea6cdb62b9",
+   "answer": {
+    "order": [
+     "업라이트 Knight",
+     "그랜드 Steinway B",
+     "그랜드 Kawai",
+     "업라이트 VSCO",
+     "업라이트 Yamaha"
+    ],
+    "level": "다섯 구절의 크기를 맞춤"
+   }
+  },
+  "P2_tuning_grand.wav": {
+   "item": "PL-02",
+   "seconds": 32.8,
+   "file_gain_db": 0.1,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "d9581575fb200d07dd790d61da9728d38bc655bda5b2156e4744173ab8da1dd9",
+   "answer": {
+    "order": [
+     {
+      "patch": "그랜드 Kawai",
+      "midi": 60,
+      "measured": "20센트 안"
+     },
+     {
+      "patch": "그랜드 Steinway B",
+      "midi": 72,
+      "measured": "20센트 안"
+     },
+     {
+      "patch": "그랜드 Kawai",
+      "midi": 48,
+      "measured": "-19~-22센트"
+     },
+     {
+      "patch": "그랜드 Steinway B",
+      "midi": 48,
+      "measured": "20센트 안"
+     },
+     {
+      "patch": "그랜드 Kawai",
+      "midi": 23,
+      "measured": "약 -107센트(반음 낮음)"
+     }
+    ]
+   }
+  },
+  "P3_tuning_upright.wav": {
+   "item": "PL-03",
+   "seconds": 39.2,
+   "file_gain_db": 0.1,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "b45cbcc1707d8f5d5506b65001e70d8a730fd85d7a3dc6bb1cc4525802632611",
+   "answer": {
+    "order": [
+     {
+      "patch": "업라이트 Knight",
+      "midi": 60,
+      "measured": "20센트 안"
+     },
+     {
+      "patch": "업라이트 Yamaha",
+      "midi": 24,
+      "measured": "두 방법이 어긋남. 귀로 정할 것"
+     },
+     {
+      "patch": "업라이트 VSCO",
+      "midi": 60,
+      "measured": "20센트 안"
+     },
+     {
+      "patch": "업라이트 Knight",
+      "midi": 24,
+      "measured": "-45~-54센트"
+     },
+     {
+      "patch": "업라이트 Yamaha",
+      "midi": 42,
+      "measured": "약 -20센트"
+     },
+     {
+      "patch": "업라이트 Knight",
+      "midi": 40,
+      "measured": "-17~-21센트"
+     }
+    ]
+   }
+  },
+  "P4_louder.wav": {
+   "item": "PL-04",
+   "seconds": 25.1,
+   "file_gain_db": 0.1,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "48e6f0adeff44115197603edcf3db781311e089ac810855b231b80a7b1b56b0b",
+   "answer": {
+    "order": [
+     {
+      "patch": "그랜드 Steinway B",
+      "midi": 60
+     },
+     {
+      "patch": "업라이트 Yamaha",
+      "midi": 105
+     },
+     {
+      "patch": "업라이트 VSCO",
+      "midi": 65
+     }
+    ],
+    "velocity": [
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100,
+     110,
+     120
+    ],
+    "level": "묶음끼리만 크기를 맞춤"
+   }
+  },
+  "P5_steps.wav": {
+   "item": "PL-05",
+   "seconds": 20.0,
+   "file_gain_db": 0.1,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "004c65f69da162a9f1e0b58f4648cedcae57f0bf8cd04552f35b7ccb03bde2f5",
+   "answer": {
+    "order": [
+     {
+      "patch": "그랜드 Kawai",
+      "midi": [
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70
+      ]
+     },
+     {
+      "patch": "그랜드 Steinway B",
+      "midi": [
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96
+      ]
+     },
+     {
+      "patch": "업라이트 VSCO",
+      "midi": [
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103
+      ]
+     }
+    ],
+    "level": "묶음끼리만 크기를 맞춤"
+   }
+  },
+  "P6_pedal.wav": {
+   "item": "PL-06",
+   "seconds": 27.2,
+   "file_gain_db": 0.1,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "fa6d12018eb04c8130f4ce5d0172e6e12de7bce3e66194b393fdf0435cadec30",
+   "answer": {
+    "order": [
+     "업라이트 Knight",
+     "업라이트 Yamaha",
+     "그랜드 Steinway B"
+    ],
+    "each": [
+     "페달 없음",
+     "CC64=127"
+    ],
+    "level": "한 음원 안의 두 번은 크기를 맞추지 않음"
+   }
+  },
+  "P7_repeat.wav": {
+   "item": "PL-07",
+   "seconds": 12.0,
+   "file_gain_db": 7.6,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "4a229d210d42474c72ae1be9543735eb3802e08e73a3b292046053359594d03d",
+   "answer": {
+    "order": [
+     "그랜드 Steinway B",
+     "업라이트 Knight",
+     "업라이트 VSCO",
+     "업라이트 Yamaha"
+    ],
+    "midi": 64,
+    "interval_ms": 130
+   }
+  },
+  "P8_top.wav": {
+   "item": "PL-08",
+   "seconds": 22.0,
+   "file_gain_db": 0.1,
+   "peak_db": -3.0,
+   "clipped": 0,
+   "sha256": "db33381dc7e106212c34fe072a925a4253aee7cf33b8870a78649944e2d021d6",
+   "answer": {
+    "order": [
+     "업라이트 Knight",
+     "그랜드 Steinway B",
+     "그랜드 Kawai",
+     "업라이트 VSCO"
+    ],
+    "midi": [
+     90,
+     95,
+     100,
+     103,
+     106
+    ]
+   }
+  }
+ }
+}

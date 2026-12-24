@@ -31,7 +31,7 @@
   "solo": "한 사람이 두 손으로 치는 것"
  },
  "defaults": {
-  "application_first": "배포 데이터(piano_approved.json)의 application이 이 규칙보다 먼저다",
+  "application_first": "배포 데이터(piano_approved.json)의 application이 이 규칙보다 먼저다. 다만 polyphony 칸은 예외다: 음 수의 한계가 보류라는 뜻이지 피아노가 단선율 악기라는 뜻이 아니다",
   "pitch": "음은 모두 나는 음(MIDI 번호)이다",
   "hands": "손 크기와 숙련도에 달린 것은 막지 않는다"
  },
@@ -130,7 +130,7 @@
   {
    "id": "PNO-R-05",
    "topic": "먼 음 잇기",
-   "rule": "손가락으로 이을 수 없는 음을 이으려면 댐퍼 페달을 쓸 수 있다고 알린다.",
+   "rule": "손이 닿지 않아 끊기는 음은 댐퍼 페달로 이어 볼 수 있다고 알린다.",
    "enforcement": "advisory",
    "layers": [
     "performance"
@@ -237,7 +237,7 @@
   {
    "id": "PNO-R-10",
    "topic": "레가토와 트릴",
-   "rule": "레가토는 다음 음을 칠 때까지 앞 음을 잡도록 길이를 정하고, 트릴은 두 음을 번갈아 치는 것으로 적는다. 빠르기의 한계는 말하지 않는다.",
+   "rule": "손가락으로 잇는 레가토는 다음 음을 칠 때까지 앞 음을 잡도록 길이를 제안하고, 손가락으로 이을 수 없는 곳은 PNO-R-05를 따른다. 트릴은 두 음을 번갈아 치는 것으로 적는다. 빠르기의 한계는 말하지 않는다.",
    "enforcement": "advisory",
    "layers": [
     "performance"

@@ -1,0 +1,313 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "piano",
+ "date": "2026-12-24",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션 하나가 세 묶음을 함께 보고 따로 판정함",
+  "reread": "바뀐 주장과 규칙만 받은 새 세션 둘",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다. 보류 주장은 한 줄씩만 주었다"
+ },
+ "correction": {
+  "claims": 21,
+  "changed_by_verdict": [
+   "PNO-I-003",
+   "PNO-I-010",
+   "PNO-I-014",
+   "PNO-I-021",
+   "PNO-I-026",
+   "PNO-I-027",
+   "PNO-I-028",
+   "PNO-I-032"
+  ],
+  "ratio": 0.381,
+  "limit": 0.3,
+  "within_limit": false,
+  "rules": 10,
+  "rules_changed": [
+   "PNO-R-10"
+  ],
+  "rules_ratio": 0.1,
+  "reworded_after_review": [
+   "PNO-I-003",
+   "PNO-I-010",
+   "PNO-I-014",
+   "PNO-I-020",
+   "PNO-I-021",
+   "PNO-I-026",
+   "PNO-I-027",
+   "PNO-I-028",
+   "PNO-I-032"
+  ],
+  "note": "비율은 비교 검토의 판정이 agree가 아닌 것의 비율이다. 보류 주장은 분모에 넣지 않았다. 주석만 보고 고친 PNO-I-020은 분자에 넣지 않았다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_piano.txt",
+  "usage_all": {
+   "seconds": 210,
+   "new_tokens": 159638,
+   "output_tokens": 27972
+  },
+  "claims": {
+   "PNO-I-001": {
+    "verdict": "agree",
+    "note": "옥타브 재계산: Stevens는 'All ranges use C3 = Middle C'(piano/texts/st_13.txt)라서 A-1=21이다. Yamaha의 2A는 27.5 Hz이므로 A0이다."
+   },
+   "PNO-I-002": {
+    "verdict": "agree",
+    "note": "C3=60 표기에서 C7=108이다. Yamaha의 C5는 4,186 Hz이므로 C8이다."
+   },
+   "PNO-I-003": {
+    "verdict": "downgrade",
+    "problem": "88개는 KTH와 Yamaha가 받친다. 흰 건반 52개, 검은 건반 36개는 백과(Wikipedia)만 말하므로 이 부분은 T3 기준(비백과 단체 하나)을 채우지 못한다.",
+    "evidence": "piano/texts/wiki_Piano.txt: 'Most modern pianos have 52 white keys and 36 black keys'. 폴더 본문에서 52와 36을 말하는 비백과 자료는 찾지 못했다. KTH와 Yamaha의 인용문에는 88 keys만 있다.",
+    "proposed_statement": "현대 피아노의 건반은 보통 88개다.",
+    "note": "52와 36을 남기려면 비백과 근거를 더하거나 그 부분만 백과 근거라고 표시한다. 값의 white와 black도 같다."
+   },
+   "PNO-I-007": {
+    "verdict": "agree"
+   },
+   "PNO-I-008": {
+    "verdict": "agree",
+    "note": "근거 [1]은 그랜드를 잰 글이고, 묶음에는 업라이트를 직접 말한 근거가 없다. upright_piano/texts/wiki_Action_piano.txt의 업라이트 설명('causing the jack to slip off the hammer butt; the hammer continues to strike the string(s) through inertia, then rebounds')을 더하면 공통 주장으로 더 든든하다."
+   },
+   "PNO-I-009": {
+    "verdict": "agree"
+   },
+   "PNO-I-010": {
+    "verdict": "restate",
+    "problem": "모든 음에 댐퍼가 있는 것처럼 적었다. 인용문 바로 다음 문장에 맨 위 한 옥타브 반쯤은 댐퍼가 없다는 예외가 있고, 보류 주장 PNO-I-011과도 부딪친다.",
+    "evidence": "piano/texts/tor_piano.txt: 'The strings of the top octave and a half or so do not have dampers; the top damper note on small grands is usually Eb6; on concert grands, dampers may run up to G6.'",
+    "proposed_statement": "댐퍼가 있는 음은 건반을 누르면 댐퍼가 줄에서 들리고, 건반을 놓으면 내려와 소리를 멈춘다. 맨 위쪽 음에는 댐퍼가 없을 수 있다.",
+    "proposed_scope": "현대 표준 어쿠스틱 피아노에서 댐퍼가 있는 음. 어디까지 있는지는 악기마다 다르다",
+    "note": "값도 '댐퍼가 있는 음은 건반을 놓으면 멈춤'으로 맞춘다."
+   },
+   "PNO-I-012": {
+    "verdict": "agree",
+    "note": "반증 탐색 기록에 빠진 곳이 있다. piano/texts/wiki_Piano.txt는 Blüthner Aliquot가 'uses an additional fourth string in the upper two treble sections'라고 한다. 공명용으로 더한 줄이라 문장은 유지할 수 있지만 '보통'을 넣고 기록을 고치는 편이 낫다."
+   },
+   "PNO-I-013": {
+    "verdict": "agree",
+    "note": "piano/texts/yam_mechanism4.txt의 'Strings for bass notes are wound with copper wire'가 더 직접적인 근거다."
+   },
+   "PNO-I-014": {
+    "verdict": "restate",
+    "problem": "모든 음이 뚜렷한 두 단계로 줄어드는 것처럼 적었다. KTH는 한 음(Eb3)의 '전형적인' 예를 보인 것이고, Euphonics는 계산 모형이며 조율 차이에 따라 두 단계가 흐릿한 경우도 보여 준다.",
+    "evidence": "piano/texts/kth_wein_motion.txt: 'Typical decay of a piano tone ... (Eb3 = 311 Hz)'. piano/texts/eu_7_3.txt: 'Case (b) shows a trace of the double decay profile in the blue curve ... but all the curves show strong wiggles'",
+    "proposed_statement": "친 음은 곧바로 줄어들기 시작한다. 보통 처음에는 빠르게, 나중에는 느리게 줄어드는 두 단계를 보인다."
+   },
+   "PNO-I-016": {
+    "verdict": "agree"
+   },
+   "PNO-I-017": {
+    "verdict": "agree"
+   },
+   "PNO-I-018": {
+    "verdict": "agree"
+   },
+   "PNO-I-020": {
+    "verdict": "agree",
+    "note": "FPP 인용문은 페달로 레가토 효과를 낸다는 말뿐이다. '손가락으로 이을 수 없는 음'은 백과만 직접 말하므로 근거 [0]의 yes는 partial이 맞다."
+   },
+   "PNO-I-021": {
+    "verdict": "restate",
+    "problem": "그랜드까지 묶어 소리를 여리게 한다고만 적었다. 그랜드에서는 음색 변화가 주된 효과이고 세게 치면 거의 그대로 크다는 자료가 있는데 상충으로 적지 않았다.",
+    "evidence": "piano/texts/fpp_II24.txt: 'the name soft pedal is a misnomer for a grand. Its main effect is to change the timbre of the sound. If you play a loud sound with the soft pedal depressed, it will be almost as loud as without the soft pedal.' piano/texts/wiki_Piano_pedals.txt: 'The una corda primarily modifies the timbre, not just the volume'",
+    "proposed_statement": "왼쪽(소프트) 페달은 보통 소리를 여리게 하는 데 쓴다. 작동 방식은 그랜드와 업라이트가 다르고, 그랜드에서는 음색도 바뀐다.",
+    "note": "FPP와의 차이를 상충 칸에 적는다. TOR는 'softens the sounds as much as one dynamic level'이라고 한다."
+   },
+   "PNO-I-022": {
+    "verdict": "agree",
+    "note": "사람에 따른 차이이며 악기의 한계가 아니다. packet에 nature 칸이 보이지 않아 한계로 분류되었는지는 확인할 수 없다."
+   },
+   "PNO-I-025": {
+    "verdict": "agree"
+   },
+   "PNO-I-026": {
+    "verdict": "restate",
+    "problem": "배음이 언제나 높은 것처럼 적었고, 옥타브를 넓히는 까닭을 줄의 뻣뻣함 하나로 좁혔다. 근거에는 낮은 배음도 드물게 있다는 예외와, 귀가 높은 음을 낮게 듣는다는 둘째 까닭이 있다.",
+    "evidence": "piano/texts/fpp_t5.txt: 'most harmonics are sharp ... although there can be a few that are flat.' piano/texts/pb_piano-tuning-an-introduction.txt: 'In addition, the human ear tends to hear the higher pitches as a little flatter than they actually are. To compensate for these effects'",
+    "proposed_statement": "줄이 뻣뻣해 배음이 대개 정수배보다 조금 높다. 이것과 높은 음을 조금 낮게 듣는 귀의 성향을 메우려고, 높은 쪽은 조금 높게, 낮은 쪽은 조금 낮게 옥타브를 넓혀 조율한다."
+   },
+   "PNO-I-027": {
+    "verdict": "restate",
+    "problem": "치는 방법을 트릴의 정의에 넣어, 손가락만으로 친 것은 트릴이 아닌 것처럼 읽힌다. TOR는 돌림이 트릴에 특히 쓸모 있다고만 하고, FPP는 연습으로 손가락만의 트릴과 팔 돌림만의 트릴을 따로 친다.",
+    "evidence": "piano/texts/fpp_III3.txt: 'First use only the fingers to trill, with the hand and arm completely still. Then keep the fingers fixed and trill only with arm rotation.' piano/texts/tor_piano.txt: 'particularly useful in trills and tremolos'",
+    "proposed_statement": "트릴은 두 음을 빠르게 번갈아 치는 연주법이다. 손가락 움직임과 팔뚝의 돌림을 함께 쓰는 것이 도움이 된다."
+   },
+   "PNO-I-028": {
+    "verdict": "restate",
+    "problem": "건반을 잡아 잇는 방법을 레가토의 정의로 적어, 페달로 잇는 레가토를 말한 PNO-I-020과 부딪친다. 앞 음을 놓지 않는다는 방법은 FPP 한 곳만 말하며, 백과 인용문은 '부드럽게 이은 음'이라는 뜻만 받친다.",
+    "evidence": "piano/texts/fpp_III1.txt: 'Legato is smooth play. This is accomplished by connecting successive notes – do not lift the first note until the second one is played.' piano/texts/wiki_Sustain_pedal.txt: 'accomplish legato passages (smoothly connected notes) that would otherwise have no possible fingering'",
+    "proposed_statement": "레가토는 음을 끊기지 않게 부드럽게 잇는 연주법이다. 손가락으로 이을 때는 다음 음을 칠 때까지 앞 음을 놓지 않는다.",
+    "note": "근거 [1]은 partial로 바꾸는 것이 맞다."
+   },
+   "PNO-I-032": {
+    "verdict": "restate",
+    "problem": "Stevens의 'tends to be'라는 경향을 단정으로 바꿨다. TOR가 베토벤의 한 화음을 두고 한 말을 낮은 밀집 화음 모두의 성질로 넓혔다.",
+    "evidence": "piano/texts/st_13.txt: 'the low register tends to be thick and heavy'. piano/texts/tor_piano.txt: 'Beethoven’s opening chord is exceptionally heavy and dark, with notes closely packed in a low range'",
+    "proposed_statement": "낮은 음역은 두껍고 무겁게 들리는 경향이 있다. 낮은 음을 촘촘히 겹친 화음은 어둡고 무겁게 들릴 수 있다."
+   }
+  },
+  "rules": {
+   "PNO-R-01": {
+    "verdict": "agree"
+   },
+   "PNO-R-02": {
+    "verdict": "agree"
+   },
+   "PNO-R-03": {
+    "verdict": "agree"
+   },
+   "PNO-R-04": {
+    "verdict": "agree"
+   },
+   "PNO-R-05": {
+    "verdict": "agree"
+   },
+   "PNO-R-06": {
+    "verdict": "agree"
+   },
+   "PNO-R-07": {
+    "verdict": "agree"
+   },
+   "PNO-R-08": {
+    "verdict": "agree",
+    "problem": "규칙은 '들릴 수 있다'로 알맞다. 근거 주장 PNO-I-032가 규칙보다 더 단정적이므로 주장을 고친다."
+   },
+   "PNO-R-09": {
+    "verdict": "agree"
+   },
+   "PNO-R-10": {
+    "verdict": "restate",
+    "problem": "모든 레가토를 건반으로 잡는 길이로 정하게 해, 페달로 잇는 PNO-R-05와 어긋난다.",
+    "proposed_rule": "손가락으로 잇는 레가토는 다음 음을 칠 때까지 앞 음을 잡도록 길이를 제안하고, 손가락으로 이을 수 없는 곳은 PNO-R-05를 따른다. 트릴은 두 음을 번갈아 치는 것으로 적는다. 빠르기의 한계는 말하지 않는다."
+   }
+  },
+  "mixing": [
+   "PNO-I-021: 소리를 여리게 한다는 말은 업라이트에는 잘 맞지만, 그랜드에서는 음색 변화가 주된 효과라는 자료가 있다. 업라이트의 성질을 공통으로 넓힌 셈이다.",
+   "PNO-I-010: 댐퍼가 없는 맨 위 음의 예외가 빠졌다. 예외의 자세한 음(Eb6, G6)은 그랜드에 대한 말뿐이라 업라이트의 경계는 이 자료로 확인할 수 없다.",
+   "PNO-I-008: KTH 근거는 그랜드 액션이다. 업라이트에도 맞다는 근거는 wiki_Action_piano.txt에 있는데 붙어 있지 않다.",
+   "PNO-I-012: TOR의 음역 숫자는 콘서트 그랜드를 다룬 쪽에 있다. 문장이 숫자를 쓰지 않아 지금은 문제없지만, 숫자를 공통으로 옮기면 안 된다."
+  ],
+  "release": [
+   "piano_rel.json physical_limits.damper: 값이 '건반을 놓으면 멈춤'이고 conditions가 비어 있다. 맨 위 음에도 댐퍼가 있는 것으로 읽힌다. 댐퍼가 있는 음이라는 조건을 넣어야 한다.",
+   "piano_rel.json physical_limits.hand_span: 값이 {small_hand: 옥타브쯤}뿐이고 conditions가 비어 있다. 필드 이름과 겹쳐 모든 연주자의 물리 한계로 읽힐 수 있다. 사람마다 다르고 더 넓게 닿는 손도 있다는 조건을 함께 내보내야 한다.",
+   "piano_rel.json polyphony: PNO-I-006이 보류라 '한 번에 한 음만 쓴다', '화음이나 겹음 만들기 금지'로 나간다. 화음을 두 손에 나누라는 PNO-R-02·R-04와 정면으로 어긋나고, 피아노를 단선율로 다루게 한다. TOR는 'Keyboard instruments are designed to be polyphonic'(tor_introduction.txt)이라고 한다. 여러 음을 함께 칠 수 있다는 것과 최대 수의 미확인을 나누어야 한다.",
+   "세 파일의 techniques: 검토를 마친 주장(PNO-I-016·018·020·021·027·028, GPN-I-005·007·008, UPN-I-004·007·009·010)이 보류 주장과 함께 unconfirmed에 들어 있어 악기 사실까지 미확인으로 읽힌다. why에는 layers.performance에 있다고 적혀 있으나 이 예상본에는 layers가 없어 확인할 수 없다. '음원 미확인'과 '주장 보류'를 나누어 적어야 한다.",
+   "grand_piano_rel.json과 upright_piano_rel.json: 음역, 동시 발음, 댐퍼, 감쇠가 '이 필드를 다룬 주장이 없음'으로 나간다. 공통 데이터(piano)를 이어받는다는 표시가 없어, 따로 읽으면 음역을 모르는 단선율 악기처럼 다뤄진다.",
+   "upright_piano_rel.json: 빠른 반복이 그랜드보다 느리다는 UPN-I-004의 내용과 조건이 application의 값으로 나오지 않고 unconfirmed에 ID만 있다. 규칙 UPN-R-01만 남아 까닭을 알기 어렵다.",
+   "piano_rel.json envelope.two_stage: 전형적인 경우라는 말 없이 값만 나간다. PNO-I-014를 고치면 conditions나 값에 '보통'을 넣는다."
+  ],
+  "missing": [
+   "UPN-I-008(보류, 업라이트 왼쪽 페달의 음색)은 T2라면 이미 기준을 채운다. 비백과 FPP의 'The soft pedal on most uprights has a negligible effect on timbre'(fpp_II24.txt)와 백과의 'This produces a slightly softer sound but no change in timbre'(wiki_Piano.txt)로 단체가 둘이다. PB와 백과로 승인한 UPN-I-010과 같은 구성이다. '대부분의 업라이트에서'를 넣고, 그랜드처럼 움직이는 고급 업라이트가 조금 있다는 예외(fpp_II24.txt)를 적는다. packet에 이 주장의 등급이 보이지 않아 T2인지는 확인할 수 없다.",
+   "UPN-I-006(보류, inference_only)에는 직접 말하는 문장이 있다. piano/texts/fpp_III3.txt: 'Take careful note of the minimum lift necessary for the repetition to work. Those who usually practice on grands should be aware that this lift distance can be almost twice as high for an upright.' T3이면 비백과 하나로 채워지고, T2나 limit이면 직접 말하는 둘째 단체가 더 필요하다. Piano Buyer는 그랜드 쪽만 말해 간접 근거다.",
+   "PNO-I-033(보류, 다시 치려면 건반이 올라와야 함)은 근거를 늘릴 수 있다. fpp_III3.txt의 'minimum lift necessary for the repetition to work'(그랜드와 업라이트를 함께 말함)와 kth_aske_timing.txt의 'the key is let up only about a third of its travel'(그랜드)이 있어 비백과 단체가 둘이 된다. 공통 주장으로 둘 때 KTH는 그랜드만 말한다는 점을 적는다.",
+   "PNO-I-029(보류, 스타카토)는 FPP의 'the damper cuts off the sound immediately after the note is played'(fpp_III1.txt)와 TOR의 'The piano’s dampers are very effective, so it is possible to play a sharp staccato'(tor_piano.txt)를 합치면 단체 둘에 가깝다. 다만 건반을 짧게 친다는 정의를 직접 말한 곳은 FPP뿐이다. 승인할 때는 댐퍼가 없는 맨 위 음의 예외가 필요하다.",
+   "GPN-I-006(보류, 1초 약 14번)은 같은 Yamaha 안에서도 숫자가 갈린다. yam_selection1.txt는 'about 14 times per second', yam_mechanism3.txt는 'a maximum of 15 times per second'이다. 보류가 맞고, 이 차이를 보류 까닭에 적는다.",
+   "PNO-I-010(승인)과 PNO-I-011(보류)이 어긋난다. 댐퍼가 없는 음이 있다는 예외가 보류에만 있어 배포 데이터에서는 사라진다.",
+   "PNO-I-020(페달 레가토)과 PNO-I-028(건반을 잡는 레가토)의 정의가 서로 맞지 않는다.",
+   "그랜드 왼쪽 페달에 관한 FPP II.24의 설명이 PNO-I-021과 GPN-I-007의 상충 칸에 없다. grand_piano 폴더에도 이 본문이 들어 있지 않다.",
+   "승인·조건부 주장에는 nature 칸이 packet에 보이지 않아 fact, convention, limit이 맞는지 확인할 수 없다. 보류 주장 가운데 UPN-I-015(소리가 되돌아와 조절하기 어렵다)는 관습보다 한 자료의 평가에 가깝다.",
+   "PNO-I-004의 근거 SRC-INTMUS-TRANSP, PNO-I-029의 SRC-KTH-ASKE-MOTIONS, PNO-I-030의 SRC-FPP-III5, GPN-I-012의 SRC-YAM-TRIVIA8은 폴더에 본문이 없어 확인할 수 없다."
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "PNO-I-003": [
+    "비교 검토: 흰 건반 52개와 검은 건반 36개는 백과만 말한다"
+   ],
+   "PNO-I-010": [
+    "비교 검토: 댐퍼가 없는 맨 위 음의 예외가 빠졌다"
+   ],
+   "PNO-I-014": [
+    "비교 검토: 전형적인 경우의 말을 모든 음의 말로 넓혔다"
+   ],
+   "PNO-I-020": [
+    "비교 검토의 주석: 손가락으로 이을 수 없는 음이라는 말은 백과만 직접 말한다"
+   ],
+   "PNO-I-021": [
+    "비교 검토: 그랜드에서는 음색 변화가 주된 효과라는 자료와의 상충이 빠졌다"
+   ],
+   "PNO-I-026": [
+    "비교 검토: 낮은 배음도 드물게 있고, 옥타브를 넓히는 까닭이 둘이다"
+   ],
+   "PNO-I-027": [
+    "비교 검토: 치는 방법을 트릴의 정의에 넣었다"
+   ],
+   "PNO-I-028": [
+    "비교 검토: 페달로 잇는 레가토(PNO-I-020)와 부딪친다"
+   ],
+   "PNO-I-032": [
+    "비교 검토: 경향을 단정으로, 한 화음의 말을 모두의 말로 넓혔다"
+   ]
+  },
+  "not_accepted": {
+   "PNO-I-029·033": "더 쓸 수 있는 근거를 검토가 찾았지만 새 승인은 하지 않았다. 수정 비율이 상한을 넘어 조사를 멈췄다",
+   "PNO-I-012": "예외 기록(Blüthner의 넷째 줄)은 common/piano.json에 적고 문장은 그대로 둠",
+   "techniques·polyphony 칸": "보류 때문에 미확인으로 나가는 것은 배포 도구의 표시 방식이다. 도구를 고치지 않고 규칙 파일의 defaults와 보고서에 적음"
+  }
+ },
+ "reread": {
+  "prompt": "docs/ike/prompts/reread_piano.txt",
+  "usage_all": {
+   "seconds": 34,
+   "new_tokens": 20187,
+   "output_tokens": 3725
+  },
+  "claims": {
+   "PNO-I-003": {
+    "verdict": "agree"
+   },
+   "PNO-I-010": {
+    "verdict": "agree",
+    "note": "건반을 놓으면 멈춘다는 말은 댐퍼 페달을 밟지 않았을 때의 이야기다. 조건에 적어 두면 더 분명하다. 맨 위쪽 음에 댐퍼가 없다는 근거는 TOR 한 곳이고 앞뒤 글이 그랜드의 예를 들지만, 문장이 '없을 수 있다'여서 넘치지 않는다."
+   },
+   "PNO-I-014": {
+    "verdict": "agree",
+    "note": "조건의 '두 단계가 흐릿한 음도 있다'는 묶음의 인용문에서 확인할 수 없다. 문장 자체는 KTH와 Euphonics가 받친다."
+   },
+   "PNO-I-020": {
+    "verdict": "agree"
+   },
+   "PNO-I-021": {
+    "verdict": "agree",
+    "note": "업라이트에서 여려진다고 직접 말하는 인용문은 Yamaha 하나다. Stevens의 설명은 해머가 옆으로 옮겨 가는 그랜드 방식이다. 공통 문장으로는 맞고 한쪽의 말이 섞이지 않았다."
+   },
+   "PNO-I-026": {
+    "verdict": "agree"
+   },
+   "PNO-I-027": {
+    "verdict": "agree",
+    "note": "'두 음을 빠르게 번갈아 친다'는 정의를 그대로 말하는 인용문은 없다. FPP 앞 문맥의 '32, then 232' 연습으로 짐작할 수 있을 뿐이다. 두 단체가 함께 받치는 것은 팔뚝의 돌림이고, 손가락 움직임은 FPP만 말한다."
+   },
+   "PNO-I-028": {
+    "verdict": "agree",
+    "note": "둘째 문장(앞 음을 놓지 않는다)의 근거는 FPP 한 곳이다. 두 단체가 함께 받치는 것은 음을 잇는다는 정의다."
+   },
+   "PNO-I-032": {
+    "verdict": "agree",
+    "note": "둘째 문장의 근거는 베토벤 '비창' 첫 화음 하나의 설명이다. '들릴 수 있다'로 적어 넘치지 않는다."
+   }
+  },
+  "rules": {
+   "PNO-R-05": {
+    "verdict": "agree",
+    "problem": "PNO-I-016은 묶음에 없어 확인할 수 없다. PNO-I-020만으로도 규칙은 받쳐진다."
+   },
+   "PNO-R-10": {
+    "verdict": "agree"
+   }
+  },
+  "second": {
+   "usage_all": {
+    "seconds": 13,
+    "new_tokens": 5201,
+    "output_tokens": 1266
+   },
+   "claims": {},
+   "rules": {}
+  }
+ }
+}

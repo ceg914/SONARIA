@@ -1,0 +1,184 @@
+{
+ "pitch_with_inharmonicity": {
+  "kawai": {
+   "21": {
+    "octave": 0,
+    "cents_f0": -106.0,
+    "first_partial_cents": -105.7,
+    "B": 0.0003
+   },
+   "22": {
+    "octave": 0,
+    "cents_f0": -106.0,
+    "first_partial_cents": -105.7,
+    "B": 0.0003
+   },
+   "23": {
+    "octave": 0,
+    "cents_f0": -107.0,
+    "first_partial_cents": -106.7,
+    "B": 0.0003
+   },
+   "30": {
+    "octave": 0,
+    "cents_f0": -10.0,
+    "first_partial_cents": -9.8,
+    "B": 0.0002
+   },
+   "47": {
+    "octave": 0,
+    "cents_f0": -19.0,
+    "first_partial_cents": -18.8,
+    "B": 0.0002
+   },
+   "48": {
+    "octave": 0,
+    "cents_f0": -19.0,
+    "first_partial_cents": -18.8,
+    "B": 0.0002
+   }
+  },
+  "knight": {
+   "21": {
+    "octave": 0,
+    "cents_f0": -5.0,
+    "first_partial_cents": -4.5,
+    "B": 0.0006
+   },
+   "23": {
+    "octave": 0,
+    "cents_f0": -54.0,
+    "first_partial_cents": -53.7,
+    "B": 0.0004
+   },
+   "24": {
+    "octave": 0,
+    "cents_f0": -54.0,
+    "first_partial_cents": -53.7,
+    "B": 0.0004
+   },
+   "27": {
+    "octave": 0,
+    "cents_f0": -33.0,
+    "first_partial_cents": -32.7,
+    "B": 0.0004
+   },
+   "28": {
+    "octave": 0,
+    "cents_f0": -32.0,
+    "first_partial_cents": -31.7,
+    "B": 0.0004
+   },
+   "35": {
+    "octave": 0,
+    "cents_f0": -17.0,
+    "first_partial_cents": -16.7,
+    "B": 0.0003
+   },
+   "36": {
+    "octave": 0,
+    "cents_f0": -17.0,
+    "first_partial_cents": -16.7,
+    "B": 0.0003
+   },
+   "40": {
+    "octave": 0,
+    "cents_f0": -18.0,
+    "first_partial_cents": -17.8,
+    "B": 0.0002
+   },
+   "44": {
+    "octave": 0,
+    "cents_f0": -18.0,
+    "first_partial_cents": -17.8,
+    "B": 0.0002
+   }
+  },
+  "yamaha_u": {
+   "21": {
+    "octave": 12,
+    "cents_f0": -39.0,
+    "first_partial_cents": -38.5,
+    "B": 0.0006
+   },
+   "24": {
+    "octave": 12,
+    "cents_f0": -39.0,
+    "first_partial_cents": -38.5,
+    "B": 0.0006
+   },
+   "27": {
+    "octave": 12,
+    "cents_f0": -39.0,
+    "first_partial_cents": -38.5,
+    "B": 0.0006
+   },
+   "36": {
+    "octave": 0,
+    "cents_f0": -14.0,
+    "first_partial_cents": -13.9,
+    "B": 0.0001
+   },
+   "40": {
+    "octave": 0,
+    "cents_f0": -16.0,
+    "first_partial_cents": -15.9,
+    "B": 0.0001
+   },
+   "45": {
+    "octave": 0,
+    "cents_f0": -16.0,
+    "first_partial_cents": -15.9,
+    "B": 0.0001
+   },
+   "63": {
+    "octave": 0,
+    "cents_f0": -6.0,
+    "first_partial_cents": -5.7,
+    "B": 0.0003
+   }
+  }
+ },
+ "knight_pedal_noise": {
+  "pedal_only_rms_dbfs": -62.2,
+  "peak_dbfs": -42.6,
+  "pp06_diff_minus_pedal_only_db": -180.3
+ },
+ "knight_pp09_without_pedal_noise_db": -143.5,
+ "yamaha_pp09_one_variant_db": -144.9,
+ "release_with_off_velocity": {
+  "knight": {
+   "0": -60.5,
+   "64": -60.5,
+   "127": -60.5
+  },
+  "steinway": {
+   "0": -79.1,
+   "64": -79.1,
+   "127": -79.1
+  },
+  "kawai": {
+   "0": -72.2,
+   "64": -72.2,
+   "127": -72.2
+  }
+ },
+ "cc64_threshold": {
+  "sfizz vsco_u": {
+   "0": -240.0,
+   "1": -55.9,
+   "16": -55.9,
+   "32": -55.9,
+   "63": -55.9,
+   "64": -55.9
+  },
+  "fluidsynth": {
+   "0": -240.0,
+   "1": -240.0,
+   "16": -240.0,
+   "32": -240.0,
+   "63": -240.0,
+   "64": -50.9
+  }
+ }
+}
