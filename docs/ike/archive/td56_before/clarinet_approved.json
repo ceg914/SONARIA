@@ -1,0 +1,753 @@
+{
+ "schema": "ike.release.v3",
+ "instrument": "clarinet",
+ "profile_id": "profile.clarinet.bb_soprano",
+ "criteria_version": "v3",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "5093471b65088a40d7e90858363138b5c581730294b426c1487e01039d584fd2",
+  "revision": 5
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "CLR-I-001",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "클라리넷은 리드 한 장으로 소리 내는 목관악기다.",
+    "value": "single_reed_woodwind",
+    "scope": "B♭ 소프라노 클라리넷",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-002",
+    "field": "transposition_semitones",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "B♭ 클라리넷은 적힌 음보다 장2도(반음 2개) 낮은 음이 난다.",
+    "value": -2,
+    "scope": "B♭ 소프라노 클라리넷",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-003",
+    "field": "notation",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "클라리넷 악보는 높은음자리표로 적는다.",
+    "value": "높은음자리표",
+    "scope": "B♭ 소프라노 클라리넷",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-004",
+    "field": "range_general_midi[0]",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "표준 B♭ 클라리넷의 가장 낮은 음은 나는 음으로 D3(50)이다. 악보에는 E3(52)으로 적는다.",
+    "value": {
+     "midi": 50,
+     "note": "D3"
+    },
+    "scope": "B♭ 소프라노 클라리넷, 아래로 늘린 키가 없는 표준형. A 클라리넷은 C♯3까지, 바셋 클라리넷은 그보다 아래까지 내려간다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-006",
+    "field": "range_general_midi[1]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "B♭ 클라리넷으로 나는 음 B♭6(94, 적는 음 C7)까지 낼 수 있다.",
+    "value": {
+     "midi": 94
+    },
+    "scope": "B♭ 소프라노 클라리넷. 이 위로 못 낸다는 뜻이 아니다. UNSW는 한 연주자가 적는 음 C♯7을 낸 소리도 싣는다. 보통 쓰는 음역의 윗끝을 적는 음 G6으로 보는 자료가 있고(TOR, CLR-I-005 보류), 나는 음 B5(83)부터는 다루기 어렵다고 한다(CLR-I-019)",
+    "conditions": [
+     "보통 쓰는 윗끝으로 쓰지 않음(보통 윗끝은 CLR-I-005, 보류)",
+     "나는 음 B5(83)부터는 다루기 어려움(CLR-I-019)"
+    ]
+   },
+   {
+    "claim_id": "CLR-I-007",
+    "field": "structure.transposition_by_type",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "같은 '클라리넷'이라도 A는 적힌 음보다 단3도 낮게, E♭ 소프라노는 단3도 높게, B♭ 베이스는 장9도 낮게 난다.",
+    "value": {
+     "a": -3,
+     "eb": 3,
+     "bb_bass": -14
+    },
+    "scope": "B♭ 소프라노와 섞지 않으려고 적는 값이다. 베이스는 높은음자리표로 적는 방식 기준이고, 낮은음자리표로 적는 옛 방식에서는 장2도만 낮다(TOR). E♭ 알토는 여기 넣지 않았다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-010",
+    "field": "structure.break",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "적는 음 B♭4와 B4 사이(나는 음 A♭4와 A4 사이)에 두 음역의 경계(브레이크)가 있다.",
+    "value": {
+     "written_midi": [
+      70,
+      71
+     ],
+     "sounding_midi": [
+      68,
+      69
+     ]
+    },
+    "scope": "B♭ 소프라노 클라리넷",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-011",
+    "field": "structure.register_interval",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "클라리넷은 레지스터 키를 열면 같은 운지에서 12도(반음 19개) 위의 음이 난다.",
+    "value": 19,
+    "scope": "적는 음 E3~F4 운지에서 B4~C6으로 가는 두 번째 음역. 그 위 음역은 다른 구멍을 더 쓴다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-012",
+    "field": "structure.register_fingering",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "적는 음 B4~C6의 표준 운지는 12도 아래 음의 운지에 레지스터 키를 더한 것이다.",
+    "value": "low_register_plus_register_key",
+    "scope": "B♭ 소프라노 클라리넷",
+    "conditions": []
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "CLR-I-013",
+    "field": "physical_limits.break_crossing",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "브레이크를 넘을 때는 여러 손가락을 한꺼번에 움직여야 한다.",
+    "value": "many_fingers_at_once",
+    "scope": "B♭ 소프라노 클라리넷. 적는 음 B♭4와 B4 사이를 바로 오갈 때. UNSW의 B4 쪽은 손가락 여덟 개와 엄지, 손마디를 함께 움직인다고 적는다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-014",
+    "field": "difficulty.break_crossing",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "직업 연주자에게는 브레이크를 넘는 일이 큰 문제가 되지 않는다고 한다.",
+    "value": "not_a_problem_for_professionals",
+    "scope": "B♭ 소프라노 클라리넷. 직업 연주자라는 조건은 Stevens의 말이다. TOR는 조건 없이 이제 큰 걱정거리가 아닌 듯하다고 한다. Stevens도 조심해서 쓰라고 덧붙인다. UNSW는 경계 양쪽의 음색과 세기 차이를 감추는 일이 모든 연주자의 문제라고 한다",
+    "conditions": [
+     "직업 연주자일 때. 준프로와 많은 아마추어에게는 문제가 될 수 있다(Stevens)"
+    ]
+   },
+   {
+    "claim_id": "CLR-I-015",
+    "field": "expression.timbre.chalumeau",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "가장 낮은 음역(샬뤼모)은 어둡고 풍부하면서 속이 빈 듯한 소리라고 한다.",
+    "value": "dark_rich_hollow",
+    "scope": "B♭ 소프라노 클라리넷. 어디까지를 샬뤼모라고 부르는지는 갈린다. TOR는 적는 음 E3에서 F4쯤까지, Stevens와 위키백과는 브레이크 바로 아래(적는 음 B♭4)까지로 본다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-016",
+    "field": "expression.timbre.clarion",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "브레이크 위 음역(클라리온)은 밝고 또렷한 소리라고 한다.",
+    "value": "bright_clear",
+    "scope": "B♭ 소프라노 클라리넷. 적는 음 B4~C6 언저리. 시작을 TOR는 C5, UNSW와 위키백과는 B4로 적는다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-017",
+    "field": "expression.timbre.altissimo",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "가장 높은 음역은 날카롭게 들린다고 한다.",
+    "value": "shrill",
+    "scope": "B♭ 소프라노 클라리넷. 어디서부터인지는 갈린다. TOR는 적는 음 G6 위, Stevens는 클라리노 위 전체를 두고 말한다. Stevens는 여리게 불면 플루트 같다고도 한다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-019",
+    "field": "difficulty.altissimo",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "적는 음 C♯6(나는 음 B5, 83)부터 위쪽 음역은 다루기 어렵다고 한다.",
+    "value": {
+     "written_from": 85,
+     "sounding_from": 83
+    },
+    "scope": "B♭ 소프라노 클라리넷",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-020",
+    "field": "breath",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "한 호흡으로 꽤 긴 음을 이어 낼 수 있다고 한다.",
+    "value": "long_notes_on_one_breath",
+    "scope": "B♭ 소프라노 클라리넷. 몇 초나 몇 마디인지 말한 자료는 없다(CLR-I-021)",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-025",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "혀로 리드를 놓아 음을 시작하는 텅잉을 쓴다.",
+    "value": "possible",
+    "scope": "B♭ 소프라노 클라리넷. 혀를 쓰지 않고 시작할 수도 있다(UNSW)",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-027",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "직업 연주자는 더블 텅잉을 쓸 수 있다고 한다.",
+    "value": "possible",
+    "scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens), 플루트보다 덜 어울리고 덜 흔하다(TOR). 빠르기를 숫자로 말한 자료는 없다",
+    "conditions": [
+     "직업 연주자일 때(Stevens)"
+    ]
+   },
+   {
+    "claim_id": "CLR-I-028",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "직업 연주자는 트리플 텅잉을 쓸 수 있다고 한다.",
+    "value": "possible",
+    "scope": "B♭ 소프라노 클라리넷. 플루트만큼 또렷하지 않고(Stevens), 플루트보다 덜 어울리고 덜 흔하다(TOR). 빠르기를 숫자로 말한 자료는 없다",
+    "conditions": [
+     "직업 연주자일 때(Stevens)"
+    ]
+   },
+   {
+    "claim_id": "CLR-I-031",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "트릴은 대부분의 음에서 할 수 있다.",
+    "value": "mostly_possible",
+    "scope": "B♭ 소프라노 클라리넷. TOR는 아주 높은 음역을 빼고, Stevens는 브레이크를 조심하라고 한다. 안 되는 음을 이름으로 적은 자료는 없다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-032",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "트레몰로는 대부분의 음에서 할 수 있다.",
+    "value": "mostly_possible",
+    "scope": "B♭ 소프라노 클라리넷. TOR는 아주 높은 음역을 빼고, Stevens는 브레이크를 조심하라고 한다. 안 되는 음을 이름으로 적은 자료는 없다. 완전4도보다 넓은 음정은 운지표를 확인하라고 한다(Stevens 15강)",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-034",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "열린 구멍에서 손가락을 미끄러뜨려 글리산도를 낼 수 있다.",
+    "value": "possible",
+    "scope": "B♭ 소프라노 클라리넷. 스로트 음역부터 위로는 아랫입술의 위치와 힘을 바꾸고 성도의 공명도 쓴다(UNSW, 랩소디 인 블루 첫머리 설명). Stevens는 첫 브레이크 위에 쓰는 것이 가장 좋다고 한다. 열린 구멍이 없는 베이스 클라리넷에서는 안 되거나 훨씬 어렵다(Stevens). 반음계를 빠르게 부는 운지 글리산도는 다른 주법이고 여기에 들지 않는다",
+    "conditions": [
+     "이 주법을 익힌 연주자일 때. TOR는 랩소디 인 블루의 글리산도를 모든 클라리넷 연주자가 할 줄 안다고 기대할 수는 없다고 한다"
+    ]
+   },
+   {
+    "claim_id": "CLR-I-036",
+    "field": "difficulty.fast_scales",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "빠른 음계 악구를 잘 소화한다고 한다.",
+    "value": "fast_scales_idiomatic",
+    "scope": "B♭ 소프라노 클라리넷. 음계 이야기다. 얼마나 빠른지 숫자로 말한 자료는 없다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-037",
+    "field": "expression.dynamic_range",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "전 음역에서 여리게도 세게도 불 수 있다고 한다.",
+    "value": "soft_and_loud_in_all_registers",
+    "scope": "B♭ 소프라노 클라리넷. 셈여림의 폭을 데시벨로 말한 자료는 읽지 못했다. 적는 음 C♯6부터 위쪽은 조절이 어렵다(CLR-I-019)",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-038",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "가장 높은 음역을 빼면 들릴 듯 말 듯한 여린 소리(서브톤)를 낼 수 있다.",
+    "value": "possible",
+    "scope": "B♭ 소프라노 클라리넷",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-039",
+    "field": "difficulty.key_choice",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "예부터 내림표가 많은 조에는 B♭, 올림표가 많은 조에는 A 클라리넷을 골라 썼다.",
+    "value": "bb_for_flat_keys",
+    "scope": "실음의 조표 이야기다. 지금도 그런지는 갈린다. TOR는 운지가 나아져 의미가 없어졌다고 하고, Stevens와 Yamaha는 지금도 조에 따라 고른다고 적는다",
+    "conditions": []
+   },
+   {
+    "claim_id": "CLR-I-040",
+    "field": "expression.orchestral_use",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "관현악에서 독주 선율을 맡는다.",
+    "value": "solo_melody",
+    "scope": "B♭ 소프라노 클라리넷(TOR의 예는 A 클라리넷과 나누지 않는다). 독주를 맡는 예가 있다는 뜻이고, 늘 그렇다는 말이 아니다",
+    "conditions": []
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "CLR-I-002",
+     "field": "transposition_semitones",
+     "value": -2,
+     "conditions": []
+    }
+   ]
+  },
+  "range_general_midi": {
+   "unconfirmed": [
+    "CLR-I-005"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "CLR-I-004",
+     "field": "range_general_midi[0]",
+     "value": {
+      "midi": 50,
+      "note": "D3"
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "CLR-I-006",
+     "field": "range_general_midi[1]",
+     "value": {
+      "midi": 94
+     },
+     "conditions": [
+      "보통 쓰는 윗끝으로 쓰지 않음(보통 윗끝은 CLR-I-005, 보류)",
+      "나는 음 B5(83)부터는 다루기 어려움(CLR-I-019)"
+     ]
+    }
+   ]
+  },
+  "polyphony": {
+   "unconfirmed": [
+    "CLR-I-008"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "화음이나 겹음 만들기",
+    "단선율 악기라고 말하기"
+   ],
+   "instead": "한 번에 한 음만 쓴다. 사용자가 정하면 따른다"
+  },
+  "techniques": {
+   "unconfirmed": [
+    "CLR-I-009",
+    "CLR-I-022",
+    "CLR-I-023",
+    "CLR-I-025",
+    "CLR-I-026",
+    "CLR-I-027",
+    "CLR-I-028",
+    "CLR-I-029",
+    "CLR-I-031",
+    "CLR-I-032",
+    "CLR-I-033",
+    "CLR-I-034",
+    "CLR-I-038"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "쓸 수 있다고 확인된 연주법이 없음",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "envelope": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "CLR-I-020",
+     "field": "breath",
+     "value": "long_notes_on_one_breath",
+     "conditions": []
+    }
+   ]
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "CLR-I-001",
+     "field": "family",
+     "value": "single_reed_woodwind",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "CLR-I-003",
+     "field": "notation",
+     "value": "높은음자리표",
+     "conditions": []
+    }
+   ]
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "multiphonics",
+   "label": "멀티포닉",
+   "instrument_claim": "CLR-I-009",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "circular_breathing",
+   "label": "순환 호흡",
+   "instrument_claim": "CLR-I-022",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토(슬러)",
+   "instrument_claim": "CLR-I-023",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "single_tongue",
+   "label": "텅잉(홑)",
+   "instrument_claim": "CLR-I-025",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "instrument_claim": "CLR-I-026",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "double_tongue",
+   "label": "더블 텅잉",
+   "instrument_claim": "CLR-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "triple_tongue",
+   "label": "트리플 텅잉",
+   "instrument_claim": "CLR-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "flutter_tongue",
+   "label": "플러터 텅잉",
+   "instrument_claim": "CLR-I-029",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "trill",
+   "label": "트릴",
+   "instrument_claim": "CLR-I-031",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "tremolo",
+   "label": "트레몰로",
+   "instrument_claim": "CLR-I-032",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "CLR-I-033",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "CLR-I-034",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  },
+  {
+   "technique": "subtone",
+   "label": "서브톤",
+   "instrument_claim": "CLR-I-038",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "실제 클라리넷 녹음 음원이 없어 음원과 엔진은 확인하지 못했다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "CLR-I-005",
+   "statement": "B♭ 클라리넷이 보통 쓰는 음역의 맨 위는 나는 음으로 F6(89), 적는 음으로 G6(91)이다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "B♭ 클라리넷의 보통 음역 윗끝을 직접 말하는 비백과 자료 하나 더. octatone.com의 표는 윗끝을 적는 음 C7로 적지만 보통 쓰는 끝이라고는 하지 않는다"
+  },
+  {
+   "claim_id": "CLR-I-008",
+   "statement": "표준 연주에서 B♭ 클라리넷은 한 번에 한 음을 낸다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "클라리넷이 보통 한 번에 한 음을 낸다고 직접 말하는 비백과 자료 둘"
+  },
+  {
+   "claim_id": "CLR-I-009",
+   "statement": "특수 운지로 두 음 이상을 함께 울리는 멀티포닉을 낼 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "B♭ 클라리넷의 멀티포닉을 직접 말하는 비백과 자료 하나 더"
+  },
+  {
+   "claim_id": "CLR-I-018",
+   "statement": "샬뤼모와 브레이크 사이의 네다섯 음(스로트 음)은 음색이 가장 옅다고 한다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "스로트 음의 음색을 직접 말하는 자료 하나 더(TOR와 다른 단체)"
+  },
+  {
+   "claim_id": "CLR-I-021",
+   "statement": "한 호흡으로 불 수 있는 시간이나 숨 쉴 자리의 간격을 숫자로 정할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "지속 시간이나 숨 쉴 간격을 숫자로 말한 교본이나 연구"
+  },
+  {
+   "claim_id": "CLR-I-022",
+   "statement": "순환 호흡으로 숨을 끊지 않고 이어 불 수 있다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "B♭ 클라리넷의 순환 호흡을 말하는 비백과 자료 둘"
+  },
+  {
+   "claim_id": "CLR-I-023",
+   "statement": "여러 음을 혀를 쓰지 않고 이어 부는 레가토(슬러)를 할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "클라리넷의 슬러를 문장으로 말하는 비백과 자료 하나 더(TOR와 다른 단체)"
+  },
+  {
+   "claim_id": "CLR-I-024",
+   "statement": "아래로 10도 이상 뛰는 음은 슬러로 잇기가 거의 불가능하다고 한다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "아래로 뛰는 슬러의 한계를 말하는 자료 하나 더(TOR와 다른 단체)"
+  },
+  {
+   "claim_id": "CLR-I-026",
+   "statement": "음을 짧게 끊는 스타카토를 할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "클라리넷의 스타카토를 문장으로 말하는 비백과 자료 하나 더(UNSW와 다른 단체)"
+  },
+  {
+   "claim_id": "CLR-I-029",
+   "statement": "플러터 텅잉을 할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "B♭ 클라리넷의 플러터 텅잉을 문장으로 말하는 자료 하나 더(TOR와 다른 단체)"
+  },
+  {
+   "claim_id": "CLR-I-030",
+   "statement": "같은 음을 되풀이할 수 있는 빠르기를 숫자로 정할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "홑텅잉과 더블 텅잉의 빠르기를 숫자로 말한 교본이나 연구"
+  },
+  {
+   "claim_id": "CLR-I-033",
+   "statement": "고전 음악에서는 비브라토를 드물게 쓴다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "클라리넷의 비브라토를 말하는 비백과 자료. 재즈·클레즈머에서 어떤지도 함께"
+  },
+  {
+   "claim_id": "CLR-I-035",
+   "statement": "글리산도는 올라가는 쪽이 낫다고 한다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "클라리넷 글리산도의 방향을 말하는 자료 하나 더(Stevens와 다른 단체)"
+  },
+  {
+   "claim_id": "CLR-I-041",
+   "statement": "판타지·게임 음악에서 클라리넷이 어떤 장면과 역할에 쓰이는지 말할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "판타지나 게임 음악의 클라리넷 쓰임을 분석한 자료"
+  },
+  {
+   "claim_id": "CLR-I-042",
+   "statement": "연달아 불기 어려운 손가락 진행을 음 이름으로 적을 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 새끼손가락을 이어 쓰는 음처럼 피할 진행을 음 이름으로 적은 교본"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "TOR와 Stevens는 문장마다 종류를 밝히지 않는다. 인용한 절이 주 클라리넷(TOR: B♭·A)이나 B♭(Stevens)을 다룬다고 본문에서 확인하고 직접 진술로 셌다. 계획의 '문서 전체가 B♭ 클라리넷'이라는 말을 '인용한 절'로 읽은 것이다. 비교 검토 세션도 두 문서를 읽고 이 읽기에 동의했다. 다만 TOR의 절은 B♭만의 말이 아니므로 A가 못 내는 높은 음을 B♭ 전용 값으로 적지 않았다",
+  "not_released의 항목은 '없음'이 아니라 '미확인'이다",
+  "음원과 엔진의 주장은 이 파일에 두지 않는다. 패치마다 따로 둔다(patch_claims_ks.json). 그래서 capability_matrix의 음원·엔진 칸은 unknown이다. GM 음색은 실제 녹음으로 세지 않았다",
+  "클라리넷 교본과 관현악법 원전은 읽지 못했다. Hugill의 매뉴얼은 접속이 거절됐고(403), VSL은 본문을 받을 수 없었다",
+  "배포 데이터의 application은 하위 필드(physical_limits.break_crossing 같은 것)를 보지 못해 physical_limits를 '주장이 없음'이라고 적는다. 실제로는 layers에 CLR-I-013이 있다. 배포 도구를 고치면 하프와 플루트의 파일도 바뀌므로 이번에는 고치지 않았다"
+ ]
+}

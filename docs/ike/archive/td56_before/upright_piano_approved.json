@@ -1,0 +1,417 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "upright_piano",
+ "profile_id": "profile.upright_piano.modern_acoustic",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "62ac7274a9939c1a9b7d54798cb82f794ecd61802719d8bb9c60d2522306e539",
+  "revision": 2
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "UPN-I-001",
+    "field": "structure.layout",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "줄이 수직으로 선다.",
+    "value": {
+     "strings": "수직"
+    },
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "UPN-I-002",
+    "field": "structure.hammer_return",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "해머가 제자리로 돌아올 때 스프링의 도움을 받는다.",
+    "value": "스프링",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "UPN-I-003",
+    "field": "structure.no_double_repetition",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "보통의 업라이트 액션에는 그랜드의 이중 반복 장치가 없다.",
+    "value": "보통 없음",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "UPN-I-011",
+    "field": "structure.key_length",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "건반(지렛대 전체)이 그랜드보다 짧다.",
+    "value": "그랜드보다 짧음",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "UPN-I-012",
+    "field": "name.size",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "크기는 바닥에서 잰 높이로 말하고, 높이에 따라 스피넷·콘솔·스튜디오·업라이트로 부른다.",
+    "value": "높이",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "convention"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "UPN-I-004",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "같은 음의 빠른 반복은 그랜드보다 느리고 덜 고르다.",
+    "value": "그랜드보다 느림",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [
+     "보통의 업라이트 액션일 때. 반복을 돕는 장치를 단 모델은 다를 수 있다"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "UPN-I-007",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "왼쪽 페달은 보통 해머 전체를 줄 가까이 옮겨 치는 거리를 줄이고, 그래서 소리가 작아진다.",
+    "value": "가능",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "UPN-I-009",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "새 업라이트의 가운데 페달은 대부분 소리를 크게 줄이는 머플러(연습) 페달이다. 보통 해머와 줄 사이에 얇은 펠트를 넣는다.",
+    "value": "가능",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [
+     "머플러가 달린 악기일 때. 가운데 페달이 없거나, 저음만 이어 주거나, 왼쪽 페달과 같은 일을 하거나, 아무 기능이 없는 악기도 있다"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "UPN-I-010",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "소스테누토 페달은 업라이트에 드물다. 비싼 모델 일부에만 있다.",
+    "value": "드묾",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "UPN-I-014",
+    "field": "timbre.large_vertical",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "크고 좋은 업라이트는 작고 값싼 그랜드에 맞먹거나 나을 수 있다.",
+    "value": "크고 좋은 업라이트는 작고 값싼 그랜드에 맞먹거나 나을 수 있음",
+    "scope": "현대 업라이트(수직형) 피아노",
+    "conditions": [],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "이조 악보 만들기",
+    "악보 음과 소리 나는 음을 서로 환산하기",
+    "이조하지 않는 악기라고 말하기"
+   ],
+   "instead": "모든 음을 실음(MIDI 번호)으로만 다룬다. 악보가 필요하면 사용자에게 묻는다"
+  },
+  "range_general_midi": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "악기 음역 안이라고 판정하기",
+    "음역에 맞춰 옥타브 옮기기"
+   ],
+   "instead": "패치에서 소리 나는 건반으로만 검사하고 '악기 음역 미확인'을 알린다"
+  },
+  "polyphony": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "화음이나 겹음 만들기",
+    "단선율 악기라고 말하기"
+   ],
+   "instead": "한 번에 한 음만 쓴다. 사용자가 정하면 따른다"
+  },
+  "techniques": {
+   "unconfirmed": [
+    "UPN-I-004",
+    "UPN-I-007",
+    "UPN-I-009",
+    "UPN-I-010"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "UPN-I-005",
+    "UPN-I-006"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "envelope": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "음자리표를 자동으로 정하기"
+   ],
+   "instead": "사용자에게 묻는다"
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "UPN-I-012",
+     "field": "name.size",
+     "value": "높이",
+     "conditions": []
+    }
+   ]
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "repeated_notes",
+   "label": "빠른 반복음",
+   "instrument_claim": "UPN-I-004",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "half_blow",
+   "label": "해머를 줄 가까이 옮기는 소프트 페달",
+   "instrument_claim": "UPN-I-007",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "practice_pedal",
+   "label": "머플러(연습) 페달",
+   "instrument_claim": "UPN-I-009",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "sostenuto",
+   "label": "소스테누토",
+   "instrument_claim": "UPN-I-010",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "UPN-I-005",
+   "statement": "같은 음을 1초에 약 7번까지 반복할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "횟수를 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "UPN-I-006",
+   "statement": "같은 음을 다시 치려면 건반을 그랜드보다 더 많이 놓아야 한다.",
+   "verdict": "held",
+   "why": "inference_only",
+   "needed": "업라이트 건반의 되돌림을 직접 말하는 자료"
+  },
+  {
+   "claim_id": "UPN-I-008",
+   "statement": "왼쪽 페달을 밟아도 음색은 거의 바뀌지 않는다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "음색이 바뀌지 않는다고 말하는 다른 단체의 문장"
+  },
+  {
+   "claim_id": "UPN-I-013",
+   "statement": "스피넷은 액션이 건반 아래에 있고 건반 뒤의 철사로 움직인다(드롭 액션).",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "스피넷의 액션을 말하는 비백과 자료"
+  },
+  {
+   "claim_id": "UPN-I-015",
+   "statement": "소리가 연주자 쪽으로 되돌아와 표현을 세밀하게 조절하기 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 10,
+  "groups": {
+   "fpp": {
+    "used_by": 2,
+    "used_ratio": 0.2,
+    "fails_without": 1,
+    "fails_ratio": 0.1,
+    "claims": [
+     "UPN-I-014"
+    ]
+   },
+   "kth": {
+    "used_by": 1,
+    "used_ratio": 0.1,
+    "fails_without": 1,
+    "fails_ratio": 0.1,
+    "claims": [
+     "UPN-I-003"
+    ]
+   },
+   "pianobuyer": {
+    "used_by": 7,
+    "used_ratio": 0.7,
+    "fails_without": 6,
+    "fails_ratio": 0.6,
+    "claims": [
+     "UPN-I-004",
+     "UPN-I-009",
+     "UPN-I-010",
+     "UPN-I-011",
+     "UPN-I-012",
+     "UPN-I-014"
+    ]
+   },
+   "wikipedia": {
+    "used_by": 4,
+    "used_ratio": 0.4,
+    "fails_without": 1,
+    "fails_ratio": 0.1,
+    "claims": [
+     "UPN-I-010"
+    ]
+   },
+   "yamaha": {
+    "used_by": 5,
+    "used_ratio": 0.5,
+    "fails_without": 3,
+    "fails_ratio": 0.3,
+    "claims": [
+     "UPN-I-001",
+     "UPN-I-004",
+     "UPN-I-009"
+    ]
+   }
+  }
+ }
+}

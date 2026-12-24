@@ -1,0 +1,1354 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "violin",
+ "profile_id": "profile.violin.modern_acoustic",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "a0a41d776e6e1d9d97d0546dd0b953f9a24ad0bf605c8ddcdec20229155e4b46",
+  "revision": 3
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "VLN-I-001",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "바이올린은 관현악에서 쓰는 활현악기 가운데 가장 작고 음이 가장 높다.",
+    "value": "활현악기",
+    "scope": "바이올린, 비올라, 첼로, 더블베이스 안에서 견줌",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-002",
+    "field": "structure",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "줄의 떨림은 브리지를 거쳐 몸통으로 전해진다.",
+    "value": "줄 → 브리지 → 몸통",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-003",
+    "field": "structure",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "활은 나무 막대의 두 끝 사이에 말총을 맨 것이고, 손으로 쥐는 쪽을 프로그라고 부른다.",
+    "value": {
+     "grip_end": "frog"
+    },
+    "scope": "전통적인 활. 합성 활털이나 다른 재료를 쓴 활도 있다",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-004",
+    "field": "open_strings",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "네 줄의 개방현은 낮은 줄부터 G3(55), D4(62), A4(69), E5(76)다.",
+    "value": {
+     "IV_G": 55,
+     "III_D": 62,
+     "II_A": 69,
+     "I_E": 76
+    },
+    "scope": "표준 조율(A4 = 440 Hz 안팎), 네 줄",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-005",
+    "field": "range_general_midi[0]",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "표준 조율에서 가장 낮은 음은 G3(55)다.",
+    "value": {
+     "midi": 55,
+     "note": "G3"
+    },
+    "scope": "표준 조율. 줄을 낮춰 매는 스코르다투라는 뺀다",
+    "conditions": [],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "VLN-I-006",
+    "field": "range_general_midi[1]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "바이올린으로 E7(100)까지 낼 수 있다.",
+    "value": {
+     "midi": 100,
+     "note": "E7",
+     "meaning": "낼 수 있다고 확인된 음. 최고 한계가 아님"
+    },
+    "scope": "숙련된 연주자",
+    "conditions": [
+     "가장 높은 한계로 쓰지 않는다. 위쪽 끝은 연주자에 달렸다",
+     "제7포지션 위의 어려움을 함께 알린다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-007",
+    "field": "physical_limits.upper_range",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "바이올린의 가장 높은 음은 하나로 정해져 있지 않고 연주자의 기량에 달렸다.",
+    "value": "정해진 값 없음",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-009",
+    "field": "transposition_semitones",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "바이올린은 이조하지 않는다. 적은 음과 나는 음이 같다.",
+    "value": 0,
+    "scope": "보통의 악보. 스코르다투라와 하모닉스의 짚는 자리 표기는 뺀다",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-010",
+    "field": "notation",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "바이올린 악보는 높은음자리표로 적는다.",
+    "value": "treble",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-011",
+    "field": "polyphony",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "두 줄을 함께 그어 두 음을 동시에 이어 낼 수 있다.",
+    "value": 2,
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [
+     "두 음이 서로 다른 줄에 놓이고 한 손 자리에서 짚일 때",
+     "값 2는 이어 낼 수 있는 음의 수다. 최대 음 수가 아니다. 세 음은 VLN-I-032, 네 음은 VLN-I-033을 따른다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-012",
+    "field": "physical_limits.one_note_per_string",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "겹음은 서로 다른 줄에 한 음씩 놓아야 한다.",
+    "value": "한 줄에 한 음",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "VLN-I-014",
+    "field": "physical_limits.hand_span",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "제1포지션에서 한 줄 위의 첫째 손가락부터 넷째 손가락까지는 완전4도쯤이다.",
+    "value": {
+     "semitones_about": 5
+    },
+    "scope": "보통 크기의 손. 손을 늘려 잡는 경우는 뺀다",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-015",
+    "field": "physical_limits.position_spacing",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "손이 지판 위쪽으로 갈수록 음 사이의 간격이 좁아진다.",
+    "value": "위로 갈수록 좁음",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "VLN-I-018",
+    "field": "physical_limits.open_double_stop",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "개방현이 든 겹음은 다른 한 음을 이웃한 줄에서 잡을 수 있으면 거의 모든 음정이 가능하다.",
+    "value": "이웃한 줄에서 잡히면 거의 모든 음정이 가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-019",
+    "field": "physical_limits.first_position",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "제1포지션은 첫째 손가락이 개방현보다 온음 위에 놓이는 자리다.",
+    "value": {
+     "first_finger_above_open": 2
+    },
+    "scope": "표준 조율의 기본 자리. 첫째 손가락을 반음 낮춰 짚는 경우와 반 포지션은 뺀다",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-021",
+    "field": "physical_limits.high_position",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "높은 포지션일수록 대체로 음정을 맞추기 어렵다. Stevens는 제7포지션 위를 위험하다고 한다.",
+    "value": {
+     "harder_when_higher": true,
+     "stevens_caution_above_position": 7
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-022",
+    "field": "timbre.g_string",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "G현은 두텁고 울림이 풍부한 소리를 낸다.",
+    "value": "두텁고 울림이 풍부함",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-024",
+    "field": "timbre.lower_string",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "같은 음이라도 낮은 줄의 높은 자리에서 켜면 높은 줄의 낮은 자리보다 소리가 어둡다.",
+    "value": "낮은 줄 높은 자리 = 더 어두움",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-025",
+    "field": "notation",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "특정 줄로 연주하게 하려면 sul G처럼 줄 이름을 적는다.",
+    "value": "sul G",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-026",
+    "field": "timbre.open_string",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "개방현은 짚은 음과 음색이 다르다. 관현악 연주자는 드러나는 선율에서 개방현을 피하는 편이다.",
+    "value": "짚은 음과 다름",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-028",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "비브라토는 줄을 짚은 손가락을 앞뒤로 흔들어 음높이를 규칙적으로 오르내리게 하는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-030",
+    "field": "dynamics.bow_speed",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "활을 더 빠르게 그으면 소리가 커진다.",
+    "value": "활 속도 ↑ → 음량 ↑",
+    "scope": "활이 닿는 자리가 같을 때",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-031",
+    "field": "dynamics.bow_part",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "프로그 쪽은 무겁고 센 소리에, 활끝 쪽은 가볍고 섬세한 소리에 맞는다.",
+    "value": {
+     "frog": "무겁고 셈",
+     "tip": "가볍고 섬세함"
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-032",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "활로 켜는 세 음 화음은 세게 켤 때만 잠깐 함께 울릴 수 있고, 보통은 펼쳐서 낸다.",
+    "value": "가능(펼침 또는 센 소리)",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-033",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "네 음 화음은 보통 펼치거나 나누어서 낸다.",
+    "value": "가능(펼침)",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-035",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-036",
+    "field": "physical_limits.slur_capacity",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "한 활에 이어 켤 수 있는 양은 빠르기와 셈여림에 따라 달라진다.",
+    "value": "빠르기와 셈여림에 따름",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [
+     "활현악기 전체를 말하는 자료만 있음",
+     "몇 초인지는 정하지 않음"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-039",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "데타셰는 음마다 활의 방향을 바꾸어 따로 켜는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-040",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "마르텔레는 강한 악센트로 시작해 다음 음과 사이를 떼는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [
+     "활현악기 전체를 말하는 자료로만 뜻을 확인함"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-041",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "스타카토는 음을 짧게 끊어 다음 음과 떼는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-042",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "스피카토는 활을 줄에서 튀겨 짧은 음을 내는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-044",
+    "field": "techniques.bow_direction",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "내림활은 강박에, 올림활은 여린박에 흔히 쓴다. 숙련된 연주자는 둘을 거의 구별되지 않게 켤 수 있지만, 특히 무거운 어택에는 내림활을 쓴다.",
+    "value": {
+     "down": "강박, 무거운 어택",
+     "up": "여린박"
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-045",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "피치카토는 활 대신 손가락으로 줄을 뜯는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-046",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "왼손 피치카토는 활을 쥔 손이 아니라 왼손으로 뜯는 연주법이고 음 위에 +로 적는다.",
+    "value": "가능(주의해서 씀)",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-047",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "스냅(바르톡) 피치카토는 줄을 당겼다 놓아 지판에 부딪히게 하는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-050",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "활 트레몰로는 활을 짧고 빠르게 오가며 같은 음을 되풀이하는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-051",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "손가락 트레몰로는 온음보다 넓은 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-052",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "자연 하모닉스는 개방현의 마디를 가볍게 건드려 내는 연주법이다. 줄의 1/2에서 옥타브, 1/3에서 옥타브+완전5도, 1/4에서 두 옥타브, 1/5에서 두 옥타브+장3도 위의 음이 난다.",
+    "value": {
+     "partials": {
+      "2": 12,
+      "3": 19,
+      "4": 24,
+      "5": 28
+     }
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-053",
+    "field": "physical_limits.natural_partials",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "자연 하모닉스는 여섯째 배음까지가 쓸 만하다. 안전하게는 다섯째까지다.",
+    "value": {
+     "practical": 6,
+     "safe": 5
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-054",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "인공 하모닉스는 한 음을 짚고 같은 줄의 위쪽을 가볍게 건드려 내는 연주법이다. 완전4도 위를 건드리면 짚은 음보다 두 옥타브, 완전5도 위는 옥타브+완전5도 높은 음이 난다.",
+    "value": {
+     "touch_semitones": {
+      "5": 24,
+      "7": 19
+     }
+    },
+    "scope": "완전5도 건드리기는 전문 연주자에게는 되지만 아마추어에게는 위험하다고 한다(Stevens)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-055",
+    "field": "physical_limits.artificial_third",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "장3도 위를 건드리는 인공 하모닉스는 두 옥타브+장3도 위의 음이 난다. 드물게 쓰고, Stevens는 위험하고 덜 맑다고 한다.",
+    "value": {
+     "touch_semitones": 4,
+     "sounds": 28,
+     "use": "드묾"
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-056",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "글리산도는 손가락을 줄 위에서 미끄러뜨려 음높이를 이어 바꾸는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-057",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "포르타멘토는 두 음을 잇는 표현으로 쓰는 미끄러짐이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [
+     "활현악기 전체를 말하는 자료만 있음",
+     "백과는 글리산도와 같은 뜻으로 쓰기도 한다고 적음"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-058",
+    "field": "techniques.sul_ponticello",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "술 폰티첼로는 브리지 가까이, 술 타스토는 지판 위를 긋는 연주법이다.",
+    "value": {
+     "sul_ponticello": "브리지 가까이",
+     "sul_tasto": "지판 위"
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-059",
+    "field": "techniques.col_legno",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "콜 레뇨는 활털 대신 활대를 쓴다. 활대로 치는 것이 battuto, 긋는 것이 tratto다.",
+    "value": {
+     "battuto": "침",
+     "tratto": "그음"
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VLN-I-060",
+    "field": "techniques.mute_time",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "약음기를 달거나 뗄 때마다 몇 초를 비워 둔다. Hugill은 각각 5초쯤, TOR은 달 때 적어도 4초, 뗄 때 2초를 권한다.",
+    "value": {
+     "hugill_each_s": 5,
+     "tor_on_s": 4,
+     "tor_off_s": 2
+    },
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-061",
+    "field": "section_use",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "관현악에서는 보통 제1바이올린과 제2바이올린으로 나눈다. 큰 편성의 예로 16명과 14명을 든다.",
+    "value": {
+     "example": {
+      "first": 16,
+      "second": 14
+     }
+    },
+    "scope": "16명과 14명은 큰 편성의 예다. TOR은 12명과 10명을 예로 든다",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-062",
+    "field": "section_use.divisi",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "한 파트에 두 음을 적고 divisi라고 하면 연주자들이 나누어 맡는다.",
+    "value": "div.",
+    "scope": "현대 표준 어쿠스틱 바이올린",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VLN-I-063",
+    "field": "expression.agility",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "바이올린은 현악기 가운데 가장 민첩하다고 평가된다.",
+    "value": "민첩함(평가)",
+    "scope": "자료의 평가. 잰 값이 아니다",
+    "conditions": [],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "VLN-I-009",
+     "field": "transposition_semitones",
+     "value": 0,
+     "conditions": []
+    }
+   ]
+  },
+  "range_general_midi": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "VLN-I-005",
+     "field": "range_general_midi[0]",
+     "value": {
+      "midi": 55,
+      "note": "G3"
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-006",
+     "field": "range_general_midi[1]",
+     "value": {
+      "midi": 100,
+      "note": "E7",
+      "meaning": "낼 수 있다고 확인된 음. 최고 한계가 아님"
+     },
+     "conditions": [
+      "가장 높은 한계로 쓰지 않는다. 위쪽 끝은 연주자에 달렸다",
+      "제7포지션 위의 어려움을 함께 알린다"
+     ]
+    }
+   ]
+  },
+  "polyphony": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "VLN-I-011",
+     "field": "polyphony",
+     "value": 2,
+     "conditions": [
+      "두 음이 서로 다른 줄에 놓이고 한 손 자리에서 짚일 때",
+      "값 2는 이어 낼 수 있는 음의 수다. 최대 음 수가 아니다. 세 음은 VLN-I-032, 네 음은 VLN-I-033을 따른다"
+     ]
+    }
+   ]
+  },
+  "techniques": {
+   "unconfirmed": [
+    "VLN-I-028",
+    "VLN-I-032",
+    "VLN-I-033",
+    "VLN-I-035",
+    "VLN-I-039",
+    "VLN-I-040",
+    "VLN-I-041",
+    "VLN-I-042",
+    "VLN-I-044",
+    "VLN-I-045",
+    "VLN-I-046",
+    "VLN-I-047",
+    "VLN-I-050",
+    "VLN-I-051",
+    "VLN-I-052",
+    "VLN-I-054",
+    "VLN-I-056",
+    "VLN-I-057",
+    "VLN-I-058",
+    "VLN-I-059",
+    "VLN-I-060"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "VLN-I-013",
+    "VLN-I-016",
+    "VLN-I-017",
+    "VLN-I-020",
+    "VLN-I-027",
+    "VLN-I-034",
+    "VLN-I-037",
+    "VLN-I-038",
+    "VLN-I-043",
+    "VLN-I-048",
+    "VLN-I-049"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "VLN-I-007",
+     "field": "physical_limits.upper_range",
+     "value": "정해진 값 없음",
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-012",
+     "field": "physical_limits.one_note_per_string",
+     "value": "한 줄에 한 음",
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-014",
+     "field": "physical_limits.hand_span",
+     "value": {
+      "semitones_about": 5
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-015",
+     "field": "physical_limits.position_spacing",
+     "value": "위로 갈수록 좁음",
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-018",
+     "field": "physical_limits.open_double_stop",
+     "value": "이웃한 줄에서 잡히면 거의 모든 음정이 가능",
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-019",
+     "field": "physical_limits.first_position",
+     "value": {
+      "first_finger_above_open": 2
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-021",
+     "field": "physical_limits.high_position",
+     "value": {
+      "harder_when_higher": true,
+      "stevens_caution_above_position": 7
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-036",
+     "field": "physical_limits.slur_capacity",
+     "value": "빠르기와 셈여림에 따름",
+     "conditions": [
+      "활현악기 전체를 말하는 자료만 있음",
+      "몇 초인지는 정하지 않음"
+     ]
+    },
+    {
+     "claim_id": "VLN-I-053",
+     "field": "physical_limits.natural_partials",
+     "value": {
+      "practical": 6,
+      "safe": 5
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-055",
+     "field": "physical_limits.artificial_third",
+     "value": {
+      "touch_semitones": 4,
+      "sounds": 28,
+      "use": "드묾"
+     },
+     "conditions": []
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [
+    "VLN-I-029"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [
+    "VLN-I-008"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "VLN-I-001",
+     "field": "family",
+     "value": "활현악기",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "VLN-I-010",
+     "field": "notation",
+     "value": "treble",
+     "conditions": []
+    },
+    {
+     "claim_id": "VLN-I-025",
+     "field": "notation",
+     "value": "sul G",
+     "conditions": []
+    }
+   ]
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "VLN-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "triple_stop",
+   "label": "세 음 화음",
+   "instrument_claim": "VLN-I-032",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "세게 켤 때만 잠깐 함께, 보통은 펼침. 음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "quadruple_stop",
+   "label": "네 음 화음",
+   "instrument_claim": "VLN-I-033",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "보통 펼치거나 나눔. 네 음이 정확히 함께 울리는지는 보류. 음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토",
+   "instrument_claim": "VLN-I-035",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "detache",
+   "label": "데타셰",
+   "instrument_claim": "VLN-I-039",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "martele",
+   "label": "마르텔레",
+   "instrument_claim": "VLN-I-040",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "활현악기 전체를 말하는 자료로 확인. 음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "instrument_claim": "VLN-I-041",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "spiccato",
+   "label": "스피카토",
+   "instrument_claim": "VLN-I-042",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "pizzicato",
+   "label": "피치카토",
+   "instrument_claim": "VLN-I-045",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "left_hand_pizzicato",
+   "label": "왼손 피치카토",
+   "instrument_claim": "VLN-I-046",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "주의해서 씀. 음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "snap_pizzicato",
+   "label": "스냅 피치카토",
+   "instrument_claim": "VLN-I-047",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "bowed_tremolo",
+   "label": "활 트레몰로",
+   "instrument_claim": "VLN-I-050",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "fingered_tremolo",
+   "label": "손가락 트레몰로",
+   "instrument_claim": "VLN-I-051",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "natural_harmonic",
+   "label": "자연 하모닉스",
+   "instrument_claim": "VLN-I-052",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "artificial_harmonic",
+   "label": "인공 하모닉스",
+   "instrument_claim": "VLN-I-054",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "완전4도 건드리기가 기본. 완전5도는 위험하다고 함. 음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "VLN-I-056",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원에 있는지는 technique_availability.json에 있다"
+  },
+  {
+   "technique": "portamento",
+   "label": "포르타멘토",
+   "instrument_claim": "VLN-I-057",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "활현악기 전체를 말하는 자료로 확인. 음원에 있는지는 technique_availability.json에 있다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "VLN-I-008",
+   "statement": "관현악 파트에서 보통 쓰는 음역의 윗끝은 E7(100)이다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "관현악에서 권하는 윗끝을 음 이름으로 말하는 비백과 자료. My Music Theory의 음역 그림은 E7보다 낮은 음에서 끝난다"
+  },
+  {
+   "claim_id": "VLN-I-013",
+   "statement": "활로 켜는 겹음의 두 음은 이웃한 줄에 있어야 한다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "바이올린을 직접 말하는 비백과 자료 하나 더"
+  },
+  {
+   "claim_id": "VLN-I-016",
+   "statement": "한 포지션에서 자연스럽게 닿는 가장 넓은 겹음은 옥타브이고, 10도는 손을 늘려 잡는다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "겹음의 넓이를 말하는 비백과 자료. TOR의 음정표는 그림이라 확인하지 못했다"
+  },
+  {
+   "claim_id": "VLN-I-017",
+   "statement": "두 줄을 모두 짚는 완전5도는 한 손가락으로 두 줄을 눌러야 해서 음정을 맞추기 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VLN-I-020",
+   "statement": "한 포지션 안에서 연주하는 것이 자주 옮기는 것보다 쉽다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "포지션 이동이 어렵다고 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VLN-I-023",
+   "statement": "E현은 화려하고 세게 켜면 강렬하다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "E현의 음색을 말하는 다른 단체의 자료. A현과 D현도 Stevens 한 곳뿐이다"
+  },
+  {
+   "claim_id": "VLN-I-027",
+   "statement": "개방현에는 비브라토를 걸 수 없다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "어떤 방법을 비브라토로 보는지 밝히는 자료"
+  },
+  {
+   "claim_id": "VLN-I-029",
+   "statement": "비브라토는 보통 1초에 6번쯤 오르내린다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "바이올린 비브라토의 빠르기를 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VLN-I-034",
+   "statement": "네 음을 정확히 동시에 낼 수 없다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "네 음의 동시 발음을 바이올린에서 확인한 자료나 측정"
+  },
+  {
+   "claim_id": "VLN-I-037",
+   "statement": "한 활이 이어질 수 있는 최대 시간은 어림으로 pp 10~15초 이상, p 8~12초, mp 6~9초, mf 4~8초, f 2~5초, ff 1~3초다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "한 활의 시간을 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VLN-I-038",
+   "statement": "이웃하지 않은 줄의 두 음은 이음줄로 잇지 않는다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VLN-I-043",
+   "statement": "데타셰는 ♩=160의 16분음표까지, 스피카토는 ♩=120의 16분음표까지가 무난하다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "빠르기를 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VLN-I-048",
+   "statement": "피치카토는 ♩=84의 16분음표보다 빠르게 쓰지 않는 것이 좋다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "뜯는 빠르기를 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VLN-I-049",
+   "statement": "활과 피치카토를 바꿀 때 적어도 1초를 두는 것이 좋다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "바꾸는 데 걸리는 시간을 잰 자료"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 검색 발췌가 아니라 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다. 본문은 낱말 검색으로 필요한 부분만 읽었다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 49,
+  "groups": {
+   "intmus": {
+    "used_by": 1,
+    "used_ratio": 0.02,
+    "fails_without": 1,
+    "fails_ratio": 0.02,
+    "claims": [
+     "VLN-I-009"
+    ]
+   },
+   "mymusictheory": {
+    "used_by": 4,
+    "used_ratio": 0.082,
+    "fails_without": 2,
+    "fails_ratio": 0.041,
+    "claims": [
+     "VLN-I-010",
+     "VLN-I-062"
+    ]
+   },
+   "philharmonia": {
+    "used_by": 34,
+    "used_ratio": 0.694,
+    "fails_without": 28,
+    "fails_ratio": 0.571,
+    "claims": [
+     "VLN-I-003",
+     "VLN-I-004",
+     "VLN-I-005",
+     "VLN-I-006",
+     "VLN-I-007",
+     "VLN-I-009",
+     "VLN-I-012",
+     "VLN-I-024",
+     "VLN-I-025",
+     "VLN-I-028",
+     "VLN-I-031",
+     "VLN-I-033",
+     "VLN-I-035",
+     "VLN-I-039",
+     "VLN-I-041",
+     "VLN-I-042",
+     "VLN-I-044",
+     "VLN-I-045",
+     "VLN-I-046",
+     "VLN-I-047",
+     "VLN-I-051",
+     "VLN-I-054",
+     "VLN-I-055",
+     "VLN-I-056",
+     "VLN-I-060",
+     "VLN-I-061",
+     "VLN-I-062",
+     "VLN-I-063"
+    ]
+   },
+   "stevens": {
+    "used_by": 23,
+    "used_ratio": 0.469,
+    "fails_without": 18,
+    "fails_ratio": 0.367,
+    "claims": [
+     "VLN-I-005",
+     "VLN-I-006",
+     "VLN-I-012",
+     "VLN-I-018",
+     "VLN-I-021",
+     "VLN-I-022",
+     "VLN-I-036",
+     "VLN-I-039",
+     "VLN-I-040",
+     "VLN-I-041",
+     "VLN-I-051",
+     "VLN-I-052",
+     "VLN-I-053",
+     "VLN-I-054",
+     "VLN-I-055",
+     "VLN-I-056",
+     "VLN-I-057",
+     "VLN-I-061"
+    ]
+   },
+   "tor": {
+    "used_by": 20,
+    "used_ratio": 0.408,
+    "fails_without": 15,
+    "fails_ratio": 0.306,
+    "claims": [
+     "VLN-I-014",
+     "VLN-I-015",
+     "VLN-I-018",
+     "VLN-I-021",
+     "VLN-I-024",
+     "VLN-I-026",
+     "VLN-I-033",
+     "VLN-I-036",
+     "VLN-I-040",
+     "VLN-I-042",
+     "VLN-I-044",
+     "VLN-I-053",
+     "VLN-I-057",
+     "VLN-I-060",
+     "VLN-I-063"
+    ]
+   },
+   "unsw": {
+    "used_by": 7,
+    "used_ratio": 0.143,
+    "fails_without": 4,
+    "fails_ratio": 0.082,
+    "claims": [
+     "VLN-I-028",
+     "VLN-I-030",
+     "VLN-I-045",
+     "VLN-I-052"
+    ]
+   },
+   "wikipedia": {
+    "used_by": 12,
+    "used_ratio": 0.245,
+    "fails_without": 9,
+    "fails_ratio": 0.184,
+    "claims": [
+     "VLN-I-007",
+     "VLN-I-014",
+     "VLN-I-015",
+     "VLN-I-019",
+     "VLN-I-022",
+     "VLN-I-026",
+     "VLN-I-030",
+     "VLN-I-046",
+     "VLN-I-047"
+    ]
+   },
+   "yamaha": {
+    "used_by": 3,
+    "used_ratio": 0.061,
+    "fails_without": 2,
+    "fails_ratio": 0.041,
+    "claims": [
+     "VLN-I-004",
+     "VLN-I-019"
+    ]
+   }
+  }
+ }
+}

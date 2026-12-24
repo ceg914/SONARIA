@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 RULES = json.loads((Path(__file__).resolve().parents[1] / "schema" / "ike_application_rules.json").read_text(encoding="utf-8"))["fields"]
+VOICES = json.loads((Path(__file__).resolve().parents[1] / "schema" / "ike_voice_states.json").read_text(encoding="utf-8"))
 USAGE = ("근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. "
          "AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. "
          "연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.")
@@ -25,6 +26,19 @@ def wording_reviewed(c: dict) -> bool:
 
 def released(c: dict) -> bool:
     return c["verdict"] in ("approved", "conditional") and wording_reviewed(c)
+
+
+def voices(d: dict) -> dict:
+    """동시 발음의 상태. 악기, 음원, 엔진을 따로 적는다. 근거 주장이 배포되지 않으면 미확인으로 내린다(TD-56)."""
+    s = VOICES["instruments"].get(d["instrument"], {})
+    out = {c["id"] for c in d["claims"] if c["layer"] in ("physical", "performance") and released(c)}
+    backed = lambda ids: bool(ids) and set(ids) <= out  # noqa: E731
+    texture = s.get("texture", "unconfirmed") if backed(s.get("texture_claims")) else "unconfirmed"
+    m = s.get("max_voices")
+    top = {"status": "confirmed", **m} if m and backed(m["claims"]) else {"status": "unconfirmed", "guide": VOICES["max_unconfirmed"]}
+    e = {"texture": texture, "texture_claims": s.get("texture_claims", []) if texture != "unconfirmed" else [], "guide": VOICES["texture"][texture],
+         "max_voices": top, "patch_limit": VOICES["patch_limit"], "engine_limit": VOICES["engine_limit"]}
+    return {**e, **{k: s[k] for k in ("inherits", "note") if k in s}}
 
 
 def application(d: dict) -> dict:
@@ -57,6 +71,8 @@ def application(d: dict) -> dict:
             if ok:
                 why = "일부만 확인됨"
             e.update(status="restricted", values=[], why=why, forbidden=rule["forbidden"], instead=rule["instead"])
+        if field == "polyphony":
+            e["voices"] = voices(d)
         out[field] = e
     return out
 

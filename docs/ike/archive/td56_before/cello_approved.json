@@ -1,0 +1,1234 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "cello",
+ "profile_id": "profile.cello.modern_acoustic",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "810d82ee9312b6d2088c2f719ebddb56e8b2230fa594c88e860571e7f1779174",
+  "revision": 2
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "VCL-I-001",
+    "field": "open_strings",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "네 줄의 개방현은 낮은 줄부터 C2(36), G2(43), D3(50), A3(57)다.",
+    "value": {
+     "IV_C": 36,
+     "III_G": 43,
+     "II_D": 50,
+     "I_A": 57
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-002",
+    "field": "range_general_midi[0]",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "표준 조율에서 가장 낮은 음은 C2(36)다.",
+    "value": {
+     "midi": 36,
+     "note": "C2"
+    },
+    "scope": "표준 조율. 줄을 낮춰 매는 스코르다투라는 다룸 밖",
+    "conditions": [
+     "표준 조율일 때의 값이다. 줄을 낮춰 매는 스코르다투라에는 쓰지 않는다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-003",
+    "field": "range_general_midi[1]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "첼로로 A5(81)까지 낼 수 있다.",
+    "value": {
+     "midi": 81,
+     "note": "A5",
+     "meaning": "낼 수 있다고 확인된 음. 최고 한계가 아님"
+    },
+    "scope": "숙련된 연주자",
+    "conditions": [
+     "가장 높은 한계가 아니다. C6까지 소리를 싣는 자료가 있다",
+     "관현악에서 권하는 윗끝은 확인하지 못했다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-005",
+    "field": "transposition_semitones",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "첼로는 이조하지 않는다. 적은 음과 나는 음이 같다.",
+    "value": 0,
+    "scope": "오늘날의 악보. 옛 악보에는 높은음자리표를 한 옥타브 높게 적은 것이 있다",
+    "conditions": [
+     "옛 악보에는 높은음자리표를 한 옥타브 높게 적은 것이 있다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-006",
+    "field": "notation",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "첼로 악보는 낮은음자리표로 적고, 높아지면 테너 음자리표, 더 높으면 높은음자리표로 바꾼다.",
+    "value": {
+     "default": "bass",
+     "high": [
+      "tenor",
+      "treble"
+     ]
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-007",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "첼로는 바이올린과 비올라보다 상당히 크고 비올라보다 한 옥타브 낮게 조율하며, 현악 파트에서 테너와 베이스 성부를 맡는 악기다.",
+    "value": "현악 파트의 테너·베이스",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-008",
+    "field": "structure.posture",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "앉아서 다리 사이에 두고 엔드핀으로 바닥에 받친다. 바이올린과 비올라처럼 턱 밑에 끼우지 않는다.",
+    "value": "다리 사이, 엔드핀",
+    "scope": "현대 첼로. 바로크 첼로에는 엔드핀이 없었다",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-009",
+    "field": "structure.vs_upper",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "첼로는 줄이 길어 음 사이가 바이올린과 비올라보다 멀다.",
+    "value": {
+     "vs_violin_viola": "간격이 더 멂"
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-011",
+    "field": "structure.bow",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "첼로의 활은 바이올린과 비올라의 활보다 짧다.",
+    "value": "더 짧음",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "VCL-I-016",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "한 연주자가 활로 켜는 세 음과 네 음 화음은 보통 펼쳐서 낸다.",
+    "value": "펼침",
+    "scope": "현대 표준 어쿠스틱 첼로. 한 연주자가 활로 켤 때(합주에서는 보통 나눈다)",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-020",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "엄지 포지션은 손을 목 앞으로 빼고 엄지 옆면으로 줄을 누르는 연주법이다. 높은 음역에서 주로 쓴다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-024",
+    "field": "timbre.c_string",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "C현은 깊고 풍부하다. Philharmonia는 낮은 줄들이 풍부하고 어두워 줄을 지정해 쓰는 일이 흔하다고 하지만, Stevens는 G현을 특징이 적은 줄로 적는다.",
+    "value": "깊고 풍부함",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-025",
+    "field": "timbre.a_string",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "A현과 높은 음역은 밝고 화려하다.",
+    "value": "밝고 화려함",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-028",
+    "field": "notation",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "특정 줄로 연주하게 하려면 sul C, sul G처럼 줄 이름을 적는다.",
+    "value": "sul C",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-029",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "비브라토는 손과 팔을 움직여 음높이를 오르내리게 하는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-031",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "스타카토는 음을 짧게 끊어 다음 음과 떼는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-032",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "왼손 피치카토는 활을 쥔 손이 아니라 왼손으로 뜯는 연주법이다. 첼로에서는 드물다.",
+    "value": "가능(드묾)",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-034",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "자연 하모닉스는 개방현의 마디를 가볍게 건드려 내는 연주법이다. 줄의 가운데를 건드리면 한 옥타브 위의 음이 난다.",
+    "value": {
+     "partials": {
+      "2": 12
+     }
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-035",
+    "field": "physical_limits.natural_partials",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "자연 하모닉스는 여섯째 배음까지가 쓸 만하다. 그보다 높은 것은 믿기 어렵다.",
+    "value": {
+     "practical": 6
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [
+     "몇째까지인지 숫자를 말하는 자료는 TOR(여섯째)와 Stevens(활현악기 전체, 다섯째)다. Hugill은 숫자 없이 나머지는 믿기 어렵다고만 한다"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-036",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "인공 하모닉스는 한 음을 짚고 같은 줄의 위쪽을 가볍게 건드려 내는 연주법이다. 흔히 완전4도 위를 건드려 두 옥타브 높은 음을 내며, 첼로에서 이 방법은 엄지 포지션으로 한다.",
+    "value": {
+     "touch_semitones": {
+      "5": 24
+     },
+     "needs": "thumb_position"
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [
+     "엄지로 줄을 누를 수 있는 자리에서 쓴다. 자리를 옮길 시간을 둔다(TOR)",
+     "Hugill의 첼로 쪽은 새끼손가락으로 건드린다고만 적는데, 바이올린 쪽과 같은 문장이다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-039",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-040",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "데타셰는 음마다 활의 방향을 바꾸어 따로 켜는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-041",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "마르텔레는 강한 악센트로 시작해 다음 음과 사이를 떼는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-042",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "스피카토는 활을 줄에서 튀겨 짧은 음을 내는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-043",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "피치카토는 활 대신 손가락으로 줄을 뜯는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-046",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "활 트레몰로는 활을 짧고 빠르게 오가며 같은 음을 되풀이하는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-047",
+    "field": "techniques.sul_ponticello",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "술 폰티첼로는 브리지 가까이, 술 타스토는 지판 위를 긋는 연주법이다.",
+    "value": {
+     "sul_ponticello": "브리지 가까이",
+     "sul_tasto": "지판 위"
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-048",
+    "field": "techniques.col_legno",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "콜 레뇨는 활털 대신 활대를 쓴다. 활대로 치는 것이 battuto, 긋는 것이 tratto다.",
+    "value": {
+     "battuto": "침",
+     "tratto": "그음"
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-049",
+    "field": "techniques.mute_time",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "약음기를 달고 떼는 데 몇 초를 비워 둔다. Hugill은 5초쯤을 권한다.",
+    "value": {
+     "seconds_about": 5
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-050",
+    "field": "techniques.bow_direction",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "내림활은 강박에, 올림활은 여린박에 흔히 쓴다.",
+    "value": {
+     "down": "강박",
+     "up": "여린박"
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-051",
+    "field": "physical_limits.slur_capacity",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "한 활에 이어 켤 수 있는 양은 빠르기와 셈여림에 따라 달라진다.",
+    "value": "빠르기와 셈여림에 따름",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [
+     "첼로 활은 바이올린·비올라 활보다 짧아 같은 셈여림에서 한 활의 시간이 더 짧다",
+     "몇 초인지는 정하지 않는다"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-055",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "글리산도는 손가락을 줄 위에서 미끄러뜨려 음높이를 이어 바꾸는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-056",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "포르타멘토는 두 음을 잇는 표현으로 쓰는 미끄러짐이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-058",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "손가락 트레몰로는 온음보다 넓은 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "VCL-I-063",
+    "field": "section_use.divisi",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "합주 파트에 적은 화음은 보통 나누어(divisi) 연주한다.",
+    "value": "div.",
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "VCL-I-065",
+    "field": "section_use",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "현악 합주에서 주로 테너와 베이스 성부를 맡고, 높은 음역에서는 선율도 맡는다. 관현악에서는 보통 8~12명이다.",
+    "value": {
+     "role": "테너·베이스, 때로 선율",
+     "players": [
+      8,
+      12
+     ]
+    },
+    "scope": "현대 표준 어쿠스틱 첼로",
+    "conditions": [],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "VCL-I-005",
+     "field": "transposition_semitones",
+     "value": 0,
+     "conditions": [
+      "옛 악보에는 높은음자리표를 한 옥타브 높게 적은 것이 있다"
+     ]
+    }
+   ]
+  },
+  "range_general_midi": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "VCL-I-002",
+     "field": "range_general_midi[0]",
+     "value": {
+      "midi": 36,
+      "note": "C2"
+     },
+     "conditions": [
+      "표준 조율일 때의 값이다. 줄을 낮춰 매는 스코르다투라에는 쓰지 않는다"
+     ]
+    },
+    {
+     "claim_id": "VCL-I-003",
+     "field": "range_general_midi[1]",
+     "value": {
+      "midi": 81,
+      "note": "A5",
+      "meaning": "낼 수 있다고 확인된 음. 최고 한계가 아님"
+     },
+     "conditions": [
+      "가장 높은 한계가 아니다. C6까지 소리를 싣는 자료가 있다",
+      "관현악에서 권하는 윗끝은 확인하지 못했다"
+     ]
+    }
+   ]
+  },
+  "polyphony": {
+   "unconfirmed": [
+    "VCL-I-013"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "화음이나 겹음 만들기",
+    "단선율 악기라고 말하기"
+   ],
+   "instead": "한 번에 한 음만 쓴다. 사용자가 정하면 따른다"
+  },
+  "techniques": {
+   "unconfirmed": [
+    "VCL-I-016",
+    "VCL-I-020",
+    "VCL-I-029",
+    "VCL-I-031",
+    "VCL-I-032",
+    "VCL-I-034",
+    "VCL-I-036",
+    "VCL-I-039",
+    "VCL-I-040",
+    "VCL-I-041",
+    "VCL-I-042",
+    "VCL-I-043",
+    "VCL-I-044",
+    "VCL-I-046",
+    "VCL-I-047",
+    "VCL-I-048",
+    "VCL-I-049",
+    "VCL-I-050",
+    "VCL-I-055",
+    "VCL-I-056",
+    "VCL-I-058"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "VCL-I-014",
+    "VCL-I-015",
+    "VCL-I-017",
+    "VCL-I-018",
+    "VCL-I-019",
+    "VCL-I-021",
+    "VCL-I-022",
+    "VCL-I-023",
+    "VCL-I-037",
+    "VCL-I-045",
+    "VCL-I-052",
+    "VCL-I-054",
+    "VCL-I-057",
+    "VCL-I-059",
+    "VCL-I-060",
+    "VCL-I-061",
+    "VCL-I-062",
+    "VCL-I-064"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "VCL-I-035",
+     "field": "physical_limits.natural_partials",
+     "value": {
+      "practical": 6
+     },
+     "conditions": [
+      "몇째까지인지 숫자를 말하는 자료는 TOR(여섯째)와 Stevens(활현악기 전체, 다섯째)다. Hugill은 숫자 없이 나머지는 믿기 어렵다고만 한다"
+     ]
+    },
+    {
+     "claim_id": "VCL-I-051",
+     "field": "physical_limits.slur_capacity",
+     "value": "빠르기와 셈여림에 따름",
+     "conditions": [
+      "첼로 활은 바이올린·비올라 활보다 짧아 같은 셈여림에서 한 활의 시간이 더 짧다",
+      "몇 초인지는 정하지 않는다"
+     ]
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [
+    "VCL-I-030",
+    "VCL-I-033"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [
+    "VCL-I-004"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "VCL-I-007",
+     "field": "family",
+     "value": "현악 파트의 테너·베이스",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "VCL-I-006",
+     "field": "notation",
+     "value": {
+      "default": "bass",
+      "high": [
+       "tenor",
+       "treble"
+      ]
+     },
+     "conditions": []
+    },
+    {
+     "claim_id": "VCL-I-028",
+     "field": "notation",
+     "value": "sul C",
+     "conditions": []
+    }
+   ]
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "triple_stop",
+   "label": "세 음 화음",
+   "instrument_claim": "VCL-I-016",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "thumb_position",
+   "label": "엄지 포지션",
+   "instrument_claim": "VCL-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "VCL-I-029",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "instrument_claim": "VCL-I-031",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "left_hand_pizzicato",
+   "label": "왼손 피치카토",
+   "instrument_claim": "VCL-I-032",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "natural_harmonics",
+   "label": "자연 하모닉스",
+   "instrument_claim": "VCL-I-034",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "artificial_harmonics",
+   "label": "인공 하모닉스",
+   "instrument_claim": "VCL-I-036",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토",
+   "instrument_claim": "VCL-I-039",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "detache",
+   "label": "데타셰",
+   "instrument_claim": "VCL-I-040",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "martele",
+   "label": "마르텔레",
+   "instrument_claim": "VCL-I-041",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "spiccato",
+   "label": "스피카토",
+   "instrument_claim": "VCL-I-042",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "pizzicato",
+   "label": "피치카토",
+   "instrument_claim": "VCL-I-043",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "snap_pizzicato",
+   "label": "스냅 피치카토",
+   "instrument_claim": "VCL-I-044",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "bowed_tremolo",
+   "label": "활 트레몰로",
+   "instrument_claim": "VCL-I-046",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "VCL-I-055",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "portamento",
+   "label": "포르타멘토",
+   "instrument_claim": "VCL-I-056",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "fingered_tremolo",
+   "label": "손가락 트레몰로",
+   "instrument_claim": "VCL-I-058",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "VCL-I-004",
+   "statement": "관현악 파트에서 권하는 음역의 윗끝.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "관현악에서 권하는 첼로의 윗끝을 음 이름으로 말하는 자료"
+  },
+  {
+   "claim_id": "VCL-I-010",
+   "statement": "4/4 첼로의 울림줄 길이는 700 mm쯤이다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "첼로의 울림줄 길이를 mm로 적은 비백과 자료"
+  },
+  {
+   "claim_id": "VCL-I-012",
+   "statement": "첼로 활은 비올라 활보다 10 g쯤 무겁다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "활의 무게를 말하는 비백과 자료"
+  },
+  {
+   "claim_id": "VCL-I-013",
+   "statement": "두 줄을 함께 그어 두 음을 동시에 이어 낼 수 있다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "첼로의 겹음을 직접 말하는 비백과 단체 하나 더. Stevens의 겹음 문장은 백과와 여덟 낱말 넘게 같아 독립된 자료로 세지 않았다"
+  },
+  {
+   "claim_id": "VCL-I-014",
+   "statement": "겹음은 서로 다른 줄에 한 음씩 놓아야 한다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "첼로에서 한 줄에 한 음임을 말하는 비백과 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-015",
+   "statement": "활로 켜는 겹음의 두 음은 이웃한 줄에 있어야 한다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "첼로에서 한계로 직접 말하는 두 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-017",
+   "statement": "세 음을 센 소리에서 잠깐 함께 울릴 수 있다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "첼로의 세 음을 동시에 울리는 조건을 직접 말하는 자료"
+  },
+  {
+   "claim_id": "VCL-I-018",
+   "statement": "네 음을 동시에 낼 수 없다. 네 음 동시 발음은 바이올린과 비올라에서만 된다는 자료가 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "첼로의 네 음 동시 발음을 직접 말하는 두 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-019",
+   "statement": "보통의 손 자리에서 첫째부터 넷째 손가락까지는 3도쯤이다. 바이올린의 4도보다 좁다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "첼로의 손 폭을 음정으로 말하는 다른 단체의 자료. 단3도인지 장3도인지도 밝혀야 한다"
+  },
+  {
+   "claim_id": "VCL-I-021",
+   "statement": "엄지 포지션에서는 한 손이 4도쯤을 덮는다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "엄지 포지션의 폭을 음정으로 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-022",
+   "statement": "낮은 포지션의 옥타브 겹음에도 엄지를 쓴다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-023",
+   "statement": "손 폭이 좁아 큰 도약이 어렵고, 겹음과 손가락 트레몰로의 음정도 좁아진다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-026",
+   "statement": "낮은 음역은 비올라보다 어둡고 힘이 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-027",
+   "statement": "같은 음이라도 낮은 줄의 높은 자리에서 켜면 소리가 더 어둡다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 높이의 음을 두 줄에서 견준 첼로 자료"
+  },
+  {
+   "claim_id": "VCL-I-030",
+   "statement": "첼로는 넓은 비브라토를 쓸 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "첼로 비브라토의 빠르기와 폭을 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-033",
+   "statement": "첼로의 피치카토는 바이올린보다 오래 울린다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-037",
+   "statement": "완전5도 위를 건드리는 인공 하모닉스는 첼로에서 할 수 없다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "첼로에서 5도를 건드리는 하모닉스를 직접 말하는 다른 자료"
+  },
+  {
+   "claim_id": "VCL-I-038",
+   "statement": "첼로의 하모닉스는 바이올린과 비올라보다 내기 쉽고 또렷하다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-044",
+   "statement": "스냅(바르톡) 피치카토는 줄을 당겼다 놓아 지판에 부딪히게 하는 연주법이다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기나 활현악기 전체의 스냅 피치카토를 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-045",
+   "statement": "피치카토는 ♩=84의 16분음표보다 빠르게 쓰지 않는 것이 좋다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "뜯는 빠르기를 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-052",
+   "statement": "이웃하지 않은 줄의 두 음은 이음줄로 잇지 않는다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-053",
+   "statement": "개방현은 짚은 음과 음색이 다르다. 관현악 연주자는 드러나는 선율에서 개방현을 피하는 편이다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-054",
+   "statement": "개방현에는 비브라토를 걸 수 없다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "어떤 방법을 비브라토로 보는지 밝히는 자료"
+  },
+  {
+   "claim_id": "VCL-I-057",
+   "statement": "글리산도가 줄을 바꾸면 그 자리에서 소리가 끊긴다. 이어지는 글리산도는 한 줄 안에서 낸다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-059",
+   "statement": "포지션은 손을 옮기지 않고 닿는 음들의 범위다. 높은 포지션일수록 음정을 맞추기 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기나 활현악기 전체의 포지션을 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-060",
+   "statement": "손이 지판 위쪽으로 갈수록 음 사이의 간격이 좁아진다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-061",
+   "statement": "두 줄을 모두 짚는 완전5도는 한 손가락으로 두 줄을 눌러야 해서 음정을 맞추기 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-062",
+   "statement": "겹음에 개방현이 들어 있으면 연주하기 쉽다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "첼로 겹음에서 개방현의 쓰임을 말하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-064",
+   "statement": "한 활의 길이(초).",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "첼로 한 활의 시간을 초로 적은 자료. 시간표는 바이올린과 비올라의 것이다"
+  },
+  {
+   "claim_id": "VCL-I-066",
+   "statement": "빠른 음악에서는 화음을 피하는 것이 좋다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "claim_id": "VCL-I-067",
+   "statement": "첼로는 바이올린만큼은 아니지만 거의 그만큼 민첩하다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "Hugill의 비올라·첼로 쪽 문장 가운데 상당수는 바이올린 쪽과 글자까지 같다. 근거마다 note에 적었다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 36,
+  "groups": {
+   "intmus": {
+    "used_by": 1,
+    "used_ratio": 0.028,
+    "fails_without": 1,
+    "fails_ratio": 0.028,
+    "claims": [
+     "VCL-I-005"
+    ]
+   },
+   "mymusictheory": {
+    "used_by": 8,
+    "used_ratio": 0.222,
+    "fails_without": 2,
+    "fails_ratio": 0.056,
+    "claims": [
+     "VCL-I-005",
+     "VCL-I-046"
+    ]
+   },
+   "philharmonia": {
+    "used_by": 30,
+    "used_ratio": 0.833,
+    "fails_without": 22,
+    "fails_ratio": 0.611,
+    "claims": [
+     "VCL-I-002",
+     "VCL-I-003",
+     "VCL-I-024",
+     "VCL-I-028",
+     "VCL-I-031",
+     "VCL-I-032",
+     "VCL-I-035",
+     "VCL-I-039",
+     "VCL-I-040",
+     "VCL-I-041",
+     "VCL-I-042",
+     "VCL-I-043",
+     "VCL-I-046",
+     "VCL-I-047",
+     "VCL-I-048",
+     "VCL-I-049",
+     "VCL-I-050",
+     "VCL-I-055",
+     "VCL-I-056",
+     "VCL-I-058",
+     "VCL-I-063",
+     "VCL-I-065"
+    ]
+   },
+   "stevens": {
+    "used_by": 8,
+    "used_ratio": 0.222,
+    "fails_without": 7,
+    "fails_ratio": 0.194,
+    "claims": [
+     "VCL-I-002",
+     "VCL-I-003",
+     "VCL-I-024",
+     "VCL-I-025",
+     "VCL-I-039",
+     "VCL-I-051",
+     "VCL-I-055"
+    ]
+   },
+   "tor": {
+    "used_by": 25,
+    "used_ratio": 0.694,
+    "fails_without": 16,
+    "fails_ratio": 0.444,
+    "claims": [
+     "VCL-I-009",
+     "VCL-I-011",
+     "VCL-I-020",
+     "VCL-I-025",
+     "VCL-I-035",
+     "VCL-I-040",
+     "VCL-I-041",
+     "VCL-I-042",
+     "VCL-I-047",
+     "VCL-I-048",
+     "VCL-I-049",
+     "VCL-I-050",
+     "VCL-I-051",
+     "VCL-I-056",
+     "VCL-I-058",
+     "VCL-I-065"
+    ]
+   },
+   "wikipedia": {
+    "used_by": 11,
+    "used_ratio": 0.306,
+    "fails_without": 3,
+    "fails_ratio": 0.083,
+    "claims": [
+     "VCL-I-020",
+     "VCL-I-031",
+     "VCL-I-032"
+    ]
+   }
+  }
+ }
+}

@@ -253,6 +253,99 @@
     "instead": {
      "type": "string",
      "minLength": 1
+    },
+    "voices": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "texture",
+      "texture_claims",
+      "guide",
+      "max_voices",
+      "patch_limit",
+      "engine_limit"
+     ],
+     "properties": {
+      "texture": {
+       "enum": [
+        "monophonic_confirmed",
+        "polyphonic",
+        "unconfirmed"
+       ]
+      },
+      "texture_claims": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "guide": {
+       "type": "string",
+       "minLength": 1
+      },
+      "max_voices": {
+       "type": "object",
+       "required": [
+        "status"
+       ],
+       "properties": {
+        "status": {
+         "enum": [
+          "confirmed",
+          "unconfirmed"
+         ]
+        },
+        "value": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "claims": {
+         "type": "array",
+         "minItems": 1
+        }
+       },
+       "if": {
+        "properties": {
+         "status": {
+          "const": "confirmed"
+         }
+        }
+       },
+       "then": {
+        "required": [
+         "value",
+         "claims"
+        ]
+       },
+       "else": {
+        "not": {
+         "required": [
+          "value"
+         ]
+        }
+       }
+      },
+      "patch_limit": {
+       "type": "object",
+       "required": [
+        "status",
+        "note"
+       ]
+      },
+      "engine_limit": {
+       "type": "object",
+       "required": [
+        "status",
+        "note"
+       ]
+      },
+      "inherits": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
     }
    },
    "if": {

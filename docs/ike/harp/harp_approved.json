@@ -805,7 +805,31 @@
      },
      "conditions": []
     }
-   ]
+   ],
+   "voices": {
+    "texture": "polyphonic",
+    "texture_claims": [
+     "HRP-I-007"
+    ],
+    "guide": "여러 음을 함께 낼 수 있음. 화음을 막지 않는다. 최대 음 수는 max_voices를 본다",
+    "max_voices": {
+     "status": "confirmed",
+     "value": 8,
+     "claims": [
+      "HRP-I-007"
+     ],
+     "note": "한 사람이 한꺼번에 뜯는 음 수. 울리며 남은 음은 세지 않는다"
+    },
+    "patch_limit": {
+     "status": "unconfirmed",
+     "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"
+    },
+    "engine_limit": {
+     "status": "configured",
+     "value": 256,
+     "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"
+    }
+   }
   },
   "techniques": {
    "unconfirmed": [

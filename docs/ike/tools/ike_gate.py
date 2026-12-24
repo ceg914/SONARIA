@@ -22,7 +22,7 @@ def read(release: dict, *, profile: dict | None = None, user: dict | None = None
     profile: 제품의 초안 프로필. 사실의 근거로 쓰지 않고, 규칙이 있는 필드에 값이 있으면 무엇을 버렸는지만 알린다.
     user: 사용자가 이 프로젝트에 직접 정한 값. 제한을 풀지만 facts에는 넣지 않는다.
     """
-    if release.get("schema") != "ike.release.v3":
+    if release.get("schema") not in ("ike.release.v3", "ike.release.v4"):
         raise ValueError("적용 제한이 없는 배포 데이터는 쓰지 않는다: " + str(release.get("schema")))
     unknown = set(user or {}) - set(RULES)
     if unknown:
@@ -35,7 +35,9 @@ def read(release: dict, *, profile: dict | None = None, user: dict | None = None
         elif field not in (user or {}):
             limits[field] = {"why": (a or {}).get("why", "배포 데이터에 없음"), "forbidden": rule["forbidden"], "instead": rule["instead"]}
     ignored = {k: v for k, v in (profile or {}).items() if k in RULES}
-    return {"facts": facts, "restrictions": limits, "ignored_profile": ignored, "user": dict(user or {})}
+    # 동시 발음의 상태는 값이 확인되지 않았을 때도 함께 준다. 옛 배포 파일에는 없다
+    voices = (release["application"].get("polyphony") or {}).get("voices")
+    return {"facts": facts, "restrictions": limits, **({"voices": voices} if voices else {}), "ignored_profile": ignored, "user": dict(user or {})}
 
 
 def main():

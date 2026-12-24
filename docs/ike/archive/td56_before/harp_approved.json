@@ -1,0 +1,1019 @@
+{
+ "schema": "ike.release.v3",
+ "instrument": "harp",
+ "profile_id": "profile.harp.concert_pedal",
+ "criteria_version": "v3",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "3dd04946826de978b1e01a1639266823d614300ff5800439eccd8e686cac7472",
+  "revision": 3
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "HRP-I-001",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "콘서트 페달 하프는 줄을 뜯어 소리 내는 발현악기다.",
+    "value": "plucked_strings",
+    "scope": "콘서트 페달 하프(더블 액션)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-002",
+    "field": "structure.string_count",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "현대 콘서트 페달 하프의 줄은 47개다.",
+    "value": 47,
+    "scope": "콘서트 페달 하프(더블 액션). 더 작은 페달 하프와 옛 악기는 줄 수가 다르다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-003",
+    "field": "structure.pedal_vs_lever",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "레버 하프는 줄마다 달린 레버를 손으로 움직여 그 줄 하나만 반음 바꾸고, 페달 하프는 페달 하나로 같은 이름의 줄을 모든 옥타브에서 함께 바꾼다.",
+    "value": {
+     "lever": "one_string",
+     "pedal": "all_octaves_of_letter"
+    },
+    "scope": "두 악기의 구분. 페달과 이어지지 않은 양 끝 줄(HRP-I-011)은 빠진다. 레버 하프의 음역과 연주법은 이 데이터가 다루지 않는다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-004",
+    "field": "range_general_midi[0]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "47현 콘서트 페달 하프의 가장 낮은 줄은 제자리로 맞추면 C1(24)이다.",
+    "value": {
+     "midi": 24,
+     "note": "C1"
+    },
+    "scope": "콘서트 페달 하프(더블 액션). 이 줄은 페달과 이어져 있지 않아 연주 전에 C♭·C·C♯ 가운데 하나로 맞춘다. C♭으로 맞추면 23이다",
+    "conditions": [
+     "가장 낮은 줄을 제자리(C♮)로 맞춘 경우. C♭으로 맞추면 23, C♯으로 맞추면 25이고 연주 중에는 바꿀 수 없다"
+    ]
+   },
+   {
+    "claim_id": "HRP-I-005",
+    "field": "range_general_midi[1]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "47현 콘서트 페달 하프의 가장 높은 줄은 제자리로 맞추면 G7(103)이다.",
+    "value": {
+     "midi": 103,
+     "note": "G7"
+    },
+    "scope": "콘서트 페달 하프(더블 액션). 이 줄도 페달과 이어져 있지 않아 연주 전에 G♭·G·G♯ 가운데 하나로 맞춘다. G♯으로 맞추면 104다",
+    "conditions": [
+     "가장 높은 줄을 제자리(G♮)로 맞춘 경우. G♭으로 맞추면 102, G♯으로 맞추면 104이고 연주 중에는 바꿀 수 없다"
+    ]
+   },
+   {
+    "claim_id": "HRP-I-007",
+    "field": "polyphony",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "페달 하프는 한 손에 네 손가락씩 써서 한 번에 여덟 음까지 함께 뜯는다.",
+    "value": {
+     "per_hand": 4,
+     "total": 8
+    },
+    "scope": "콘서트 페달 하프(더블 액션) 한 대, 새끼손가락을 쓰지 않는 표준 주법. 함께 '뜯는' 음의 수다. 현대곡의 클러스터 화음에서 새끼손가락을 드물게 쓰는 예가 있다(위키백과). 이미 뜯은 줄은 계속 울리므로 울리는 음은 여덟보다 많을 수 있다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-008",
+    "field": "structure.pedal_layout",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "페달은 일곱 개이고 왼발이 D·C·B, 오른발이 E·F·G·A를 맡는다.",
+    "value": {
+     "left": [
+      "D",
+      "C",
+      "B"
+     ],
+     "right": [
+      "E",
+      "F",
+      "G",
+      "A"
+     ]
+    },
+    "scope": "콘서트 페달 하프(더블 액션)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-009",
+    "field": "structure.pedal_positions",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "페달마다 세 위치가 있고 맨 위가 내림표, 가운데가 제자리, 맨 아래가 올림표다.",
+    "value": {
+     "top": -1,
+     "middle": 0,
+     "bottom": 1
+    },
+    "scope": "콘서트 페달 하프(더블 액션). 모두 맨 위에 두면 C♭장조로 조율된 상태다. 페달과 이어지지 않은 양 끝 줄(HRP-I-011)은 빠진다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-010",
+    "field": "structure.pedal_scope",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "페달 하나를 움직이면 같은 이름의 줄이 여러 옥타브에서 한꺼번에 바뀐다.",
+    "value": "all_octaves_of_letter",
+    "scope": "콘서트 페달 하프(더블 액션). 페달과 이어지지 않은 양 끝 줄(HRP-I-011)은 빠진다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-011",
+    "field": "structure.strings_without_pedal",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "가장 낮은 C·D 줄과 가장 높은 G 줄은 페달과 이어져 있지 않아 연주 전에 따로 맞춘다.",
+    "value": {
+     "strings": [
+      "C1",
+      "D1",
+      "G7"
+     ]
+    },
+    "scope": "47현 콘서트 페달 하프(더블 액션)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-012",
+    "field": "physical_limits",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "페달 하프는 한 순간에 같은 글자 이름의 음을 두 가지 변화표로 낼 수 없다.",
+    "value": "one_accidental_per_letter",
+    "scope": "콘서트 페달 하프(더블 액션). 예: D 페달이 하나라 D♭과 D♯을 함께 내지 못한다. 이명동음(C♯과 D♯처럼 다른 줄)으로 바꾸면 되는 경우가 있다. 양 끝 줄은 따로 맞추므로 빠진다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-013",
+    "field": "structure.enharmonic_strings",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "레·솔·라 제자리음은 한 줄에서만 나고, 나머지 아홉 음은 이웃한 두 줄 어느 쪽으로도 낼 수 있다.",
+    "value": {
+     "single_string_pitch_classes": [
+      2,
+      7,
+      9
+     ]
+    },
+    "scope": "콘서트 페달 하프(더블 액션). 옥타브 안 열두 음 기준. 양 끝 줄 근처는 줄이 모자라 다를 수 있다",
+    "conditions": []
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "HRP-I-014",
+    "field": "physical_limits.pedal_change",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "서로 다른 발이 맡는 페달 두 개는 동시에 바꿀 수 있다.",
+    "value": {
+     "simultaneous": 2,
+     "feet": "opposite"
+    },
+    "scope": "콘서트 페달 하프(더블 액션). 같은 발의 둘, 그리고 셋 이상을 동시에 바꾸는 문제는 자료가 갈린다: TOR는 서로 다른 발의 둘까지만 된다고 하고, Berklee는 더 어렵지만 느린 곡에서는 여러 개도 된다고 한다. 값 2는 상한이 아니라 된다고 확인된 수다. 걸리는 시간은 이 주장에 넣지 않았다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-015",
+    "field": "expression.pedal_noise",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "울리고 있는 줄의 페달을 바꾸면 음이 바뀌는 소리나 잡음이 들릴 수 있다.",
+    "value": "possible",
+    "scope": "콘서트 페달 하프(더블 액션)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-016",
+    "field": "physical_limits.right_hand_low",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "오른손은 G2(43)보다 낮은 줄을 뜯기 어렵고, 왼손은 전 음역에 닿는다.",
+    "value": {
+     "midi": 43,
+     "note": "G2"
+    },
+    "scope": "콘서트 페달 하프(더블 액션)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-017",
+    "field": "physical_limits.hand_span",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "한 손으로 10도까지는 쉽게 닿는다.",
+    "value": {
+     "diatonic_interval": 10
+    },
+    "scope": "콘서트 페달 하프(더블 액션)",
+    "conditions": [
+     "네 음을 다 쓰는 화음은 음이 가까이 모여 있어야 한다. 바깥으로 벌어질수록 어렵다(Philharmonia)",
+     "넓은 간격은 엄지와 둘째 손가락 사이에 둔다(TOR, Philharmonia)"
+    ]
+   },
+   {
+    "claim_id": "HRP-I-018",
+    "field": "expression.rolled_chords",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "따로 적지 않으면 화음은 대개 살짝 굴려서 친다.",
+    "value": "rolled_by_default",
+    "scope": "콘서트 페달 하프(더블 액션). 관습이지 물리적 제약이 아니다. 함께 뜯으라고 적으면 그렇게 한다. 보통 위로 굴린다고 말한 자료는 TOR 하나다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-019",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "아르페지오는 두 손에 나눠 맡길 수 있다.",
+    "value": "possible",
+    "scope": "콘서트 페달 하프(더블 액션)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-020",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "글리산도는 줄을 건너뛰지 못해서, 빼고 싶은 음은 이명동음으로 겹쳐 없앤다.",
+    "value": "all_strings_sound",
+    "scope": "콘서트 페달 하프(더블 액션), 표준 주법. 줄 하나마다 음 이름이 있으므로 한 옥타브 이상을 훑으면 일곱 줄이 모두 울린다. 줄을 막아 음을 빼는 시험적인 예가 있다(Harp Spectrum)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-021",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "하모닉스는 뜯은 줄의 원래 음보다 한 옥타브 높게 난다.",
+    "value": {
+     "semitones_above_string": 12
+    },
+    "scope": "콘서트 페달 하프(더블 액션). 흔히 쓰는 2배음 하모닉스",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-022",
+    "field": "envelope",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "뜯은 줄은 저절로 멎거나 손으로 막을 때까지 울린다.",
+    "value": "rings_until_damped",
+    "scope": "콘서트 페달 하프(더블 액션)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-023",
+    "field": "expression.sustain_by_register",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "낮은 줄이 높은 줄보다 오래 울린다.",
+    "value": "lower_longer",
+    "scope": "콘서트 페달 하프(더블 액션). 몇 초인지는 자료가 말하지 않는다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-024",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "음을 짧게 끊으려면 뜯은 뒤 손으로 줄을 막아야 해서 빠른 악구에는 쓰기 어렵다.",
+    "value": "slow_or_moderate_only",
+    "scope": "콘서트 페달 하프(더블 액션). 스타카토와 에투페",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-025",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "같은 음을 빠르게 되풀이할 때는 이명동음으로 맞춘 두 줄을 번갈아 뜯는 방법을 쓸 수 있다.",
+    "value": "two_enharmonic_strings",
+    "scope": "콘서트 페달 하프(더블 액션). 레·솔·라 제자리음은 줄이 하나라 이 방법을 쓸 수 없다. 한 줄로 빠르게 되풀이하는 것은 자료가 갈린다: Harp Spectrum은 할 수 없다고, Stevens는 할 수 있다고 한다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-026",
+    "field": "difficulty",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "빠른 반음 진행이나 잦은 페달 변경이 필요한 악구는 연주하기 어렵다.",
+    "value": "difficult",
+    "scope": "콘서트 페달 하프(더블 액션). 난이도 평가다. 할 수 없다는 뜻이 아니다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-028",
+    "field": "expression.orchestral_use",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "관현악에서 하프는 화음으로 화성을 받치거나 글리산도와 아르페지오를 넣는 데 쓰인다.",
+    "value": [
+     "harmonic_support",
+     "arpeggio",
+     "glissando"
+    ],
+    "scope": "콘서트 페달 하프(더블 액션). 흔한 쓰임이지 규칙이 아니다",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-I-030",
+    "field": "expression.timbre_by_register",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "높은 음역은 낮은 음역보다 밝고 또렷하게 들린다고 한다.",
+    "value": {
+     "high_vs_low": "brighter_crisper"
+    },
+    "scope": "콘서트 페달 하프(더블 액션). 음색 묘사다. 낮은 두 옥타브가 어둡다는 말은 Stevens 하나, 높은 줄이 타악적이라는 말은 TOR 하나가 했다. 음역별 크기(dB)를 말하는 문헌은 찾지 못했다",
+    "conditions": []
+   }
+  ],
+  "patch": [
+   {
+    "claim_id": "HRP-P-001",
+    "field": "patch.key_range",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "하프 패치의 영역은 MIDI 28~101(E1~F7)을 빈틈없이 덮는다.",
+    "value": {
+     "union": [
+      28,
+      101
+     ]
+    },
+    "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…). 악기의 C1~D♯1과 F♯7~G7은 영역이 없다",
+    "conditions": [],
+    "capability": "present"
+   },
+   {
+    "claim_id": "HRP-P-002",
+    "field": "patch.velocity_layers",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "하프 패치에는 속도층이 하나뿐이다. 세게 치든 여리게 치든 같은 녹음이 난다.",
+    "value": {
+     "layers": [
+      {
+       "keys": [
+        [
+         28,
+         101
+        ]
+       ],
+       "layers": [
+        [
+         0,
+         127
+        ]
+       ]
+      }
+     ]
+    },
+    "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-P-003",
+    "field": "patch.variation",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "하프 패치에는 라운드로빈이나 무작위 변주 샘플이 없다.",
+    "value": {
+     "variation": false
+    },
+    "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+    "conditions": [],
+    "capability": "absent"
+   },
+   {
+    "claim_id": "HRP-P-004",
+    "field": "patch.sample_map",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "하프 패치는 음 23개를 녹음해 두고 나머지 건반은 아래로 두 반음, 위로 한 반음까지 옮겨서 낸다.",
+    "value": {
+     "sample_roots": [
+      28,
+      31,
+      35,
+      38,
+      41,
+      45,
+      48,
+      52,
+      55,
+      59,
+      62,
+      65,
+      69,
+      72,
+      76,
+      79,
+      83,
+      86,
+      89,
+      93,
+      95,
+      98,
+      101
+     ],
+     "max_shift_semitones": 2,
+     "max_shift_down": 2,
+     "max_shift_up": 1
+    },
+    "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+    "conditions": []
+   },
+   {
+    "claim_id": "HRP-P-005",
+    "field": "patch.sustain_loop",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "하프 패치의 샘플에는 루프가 없어 소리는 녹음 길이만큼만 난다.",
+    "value": {
+     "loops": false
+    },
+    "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…)",
+    "conditions": [],
+    "capability": "absent"
+   },
+   {
+    "claim_id": "HRP-P-006",
+    "field": "patch.techniques_named",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "하프 패치의 라벨과 샘플 이름에는 연주법을 나타내는 표시가 없다.",
+    "value": {
+     "techniques_named": []
+    },
+    "scope": "VSCO 2 CE Harp.sfz(sha256 25b553eb…). 하모닉스, 막은 소리(damped), 스타카토, 글리산도 등 13가지 이름을 찾았다. 이름만 본 것이다. 샘플을 듣고 확인하지 않았다",
+    "conditions": [],
+    "capability": "unknown"
+   }
+  ],
+  "engine": [
+   {
+    "claim_id": "HRP-E-001",
+    "field": "engine.sounding_keys",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "sfizz로 렌더하면 하프 패치는 MIDI 28~101에서 소리가 나고 나머지 건반은 나지 않는다.",
+    "value": {
+     "result": "PASS",
+     "sounding": [
+      28,
+      101
+     ]
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더",
+    "conditions": [],
+    "capability": "present",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-002",
+    "field": "engine.pitch",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "음높이 시험은 불합격이다. 판정한 62개 건반의 중앙값은 -9.0센트이고, 28~32번이 22~52센트 낮다. 소리가 짧아 판정에서 뺀 12개 가운데 100~101번도 32센트쯤 낮다.",
+    "value": {
+     "result": "FAIL",
+     "keys_judged": 62,
+     "median_cents": -9.0,
+     "over_20_cents": {
+      "28": -23.1,
+      "29": -22.3,
+      "30": -48.5,
+      "31": -51.2,
+      "32": -52.1
+     },
+     "short_notes_over_20_cents": {
+      "100": -32.0,
+      "101": -32.1
+     },
+     "suspected_tool_error": {
+      "33": 1184.1,
+      "34": 1184.3,
+      "35": 1184.1,
+      "36": 1183.6
+     }
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 33~36번은 1184센트 안팎으로 읽혔으나 소리가 아니라 측정 도구의 오류로 본다(기본음이 거의 없는 녹음을 한 옥타브 높게 읽음). 판정은 바꾸지 않는다",
+    "conditions": [],
+    "capability": "partial",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-003",
+    "field": "engine.onset_latency",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "음을 시작한 뒤 최대 크기의 10%에 이르기까지 걸리는 시간은 중앙값 27.3 ms이고 건반에 따라 3.6~72.2 ms다.",
+    "value": {
+     "result": "측정",
+     "grade": "B",
+     "median_t10_ms": 27.3,
+     "range_ms": [
+      3.6,
+      72.2
+     ],
+     "by_octave_ms": {
+      "C1": 24.19,
+      "C2": 38.28,
+      "C3": 52.75,
+      "C4": 23.45,
+      "C5": 24.5,
+      "C6": 26.68,
+      "C7": 45.89
+     }
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, velocity 100",
+    "conditions": [],
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-004",
+    "field": "engine.envelope",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "건반을 떼도 소리가 바로 멎지 않는다. 뗀 지 1초 뒤의 크기는 계속 누른 경우보다 6.3~6.4 dB 작을 뿐이다.",
+    "value": {
+     "result": "측정",
+     "release_effect_at_1s_db": {
+      "30": -6.4,
+      "65": -6.3,
+      "98": -6.3
+     },
+     "release_to_60db_ms": {
+      "30": 6121.8,
+      "65": 2787.3,
+      "98": 201.0
+     },
+     "held_to_60db_ms": {
+      "30": 6348.7,
+      "65": 9763.3,
+      "98": 658.9
+     }
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, 건반 30·65·98에서 잼. 패치의 ampeg_release는 12초다",
+    "conditions": [],
+    "capability": "partial",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-005",
+    "field": "engine.max_sustain",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "계속 누르고 있으면 렌더는 녹음이 끝날 때까지 소리를 낸다(건반 30·65·98 합격). 40 dB 작아지는 데 걸리는 시간은 49~73번 가운데 잰 아홉 건반에서 4.1~9.1초, 79번 이상에서 2초 안이다.",
+    "value": {
+     "result": "PASS",
+     "decay_to_minus40db_ms": {
+      "49": 7528.5,
+      "52": 9102.8,
+      "55": 6633.0,
+      "58": 7876.7,
+      "61": 5793.6,
+      "64": 4818.8,
+      "67": 4850.2,
+      "70": 4078.5,
+      "73": 5733.1,
+      "76": 3974.8,
+      "79": 1967.2,
+      "82": 1849.6,
+      "85": 1417.1,
+      "88": 1048.3,
+      "91": 726.9,
+      "94": 639.1,
+      "97": 454.1,
+      "100": 374.0
+     },
+     "recording_end_ms": {
+      "28": 22682.2,
+      "31": 6747.5,
+      "34": 13718.3,
+      "37": 10456.9,
+      "40": 18539.8,
+      "43": 12774.4,
+      "46": 10741.9
+     }
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 감쇠 시간은 3반음 간격 25개 건반에서 쟀고, 순서가 뒤바뀌는 곳이 있다. 재지 않은 50·51번은 52번과 같은 녹음을 더 낮게 옮긴 것이라 10초 안팎으로 계산된다. 28~46번에서 잰 일곱 건반은 녹음이 끝나기 0.5초 안쪽에서야 40 dB 작아지므로 줄이 잦아드는 시간이 아니라 녹음 길이를 뜻한다. G1(30~32번)과 F2(40~42번) 녹음은 시작보다 20.8 dB, 26.8 dB 작을 때 끝난다",
+    "conditions": [],
+    "capability": "present",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-006",
+    "field": "engine.repetition",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "반복음 시험은 불합격이다. 건반 30은 되풀이한 음의 몫이 RMS -60 dBFS보다 작아 들리지 않는 것으로 처리됐고, 건반 65와 98은 125 ms 간격으로 여덟 번 모두 났다. 되풀이할 때마다 같은 파형이 난다.",
+    "value": {
+     "result": "FAIL",
+     "reason": "not_sounding",
+     "distinct_waveforms": {
+      "30": 1,
+      "65": 1,
+      "98": 1
+     }
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, 건반 30·65·98",
+    "conditions": [],
+    "capability": "partial",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-007",
+    "field": "engine.level_uniformity",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "건반 사이의 크기 차 시험은 불합격이다. 이웃한 건반이 가장 크게 벌어진 곳은 29와 30 사이로 20.67 dB이고, 전 음역의 차는 30.69 dB다.",
+    "value": {
+     "result": "FAIL",
+     "worst_adjacent_db": 20.67,
+     "over_4db": {
+      "29-30": 20.67,
+      "32-33": 12.77,
+      "42-43": 8.13,
+      "46-47": 4.74,
+      "49-50": 5.01,
+      "53-54": 7.9,
+      "63-64": 4.77,
+      "66-67": 6.79,
+      "70-71": 6.47,
+      "77-78": 6.98,
+      "93-94": 5.96,
+      "96-97": 13.77
+     },
+     "total_spread_db": 30.69
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, velocity 100. 크기는 RMS로 쟀다. 실제로 얼마나 거슬리는지는 듣지 않았다",
+    "conditions": [],
+    "capability": "partial",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-008",
+    "field": "engine.polyphony",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "화음과 겹침 시험은 합격이다. 여덟 음까지 한꺼번에 친 화음, 건반 74개를 51 ms 간격으로 차례로 눌러 계속 잡은 경우, 51 ms 간격으로 세 번 훑은 222음에서 빠진 음이 없었다.",
+    "value": {
+     "result": "PASS",
+     "all_keys_held_voices": 74,
+     "sweep_notes": 222,
+     "sweep_voices": 156,
+     "residual_at_64_voices_db": -45.1
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더, 동시 발음 한도 256(제품의 렌더 설정). 156보이스가 필요한 훑기를 한도 64로 돌리면 렌더가 달라진다(차이는 전체보다 45.1 dB 작다)",
+    "conditions": [],
+    "capability": "present",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   },
+   {
+    "claim_id": "HRP-E-009",
+    "field": "engine.offline_dropout_matrix",
+    "tier": "M",
+    "verdict": "approved",
+    "statement": "전 음역을 훑고 화음을 겹친 하프 두 트랙을 CPU 부하 속에서 42번 내보냈고, 모두 샘플을 메모리에 올려 렌더한 파일과 비트 단위로 같았다.",
+    "value": {
+     "result": "PASS",
+     "engine_label": "P1",
+     "different": 0,
+     "exports": 42,
+     "conditions_tested": [
+      "I 전 음역 훑기+화음 2트랙+stem, CPU 부하",
+      "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하"
+     ]
+    },
+    "scope": "Harp.sfz, sfizz 1.2.3(모듈 6b3fe68e…), 오프라인 렌더. 이 컨테이너(CPU 4개). 건반 60~76만 쓴 A~H 조건 136번은 P0.5.1에서 이미 쟀고 같은 결과였다",
+    "conditions": [],
+    "capability": "present",
+    "engine": {
+     "name": "sfizz",
+     "version": "1.2.3 + AD-41 + AD-42",
+     "conditions": "오프라인, 48 kHz, 이펙터·지연 보정 끔"
+    }
+   }
+  ]
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [
+    "HRP-I-006"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "이조 악보 만들기",
+    "악보 음과 소리 나는 음을 서로 환산하기",
+    "이조하지 않는 악기라고 말하기"
+   ],
+   "instead": "모든 음을 실음(MIDI 번호)으로만 다룬다. 악보가 필요하면 사용자에게 묻는다"
+  },
+  "range_general_midi": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "HRP-I-004",
+     "field": "range_general_midi[0]",
+     "value": {
+      "midi": 24,
+      "note": "C1"
+     },
+     "conditions": [
+      "가장 낮은 줄을 제자리(C♮)로 맞춘 경우. C♭으로 맞추면 23, C♯으로 맞추면 25이고 연주 중에는 바꿀 수 없다"
+     ]
+    },
+    {
+     "claim_id": "HRP-I-005",
+     "field": "range_general_midi[1]",
+     "value": {
+      "midi": 103,
+      "note": "G7"
+     },
+     "conditions": [
+      "가장 높은 줄을 제자리(G♮)로 맞춘 경우. G♭으로 맞추면 102, G♯으로 맞추면 104이고 연주 중에는 바꿀 수 없다"
+     ]
+    }
+   ]
+  },
+  "polyphony": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "HRP-I-007",
+     "field": "polyphony",
+     "value": {
+      "per_hand": 4,
+      "total": 8
+     },
+     "conditions": []
+    }
+   ]
+  },
+  "techniques": {
+   "unconfirmed": [
+    "HRP-I-021",
+    "HRP-I-024",
+    "HRP-I-025"
+   ],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "HRP-I-019",
+     "field": "techniques",
+     "value": "arpeggio",
+     "conditions": []
+    },
+    {
+     "claim_id": "HRP-I-020",
+     "field": "techniques",
+     "value": "glissando",
+     "conditions": []
+    }
+   ]
+  },
+  "physical_limits": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "HRP-I-012",
+     "field": "physical_limits",
+     "value": "one_accidental_per_letter",
+     "conditions": []
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "HRP-I-022",
+     "field": "envelope",
+     "value": "rings_until_damped",
+     "conditions": []
+    }
+   ]
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "HRP-I-001",
+     "field": "family",
+     "value": "plucked_strings",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "음자리표를 자동으로 정하기"
+   ],
+   "instead": "사용자에게 묻는다"
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "chord",
+   "label": "화음(한 손 네 음, 모두 여덟 음까지)",
+   "instrument_claim": "HRP-I-007",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-008",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "verified",
+   "usable": true,
+   "note": "건반마다 크기가 달라(HRP-E-007) 화음 안의 균형은 들어 봐야 안다"
+  },
+  {
+   "technique": "arpeggio",
+   "label": "아르페지오",
+   "instrument_claim": "HRP-I-019",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-008",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "verified",
+   "usable": true,
+   "note": "음을 하나씩 이어 적는다. 전용 샘플은 없다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "HRP-I-020",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-008",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "verified",
+   "usable": true,
+   "note": "음을 하나씩 이어 적는다. 전용 샘플은 없다. 29-30, 32-33, 96-97번 사이에서 크기가 12 dB 넘게 바뀐다. 이명동음 때문에 같은 건반이 50 ms 간격으로 잇달아 나와도 빠진 음은 없었다(docs/ike/harp/regliss_check.json)"
+  },
+  {
+   "technique": "harmonics",
+   "label": "하모닉스",
+   "instrument_claim": "HRP-I-021",
+   "patch_claim": "HRP-P-006",
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "하모닉스라고 적힌 샘플이 없다. 한 옥타브 위 음으로 대신할 수는 있지만 음색은 다르다"
+  },
+  {
+   "technique": "damped",
+   "label": "끊어 치기(스타카토·에투페)",
+   "instrument_claim": "HRP-I-024",
+   "patch_claim": "HRP-P-006",
+   "engine_claim": "HRP-E-004",
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "failed",
+   "usable": false,
+   "note": "건반을 떼는 방법으로는 막은 소리가 나지 않는다(HRP-E-004). 막은 소리라고 적힌 샘플도 없다. 들어 보고 확인한 것은 아니다. engine의 failed는 불합격 판정이 아니라 '렌더로 확인되지 않음'의 표시다(PE-06은 판정 없는 측정)"
+  },
+  {
+   "technique": "repetition",
+   "label": "같은 음 되풀이",
+   "instrument_claim": "HRP-I-025",
+   "patch_claim": "HRP-P-001",
+   "engine_claim": "HRP-E-006",
+   "instrument": "yes",
+   "patch": "present",
+   "engine": "failed",
+   "usable": false,
+   "note": "반복음 시험(PE-08) 불합격 때문에 쓸 수 있다고 하지 않는다. 불합격은 녹음이 작은 30번이고, 65번과 98번은 여덟 번 모두 났다. 변주 샘플이 없어 매번 같은 파형이 난다(HRP-P-003). 이명동음 두 줄의 차이도 표현하지 못한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "HRP-I-006",
+   "statement": "페달 하프의 악보는 소리 나는 음높이 그대로 적는다(하모닉스 표기는 제외).",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "페달 하프가 이조하지 않는다고 직접 말하는 비백과 자료 하나 더(Hugill과 다른 그룹). 이 주장에 쓸 수 있는 문서 3개를 다 읽었다"
+  },
+  {
+   "claim_id": "HRP-I-027",
+   "statement": "초보자와 숙련자가 할 수 있는 것의 차이(음역, 속도, 페달 변경)를 구체적으로 정할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "하프 교육과정이나 등급별 곡목을 다룬 자료(예: 음악 시험 기관의 하프 급수 기준)"
+  },
+  {
+   "claim_id": "HRP-I-029",
+   "statement": "게임 음악에서 하프가 어떤 장면과 역할에 쓰이는지 말할 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "게임 음악의 하프 쓰임을 직접 다룬 자료 2개. 읽은 문서에는 게임 음악을 말하는 문장이 없다"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "직접 진술로 센 문헌은 7개 원천 그룹(TOR, Stevens, Philharmonia, Berklee, Harp Spectrum, Camac, 위키백과)이다. 하프 교본과 관현악법 원전은 읽지 못했다",
+  "not_released의 항목은 \"없음\"이 아니라 \"미확인\"이다",
+  "음역별 음량(dB)과 페달 변경에 걸리는 시간은 근거가 부족해 주장으로 만들지 않았다. 숫자를 말한 자료는 하나뿐이고 물음표가 붙어 있다('three to four seconds?', 페달 일곱 개를 모두 바꿀 때)",
+  "렌더 시험 가운데 PE-04·06·07(끝 시간)·08은 건반 30·65·98만 쟀다",
+  "청취 평가는 하지 않았다. 음색·이음매·자연스러움은 이 데이터가 말하지 않는다",
+  "패치에 연주법이 \"없다\"는 것은 라벨과 샘플 이름으로 본 것이다. 샘플의 소리를 듣고 확인하지 않았다",
+  "글리산도에서 같은 건반이 잇달아 나올 때의 렌더는 음이 빠지지 않는지만 쟀다. 자연스럽게 들리는지는 모른다"
+ ]
+}
