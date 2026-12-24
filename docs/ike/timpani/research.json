@@ -4,12 +4,17 @@
  "instrument": "timpani",
  "profile_id": "profile.timpani.modern_pedal",
  "default_subject": "현대 관현악용 페달 팀파니",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-24",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-24",
+   "what": "비교 검토 반영. TMP-I-013·014의 문장을 고치고, 006·033의 인용 위치를 바로잡고, 001·003·023·024·025의 값에 한 대/세트와 관습 표시를 붙임"
   }
  ],
  "baseline": {
@@ -453,17 +458,19 @@
     }
    ],
    "verdict": "approved",
-   "approved_value": "완전5도쯤~한 옥타브쯤",
+   "approved_value": "북 한 대의 값: 완전5도쯤~한 옥타브쯤. 크기 하나의 폭을 이 값으로 정하지 않는다",
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T01",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -475,6 +482,29 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "value_changed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "value": "완전5도쯤~한 옥타브쯤"
+     }
     }
    ],
    "notes": "크기 하나의 폭을 이 값으로 정하지 않는다"
@@ -556,11 +586,21 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "note_added",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "hold_reason": "insufficient_sources",
    "needed": "제조사나 교본의 크기별 음역표 하나 더",
-   "notes": "Stevens도 음역이 제조사와 연주자에 따라 다르다고 적는다. 음원의 건반 범위로 이 값을 채우지 않는다"
+   "notes": "Stevens도 음역이 제조사와 연주자에 따라 다르다고 적는다. 음원의 건반 범위로 이 값을 채우지 않는다. Stevens의 'C3 = Middle C'는 이디오폰 절의 말이고 팀파니 절에는 따로 없다. 백과의 33인치 C2와는 맞는다. 피콜로를 표에서는 21인치, 본문에서는 27인치라고 적어 스스로 어긋난다"
   },
   {
    "id": "TMP-I-003",
@@ -595,17 +635,19 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "클수록 낮음",
+   "approved_value": "북끼리 견줄 때 클수록 낮음",
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T01",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -617,6 +659,29 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "value_changed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "value": "클수록 낮음"
+     }
     }
    ]
   },
@@ -780,12 +845,13 @@
     },
     {
      "source_id": "SRC-ST-13",
-     "locator": "본문 9893번째 글자부터",
+     "locator": "본문 28227번째 글자부터",
      "read": "full",
      "supports": "yes",
-     "excerpt": "Although 2 mallets are most common, 4 mallets can be requested for multiple notes and chords",
+     "excerpt": "Although 2 mallets are most common, 4 mallets can be requested for multiple notes and chords Note that the player will always have to execute the two mallets on adjacent drums.",
      "excerpt_type": "sentence",
-     "found_by": "blind"
+     "found_by": "blind",
+     "note": "팀파니 절"
     },
     {
      "source_id": "SRC-WIKI-TIMPANI",
@@ -803,13 +869,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T04",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -818,6 +886,26 @@
      "from": null,
      "to": "approved",
      "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 인용 위치가 실로폰 절이었다. 같은 문장이 있는 팀파니 절로 바로잡음. 문장은 그대로",
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
@@ -984,8 +1072,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -995,6 +1085,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1056,8 +1156,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1067,6 +1169,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1120,8 +1232,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1131,6 +1245,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1204,13 +1328,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T09",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1220,6 +1346,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1232,8 +1368,8 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 다른 북보다 음높이가 뚜렷하다.",
-   "scope": "[한 대] 현대 페달 팀파니",
+   "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 막이 둘인 보통의 북보다 음높이가 뚜렷하다.",
+   "scope": "[한 대] 현대 페달 팀파니. 타블라처럼 음높이를 맞춘 다른 북과 견준 말이 아니다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1276,15 +1412,17 @@
    "verdict": "approved",
    "approved_value": "몇몇 진동만 배음 관계에 가까움",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "T06",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1296,6 +1434,31 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: '다른 북보다'는 근거보다 넓다. Yamaha가 견준 것은 보통의 북이다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 다른 북보다 음높이가 뚜렷하다.",
+      "scope": "[한 대] 현대 페달 팀파니",
+      "value": "몇몇 진동만 배음 관계에 가까움"
+     }
     }
    ]
   },
@@ -1306,8 +1469,8 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "음높이로 듣는 진동(지름 마디 하나)의 1.5배와 2배에 가까운 진동이 있다.",
-   "scope": "[한 대] 현대 페달 팀파니",
+   "statement": "지름 마디가 하나인 진동을 기준으로 하면, 그 1.5배와 2배에 가까운 진동이 있다.",
+   "scope": "[한 대] 현대 페달 팀파니. 잰 악기 두 대의 값이며, 귀에 들리는 음높이가 어느 진동인지는 정하지 않는다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1333,19 +1496,21 @@
    ],
    "conflicts": [],
    "verdict": "conditional",
-   "approved_value": "1 : 약 1.5 : 약 2",
+   "approved_value": "지름 마디가 하나인 진동을 1로 놓으면 약 1.5와 약 2",
    "conditions": [
     "잰 악기 두 대의 값이다. 악기와 조율에 따라 달라질 수 있다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "T06",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1357,6 +1522,31 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 이 진동을 음높이로 듣는다고 단정할 근거가 없다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "음높이로 듣는 진동(지름 마디 하나)의 1.5배와 2배에 가까운 진동이 있다.",
+      "scope": "[한 대] 현대 페달 팀파니",
+      "value": "1 : 약 1.5 : 약 2"
+     }
     }
    ],
    "notes": "1.742배처럼 맞지 않는 것도 함께 나온다(HyperPhysics). 녹음에서 가장 큰 봉우리가 적은 음이 아닐 수 있다"
@@ -1407,13 +1597,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T07",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1423,6 +1615,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1466,8 +1668,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1477,6 +1681,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1529,13 +1743,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T08",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1545,6 +1761,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1656,13 +1882,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T08",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1672,6 +1900,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1724,13 +1962,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T14",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1740,6 +1980,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1845,13 +2095,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T14",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1861,6 +2113,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1917,17 +2179,19 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "2~5대",
+   "approved_value": "세트의 북 수: 2~5대(흔한 구성이고 한계가 아님)",
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T09",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -1939,6 +2203,29 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "value_changed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "value": "2~5대"
+     }
     }
    ]
   },
@@ -1984,17 +2271,19 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "두 방식",
+   "approved_value": "세트의 놓는 방식: 두 가지(관습)",
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T09",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2006,9 +2295,42 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "value_changed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "value": "두 방식"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "note_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
-   "notes": "Yamaha의 trivia007은 제목과 첫 문장이 서로 어긋나 근거로 쓰지 않았다"
+   "notes": "Yamaha의 trivia007은 제목과 첫 문장이 서로 어긋나 근거로 쓰지 않았다. 이 구분은 엄격하지 않고 북미 연주자도 독일식을 많이 쓴다(백과)"
   },
   {
    "id": "TMP-I-025",
@@ -2043,17 +2365,19 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "북마다 음을 배정해 본다",
+   "approved_value": "세트의 북마다 음을 배정해 본다(권고)",
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T02",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2065,6 +2389,29 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "value_changed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "value": "북마다 음을 배정해 본다"
+     }
     }
    ]
   },
@@ -2170,8 +2517,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2181,6 +2530,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2224,13 +2583,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T10",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2240,6 +2601,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2295,13 +2666,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T10",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2311,6 +2684,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2362,13 +2745,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T11",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2380,9 +2765,29 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "note_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
-   "notes": "자리의 숫자는 자료마다 조금 다르다: 테두리에서 반지름의 1/3(Yamaha), 가운데에서 절반~3/4(HyperPhysics), 테두리에서 10 cm(백과)"
+   "notes": "자리의 숫자는 자료마다 조금 다르다: 테두리에서 반지름의 1/3(Yamaha), 가운데에서 절반~3/4(HyperPhysics), 테두리에서 10 cm(백과). 테두리에 바짝 붙여 치면 얇고 빈 소리가 난다(백과)"
   },
   {
    "id": "TMP-I-031",
@@ -2437,13 +2842,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T11",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2455,9 +2862,30 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "note_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
-   "technique": "strike_spot"
+   "technique": "strike_spot",
+   "notes": "맞춰진 진동이 약하다는 말은 Euphonics, 이어지는 저음이 없다는 말은 Yamaha에 있다. 둘을 이은 것은 조사 세션이다"
   },
   {
    "id": "TMP-I-032",
@@ -2496,13 +2924,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T15",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2514,8 +2944,29 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "note_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
-   ]
+   ],
+   "notes": "백과가 꺼린다고 한 것은 크게 치거나 단단한 채로 칠 때다"
   },
   {
    "id": "TMP-I-033",
@@ -2540,12 +2991,13 @@
     },
     {
      "source_id": "SRC-ST-13",
-     "locator": "본문 9796번째 글자부터",
+     "locator": "본문 28130번째 글자부터",
      "read": "full",
      "supports": "yes",
-     "excerpt": "\"Rolls\" or Extremely fast unison repeated notes similar to bowed tremolos are quite effective",
+     "excerpt": "\"Rolls\" or Extremely fast unison repeated notes similar to bowed tremolos are quite effective g. Although 2 mallets are most common, 4 mallets can be requested for multiple notes and chords Note that the player will always have to execute the two mallets on adjacent drums.",
      "excerpt_type": "sentence",
-     "found_by": "blind"
+     "found_by": "blind",
+     "note": "팀파니 절"
     }
    ],
    "conflicts": [],
@@ -2554,13 +3006,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T12",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2569,6 +3023,26 @@
      "from": null,
      "to": "approved",
      "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 인용 위치가 실로폰 절이었다. 같은 문장이 있는 팀파니 절로 바로잡음. 문장은 그대로",
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
@@ -2674,13 +3148,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T12",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2690,6 +3166,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2800,13 +3286,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T13",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2816,6 +3304,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2859,13 +3357,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T13",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2875,6 +3375,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2927,13 +3437,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T16",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -2945,8 +3457,29 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "note_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
-   ]
+   ],
+   "notes": "길이를 정확히 적으라는 권고는 Stevens 하나의 말이다"
   },
   {
    "id": "TMP-I-040",
@@ -3264,13 +3797,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T14",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -3280,6 +3815,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3378,13 +3923,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T03",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -3394,6 +3941,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3446,13 +4003,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T17",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -3462,6 +4021,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3514,13 +4083,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T17",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -3530,6 +4101,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3573,13 +4154,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "T17",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -3589,6 +4172,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3632,8 +4225,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#comparison"
    },
    "history": [
     {
@@ -3643,6 +4238,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

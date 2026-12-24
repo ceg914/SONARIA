@@ -1,0 +1,65 @@
+{
+ "schema": "ike.listening_key.v1",
+ "status": "미실시",
+ "level": "소리마다 봉우리를 -6 dBFS로 맞춤. 묶음 사이의 크기는 견주지 않는다",
+ "files": {
+  "T1": {
+   "what": [
+    "VSCO",
+    "TimGM6mb",
+    "FluidR3 GM"
+   ],
+   "seconds": 16.5,
+   "sha256": "02c41473174ba12f89ca3514e1de12afd5ad2455814c73c5885593bf7e3193ec"
+  },
+  "T2": {
+   "what": "42·46·49·52·54번. 단타 다음에 롤",
+   "seconds": 20.0,
+   "sha256": "d591a52f12dfa727788c3b43e1f21af74e93ee61a074904c85ac46b9771d87b3"
+  },
+  "T3": {
+   "what": "38번, 57번. velocity 24에서 112까지",
+   "seconds": 11.0,
+   "sha256": "d6b0431c20310e7d1370305eb766a408a0e442a16eb3d1de47a0c516b0bbbcaf"
+  },
+  "T4": {
+   "what": [
+    "변주 하나만",
+    "변주 둘을 번갈아"
+   ],
+   "seconds": 10.0,
+   "sha256": "9a6b44816b07c8a4dd4d7085e4f30615c33c877d13c50cd2c9a6aceb7a12c3b7"
+  },
+  "T5": {
+   "what": [
+    "롤 녹음",
+    "단타를 1초에 14번"
+   ],
+   "seconds": 12.0,
+   "sha256": "03672014399dea2744c61ea11ed84e2a6168f314dc1b52526eaddf6cccdb65ba"
+  },
+  "T6": {
+   "what": "0.3초 누르고 뗌",
+   "seconds": 7.0,
+   "sha256": "56ca64a05659cc07a8f255ef0c166cdec8d9253b6b919873729cb1ea2cb19f4d"
+  },
+  "T7": {
+   "what": "41~57번을 한 음씩",
+   "seconds": 13.5,
+   "sha256": "df78a2bafd7162b84977dd8e2b2b8000a2b7eb31dcf45b6d2d164f41cd4937b9"
+  },
+  "T8": {
+   "what": {
+    "VCSL Timpani 2 원본 WAV": [
+     "Timpani2B_hit_v3_rr1_main.wav(가장 큰 봉우리 165.45 Hz)",
+     "Timpani6A_hit_v3_rr1_main.wav(가장 큰 봉우리 175.25 Hz)",
+     "Timpani3C_hit_v3_rr1_main.wav(가장 큰 봉우리 217.98 Hz)",
+     "Timpani4A_hit_v3_rr1_main.wav(가장 큰 봉우리 260.42 Hz)"
+    ],
+    "note": "건반의 음과 가장 큰 봉우리가 가까운 묶음을 골랐다. 이름이 붙은 음높이가 아니다"
+   },
+   "seconds": 12.8,
+   "sha256": "5a13c6788de35ab421ccc92b2ebbb3f7e08517dbf8541ea5ec92f094136f4f8e"
+  }
+ }
+}
