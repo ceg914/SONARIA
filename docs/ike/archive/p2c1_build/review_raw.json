@@ -1,0 +1,177 @@
+{
+ "claims": {
+  "PNO-I-001": {
+   "verdict": "agree",
+   "note": "다시 계산해도 맞는다. st_13은 가운데 도를 c3으로 적으므로 A-1은 A0(21)이다."
+  },
+  "PNO-I-002": {
+   "verdict": "agree",
+   "note": "다시 계산해도 맞는다. st_13의 C7은 가운데 도가 c3이므로 C8(108)이다."
+  },
+  "PNO-I-003": {
+   "verdict": "agree"
+  },
+  "PNO-I-007": {
+   "verdict": "agree"
+  },
+  "PNO-I-008": {
+   "verdict": "agree",
+   "problem": "",
+   "evidence": "fpp_III1.txt 442-443행: \"In both, the jack is not released\"",
+   "note": "문장은 근거와 맞는다. 다만 적지 않은 상충이 하나 있다. FPP는 스타카토에서 잭이 풀려나지 않는다고 하고, KTH는 스타카토 터치를 잰 글(kth_aske_measure.txt 11행)에서 잭이 물러나고 해머가 자유롭게 움직인다고 한다. 상충 칸에 더하는 것이 좋다."
+  },
+  "PNO-I-009": {
+   "verdict": "agree"
+  },
+  "PNO-I-010": {
+   "verdict": "agree"
+  },
+  "PNO-I-012": {
+   "verdict": "agree"
+  },
+  "PNO-I-013": {
+   "verdict": "agree"
+  },
+  "PNO-I-014": {
+   "verdict": "agree",
+   "note": "KTH와 Euphonics 11.2로 두 단체를 채운다. 조건의 \"두 단계가 흐릿한 음도 있다\"는 붙어 있는 인용문에 직접 나오지 않는다. 근거를 달아 두는 것이 좋다."
+  },
+  "PNO-I-016": {
+   "verdict": "agree"
+  },
+  "PNO-I-017": {
+   "verdict": "agree"
+  },
+  "PNO-I-018": {
+   "verdict": "agree"
+  },
+  "PNO-I-020": {
+   "verdict": "agree"
+  },
+  "PNO-I-021": {
+   "verdict": "agree",
+   "note": "크기 변화가 작다는 자료 둘은 상충 칸에 적혀 있고, 문장은 정도를 말하지 않으므로 그대로 둘 수 있다."
+  },
+  "PNO-I-022": {
+   "verdict": "agree"
+  },
+  "PNO-I-025": {
+   "verdict": "agree",
+   "note": "실제 조율에서는 옥타브를 조금 넓힌다(PNO-I-026). 두 주장을 서로 가리키게 하면 12평균율을 정확한 2:1로 읽는 오해를 줄인다."
+  },
+  "PNO-I-026": {
+   "verdict": "agree",
+   "note": "높은 음을 조금 낮게 듣는 귀의 성향은 Piano Buyer 한 곳의 말이다. T3 기준은 채운다."
+  },
+  "PNO-I-027": {
+   "verdict": "agree"
+  },
+  "PNO-I-028": {
+   "verdict": "agree",
+   "note": "손가락으로 잇는 방법을 말한 둘째 문장은 FPP 한 곳의 말이다. 위키백과 인용은 레가토의 뜻만 받친다."
+  },
+  "PNO-I-032": {
+   "verdict": "agree",
+   "note": "둘째 문장은 비창 소나타의 첫 화음 하나를 말한 근거에서 왔다. \"들릴 수 있다\"로 낮춰 적어 넘치지 않는다."
+  }
+ },
+ "mixing": [
+  "PNO-I-008: 해머가 줄에 닿기 직전에 풀려나는 때를 직접 잰 근거(kth_aske_measure.txt)는 그랜드 액션의 것이다. 붙은 인용문 가운데 업라이트를 따로 이름으로 말한 것은 없다. 문장에 그랜드만의 부품이나 수치는 없어 고칠 정도는 아니다.",
+  "PNO-I-010: 맨 위쪽 음에 댐퍼가 없다는 근거(tor_piano.txt)는 작은 그랜드와 콘서트 그랜드의 예만 든다. 업라이트에서도 그런지는 확인할 수 없다. 문장이 \"없을 수 있다\"여서 넘치지는 않는다."
+ ],
+ "missing": [
+  "PNO-I-008의 상충 칸에 스타카토 때 잭이 풀려나지 않는다는 FPP의 말(fpp_III1.txt 442-443행)이 빠졌다. KTH의 측정과 어긋난다.",
+  "PNO-I-025와 PNO-I-026이 서로를 가리키지 않는다. 12평균율과 옥타브를 넓히는 조율의 관계가 025에 드러나지 않는다.",
+  "PNO-I-033의 보류 근거에 fpp_III3.txt 63-66행이 빠졌다. 다시 치는 데 필요한 최소한의 들림이 있고, 업라이트에서는 그 거리가 거의 두 배일 수 있다고 말한다.",
+  "PNO-I-005의 보류 근거에 tor_piano.txt 212행이 빠졌다. \"Music for harp is usually written on a grand staff, similar to piano music\"라고 피아노 악보를 이름으로 말한다.",
+  "grand_piano와 upright_piano의 texture만 따로 읽으면 unconfirmed여서 새 화음 앞에 사용자에게 묻게 되고, piano의 polyphonic과 다르게 움직인다. inherits를 반드시 함께 읽어야 한다."
+ ],
+ "held": {
+  "PNO-I-004": {
+   "verdict": "hold_ok",
+   "why": "피아노가 적힌 음높이대로 난다고 직접 말하는 비백과 단체는 intmus_transp.txt 한 곳뿐이라 T1의 두 단체를 채우지 못한다."
+  },
+  "PNO-I-005": {
+   "verdict": "hold_ok",
+   "why": "tor_piano.txt 212행이 피아노 악보를 큰보표로 말하지만 음자리표를 말한 문장은 하프의 것이고, 반대 근거 탐색 기록도 묶음에 없다."
+  },
+  "PNO-I-006": {
+   "verdict": "hold_ok",
+   "why": "두 손의 손가락 수만큼이라는 말은 TOR 한 곳의 건반악기 전체 설명뿐이라 limit의 두 단체를 채우지 못한다."
+  },
+  "PNO-I-011": {
+   "verdict": "hold_ok",
+   "why": "댐퍼가 없는 높은 음을 말하는 단체는 TOR 하나뿐이며 업라이트를 말한 자료도 찾지 못했다."
+  },
+  "PNO-I-015": {
+   "verdict": "hold_ok",
+   "why": "TOR이 맨 위 옥타브의 감쇠를 글로켄슈필과 견줄 뿐, 높은 음일수록 빨리 사라진다고 직접 말하는 두 단체를 찾지 못했다."
+  },
+  "PNO-I-019": {
+   "verdict": "hold_ok",
+   "why": "화음이 바뀔 때마다 페달을 뗐다가 다시 밟는 법을 말하는 단체는 FPP 하나뿐이다."
+  },
+  "PNO-I-023": {
+   "verdict": "hold_ok",
+   "why": "대부분의 연주자가 9도까지 닿는다는 말은 TOR 한 곳뿐이고, Piano Buyer의 9도는 한 사람이 작은 건반을 쳐 본 경험이다."
+  },
+  "PNO-I-024": {
+   "verdict": "hold_ok",
+   "why": "손가락 사이의 폭을 음정으로 말하는 단체는 TOR 하나뿐이다."
+  },
+  "PNO-I-029": {
+   "verdict": "can_release",
+   "why": "FPP(fpp_III1.txt 437-440행)의 짧은 소리와 곧바로 끊는 댐퍼에 더해 KTH(kth_aske_measure.txt 10·12행)가 \"a short note\", \"the key is immediately released\"라고 말해 비백과 단체 둘이 되며, 댐퍼가 없는 맨 위쪽 음은 예외라는 조건(tor_piano.txt 107행)을 붙여야 한다."
+  },
+  "PNO-I-030": {
+   "verdict": "hold_ok",
+   "why": "엄지를 넣거나 손을 넘겨 자리를 옮기는 법을 말하는 단체는 FPP 하나뿐이다."
+  },
+  "PNO-I-031": {
+   "verdict": "hold_ok",
+   "why": "닿지 않는 화음을 아래에서 위로 펼쳐 친다고 말하는 문장을 찾지 못했다."
+  },
+  "PNO-I-033": {
+   "verdict": "hold_ok",
+   "why": "fpp_III3.txt 63-66행이 그랜드와 업라이트에 함께 필요한 최소한의 들림을 말하지만, 두 종류에 함께 해당하는 말을 하는 둘째 단체가 없다."
+  }
+ },
+ "voices": {
+  "harp": {
+   "verdict": "agree",
+   "problem": ""
+  },
+  "violin": {
+   "verdict": "agree",
+   "problem": ""
+  },
+  "viola": {
+   "verdict": "agree",
+   "problem": ""
+  },
+  "cello": {
+   "verdict": "restate",
+   "problem": "상태 unconfirmed는 맞다. 다만 note의 \"세 음과 네 음 화음은 보통 펼쳐서 낸다\"가 VCL-I-016의 조건인 \"한 연주자가 활로 켜는\"을 빠뜨려 뜯는 화음과 여러 연주자가 나누어 내는 화음까지 넓게 읽힌다. 그 조건을 note에 넣어야 한다."
+  },
+  "flute": {
+   "verdict": "agree",
+   "problem": ""
+  },
+  "clarinet": {
+   "verdict": "agree",
+   "problem": ""
+  },
+  "piano": {
+   "verdict": "agree",
+   "problem": ""
+  },
+  "grand_piano": {
+   "verdict": "agree",
+   "problem": ""
+  },
+  "upright_piano": {
+   "verdict": "agree",
+   "problem": ""
+  }
+ }
+}

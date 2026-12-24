@@ -5,8 +5,8 @@
  "criteria_version": "v4",
  "generated_from": {
   "file": "research.json",
-  "sha256": "7bed65d677c6a910b14a96fd5929d18891db28326a5eee1b1c6322d2229c08af",
-  "revision": 3
+  "sha256": "a12f2dd63f78eaee40a3eb57c21c6410fd65969703b44019e0624b8af502eec4",
+  "revision": 4
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
  "layers": {
@@ -671,7 +671,7 @@
    "statement": "스타카토는 건반을 짧게 쳐서 소리를 곧바로 끊는 연주법이다.",
    "verdict": "held",
    "why": "insufficient_sources",
-   "needed": "피아노의 스타카토를 음 길이로 말하는 다른 단체의 자료"
+   "needed": "3차 비교 검토는 FPP와 KTH(kth_aske_measure)로 기준을 채운다고 보았다. 다음 개정에서 댐퍼가 없는 맨 위쪽 음의 예외를 붙여 승인 절차를 밟을 후보다. 이번 판에서는 승인하지 않았다"
   },
   {
    "claim_id": "PNO-I-030",

@@ -30,9 +30,9 @@ def test_ids_validation_and_rules(inst):
 
 
 def rounds(inst):
-    """비교 검토 기록을 순서대로. 공통만 두 번 검토했다. 배포는 마지막 검토가 정한다."""
+    """비교 검토 기록을 순서대로. 공통만 세 번 검토했다. 배포는 마지막 검토가 정한다."""
     r = load(f"{inst}/review.json")
-    return [r] + ([r["second_review"]] if "second_review" in r else [])
+    return [r] + [r[k] for k in ("second_review", "third_review") if k in r]
 
 
 @pytest.mark.parametrize("inst", CODE)
@@ -46,10 +46,12 @@ def test_ratio_over_the_limit_is_not_released(inst):
     assert c["within_limit"] != (IKE / f"{inst}/{inst}_draft_held.json").exists()
 
 
-def test_both_common_reviews_are_kept_and_the_second_covers_every_released_claim():
-    first, second = rounds("piano")
+def test_every_common_review_is_kept_and_later_ones_cover_every_released_claim():
+    first, second, third = rounds("piano")
     assert (first["correction"]["ratio"], first["correction"]["within_limit"], len(first["correction"]["changed_by_verdict"])) == (0.381, False, 8)
-    assert set(second["comparison"]["claims"]) == {c["id"] for c in DATA["piano"]["claims"] if c["verdict"] in ("approved", "conditional")}
+    assert second["correction"]["ratio"] == 0.143 and third["correction"]["ratio"] == 0 and third["correction"]["counting_reread"] == {"claims": ["PNO-I-008"], "ratio": 0.048}
+    assert set(third["comparison"]["held"]) == {c["id"] for c in DATA["piano"]["claims"] if c["verdict"] == "held"}
+    assert set(second["comparison"]["claims"]) == set(third["comparison"]["claims"]) == {c["id"] for c in DATA["piano"]["claims"] if c["verdict"] in ("approved", "conditional")}
     assert [len(rounds(i)) for i in ("grand_piano", "upright_piano")] == [1, 1]
 
 

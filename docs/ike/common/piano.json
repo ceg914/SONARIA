@@ -3,7 +3,7 @@
  "family": "piano",
  "date": "2026-12-24",
  "status": "partially_confirmed",
- "how_to_use": "confirmed_common만 두 피아노의 공통 지식이다. 배포 데이터는 악기마다 그 악기의 주장에서만 만든다. 공통 주장의 비교 검토 수정 비율은 1차 38.1%(상한 30% 초과로 보류), 2차 14.3%다. 2차 결과로 확정했다",
+ "how_to_use": "confirmed_common만 두 피아노의 공통 지식이다. 배포 데이터는 악기마다 그 악기의 주장에서만 만든다. 공통 주장의 비교 검토 수정 비율은 1차 38.1%(상한 30% 초과로 보류), 2차 14.3%다. 2차 결과로 확정했다. 3차(P2-C.1) 비교 검토는 0%, 재검토에서 찾은 근거 빠짐까지 세면 4.8%다. 악기별 값과의 연결은 schema/ike_profile_links.json과 각 악기의 profile_linked.json에 있다",
  "candidates": [
   {
    "id": "PIA-01",

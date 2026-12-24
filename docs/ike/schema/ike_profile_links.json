@@ -1,0 +1,268 @@
+{
+ "$comment": "공통 데이터와 악기 데이터를 잇는 표. ike_profile.py가 읽는다. 악기의 말이 먼저다. 일반 사운드폰트(FluidR3, TimGM, MuseScore)는 종류를 확인하지 못해 어느 피아노에도 붙이지 않는다",
+ "version": 1,
+ "fields": [
+  "range",
+  "tuning",
+  "transposition",
+  "tone_and_decay",
+  "damper",
+  "sustain_pedal",
+  "soft_pedal",
+  "middle_pedal",
+  "action",
+  "strings",
+  "repetition",
+  "hand",
+  "articulation",
+  "size",
+  "type_character"
+ ],
+ "patch_support": "piano/patch_support.json",
+ "instruments": {
+  "grand_piano": {
+   "fields": {
+    "range": {
+     "common": [
+      "PNO-I-001",
+      "PNO-I-002",
+      "PNO-I-003"
+     ],
+     "note": "표준 88건일 때"
+    },
+    "tuning": {
+     "common": [
+      "PNO-I-025",
+      "PNO-I-026"
+     ],
+     "note": "실제 악기의 조율이다. 음원의 음높이 오차는 sound_side와 측정 파일을 본다"
+    },
+    "transposition": {
+     "note": "이조하지 않는다는 주장(PNO-I-004)은 보류"
+    },
+    "tone_and_decay": {
+     "common": [
+      "PNO-I-009",
+      "PNO-I-014",
+      "PNO-I-032"
+     ]
+    },
+    "damper": {
+     "common": [
+      "PNO-I-010"
+     ],
+     "own": [
+      "GPN-I-009"
+     ]
+    },
+    "sustain_pedal": {
+     "common": [
+      "PNO-I-016",
+      "PNO-I-017",
+      "PNO-I-018",
+      "PNO-I-020"
+     ]
+    },
+    "soft_pedal": {
+     "common": [
+      "PNO-I-021"
+     ],
+     "own": [
+      "GPN-I-007"
+     ],
+     "overridden": {
+      "PNO-I-021": "GPN-I-007"
+     }
+    },
+    "middle_pedal": {
+     "own": [
+      "GPN-I-008"
+     ],
+     "note": "소스테누토. 없는 그랜드도 있다"
+    },
+    "action": {
+     "common": [
+      "PNO-I-007",
+      "PNO-I-008"
+     ],
+     "own": [
+      "GPN-I-001",
+      "GPN-I-002",
+      "GPN-I-003",
+      "GPN-I-010"
+     ]
+    },
+    "strings": {
+     "common": [
+      "PNO-I-012",
+      "PNO-I-013"
+     ]
+    },
+    "repetition": {
+     "note": "공통으로 말할 수 있는 승인 주장이 없다(PNO-I-033 보류)",
+     "own": [
+      "GPN-I-004",
+      "GPN-I-005"
+     ]
+    },
+    "hand": {
+     "common": [
+      "PNO-I-022"
+     ],
+     "note": "사람마다 다르다. 악기의 한계가 아니다. 한 손의 음 수(PNO-I-006)는 보류"
+    },
+    "articulation": {
+     "common": [
+      "PNO-I-027",
+      "PNO-I-028"
+     ]
+    },
+    "size": {
+     "own": [
+      "GPN-I-013"
+     ]
+    },
+    "type_character": {
+     "own": [
+      "GPN-I-011"
+     ]
+    }
+   },
+   "common": "piano/piano_approved.json",
+   "own": "grand_piano/grand_piano_approved.json",
+   "common_rules": "piano/composition_rules.json",
+   "own_rules": "grand_piano/composition_rules.json",
+   "rules_overridden": {},
+   "patches": [
+    "steinway",
+    "kawai"
+   ]
+  },
+  "upright_piano": {
+   "fields": {
+    "range": {
+     "common": [
+      "PNO-I-001",
+      "PNO-I-002",
+      "PNO-I-003"
+     ],
+     "note": "표준 88건일 때"
+    },
+    "tuning": {
+     "common": [
+      "PNO-I-025",
+      "PNO-I-026"
+     ],
+     "note": "실제 악기의 조율이다. 음원의 음높이 오차는 sound_side와 측정 파일을 본다"
+    },
+    "transposition": {
+     "note": "이조하지 않는다는 주장(PNO-I-004)은 보류"
+    },
+    "tone_and_decay": {
+     "common": [
+      "PNO-I-009",
+      "PNO-I-014",
+      "PNO-I-032"
+     ]
+    },
+    "damper": {
+     "common": [
+      "PNO-I-010"
+     ]
+    },
+    "sustain_pedal": {
+     "common": [
+      "PNO-I-016",
+      "PNO-I-017",
+      "PNO-I-018",
+      "PNO-I-020"
+     ],
+     "limits": {
+      "PNO-I-018": [
+       "섬세한 반 페달은 업라이트에서 드물다는 자료가 있다(common/piano.json PIA-09)"
+      ]
+     }
+    },
+    "soft_pedal": {
+     "common": [
+      "PNO-I-021"
+     ],
+     "own": [
+      "UPN-I-007"
+     ],
+     "overridden": {
+      "PNO-I-021": "UPN-I-007"
+     }
+    },
+    "middle_pedal": {
+     "own": [
+      "UPN-I-009",
+      "UPN-I-010"
+     ],
+     "note": "대부분 머플러이고 소스테누토는 드물다. 음원에서 가운데 페달 신호가 되는 것과 다른 이야기다"
+    },
+    "action": {
+     "common": [
+      "PNO-I-007",
+      "PNO-I-008"
+     ],
+     "own": [
+      "UPN-I-001",
+      "UPN-I-002",
+      "UPN-I-003",
+      "UPN-I-011"
+     ],
+     "limits": {
+      "PNO-I-008": [
+       "업라이트를 직접 말한 근거는 백과뿐이다(common/piano.json PIA-03)"
+      ]
+     }
+    },
+    "strings": {
+     "common": [
+      "PNO-I-012",
+      "PNO-I-013"
+     ]
+    },
+    "repetition": {
+     "note": "공통으로 말할 수 있는 승인 주장이 없다(PNO-I-033 보류)",
+     "own": [
+      "UPN-I-004"
+     ]
+    },
+    "hand": {
+     "common": [
+      "PNO-I-022"
+     ],
+     "note": "사람마다 다르다. 악기의 한계가 아니다. 한 손의 음 수(PNO-I-006)는 보류"
+    },
+    "articulation": {
+     "common": [
+      "PNO-I-027",
+      "PNO-I-028"
+     ]
+    },
+    "size": {
+     "own": [
+      "UPN-I-012"
+     ]
+    },
+    "type_character": {
+     "own": [
+      "UPN-I-014"
+     ]
+    }
+   },
+   "common": "piano/piano_approved.json",
+   "own": "upright_piano/upright_piano_approved.json",
+   "common_rules": "piano/composition_rules.json",
+   "own_rules": "upright_piano/composition_rules.json",
+   "rules_overridden": {},
+   "patches": [
+    "knight",
+    "yamaha_u",
+    "vsco_u"
+   ]
+  }
+ }
+}

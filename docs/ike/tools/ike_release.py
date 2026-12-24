@@ -36,7 +36,7 @@ def voices(d: dict) -> dict:
     texture = s.get("texture", "unconfirmed") if backed(s.get("texture_claims")) else "unconfirmed"
     m = s.get("max_voices")
     top = {"status": "confirmed", **m} if m and backed(m["claims"]) else {"status": "unconfirmed", "guide": VOICES["max_unconfirmed"]}
-    e = {"texture": texture, "texture_claims": s.get("texture_claims", []) if texture != "unconfirmed" else [], "guide": VOICES["texture"][texture],
+    e = {"texture": texture, "texture_claims": s.get("texture_claims", []) if texture != "unconfirmed" else [], "guide": VOICES["inherited"] if "inherits" in s and texture == "unconfirmed" else VOICES["texture"][texture],
          "max_voices": top, "patch_limit": VOICES["patch_limit"], "engine_limit": VOICES["engine_limit"]}
     return {**e, **{k: s[k] for k in ("inherits", "note") if k in s}}
 

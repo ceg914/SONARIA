@@ -2,6 +2,14 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-C.1 (2026-12-24)
+
+- 피아노 공통 데이터 4판. 문장과 판정은 그대로, PNO-I-008의 상충 하나와 인용 셋, 보류 둘의 근거를 더함. 3차 검토 기록은 `piano/review.json#third_review`
+- TD-56: `application.polyphony.voices`를 더하고 "한 번에 한 음만 쓴다"를 없앰. 선언은 `schema/ike_voice_states.json`. 아홉 악기의 배포 파일을 다시 만들었고 바뀌기 전 것은 `archive/td56_before/`에 둠. 주장과 판정은 바꾸지 않음
+- 도구 추가: `ike_profile.py`, `schema/ike_profile_links.json`. 두 피아노의 `profile_linked.json`을 만듦
+- `ike_gate.py`가 배포 데이터 4판 형식도 읽음(이전에는 3판만 읽어 현악기와 피아노를 거절함)
+- 프로토콜 14장에 덧붙임. 판정 기준은 4판 그대로
+
 ## P2-C 후속: 공통 주장의 2차 검토 (2026-12-24)
 
 내용과 결과는 [IKE_P2C_PIANO_REPORT.md](IKE_P2C_PIANO_REPORT.md) 11장, 기준은 [IKE_P2C_COMMON_REVIEW2_PLAN.md](IKE_P2C_COMMON_REVIEW2_PLAN.md).

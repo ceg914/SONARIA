@@ -1,0 +1,538 @@
+{
+ "schema": "ike.profile_linked.v1",
+ "instrument": "grand_piano",
+ "generated_from": {
+  "common": {
+   "file": "piano/piano_approved.json",
+   "sha256": "a12f2dd63f78eaee40a3eb57c21c6410fd65969703b44019e0624b8af502eec4"
+  },
+  "own": {
+   "file": "grand_piano/grand_piano_approved.json",
+   "sha256": "293707488190461197f7410332b1daf426d86b8d208f3c2bd79c0cfed90445ad"
+  }
+ },
+ "how_to_read": "entries는 악기의 말(own)이 먼저다. overridden_by가 있는 공통 주장은 그 악기에서는 악기의 주장으로 읽는다. status가 unconfirmed이면 없음이 아니라 모름이다",
+ "instrument_facts": {
+  "range": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "PNO-I-001",
+     "origin": "common",
+     "statement": "표준 88건 피아노의 가장 낮은 음은 A0(21)이다.",
+     "value": {
+      "midi": 21,
+      "note": "A0"
+     },
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-002",
+     "origin": "common",
+     "statement": "표준 88건 피아노의 가장 높은 음은 C8(108)이다.",
+     "value": {
+      "midi": 108,
+      "note": "C8"
+     },
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-003",
+     "origin": "common",
+     "statement": "현대 피아노의 건반은 보통 88개다.",
+     "value": {
+      "keys": 88
+     },
+     "verdict": "approved",
+     "conditions": []
+    }
+   ],
+   "note": "표준 88건일 때"
+  },
+  "tuning": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "PNO-I-025",
+     "origin": "common",
+     "statement": "보통 A4를 440 Hz로 맞추고 12평균율로 조율한다.",
+     "value": {
+      "A4_hz": 440,
+      "temperament": "12평균율"
+     },
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-026",
+     "origin": "common",
+     "statement": "줄이 뻣뻣해 배음이 대개 정수배보다 조금 높다. 이것과 높은 음을 조금 낮게 듣는 귀의 성향을 메우려고, 높은 쪽은 조금 높게, 낮은 쪽은 조금 낮게 옥타브를 넓혀 조율한다.",
+     "value": "비조화성과 스트레치 조율",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ],
+   "note": "실제 악기의 조율이다. 음원의 음높이 오차는 sound_side와 측정 파일을 본다"
+  },
+  "transposition": {
+   "status": "unconfirmed",
+   "entries": [],
+   "note": "이조하지 않는다는 주장(PNO-I-004)은 보류"
+  },
+  "tone_and_decay": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "PNO-I-009",
+     "origin": "common",
+     "statement": "세게 치면 소리가 커질 뿐 아니라 높은 배음이 늘어 더 밝아진다.",
+     "value": "세게 칠수록 밝음",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-014",
+     "origin": "common",
+     "statement": "친 음은 곧바로 줄어들기 시작한다. 보통 처음에는 빠르게, 나중에는 느리게 줄어드는 두 단계를 보인다.",
+     "value": {
+      "stages": [
+       "빠른 감쇠",
+       "느린 감쇠"
+      ]
+     },
+     "verdict": "approved",
+     "conditions": [
+      "보통의 경우다. 두 단계가 흐릿한 음도 있다"
+     ]
+    },
+    {
+     "claim_id": "PNO-I-032",
+     "origin": "common",
+     "statement": "낮은 음역은 두껍고 무겁게 들리는 경향이 있다. 낮은 음을 촘촘히 겹친 화음은 어둡고 무겁게 들릴 수 있다.",
+     "value": "두껍고 무거움",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "damper": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "GPN-I-009",
+     "origin": "own",
+     "statement": "댐퍼는 줄 위에 놓여 무게로 내려앉는다.",
+     "value": "무게로 내려앉음",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-010",
+     "origin": "common",
+     "statement": "댐퍼가 있는 음은 건반을 누르면 댐퍼가 줄에서 들리고, 페달로 댐퍼를 들어 두지 않았다면 건반을 놓을 때 내려와 소리를 멈춘다. 맨 위쪽 음에는 댐퍼가 없을 수 있다.",
+     "value": "댐퍼가 있는 음은 페달을 쓰지 않으면 건반을 놓을 때 멈춤",
+     "verdict": "approved",
+     "conditions": [
+      "페달로 댐퍼를 들어 두지 않은 경우다",
+      "맨 위쪽 음에는 댐퍼가 없을 수 있다. 시작하는 음은 확인하지 못했다(PNO-I-011 보류)"
+     ]
+    }
+   ]
+  },
+  "sustain_pedal": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "PNO-I-016",
+     "origin": "common",
+     "statement": "오른쪽(댐퍼·서스테인) 페달은 댐퍼를 모두 들어, 건반을 놓아도 음이 이어지게 한다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-017",
+     "origin": "common",
+     "statement": "댐퍼를 모두 들면 치지 않은 줄도 함께 울려 소리에 울림을 더한다.",
+     "value": "공명",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-018",
+     "origin": "common",
+     "statement": "댐퍼 페달은 끝까지 밟는 것과 떼는 것 사이의 깊이로도 쓴다(반 페달).",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-020",
+     "origin": "common",
+     "statement": "댐퍼 페달로 음을 이어 레가토 효과를 낼 수 있다.",
+     "value": "페달로 이음",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "soft_pedal": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "GPN-I-007",
+     "origin": "own",
+     "statement": "왼쪽 페달(우나 코르다)은 건반과 액션 전체를 옆으로 옮긴다. 세 줄인 음은 보통 두 줄만 쳐서 음색이 바뀌고 소리도 대개 여려진다. 얼마나 여려지는지는 자료마다 다르다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-021",
+     "origin": "common",
+     "statement": "왼쪽(소프트) 페달은 보통 소리를 여리게 하는 데 쓴다. 작동 방식은 대개 그랜드와 업라이트가 다르고, 그랜드에서는 음색도 바뀐다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": [
+      "그랜드와 비슷하게 작동하는 고급 업라이트가 조금 있다"
+     ],
+     "overridden_by": "GPN-I-007"
+    }
+   ]
+  },
+  "middle_pedal": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "GPN-I-008",
+     "origin": "own",
+     "statement": "가운데 소스테누토 페달은 밟는 순간 눌려 있던 건반의 댐퍼만 들어 둔다. 나중에 친 음은 이어지지 않는다.",
+     "value": "가능",
+     "verdict": "conditional",
+     "conditions": [
+      "소스테누토가 달린 그랜드일 때. 값싼 그랜드에는 없는 것이 있다"
+     ]
+    }
+   ],
+   "note": "소스테누토. 없는 그랜드도 있다"
+  },
+  "action": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "GPN-I-001",
+     "origin": "own",
+     "statement": "줄이 수평으로 놓인다.",
+     "value": {
+      "strings": "수평"
+     },
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "GPN-I-002",
+     "origin": "own",
+     "statement": "해머는 자체 무게(중력)로 제자리에 돌아온다.",
+     "value": "중력",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "GPN-I-003",
+     "origin": "own",
+     "statement": "반복 레버를 쓰는 이중 반복(이중 이스케이프먼트) 장치가 있어 빠른 반복에 맞게 만들어져 있다.",
+     "value": "이중 반복 장치",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "GPN-I-010",
+     "origin": "own",
+     "statement": "건반(지렛대 전체)이 업라이트보다 길다.",
+     "value": "업라이트보다 김",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-007",
+     "origin": "common",
+     "statement": "피아노는 해머로 줄을 쳐서 소리 내는 건반악기다. 줄을 울리므로 현악기로도, 치는 방식 때문에 타악기로도 불린다.",
+     "value": {
+      "sound": "해머로 치는 줄",
+      "control": "건반"
+     },
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-008",
+     "origin": "common",
+     "statement": "건반을 누르면 액션이 펠트 해머를 줄 쪽으로 던진다. 해머는 줄에 닿기 직전에 건반과 이어진 부품에서 풀려나고, 친 뒤 튕겨 나온다.",
+     "value": "이스케이프먼트(렛오프)",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "strings": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "PNO-I-012",
+     "origin": "common",
+     "statement": "보통 음 하나에 줄이 하나에서 셋까지 있다. 가장 낮은 음들은 한 줄, 그 위는 두 줄, 가운데와 높은 음은 세 줄이다. 바뀌는 자리는 설계마다 다르다.",
+     "value": {
+      "strings_per_note": [
+       1,
+       2,
+       3
+      ]
+     },
+     "verdict": "approved",
+     "conditions": [
+      "보통의 경우다. 블뤼트너 알리쿼트 방식은 높은 음역에 해머가 치지 않는 넷째 줄을 더한다"
+     ]
+    },
+    {
+     "claim_id": "PNO-I-013",
+     "origin": "common",
+     "statement": "낮은 줄은 강철 심에 구리선을 감아 무겁게 만든다.",
+     "value": "구리선을 감은 줄",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "repetition": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "GPN-I-004",
+     "origin": "own",
+     "statement": "건반을 끝까지 놓지 않아도 같은 음을 다시 칠 수 있다.",
+     "value": "끝까지 놓지 않아도 됨",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "GPN-I-005",
+     "origin": "own",
+     "statement": "같은 음을 업라이트보다 빠르고 고르게 반복하기 쉽다.",
+     "value": "업라이트보다 빠름",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ],
+   "note": "공통으로 말할 수 있는 승인 주장이 없다(PNO-I-033 보류)"
+  },
+  "hand": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "PNO-I-022",
+     "origin": "common",
+     "statement": "한 손이 닿는 폭은 사람마다 다르다. 작은 손은 옥타브가 겨우 닿고, 더 넓게 닿는 손도 있다.",
+     "value": {
+      "small_hand": "옥타브쯤"
+     },
+     "verdict": "approved",
+     "conditions": [
+      "사람마다 다르다. 악기의 한계가 아니며 더 넓게 닿는 손도 있다"
+     ]
+    }
+   ],
+   "note": "사람마다 다르다. 악기의 한계가 아니다. 한 손의 음 수(PNO-I-006)는 보류"
+  },
+  "articulation": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "PNO-I-027",
+     "origin": "common",
+     "statement": "트릴은 두 음을 빠르게 번갈아 치는 연주법이다. 손가락 움직임과 팔뚝의 돌림을 함께 쓰는 것이 도움이 된다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "PNO-I-028",
+     "origin": "common",
+     "statement": "레가토는 음을 끊기지 않게 부드럽게 잇는 연주법이다. 손가락으로 이을 때는 다음 음을 칠 때까지 앞 음을 놓지 않는다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "size": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "GPN-I-013",
+     "origin": "own",
+     "statement": "크기는 뒤끝까지의 길이로 말한다.",
+     "value": "길이",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "type_character": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "GPN-I-011",
+     "origin": "own",
+     "statement": "업라이트보다 셈여림과 표현을 세밀하게 조절하기 쉽다고 본다.",
+     "value": "조절하기 쉬움",
+     "verdict": "conditional",
+     "conditions": [
+      "크기와 품질이 비슷할 때의 이야기다. 작고 싼 그랜드는 크고 좋은 업라이트보다 못할 수 있다"
+     ]
+    }
+   ]
+  }
+ },
+ "voices": {
+  "texture": "polyphonic",
+  "texture_claims": [
+   "PNO-I-032"
+  ],
+  "guide": "여러 음을 함께 낼 수 있음. 화음을 막지 않는다. 최대 음 수는 max_voices를 본다",
+  "max_voices": {
+   "status": "unconfirmed",
+   "guide": "최대 동시 발음 수를 모른다. 숫자를 정하지 않고, 음 수를 이유로 음을 지우거나 줄이지 않는다"
+  },
+  "note": "낮은 음을 겹친 화음을 말하는 승인 주장에서 왔다. 두 손이 누를 수 있는 최대 음 수(PNO-I-006)는 보류다",
+  "origin": "common"
+ },
+ "rules": [
+  {
+   "id": "GPN-R-01",
+   "origin": "own",
+   "enforcement": "advisory",
+   "rule": "같은 음의 빠른 반복은 보통 업라이트보다 치기 쉽다고 알린다. 1초에 몇 번이라는 숫자로 자르지 않는다."
+  },
+  {
+   "id": "GPN-R-02",
+   "origin": "own",
+   "enforcement": "conditional",
+   "rule": "가운데 페달로 이으려는 음은 페달을 밟는 순간 건반이 눌려 있어야 한다. 그 뒤에 친 음은 이 페달로 이어지지 않는다."
+  },
+  {
+   "id": "GPN-R-03",
+   "origin": "own",
+   "enforcement": "advisory",
+   "rule": "왼쪽 페달은 음색을 바꾸면서 대개 소리도 여리게 한다. 벨로시티를 낮추는 것과 같다고 보지 않는다."
+  },
+  {
+   "id": "PNO-R-01",
+   "origin": "common",
+   "enforcement": "hard",
+   "rule": "표준 88건 피아노는 A0(21)보다 낮거나 C8(108)보다 높은 음을 건반으로 낼 수 없다."
+  },
+  {
+   "id": "PNO-R-02",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "한 손에 여섯 음이 넘게 놓이면 나누기, 펼치기, 음 빼기를 제안한다. 못 친다고 말하지 않는다."
+  },
+  {
+   "id": "PNO-R-03",
+   "origin": "common",
+   "enforcement": "conditional",
+   "rule": "한 손이 동시에 눌러야 하는 가장 낮은 음과 가장 높은 음이 한 옥타브(반음 12개)보다 벌어지면 손 크기에 따라 닿지 않을 수 있다고 알린다."
+  },
+  {
+   "id": "PNO-R-04",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "화음을 낮은 쪽과 높은 쪽으로 갈라 두 손이 저마다 다섯 음 이하, 한 옥타브 이하가 되는 자리가 있으면 그 나눔을 예로 보여 준다. 없으면 펼치기나 페달을 함께 제안한다."
+  },
+  {
+   "id": "PNO-R-05",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "손이 닿지 않아 끊기는 음은 댐퍼 페달로 이어 볼 수 있다고 알린다."
+  },
+  {
+   "id": "PNO-R-06",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "댐퍼 페달을 밟은 채 화음이 바뀌면 앞 화음의 음이 함께 남는다고 표시한다. 갈아 밟기는 제안으로만 낸다."
+  },
+  {
+   "id": "PNO-R-07",
+   "origin": "common",
+   "enforcement": "conditional",
+   "rule": "친 음은 곧바로 줄어들기 시작하므로, 긴 음을 같은 크기로 이어 적었거나 음을 누른 채 크게 하라고 적었으면 알린다. 다시 치기나 트릴을 제안한다."
+  },
+  {
+   "id": "PNO-R-08",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "낮은 음역에서 가까운 음을 여럿 겹치면 어둡고 무겁게 들릴 수 있다고 알린다."
+  },
+  {
+   "id": "PNO-R-09",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "센 음은 더 크고 더 밝다고 보고 벨로시티를 정한다. 음량만 키우는 자동화로 센 타건을 대신하지 않도록 제안한다."
+  },
+  {
+   "id": "PNO-R-10",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "손가락으로 잇는 레가토는 다음 음을 칠 때까지 앞 음을 잡도록 길이를 제안하고, 손가락으로 이을 수 없는 곳은 PNO-R-05를 따른다. 트릴은 두 음을 번갈아 치는 것으로 적는다. 빠르기의 한계는 말하지 않는다."
+  }
+ ],
+ "sound_side": {
+  "note": "음원과 엔진의 이야기다. 실제 악기의 기능으로 읽지 않는다",
+  "patch_limit": {
+   "status": "unconfirmed",
+   "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"
+  },
+  "engine_limit": {
+   "status": "configured",
+   "value": 256,
+   "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"
+  },
+  "patches": [
+   {
+    "id": "steinway",
+    "name": "Grand Piano, Steinway B",
+    "kind": "그랜드",
+    "features": {
+     "서스테인(CC64)": "부분",
+     "반 페달": "부분(샘플이 세 단계로 바뀜)",
+     "소스테누토(CC66)": "지원",
+     "소프트(CC67)": "없음",
+     "페달을 밟을 때의 공명": "있음(따로 녹음한 페달 샘플)",
+     "릴리스 샘플": "작게 있음(-60 dBFS 아래라 문턱으로는 없음)",
+     "댐퍼 없는 높은 음": "없음(모두 멈춤)",
+     "세기에 따른 음색": "부분",
+     "반복음(페달)": "PASS"
+    }
+   },
+   {
+    "id": "kawai",
+    "name": "Grand Piano, Kawai",
+    "kind": "그랜드",
+    "features": {
+     "서스테인(CC64)": "지원",
+     "반 페달": "없음(켜고 끄기만)",
+     "소스테누토(CC66)": "지원",
+     "소프트(CC67)": "없음",
+     "페달을 밟을 때의 공명": "없음",
+     "릴리스 샘플": "작게 있음(-60 dBFS 아래라 문턱으로는 없음)",
+     "댐퍼 없는 높은 음": "없음(모두 멈춤)",
+     "세기에 따른 음색": "부분",
+     "반복음(페달)": "PASS"
+    }
+   }
+  ]
+ },
+ "not_linked": []
+}

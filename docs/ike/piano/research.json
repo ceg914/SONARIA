@@ -4,7 +4,7 @@
  "instrument": "piano",
  "profile_id": "profile.piano.modern_acoustic",
  "default_subject": "현대 표준 어쿠스틱 피아노(그랜드와 업라이트에 함께 해당하는 것)",
- "revision": 3,
+ "revision": 4,
  "revision_history": [
   {
    "revision": 1,
@@ -20,6 +20,11 @@
    "revision": 3,
    "date": "2026-12-24",
    "what": "2차 비교 검토 반영. 문장 셋과 근거 하나를 고침. 승인·보류 판정은 그대로"
+  },
+  {
+   "revision": 4,
+   "date": "2026-12-24",
+   "what": "3차 비교 검토(P2-C.1) 반영. 문장과 판정은 그대로. PNO-I-008에 상충 하나, PNO-I-005·033의 보류 근거에 인용 하나씩을 더함. 재검토가 PNO-I-008의 근거 빠짐을 찾아 인용 셋을 더함"
   }
  ],
  "baseline": {
@@ -535,7 +540,7 @@
      "ref": "docs/ike/piano/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -567,6 +572,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -641,7 +656,7 @@
      "ref": "docs/ike/piano/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -673,6 +688,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -727,7 +752,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -780,6 +805,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: 85·92·97·102·108건, extra keys / 범위: 받아 둔 본문 152개 / 결과: 5곳. 옛 85건과 뵈젠도르퍼 임페리얼 같은 확장 건반이 있다. 그래서 \"보통\"이라고 적는다"
@@ -861,6 +896,16 @@
       "includes": "Keyboard | Introduction Keyboard instruments are designed to be polyphonic",
       "exceptions": "찾은 말: three staves, both hands, one staff / 범위: 이 문서와 tor_piano / 결과: 안쪽 성부를 오른손이 맡는 예가 있음. 피아노를 뺀 문장은 없음"
      }
+    },
+    {
+     "source_id": "SRC-TOR-PIANO",
+     "locator": "본문 35913번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Music for harp is usually written on a grand staff, similar to piano music.",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "피아노 악보를 이름으로 말함. 음자리표를 말한 다음 문장은 하프의 것"
     }
    ],
    "conflicts": [],
@@ -882,6 +927,16 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "3차 비교 검토: 보류 근거에서 빠진 말을 더함. 판정은 보류 그대로",
+     "by": "P2-C.1 조정 세션",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ],
    "hold_reason": "insufficient_sources",
@@ -1001,7 +1056,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -1033,6 +1088,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: piano is not a string/percussion/keyboard / 범위: 받아 둔 본문 152개 / 결과: 0곳. 부정하는 말 없음. 부르는 갈래만 다르다"
@@ -1076,6 +1141,36 @@
      "excerpt": "This adjustment determines mainly how long the free flight of the hammer before string contact will last.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-FPP-II24",
+     "locator": "본문 2340번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the hammer immediately bounces off the strings.",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "친 뒤의 움직임을 말함"
+    },
+    {
+     "source_id": "SRC-KTH-ASKE-MEASURE",
+     "locator": "본문 2455번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Almost immediately after the hammer-string contact has ceased, the hammer returns, first making contact with the repetition lever before it is checked.",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "친 뒤의 움직임을 말함. 그랜드를 잰 글"
+    },
+    {
+     "source_id": "SRC-EU-11-2",
+     "locator": "본문 42499번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Now, the hammer bounces off after roughly one period of the string vibration",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "친 뒤의 움직임을 말함. 해머와 줄의 계산"
     }
    ],
    "conflicts": [
@@ -1084,6 +1179,12 @@
      "source": "Fundamentals of Piano Practice III.1",
      "reason": "건반과 떨어진다는 점은 같다. 그 뒤가 완전히 자유로운 비행인지만 다르며 문장은 그 점을 말하지 않는다",
      "resolved": true
+    },
+    {
+     "value": "스타카토에서는 잭이 풀려나지 않는다",
+     "source": "SRC-FPP-III1",
+     "resolved": true,
+     "reason": "원문은 \"In both, the jack is not released\". KTH는 그랜드에서 스타카토 터치를 재어, 해머가 줄에 닿기 직전에 잭이 물러나고 해머가 자유롭게 움직인다고 적었다. 잰 자료를 따른다. 업라이트의 스타카토를 잰 자료는 없다"
     }
    ],
    "verdict": "approved",
@@ -1094,7 +1195,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.reread"
    },
    "history": [
     {
@@ -1126,6 +1227,56 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토: 적지 않은 상충이 있다",
+     "by": "P2-C.1 조정 세션",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 재검토 판정 hold: '친 뒤 튕겨 나온다'를 받치는 인용문이 없다",
+     "by": "3차 재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "받아 둔 본문에서 친 뒤의 움직임을 말한 인용 셋을 더함. 문장은 그대로",
+     "by": "P2-C.1 조정 세션",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "근거를 채운 뒤의 재검토 판정 agree",
+     "by": "3차 둘째 재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: hammer remains/stays in contact, held against / 범위: 받아 둔 본문 152개 / 결과: 8곳. 해머가 줄에 잠깐 닿아 있는 시간(접촉 시간)을 말하는 문장이었다. 친 뒤에도 눌러 붙어 있다는 말은 없음"
@@ -1188,7 +1339,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -1220,6 +1371,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -1294,7 +1455,7 @@
     "state": "reviewed",
     "wording_rev": 3,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.reread"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -1386,6 +1547,16 @@
      "to": "approved",
      "reason": "고친 문장이나 근거의 2차 재검토 판정 agree",
      "by": "2차 재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(3번째 문장)",
+     "by": "3차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1505,7 +1676,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.reread"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -1568,6 +1739,16 @@
      "by": "2차 재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: four strings per/for each, fourth string / 범위: 앞의 말은 1차 때 받은 본문 152개, 뒤의 말은 공통 데이터의 본문 31개 / 결과: 2곳. Euphonics의 해머 계산에서 해머 덜시머류의 줄 묶음을 2·3·4개로 말한 문장, 그리고 블뤼트너 알리쿼트의 넷째 줄(백과). 뒤의 것은 예외로 조건에 적었다"
@@ -1621,7 +1802,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -1663,6 +1844,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: iron/brass/aluminum wound / 범위: 받아 둔 본문 152개 / 결과: 0곳. 반대되는 말 없음"
@@ -1735,7 +1926,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.reread"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -1806,6 +1997,16 @@
      "to": "approved",
      "reason": "고친 문장이나 근거의 2차 재검토 판정 agree",
      "by": "2차 재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1909,7 +2110,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -1941,6 +2142,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "sustain_pedal"
@@ -2001,7 +2212,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2033,6 +2244,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2076,7 +2297,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2108,6 +2329,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "half_pedal"
@@ -2208,7 +2439,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2261,6 +2492,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2367,7 +2608,7 @@
     "state": "reviewed",
     "wording_rev": 3,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.reread"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2461,6 +2702,16 @@
      "by": "2차 재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(3번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "soft_pedal"
@@ -2524,7 +2775,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2556,6 +2807,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2694,7 +2955,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2726,6 +2987,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(1번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: 415·435·442·443 Hz, slightly higher pitch / 범위: 받아 둔 본문 152개 / 결과: 4곳. 조금 높게 맞추는 관현악단이 있다는 말이 있다. 그래서 \"보통\"이라고 적는다"
@@ -2788,7 +3059,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2851,6 +3122,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: without/no stretch, exactly 2:1 / 범위: 받아 둔 본문 152개 / 결과: 0곳. 스트레치를 쓰지 않는다는 말은 전자 악기나 이론 설명이었다"
@@ -2895,7 +3176,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -2948,6 +3229,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "trill"
@@ -2992,7 +3283,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -3045,6 +3336,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "legato"
@@ -3103,7 +3404,7 @@
     }
    ],
    "hold_reason": "insufficient_sources",
-   "needed": "피아노의 스타카토를 음 길이로 말하는 다른 단체의 자료",
+   "needed": "3차 비교 검토는 FPP와 KTH(kth_aske_measure)로 기준을 채운다고 보았다. 다음 개정에서 댐퍼가 없는 맨 위쪽 음의 예외를 붙여 승인 절차를 밟을 후보다. 이번 판에서는 승인하지 않았다",
    "technique": "staccato"
   },
   {
@@ -3241,7 +3542,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/piano/review.json#second_review.comparison"
+    "ref": "docs/ike/piano/review.json#third_review.comparison"
    },
    "history": [
     {
@@ -3294,6 +3595,16 @@
      "cause": "none",
      "from": "approved",
      "to": "approved"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "3차 비교 검토 판정 agree(2번째 문장)",
+     "by": "3차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -3318,6 +3629,16 @@
      "excerpt_type": "sentence",
      "found_by": "blind",
      "note": "반복 장치가 있는 액션의 이야기. 얼마나 올라와야 하는지는 말하지 않음"
+    },
+    {
+     "source_id": "SRC-FPP-III3",
+     "locator": "본문 4081번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Take careful note of the minimum lift necessary for the repetition to work. Those who usually practice on grands should be aware that this lift distance can be almost twice as high for an upright.",
+     "excerpt_type": "sentence",
+     "found_by": "review",
+     "note": "두 종류를 함께 말함. 트릴의 설명"
     }
    ],
    "conflicts": [],
@@ -3339,6 +3660,16 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "3차 비교 검토: 보류 근거에서 빠진 말을 더함. 판정은 보류 그대로",
+     "by": "P2-C.1 조정 세션",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ],
    "hold_reason": "insufficient_sources",

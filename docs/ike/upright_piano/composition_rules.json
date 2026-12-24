@@ -31,7 +31,7 @@
   "solo": "한 사람이 두 손으로 치는 것"
  },
  "defaults": {
-  "application_first": "배포 데이터(upright_piano_approved.json)의 application이 이 규칙보다 먼저다. 다만 polyphony 칸은 예외다: 음 수의 한계가 보류라는 뜻이지 피아노가 단선율 악기라는 뜻이 아니다",
+  "application_first": "배포 데이터(upright_piano_approved.json)의 application이 이 규칙보다 먼저다. 동시 발음은 application.polyphony.voices의 상태를 따른다: 이 데이터만으로는 모르고 공통 데이터(piano)의 상태를 잇는다(profile_linked.json)",
   "pitch": "음은 모두 나는 음(MIDI 번호)이다",
   "hands": "손 크기와 숙련도에 달린 것은 막지 않는다"
  },
