@@ -1,7 +1,7 @@
 {
  "schema": "ike.piano_patch_support.v1",
  "date": "2026-12-24",
- "status": "측정값. 청취는 미실시",
+ "status": "측정값. 청취는 부분 실시(listening_results.json)",
  "note": "실제 피아노에 페달이 있다는 말과 음원이 그 페달을 따른다는 말은 다르다. 이 표는 음원의 말이다. 문턱은 재기 전에 정했다(IKE_P2C_PIANO_PLAN.md 3장)",
  "engine": {
   "sfizz 1.2.3": "CC64가 1만 되어도 음을 잇고 0에서만 뗀다",

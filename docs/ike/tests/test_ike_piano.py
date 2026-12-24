@@ -73,6 +73,8 @@ def test_search_result_is_current_and_hard_rule_has_no_counterexample():
     assert r["blocks_possible"] == r["passes_impossible"] == 0 and r["same_as_88"]
 
 
-def test_listening_is_not_done():
+def test_listening_is_partial_and_unclear_answers_are_not_verdicts():
     k = load("piano/listening_key.json")
-    assert k["status"] == "미실시" and len(k["files"]) == 8 and all(not f["clipped"] for f in k["files"].values())
+    assert k["status"] == "부분 실시" and len(k["files"]) == 8 and all(not f["clipped"] for f in k["files"].values())
+    a = load("piano/listening_results.json")["answers"]
+    assert {p for p, v in a.items() if v["result"] in ("해석 보류", "판정 못 함")} == {"P2", "P3", "P4", "P5", "P7"}

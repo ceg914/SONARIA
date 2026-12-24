@@ -18,7 +18,7 @@ for n,(name,i,lib,lic) in G.items():
     else: row['pp']='미검증(30분 안에 끝나지 않음)'; row['features']='미검증'
     T.append(row)
 shutil.copy(M/'diagnosis.json','docs/ike/piano/patch/diagnosis.json')
-dump(dict(schema='ike.piano_patch_support.v1',date='2026-12-24',status='측정값. 청취는 미실시',note='실제 피아노에 페달이 있다는 말과 음원이 그 페달을 따른다는 말은 다르다. 이 표는 음원의 말이다. 문턱은 재기 전에 정했다(IKE_P2C_PIANO_PLAN.md 3장)',
+dump(dict(schema='ike.piano_patch_support.v1',date='2026-12-24',status='측정값. 청취는 부분 실시(listening_results.json)',note='실제 피아노에 페달이 있다는 말과 음원이 그 페달을 따른다는 말은 다르다. 이 표는 음원의 말이다. 문턱은 재기 전에 정했다(IKE_P2C_PIANO_PLAN.md 3장)',
  engine={'sfizz 1.2.3':'CC64가 1만 되어도 음을 잇고 0에서만 뗀다','fluidsynth 2.3.4':'CC64가 64부터 음을 잇는다','공통':'건반을 떼는 세기는 릴리스 소리에 영향이 없었다'},patches=T),'docs/ike/piano/patch_support.json')
 def PR(id,topic,rule,act,note): return dict(id=id,topic=topic,rule=rule,enforcement='advisory',layers=['engine','patch'],claims=[],ai_action=act,nature='sound',about='patch',modes=dict(realistic='표시만 한다. 실제 악기의 한계라고 말하지 않는다',free='막지 않는다. 표시만 한다'),setting='solo',note=note)
 dump(dict(patch='VCSL Steinway B, Kawai',kind='음원의 이야기. 실제 그랜드의 규칙과 섞지 않는다',measured_in='docs/ike/grand_piano/patch',rules=[

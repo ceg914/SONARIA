@@ -1,7 +1,7 @@
 {
  "schema": "ike.listening_key.v1",
  "instrument": "grand_piano, upright_piano",
- "status": "미실시",
+ "status": "부분 실시",
  "seed": 20261226,
  "patches": {
   "그랜드 Steinway B": "vcsl/Chordophones/Zithers/Grand Piano, Steinway B.sfz",
