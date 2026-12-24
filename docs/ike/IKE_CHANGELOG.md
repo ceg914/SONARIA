@@ -2,6 +2,16 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-D (2026-12-24)
+
+내용과 결과는 [IKE_P2D_TIMPANI_REPORT.md](IKE_P2D_TIMPANI_REPORT.md), 계획은 [IKE_P2D_TIMPANI_PLAN.md](IKE_P2D_TIMPANI_PLAN.md).
+
+- 팀파니의 주장 51개와 규칙 19개를 만들었다. 비교 검토 수정 비율은 5.7%이고 승인 데이터를 냈다. 청취는 미실시다.
+- 프로토콜과 음원 명세는 4판 그대로다. 보충 시험 TP-01~10은 재기 전에 계획에 적었다.
+- 새 도구: `ike_timpani_probe.py`, `ike_timpani_rules.py`, `ike_timpani_listening.py`. 앞에 있던 도구는 고치지 않았다.
+- `schema/ike_voice_states.json`에 팀파니를 더했다. `common/percussion.json`은 후보 목록이고 공통으로 확정한 것은 없다.
+- 새 기술 부채 TD-59~63. 생성 스크립트는 `archive/p2d_build/`에 있다.
+
 ## P2-C.1 (2026-12-24)
 
 - 피아노 공통 데이터 4판. 문장과 판정은 그대로, PNO-I-008의 상충 하나와 인용 셋, 보류 둘의 근거를 더함. 3차 검토 기록은 `piano/review.json#third_review`

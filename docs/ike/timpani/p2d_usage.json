@@ -1,0 +1,120 @@
+{
+ "schema": "ike.stage_usage.v1",
+ "stage": "P2-D",
+ "date": "2026-12-24",
+ "unit": "새 토큰(입력, 캐시에 새로 쓴 것, 출력)",
+ "handover_estimate": 180000,
+ "main": {
+  "responses": 53,
+  "start_context": 84246,
+  "last_context": 195755,
+  "new_tokens": 555168,
+  "output_tokens": 123561,
+  "cache_read": 10352983
+ },
+ "sessions": {
+  "p2d_blind": {
+   "started": "2026-12-24T14:03:27.485Z",
+   "type": "ike_session",
+   "description": "P2-D 블라인드",
+   "tool_uses": 12,
+   "responses": 4,
+   "start_context": 5074,
+   "last_context": 68296,
+   "new_tokens": 67985,
+   "output_tokens": 17031,
+   "cache_read": 100439
+  },
+  "p2d_compare": {
+   "started": "2026-12-24T14:14:01.866Z",
+   "type": "ike_session",
+   "description": "P2-D 비교 검토",
+   "tool_uses": 23,
+   "responses": 5,
+   "start_context": 6241,
+   "last_context": 118247,
+   "new_tokens": 126884,
+   "output_tokens": 18612,
+   "cache_read": 222605
+  },
+  "p2d_reread": {
+   "started": "2026-12-24T14:18:37.961Z",
+   "type": "ike_session",
+   "description": "p2d_reread",
+   "tool_uses": 1,
+   "responses": 2,
+   "start_context": 4931,
+   "last_context": 24904,
+   "new_tokens": 22026,
+   "output_tokens": 6010,
+   "cache_read": 7809
+  },
+  "p2d_reread2": {
+   "started": "2026-12-24T14:19:42.815Z",
+   "type": "ike_session",
+   "description": "p2d_reread2",
+   "tool_uses": 1,
+   "responses": 2,
+   "start_context": 4933,
+   "last_context": 9997,
+   "new_tokens": 5941,
+   "output_tokens": 1182,
+   "cache_read": 8989
+  }
+ },
+ "independent_total": 222836,
+ "total": 958004,
+ "limits": {
+  "전체 목표": 700000,
+  "독립 검토": 400000,
+  "본 작업 중단선": 850000,
+  "전체 절대 상한": 1000000
+ },
+ "checkpoints": [
+  {
+   "when": "측정 계획 전",
+   "measured": 142022,
+   "with_handover": 322022
+  },
+  {
+   "when": "블라인드 뒤",
+   "measured": 293445,
+   "with_handover": 473445
+  },
+  {
+   "when": "주장을 쓰기 전",
+   "measured": 335998,
+   "with_handover": 515998
+  },
+  {
+   "when": "규칙을 쓰기 전",
+   "measured": 396070,
+   "with_handover": 576070
+  },
+  {
+   "when": "비교 검토 시작",
+   "measured": 430694,
+   "with_handover": 610694
+  },
+  {
+   "when": "비교 검토 뒤",
+   "measured": 611087,
+   "with_handover": 791087
+  },
+  {
+   "when": "둘째 재검토 뒤",
+   "measured": 724514,
+   "with_handover": 904514
+  },
+  {
+   "when": "보고서 초안 뒤",
+   "measured": 756760,
+   "with_handover": 936760
+  },
+  {
+   "when": "마지막 점검",
+   "measured": 778004,
+   "with_handover": 958004
+  }
+ ]
+}

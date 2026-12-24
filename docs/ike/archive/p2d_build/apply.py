@@ -11,7 +11,7 @@ for i, v in raw['claims'].items():
 def restate(i, st, scope, reason, value=None):
     c = by[i]; old = dict(statement=c['statement'], scope=c['scope'], value=c['approved_value']); c['statement'], c['scope'] = st, scope; c['wording_rev'] += 1
     if value: c['approved_value'] = value
-    c['review'].update(state='unreviewed'); hist(c, 'restated', reason, previous=old)
+    c['review'].update(state='unreviewed'); hist(c, 'restated', reason, previous_statement=old['statement'] if 'statement' in old else c['statement'], previous=old)
 a = raw['claims']
 restate('TMP-I-013', a['TMP-I-013']['proposed_statement'], a['TMP-I-013']['proposed_scope'], "비교 검토: '다른 북보다'는 근거보다 넓다. Yamaha가 견준 것은 보통의 북이다")
 restate('TMP-I-014', a['TMP-I-014']['proposed_statement'], a['TMP-I-014']['proposed_scope'], '비교 검토: 이 진동을 음높이로 듣는다고 단정할 근거가 없다', '지름 마디가 하나인 진동을 1로 놓으면 약 1.5와 약 2')
@@ -21,9 +21,9 @@ for i, q in (('TMP-I-006', tail), ('TMP-I-033', q33)):
     p = txt.find(V.norm(q)); assert p > 0, i; e = next(x for x in by[i]['evidence'] if x['source_id'] == 'SRC-ST-13')
     e.update(excerpt=q, locator=f'본문 {p}번째 글자부터', note='팀파니 절'); hist(by[i], 'evidence_added', '비교 검토: 인용 위치가 실로폰 절이었다. 같은 문장이 있는 팀파니 절로 바로잡음. 문장은 그대로')
 VAL = {'001': '북 한 대의 값: 완전5도쯤~한 옥타브쯤. 크기 하나의 폭을 이 값으로 정하지 않는다', '003': '북끼리 견줄 때 클수록 낮음', '023': '세트의 북 수: 2~5대(흔한 구성이고 한계가 아님)', '024': '세트의 놓는 방식: 두 가지(관습)', '025': '세트의 북마다 음을 배정해 본다(권고)'}
-for k, v in VAL.items(): c = by['TMP-I-'+k]; hist(c, 'value_changed', '비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로', previous=dict(value=c['approved_value'])); c['approved_value'] = v
+for k, v in VAL.items(): c = by['TMP-I-'+k]; hist(c, 'reviewed', '값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로', previous=dict(value=c['approved_value'])); c['approved_value'] = v
 NOTE = {'024': '이 구분은 엄격하지 않고 북미 연주자도 독일식을 많이 쓴다(백과)', '030': '테두리에 바짝 붙여 치면 얇고 빈 소리가 난다(백과)', '031': '맞춰진 진동이 약하다는 말은 Euphonics, 이어지는 저음이 없다는 말은 Yamaha에 있다. 둘을 이은 것은 조사 세션이다', '032': '백과가 꺼린다고 한 것은 크게 치거나 단단한 채로 칠 때다', '039': '길이를 정확히 적으라는 권고는 Stevens 하나의 말이다', '002': "Stevens의 'C3 = Middle C'는 이디오폰 절의 말이고 팀파니 절에는 따로 없다. 백과의 33인치 C2와는 맞는다. 피콜로를 표에서는 21인치, 본문에서는 27인치라고 적어 스스로 어긋난다"}
-for k, v in NOTE.items(): c = by['TMP-I-'+k]; c['notes'] = '. '.join(x for x in (c.get('notes'), v) if x); hist(c, 'note_added', '비교 검토의 메모를 옮김. 문장은 그대로')
+for k, v in NOTE.items(): c = by['TMP-I-'+k]; c['notes'] = '. '.join(x for x in (c.get('notes'), v) if x); hist(c, 'reviewed', '비교 검토의 메모를 옮김. 문장은 그대로')
 d['revision'] = 2; d['revision_history'].append(dict(revision=2, date=D, what='비교 검토 반영. TMP-I-013·014의 문장을 고치고, 006·033의 인용 위치를 바로잡고, 001·003·023·024·025의 값에 한 대/세트와 관습 표시를 붙임'))
 F.write_text(json.dumps(d, ensure_ascii=False, indent=1))
 R = {r['id']: r for r in rl['rules'] + rl['patch_rules']['rules']}

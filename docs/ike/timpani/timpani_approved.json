@@ -1,0 +1,1012 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "timpani",
+ "profile_id": "profile.timpani.modern_pedal",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "b98159ae7d4e7dbb63707679c36148440e8c56ab0f7e65a17e9b7a18a7e3cc7f",
+  "revision": 2
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "TMP-I-001",
+    "field": "physical_limits.drum_compass",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "한 대가 낼 수 있는 폭은 크기와 모델에 따라 다르다. 자료가 적은 폭은 좁게는 완전5도쯤, 넓게는 한 옥타브쯤이다.",
+    "value": "북 한 대의 값: 완전5도쯤~한 옥타브쯤. 크기 하나의 폭을 이 값으로 정하지 않는다",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-003",
+    "field": "physical_limits.size_order",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "큰 북일수록 낮은 음을 낸다.",
+    "value": "북끼리 견줄 때 클수록 낮음",
+    "scope": "[세트] 크기가 다른 북을 견줄 때",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-006",
+    "field": "polyphony.set",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "여러 대를 함께 쳐 둘 이상의 음을 함께 낼 수 있다.",
+    "value": "세트의 여러 대를 함께 쳐 둘 이상의 음을 냄: 가능",
+    "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-009",
+    "field": "structure",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "그릇 모양의 몸통(케틀)에 막을 씌운 악기다. 말렛으로 막을 친다.",
+    "value": "케틀과 막 하나",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-010",
+    "field": "structure.kettle_material",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "몸통은 보통 구리로 만든다. 유리섬유(FRP)나 알루미늄으로 만든 것도 있다.",
+    "value": "구리가 보통",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-011",
+    "field": "structure.head_material",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "현대 악기의 막은 보통 마일라 같은 합성 재료다. 송아지 가죽 막도 쓴다.",
+    "value": "합성 막이 보통, 가죽도 있음",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-012",
+    "field": "physical_limits.size",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "현대 팀파니의 지름은 대략 50~80 cm(20~32인치)다.",
+    "value": "약 50~80 cm",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [
+     "세트에 흔히 쓰는 크기다. 33인치나 12인치 같은 특수한 크기도 있다(백과)"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-013",
+    "field": "physical_limits.pitch_from_kettle",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 이것이 팀파니 소리에 음높이의 느낌을 더한다.",
+    "value": "몇몇 진동만 배음 관계에 가까움",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-014",
+    "field": "physical_limits.partial_ratio",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "지름 마디가 하나인 진동을 기준으로 하면, 그 1.5배와 2배에 가까운 진동이 있다.",
+    "value": "지름 마디가 하나인 진동을 1로 놓으면 약 1.5와 약 2",
+    "scope": "[한 대] 현대 페달 팀파니. 두 자료가 적은 값이며, 귀에 들리는 음높이가 어느 진동인지는 정하지 않는다",
+    "conditions": [
+     "두 자료가 적은 값이다. 악기와 조율에 따라 달라질 수 있다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-016",
+    "field": "structure.pedal_types",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "페달을 제자리에 붙드는 방식은 잠그는 것(래칫, 클러치)과 스프링으로 균형을 잡는 것(밸런스 액션)으로 나뉜다.",
+    "value": "잠금식과 밸런스 액션",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-019",
+    "field": "physical_limits.pitch_drift",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "날씨나 습도에 따라 음높이가 달라져 조율을 다시 맞춰야 할 때가 있다.",
+    "value": "다시 맞춰야 할 때가 있음",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-027",
+    "field": "structure.mallets",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "말렛의 머리에는 펠트, 플란넬, 코르크 같은 재료를, 자루에는 나무나 대나무를 흔히 쓴다. 나무 머리의 말렛도 있다.",
+    "value": "펠트·플란넬·코르크·나무",
+    "scope": "[일반] 현대 관현악 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-039",
+    "field": "envelope.sustain",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "친 뒤 울림이 꽤 이어진다. 멈출 때를 악보의 길이로 정확히 적는 것이 좋다.",
+    "value": "울림이 이어짐. 초 단위 값은 모름",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-047",
+    "field": "notation.clef",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "보통 낮은음자리표로 적는다.",
+    "value": "낮은음자리표",
+    "scope": "[일반] 현대 관현악 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-048",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "음높이가 있는 타악기이고 막을 울리는 악기다.",
+    "value": "음높이가 있는 막 타악기",
+    "scope": "[일반] 현대 관현악 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-049",
+    "field": "name",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "timpani는 이탈리아어 timpano의 복수형이다. 독일어로는 Pauken이라 한다. 케틀드럼이라고도 부른다.",
+    "value": "팀파니(timpani), 파우켄, 케틀드럼",
+    "scope": "[일반] 현대 관현악 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "TMP-I-015",
+    "field": "techniques.pedal_tuning",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "페달로 막의 장력을 바꿔 음높이를 바꾼다. 막이 조이면 음이 오르고 느슨해지면 내려간다.",
+    "value": "장력을 올리면 음이 오름",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-017",
+    "field": "physical_limits.retune_faster",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "페달식은 볼트를 하나씩 조이는 방식보다 음을 빨리 바꾼다. 곡 중간에 조율을 바꾸는 음악에도 쓴다.",
+    "value": "페달식이 핸드 스크루보다 빠름",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-020",
+    "field": "techniques.glissando",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "치면서 페달을 움직여 글리산도를 낼 수 있다. 롤을 하면서도 할 수 있다.",
+    "value": "가능",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-022",
+    "field": "techniques.gliss_direction",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "올라가는 글리산도나 롤을 하면서 내는 글리산도가 보통 더 효과적이다. 롤 없이 내려가면 소리가 빨리 사라진다.",
+    "value": "올라가거나 롤과 함께",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-023",
+    "field": "physical_limits.set_count",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "한 사람이 보통 두 대에서 다섯 대를 함께 놓고 연주한다. 네 대를 보통으로 꼽는 자료가 있다.",
+    "value": "세트의 북 수: 2~5대(흔한 구성이고 한계가 아님)",
+    "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-024",
+    "field": "physical_limits.layout",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "놓는 차례는 두 가지다. 독일어권에서는 전통적으로 큰 북을 연주자의 오른쪽에 놓고, 다른 지역에서는 왼쪽에 놓는 일이 많다.",
+    "value": "세트의 놓는 방식: 두 가지(관습)",
+    "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-025",
+    "field": "physical_limits.assign",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "곡에 필요한 음들을 세트의 북에 나눌 수 있는지 작곡할 때 미리 살피는 것이 좋다.",
+    "value": "세트의 북마다 음을 배정해 본다(권고)",
+    "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-028",
+    "field": "techniques.mallet_change",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "연주자는 말렛을 바꿔 음색을 바꾼다.",
+    "value": "말렛에 따라 음색이 다름",
+    "scope": "[일반] 현대 관현악 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-029",
+    "field": "techniques.mallet_hardness",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "단단한 말렛은 부드러운 말렛보다 때리는 소리가 또렷하다.",
+    "value": "단단할수록 타격음이 또렷함",
+    "scope": "[일반] 타악기 말렛 전체의 말을 팀파니에 옮긴 것",
+    "conditions": [
+     "타악기 전체를 말하는 자료만 있다. 팀파니만 따로 견준 자료는 찾지 못했다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-030",
+    "field": "techniques.beating_spot",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "보통 막의 가운데가 아니라 가장자리에 가까운 곳을 친다.",
+    "value": "가운데와 가장자리 사이, 가장자리 쪽",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-031",
+    "field": "techniques.strike_spot",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "가운데를 치면 음높이를 만드는 진동이 약해져 팀파니다운 낮고 긴 울림이 나지 않는다.",
+    "value": "낮고 긴 울림이 없음",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-032",
+    "field": "techniques.shell",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "몸통(케틀)을 치는 것은 악기가 상할 수 있어 보통 피한다.",
+    "value": "피함",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-033",
+    "field": "techniques.roll",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "빠르게 되풀이해 쳐서 소리를 잇는 롤을 흔히 쓴다.",
+    "value": "빠른 반복 타격으로 소리를 이음",
+    "scope": "[일반] 현대 관현악 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-035",
+    "field": "techniques.tremolo",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "두 대를 빠르게 오가는 트레몰로도 할 수 있다.",
+    "value": "가능",
+    "scope": "[세트] 한 사람이 쓰는 여러 대의 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-037",
+    "field": "techniques.damping",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "막에 손을 가볍게 대어 울림을 멈춘다.",
+    "value": "손으로 막을 눌러 멈춤",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-038",
+    "field": "techniques.coperto",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "막에 천이나 작은 펠트, 가죽을 얹어 울림을 줄이는 연주법이 있다.",
+    "value": "천이나 뮤트를 얹음",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-045",
+    "field": "techniques.objects",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "막 위에 심벌 같은 물건을 올려놓고 내는 효과가 있다.",
+    "value": "심벌 등을 막에 올림",
+    "scope": "[한 대] 현대 페달 팀파니",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TMP-I-050",
+    "field": "role",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "관현악에서 박과 화음의 바탕음을 받치거나 낮은 선율을 겹치는 일을 흔히 맡는다. 앞에 나서기도 한다.",
+    "value": "박과 바탕음을 받침",
+    "scope": "[일반] 관현악",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TMP-I-051",
+    "field": "role.player",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "직업 관현악단의 팀파니 연주자에게는 보통 다른 악기를 맡기지 않는다.",
+    "value": "팀파니만 맡음",
+    "scope": "[일반] 직업 관현악단",
+    "conditions": [],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [
+    "TMP-I-046"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "이조 악보 만들기",
+    "악보 음과 소리 나는 음을 서로 환산하기",
+    "이조하지 않는 악기라고 말하기"
+   ],
+   "instead": "모든 음을 실음(MIDI 번호)으로만 다룬다. 악보가 필요하면 사용자에게 묻는다"
+  },
+  "range_general_midi": {
+   "unconfirmed": [
+    "TMP-I-002",
+    "TMP-I-004",
+    "TMP-I-005"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "악기 음역 안이라고 판정하기",
+    "음역에 맞춰 옥타브 옮기기"
+   ],
+   "instead": "패치에서 소리 나는 건반으로만 검사하고 '악기 음역 미확인'을 알린다"
+  },
+  "polyphony": {
+   "unconfirmed": [
+    "TMP-I-007",
+    "TMP-I-008"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "최대 동시 발음 수를 임의로 정하기",
+    "단선율 악기라고 말하기",
+    "미확인을 이유로 화음을 지우거나 줄이기"
+   ],
+   "instead": "voices의 texture와 max_voices를 따른다. 모르는 것은 모른다고 알리고, 사용자가 적은 화음은 그대로 둔다",
+   "voices": {
+    "texture": "polyphonic",
+    "texture_claims": [
+     "TMP-I-006"
+    ],
+    "guide": "여러 음을 함께 낼 수 있음. 화음을 막지 않는다. 최대 음 수는 max_voices를 본다",
+    "max_voices": {
+     "status": "unconfirmed",
+     "guide": "최대 동시 발음 수를 모른다. 숫자를 정하지 않고, 음 수를 이유로 음을 지우거나 줄이지 않는다"
+    },
+    "patch_limit": {
+     "status": "unconfirmed",
+     "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"
+    },
+    "engine_limit": {
+     "status": "configured",
+     "value": 256,
+     "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"
+    },
+    "note": "세트의 이야기다. 북 여러 대를 함께 쳐서 내는 음이다. 북 한 대가 한 번에 한 음높이만 내는지(TMP-I-007)와 한 사람이 칠 수 있는 최대 음 수(TMP-I-008)는 보류다. 음원의 발음 수와 엔진의 보이스 수는 다른 이야기다"
+   }
+  },
+  "techniques": {
+   "unconfirmed": [
+    "TMP-I-006",
+    "TMP-I-015",
+    "TMP-I-020",
+    "TMP-I-022",
+    "TMP-I-028",
+    "TMP-I-029",
+    "TMP-I-030",
+    "TMP-I-031",
+    "TMP-I-032",
+    "TMP-I-033",
+    "TMP-I-034",
+    "TMP-I-035",
+    "TMP-I-037",
+    "TMP-I-038",
+    "TMP-I-042",
+    "TMP-I-043",
+    "TMP-I-044",
+    "TMP-I-045"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "TMP-I-018",
+    "TMP-I-021",
+    "TMP-I-026",
+    "TMP-I-041"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TMP-I-001",
+     "field": "physical_limits.drum_compass",
+     "value": "북 한 대의 값: 완전5도쯤~한 옥타브쯤. 크기 하나의 폭을 이 값으로 정하지 않는다",
+     "conditions": []
+    },
+    {
+     "claim_id": "TMP-I-003",
+     "field": "physical_limits.size_order",
+     "value": "북끼리 견줄 때 클수록 낮음",
+     "conditions": []
+    },
+    {
+     "claim_id": "TMP-I-012",
+     "field": "physical_limits.size",
+     "value": "약 50~80 cm",
+     "conditions": [
+      "세트에 흔히 쓰는 크기다. 33인치나 12인치 같은 특수한 크기도 있다(백과)"
+     ]
+    },
+    {
+     "claim_id": "TMP-I-013",
+     "field": "physical_limits.pitch_from_kettle",
+     "value": "몇몇 진동만 배음 관계에 가까움",
+     "conditions": []
+    },
+    {
+     "claim_id": "TMP-I-014",
+     "field": "physical_limits.partial_ratio",
+     "value": "지름 마디가 하나인 진동을 1로 놓으면 약 1.5와 약 2",
+     "conditions": [
+      "두 자료가 적은 값이다. 악기와 조율에 따라 달라질 수 있다"
+     ]
+    },
+    {
+     "claim_id": "TMP-I-017",
+     "field": "physical_limits.retune_faster",
+     "value": "페달식이 핸드 스크루보다 빠름",
+     "conditions": []
+    },
+    {
+     "claim_id": "TMP-I-019",
+     "field": "physical_limits.pitch_drift",
+     "value": "다시 맞춰야 할 때가 있음",
+     "conditions": []
+    },
+    {
+     "claim_id": "TMP-I-023",
+     "field": "physical_limits.set_count",
+     "value": "세트의 북 수: 2~5대(흔한 구성이고 한계가 아님)",
+     "conditions": []
+    },
+    {
+     "claim_id": "TMP-I-024",
+     "field": "physical_limits.layout",
+     "value": "세트의 놓는 방식: 두 가지(관습)",
+     "conditions": []
+    },
+    {
+     "claim_id": "TMP-I-025",
+     "field": "physical_limits.assign",
+     "value": "세트의 북마다 음을 배정해 본다(권고)",
+     "conditions": []
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [
+    "TMP-I-040"
+   ],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TMP-I-039",
+     "field": "envelope.sustain",
+     "value": "울림이 이어짐. 초 단위 값은 모름",
+     "conditions": []
+    }
+   ]
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TMP-I-048",
+     "field": "family",
+     "value": "음높이가 있는 막 타악기",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [
+    "TMP-I-036"
+   ],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TMP-I-047",
+     "field": "notation.clef",
+     "value": "낮은음자리표",
+     "conditions": []
+    }
+   ]
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TMP-I-049",
+     "field": "name",
+     "value": "팀파니(timpani), 파우켄, 케틀드럼",
+     "conditions": []
+    }
+   ]
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "double_stop",
+   "label": "두 대를 함께 치기",
+   "instrument_claim": "TMP-I-006",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "pedal_tuning",
+   "label": "페달로 음 바꾸기",
+   "instrument_claim": "TMP-I-015",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TMP-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mallet_change",
+   "label": "말렛 바꾸기",
+   "instrument_claim": "TMP-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "strike_spot",
+   "label": "치는 자리 바꾸기",
+   "instrument_claim": "TMP-I-031",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "roll",
+   "label": "롤",
+   "instrument_claim": "TMP-I-033",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tremolo",
+   "label": "두 대를 오가는 트레몰로",
+   "instrument_claim": "TMP-I-035",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "damping",
+   "label": "손으로 울림 멈추기",
+   "instrument_claim": "TMP-I-037",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "coperto",
+   "label": "천이나 뮤트를 얹기",
+   "instrument_claim": "TMP-I-038",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "objects",
+   "label": "막 위에 물건 얹기",
+   "instrument_claim": "TMP-I-045",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "TMP-I-002",
+   "statement": "북의 지름마다 정해진 음역이 있다. Stevens 강의록은 32인치 C2~A2(B♭2), 28인치 F2~C3(D3), 25인치 B♭2~F3(G♭3), 23인치 D3~A3(B♭3), 21인치 F3~C4(D4)로 적는다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "제조사나 교본의 크기별 음역표 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-004",
+   "statement": "네 대로 된 세트의 음역은 D2쯤부터 G3이나 A3쯤까지다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "세트의 음역을 직접 말하는 비백과 단체 하나 더. 낮은 끝(C2, D2)과 높은 끝(G3, A3)이 자료마다 다름"
+  },
+  {
+   "claim_id": "TMP-I-005",
+   "statement": "피콜로 팀파니까지 다섯 대면 두 옥타브쯤이다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-007",
+   "statement": "한 대는 한 번에 한 음높이만 낸다.",
+   "verdict": "held",
+   "why": "inference_only",
+   "needed": "한 대로 두 음을 함께 낼 수 없다고 직접 말하는 자료"
+  },
+  {
+   "claim_id": "TMP-I-008",
+   "statement": "한 사람이 말렛 네 개를 쥐면 네 음까지 칠 수 있다. 한 손의 두 말렛은 이웃한 두 대만 칠 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "한계(limit)는 비백과 단체 둘이 필요"
+  },
+  {
+   "claim_id": "TMP-I-018",
+   "statement": "한 대의 조율을 바꾸는 데 적어도 5초를 두는 것이 좋다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "조율 시간을 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-021",
+   "statement": "글리산도의 양 끝 음은 한 북에서 낼 수 있어야 한다. 6도 안쪽이 좋다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "같은 북 안이라는 말과 6도라는 말이 각각 한 단체뿐"
+  },
+  {
+   "claim_id": "TMP-I-026",
+   "statement": "북마다 음역이 겹쳐 같은 음을 여러 북에서 낼 수 있고, 막이 팽팽한 정도에 따라 소리가 다르다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-034",
+   "statement": "롤은 거의 한 손씩 번갈아 치고, 높게 조율한 북일수록 더 빠르게 친다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "롤의 빠르기와 손의 차례를 말하는 비백과 자료"
+  },
+  {
+   "claim_id": "TMP-I-036",
+   "statement": "롤을 trill 기호로 적지 않는다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "팀파니 기보를 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-040",
+   "statement": "큰 북일수록 더 오래 울리고, 막을 팽팽하게 당기면 더 짧고 또렷하게 들린다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-041",
+   "statement": "치지 않은 팀파니가 다른 소리에 함께 울릴 수 있다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-042",
+   "statement": "거의 들리지 않는 여린 소리부터 합주 전체를 덮는 센 소리까지 셈여림의 폭이 넓다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-043",
+   "statement": "여린 소리가 오히려 어렵고 섬세함이 필요하다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-044",
+   "statement": "두 음을 함께 칠 때 음정이 좁으면 음을 알아듣기 어렵고, 3도보다 넓으면 따로 들린다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TMP-I-046",
+   "statement": "적은 음과 나는 음이 같다.",
+   "verdict": "held",
+   "why": "tertiary_only",
+   "needed": "이조하지 않는다고 직접 말하는 비백과 단체 둘"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 35,
+  "groups": {
+   "euphonics": {
+    "used_by": 4,
+    "used_ratio": 0.114,
+    "fails_without": 1,
+    "fails_ratio": 0.029,
+    "claims": [
+     "TMP-I-014"
+    ]
+   },
+   "hyperphysics": {
+    "used_by": 5,
+    "used_ratio": 0.143,
+    "fails_without": 2,
+    "fails_ratio": 0.057,
+    "claims": [
+     "TMP-I-011",
+     "TMP-I-014"
+    ]
+   },
+   "orchestre_metropolitain": {
+    "used_by": 2,
+    "used_ratio": 0.057,
+    "fails_without": 1,
+    "fails_ratio": 0.029,
+    "claims": [
+     "TMP-I-028"
+    ]
+   },
+   "philharmonia": {
+    "used_by": 3,
+    "used_ratio": 0.086,
+    "fails_without": 1,
+    "fails_ratio": 0.029,
+    "claims": [
+     "TMP-I-050"
+    ]
+   },
+   "stevens": {
+    "used_by": 12,
+    "used_ratio": 0.343,
+    "fails_without": 10,
+    "fails_ratio": 0.286,
+    "claims": [
+     "TMP-I-006",
+     "TMP-I-012",
+     "TMP-I-017",
+     "TMP-I-025",
+     "TMP-I-029",
+     "TMP-I-033",
+     "TMP-I-035",
+     "TMP-I-037",
+     "TMP-I-039",
+     "TMP-I-045"
+    ]
+   },
+   "tor": {
+    "used_by": 16,
+    "used_ratio": 0.457,
+    "fails_without": 13,
+    "fails_ratio": 0.371,
+    "claims": [
+     "TMP-I-003",
+     "TMP-I-006",
+     "TMP-I-019",
+     "TMP-I-022",
+     "TMP-I-025",
+     "TMP-I-029",
+     "TMP-I-032",
+     "TMP-I-033",
+     "TMP-I-035",
+     "TMP-I-038",
+     "TMP-I-045",
+     "TMP-I-050",
+     "TMP-I-051"
+    ]
+   },
+   "wikipedia": {
+    "used_by": 14,
+    "used_ratio": 0.4,
+    "fails_without": 8,
+    "fails_ratio": 0.229,
+    "claims": [
+     "TMP-I-019",
+     "TMP-I-022",
+     "TMP-I-024",
+     "TMP-I-032",
+     "TMP-I-037",
+     "TMP-I-038",
+     "TMP-I-039",
+     "TMP-I-051"
+    ]
+   },
+   "yamaha": {
+    "used_by": 19,
+    "used_ratio": 0.543,
+    "fails_without": 9,
+    "fails_ratio": 0.257,
+    "claims": [
+     "TMP-I-003",
+     "TMP-I-012",
+     "TMP-I-016",
+     "TMP-I-017",
+     "TMP-I-024",
+     "TMP-I-027",
+     "TMP-I-028",
+     "TMP-I-047",
+     "TMP-I-048"
+    ]
+   }
+  }
+ }
+}

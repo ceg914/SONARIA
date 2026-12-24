@@ -1,0 +1,547 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "timpani",
+ "date": "2026-12-24",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션 하나",
+  "reread": "바뀐 것만 받은 새 세션 둘",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 35,
+  "changed_by_verdict": [
+   "TMP-I-013",
+   "TMP-I-014"
+  ],
+  "ratio": 0.057,
+  "limit": 0.3,
+  "within_limit": true,
+  "patch": {
+   "total": 15,
+   "changed": [
+    "TMP-P-001",
+    "TMP-E-001",
+    "TMP-E-004"
+   ],
+   "ratio": 0.2
+  },
+  "rules": {
+   "total": 19,
+   "changed": [
+    "TMP-R-02",
+    "TMP-R-03",
+    "TPE-R-03",
+    "TPE-R-05"
+   ],
+   "ratio": 0.211
+  },
+  "all_items": {
+   "total": 69,
+   "changed": [
+    "TMP-I-013",
+    "TMP-I-014",
+    "TMP-P-001",
+    "TMP-E-001",
+    "TMP-E-004",
+    "TMP-R-02",
+    "TMP-R-03",
+    "TPE-R-03",
+    "TPE-R-05"
+   ],
+   "ratio": 0.13
+  },
+  "reworded_after_review": [
+   "TMP-I-013",
+   "TMP-I-014"
+  ],
+  "evidence_or_value_changed": [
+   "TMP-I-006",
+   "TMP-I-033",
+   "TMP-I-001",
+   "TMP-I-003",
+   "TMP-I-023",
+   "TMP-I-024",
+   "TMP-I-025"
+  ],
+  "note": "합격 여부는 앞 단계와 같이 악기 주장의 비율로 정한다. 음원 주장과 규칙의 비율도 함께 적는다. 보류 주장은 분모에 없다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_timpani.txt",
+  "usage": {
+   "seconds": 142,
+   "new_tokens": 126884,
+   "output_tokens": 18612
+  },
+  "claims": {
+   "TMP-I-001": {
+    "verdict": "agree"
+   },
+   "TMP-I-003": {
+    "verdict": "agree"
+   },
+   "TMP-I-006": {
+    "verdict": "agree",
+    "note": "Stevens의 '4 mallets can be requested' 문장은 실로폰 절(197행)과 팀파니 절(547행)에 모두 있다. 묶음에 보이는 문맥은 실로폰 절이다. 팀파니 절에도 같은 문장이 있어 근거는 유지되지만, 인용 위치를 547행으로 바로잡아야 한다."
+   },
+   "TMP-I-009": {
+    "verdict": "agree"
+   },
+   "TMP-I-010": {
+    "verdict": "agree"
+   },
+   "TMP-I-011": {
+    "verdict": "agree",
+    "note": "'보통'은 HyperPhysics가 직접 말한다. 백과도 플라스틱 막이 더 흔하다고 하며, 가죽 막을 더 좋아하는 직업 연주자가 많다고 덧붙인다."
+   },
+   "TMP-I-012": {
+    "verdict": "agree"
+   },
+   "TMP-I-013": {
+    "verdict": "restate",
+    "problem": "'다른 북보다'는 근거보다 넓다. Yamaha가 견준 것은 막이 둘인 보통의 북(ordinary drums)이다. 근거로 든 Euphonics의 같은 글은 타블라 같은 인도 북이 케틀드럼보다 두 배 많은 진동을 배음 관계로 맞춘다고 한다.",
+    "evidence": "texts/yam_mechanism002.txt: 'Timpani create a sense of pitch because they are constructed differently from ordinary drums.' / texts/eu_3_6_tuned_drums.txt: 'the champion makers of tuned drums come from India ... they manage to tune at least 8 of the natural frequencies into harmonic relations: twice as many as in the kettledrum.'",
+    "proposed_statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 막이 둘인 보통의 북보다 음높이가 뚜렷하다.",
+    "proposed_scope": "[한 대] 현대 페달 팀파니. 타블라처럼 음높이를 맞춘 다른 북과 견준 말이 아니다"
+   },
+   "TMP-I-014": {
+    "verdict": "restate",
+    "problem": "지름 마디 하나인 진동을 '음높이로 듣는 진동'이라고 단정했다. Euphonics는 이 진동을 비율의 기준으로만 쓰고 '없는 기음'의 경우라고 한다. HyperPhysics는 C3로 조율한 악기가 C2로 들릴 수도 있다고 한다. 이 예외가 조건과 메모에 없다.",
+    "evidence": "texts/eu_3_6_tuned_drums.txt: 'this is another case of a “missing fundamental”: there is no mode with frequency 1 in these terms.' / texts/hyp_timpani.txt: 'The missing fundamental effect might then give you the pitch C2 for the instrument.'",
+    "proposed_statement": "지름 마디가 하나인 진동을 기준으로 하면, 그 1.5배와 2배에 가까운 진동이 있다.",
+    "proposed_scope": "[한 대] 현대 페달 팀파니. 잰 악기 두 대의 값이며, 귀에 들리는 음높이가 어느 진동인지는 정하지 않는다"
+   },
+   "TMP-I-015": {
+    "verdict": "agree"
+   },
+   "TMP-I-016": {
+    "verdict": "agree",
+    "note": "백과는 스프링 대신 유압 실린더로 균형을 잡는 것도 있다고 한다. 반증 탐색에 이미 적혀 있다."
+   },
+   "TMP-I-017": {
+    "verdict": "agree"
+   },
+   "TMP-I-019": {
+    "verdict": "agree"
+   },
+   "TMP-I-020": {
+    "verdict": "agree"
+   },
+   "TMP-I-022": {
+    "verdict": "agree"
+   },
+   "TMP-I-023": {
+    "verdict": "agree",
+    "note": "Stevens의 팀파니 절에도 '4 drums are the norm and some smaller orchestras may have only 3'이 있다. 근거에 더할 수 있다."
+   },
+   "TMP-I-024": {
+    "verdict": "agree",
+    "note": "백과는 바로 뒤에서 이 구분이 엄격하지 않고 북미 연주자도 독일식을 많이 쓴다고 한다. '전통적으로'와 '일이 많다'가 있어 문장은 틀리지 않다. 메모에 예외를 적으면 좋다."
+   },
+   "TMP-I-025": {
+    "verdict": "agree"
+   },
+   "TMP-I-027": {
+    "verdict": "agree"
+   },
+   "TMP-I-028": {
+    "verdict": "agree"
+   },
+   "TMP-I-029": {
+    "verdict": "agree"
+   },
+   "TMP-I-030": {
+    "verdict": "agree",
+    "note": "가장자리에 바짝 붙여 치면 얇고 빈 소리가 난다는 말이 백과에 있다. 메모에 더하면 '가장자리 쪽'을 테두리 바로 옆으로 읽지 않는다."
+   },
+   "TMP-I-031": {
+    "verdict": "agree",
+    "note": "맞춰진 진동이 약하다는 말은 Euphonics, 이어지는 저음이 없다는 말은 Yamaha에 있다. 둘을 원인과 결과로 이은 것은 편집자의 연결이다."
+   },
+   "TMP-I-032": {
+    "verdict": "agree",
+    "note": "백과는 독주곡에서 쓰는 기법이며, 꺼리는 것은 크게 치거나 단단한 채로 칠 때라고 한다. '보통'이 있어 문장은 유지된다."
+   },
+   "TMP-I-033": {
+    "verdict": "agree",
+    "note": "묶음에 보이는 Stevens 문맥은 실로폰 절이다. 같은 문장이 팀파니 절(545행)에도 있으므로 인용 위치만 바로잡으면 된다."
+   },
+   "TMP-I-035": {
+    "verdict": "agree"
+   },
+   "TMP-I-037": {
+    "verdict": "agree"
+   },
+   "TMP-I-038": {
+    "verdict": "agree"
+   },
+   "TMP-I-039": {
+    "verdict": "agree",
+    "note": "길이를 정확히 적으라는 권고를 직접 말한 곳은 Stevens 하나다. 백과는 연주자가 귀와 악보로 길이를 정한다고 한다."
+   },
+   "TMP-I-045": {
+    "verdict": "agree"
+   },
+   "TMP-I-047": {
+    "verdict": "agree"
+   },
+   "TMP-I-048": {
+    "verdict": "agree"
+   },
+   "TMP-I-049": {
+    "verdict": "agree"
+   },
+   "TMP-I-050": {
+    "verdict": "agree"
+   },
+   "TMP-I-051": {
+    "verdict": "agree"
+   }
+  },
+  "patch": {
+   "TMP-P-001": {
+    "verdict": "restate",
+    "problem": "측정값에는 샘플 기준 건반 다섯 개(42·46·49·52·54)와 최대 6반음 이동만 있다. 서로 다른 북 다섯 대를 녹음했다는 근거는 없다. 한 대를 다시 조율해 녹음했을 수도 있다.",
+    "proposed_statement": "VSCO Timpani.sfz와 TimpaniRolls.sfz의 소리 나는 건반은 36~60번이다. 기준 건반 다섯 개(42·46·49·52·54)의 녹음을 최대 6반음 옮겨 쓴다. 북 몇 대를 녹음했는지는 확인되지 않았다."
+   },
+   "TMP-P-002": {
+    "verdict": "agree"
+   },
+   "TMP-P-003": {
+    "verdict": "agree",
+    "problem": "고칠 오류는 찾지 못했다. 다만 measurements.json에 VCSL 값이 없어 파일 수와 같은 파일 수는 확인할 수 없다. 204 = 34×3×2라는 셈만 맞다."
+   },
+   "TMP-P-004": {
+    "verdict": "agree",
+    "problem": "고칠 오류는 찾지 못했다. 다만 파일 이름 목록이 폴더에 없어 확인할 수 없다."
+   },
+   "TMP-E-001": {
+    "verdict": "restate",
+    "problem": "2.7 ms와 3.2 ms는 세기 100에서 잰 값인데 조건이 없다. 세기 40에서는 단타 4.8 ms, 롤 3.4 ms다.",
+    "proposed_statement": "VSCO 두 패치는 36~60번이 모두 소리 난다. 발음이 시작되는 시간의 중앙값은 세기 100에서 단타 2.7 ms, 롤 3.2 ms이고, 세기 40에서 단타 4.8 ms, 롤 3.4 ms다."
+   },
+   "TMP-E-002": {
+    "verdict": "agree"
+   },
+   "TMP-E-003": {
+    "verdict": "agree",
+    "problem": "숫자는 측정값과 같다. 다만 커지는 것은 전체 경향이다. 57번에서는 세기를 올려도 작아지는 곳이 있다(최대 단타 1.38 dB, 롤 2.27 dB). 한계 칸에 적으면 좋다."
+   },
+   "TMP-E-004": {
+    "verdict": "restate",
+    "problem": "'거의 그대로 울린다'는 같은 문장의 4.2~4.5 dB 감소와 맞지 않는다. 측정 판정도 '천천히 줄어듦'이다. 0.5~1.0초라는 구간은 측정 파일에 없어 확인할 수 없다.",
+    "proposed_statement": "건반을 떼고 0.5~1.0초 뒤의 크기는 누르고 있을 때보다 단타 4.2~4.5 dB, 롤 48~49 dB 작다. 단타는 건반을 떼어도 바로 멎지 않고, 누르고 있을 때보다 조금 작게 이어지며 천천히 줄어든다."
+   },
+   "TMP-E-005": {
+    "verdict": "agree",
+    "problem": "숫자는 맞다. 롤의 11~18초는 20 dB 줄 때까지의 시간(10.75~17.75초)이다. 그 기준을 적으면 분명하다."
+   },
+   "TMP-E-006": {
+    "verdict": "agree"
+   },
+   "TMP-E-007": {
+    "verdict": "agree"
+   },
+   "TMP-E-008": {
+    "verdict": "agree"
+   },
+   "TMP-E-009": {
+    "verdict": "agree"
+   },
+   "TMP-E-010": {
+    "verdict": "agree"
+   },
+   "TMP-E-011": {
+    "verdict": "agree"
+   }
+  },
+  "rules": {
+   "TMP-R-01": {
+    "verdict": "agree"
+   },
+   "TMP-R-02": {
+    "verdict": "restate",
+    "problem": "'셋 이상이면 말렛을 더 쥐거나 연주자를 늘려야 할 수 있다'는 근거 주장 TMP-I-006의 문장에 없다. 말렛 네 개의 이야기는 보류된 TMP-I-008이고, 연주자를 늘린다는 말은 백과에만 있다.",
+    "proposed_rule": "함께 울리는 두 음은 두 대에 나누어 칠 수 있다. 막지 않는다. 셋 이상이면 한 사람이 칠 수 있는 최대 음 수가 확인되지 않았다고 알리고, 연주 방법을 사용자에게 묻는다."
+   },
+   "TMP-R-03": {
+    "verdict": "weaken",
+    "problem": "근거 주장은 페달로 음을 바꾼다는 것과 곡 중간에 조율을 바꾸는 음악에도 쓴다는 것이다. 경고를 띄우는 conditional과 '드묾(uncommon)'을 받치지 않는다. 경고의 까닭이 될 시간(TMP-I-018)은 보류이고, Stevens는 선율로 쓰기를 너무 겁내지 말라고 한다.",
+    "proposed_rule": "한 대로 다른 음을 내려면 페달로 다시 조율해야 한다. 다시 조율하는 자리와 횟수를 표시만 하고, 쉴 틈이 있는지는 사용자가 정하게 한다. (enforcement: advisory, nature: musical, realistic: 표시만 한다)"
+   },
+   "TMP-R-04": {
+    "verdict": "agree"
+   },
+   "TMP-R-05": {
+    "verdict": "agree"
+   },
+   "TMP-R-06": {
+    "verdict": "agree"
+   },
+   "TMP-R-07": {
+    "verdict": "agree"
+   },
+   "TMP-R-08": {
+    "verdict": "agree"
+   },
+   "TMP-R-09": {
+    "verdict": "agree"
+   },
+   "TMP-R-10": {
+    "verdict": "agree"
+   },
+   "TMP-R-11": {
+    "verdict": "agree"
+   },
+   "TMP-R-12": {
+    "verdict": "agree"
+   },
+   "TMP-R-13": {
+    "verdict": "agree"
+   },
+   "TMP-R-14": {
+    "verdict": "agree"
+   },
+   "TPE-R-01": {
+    "verdict": "agree"
+   },
+   "TPE-R-02": {
+    "verdict": "agree"
+   },
+   "TPE-R-03": {
+    "verdict": "restate",
+    "problem": "'반음 안팎'은 일부 건반에만 맞다. 가까운 봉우리로 견주면 41~43번은 93~95센트, 48~50번은 113~114센트 차이지만, 44~47번은 26~28센트, 51~52번은 14센트다. 53~57번 단타에는 가까운 봉우리가 없다. TMP-E-002는 음높이를 판정하지 못했다고 한다.",
+    "proposed_rule": "VSCO의 단타와 롤은 같은 건반에서 가까운 봉우리의 자리가 다르다. 차이는 41~43번과 48~50번에서 반음 안팎, 44~47번과 51~52번에서 14~28센트쯤이고, 53~57번은 견줄 수 없다. 음높이는 판정하지 못했으므로 어느 쪽이 맞게 들리는지는 듣기 전에는 모른다."
+   },
+   "TPE-R-04": {
+    "verdict": "agree",
+    "problem": "숫자는 맞다. 속도층을 잰 건반은 38·48·57번뿐이고 48번에서는 크게 뛰지 않는다. 나머지 건반은 재지 않았다고 적으면 좋다."
+   },
+   "TPE-R-05": {
+    "verdict": "restate",
+    "problem": "근거 TMP-P-004는 VSCO와 VCSL의 파일 이름만 말하고, 그런 샘플이 있는지는 미확인이라고 한다. '어느 음원도'는 GM 음원 셋까지 넓힌 말이고, '고를 수 없다'는 미확인을 없음으로 바꾼 말이다.",
+    "proposed_rule": "VSCO와 VCSL의 팀파니 파일 이름에는 말렛의 종류가 없다. 말렛을 골라 쓰는 방법은 확인되지 않았다. GM 음원도 확인하지 않았다."
+   }
+  },
+  "mixing": [
+   "TMP-P-001: 음원의 기준 건반 다섯 개를 '북 다섯 대'라고 적어, 음원의 샘플 배치가 실제 악기 다섯 대의 세트처럼 읽힌다.",
+   "TMP-I-006과 TMP-I-033: 묶음에 보이는 Stevens 문맥이 실로폰 절이다. 팀파니 절에 같은 문장이 있어 판정은 바뀌지 않지만 인용 위치가 다른 악기를 가리킨다.",
+   "timpani_rel.json의 physical_limits: 한 대의 값(drum_compass, size)과 세트의 값(set_count, layout, assign)이 범위 표시 없이 한 목록에 섞여 있다."
+  ],
+  "release": [
+   "techniques.unconfirmed에 승인된 주장(TMP-I-006, 015, 020, 022, 028, 030~033, 035, 037, 038, 045)과 조건부 주장(029)이 보류 주장(034, 042~044)과 함께 들어 있다. instead의 '확인되지 않았음을 알리고 허용한다'를 따르면 확인된 롤, 글리산도, 댐핑도 미확인이라고 말하게 된다. 악기에서는 확인되었고 음원에서 되는지는 미확인이라고 나누어 적어야 한다.",
+   "TMP-I-006은 polyphony의 texture 근거로 쓰이면서 techniques에서는 unconfirmed에 있다. 같은 주장이 서로 다른 상태로 읽힌다.",
+   "physical_limits에 한계가 아닌 관습과 권고가 들어 있다. set_count '2~5대', layout '두 방식', assign '북마다 음을 배정해 본다'가 물리 한계로 읽힐 수 있다.",
+   "drum_compass '완전5도쯤~한 옥타브쯤'에 한 대의 값이라는 표시와 '크기 하나의 폭을 이 값으로 정하지 않는다'는 메모가 없다. 세트의 음역이나 모든 북의 폭으로 읽힐 수 있다.",
+   "partial_ratio '1 : 약 1.5 : 약 2'에 무엇이 1인지 적혀 있지 않다. 1을 귀에 들리는 음높이로 읽을 수 있다.",
+   "source_dependence의 yamaha claims에 TMP-I-049가 없다. 복수형과 Pauken을 말하는 비백과 근거는 Yamaha뿐이고 Philharmonia 인용은 kettledrums만 받친다. Yamaha를 빼면 주장의 대부분이 무너진다.",
+   "source_dependence는 배포 주장을 35개로 세지만 application에는 구조, 말렛 재료, 역할 주장(TMP-I-009, 010, 011, 016, 027, 050, 051)이 보이지 않는다. 다른 층에 있다면 그 자리를 밝혀야 한다."
+  ],
+  "missing": [
+   "승인·조건부 주장에는 nature 칸(fact/convention/limit)이 묶음에 보이지 않는다. T 등급과 physical/performance만 있어 nature가 맞는지는 확인할 수 없다.",
+   "새로 기준을 채우는 보류 주장은 찾지 못했다.",
+   "TMP-I-005(다섯 대면 두 옥타브쯤): Stevens 표의 32인치 아래 끝 C2와 21인치 위 끝 C4를 이으면 두 옥타브이고, 백과의 D2와 피콜로 C4는 22반음이다. 어긋나지는 않지만 계산으로 얻은 값이라 직접 말하는 단체 하나가 여전히 모자란다.",
+   "옥타브 계산: Stevens 표를 한 옥타브 올려 읽으면 32인치 C2~A2(B♭2), 28인치 F2~C3(D3), 25인치 B♭2~F3(G♭3), 23인치 D3~A3(B♭3), 21인치 F3~C4(D4)로 TMP-I-002와 같다. 다만 'C3 = Middle C'는 음높이가 있는 이디오폰 절(179행)의 말이고 팀파니 절에는 따로 밝힌 말이 없다. 백과의 33인치 C2와는 맞는다.",
+   "Stevens의 팀파니 절은 표에서 피콜로를 21인치로 적고 본문에서는 '27 inch piccolo timpani'라고 적어 스스로 어긋난다. TMP-I-039의 인용문 바로 앞이고 TMP-I-002의 근거와 같은 절이므로 메모에 적어야 한다.",
+   "Stevens는 페달을 바꾸는 자리를 총보와 파트보에 적으라고 한다('pedal changes should be notated in the score and in the parts'). 이 권고를 다룬 주장이나 규칙이 없다. 한 단체의 말이다."
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "TMP-I-001": [
+    "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로"
+   ],
+   "TMP-I-002": [
+    "비교 검토의 메모를 옮김. 문장은 그대로"
+   ],
+   "TMP-I-003": [
+    "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로"
+   ],
+   "TMP-I-006": [
+    "비교 검토: 인용 위치가 실로폰 절이었다. 같은 문장이 있는 팀파니 절로 바로잡음. 문장은 그대로",
+    "값의 표기를 고침. 재검토: 값만 읽으면 무엇이 가능한지 알 수 없다. 문장은 그대로"
+   ],
+   "TMP-I-013": [
+    "비교 검토: '다른 북보다'는 근거보다 넓다. Yamaha가 견준 것은 보통의 북이다",
+    "재검토: 다른 북과 견준 말을 받치는 인용문이 없다. 비교를 뺌"
+   ],
+   "TMP-I-014": [
+    "비교 검토: 이 진동을 음높이로 듣는다고 단정할 근거가 없다",
+    "재검토: '잰 악기 두 대'는 한 자료에서만 확인된다. '두 자료가 적은 값'으로 바꿈"
+   ],
+   "TMP-I-023": [
+    "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로"
+   ],
+   "TMP-I-024": [
+    "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+    "비교 검토의 메모를 옮김. 문장은 그대로"
+   ],
+   "TMP-I-025": [
+    "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로"
+   ],
+   "TMP-I-030": [
+    "비교 검토의 메모를 옮김. 문장은 그대로"
+   ],
+   "TMP-I-031": [
+    "비교 검토의 메모를 옮김. 문장은 그대로"
+   ],
+   "TMP-I-032": [
+    "비교 검토의 메모를 옮김. 문장은 그대로"
+   ],
+   "TMP-I-033": [
+    "비교 검토: 인용 위치가 실로폰 절이었다. 같은 문장이 있는 팀파니 절로 바로잡음. 문장은 그대로"
+   ],
+   "TMP-I-039": [
+    "비교 검토의 메모를 옮김. 문장은 그대로"
+   ]
+  },
+  "not_accepted": {
+   "techniques 칸의 미확인 표시": "배포 도구의 표시 방식이다. 도구를 고치지 않고 규칙 파일의 defaults.techniques에 읽는 법을 적음",
+   "physical_limits라는 칸 이름": "도구의 이름이다. 값에 관습·권고 표시를 붙이고 defaults.physical_limits에 적음",
+   "source_dependence에 TMP-I-049가 없음": "도구가 기준을 T3(비백과 하나)로 세어 Yamaha 없이도 채워진다고 본 것이다. 복수형과 Pauken의 근거는 Yamaha뿐이라는 점을 보고서에 적음",
+   "페달 변경을 총보에 적으라는 권고(Stevens)": "검토 뒤에 새 주장을 더하지 않았다. 다음 개정 후보로 적음",
+   "nature 칸을 묶음에서 볼 수 없음": "묶음의 형식이다. 값은 research.json에 있다"
+  }
+ },
+ "reread": {
+  "prompt": "docs/ike/prompts/reread_timpani.txt",
+  "usage": {
+   "seconds": 47,
+   "new_tokens": 22026,
+   "output_tokens": 6010
+  },
+  "claims": {
+   "TMP-I-001": {
+    "verdict": "agree",
+    "note": "넓은 끝(한 옥타브)을 직접 말하는 자료는 Yamaha 하나다. Stevens 표는 괄호까지 넣어도 단7도다. 문장이 '자료가 적은 폭'이라고 했으므로 사실과 어긋나지 않는다."
+   },
+   "TMP-I-003": {
+    "verdict": "agree"
+   },
+   "TMP-I-006": {
+    "verdict": "agree",
+    "note": "문장과 T1은 근거(tor, stevens)와 맞는다. 다만 배포되는 값 '가능'만 읽으면 무엇이 가능한지, 한 대의 말인지 세트의 말인지 알 수 없다. '세트의 여러 대를 함께 쳐 둘 이상의 음을 냄: 가능'처럼 적으면 분명하다."
+   },
+   "TMP-I-013": {
+    "verdict": "restate",
+    "problem": "둘째 문장의 '막이 둘인 보통의 북보다 음높이가 뚜렷하다'는 비교가 근거에 없다. 인용문과 앞뒤 원문 어디에도 막이 둘인 북과 견준 말이 없다. 첫 문장과 배포되는 값은 근거와 맞는다.",
+    "evidence": "Euphonics: 'a few of the natural frequencies fall close to harmonic relationships'. Yamaha: 'adds a sense of pitch to the sound of the timpani'. HyperPhysics: 'further influenced by the enclosed air cavity'. 셋 다 다른 북과의 비교가 아니다.",
+    "proposed_statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 이것이 팀파니 소리에 음높이의 느낌을 더한다.",
+    "note": "비교를 빼면 범위의 '타블라처럼 … 견준 말이 아니다'도 필요 없다. 비교를 남기려면 그것을 직접 말하는 인용문을 붙여야 한다."
+   },
+   "TMP-I-014": {
+    "verdict": "agree",
+    "note": "1.504와 2.00(HyperPhysics), 3/2와 4/2(Euphonics)로 값은 맞는다. 다만 '잰 악기 두 대의 값'은 절반만 확인된다. HyperPhysics는 'Measured timpani'라고 적었지만, Euphonics 그림 4의 값이 실제로 잰 것인지는 이 묶음의 발췌로 확인할 수 없다. '두 자료가 적은 값'이 안전하다. HyperPhysics의 P가 지름 마디 하나인 진동이라는 말도 발췌에는 없다."
+   },
+   "TMP-I-023": {
+    "verdict": "agree",
+    "note": "tor와 orchestre_metropolitain이 같은 사이트여도 yamaha와 tor만으로 T2를 채운다."
+   },
+   "TMP-I-024": {
+    "verdict": "agree",
+    "note": "비백과 단체는 yamaha 하나이고 백과가 더해져 T2 기준에 맞는다."
+   },
+   "TMP-I-025": {
+    "verdict": "agree",
+    "note": "직접 권하는 자료는 tor다. Stevens는 어느 북에서 칠지 알고 있어야 한다는 말로 뒷받침한다."
+   },
+   "TMP-I-033": {
+    "verdict": "agree",
+    "note": "'흔히'는 tor가 말한다. Stevens는 빠른 반복음이고 효과적이라고 말한다."
+   },
+   "TMP-P-001": {
+    "verdict": "agree",
+    "note": "기준 건반 다섯 개는 자료와 맞고, 36→42와 60→54로 최대 6반음도 맞는다. 소리 나는 건반이 36~60번이라는 것은 묶음에 건반별 기록이 없어 직접 확인하지 못했다."
+   },
+   "TMP-E-001": {
+    "verdict": "agree",
+    "note": "중앙값 네 개(2.7, 3.2, 4.8, 3.4 ms)는 측정값과 맞는다. 36~60번이 모두 소리 난다는 말은 건반별 기록이 없어 직접 확인하지 못했다."
+   },
+   "TMP-E-002": {
+    "verdict": "agree",
+    "note": "롤 -65~+55센트, 단타 41~52번 -55~+81센트, 53~57번 단타에 가까운 봉우리가 없다는 것(약 +733센트)은 측정값과 맞는다. 15건반에서 두 방법이 어긋났다는 것, 49·50번의 FAIL과 +729센트는 묶음에 원자료가 없어 확인할 수 없다."
+   },
+   "TMP-E-004": {
+    "verdict": "agree",
+    "note": "단타 4.2~4.5 dB, 롤 48.3~49.3 dB로 맞는다. 잰 건반은 42·46·49·52·54번 다섯 개다."
+   },
+   "TMP-E-012": {
+    "verdict": "agree",
+    "note": "열 조건의 합이 178번이고 두 오류 수가 모두 0이다. VSCO 단타로 했다는 것은 측정값에 적혀 있지 않아 확인하지 못했다."
+   }
+  },
+  "rules": {
+   "TMP-R-02": {
+    "verdict": "agree"
+   },
+   "TMP-R-03": {
+    "verdict": "agree",
+    "problem": "고칠 정도는 아니다. '다른 북에 맡기는 안'은 근거로 적은 TMP-I-015와 017에 없고 TMP-I-025가 뒷받침하므로 근거에 TMP-I-025를 더하는 것이 좋다."
+   },
+   "TPE-R-03": {
+    "verdict": "agree"
+   },
+   "TPE-R-05": {
+    "verdict": "agree"
+   }
+  },
+  "not_targets": {
+   "note": "규칙의 근거로 문장만 실은 주장이다. 인용문을 주지 않았으므로 hold는 확인할 수 없다는 뜻이다. 앞의 비교 검토에서 근거와 함께 판정했거나 이미 보류다",
+   "claims": {
+    "TMP-I-008": {
+     "verdict": "hold",
+     "problem": "이미 보류된 주장이며 보류가 맞다. 묶음에서 말렛 네 개를 말하는 비백과 단체는 stevens 하나이고, 최대 네 음이라고 직접 적은 문장은 없다.",
+     "evidence": "Stevens: '4 mallets can be requested for multiple notes and chords … the two mallets on adjacent drums'"
+    },
+    "TMP-I-015": {
+     "verdict": "hold",
+     "problem": "이 주장의 근거 목록이 묶음에 없어 T등급과 둘째 문장(조이면 오르고 느슨해지면 내려감)을 확인할 수 없다. 틀렸다는 뜻은 아니다.",
+     "evidence": "다른 주장의 앞뒤 원문에서 첫 문장만 뒷받침된다. HyperPhysics: 'The tension may be altered by means of a footpedal'. tor: 'A pivoting foot pedal controls the specific pitch of each drum'",
+     "note": "규칙의 근거로만 실린 주장이다. 기존 승인을 뒤집을 반대 근거는 없다."
+    },
+    "TMP-I-017": {
+     "verdict": "hold",
+     "problem": "이 주장의 근거 목록이 묶음에 없어 페달식이 더 빠르다는 말과 곡 중간에 조율을 바꾸는 음악에 쓴다는 말을 확인할 수 없다. 틀렸다는 뜻은 아니다.",
+     "evidence": "앞뒤 원문에는 볼트를 하나씩 돌리는 일이 'laborious process'라는 백과의 말만 있다.",
+     "note": "규칙의 근거로만 실린 주장이다. 기존 승인을 뒤집을 반대 근거는 없다."
+    },
+    "TMP-I-018": {
+     "verdict": "hold",
+     "problem": "이미 보류된 주장이다. 5초를 뒷받침하는 인용문이 묶음에 없다."
+    },
+    "TMP-P-004": {
+     "verdict": "hold",
+     "problem": "VSCO와 VCSL의 파일 이름 목록이 묶음에 없어 확인할 수 없다. 틀렸다는 뜻은 아니다.",
+     "note": "규칙의 근거로만 실린 주장이다."
+    }
+   }
+  },
+  "second": {
+   "usage": {
+    "seconds": 11,
+    "new_tokens": 5941,
+    "output_tokens": 1182
+   },
+   "claims": {
+    "TMP-I-006": {
+     "verdict": "agree",
+     "note": "비백과 단체 둘이 직접 받친다. SRC-TOR-DRUMS는 북 두 대를 동시에 칠 수 있다고 하고, SRC-ST-13은 말렛 4개로 여러 음과 화음을 요구할 수 있다고 한다. 문장·범위·값이 모두 세트의 말로 맞는다. 안내문에 나온 TMP-P, TMP-E, TPE-R 항목은 packet.md에 없어 확인할 수 없다."
+    },
+    "TMP-I-013": {
+     "verdict": "agree",
+     "note": "'몇몇'은 Euphonics의 'a few of the natural frequencies'와 맞고, 음높이의 느낌은 Yamaha 문장과 맞는다. Yamaha의 '정수배'보다 좁게 적은 것도 근거에 맞는다."
+    },
+    "TMP-I-014": {
+     "verdict": "agree",
+     "note": "Euphonics의 2 : 약 3 : 약 4는 1 : 약 1.5 : 약 2와 같고, HyperPhysics의 P 1.00, Q 1.504, S 2.00과도 맞는다. 다만 HyperPhysics의 P가 지름 마디가 하나인 진동이라는 말은 packet.md에 보이는 부분에 없어 확인할 수 없다. 기준 진동의 이름은 Euphonics만 직접 받친다. 조건부 판정은 알맞다."
+    }
+   },
+   "rules": {
+    "TMP-R-03": {
+     "verdict": "agree"
+    }
+   }
+  }
+ }
+}

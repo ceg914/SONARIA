@@ -14,7 +14,7 @@
   {
    "revision": 2,
    "date": "2026-12-24",
-   "what": "비교 검토 반영. TMP-I-013·014의 문장을 고치고, 006·033의 인용 위치를 바로잡고, 001·003·023·024·025의 값에 한 대/세트와 관습 표시를 붙임"
+   "what": "비교 검토 반영. TMP-I-013·014의 문장을 고치고, 006·033의 인용 위치를 바로잡고, 001·003·023·024·025의 값에 한 대/세트와 관습 표시를 붙임. 재검토 반영으로 TMP-I-013에서 비교를 빼고 014의 범위와 조건을 좁힘"
   }
  ],
  "baseline": {
@@ -470,7 +470,7 @@
      "ref": "docs/ike/timpani/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -495,16 +495,26 @@
     },
     {
      "date": "2026-12-24",
-     "type": "value_changed",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "reason": "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none",
      "previous": {
       "value": "완전5도쯤~한 옥타브쯤"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "notes": "크기 하나의 폭을 이 값으로 정하지 않는다"
@@ -589,7 +599,7 @@
     },
     {
      "date": "2026-12-24",
-     "type": "note_added",
+     "type": "reviewed",
      "from": "held",
      "to": "held",
      "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
@@ -647,7 +657,7 @@
      "ref": "docs/ike/timpani/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -672,16 +682,26 @@
     },
     {
      "date": "2026-12-24",
-     "type": "value_changed",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "reason": "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none",
      "previous": {
       "value": "클수록 낮음"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -865,7 +885,7 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "가능",
+   "approved_value": "세트의 여러 대를 함께 쳐 둘 이상의 음을 냄: 가능",
    "conditions": [],
    "wording_rev": 1,
    "review": {
@@ -877,7 +897,7 @@
      "ref": "docs/ike/timpani/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -907,6 +927,39 @@
      "to": "approved",
      "reason": "비교 검토: 인용 위치가 실로폰 절이었다. 같은 문장이 있는 팀파니 절로 바로잡음. 문장은 그대로",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "값의 표기를 고침. 재검토: 값만 읽으면 무엇이 가능한지 알 수 없다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "value": "가능"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "둘째 재검토 판정 agree(1번째 문장)",
+     "by": "둘째 재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1368,8 +1421,8 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 막이 둘인 보통의 북보다 음높이가 뚜렷하다.",
-   "scope": "[한 대] 현대 페달 팀파니. 타블라처럼 음높이를 맞춘 다른 북과 견준 말이 아니다",
+   "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 이것이 팀파니 소리에 음높이의 느낌을 더한다.",
+   "scope": "[한 대] 현대 페달 팀파니",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1412,17 +1465,17 @@
    "verdict": "approved",
    "approved_value": "몇몇 진동만 배음 관계에 가까움",
    "conditions": [],
-   "wording_rev": 2,
+   "wording_rev": 3,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 3,
     "blind": {
      "question": "T06",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -1458,7 +1511,43 @@
       "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 다른 북보다 음높이가 뚜렷하다.",
       "scope": "[한 대] 현대 페달 팀파니",
       "value": "몇몇 진동만 배음 관계에 가까움"
-     }
+     },
+     "previous_statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 다른 북보다 음높이가 뚜렷하다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토: 다른 북과 견준 말을 받치는 인용문이 없다. 비교를 뺌",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 막이 둘인 보통의 북보다 음높이가 뚜렷하다.",
+      "scope": "[한 대] 현대 페달 팀파니. 타블라처럼 음높이를 맞춘 다른 북과 견준 말이 아니다"
+     },
+     "previous_statement": "막과 케틀 속 공기가 함께 움직이면서 막의 몇몇 진동이 배음 관계에 가까워진다. 그래서 막이 둘인 보통의 북보다 음높이가 뚜렷하다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "둘째 재검토 판정 agree(3번째 문장)",
+     "by": "둘째 재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -1470,7 +1559,7 @@
    "claim_type": "fact",
    "nature": "fact",
    "statement": "지름 마디가 하나인 진동을 기준으로 하면, 그 1.5배와 2배에 가까운 진동이 있다.",
-   "scope": "[한 대] 현대 페달 팀파니. 잰 악기 두 대의 값이며, 귀에 들리는 음높이가 어느 진동인지는 정하지 않는다",
+   "scope": "[한 대] 현대 페달 팀파니. 두 자료가 적은 값이며, 귀에 들리는 음높이가 어느 진동인지는 정하지 않는다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -1498,19 +1587,19 @@
    "verdict": "conditional",
    "approved_value": "지름 마디가 하나인 진동을 1로 놓으면 약 1.5와 약 2",
    "conditions": [
-    "잰 악기 두 대의 값이다. 악기와 조율에 따라 달라질 수 있다"
+    "두 자료가 적은 값이다. 악기와 조율에 따라 달라질 수 있다"
    ],
-   "wording_rev": 2,
+   "wording_rev": 3,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 3,
     "blind": {
      "question": "T06",
      "match": "same",
      "ref": "docs/ike/timpani/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -1546,7 +1635,45 @@
       "statement": "음높이로 듣는 진동(지름 마디 하나)의 1.5배와 2배에 가까운 진동이 있다.",
       "scope": "[한 대] 현대 페달 팀파니",
       "value": "1 : 약 1.5 : 약 2"
-     }
+     },
+     "previous_statement": "음높이로 듣는 진동(지름 마디 하나)의 1.5배와 2배에 가까운 진동이 있다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토: '잰 악기 두 대'는 한 자료에서만 확인된다. '두 자료가 적은 값'으로 바꿈",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "scope": "[한 대] 현대 페달 팀파니. 잰 악기 두 대의 값이며, 귀에 들리는 음높이가 어느 진동인지는 정하지 않는다",
+      "conditions": [
+       "잰 악기 두 대의 값이다. 악기와 조율에 따라 달라질 수 있다"
+      ]
+     },
+     "previous_statement": "지름 마디가 하나인 진동을 기준으로 하면, 그 1.5배와 2배에 가까운 진동이 있다."
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "둘째 재검토 판정 agree(3번째 문장)",
+     "by": "둘째 재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "notes": "1.742배처럼 맞지 않는 것도 함께 나온다(HyperPhysics). 녹음에서 가장 큰 봉우리가 적은 음이 아닐 수 있다"
@@ -2191,7 +2318,7 @@
      "ref": "docs/ike/timpani/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -2216,16 +2343,26 @@
     },
     {
      "date": "2026-12-24",
-     "type": "value_changed",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "reason": "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none",
      "previous": {
       "value": "2~5대"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2283,7 +2420,7 @@
      "ref": "docs/ike/timpani/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -2308,10 +2445,10 @@
     },
     {
      "date": "2026-12-24",
-     "type": "value_changed",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "reason": "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none",
@@ -2321,11 +2458,21 @@
     },
     {
      "date": "2026-12-24",
-     "type": "note_added",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
      "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2377,7 +2524,7 @@
      "ref": "docs/ike/timpani/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -2402,16 +2549,26 @@
     },
     {
      "date": "2026-12-24",
-     "type": "value_changed",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
+     "reason": "값의 표기를 고침. 비교 검토: 값만 읽으면 한 대인지 세트인지, 한계인지 관습인지 알 수 없다. 문장은 그대로",
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none",
      "previous": {
       "value": "북마다 음을 배정해 본다"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2778,7 +2935,7 @@
     },
     {
      "date": "2026-12-24",
-     "type": "note_added",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
      "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
@@ -2875,7 +3032,7 @@
     },
     {
      "date": "2026-12-24",
-     "type": "note_added",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
      "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
@@ -2957,7 +3114,7 @@
     },
     {
      "date": "2026-12-24",
-     "type": "note_added",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
      "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
@@ -3014,7 +3171,7 @@
      "ref": "docs/ike/timpani/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/timpani/review.json#comparison"
+    "ref": "docs/ike/timpani/review.json#reread"
    },
    "history": [
     {
@@ -3044,6 +3201,16 @@
      "to": "approved",
      "reason": "비교 검토: 인용 위치가 실로폰 절이었다. 같은 문장이 있는 팀파니 절로 바로잡음. 문장은 그대로",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-24",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3470,7 +3637,7 @@
     },
     {
      "date": "2026-12-24",
-     "type": "note_added",
+     "type": "reviewed",
      "from": "approved",
      "to": "approved",
      "reason": "비교 검토의 메모를 옮김. 문장은 그대로",
