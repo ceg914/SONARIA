@@ -1,0 +1,1104 @@
+{
+ "schema": "ike.octave_check.v1",
+ "script": "docs/ike/tools/ike_octave_check.py",
+ "rows": [
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_A2_v1_1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 3.1,
+   "half_vs_whole_db": -47.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_B1_v1_1.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 11.8,
+   "half_vs_whole_db": -51.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_B3_v1_1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 1.7,
+   "half_vs_whole_db": -39.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_C1_v1_1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": 6.9,
+   "half_vs_whole_db": -40.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_C3_v1_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 12.0,
+   "half_vs_whole_db": -50.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_D2_v1_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 0.5,
+   "half_vs_whole_db": -45.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_D4_v1_1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 9.3,
+   "half_vs_whole_db": -40.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_E1_v1_1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -7.7,
+   "half_vs_whole_db": -42.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_E1_v1_2.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -3.1,
+   "half_vs_whole_db": -45.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_E3_v1_1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 5.7,
+   "half_vs_whole_db": -50.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_F2_v1_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -7.4,
+   "half_vs_whole_db": -33.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_F4_v1_1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 10.8,
+   "half_vs_whole_db": -31.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_G1_v1_1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 11.6,
+   "half_vs_whole_db": -35.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_G3_v1_1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 3.6,
+   "half_vs_whole_db": -42.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_A2_v3_1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 8.1,
+   "half_vs_whole_db": -52.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_B1_v3_1.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 15.0,
+   "half_vs_whole_db": -55.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_B3_v3_1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 1.2,
+   "half_vs_whole_db": -40.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_C1_v3_1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": 2.2,
+   "half_vs_whole_db": -38.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_C3_v3_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 14.0,
+   "half_vs_whole_db": -51.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_D2_v3_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 1.7,
+   "half_vs_whole_db": -54.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_D4_v3_1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 7.6,
+   "half_vs_whole_db": -39.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_E1_v3_1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -6.0,
+   "half_vs_whole_db": -39.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_E3_v3_1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 1.8,
+   "half_vs_whole_db": -49.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_F2_v3_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -5.1,
+   "half_vs_whole_db": -37.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_F4_v3_1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 6.8,
+   "half_vs_whole_db": -34.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_G1_v3_1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": -4.4,
+   "half_vs_whole_db": -49.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "susvib_G3_v3_1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 7.3,
+   "half_vs_whole_db": -47.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_A2_v1_1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 4.6,
+   "half_vs_whole_db": -27.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_B1_v1_1.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": -5.6,
+   "half_vs_whole_db": -28.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_B3_v1_1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 2.4,
+   "half_vs_whole_db": -37.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_C3_v1_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 3.9,
+   "half_vs_whole_db": -28.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_D2_v1_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": -14.1,
+   "half_vs_whole_db": -39.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_D4_v1_1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 2.0,
+   "half_vs_whole_db": -32.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_E1_v1_1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -3.3,
+   "half_vs_whole_db": -27.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_E3_v1_1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": -0.9,
+   "half_vs_whole_db": -37.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_F2_v1_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -12.9,
+   "half_vs_whole_db": -33.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_F4_v1_1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 7.4,
+   "half_vs_whole_db": -31.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_G1_v1_1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": -0.5,
+   "half_vs_whole_db": -25.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_G3_v1_1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 7.0,
+   "half_vs_whole_db": -26.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_A2_v2_1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 5.3,
+   "half_vs_whole_db": -27.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_B2_v2_1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 1.7,
+   "half_vs_whole_db": -3.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_B3_v2_1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 9.1,
+   "half_vs_whole_db": -33.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_C1_v2_1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": 6.3,
+   "half_vs_whole_db": -31.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_C3_v2_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 5.6,
+   "half_vs_whole_db": -26.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_D2_v2_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 3.5,
+   "half_vs_whole_db": -30.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_D4_v2_1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 7.6,
+   "half_vs_whole_db": -25.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_E1_v2_1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -3.6,
+   "half_vs_whole_db": -19.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_E3_v2_1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 6.1,
+   "half_vs_whole_db": -28.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_F2_v2_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -4.3,
+   "half_vs_whole_db": -27.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_F4_v2_1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 1.7,
+   "half_vs_whole_db": -28.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_G1_v2_1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 1.6,
+   "half_vs_whole_db": -26.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "trem_G3_v2_1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 9.2,
+   "half_vs_whole_db": -25.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_A2_v1_RR1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 12.3,
+   "half_vs_whole_db": -42.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B1_v1_RR1.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 14.9,
+   "half_vs_whole_db": -49.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B3_v1_RR1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 22.3,
+   "half_vs_whole_db": -64.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C1_v1_RR1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -2.2,
+   "half_vs_whole_db": -37.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C3_v1_RR1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 12.8,
+   "half_vs_whole_db": -35.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D2_v1_RR1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 0.9,
+   "half_vs_whole_db": -41.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D4_v1_RR1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 16.7,
+   "half_vs_whole_db": -48.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E1_v1_RR1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -2.6,
+   "half_vs_whole_db": -44.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E3_v1_RR1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 13.6,
+   "half_vs_whole_db": -48.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F2_v1_RR1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 3.7,
+   "half_vs_whole_db": -35.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F4_v1_RR1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 8.3,
+   "half_vs_whole_db": -43.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G1_v1_RR1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 0.4,
+   "half_vs_whole_db": -43.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G3_v1_RR1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 18.4,
+   "half_vs_whole_db": -41.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_A2_v2_RR1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 10.2,
+   "half_vs_whole_db": -51.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B1_v2_RR1.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 1.9,
+   "half_vs_whole_db": -28.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B3_v2_RR1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 17.7,
+   "half_vs_whole_db": -59.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C1_v2_RR1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -12.8,
+   "half_vs_whole_db": -39.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C3_v2_RR1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 13.1,
+   "half_vs_whole_db": -45.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D2_v2_RR1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": -2.3,
+   "half_vs_whole_db": -47.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D4_v2_RR1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 12.9,
+   "half_vs_whole_db": -27.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E1_v2_RR1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": 7.0,
+   "half_vs_whole_db": -34.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E3_v2_RR1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 12.0,
+   "half_vs_whole_db": -52.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F2_v2_RR1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 4.3,
+   "half_vs_whole_db": -33.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F4_v2_RR1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 2.5,
+   "half_vs_whole_db": -31.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G1_v2_RR1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 9.0,
+   "half_vs_whole_db": -39.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G3_v2_RR1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 19.9,
+   "half_vs_whole_db": -47.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_A2_v1_RR2.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 20.3,
+   "half_vs_whole_db": -48.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B1_v1_RR2.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 15.3,
+   "half_vs_whole_db": -36.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B3_v1_RR2.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 16.3,
+   "half_vs_whole_db": -57.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C1_v1_RR2.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": 4.7,
+   "half_vs_whole_db": -51.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C3_v1_RR2.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 8.8,
+   "half_vs_whole_db": -42.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D2_v1_RR2.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 9.8,
+   "half_vs_whole_db": -42.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D4_v1_RR2.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 20.9,
+   "half_vs_whole_db": -44.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E1_v1_RR2.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": 4.1,
+   "half_vs_whole_db": -37.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E3_v1_RR2.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 16.9,
+   "half_vs_whole_db": -51.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F2_v1_RR2.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 2.8,
+   "half_vs_whole_db": -34.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F4_v1_RR2.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 6.2,
+   "half_vs_whole_db": -23.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G1_v1_RR2.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 7.3,
+   "half_vs_whole_db": -45.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G3_v1_RR2.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 20.4,
+   "half_vs_whole_db": -41.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_A2_v2_RR2.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 10.9,
+   "half_vs_whole_db": -54.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B1_v2_RR2.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 15.7,
+   "half_vs_whole_db": -50.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_B3_v2_RR2.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 14.1,
+   "half_vs_whole_db": -49.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C1_v2_RR2.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -10.6,
+   "half_vs_whole_db": -40.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_C3_v2_RR2.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 17.4,
+   "half_vs_whole_db": -35.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D2_v2_RR2.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": -1.3,
+   "half_vs_whole_db": -48.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_D4_v2_RR2.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 14.6,
+   "half_vs_whole_db": -35.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E1_v2_RR2.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -3.6,
+   "half_vs_whole_db": -30.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_E3_v2_RR2.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 12.0,
+   "half_vs_whole_db": -52.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F2_v2_RR2.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 2.1,
+   "half_vs_whole_db": -34.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_F4_v2_RR2.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 6.8,
+   "half_vs_whole_db": -37.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G1_v2_RR2.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 6.9,
+   "half_vs_whole_db": -40.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "spic_G3_v2_RR2.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 16.2,
+   "half_vs_whole_db": -55.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_A2_v1_RR1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 21.0,
+   "half_vs_whole_db": -42.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B1_v1_RR1.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 13.9,
+   "half_vs_whole_db": -43.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B3_v1_RR1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 51.0,
+   "half_vs_whole_db": -53.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C1_v1_RR1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": 1.7,
+   "half_vs_whole_db": -25.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C3_v1_RR1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 25.9,
+   "half_vs_whole_db": -40.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D2_v1_RR1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": -0.4,
+   "half_vs_whole_db": -42.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D4_v1_RR1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 32.4,
+   "half_vs_whole_db": -27.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E1_v1_RR1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": 8.2,
+   "half_vs_whole_db": -28.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E3_v1_RR1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 14.7,
+   "half_vs_whole_db": -32.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F2_v1_RR1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -5.0,
+   "half_vs_whole_db": -22.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F4_v1_RR1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 19.5,
+   "half_vs_whole_db": -4.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G1_v1_RR1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 22.3,
+   "half_vs_whole_db": -44.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G3_v1_RR1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 13.1,
+   "half_vs_whole_db": -36.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_A2_v2_RR1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 14.6,
+   "half_vs_whole_db": -36.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B1_v2_RR1.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 7.3,
+   "half_vs_whole_db": -33.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B3_v2_RR1.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 32.6,
+   "half_vs_whole_db": -35.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C1_v2_RR1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -15.5,
+   "half_vs_whole_db": -37.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C3_v2_RR1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 14.2,
+   "half_vs_whole_db": -39.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D2_v2_RR1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 4.8,
+   "half_vs_whole_db": -41.5
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D4_v2_RR1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 16.8,
+   "half_vs_whole_db": -10.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E1_v2_RR1.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": 4.2,
+   "half_vs_whole_db": -37.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E3_v2_RR1.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 15.4,
+   "half_vs_whole_db": -39.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F2_v2_RR1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -5.6,
+   "half_vs_whole_db": -26.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F4_v2_RR1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 17.7,
+   "half_vs_whole_db": -13.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G1_v2_RR1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 18.9,
+   "half_vs_whole_db": -53.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G3_v2_RR1.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 8.1,
+   "half_vs_whole_db": -32.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_A2_v1_RR2.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 13.8,
+   "half_vs_whole_db": -39.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B1_v1_RR2.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 13.6,
+   "half_vs_whole_db": -42.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B3_v1_RR2.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 43.0,
+   "half_vs_whole_db": -46.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C1_v1_RR2.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": 0.7,
+   "half_vs_whole_db": -27.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C3_v1_RR2.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 5.9,
+   "half_vs_whole_db": -40.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D2_v1_RR2.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 4.1,
+   "half_vs_whole_db": -42.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D4_v1_RR2.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 33.0,
+   "half_vs_whole_db": -28.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E1_v1_RR2.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": 14.9,
+   "half_vs_whole_db": -39.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E3_v1_RR2.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 5.7,
+   "half_vs_whole_db": -25.6
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F2_v1_RR2.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -10.2,
+   "half_vs_whole_db": -28.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F4_v1_RR2.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 30.0,
+   "half_vs_whole_db": -16.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G1_v1_RR2.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 16.1,
+   "half_vs_whole_db": -31.8
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G3_v1_RR2.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 16.2,
+   "half_vs_whole_db": -31.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_A2_v2_RR2.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": 12.3,
+   "half_vs_whole_db": -42.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B1_v2_RR2.wav",
+   "pitch_keycenter": 47,
+   "odd_vs_even_db": 13.7,
+   "half_vs_whole_db": -42.2
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_B3_v2_RR2.wav",
+   "pitch_keycenter": 71,
+   "odd_vs_even_db": 33.5,
+   "half_vs_whole_db": -36.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C1_v2_RR2.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -8.2,
+   "half_vs_whole_db": -22.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_C3_v2_RR2.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 7.0,
+   "half_vs_whole_db": -32.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D2_v2_RR2.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": -0.7,
+   "half_vs_whole_db": -45.3
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_D4_v2_RR2.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 18.2,
+   "half_vs_whole_db": -23.1
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E1_v2_RR2.wav",
+   "pitch_keycenter": 40,
+   "odd_vs_even_db": -0.2,
+   "half_vs_whole_db": -4.0
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_E3_v2_RR2.wav",
+   "pitch_keycenter": 64,
+   "odd_vs_even_db": 9.8,
+   "half_vs_whole_db": -32.9
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F2_v2_RR2.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": -4.7,
+   "half_vs_whole_db": -26.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_F4_v2_RR2.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 25.3,
+   "half_vs_whole_db": -13.7
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G1_v2_RR2.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": 18.8,
+   "half_vs_whole_db": -50.4
+  },
+  {
+   "patch": "CelloEns-KS.sfz",
+   "sample": "pizzT_G3_v2_RR2.wav",
+   "pitch_keycenter": 67,
+   "odd_vs_even_db": 10.8,
+   "half_vs_whole_db": -32.5
+  }
+ ],
+ "double_pitch": [],
+ "half_pitch": [
+  "trem_B2_v2_1.wav",
+  "pizzT_F4_v1_RR1.wav",
+  "pizzT_E1_v2_RR2.wav"
+ ]
+}

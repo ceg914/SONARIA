@@ -1,0 +1,773 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "cello",
+ "profile_id": "profile.cello.modern_acoustic",
+ "date": "2026-12-24",
+ "questions_sha256": "e59c2b5238bb38f0cad0a7f15b8af88d751e49b21ef0dae015c4aae9ca0b6ad9",
+ "files": {
+  "vc_hug_bowing.txt": "5f6c4fcb39c681bdc3247f6ff5650dc5f6ac797a18493d84c8f4da1fa36b7a46",
+  "vc_hug_chords.txt": "515bbab8c270dcd7416caf16973d9942e1a4e694893cdd62e76b9a7b1e1a293b",
+  "vc_hug_construction.txt": "0c5d1ddba21dde8bbb8fcff42846548396fe3b1ff0001b1c99396b07c8f9f91b",
+  "vc_hug_lefthand.txt": "cea664e82964755bd6afaeffbaf6998cd5637590e1eec995e7bc02b55013f9ba",
+  "vc_hug_muteharmonics.txt": "283203a9c6c5b735bb7e2cae39709a93ecb0b3bef6ec6d0e6b53d2397580721e",
+  "vc_hug_plucking.txt": "64a12e2fbdf67439a34a6fca18d673d8cf6149f05c2163329a8ef1b3d5032f71",
+  "vc_phil.txt": "b06eebc79a3fbf2f78f5be5cd3cb3297f767ec18d8123b3aa7df677d021c249b",
+  "vc_tor.txt": "d7ab8dd53520ae66de3691ce6d61bb83e8e55725e19349486be7bab2569b3bf7",
+  "vc_wiki.txt": "ba853a8d077013601d3f645d3fc044c51a1b56bf10f7d5b1c9668f86ea0021e4",
+  "vc_wiki_play.txt": "aa48d760697bf1324be832daab6376540c6fd455674c81ba45a2cee54b454cb7",
+  "vc_wiki_thumb.txt": "99da838198670c825580bd1d8c071fb2071d101247fac2a2a08f5a7a07ec7d1f",
+  "vn_mymt_g7.txt": "d114f85713f8531da30c0682d8ddacadce8bbdbe6c870e708b466882429cdee8",
+  "vn_mymt_ranges.txt": "8994c79a905db8efa69f4c0f3b48a9d5f006158ab58765a25c12a0d7d5aaa015",
+  "vn_mymt_std.txt": "057327aab39cffc4b2a700182299298e01b5dec49d7447fd30fea76315c7fb99",
+  "vn_mymt_strings.txt": "0544d5887345544f787bbb05aed13ad5a4b2da9674e9d1b4f3c33766927ef379",
+  "vn_st_02a.txt": "33522e81eaf467c899835d515e7e46f2072cd7e347460639888a0d558585f2ae",
+  "vn_st_02b.txt": "b5f4edf5c4c8b0c5666a4d2abf5d00f699677b3ed58c81e803a6935ce38faace",
+  "vn_st_03a.txt": "0a4641b617550e0bca380d74e49d291e8703f1f14b758b5f7bee88fa25dfdc94",
+  "vn_tor_alternative-timbres.txt": "388e0db6b9cf6e1e20e9b1365c4d64c6e19a742daa2795f05b6f69ead057a12b",
+  "vn_tor_left-hand-techniques.txt": "dfbb90a304ad697a5d6abb612120bbf92db68a1b57a87146b0103ea8a8b0955d",
+  "vn_tor_right-hand-techniques.txt": "3e014bfb8163200539cf9f60f954c81c0ac8677e61a71d3ce7ee251a39461ef8",
+  "vn_tor_string-basics.txt": "16bec7dbea381b68d8409a04d5dcdaa1f1bc0abc2c28dd550fbb743e3925d5e2",
+  "vn_unsw_bows.txt": "f9373b65410388832d2035c3c4981ba8e026541f9c7c3d7daf0808d5a20b0701",
+  "vn_wiki_Double_stop.txt": "22f41228ec26676497c21df8713a9e89e1492ac58f5a1e01b3ef8eec408997f5",
+  "vn_wiki_Violin_family.txt": "08005b1199b1d3b83c51e3cab35d7911c1656a25e65568046b69e42f5e0399bf"
+ },
+ "snippets_sha256": "a03e9ed518983f14eaaa62b6b684143121d723d519fd6a41664f63bbdc39912b",
+ "answers": [
+  {
+   "question": "C01",
+   "status": "answered",
+   "answer": "네 줄이다. 낮은 쪽부터 C2, G2, D3, A3이고 완전5도 간격이다. 비올라와 음이름이 같고 한 옥타브 낮다. 바이올린과는 5도로 조율한다는 점이 같다고만 하고, 음정 차이를 직접 말한 문장은 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "vc_hug_construction.txt",
+     "excerpt": "There are normally four strings on a cello, tuned to C2, G2, D3, A3.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "Its four strings are usually tuned in perfect fifths: from low to high, C2, G2, D3 and A3.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "is tuned exactly one octave lower than the viola.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_mymt_strings.txt",
+     "excerpt": "Notice that the violin, viola and cello are tuned in 5ths, whereas the double bass is tuned in 4ths.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "없음",
+   "not_directly_stated": "바이올린보다 옥타브와 5도 낮다는 관계는 조율에 관한 문장으로는 없다. vn_tor_alternative-timbres가 하모닉스 표를 옮기는 방법으로만 'down an octave and a fifth gives cello harmonics'라고 적는다."
+  },
+  {
+   "question": "C02",
+   "status": "answered",
+   "answer": "C2(MIDI 36), 곧 가장 낮은 개방현이다. 변칙 조율로 더 낮추는 것은 별도의 경우다.",
+   "evidence": [
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "Cellos are tuned in fifths, starting with C2 (two octaves below middle C), followed by G2, D3, and then A3.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "Clef, Range C1-A4 (c3=mid) (note adler uses c4=mid)",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_phil.txt",
+     "excerpt": "65 Hz – 1.0 kHz",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "The obvious exception to this is the open IV string, the lowest tone attainable on the instrument.",
+     "about": "family",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "Stevens의 C1은 가운데 도를 C3로 적는 표기라서 scientific으로는 C2이다. 실제 충돌이 아니다.",
+   "not_directly_stated": "65 Hz가 C2라는 말은 그 문서에 없다. 변칙 조율은 vc_hug_extended가 드물지만 가능하며 온음 이내, 되도록 낮추는 쪽으로 제한하라고 한다."
+  },
+  {
+   "question": "C03",
+   "status": "partial",
+   "answer": "자료가 적은 위쪽 음은 A5(MIDI 81)이다. 백과는 보수적인 값이라고 하고, Stevens는 가장 높은 개방현에서 두 옥타브 위라는 일반 규칙을 둔다. Philharmonia는 1.0 kHz까지로 적는다. 관현악용, 독주자용, 물리적 한계를 첼로의 음이름으로 나눈 자료는 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "vn_wiki_Violin_family.txt",
+     "excerpt": "violoncello: C2 to A5 (conservative)",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "General Rule: Highest pitch = 15ma above highest open string.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_phil.txt",
+     "excerpt": "65 Hz – 1.0 kHz",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_mymt_ranges.txt",
+     "excerpt": "The highest playable note for all of these instruments depends on the player’s skill. Much higher notes can be obtained by virtuoso players.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "A5와 1.0 kHz는 같은 값이 아니다. 1.0 kHz는 A5보다 높다. 어느 쪽도 절대 한계라고 하지 않는다.",
+   "not_directly_stated": "Stevens의 첼로 줄에는 'C1-A4 (c3=mid)'로 적혀 있어 scientific으로 C2-A5이다. 1.0 kHz가 어떤 음인지, 하모닉스를 포함하는지는 밝히지 않는다. vn_mymt_ranges의 첼로 음은 본문 글자로 확인하지 못했다."
+  },
+  {
+   "question": "C04",
+   "status": "answered",
+   "answer": "이조하지 않으며 적힌 음이 그대로 난다. 기본은 낮은음자리표이고, 높아지면 테너, 매우 높으면 높은음자리표를 쓴다. 자리표를 자주 바꾸는 것은 연주자가 좋아하지 않는다.",
+   "evidence": [
+    {
+     "file": "vn_mymt_std.txt",
+     "excerpt": "Bassoon, cello, trombone, tuba (bass clef, non-transposing)",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_string-basics.txt",
+     "excerpt": "The only transposing instrument in the bowed string family is the double bass, which sounds one octave lower than notated.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_phil.txt",
+     "excerpt": "Most cello music will be written in the bass clef and occasionally moves into tenor clef as the music gets higher. When the music is very high the treble clef is used.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "is usually written in bass clef, though higher passages should be written in tenor clef or treble clef to avoid excessive ledger lines.",
+     "about": "cello",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "없음",
+   "not_directly_stated": "높은음자리표를 한 옥타브 낮게 읽는 옛 관습은 읽은 범위에서 확인하지 못했다. 자리표를 바꾸는 정확한 음높이도 없다."
+  },
+  {
+   "question": "C05",
+   "status": "answered",
+   "answer": "두 음은 두 줄을 함께 그어 동시에 낸다. 세 음은 보통 펼쳐 내며, 동시에 내려면 포르테 이상에서 약 반 초까지라고 한다. 네 음의 동시 발음은 거의 또는 전혀 안 된다고 하고, 펼쳐서 낸다.",
+   "evidence": [
+    {
+     "file": "vc_wiki_play.txt",
+     "excerpt": "Triple and quadruple stops may also be played (in a \"broken\" fashion), but are difficult to sustain because of the change in slope of the bridge.",
+     "about": "cello",
+     "nature": "limit"
+    },
+    {
+     "file": "vc_hug_chords.txt",
+     "excerpt": "3 and 4-note chords are always arpeggiated when played on solo instruments, however chords written for an orchestral section will usually be played divisi:",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "For all the pitches to sound at the same time, the less common method, the dynamic must be forte or higher, and the pitches can only be held for no more than approximately a half a second.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "note how it is impossible to play all 4 notes exactly at the same time. The player must break the bow across the strings",
+     "about": "family",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "Hugill은 첼로의 3·4음 화음이 독주에서 언제나 펼쳐진다고 하지만, vn_tor와 vn_wiki_Double_stop은 현악기 일반에서 포르테라면 세 음을 동시에 낼 수 있다고 한다. 네 음은 백과가 'almost impossible', Stevens가 'impossible'이라고 한다. vn_tor는 'quadruple stops are possible only on violin and viola'라고 한다.",
+   "not_directly_stated": "vn_tor의 네 음 문장은 동시에 내는 방식을 설명하는 자리에 있어 펼친 네 음까지 부정하는지 분명하지 않다. 두 활로 지속하는 방식은 매우 드문 특수 주법으로만 나온다."
+  },
+  {
+   "question": "C06",
+   "status": "partial",
+   "answer": "음마다 인접한 다른 줄에 나누고 같은 포지션에서 잡아야 한다. 개방현이 끼면 쉽고 거의 모든 음정이 가능하다. 완전5도는 한 손가락으로 두 줄을 눌러야 해서 음정 맞추기가 가장 어렵다. 유니즌은 대체로 개방현이 있어야 실용적이다. 5도를 겹쳐 쌓은 화음은 할 수 없다고 한다. 첼로는 손이 덮는 폭이 좁아 겹음 음정이 줄고, 옥타브에는 엄지 포지션을 쓴다.",
+   "evidence": [
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "If one of the pitches is an open string, almost any interval between the two notes is possible, provided that the non-open string pitch is available on an adjacent string.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "The most difficult double stop to play in tune on violin, viola, and cello is the perfect fifth, since it requires both pitches to be stopped with the same finger",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "Stacked perfect fifths are not feasible, since it requires a single finger to stop more than two strings.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "If a finger is required on two (or more) strings at once to play perfect fifths (in double stops or chords), it is used flat.",
+     "about": "cello",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "vn_tor는 한 손가락으로 두 줄보다 많이 누를 수 없다고 하지만, vc_wiki는 'two (or more) strings'에 손가락을 눕혀 쓴다고 적는다.",
+   "not_directly_stated": "첼로의 최소·최대 겹음 음정은 그림 표에 있어 글자로 확인할 수 없다. Stevens의 '3도, 6도, 옥타브 모두 가능' 규칙은 바이올린 항목에 있어 쓰지 않았다."
+  },
+  {
+   "question": "C07",
+   "status": "partial",
+   "answer": "첫째에서 넷째 손가락까지 3도만 덮는다. 바이올린은 4도다. 줄이 길어 음 사이가 더 멀고, 엄지를 쓰면 4도까지 닿는다. 위로 갈수록 음 간격이 좁아진다. 어느 손가락 사이가 반음이나 온음인지와 늘리기 규칙은 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "First to fourth finger span only a third on cello, instead of the fourth that is possible with violin.",
+     "about": "cello",
+     "nature": "limit"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "In thumb position, however, a span of a fourth can be reached.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "For this reason, notes are further apart on the cello and bass than they are on violin or viola, and the lower instruments are restricted to a narrower range in comparable positions.",
+     "about": "cello",
+     "nature": "limit"
+    },
+    {
+     "file": "vc_wiki_play.txt",
+     "excerpt": "Cello fingering, he thought, ought to emulate violin playing where each finger plays a half step or semitone.",
+     "about": "cello",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "없음. vc_wiki_play의 반음 문장은 역사 속 한 연주자의 견해이며 현대의 일반 규칙이라고 하지 않는다.",
+   "not_directly_stated": "3도가 단3도인지 장3도인지 밝히지 않는다. 늘린 자세(extension)의 음정도 확인하지 못했다. Stevens에서 제1포지션이 장2도라는 줄은 더블베이스 항목이다."
+  },
+  {
+   "question": "C08",
+   "status": "answered",
+   "answer": "포지션은 손을 옮기지 않고 닿는 음들의 범위다. 높은 포지션은 음정이 어렵고 유연성이 적어 빠른 악구가 힘들다. 첼로는 손 폭이 좁아 큰 도약이 어렵다. 엄지 포지션은 손을 목 뒤에서 빼고 엄지 옆면으로 줄을 누르는 방법이다. 높은 음역에서 주로 쓰고, 낮은 포지션의 옥타브 겹음이나 4도 접촉 하모닉스에도 쓴다.",
+   "evidence": [
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "The notes that can be reached without moving the location of the hand on the fingerboard constitute a position.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "This technique is commonly used when playing in higher registers, performing octave double stops in lower positions, or to enable touch-4 harmonics and tremolos of larger intervals on the same string.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_wiki_thumb.txt",
+     "excerpt": "To play passages in this register, the player shifts their hand out from behind the neck and curves the hand, using the side of the thumb to press down the string",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "This makes wide leaps difficult, and shortens the intervals possible for multiple stops and tremolos.",
+     "about": "cello",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "없음",
+   "not_directly_stated": "첼로에서 엄지 포지션이 시작되는 정확한 음은 없다. 백과는 목 포지션이 지판의 절반에 조금 못 미친다고만 한다. 엄지 포지션에서 넷째 손가락 대신 셋째를 쓴다는 말은 더블베이스 설명이다."
+  },
+  {
+   "question": "C09",
+   "status": "answered",
+   "answer": "A현은 밝고 절박함, D현은 서정적이고 매혹적, G현은 특징이 적어 반주에 알맞음, C현은 깊고 풍부하고 울림이 큼이라고 한다. 높은 음역은 강하고 빛나며, 낮은 음역은 비올라보다 어둡고 힘차다. 현 지정은 sul C, sul G처럼 적고 고유한 음색을 얻으려고 쓴다.",
+   "evidence": [
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "I. A String = Brilliant, Urgent",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_03a.txt",
+     "excerpt": "IV C String = Deep, Rich, Sonorous",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_phil.txt",
+     "excerpt": "The lower strings have a richer, darker sound and to exploit this it is quite common for composers to write that a particular phrase should be played on a particular string.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "is brighter than viola in higher registers, perhaps matching the brilliance of violin.",
+     "about": "cello",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "G현을 Stevens는 특징이 적다고 하고, Philharmonia는 낮은 현들을 묶어 풍부하고 어둡다고 한다. 강조점이 다르다.",
+   "not_directly_stated": "Stevens의 D현과 G현 줄은 'Lyrical, captivating', 'Non descript good for accompanyment'이다. 음색 말은 모두 평가이며 측정값이 아니다."
+  },
+  {
+   "question": "C10",
+   "status": "partial",
+   "answer": "인접하지 않은 줄의 음은 슬러로 잇지 말라고 한다. 활을 들거나 멈춰야 하기 때문이다. 개방현은 더 잘 뻗고 겹음을 쉽게 하지만 음색이 달라 관현악 연주자는 드러나는 악구에서 피하는 편이다. 개방현 비브라토는 자료가 갈린다.",
+   "evidence": [
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "In this case, the bow will need to be lifted or stopped to move to the other string.",
+     "about": "family",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_tor_left-hand-techniques.txt",
+     "excerpt": "They are a favorite with fiddlers, yet orchestral players tend to avoid open strings in exposed passages.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_hug_lefthand.txt",
+     "excerpt": "It is possible to execute vibrato on open strings, but this is not normally done unless specifically requested.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Vibrato cannot be applied to open strings, though these notes are so naturally resonant that their vibrations simulate a stopped vibrato pitch.",
+     "about": "family",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "Hugill의 첼로 문서는 개방현 비브라토가 가능하지만 보통 하지 않는다고 하고, vn_tor는 현악기 일반에서 할 수 없다고 한다.",
+   "not_directly_stated": "개방현 비브라토를 어떻게 하는지는 설명이 없다. 첼로의 현 이동 빠르기나 난이도를 이름으로 말한 문장은 찾지 못했다."
+  },
+  {
+   "question": "C11",
+   "status": "partial",
+   "answer": "손끝을 줄에 고정한 채 앞뒤로 굴려 만든다. 백과는 팔뚝 움직임, Hugill은 손목과 손가락 움직임이라고 한다. 양은 연주자와 해석에 따라 다르고, 브리지에 가까운 음일수록 필요한 폭이 작다. 빠르기의 수치와 악기별 비교 수치는 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "vc_hug_lefthand.txt",
+     "excerpt": "Pitch undulation created by motion of the wrist and finger.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_wiki_play.txt",
+     "excerpt": "It is not created by an upper arm motion; rather, it is more of a forearm motion.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "The closer towards the bridge the note is, the smaller the oscillation needed to create the effect.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Produced by rocking the stopping finger back and forth on the fingerboard, the amount of vibrato employed varies from performer to performer.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "만드는 부위를 Hugill은 손목과 손가락, 백과는 팔뚝이라고 한다.",
+   "not_directly_stated": "Philharmonia 문서에는 다른 악기에서는 우스울 수 있는 비브라토라는 취지의 구절이 있으나 문장 앞부분을 확인하지 못해 근거로 쓰지 않았다."
+  },
+  {
+   "question": "C12",
+   "status": "answered",
+   "answer": "활 빠르기, 줄에 싣는 무게, 활이 닿는 자리가 정한다. 활의 각도를 더하는 자료도 있다. 첼로 활은 평균 73 cm로 바이올린·비올라 활보다 짧고, 비올라 활보다 약 10 g 무겁다. 그래서 같은 셈여림에서 한 활에 담는 시간이 더 짧다. 현악기 일반의 예는 q=60의 한 줄 악구에서 pp 15박 이상, ff 약 3박이며 첼로는 이보다 짧다.",
+   "evidence": [
+    {
+     "file": "vc_wiki_play.txt",
+     "excerpt": "The three most important ones are: bow speed, weight applied to the string, and point of contact of the bow hair with the string.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Though cellos and basses are the largest string instruments, their bows are shorter than those used for other string instruments. This means they can play even fewer seconds per bow at a given dynamic level.",
+     "about": "cello",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_unsw_bows.txt",
+     "excerpt": "So, if you bow with greater speed, the stick point will travel further and the amplitude will be greater.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "A cello bow is roughly 10 g (0.35 oz) heavier than a viola bow",
+     "about": "cello",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "백과 안에서 vc_wiki_play는 주요 요인을 셋, vc_wiki는 활의 각도를 더해 넷으로 든다.",
+   "not_directly_stated": "첼로만의 한 활 지속 시간을 초로 적은 값은 없다."
+  },
+  {
+   "question": "C13",
+   "status": "answered",
+   "answer": "레가토는 끊김 없이 잇는 것이며 보통 한 활에 슬러로 묶는다. 데타셰는 음마다 활을 바꾼다. 마르텔레는 활을 줄에 둔 채 갑자기 당겨 강세를 주고 멈춘다. 스타카토는 짧게 움직이고 줄 위에서 멈춘다. 스피카토는 활을 튀긴다. 내림활은 활밑에서 끝으로 가며 강해서 강박, 강세, 디미누엔도, 화음에 쓴다. 올림활은 끝에서 활밑으로 가며 약해서 여린박과 크레셴도에 쓴다. 첼로의 내림활은 아래가 아니라 오른쪽으로 움직인다.",
+   "evidence": [
+    {
+     "file": "vc_hug_bowing.txt",
+     "excerpt": "Smoth, slurred notes played in a single bow, without breaks.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "In staccato, the player moves the bow a small distance and stops it on the string, making a short sound, the rest of the written duration being taken up by silence.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Instead, it rests directly on the string, and is suddenly tugged, creating a strong accent.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "However, when playing a down- bow on cello or bass, because of the position in which the instrument is held, the bow actually travels to the right side rather than downwards.",
+     "about": "cello",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "Hugill은 마르텔레를 한 활 안의 매우 분리된 음('In a single bow, but very separated notes.')이라고 하지만, vn_tor는 슬러 없는 스타카토에도 쓴다고 한다. Stevens는 마르텔레와 마르카토의 설명이 자료마다 엇갈린다고 적는다. 백과는 음마다 활을 바꾸는 데타셰로도 레가토를 낼 수 있다고 한다.",
+   "not_directly_stated": "첼로에서 스피카토가 가능한 빠르기의 수치는 찾지 못했다."
+  },
+  {
+   "question": "C14",
+   "status": "answered",
+   "answer": "보통 오른손의 엄지나 검지로 줄을 뜯는다. 첼로의 울림은 바이올린보다 훨씬 오래간다. 개방현, 자연 하모닉스, 낮은 포지션이 가장 잘 울리고 높은 포지션일수록 둔하다. 3·4음 화음은 보통 아래에서 위로 굴리며, 기타처럼 훑을 수도 있다. 왼손 피치카토는 첼로에서 드물다. 스냅은 줄을 당겨 지판에 부딪치게 한다. 현악기 일반에서 16분음표는 q=84보다 빠르게 쓰지 말라고 한다.",
+   "evidence": [
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "A plucked bass or cello note will sustain for a much longer time than one on violin.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_hug_plucking.txt",
+     "excerpt": "Pulling the string upwards and allowing it to 'snap' sharply against the fingerboard.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "While some players can play pizzicato faster and more consistently than others, as a rule of thumb, don’t write pizzicato sixteenth notes faster than q=84.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "Most often are strummed like a guitar although simple chords can be played as a single simultaneous execution.",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "화음의 기본 주법을 vn_tor는 아래에서 위로 굴리는 것, Stevens는 대개 기타처럼 훑는 것이라고 한다. 왼손 피치카토는 Hugill이 'Rare on the cello'라고 하고, Stevens는 현악기 일반에서 개방현일 때 가장 잘 된다고 한다.",
+   "not_directly_stated": "울림이 이어지는 초 단위 값은 없다. q=84는 첼로만의 수치가 아니다."
+  },
+  {
+   "question": "C15",
+   "status": "partial",
+   "answer": "활 트레몰로와 손가락 트레몰로가 있다. 활 트레몰로는 올림활과 내림활을 빠르게 번갈아 하며, 박을 나누는 것과 나누지 않는 것이 있다. 손가락 트레몰로는 온음보다 넓은 두 음을 번갈아 내며 슬러를 붙인다. 두 줄을 오가는 물결 트레몰로도 있다. 첼로는 손 폭이 3도라 같은 줄의 음정이 좁고, 엄지 포지션이면 더 넓어진다.",
+   "evidence": [
+    {
+     "file": "vc_hug_bowing.txt",
+     "excerpt": "An unmeasured tremolo (usually indicated with the word trem) is a very rapid alternation of up and down bows.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_hug_lefthand.txt",
+     "excerpt": "A trill between two notes more than a tone apart.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "This makes wide leaps difficult, and shortens the intervals possible for multiple stops and tremolos.",
+     "about": "cello",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_st_02b.txt",
+     "excerpt": "However in an undulating tremolo, the player creates the undulation by crossing or playing two different strings very rapidly.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "없음",
+   "not_directly_stated": "악기별 최대 트레몰로 음정은 vn_tor의 그림 표에 있어 글자로 확인할 수 없다. 첼로의 최대가 3도, 엄지로 4도라는 것은 손 폭에서 나온 추론이며 트레몰로의 한계로 적힌 문장은 아니다."
+  },
+  {
+   "question": "C16",
+   "status": "answered",
+   "answer": "자연과 인공 두 가지다. 자연은 개방현의 마디를 가볍게 댄다. 1/2은 옥타브, 1/3은 옥타브+5도, 1/4은 두 옥타브, 1/5은 두 옥타브+장3도 위가 난다. 실용적인 것은 여섯째 부분음까지라고 한다. 인공은 누른 음의 완전4도 위를 대어 두 옥타브 위를 내는 것이 표준이고, 첼로에서는 엄지 포지션으로 한다. 단3도 접촉은 드물며 두 옥타브+5도 위가 난다. 5도 접촉은 자료가 갈린다. 첼로는 바이올린·비올라보다 하모닉스가 쉽고 또렷하다.",
+   "evidence": [
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Touch-4 harmonics are common on cello, and they must be played in thumb position (see p. ___).",
+     "about": "cello",
+     "nature": "limit"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "On violin, viola, and cello, only the first six partials are practical to play.",
+     "about": "cello",
+     "nature": "limit"
+    },
+    {
+     "file": "vc_hug_muteharmonics.txt",
+     "excerpt": "The string is stopped normally, and then fingered (with the little finger) at a point a 4th or a 5th above the stopped note.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_wiki_play.txt",
+     "excerpt": "They usually appear with the touching note a perfect fourth above the stopped note, which produces a sound two octaves above the stopped note, although other intervals are available.",
+     "about": "cello",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "5도 접촉을 Hugill의 첼로 문서는 4도와 나란히 보통 방법으로 들고 옥타브+5도 위가 난다고 하지만, vn_tor는 'touch-5 is impossible on cello'라고 한다. 자연 하모닉스는 vn_tor가 여섯째까지 실용적이라 하고, Stevens는 현악기 일반에서 안전하려면 다섯째를 넘지 말라고 한다. Hugill은 그 밖의 자연 하모닉스가 비교적 믿을 수 없다고 한다.",
+   "not_directly_stated": "마디 비율과 나는 음은 vn_st_02b의 현악기 일반 표에서 왔다. 5도 접촉이 엄지 포지션이나 높은 포지션에서도 불가능한지는 밝히지 않는다."
+  },
+  {
+   "question": "C17",
+   "status": "answered",
+   "answer": "글리산도는 손가락을 줄에서 떼지 않고 지판 위로 미끄러뜨려 음을 이어 바꾼다. 활로도 피치카토로도 하며, 빠르기와 시작음·끝음을 생각해 적는다. 하모닉 글리산도는 가볍게 댄 채 미끄러지고 빠를 때 가장 효과적이라고 한다. 포르타멘토는 더 부드럽고 짧은 표현용 미끄러짐이다. 개방현을 지나는 글리산도에는 주의하라고 한다.",
+   "evidence": [
+    {
+     "file": "vc_wiki_play.txt",
+     "excerpt": "is an effect played by sliding the finger up or down the fingerboard without releasing the string.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_hug_lefthand.txt",
+     "excerpt": "Essentially an expressive device which was very popular in the 19th and early 20th centuries, but has more recently fallen into disuse.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Sliding into a pitch for expressive purposes, is similar to a glissando, though the slide is softer, less emphasized, and rhythmically shorter.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_st_02a.txt",
+     "excerpt": "Warning of gliss over open string",
+     "about": "family",
+     "nature": "limit"
+    }
+   ],
+   "conflicts": "포르타멘토를 Hugill은 최근 쓰이지 않게 되었다고 하고, vn_tor는 일부 연주자가 직관으로 넣는다고 한다.",
+   "not_directly_stated": "글리산도의 최대 음정이나 한 줄 안에서만 가능하다는 제약을 첼로에 대해 직접 말한 문장은 찾지 못했다. Stevens의 주의는 이유가 적혀 있지 않다."
+  },
+  {
+   "question": "C18",
+   "status": "answered",
+   "answer": "보통 동시에 울리지 않고 아래에서 위로 펼쳐진다. 아래 음들을 짧게 낸 뒤 울리게 두고 활은 위 음들을 이어 긋는다. 관현악 파트에서는 대개 나누어(divisi) 연주한다. 세 음을 함께 내는 것은 포르테 이상의 짧은 순간에 가능하다고 한다.",
+   "evidence": [
+    {
+     "file": "vc_hug_chords.txt",
+     "excerpt": "3 and 4-note chords are always arpeggiated when played on solo instruments, however chords written for an orchestral section will usually be played divisi:",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_wiki_Double_stop.txt",
+     "excerpt": "The normal way of playing three or four note chords is to sound the lower notes briefly and allow them to ring while the bow plays the upper notes (a broken chord).",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_mymt_g7.txt",
+     "excerpt": "A triple-stop chord is normally played in an arpeggiated manner, starting at the lowest note.",
+     "about": "family",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_right-hand-techniques.txt",
+     "excerpt": "Chords are usually played down-bow, since they are rolled from the bottom to the top string.",
+     "about": "family",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "Hugill은 첼로 독주에서 '언제나' 펼친다고 하지만, 현악기 일반 자료(vn_tor, vn_wiki_Double_stop)는 포르테에서 세 음의 동시 발음을 인정한다.",
+   "not_directly_stated": "네 음을 2+2로 나누는지 등의 구체적 묶음과 첼로의 펼치는 시간은 찾지 못했다."
+  },
+  {
+   "question": "C19",
+   "status": "answered",
+   "answer": "합주에서는 주로 베이스나 바리톤·테너를 맡고, 더블베이스가 한 옥타브 아래에서 겹치기도 한다. 알토, 소프라노 선율과 독주도 맡는다. 관현악 인원은 보통 8~12명이고 두 명이 한 보면대를 쓴다. 바이올린에 거의 맞먹게 민첩하다고 하지만 큰 도약은 어렵다. 화음은 divisi가 흔하고, 빠른 음악의 화음은 피하라고 한다.",
+   "evidence": [
+    {
+     "file": "vc_phil.txt",
+     "excerpt": "There are usually between eight and twelve cellos in a symphony orchestra.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "Although the cello often takes on the baritone or bass role of the string section, it can also function as the tenor, alto, or even soprano voice.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "As a solo instrument, the cello uses its whole range, from bass to soprano, and in chamber music, such as string quartets and the orchestra's string section, it often plays the bass or tenor part",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "is almost as agile as the violin.",
+     "about": "cello",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "큰 충돌은 없다. Philharmonia는 현악 파트의 테너 성부라고 하고, vc_tor는 바리톤이나 베이스를 흔한 역할로 든다.",
+   "not_directly_stated": "민첩하다는 말은 평가이며 빠르기 수치가 없다. vn_tor_string-basics의 첼로 8명은 한 예시다."
+  },
+  {
+   "question": "C20",
+   "status": "answered",
+   "answer": "술 폰티첼로는 브리지 가까이 그어 배음이 강하고 거칠거나 유리 같은 소리를 낸다. 술 타스토는 지판 쪽이나 그 위에서 그어 부드럽고 플루트 같은 소리를 낸다. 콜 레뇨는 활대로 치는 바투토와 긋는 트라토가 있고, 트라토는 더 드물며 활이 상할 수 있어 조심하라고 한다. 약음기는 높은 주파수를 줄여 음색을 바꾼다. 끼우고 빼는 시간이 필요하다.",
+   "evidence": [
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "At its extreme, sul ponticello produces a harsh, shrill sound with emphasis on overtones and high harmonics.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vn_tor_alternative-timbres.txt",
+     "excerpt": "Bowing over the fingerboard results in a soft, fuzzy, almost flutelike tone.",
+     "about": "family",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_hug_bowing.txt",
+     "excerpt": "Use with extreme caution! Players do not like to damage valuable bows.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vc_hug_muteharmonics.txt",
+     "excerpt": "It is usually best to allow about 5 seconds for players to put on or remove a mute.",
+     "about": "cello",
+     "nature": "convention"
+    }
+   ],
+   "conflicts": "약음기 시간을 Hugill은 끼우거나 빼는 데 약 5초, vn_tor는 끼우기 최소 4초와 빼기 2초라고 한다.",
+   "not_directly_stated": "Stevens는 술 폰티첼로가 이름과 달리 브리지 바로 위가 아니라 가까이에서 긋는 것이라고 덧붙인다. 약음기가 줄이는 음량의 수치는 없다."
+  },
+  {
+   "question": "C21",
+   "status": "answered",
+   "answer": "4/4 첼로의 뒤판 길이는 평균 75.4 cm, 울림줄 길이는 약 70 cm이다. 앉아서 엔드핀으로 바닥에 받치고 무릎 사이와 가슴 위쪽에 고정한다. 바이올린·비올라보다 훨씬 크고, 턱 밑에 끼우지 않는다. 줄이 길고 음 사이가 더 멀다. 굽은 브리지와 프렛 없는 지판은 네 악기가 같다.",
+   "evidence": [
+    {
+     "file": "vc_wiki.txt",
+     "excerpt": "The scale length of a 4⁄4 cello is about 70 cm (27+1⁄2 in).",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_tor.txt",
+     "excerpt": "The cello is substantially larger than the violin and viola.",
+     "about": "cello",
+     "nature": "fact"
+    },
+    {
+     "file": "vc_wiki_play.txt",
+     "excerpt": "The cello is steadied on the lower bout between the knees of the seated player, and on the upper bout against the upper chest.",
+     "about": "cello",
+     "nature": "convention"
+    },
+    {
+     "file": "vn_tor_string-basics.txt",
+     "excerpt": "All have the same basic construction, with a curved bridge and an unfretted fingerboard, and all can be bowed, plucked or struck.",
+     "about": "family",
+     "nature": "fact"
+    }
+   ],
+   "conflicts": "없음",
+   "not_directly_stated": "75.4 cm는 vc_wiki 치수표의 'Back length excluding half-round where neck joins' 값이다. 바이올린·비올라의 몸통과 줄 길이 수치는 확인하지 않아 숫자로 비교하지 않았다. 바로크 시대에는 엔드핀 없이 종아리 사이에 끼웠다고 하며 현대 자세와 구별된다."
+  }
+ ],
+ "extra_searches": [
+  "vc_hug_range 전체 줄(음역과 자리표)",
+  "cello|celli (vn_st_03a)",
+  "String =|Fingering|Reads|Clef|touch|2nd (vn_st_03a의 첼로 항목)",
+  "cello|cellos|celli (vn_tor_left-hand-techniques)",
+  "string|register|agil|fast|thumb|bow|stretch|chord|harmonic (vc_phil, vc_hug_player, vc_hug_extended)",
+  "cm|mm|inches|gram|endpin|body length (vc_*)",
+  "fingered tremolo|natural harmonics|touch-5|touch-m3|cello (vn_tor_alternative-timbres)",
+  "artificial harmonics (vc_hug_muteharmonics)",
+  "vibrato|oscillat|rock (vc_wiki_play)",
+  "cello|cellos|celli (vn_mymt, vn_unsw, vn_tor_right-hand-techniques, vn_st_02b, vn_wiki_String_section)",
+  "touch-|largest tremolo|low positions|stacked|unisons|legato|per bow|spiccato|thumb (vn_tor)",
+  "width|length|depth|height|size (vc_wiki)",
+  "down bow|up bow|fifth above|vibrato|natural harmonics|sul G (vc_hug, vc_phil)",
+  "Vibrato is an expressive|Triple-stops|Frequency Range|unreliable|largest tremolo"
+ ],
+ "wanted": [
+  "첼로 운지 교본: 손가락 사이의 반음·온음, 늘린 자세의 음정, 엄지 포지션이 시작되는 자리가 자료에 없다",
+  "vn_tor의 겹음·트레몰로·하모닉스 그림 표: 첼로의 최소·최대 음정이 그림에만 있어 확인하지 못했다",
+  "관현악용과 독주자용을 나눈 첼로 음역표: A5와 1.0 kHz가 각각 무엇을 뜻하는지 가려야 한다",
+  "첼로의 5도 접촉 인공 하모닉스를 다룬 연주자 자료: Hugill과 vn_tor가 반대로 말한다",
+  "첼로 비브라토의 빠르기와 폭을 잰 연구: 수치가 전혀 없다",
+  "Hugill 첼로 문서의 영상과 소리 설명: 현의 성격, 겹음, 엄지 포지션 설명이 글자로 남아 있지 않다"
+ ],
+ "independence": {
+  "level": "full",
+  "checked_by": "본 조사 세션",
+  "how": "저장소와 웹을 볼 수 없는 별도 폴더에서 읽기 도구만 주었다. 두 악기는 서로 다른 세션이고 상대 악기의 답을 보지 못했다. 발췌는 조사 전에 커밋한 낱말로 도구가 뽑았다",
+  "outside_paths": [],
+  "usage": {
+   "label": "p2b_blind_cello",
+   "started": "2026-12-24T00:19:19.203Z",
+   "seconds": 134,
+   "tool_uses": 18,
+   "permission_denials": [],
+   "responses": 5,
+   "start_context": 5174,
+   "last_context": 108629,
+   "new_tokens": 112752,
+   "output_tokens": 19187,
+   "cache_read": 240750
+  }
+ }
+}

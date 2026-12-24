@@ -1,0 +1,1018 @@
+{
+ "schema": "ike.octave_check.v1",
+ "script": "docs/ike/tools/ike_octave_check.py",
+ "rows": [
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_A3_v1_1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 13.3,
+   "half_vs_whole_db": -52.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_B2_v1_1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": -7.0,
+   "half_vs_whole_db": -41.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_B4_v1_1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 0.7,
+   "half_vs_whole_db": -36.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_C2_v1_1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -8.5,
+   "half_vs_whole_db": -49.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_C4_v1_1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 7.4,
+   "half_vs_whole_db": -46.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_D2_v1_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": -0.1,
+   "half_vs_whole_db": -43.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_D3_v1_1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 0.2,
+   "half_vs_whole_db": -41.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_D5_v1_1.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 3.1,
+   "half_vs_whole_db": -39.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_E2_v1_1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": 7.1,
+   "half_vs_whole_db": -39.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_E4_v1_1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 3.4,
+   "half_vs_whole_db": -39.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_F3_v1_1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 4.1,
+   "half_vs_whole_db": -45.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_G2_v1_1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 1.9,
+   "half_vs_whole_db": -39.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_G4_v1_1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 5.3,
+   "half_vs_whole_db": -41.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_A3_v2_1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 16.6,
+   "half_vs_whole_db": -56.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_B2_v2_1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": -0.6,
+   "half_vs_whole_db": -49.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_B4_v2_1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 5.8,
+   "half_vs_whole_db": -44.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_C2_v2_1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -1.5,
+   "half_vs_whole_db": -57.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_C4_v2_1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 5.9,
+   "half_vs_whole_db": -53.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_D2_v2_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 2.0,
+   "half_vs_whole_db": -46.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_D3_v2_1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": -3.2,
+   "half_vs_whole_db": -52.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_D5_v2_1.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 9.5,
+   "half_vs_whole_db": -46.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_E2_v2_1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": 0.1,
+   "half_vs_whole_db": -46.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_E4_v2_1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 6.0,
+   "half_vs_whole_db": -48.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_F3_v2_1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 1.9,
+   "half_vs_whole_db": -54.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_G2_v2_1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": -1.1,
+   "half_vs_whole_db": -41.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_susvib_G4_v2_1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 1.6,
+   "half_vs_whole_db": -45.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_A3_v1_rr1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 0.5,
+   "half_vs_whole_db": -36.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_B2_v1_rr1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": -5.2,
+   "half_vs_whole_db": -35.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_B4_v1_rr1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": -0.1,
+   "half_vs_whole_db": -41.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_C2_v1_rr1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": 4.0,
+   "half_vs_whole_db": -28.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_C4_v1_rr1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": -6.5,
+   "half_vs_whole_db": -30.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_D3_v1_rr1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 7.5,
+   "half_vs_whole_db": -31.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_D5_v1_rr1.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 6.3,
+   "half_vs_whole_db": -25.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_E2_v1_rr1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": 3.6,
+   "half_vs_whole_db": -30.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_E4_v1_rr1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 7.0,
+   "half_vs_whole_db": -35.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_F3_v1_rr1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": -3.8,
+   "half_vs_whole_db": -29.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_G2_v1_rr1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": -9.6,
+   "half_vs_whole_db": -33.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_G4_v1_rr1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 10.5,
+   "half_vs_whole_db": -40.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_A3_v2_rr1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 8.6,
+   "half_vs_whole_db": -29.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_B2_v2_rr1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 0.2,
+   "half_vs_whole_db": -30.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_B4_v2_rr1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": -5.8,
+   "half_vs_whole_db": -46.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_C2_v2_rr1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -1.3,
+   "half_vs_whole_db": -20.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_C4_v2_rr1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 4.8,
+   "half_vs_whole_db": -33.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_D3_v2_rr1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 7.2,
+   "half_vs_whole_db": -24.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_D5_v2_rr1.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 11.9,
+   "half_vs_whole_db": -39.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_E2_v2_rr1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": 0.4,
+   "half_vs_whole_db": -25.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_E4_v2_rr1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 5.5,
+   "half_vs_whole_db": -39.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_F3_v2_rr1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 4.9,
+   "half_vs_whole_db": -34.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_G2_v2_rr1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": -6.8,
+   "half_vs_whole_db": -27.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_trem_G4_v2_rr1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 11.2,
+   "half_vs_whole_db": -47.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_A3_v1_rr1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 12.2,
+   "half_vs_whole_db": -36.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B2_v1_rr1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 16.2,
+   "half_vs_whole_db": -51.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B4_v1_rr1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 15.7,
+   "half_vs_whole_db": -40.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C2_v1_rr1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -14.6,
+   "half_vs_whole_db": -49.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C4_v1_rr1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 15.1,
+   "half_vs_whole_db": -31.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D3_v1_rr1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 9.5,
+   "half_vs_whole_db": -42.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D5_v1_rr1.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 6.8,
+   "half_vs_whole_db": -25.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E2_v1_rr1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": -11.7,
+   "half_vs_whole_db": -36.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E4_v1_rr1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 11.3,
+   "half_vs_whole_db": -37.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_F3_v1_rr1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 8.7,
+   "half_vs_whole_db": -44.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G2_v1_rr1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 11.7,
+   "half_vs_whole_db": -43.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G4_v1_rr1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 27.4,
+   "half_vs_whole_db": -44.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_A3_v2_rr1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 4.8,
+   "half_vs_whole_db": -28.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B2_v2_rr1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 12.5,
+   "half_vs_whole_db": -56.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B4_v2_rr1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 10.1,
+   "half_vs_whole_db": -42.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C2_v2_rr1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -5.5,
+   "half_vs_whole_db": -40.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C4_v2_rr1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 7.8,
+   "half_vs_whole_db": -47.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D3_v2_rr1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 21.7,
+   "half_vs_whole_db": -43.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D5_v2_rr1.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 10.6,
+   "half_vs_whole_db": -42.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E2_v2_rr1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": -3.8,
+   "half_vs_whole_db": -37.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E4_v2_rr1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 4.9,
+   "half_vs_whole_db": -40.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_F3_v2_rr1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 5.8,
+   "half_vs_whole_db": -52.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G2_v2_rr1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 1.0,
+   "half_vs_whole_db": -40.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G4_v2_rr1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 9.2,
+   "half_vs_whole_db": -41.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_A3_v1_rr2.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 7.3,
+   "half_vs_whole_db": -42.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B2_v1_rr2.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 13.2,
+   "half_vs_whole_db": -46.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B4_v1_rr2.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 13.6,
+   "half_vs_whole_db": -35.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C2_v1_rr2.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -17.0,
+   "half_vs_whole_db": -39.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C4_v1_rr2.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 10.3,
+   "half_vs_whole_db": -32.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D3_v1_rr2.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 18.6,
+   "half_vs_whole_db": -52.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D5_v1_rr2.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 8.6,
+   "half_vs_whole_db": -39.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E2_v1_rr2.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": -4.7,
+   "half_vs_whole_db": -37.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E4_v1_rr2.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 15.7,
+   "half_vs_whole_db": -38.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_F3_v1_rr2.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 9.4,
+   "half_vs_whole_db": -46.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G2_v1_rr2.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 7.6,
+   "half_vs_whole_db": -21.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G4_v1_rr2.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 24.1,
+   "half_vs_whole_db": -44.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_A3_v2_rr2.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 5.5,
+   "half_vs_whole_db": -36.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B2_v2_rr2.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 15.6,
+   "half_vs_whole_db": -50.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_B4_v2_rr2.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 11.8,
+   "half_vs_whole_db": -42.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C2_v2_rr2.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -11.8,
+   "half_vs_whole_db": -51.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_C4_v2_rr2.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 15.8,
+   "half_vs_whole_db": -49.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D3_v2_rr2.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 14.6,
+   "half_vs_whole_db": -55.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_D5_v2_rr2.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 2.6,
+   "half_vs_whole_db": -38.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E2_v2_rr2.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": 0.0,
+   "half_vs_whole_db": -37.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_E4_v2_rr2.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 14.9,
+   "half_vs_whole_db": -43.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_F3_v2_rr2.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 2.9,
+   "half_vs_whole_db": -36.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G2_v2_rr2.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 4.5,
+   "half_vs_whole_db": -42.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "Violas_spic_G4_v2_rr2.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 10.5,
+   "half_vs_whole_db": -43.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_A3_v1_rr1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 29.4,
+   "half_vs_whole_db": -26.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B2_v1_rr1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 20.8,
+   "half_vs_whole_db": -43.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B4_v1_rr1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 17.0,
+   "half_vs_whole_db": -17.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C2_v1_rr1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -20.5,
+   "half_vs_whole_db": -40.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C4_v1_rr1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 31.1,
+   "half_vs_whole_db": -50.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_D3_v1_rr1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 18.2,
+   "half_vs_whole_db": -26.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_D5_v1_rr1.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 15.3,
+   "half_vs_whole_db": -19.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E2_v1_rr1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": -2.8,
+   "half_vs_whole_db": -25.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E4_v1_rr1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 30.6,
+   "half_vs_whole_db": -43.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_F3_v1_rr1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 15.9,
+   "half_vs_whole_db": -38.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G2_v1_rr1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 14.5,
+   "half_vs_whole_db": -35.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G4_v1_rr1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 16.9,
+   "half_vs_whole_db": -16.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_A3_v2_rr1.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 20.6,
+   "half_vs_whole_db": -34.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B2_v2_rr1.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 22.2,
+   "half_vs_whole_db": -55.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B4_v2_rr1.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 14.7,
+   "half_vs_whole_db": -28.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C2_v2_rr1.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -19.3,
+   "half_vs_whole_db": -52.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C4_v2_rr1.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 16.1,
+   "half_vs_whole_db": -36.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_D3_v2_rr1.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 5.5,
+   "half_vs_whole_db": -53.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E2_v2_rr1.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": -12.6,
+   "half_vs_whole_db": -33.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E4_v2_rr1.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 34.7,
+   "half_vs_whole_db": -35.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_F3_v2_rr1.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 19.4,
+   "half_vs_whole_db": -46.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G2_v2_rr1.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 11.8,
+   "half_vs_whole_db": -38.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G4_v2_rr1.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 22.7,
+   "half_vs_whole_db": -13.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_A3_v1_rr2.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 28.3,
+   "half_vs_whole_db": -26.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B2_v1_rr2.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 26.7,
+   "half_vs_whole_db": -52.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B4_v1_rr2.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 16.2,
+   "half_vs_whole_db": -23.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C2_v1_rr2.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -27.7,
+   "half_vs_whole_db": -46.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C4_v1_rr2.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 26.6,
+   "half_vs_whole_db": -45.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_D3_v1_rr2.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 19.8,
+   "half_vs_whole_db": -36.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_D5_v1_rr2.wav",
+   "pitch_keycenter": 86,
+   "odd_vs_even_db": 13.1,
+   "half_vs_whole_db": -6.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E2_v1_rr2.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": -5.5,
+   "half_vs_whole_db": -27.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E4_v1_rr2.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 27.6,
+   "half_vs_whole_db": -39.0
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_F3_v1_rr2.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 13.8,
+   "half_vs_whole_db": -39.7
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G2_v1_rr2.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 17.4,
+   "half_vs_whole_db": -33.9
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G4_v1_rr2.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 16.4,
+   "half_vs_whole_db": -5.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_A3_v2_rr2.wav",
+   "pitch_keycenter": 69,
+   "odd_vs_even_db": 14.7,
+   "half_vs_whole_db": -31.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B2_v2_rr2.wav",
+   "pitch_keycenter": 59,
+   "odd_vs_even_db": 17.0,
+   "half_vs_whole_db": -56.2
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_B4_v2_rr2.wav",
+   "pitch_keycenter": 83,
+   "odd_vs_even_db": 6.8,
+   "half_vs_whole_db": -19.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C2_v2_rr2.wav",
+   "pitch_keycenter": 48,
+   "odd_vs_even_db": -25.1,
+   "half_vs_whole_db": -54.1
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_C4_v2_rr2.wav",
+   "pitch_keycenter": 72,
+   "odd_vs_even_db": 19.9,
+   "half_vs_whole_db": -41.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_D3_v2_rr2.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": -4.2,
+   "half_vs_whole_db": -45.5
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E2_v2_rr2.wav",
+   "pitch_keycenter": 52,
+   "odd_vs_even_db": -9.0,
+   "half_vs_whole_db": -23.6
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_E4_v2_rr2.wav",
+   "pitch_keycenter": 76,
+   "odd_vs_even_db": 21.8,
+   "half_vs_whole_db": -35.3
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_F3_v2_rr2.wav",
+   "pitch_keycenter": 65,
+   "odd_vs_even_db": 19.2,
+   "half_vs_whole_db": -41.8
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G2_v2_rr2.wav",
+   "pitch_keycenter": 55,
+   "odd_vs_even_db": 14.1,
+   "half_vs_whole_db": -49.4
+  },
+  {
+   "patch": "ViolaEns-KS.sfz",
+   "sample": "ViolaEns_pizz_G4_v2_rr2.wav",
+   "pitch_keycenter": 79,
+   "odd_vs_even_db": 23.5,
+   "half_vs_whole_db": -14.7
+  }
+ ],
+ "double_pitch": [],
+ "half_pitch": [
+  "ViolaEns_pizz_G4_v1_rr2.wav"
+ ]
+}

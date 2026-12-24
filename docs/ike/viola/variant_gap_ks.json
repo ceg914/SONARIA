@@ -1,0 +1,8 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "ViolaEns-KS.sfz",
+ "patch_sha256": "212b7fc8221f77615274aa584ce1c71f5260d02077d4374e2ae08c0afb15fa3d",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": []
+}
