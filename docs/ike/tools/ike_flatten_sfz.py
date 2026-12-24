@@ -34,7 +34,7 @@ def main():
     ap.add_argument("patch", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "wav").mkdir(parents=True, exist_ok=True)
     text, done, wrong = expand(a.patch, {}, a.patch.parent), {}, set()
 
     def conv(m):
@@ -44,14 +44,14 @@ def main():
             assert len(near) == 1, src
             wrong.add(m[1].strip())
             src = near[0]
-        dst = a.out / f"{src.parent.parent.name}_{src.stem}.wav".replace("#", "s")
+        dst = a.out / "wav" / f"{src.parent.parent.name}_{src.stem}.wav".replace("#", "s")
         if dst not in done:
             info = sf.info(src)
             x, sr = sf.read(src, dtype="int32", always_2d=True)
             sf.write(dst, x, sr, subtype=info.subtype)
             assert np.array_equal(sf.read(dst, dtype="int32", always_2d=True)[0], x), src
             done[dst] = src
-        return "sample=" + dst.name
+        return "sample=wav/" + dst.name
 
     text = re.sub(r"sample=([^\n]+)", conv, text)
     (a.out / (a.patch.stem.replace(" ", "") + ".sfz")).write_text(text + "\n", encoding="utf-8")

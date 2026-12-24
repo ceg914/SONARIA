@@ -1,0 +1,22 @@
+{
+ "schema": "ike.midpoint.v1",
+ "date": "2026-12-24",
+ "points": [
+  {
+   "when": "비올라 주장 초안이 검증기를 통과한 때(첼로 주장 쓰기 전)",
+   "since_base": 611666,
+   "with_context_reload": 876052
+  },
+  {
+   "when": "두 악기의 규칙과 반례 탐색까지 끝난 때",
+   "with_context_reload": 1045010
+  }
+ ],
+ "note": "P2-B 지시를 받은 시각부터 센다. with_context_reload에는 앞 단계의 문맥을 다시 읽은 264,386이 들어 있다",
+ "stop_line": 1400000,
+ "family_method": {
+  "cello_exceptions": 0,
+  "stop_rule": "공통 후보 5개 이상이 첼로에서 예외면 중단",
+  "decision": "계속. 검토 묶음은 작게 만든다"
+ }
+}

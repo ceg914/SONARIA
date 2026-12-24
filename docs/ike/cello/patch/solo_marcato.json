@@ -1,0 +1,416 @@
+{
+ "schema": "ike.patch_results.v4",
+ "patch_spec_version": "4",
+ "date": "2026-12-24",
+ "patch": "CelloSoloMarcato.sfz",
+ "patch_sha256": "68fc6cbbecd18296ae9c8df078dd5e907a4c5fd135ad6388130aaa83cd1632af",
+ "script": "docs/ike/tools/ike_patch_probe.py",
+ "script_sha256": "659a7bf0659e291357b221399da7560e6a544e63268e3ca9fd1d2e53fcbd029f",
+ "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
+ "file_checks": {
+  "PF-01": {
+   "result": "PASS",
+   "samples": 32,
+   "missing": []
+  },
+  "PF-02": {
+   "result": "PASS",
+   "union": [
+    [
+     36,
+     84
+    ]
+   ],
+   "keys_missing_per_keyswitch": {
+    "None": []
+   }
+  },
+  "PF-03": {
+   "result": "N/A",
+   "keyswitch_zone": [],
+   "default": null
+  },
+  "PF-04": {
+   "result": "PASS"
+  },
+  "PF-05": {
+   "result": "측정",
+   "random": {
+    "None": []
+   },
+   "round_robin": false
+  },
+  "PF-06": {
+   "result": "측정",
+   "loop_opcodes": [
+    "loop_end",
+    "loop_mode",
+    "loop_start"
+   ],
+   "wav_with_smpl_loop": 0,
+   "loops": true,
+   "regions": 48,
+   "looping_regions": 16
+  },
+  "PF-07": {
+   "result": "측정",
+   "opcodes": [
+    "ampeg_attack",
+    "ampeg_decay",
+    "ampeg_hold",
+    "ampeg_release",
+    "ampeg_sustain",
+    "ampeg_vel2attack",
+    "cutoff",
+    "fil_keycenter",
+    "fil_keytrack",
+    "fil_type",
+    "fil_veltrack",
+    "gain_cc1",
+    "group_volume",
+    "hikey",
+    "label_cc1",
+    "lokey",
+    "loop_end",
+    "loop_mode",
+    "loop_start",
+    "offset",
+    "offset_random",
+    "pitch_keycenter",
+    "sample",
+    "set_cc1",
+    "tune",
+    "volume"
+   ],
+   "cc_opcodes": [
+    "gain_cc1",
+    "label_cc1",
+    "set_cc1"
+   ],
+   "trigger_opcode": false,
+   "choke_opcodes": [],
+   "loop_mode": [
+    "loop_continuous",
+    "one_shot"
+   ]
+  },
+  "PF-08": {
+   "result": "측정",
+   "techniques_named": {
+    "staccato": false,
+    "vibrato": false,
+    "legato": false,
+    "flutter_tongue": false,
+    "double_tongue": false,
+    "triple_tongue": false,
+    "harmonics": false,
+    "multiphonics": false,
+    "glissando": false,
+    "pres_de_la_table": false,
+    "damped": false,
+    "bisbigliando": false,
+    "nail": false
+   }
+  },
+  "PF-09": {
+   "result": "측정",
+   "files": []
+  },
+  "PF-11": {
+   "result": "측정",
+   "by_keyswitch": {
+    "None": {
+     "sample_roots": [
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81
+     ],
+     "max_shift_semitones": 3
+    }
+   }
+  },
+  "PF-12": {
+   "result": "PASS",
+   "threshold_db": -40.0,
+   "cut": {},
+   "fast_ending": {},
+   "end_db_range": [
+    -60.8,
+    -51.8
+   ]
+  },
+  "PF-10": {
+   "result": "PASS",
+   "truncated": {}
+  }
+ },
+ "articulations": [
+  {
+   "keyswitch": null,
+   "label": null,
+   "regions": 48,
+   "key_spans": [
+    [
+     36,
+     84
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       36,
+       84
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": false,
+   "sample_roots": [
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81
+   ],
+   "max_shift_semitones": 3,
+   "sample_seconds": [
+    1.48,
+    7.78
+   ],
+   "class": "sustain"
+  }
+ ],
+ "note": "Sonatina Symphonic Orchestra 'Cello Solo Marcato.sfz'(커밋 825e240)를 ike_flatten_sfz.py로 푼 사본(FLAC을 WAV로). 패치 해시는 사본의 것이다",
+ "render_checks": {
+  "PE-00": {
+   "result": "FAIL",
+   "by_keyswitch": {
+    "None": {
+     "result": "FAIL",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": false
+    }
+   }
+  },
+  "PE-01": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-02": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-03": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-04": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-05": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-06": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-07": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-08": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-09": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-10": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-11": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-12": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-13": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  }
+ },
+ "engines": {},
+ "per_key": {},
+ "cause_evidence": {
+  "fixed_gain_db": {
+   "sfizz": {
+    "mono/veltrack0/vel127": -11.51,
+    "mono/veltrack0/vel64": -11.51,
+    "mono/veltrack100/vel127": -11.51,
+    "mono/veltrack100/vel64": -11.51,
+    "stereo/veltrack0/vel127": -11.52,
+    "stereo/veltrack0/vel64": -11.52,
+    "stereo/veltrack100/vel127": -11.52,
+    "stereo/veltrack100/vel64": -11.52
+   },
+   "liquidsfz": {
+    "mono/veltrack0/vel127": -7.16,
+    "mono/veltrack0/vel64": -7.16,
+    "mono/veltrack100/vel127": -7.16,
+    "mono/veltrack100/vel64": -7.16,
+    "stereo/veltrack0/vel127": -7.16,
+    "stereo/veltrack0/vel64": -7.16,
+    "stereo/veltrack100/vel127": -7.16,
+    "stereo/veltrack100/vel64": -7.16
+   }
+  },
+  "by_keyswitch": {
+   "None": {
+    "label": null,
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "42",
+      "diff": 0.566
+     },
+     "onset_ms_worst": {
+      "at": "53",
+      "diff": -40.188
+     },
+     "velocity_curve_db_worst": {
+      "at": "81@8",
+      "diff": -0.909
+     },
+     "end": {
+      "38": {
+       "render_s": 30.0,
+       "diff_s": 21.8602,
+       "ok": false
+      },
+      "60": {
+       "render_s": 30.0,
+       "diff_s": 22.5584,
+       "ok": false
+      },
+      "81": {
+       "render_s": 30.0,
+       "diff_s": 25.9046,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": true,
+     "onset": false,
+     "velocity": true,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "38": 0.0,
+      "60": 0.0,
+      "81": 0.0
+     },
+     "recording_only": {
+      "38": 0.0,
+      "60": 0.0,
+      "81": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 6.92,
+     "recording_only": 4.2,
+     "over_6db_with_volume": 2,
+     "over_6db_recording_only": 0
+    },
+    "expected_t10_ms": {
+     "vel100_median": 27.6,
+     "vel40_median": 27.6
+    },
+    "expected_level_first_87ms_dbfs": {
+     "38": -41.6,
+     "60": -44.6,
+     "81": -41.2
+    },
+    "variants_per_note": 3,
+    "unmodelled_opcodes": [
+     "ampeg_attack",
+     "ampeg_decay",
+     "ampeg_hold",
+     "ampeg_sustain",
+     "ampeg_vel2attack",
+     "cutoff",
+     "fil_keycenter",
+     "fil_keytrack",
+     "fil_type",
+     "fil_veltrack",
+     "gain_cc1",
+     "group_volume",
+     "loop_end",
+     "loop_mode",
+     "loop_start",
+     "offset",
+     "offset_random"
+    ],
+    "cause": {
+     "PE-04": "recording",
+     "PE-05": "unknown",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "recording",
+      "same_waveform": "unknown"
+     },
+     "PE-09": "patch"
+    }
+   }
+  }
+ },
+ "listening": {
+  "LV-01": "미실시",
+  "LV-02": "미실시",
+  "LV-03": "미실시",
+  "LV-04": "미실시",
+  "LV-05": "미실시",
+  "LV-06": "미실시",
+  "LV-07": "미실시"
+ }
+}

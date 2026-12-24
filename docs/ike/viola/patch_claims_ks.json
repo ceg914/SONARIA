@@ -1,0 +1,1734 @@
+{
+ "schema": "ike.template_claims.v1",
+ "template_sha256": "2e205ba158181da282376944a152cc5ea3ed25545dc8bd29d949e7d7c44ad731",
+ "claims": [
+  {
+   "id": "VAE-P-001",
+   "layer": "patch",
+   "profile_field": "patch.key_range",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "이 패치의 영역은 48~86번 건반을 덮는다. 키스위치별로는 C2 Sustain 48~86번, C#2 Tremolo 48~86번, D2 Spiccato 48~86번, D#2 Pizzicato 48~86번이다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-02",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "union": [
+     48,
+     86
+    ],
+    "per_keyswitch": {
+     "C2 Sustain": [
+      48,
+      86
+     ],
+     "C#2 Tremolo": [
+      48,
+      86
+     ],
+     "D2 Spiccato": [
+      48,
+      86
+     ],
+     "D#2 Pizzicato": [
+      48,
+      86
+     ]
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VAE-P-002",
+   "layer": "patch",
+   "profile_field": "patch.keyswitch_zone",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치 건반은 36~39번이고 연주 건반(48~86번)과 겹치지 않는다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "keyswitch_midi": [
+     36,
+     39
+    ],
+    "playing_midi": [
+     48,
+     86
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VAE-P-003",
+   "layer": "patch",
+   "profile_field": "patch.articulations",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치로 고르는 소리는 4가지이고 파일에 적힌 이름은 C2 Sustain, C#2 Tremolo, D2 Spiccato, D#2 Pizzicato이다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "36": "C2 Sustain",
+    "37": "C#2 Tremolo",
+    "38": "D2 Spiccato",
+    "39": "D#2 Pizzicato"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VAE-P-004",
+   "layer": "patch",
+   "profile_field": "patch.velocity_layers",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반마다의 속도층(괄호는 velocity 구간). C2 Sustain: 48~86번 2단(0~62, 63~127). C#2 Tremolo: 48~86번 2단(0~62, 63~127). D2 Spiccato: 48~86번 2단(0~62, 63~127). D#2 Pizzicato: 48~84번 2단(0~62, 63~127), 85~86번 1단(0~127).",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-04",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "layers": [
+     {
+      "keys": [
+       [
+        48,
+        86
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        48,
+        86
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        48,
+        86
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        48,
+        84
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        62
+       ],
+       [
+        63,
+        127
+       ]
+      ]
+     },
+     {
+      "keys": [
+       [
+        85,
+        86
+       ]
+      ],
+      "layers": [
+       [
+        0,
+        127
+       ]
+      ]
+     }
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VAE-P-005",
+   "layer": "patch",
+   "profile_field": "patch.variation",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "같은 음을 되풀이할 때 바꿔 쓰는 녹음이 있다: 무작위 변주 D#2 Pizzicato; 라운드로빈 D2 Spiccato. 나머지 키스위치에는 없다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-05",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "variation": true
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VAE-P-006",
+   "layer": "patch",
+   "profile_field": "patch.sample_map",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "C2 Sustain: 녹음한 음은 13개(48·50·52·55·59·62·65·69·72·76·79·83·86번)이고, 녹음이 없는 건반은 다른 음의 녹음을 가장 많게는 2반음 옮겨서 낸다. C#2 Tremolo, D2 Spiccato, D#2 Pizzicato: 녹음한 음은 12개(48·52·55·59·62·65·69·72·76·79·83·86번)이고, 녹음이 없는 건반은 다른 음의 녹음을 가장 많게는 2반음 옮겨서 낸다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-11",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-11",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "sample_roots": [
+     48,
+     50,
+     52,
+     55,
+     59,
+     62,
+     65,
+     69,
+     72,
+     76,
+     79,
+     83,
+     86
+    ],
+    "max_shift_semitones": 2,
+    "recorded_notes": 13,
+    "per_keyswitch": {
+     "36": {
+      "recorded_notes": 13,
+      "max_shift_semitones": 2
+     },
+     "37": {
+      "recorded_notes": 12,
+      "max_shift_semitones": 2
+     },
+     "38": {
+      "recorded_notes": 12,
+      "max_shift_semitones": 2
+     },
+     "39": {
+      "recorded_notes": 12,
+      "max_shift_semitones": 2
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VAE-P-007",
+   "layer": "patch",
+   "profile_field": "patch.sustain_loop",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "샘플을 되풀이하는 영역이 없다(SFZ의 loop 규정과 WAV의 루프 표시로 정함). 누르고 있어도 녹음이 끝나면 소리도 끝난다. 음을 옮겨 내는 건반에서는 녹음의 재생 길이도 그 비율만큼 달라진다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-06",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "loops": false
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "absent"
+  },
+  {
+   "id": "VAE-P-008",
+   "layer": "patch",
+   "profile_field": "patch.techniques_named",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "라벨과 샘플 이름에서 정해 둔 연주법 이름 13가지(staccato, vibrato, legato, flutter_tongue, double_tongue, triple_tongue, harmonics, multiphonics, glissando, pres_de_la_table, damped, bisbigliando, nail)를 찾았고, 나온 것은 vibrato이다. 나오지 않은 연주법과 이 목록에 없는 연주법은 '없음'이 아니라 '미확인'이다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-08",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "techniques_named": [
+     "vibrato"
+    ]
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present"
+  },
+  {
+   "id": "VAE-P-009",
+   "layer": "patch",
+   "profile_field": "patch.recording_end",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리가 남은 채 끝나는 녹음이 1개 있다: 74~77번의 ViolaEns_susvib_E4_v1_1.wav(-34.9 dB). 마지막 50 ms와 가장 큰 구간의 차이가 40 dB에 못 미친다는 뜻이고, 귀에 끊겨 들리는지는 듣지 않았다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PF-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PF-12",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "cut_keys": [
+     [
+      74,
+      77
+     ]
+    ],
+    "cut_recordings": 1,
+    "end_db": {
+     "ViolaEns_susvib_E4_v1_1.wav": -34.9
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial"
+  },
+  {
+   "id": "VAE-E-001",
+   "layer": "engine",
+   "profile_field": "engine.sounding_keys",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "키스위치 건반을 뺀 0~127번의 모든 건반을 velocity 100으로 쳤다. C2 Sustain: 48~86번에서 피크가 -60 dBFS 이상인 소리가 난다. C#2 Tremolo: 48~86번에서 피크가 -60 dBFS 이상인 소리가 난다. D2 Spiccato: 48~86번에서 피크가 -60 dBFS 이상인 소리가 난다. D#2 Pizzicato: 48~86번에서 피크가 -60 dBFS 이상인 소리가 난다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-01",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-01",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "by_keyswitch": {
+     "36": [
+      [
+       48,
+       86
+      ]
+     ],
+     "37": [
+      [
+       48,
+       86
+      ]
+     ],
+     "38": [
+      [
+       48,
+       86
+      ]
+     ],
+     "39": [
+      [
+       48,
+       86
+      ]
+     ]
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-002",
+   "layer": "engine",
+   "profile_field": "engine.pitch",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "평균율(A4=440)과 비교한 음높이, velocity 100. C2 Sustain: 소리 나는 건반(48~86번) 가운데 39개를 판정했고 중앙값은 -0.1센트, 가장 큰 오차는 17.9센트다. 48번은 두 가지 계산 방법이 서로 50센트 넘게 다르게 읽었다. 기본음이 약해 옥타브가 애매하게 들릴 수 있으나 듣고 확인하지는 않았다. 판정은 경고이다(이유: 두 방법의 어긋남). C#2 Tremolo: 소리 나는 건반(48~86번) 가운데 39개를 판정했고 중앙값은 -1.1센트, 가장 큰 오차는 40.2센트다. 20센트를 넘은 건반: 54~56번 35.3~40.2센트 낮음, 71번 20.3센트 낮음. 48~49번, 54번은 두 가지 계산 방법이 서로 50센트 넘게 다르게 읽었다. 기본음이 약해 옥타브가 애매하게 들릴 수 있으나 듣고 확인하지는 않았다. 판정은 불합격이다(이유: 오차). D2 Spiccato: 소리 나는 건반(48~86번) 가운데 8개를 판정했고 중앙값은 0.5센트, 가장 큰 오차는 18.1센트다. 음높이를 잴 구간(발음 뒤 0.3초부터 피크보다 30 dB 작아질 때까지)이 0.2초에 못 미쳐 판정하지 않은 건반은 31개다(51~56번, 61번, 63~86번, 가장 큰 측정값 27.7센트). 49번은 두 가지 계산 방법이 서로 50센트 넘게 다르게 읽었다. 기본음이 약해 옥타브가 애매하게 들릴 수 있으나 듣고 확인하지는 않았다. 판정은 경고이다(이유: 두 방법의 어긋남). D#2 Pizzicato: 소리 나는 건반(48~86번) 가운데 12개를 판정했고 중앙값은 -5.8센트, 가장 큰 오차는 1193.9센트다. 20센트를 넘은 건반: 48~49번 1193.4~1193.9센트 높음, 57~60번 22.1~22.8센트 낮음. 음높이를 잴 구간(발음 뒤 0.3초부터 피크보다 30 dB 작아질 때까지)이 0.2초에 못 미쳐 판정하지 않은 건반은 27개다(50~53번, 64~86번, 가장 큰 측정값 5828.2센트). 판정은 불합격이다(이유: 오차).",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-02",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-02",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": {
+      "result": "WARN",
+      "keys_judged": 39,
+      "median_cents": -0.1,
+      "worst_abs_cents": 17.9,
+      "over_20": {},
+      "short_note_keys": 0,
+      "short_worst_abs_cents": null,
+      "methods_disagree": [
+       [
+        48,
+        48
+       ]
+      ]
+     },
+     "37": {
+      "result": "FAIL",
+      "keys_judged": 39,
+      "median_cents": -1.1,
+      "worst_abs_cents": 40.2,
+      "over_20": {
+       "54": -35.3,
+       "55": -37.2,
+       "56": -40.2,
+       "71": -20.3
+      },
+      "short_note_keys": 0,
+      "short_worst_abs_cents": null,
+      "methods_disagree": [
+       [
+        48,
+        49
+       ],
+       [
+        54,
+        54
+       ]
+      ]
+     },
+     "38": {
+      "result": "WARN",
+      "keys_judged": 8,
+      "median_cents": 0.5,
+      "worst_abs_cents": 18.1,
+      "over_20": {},
+      "short_note_keys": 31,
+      "short_worst_abs_cents": 27.7,
+      "methods_disagree": [
+       [
+        49,
+        49
+       ]
+      ]
+     },
+     "39": {
+      "result": "FAIL",
+      "keys_judged": 12,
+      "median_cents": -5.8,
+      "worst_abs_cents": 1193.9,
+      "over_20": {
+       "48": 1193.4,
+       "49": 1193.9,
+       "57": -22.1,
+       "58": -22.4,
+       "59": -22.7,
+       "60": -22.8
+      },
+      "short_note_keys": 27,
+      "short_worst_abs_cents": 5828.2,
+      "methods_disagree": []
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-003",
+   "layer": "engine",
+   "profile_field": "engine.keyswitch",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "67번 건반에서 키스위치마다 서로 다른 녹음을 고르고 파형도 다르다. 키스위치만 눌렀을 때의 피크는 가장 큰 것이 -240 dBFS다. 한 번 누른 뒤 이어서 친 10음에서 그 소리가 유지된 횟수는 C2 Sustain 10, C#2 Tremolo 10, D2 Spiccato 10, D#2 Pizzicato 10이다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-03",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-03",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "key": 67,
+    "same_sound_pairs": [],
+    "persist_of_10": {
+     "36": 10,
+     "37": 10,
+     "38": 10,
+     "39": 10
+    },
+    "keyswitch_alone_peak_dbfs": {
+     "36": -240.0,
+     "37": -240.0,
+     "38": -240.0,
+     "39": -240.0
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-004",
+   "layer": "engine",
+   "profile_field": "engine.velocity",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 8부터 127까지 7 간격으로 18단계를 쳤다. C2 Sustain: 잰 건반 50·67·83번에서 한 단계 더 세게 칠 때 1 dB 넘게 작아진 곳이 없다. velocity 8과 127의 크기 차는 47.7~51.1 dB다. C#2 Tremolo: 잰 건반 50·67·83번에서 한 단계 더 세게 칠 때 1 dB 넘게 작아진 곳이 없다. velocity 8과 127의 크기 차는 47.5~56.7 dB다. 속도층이 바뀌는 경계에서 크기가 6 dB 넘게 달라지는 곳(경고. +는 커짐, -는 작아짐. 경계 바로 아래와 위를 따로 쳐서 잰 값이라 위의 단계별 감소와 다를 수 있다): 67번 velocity 63(+8.95 dB). D2 Spiccato: 잰 건반 50·67·83번에서 한 단계 더 세게 칠 때 1 dB 넘게 작아진 곳이 없다. velocity 8과 127의 크기 차는 45.7~50.2 dB다. D#2 Pizzicato: 잰 건반 50·67·83번에서 67번(4.54 dB), 83번(8.48 dB)은 한 단계 더 세게 쳤는데 1 dB 넘게 작아지는 곳이 있다(불합격. 괄호는 이웃한 두 단계 사이의 가장 큰 감소). velocity 8과 127의 크기 차는 37.5~54 dB다. 속도층이 바뀌는 경계에서 크기가 6 dB 넘게 달라지는 곳(경고. +는 커짐, -는 작아짐. 경계 바로 아래와 위를 따로 쳐서 잰 값이라 위의 단계별 감소와 다를 수 있다): 50번 velocity 63(+9.58 dB), 83번 velocity 63(-8.9 dB).",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-04",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-04",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "keys": {
+       "50": {
+        "worst_drop_db": 0,
+        "range_db": 47.7
+       },
+       "67": {
+        "worst_drop_db": 0,
+        "range_db": 50.4
+       },
+       "83": {
+        "worst_drop_db": 0,
+        "range_db": 51.1
+       }
+      }
+     },
+     "37": {
+      "result": "WARN",
+      "keys": {
+       "50": {
+        "worst_drop_db": 0,
+        "range_db": 47.5
+       },
+       "67": {
+        "worst_drop_db": 0,
+        "range_db": 56.7
+       },
+       "83": {
+        "worst_drop_db": 0,
+        "range_db": 50.2
+       }
+      }
+     },
+     "38": {
+      "result": "PASS",
+      "keys": {
+       "50": {
+        "worst_drop_db": 0,
+        "range_db": 47.7
+       },
+       "67": {
+        "worst_drop_db": 0,
+        "range_db": 50.2
+       },
+       "83": {
+        "worst_drop_db": 0.28,
+        "range_db": 45.7
+       }
+      }
+     },
+     "39": {
+      "result": "FAIL",
+      "keys": {
+       "50": {
+        "worst_drop_db": 0.06,
+        "range_db": 54.0
+       },
+       "67": {
+        "worst_drop_db": 4.54,
+        "range_db": 43.9
+       },
+       "83": {
+        "worst_drop_db": 8.48,
+        "range_db": 37.5
+       }
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-005",
+   "layer": "engine",
+   "profile_field": "engine.onset_latency",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "음을 시작한 뒤 처음 0.3초 안의 최대 크기의 10%에 이르기까지 걸리는 시간. C2 Sustain: 소리 나는 모든 건반(48~86번)의 중앙값은 velocity 100에서 22.3 ms, 40에서 36 ms이고, velocity 100에서 건반에 따라 4.8~113.7 ms다. C#2 Tremolo: 소리 나는 모든 건반(48~86번)의 중앙값은 velocity 100에서 47.2 ms, 40에서 16.2 ms이고, velocity 100에서 건반에 따라 11.9~91.5 ms다. D2 Spiccato: 소리 나는 모든 건반(48~86번)의 중앙값은 velocity 100에서 5.5 ms, 40에서 5.1 ms이고, velocity 100에서 건반에 따라 1~19.8 ms다. D#2 Pizzicato: 소리 나는 모든 건반(48~86번)의 중앙값은 velocity 100에서 4.3 ms, 40에서 2.2 ms이고, velocity 100에서 건반에 따라 0.8~12.1 ms다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-05",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-05",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "by_keyswitch": {
+     "36": {
+      "grade": "B",
+      "median_t10_ms_vel100": 22.3,
+      "median_t10_ms_vel40": 36.0,
+      "range_ms_vel100": [
+       4.8,
+       113.7
+      ]
+     },
+     "37": {
+      "grade": "B",
+      "median_t10_ms_vel100": 47.2,
+      "median_t10_ms_vel40": 16.2,
+      "range_ms_vel100": [
+       11.9,
+       91.5
+      ]
+     },
+     "38": {
+      "grade": "A",
+      "median_t10_ms_vel100": 5.5,
+      "median_t10_ms_vel40": 5.1,
+      "range_ms_vel100": [
+       1.0,
+       19.8
+      ]
+     },
+     "39": {
+      "grade": "A",
+      "median_t10_ms_vel100": 4.3,
+      "median_t10_ms_vel40": 2.2,
+      "range_ms_vel100": [
+       0.8,
+       12.1
+      ]
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-006",
+   "layer": "engine",
+   "profile_field": "engine.envelope",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "건반을 0.8초 누르고 뗐다. C2 Sustain: 잰 건반 50·67·83번. 뗀 지 1초 뒤의 크기를 계속 누른 경우와 비교하면 50번 -75.3 dB, 67번 -75.5 dB, 83번 -76 dB다(음수는 더 작음). 뗀 때부터 음의 피크보다 60 dB 작아지기까지 50번 701.5 ms, 67번 638 ms, 83번 658.5 ms다. C#2 Tremolo: 잰 건반 50·67·83번. 뗀 지 1초 뒤의 크기를 계속 누른 경우와 비교하면 50번 -77.6 dB, 67번 -76.3 dB, 83번 -76.9 dB다(음수는 더 작음). 뗀 때부터 음의 피크보다 60 dB 작아지기까지 50번 686.1 ms, 67번 625.2 ms, 83번 675.9 ms다. D2 Spiccato: 잰 건반 50·67·83번. 50·67·83번은 계속 눌러도 1초 뒤에는 소리가 거의 남지 않아 견주지 않는다. 뗀 때부터 음의 피크보다 60 dB 작아지기까지 50번 202.6 ms, 67번 53.2 ms다. 83번은 떼기 전에 이미 피크보다 60 dB 넘게 작아져 있어 건반을 뗀 효과를 말할 수 없다. D#2 Pizzicato: 잰 건반 50·67·83번. 50·67·83번은 계속 눌러도 1초 뒤에는 소리가 거의 남지 않아 견주지 않는다. 뗀 때부터 음의 피크보다 60 dB 작아지기까지 50번 218.2 ms다. 67·83번은 떼기 전에 이미 피크보다 60 dB 넘게 작아져 있어 건반을 뗀 효과를 말할 수 없다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-06",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-06",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "측정",
+    "by_keyswitch": {
+     "36": {
+      "50": {
+       "release_effect_at_1s_db": -75.3,
+       "release_to_-60db_ms": 701.5
+      },
+      "67": {
+       "release_effect_at_1s_db": -75.5,
+       "release_to_-60db_ms": 638.0
+      },
+      "83": {
+       "release_effect_at_1s_db": -76.0,
+       "release_to_-60db_ms": 658.5
+      }
+     },
+     "37": {
+      "50": {
+       "release_effect_at_1s_db": -77.6,
+       "release_to_-60db_ms": 686.1
+      },
+      "67": {
+       "release_effect_at_1s_db": -76.3,
+       "release_to_-60db_ms": 625.2
+      },
+      "83": {
+       "release_effect_at_1s_db": -76.9,
+       "release_to_-60db_ms": 675.9
+      }
+     },
+     "38": {
+      "50": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 202.6
+      },
+      "67": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 53.2
+      },
+      "83": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 0.0
+      }
+     },
+     "39": {
+      "50": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 218.2
+      },
+      "67": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 0.0
+      },
+      "83": {
+       "release_effect_at_1s_db": null,
+       "release_to_-60db_ms": 0.0
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-007",
+   "layer": "engine",
+   "profile_field": "engine.max_sustain",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 100으로 30초 동안 눌렀다. C2 Sustain: 건반 50·67·83번의 소리는 11.422초, 12.011초, 10.819초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 13개를 따로 쟀다. 13개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 9.9~13.5초 걸린다. C#2 Tremolo: 건반 50·67·83번의 소리는 11.064초, 12.07초, 7.98초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 13개를 따로 쟀다. 13개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 7.4~10.9초 걸린다. D2 Spiccato: 건반 50·67·83번의 소리는 1.126초, 1.061초, 0.772초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 13개를 따로 쟀다. 13개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 0.3~1.7초 걸린다. D#2 Pizzicato: 건반 50·67·83번의 소리는 1.042초, 0.788초, 0.491초에 끝난다(피크보다 60 dB 작아진 때. 자연히 줄어든 것이 아니라 녹음이 끝난 시각일 수 있다). 원본 녹음을 같은 방법으로 잰 시각과 50 ms 또는 1% 안에서 맞는다(합격). 세 건반마다 하나씩 13개를 따로 쟀다. 13개 모두 녹음이 끝나기 전에 40 dB 작아졌고, 거기까지 0.2~1.9초 걸린다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-07",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-07",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "looped": false,
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "last_sound_s": {
+       "50": 11.422,
+       "67": 12.011,
+       "83": 10.819
+      },
+      "ended_by_recording": []
+     },
+     "37": {
+      "result": "PASS",
+      "last_sound_s": {
+       "50": 11.064,
+       "67": 12.07,
+       "83": 7.98
+      },
+      "ended_by_recording": []
+     },
+     "38": {
+      "result": "PASS",
+      "last_sound_s": {
+       "50": 1.126,
+       "67": 1.061,
+       "83": 0.772
+      },
+      "ended_by_recording": []
+     },
+     "39": {
+      "result": "PASS",
+      "last_sound_s": {
+       "50": 1.042,
+       "67": 0.788,
+       "83": 0.491
+      },
+      "ended_by_recording": []
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-008",
+   "layer": "engine",
+   "profile_field": "engine.repetition",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "같은 음을 125 ms와 500 ms 간격으로 8번씩 쳤다. C2 Sustain: 잰 건반 50·67·83번. 500 ms 간격으로 판정하면 음은 모두 문턱(RMS -60 dBFS)을 넘지만 칠 때마다 같은 파형인 건반이 있다(경고). 서로 다른 파형의 수는 50번 1개, 67번 1개, 83번 1개다. C#2 Tremolo: 잰 건반 50·67·83번. 500 ms 간격으로 판정하면 음은 모두 문턱(RMS -60 dBFS)을 넘지만 칠 때마다 같은 파형인 건반이 있다(경고). 서로 다른 파형의 수는 50번 1개, 67번 1개, 83번 1개다. D2 Spiccato: 잰 건반 50·67·83번. 두 간격 모두로 판정하면 음이 모두 문턱(RMS -60 dBFS)을 넘고, 잰 건반마다 파형이 둘 이상이다(합격). 서로 다른 파형의 수는 50번 2개, 67번 2개, 83번 2개다. D#2 Pizzicato: 잰 건반 50·67·83번. 두 간격 모두로 판정하면 음은 모두 문턱(RMS -60 dBFS)을 넘지만 크기가 3 dB 넘게 다른 건반이 있다(경고). 서로 다른 파형의 수는 50번 2개, 67번 2개, 83번 2개다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-08",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-08",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "by_keyswitch": {
+     "36": {
+      "result": "WARN",
+      "reason": "same_waveform",
+      "distinct_waveforms": {
+       "50": 1,
+       "67": 1,
+       "83": 1
+      },
+      "min_repeat_ms": {
+       "50": 125,
+       "67": 125,
+       "83": 125
+      }
+     },
+     "37": {
+      "result": "WARN",
+      "reason": "same_waveform",
+      "distinct_waveforms": {
+       "50": 1,
+       "67": 1,
+       "83": 1
+      },
+      "min_repeat_ms": {
+       "50": 125,
+       "67": 125,
+       "83": 125
+      }
+     },
+     "38": {
+      "result": "PASS",
+      "reason": null,
+      "distinct_waveforms": {
+       "50": 2,
+       "67": 2,
+       "83": 2
+      },
+      "min_repeat_ms": {
+       "50": 125,
+       "67": 125,
+       "83": 125
+      }
+     },
+     "39": {
+      "result": "WARN",
+      "reason": "uneven",
+      "distinct_waveforms": {
+       "50": 2,
+       "67": 2,
+       "83": 2
+      },
+      "min_repeat_ms": {
+       "50": 125,
+       "67": 125,
+       "83": 125
+      }
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-009",
+   "layer": "engine",
+   "profile_field": "engine.level_uniformity",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리 나는 모든 건반을 velocity 100으로 쳐서 0.1~1초의 크기를 쟀다. C2 Sustain: 48~86번에서 이웃한 건반의 차는 가장 큰 곳이 5.74 dB이고(경고) 전체 폭은 7.86 dB다. 4 dB를 넘는 자리는 2곳이다: 66-67(5.74 dB), 70-71(4.65 dB). C#2 Tremolo: 48~86번에서 이웃한 건반의 차는 가장 큰 곳이 3.51 dB이고(합격) 전체 폭은 6.58 dB다. D2 Spiccato: 48~86번에서 이웃한 건반의 차는 가장 큰 곳이 7.48 dB이고(불합격) 전체 폭은 10.63 dB다. 4 dB를 넘는 자리는 6곳이다: 84-85(7.48 dB), 49-50(6.44 dB), 80-81(5.64 dB), 70-71(5.63 dB), 66-67(4.36 dB) 등. D#2 Pizzicato: 48~86번에서 이웃한 건반의 차는 가장 큰 곳이 9.29 dB이고(불합격) 전체 폭은 27 dB다. 4 dB를 넘는 자리는 10곳이다: 56-57(9.29 dB), 84-85(9.03 dB), 77-78(6.57 dB), 73-74(6.41 dB), 79-80(5.71 dB) 등.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-09",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-09",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "FAIL",
+    "by_keyswitch": {
+     "36": {
+      "result": "WARN",
+      "worst_adjacent_db": 5.74,
+      "over_4db": {
+       "66-67": 5.74,
+       "70-71": 4.65
+      },
+      "total_spread_db": 7.86
+     },
+     "37": {
+      "result": "PASS",
+      "worst_adjacent_db": 3.51,
+      "over_4db": {},
+      "total_spread_db": 6.58
+     },
+     "38": {
+      "result": "FAIL",
+      "worst_adjacent_db": 7.48,
+      "over_4db": {
+       "49-50": 6.44,
+       "53-54": 4.05,
+       "66-67": 4.36,
+       "70-71": 5.63,
+       "80-81": 5.64,
+       "84-85": 7.48
+      },
+      "total_spread_db": 10.63
+     },
+     "39": {
+      "result": "FAIL",
+      "worst_adjacent_db": 9.29,
+      "over_4db": {
+       "49-50": 4.44,
+       "53-54": 4.76,
+       "56-57": 9.29,
+       "60-61": 4.97,
+       "73-74": 6.41,
+       "74-75": 5.07,
+       "77-78": 6.57,
+       "79-80": 5.71,
+       "83-84": 4.38,
+       "84-85": 9.03
+      },
+      "total_spread_db": 27.0
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-010",
+   "layer": "engine",
+   "profile_field": "engine.render_quality",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "velocity 127로 친 건반 50·67·83번에서 가장 큰 피크는 -10.2 dBFS다. 같은 조건으로 두 번 렌더한 것과 건반 48·58·67·76·86번을 키스위치를 따로 누르지 않은 채 새 엔진에서 부하 없이 16번, CPU 부하를 주고 16번 렌더한 것에서 달라진 것이 없다(합격).",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-10",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-10",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "peak_dbfs_max": -10.2
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-011",
+   "layer": "engine",
+   "profile_field": "engine.cleanup",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "C2 Sustain에서 건반 50·67·83번을 velocity 110으로 함께 1초 누르고 뗀 뒤 5초를 기다렸다. 마지막 0.5초의 피크가 -90 dBFS보다 작고 남은 발음이 없다(합격).",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-11",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-11",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "waited_s": 5.0,
+    "tail_peak_dbfs": -240.0
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-012",
+   "layer": "engine",
+   "profile_field": "engine.polyphony",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "이것은 음원이 여러 음을 함께 낼 수 있는지이고, 실제 악기가 낼 수 있는지가 아니다. velocity 100, 동시 발음 한도 256에서만 쟀다. C2 Sustain: 네 음 화음 세 개(48·52·56·60번, 67·71·75·79번, 71·75·79·83번)와 여덟 음 화음(48·52·56·60·64·68·72·76번), 건반 39개를 51 ms 간격으로 차례로 눌러 계속 잡기, 같은 간격으로 세 번 훑기(117음)를 따로 렌더해 더한 것과 비교했다. 빠진 음이 없다(합격). 훑는 동안 함께 쓴 발음 수는 가장 많을 때 25개다. C#2 Tremolo: 네 음 화음 세 개(48·52·56·60번, 67·71·75·79번, 71·75·79·83번)와 여덟 음 화음(48·52·56·60·64·68·72·76번), 건반 39개를 51 ms 간격으로 차례로 눌러 계속 잡기, 같은 간격으로 세 번 훑기(117음)를 따로 렌더해 더한 것과 비교했다. 빠진 음이 없다(합격). 훑는 동안 함께 쓴 발음 수는 가장 많을 때 25개다. D2 Spiccato: 변주가 있어 판정하지 못했다. D#2 Pizzicato: 변주가 있어 판정하지 못했다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-13",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-13",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "PASS",
+    "by_keyswitch": {
+     "36": {
+      "result": "PASS",
+      "sweep_voices": 25,
+      "sweep_notes": 117
+     },
+     "37": {
+      "result": "PASS",
+      "sweep_voices": 25,
+      "sweep_notes": 117
+     },
+     "38": {
+      "result": "N/A"
+     },
+     "39": {
+      "result": "N/A"
+     }
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "present",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  },
+  {
+   "id": "VAE-E-013",
+   "layer": "engine",
+   "profile_field": "engine.engine_difference",
+   "tier": "M",
+   "claim_type": "fact",
+   "statement": "소리 나는 건반은 sfizz와 liquidsfz가 같다(velocity 100, 모든 건반). liquidsfz가 4.36 dB 크게 난다(합성 사인파로 잰 고정 차이, 1 dB를 넘어 경고). 그것을 빼면 C2 Sustain, C#2 Tremolo의 건반 50·67·83번, velocity 30과 100에서 남는 차이는 -0.06~0.02 dB다. 변주가 있는 D2 Spiccato, D#2 Pizzicato은 크기를 비교하지 않았다.",
+   "scope": "ViolaEns-KS.sfz(합주 녹음), 오프라인 렌더",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VIOLAENS-KS",
+     "locator": "PE-12",
+     "read": "full",
+     "supports": "yes",
+     "method": "음원 명세 4판 PE-12",
+     "script": "docs/ike/tools/ike_patch_probe.py",
+     "measured_in": "docs/ike/viola/patch_results_ks.json"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "result": "WARN",
+    "engine_offset_db": 4.36,
+    "sounding_mismatch": {}
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "script_read",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/tools/ike_templates.py"
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "측정 결과에서 틀로 찍어 냄",
+     "by": "ike_templates.py",
+     "criteria_version": "v3",
+     "cause": "none"
+    }
+   ],
+   "capability": "partial",
+   "engine": {
+    "name": "sfizz",
+    "version": "1.2.3",
+    "conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력"
+   }
+  }
+ ]
+}

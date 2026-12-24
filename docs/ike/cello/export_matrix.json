@@ -1,0 +1,42 @@
+{
+ "schema": "ike.export_matrix.v1",
+ "script": "docs/ike/tools/ike_export_matrix.py",
+ "engines": {
+  "engine": {
+   "module_sha256": "41c6663ecf9f82869b77f7ad247d3d0c99b12ae4773cc311129f37540e89fa7a",
+   "patches": {
+    "CelloEns-KS.sfz": {
+     "patch_sha256": "4baba1fb28016b380fc9136d46df79299963a8077a594766028dd2c7aa42fcce",
+     "cases": {
+      "I 전 음역 훑기+화음 2트랙+stem, CPU 부하": {
+       "exports": 24,
+       "files_per_export": 3,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 38.7,
+       "truth_sha256": "6e45ff5e8e1a7b14",
+       "truth_rms_dbfs": -24.76
+      },
+      "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하": {
+       "exports": 18,
+       "files_per_export": 1,
+       "status": {
+        "done": 18
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 15.0,
+       "truth_sha256": "361117926611bd96",
+       "truth_rms_dbfs": -24.76
+      }
+     }
+    }
+   }
+  }
+ }
+}

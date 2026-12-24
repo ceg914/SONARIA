@@ -1,0 +1,102 @@
+{
+ "schema": "ike.bowed_compare.v1",
+ "status": "가정한 길이와 손 폭으로 셈한 값. 승인 근거로 쓰지 않는다",
+ "assumptions": {
+  "violin": {
+   "length": [
+    320,
+    325,
+    330,
+    335
+   ],
+   "easy": [
+    60,
+    70,
+    80
+   ],
+   "never": [
+    130,
+    150,
+    170
+   ],
+   "plan_near": 5,
+   "thumb": false
+  },
+  "viola": {
+   "length": [
+    355,
+    370,
+    385
+   ],
+   "easy": [
+    60,
+    70,
+    80
+   ],
+   "never": [
+    130,
+    150,
+    170
+   ],
+   "plan_near": 5,
+   "thumb": false
+  },
+  "cello": {
+   "length": [
+    680,
+    690,
+    700
+   ],
+   "easy": [
+    90,
+    100,
+    110
+   ],
+   "never": [
+    220,
+    240,
+    260
+   ],
+   "plan_near": 4,
+   "thumb": true
+  }
+ },
+ "instruments": {
+  "violin": {
+   "length_mm_assumed": 325,
+   "first_position_fourth_mm": 73,
+   "first_position_major_third_mm": 60,
+   "touch_fourth_from_first_semitone_mm": 77,
+   "touch_fifth_from_first_semitone_mm": 102,
+   "double_stops_144_shapes": {
+    "닿음": 93,
+    "판단 보류": 51,
+    "안 됨": 0
+   }
+  },
+  "viola": {
+   "length_mm_assumed": 370,
+   "first_position_fourth_mm": 83,
+   "first_position_major_third_mm": 68,
+   "touch_fourth_from_first_semitone_mm": 88,
+   "touch_fifth_from_first_semitone_mm": 116,
+   "double_stops_144_shapes": {
+    "닿음": 87,
+    "판단 보류": 57,
+    "안 됨": 0
+   }
+  },
+  "cello": {
+   "length_mm_assumed": 690,
+   "first_position_fourth_mm": 154,
+   "first_position_major_third_mm": 127,
+   "touch_fourth_from_first_semitone_mm": 163,
+   "touch_fifth_from_first_semitone_mm": 217,
+   "double_stops_144_shapes": {
+    "닿음": 74,
+    "판단 보류": 70,
+    "안 됨": 0
+   }
+  }
+ }
+}

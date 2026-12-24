@@ -1,0 +1,1382 @@
+{
+ "schema": "ike.patch_results.v4",
+ "patch_spec_version": "4",
+ "date": "2026-12-24",
+ "patch": "ViolaSoloKS.sfz",
+ "patch_sha256": "e15ed4a0f9db80b506aca6f487a518723424ca1cd03524eff00138f697c6b73b",
+ "script": "docs/ike/tools/ike_patch_probe.py",
+ "script_sha256": "659a7bf0659e291357b221399da7560e6a544e63268e3ca9fd1d2e53fcbd029f",
+ "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
+ "file_checks": {
+  "PF-01": {
+   "result": "PASS",
+   "samples": 53,
+   "missing": []
+  },
+  "PF-02": {
+   "result": "PASS",
+   "union": [
+    [
+     48,
+     88
+    ]
+   ],
+   "keys_missing_per_keyswitch": {
+    "36": [],
+    "37": [],
+    "38": [],
+    "40": [],
+    "41": [],
+    "43": []
+   }
+  },
+  "PF-03": {
+   "result": "PASS",
+   "keyswitch_zone": [
+    [
+     36,
+     43
+    ]
+   ],
+   "default": 36
+  },
+  "PF-04": {
+   "result": "PASS"
+  },
+  "PF-05": {
+   "result": "측정",
+   "random": {
+    "36": [],
+    "37": [],
+    "38": [],
+    "40": [],
+    "41": [],
+    "43": []
+   },
+   "round_robin": true
+  },
+  "PF-06": {
+   "result": "측정",
+   "loop_opcodes": [
+    "loop_end",
+    "loop_mode",
+    "loop_start"
+   ],
+   "wav_with_smpl_loop": 0,
+   "loops": true,
+   "regions": 158,
+   "looping_regions": 65
+  },
+  "PF-07": {
+   "result": "측정",
+   "opcodes": [
+    "ampeg_attack",
+    "ampeg_decay",
+    "ampeg_hold",
+    "ampeg_release",
+    "ampeg_sustain",
+    "ampeg_vel2attack",
+    "ampeg_vel2decay",
+    "cutoff",
+    "eq1_bw",
+    "eq1_freq",
+    "fil_keycenter",
+    "fil_keytrack",
+    "fil_type",
+    "fil_veltrack",
+    "gain_cc1",
+    "group",
+    "group_tune",
+    "hikey",
+    "label_cc1",
+    "label_cc21",
+    "lfo01_delay",
+    "lfo01_eq1freq_oncc21",
+    "lfo01_eq1gain_oncc21",
+    "lfo01_fade",
+    "lfo01_freq",
+    "lfo01_freq_oncc21",
+    "lfo01_offset2",
+    "lfo01_pitch_oncc21",
+    "lfo01_ratio2",
+    "lfo01_scale2",
+    "lfo01_volume_oncc21",
+    "lfo01_wave",
+    "lfo01_wave2",
+    "lokey",
+    "loop_end",
+    "loop_mode",
+    "loop_start",
+    "off_by",
+    "off_mode",
+    "off_time",
+    "offset",
+    "offset_random",
+    "pitch_keycenter",
+    "sample",
+    "seq_length",
+    "seq_position",
+    "set_cc1",
+    "set_cc21",
+    "sw_default",
+    "sw_hikey",
+    "sw_label",
+    "sw_last",
+    "sw_lokey",
+    "trigger",
+    "tune",
+    "volume"
+   ],
+   "cc_opcodes": [
+    "gain_cc1",
+    "label_cc1",
+    "label_cc21",
+    "lfo01_eq1freq_oncc21",
+    "lfo01_eq1gain_oncc21",
+    "lfo01_freq_oncc21",
+    "lfo01_pitch_oncc21",
+    "lfo01_volume_oncc21",
+    "set_cc1",
+    "set_cc21"
+   ],
+   "trigger_opcode": true,
+   "choke_opcodes": [
+    "group",
+    "off_by"
+   ],
+   "loop_mode": [
+    "loop_continuous",
+    "one_shot"
+   ]
+  },
+  "PF-08": {
+   "result": "측정",
+   "techniques_named": {
+    "staccato": true,
+    "vibrato": false,
+    "legato": true,
+    "flutter_tongue": false,
+    "double_tongue": false,
+    "triple_tongue": false,
+    "harmonics": true,
+    "multiphonics": false,
+    "glissando": false,
+    "pres_de_la_table": false,
+    "damped": false,
+    "bisbigliando": false,
+    "nail": false
+   }
+  },
+  "PF-09": {
+   "result": "측정",
+   "files": []
+  },
+  "PF-11": {
+   "result": "측정",
+   "by_keyswitch": {
+    "36": {
+     "sample_roots": [
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84
+     ],
+     "max_shift_semitones": 4
+    },
+    "37": {
+     "sample_roots": [
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84
+     ],
+     "max_shift_semitones": 4
+    },
+    "38": {
+     "sample_roots": [
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84
+     ],
+     "max_shift_semitones": 4
+    },
+    "40": {
+     "sample_roots": [
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84
+     ],
+     "max_shift_semitones": 4
+    },
+    "41": {
+     "sample_roots": [
+      48,
+      50,
+      51,
+      52,
+      53,
+      55,
+      56,
+      58,
+      59,
+      63,
+      64,
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      74,
+      76,
+      77,
+      79,
+      81,
+      82,
+      83,
+      84,
+      86
+     ],
+     "max_shift_semitones": 4
+    },
+    "43": {
+     "sample_roots": [
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84
+     ],
+     "max_shift_semitones": 4
+    }
+   }
+  },
+  "PF-12": {
+   "result": "PASS",
+   "threshold_db": -40.0,
+   "cut": {},
+   "fast_ending": {},
+   "end_db_range": [
+    -80.3,
+    -59.8
+   ]
+  },
+  "PF-10": {
+   "result": "PASS",
+   "truncated": {}
+  }
+ },
+ "articulations": [
+  {
+   "keyswitch": 36,
+   "label": "Sustain",
+   "regions": 13,
+   "key_spans": [
+    [
+     48,
+     88
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       48,
+       88
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": false,
+   "sample_roots": [
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84
+   ],
+   "max_shift_semitones": 4,
+   "sample_seconds": [
+    2.72,
+    5.18
+   ],
+   "class": "sustain"
+  },
+  {
+   "keyswitch": 37,
+   "label": "Legato",
+   "regions": 26,
+   "key_spans": [
+    [
+     48,
+     88
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       48,
+       88
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": false,
+   "sample_roots": [
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84
+   ],
+   "max_shift_semitones": 4,
+   "sample_seconds": [
+    2.72,
+    5.18
+   ],
+   "class": "sustain"
+  },
+  {
+   "keyswitch": 38,
+   "label": "Marcato",
+   "regions": 39,
+   "key_spans": [
+    [
+     48,
+     88
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       48,
+       88
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": false,
+   "sample_roots": [
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84
+   ],
+   "max_shift_semitones": 4,
+   "sample_seconds": [
+    2.72,
+    5.18
+   ],
+   "class": "sustain"
+  },
+  {
+   "keyswitch": 40,
+   "label": "Staccato",
+   "regions": 39,
+   "key_spans": [
+    [
+     48,
+     88
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       48,
+       88
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": false,
+   "sample_roots": [
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84
+   ],
+   "max_shift_semitones": 4,
+   "sample_seconds": [
+    2.72,
+    5.18
+   ],
+   "class": "sustain"
+  },
+  {
+   "keyswitch": 41,
+   "label": "Pizzicato",
+   "regions": 28,
+   "key_spans": [
+    [
+     48,
+     88
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       48,
+       88
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": true,
+   "sample_roots": [
+    48,
+    50,
+    51,
+    52,
+    53,
+    55,
+    56,
+    58,
+    59,
+    63,
+    64,
+    65,
+    66,
+    67,
+    69,
+    70,
+    71,
+    74,
+    76,
+    77,
+    79,
+    81,
+    82,
+    83,
+    84,
+    86
+   ],
+   "max_shift_semitones": 4,
+   "sample_seconds": [
+    1.1,
+    5.14
+   ],
+   "class": "sustain"
+  },
+  {
+   "keyswitch": 43,
+   "label": "Harmonics",
+   "regions": 13,
+   "key_spans": [
+    [
+     48,
+     88
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       48,
+       88
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": false,
+   "sample_roots": [
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84
+   ],
+   "max_shift_semitones": 4,
+   "sample_seconds": [
+    2.72,
+    5.18
+   ],
+   "class": "sustain"
+  }
+ ],
+ "note": "Sonatina Symphonic Orchestra 'Viola Solo KS.sfz'(커밋 825e240)를 ike_flatten_sfz.py로 푼 사본(FLAC을 WAV로). 패치 해시는 사본의 것이다",
+ "render_checks": {
+  "PE-00": {
+   "result": "FAIL",
+   "by_keyswitch": {
+    "36": {
+     "result": "PASS",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": true
+    },
+    "37": {
+     "result": "FAIL",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": false
+    },
+    "38": {
+     "result": "FAIL",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": false
+    },
+    "40": {
+     "result": "FAIL",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": false
+    },
+    "41": {
+     "result": "PASS",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": "변주가 있어 비교하지 않음"
+    },
+    "43": {
+     "result": "PASS",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": true
+    }
+   }
+  },
+  "PE-01": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-02": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-03": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-04": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-05": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-06": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-07": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-08": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-09": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-10": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-11": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-12": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  },
+  "PE-13": {
+   "result": "BLOCKED",
+   "reason": "PE-00 불합격: 음을 따로 떼어 잴 수 없다"
+  }
+ },
+ "engines": {},
+ "per_key": {},
+ "cause_evidence": {
+  "fixed_gain_db": {
+   "sfizz": {
+    "mono/veltrack0/vel127": -11.51,
+    "mono/veltrack0/vel64": -11.51,
+    "mono/veltrack100/vel127": -11.51,
+    "mono/veltrack100/vel64": -11.51,
+    "stereo/veltrack0/vel127": -11.52,
+    "stereo/veltrack0/vel64": -11.52,
+    "stereo/veltrack100/vel127": -11.52,
+    "stereo/veltrack100/vel64": -11.52
+   },
+   "liquidsfz": {
+    "mono/veltrack0/vel127": -7.16,
+    "mono/veltrack0/vel64": -7.16,
+    "mono/veltrack100/vel127": -7.16,
+    "mono/veltrack100/vel64": -7.16,
+    "stereo/veltrack0/vel127": -7.16,
+    "stereo/veltrack0/vel64": -7.16,
+    "stereo/veltrack100/vel127": -7.16,
+    "stereo/veltrack100/vel64": -7.16
+   }
+  },
+  "by_keyswitch": {
+   "36": {
+    "label": "Sustain",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "81",
+      "diff": 0.207
+     },
+     "onset_ms_worst": {
+      "at": "51",
+      "diff": 34.812
+     },
+     "velocity_curve_db_worst": {
+      "at": "50@8",
+      "diff": -1.157
+     },
+     "end": {
+      "50": {
+       "render_s": 30.0,
+       "diff_s": 27.1345,
+       "ok": false
+      },
+      "68": {
+       "render_s": 30.0,
+       "diff_s": 26.0012,
+       "ok": false
+      },
+      "85": {
+       "render_s": 30.0,
+       "diff_s": 27.3795,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": true,
+     "onset": false,
+     "velocity": false,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     },
+     "recording_only": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 3.78,
+     "recording_only": 3.78,
+     "over_6db_with_volume": 0,
+     "over_6db_recording_only": 0
+    },
+    "expected_t10_ms": {
+     "vel100_median": 15.2,
+     "vel40_median": 15.2
+    },
+    "expected_level_first_87ms_dbfs": {
+     "50": -48.3,
+     "68": -46.6,
+     "85": -42.7
+    },
+    "variants_per_note": 1,
+    "unmodelled_opcodes": [
+     "ampeg_attack",
+     "ampeg_vel2attack",
+     "cutoff",
+     "eq1_bw",
+     "eq1_freq",
+     "fil_keycenter",
+     "fil_keytrack",
+     "fil_type",
+     "fil_veltrack",
+     "lfo01_delay",
+     "lfo01_eq1freq_oncc21",
+     "lfo01_eq1gain_oncc21",
+     "lfo01_fade",
+     "lfo01_freq",
+     "lfo01_freq_oncc21",
+     "lfo01_offset2",
+     "lfo01_pitch_oncc21",
+     "lfo01_ratio2",
+     "lfo01_scale2",
+     "lfo01_volume_oncc21",
+     "lfo01_wave",
+     "lfo01_wave2",
+     "loop_end",
+     "loop_mode",
+     "loop_start"
+    ],
+    "cause": {
+     "PE-04": "unknown",
+     "PE-05": "unknown",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "recording",
+      "same_waveform": "patch"
+     },
+     "PE-09": "recording"
+    }
+   },
+   "37": {
+    "label": "Legato",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "80",
+      "diff": 4.407
+     },
+     "onset_ms_worst": {
+      "at": "60",
+      "diff": -46.5
+     },
+     "velocity_curve_db_worst": {
+      "at": "68@120",
+      "diff": 3.972
+     },
+     "end": {
+      "50": {
+       "render_s": 30.0,
+       "diff_s": 27.1345,
+       "ok": false
+      },
+      "68": {
+       "render_s": 30.0,
+       "diff_s": 26.0012,
+       "ok": false
+      },
+      "85": {
+       "render_s": 30.0,
+       "diff_s": 27.3795,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": false,
+     "onset": false,
+     "velocity": false,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     },
+     "recording_only": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 3.78,
+     "recording_only": 3.78,
+     "over_6db_with_volume": 0,
+     "over_6db_recording_only": 0
+    },
+    "expected_t10_ms": {
+     "vel100_median": 15.2,
+     "vel40_median": 15.2
+    },
+    "expected_level_first_87ms_dbfs": {
+     "50": -48.3,
+     "68": -46.6,
+     "85": -42.7
+    },
+    "variants_per_note": 2,
+    "unmodelled_opcodes": [
+     "ampeg_attack",
+     "ampeg_vel2attack",
+     "cutoff",
+     "eq1_bw",
+     "eq1_freq",
+     "fil_keycenter",
+     "fil_keytrack",
+     "fil_type",
+     "fil_veltrack",
+     "group",
+     "lfo01_delay",
+     "lfo01_eq1freq_oncc21",
+     "lfo01_eq1gain_oncc21",
+     "lfo01_fade",
+     "lfo01_freq",
+     "lfo01_freq_oncc21",
+     "lfo01_offset2",
+     "lfo01_pitch_oncc21",
+     "lfo01_ratio2",
+     "lfo01_scale2",
+     "lfo01_volume_oncc21",
+     "lfo01_wave",
+     "lfo01_wave2",
+     "loop_end",
+     "loop_mode",
+     "loop_start",
+     "off_by",
+     "off_mode",
+     "off_time",
+     "offset",
+     "trigger"
+    ],
+    "cause": {
+     "PE-04": "unknown",
+     "PE-05": "unknown",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "unknown",
+      "same_waveform": "unknown"
+     },
+     "PE-09": "unknown"
+    }
+   },
+   "38": {
+    "label": "Marcato",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "65",
+      "diff": 0.589
+     },
+     "onset_ms_worst": {
+      "at": "59",
+      "diff": -62.479
+     },
+     "velocity_curve_db_worst": {
+      "at": "50@8",
+      "diff": -0.868
+     },
+     "end": {
+      "50": {
+       "render_s": 30.0,
+       "diff_s": 27.1345,
+       "ok": false
+      },
+      "68": {
+       "render_s": 30.0,
+       "diff_s": 26.0012,
+       "ok": false
+      },
+      "85": {
+       "render_s": 30.0,
+       "diff_s": 27.3795,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": true,
+     "onset": false,
+     "velocity": true,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     },
+     "recording_only": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 3.78,
+     "recording_only": 3.78,
+     "over_6db_with_volume": 0,
+     "over_6db_recording_only": 0
+    },
+    "expected_t10_ms": {
+     "vel100_median": 15.2,
+     "vel40_median": 15.2
+    },
+    "expected_level_first_87ms_dbfs": {
+     "50": -48.3,
+     "68": -46.6,
+     "85": -42.7
+    },
+    "variants_per_note": 3,
+    "unmodelled_opcodes": [
+     "ampeg_attack",
+     "ampeg_decay",
+     "ampeg_hold",
+     "ampeg_sustain",
+     "ampeg_vel2attack",
+     "cutoff",
+     "eq1_bw",
+     "eq1_freq",
+     "fil_keycenter",
+     "fil_keytrack",
+     "fil_type",
+     "fil_veltrack",
+     "gain_cc1",
+     "group_tune",
+     "lfo01_delay",
+     "lfo01_eq1freq_oncc21",
+     "lfo01_eq1gain_oncc21",
+     "lfo01_fade",
+     "lfo01_freq",
+     "lfo01_freq_oncc21",
+     "lfo01_offset2",
+     "lfo01_pitch_oncc21",
+     "lfo01_ratio2",
+     "lfo01_scale2",
+     "lfo01_volume_oncc21",
+     "lfo01_wave",
+     "lfo01_wave2",
+     "loop_end",
+     "loop_mode",
+     "loop_start",
+     "offset",
+     "offset_random"
+    ],
+    "cause": {
+     "PE-04": "recording",
+     "PE-05": "unknown",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "recording",
+      "same_waveform": "unknown"
+     },
+     "PE-09": "recording"
+    }
+   },
+   "40": {
+    "label": "Staccato",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "54",
+      "diff": -8.638
+     },
+     "onset_ms_worst": {
+      "at": "60",
+      "diff": -63.312
+     },
+     "velocity_curve_db_worst": {
+      "at": "85@99",
+      "diff": -8.276
+     },
+     "end": {
+      "50": {
+       "render_s": 0.824,
+       "diff_s": -2.0418,
+       "ok": false
+      },
+      "68": {
+       "render_s": 0.871,
+       "diff_s": -3.1281,
+       "ok": false
+      },
+      "85": {
+       "render_s": 0.824,
+       "diff_s": -1.7968,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": false,
+     "onset": false,
+     "velocity": false,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     },
+     "recording_only": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 3.78,
+     "recording_only": 3.78,
+     "over_6db_with_volume": 0,
+     "over_6db_recording_only": 0
+    },
+    "expected_t10_ms": {
+     "vel100_median": 15.2,
+     "vel40_median": 15.2
+    },
+    "expected_level_first_87ms_dbfs": {
+     "50": -48.3,
+     "68": -46.6,
+     "85": -42.7
+    },
+    "variants_per_note": 3,
+    "unmodelled_opcodes": [
+     "ampeg_attack",
+     "ampeg_decay",
+     "ampeg_hold",
+     "ampeg_sustain",
+     "cutoff",
+     "fil_keycenter",
+     "fil_keytrack",
+     "fil_type",
+     "loop_end",
+     "loop_mode",
+     "loop_start",
+     "offset",
+     "offset_random"
+    ],
+    "cause": {
+     "PE-04": "unknown",
+     "PE-05": "unknown",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "unknown",
+      "same_waveform": "unknown"
+     },
+     "PE-09": "unknown"
+    }
+   },
+   "41": {
+    "label": "Pizzicato",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "48",
+      "diff": -1.923
+     },
+     "onset_ms_worst": {
+      "at": "50",
+      "diff": -0.021
+     },
+     "velocity_curve_db_worst": {
+      "at": "85@8",
+      "diff": -8.254
+     },
+     "end": {
+      "50": {
+       "render_s": 1.085,
+       "diff_s": -0.3498,
+       "ok": false
+      },
+      "68": {
+       "render_s": 0.587,
+       "diff_s": -0.0894,
+       "ok": false
+      },
+      "85": {
+       "render_s": 0.777,
+       "diff_s": -0.2221,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": false,
+     "onset": true,
+     "velocity": false,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     },
+     "recording_only": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 11.82,
+     "recording_only": 11.58,
+     "over_6db_with_volume": 3,
+     "over_6db_recording_only": 3
+    },
+    "expected_t10_ms": {
+     "vel100_median": 0.7,
+     "vel40_median": 0.7
+    },
+    "expected_level_first_87ms_dbfs": {
+     "50": -30.3,
+     "68": -29.6,
+     "85": -36.3
+    },
+    "variants_per_note": 2,
+    "unmodelled_opcodes": [
+     "ampeg_decay",
+     "ampeg_sustain",
+     "ampeg_vel2decay",
+     "loop_mode",
+     "seq_length",
+     "seq_position"
+    ],
+    "cause": {
+     "PE-04": "unknown",
+     "PE-05": "recording",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "unknown",
+      "same_waveform": "unknown"
+     },
+     "PE-09": "unknown"
+    }
+   },
+   "43": {
+    "label": "Harmonics",
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "48",
+      "diff": 1.983
+     },
+     "onset_ms_worst": {
+      "at": "72",
+      "diff": 29.583
+     },
+     "velocity_curve_db_worst": {
+      "at": "50@8",
+      "diff": -2.978
+     },
+     "end": {
+      "50": {
+       "render_s": 30.0,
+       "diff_s": 27.1345,
+       "ok": false
+      },
+      "68": {
+       "render_s": 30.0,
+       "diff_s": 26.0012,
+       "ok": false
+      },
+      "85": {
+       "render_s": 30.0,
+       "diff_s": 27.3795,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": false,
+     "onset": false,
+     "velocity": false,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     },
+     "recording_only": {
+      "50": 0.0,
+      "68": 0.0,
+      "85": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 8.47,
+     "recording_only": 8.47,
+     "over_6db_with_volume": 3,
+     "over_6db_recording_only": 3
+    },
+    "expected_t10_ms": {
+     "vel100_median": 14.4,
+     "vel40_median": 14.4
+    },
+    "expected_level_first_87ms_dbfs": {
+     "50": -53.0,
+     "68": -52.7,
+     "85": -47.2
+    },
+    "variants_per_note": 1,
+    "unmodelled_opcodes": [
+     "ampeg_attack",
+     "ampeg_vel2attack",
+     "cutoff",
+     "eq1_bw",
+     "eq1_freq",
+     "fil_keycenter",
+     "fil_keytrack",
+     "fil_type",
+     "fil_veltrack",
+     "lfo01_delay",
+     "lfo01_eq1freq_oncc21",
+     "lfo01_eq1gain_oncc21",
+     "lfo01_fade",
+     "lfo01_freq",
+     "lfo01_freq_oncc21",
+     "lfo01_offset2",
+     "lfo01_pitch_oncc21",
+     "lfo01_ratio2",
+     "lfo01_scale2",
+     "lfo01_volume_oncc21",
+     "lfo01_wave",
+     "lfo01_wave2",
+     "loop_end",
+     "loop_mode",
+     "loop_start",
+     "offset"
+    ],
+    "cause": {
+     "PE-04": "unknown",
+     "PE-05": "unknown",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "unknown",
+      "same_waveform": "patch"
+     },
+     "PE-09": "unknown"
+    }
+   }
+  }
+ },
+ "listening": {
+  "LV-01": "미실시",
+  "LV-02": "미실시",
+  "LV-03": "미실시",
+  "LV-04": "미실시",
+  "LV-05": "미실시",
+  "LV-06": "미실시",
+  "LV-07": "미실시"
+ }
+}

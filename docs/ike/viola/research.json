@@ -1,0 +1,4147 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "viola",
+ "profile_id": "profile.viola.modern_acoustic",
+ "default_subject": "현대 표준 어쿠스틱 비올라(네 줄, 표준 조율, 현대 활)",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-24",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/viola/blind.json": "b26facda95feef0d2ea671fbff659fe0cf24bfd5820a037ae79ba28f9a3de1a1",
+   "docs/ike/viola/blind_questions.json": "ca5cefc27a4ced0c845908dda0142d6f515019f0f56abd0f7343b3d5f121fe9d",
+   "docs/ike/viola/source_pool.json": "4ac52fc9048944a08cfd687a39525183b3300ea18a23794129cf291cbe132451"
+  },
+  "git_commit": "5aeb329"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-VA-HUG-BOWING",
+   "title": "Viola bowing — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_bowing.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hug_bowing",
+   "text_sha256": "2ebda017083ca6935414070ba842eba844456db86418e8e5f567188a512fb028"
+  },
+  {
+   "source_id": "SRC-VA-HUG-CHORDS",
+   "title": "Viola chords — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_chords.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hug_chords",
+   "text_sha256": "19f8975c74de0919e874388aed2d37511af06a634492ff17d5567ab674cb3d42"
+  },
+  {
+   "source_id": "SRC-VA-HUG-CONSTRUCTION",
+   "title": "Viola construction — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_construction.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hug_construction",
+   "text_sha256": "faab8dcf9dfb13b0a48c9e828f19825a62756f633ab2e82209146e3fe6b9aa42"
+  },
+  {
+   "source_id": "SRC-VA-HUG-LEFTHAND",
+   "title": "Viola lefthand — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_lefthand.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hug_lefthand",
+   "text_sha256": "3e00319cb5140888299ae0723f59b4d7ef562e40265a684803ff974a653d7a87"
+  },
+  {
+   "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+   "title": "Viola muteharmonics — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_muteharmonics.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hug_muteharmonics",
+   "text_sha256": "84d629b897fe2d6d00d265d46a9cfe01a4cd4f047d09f8c2db3f8994adacbf8c"
+  },
+  {
+   "source_id": "SRC-VA-HUG-PLUCKING",
+   "title": "Viola plucking — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_plucking.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hug_plucking",
+   "text_sha256": "c10203686eea211a003cc96d7cf67166921824276af183e658e83451ea7f5637"
+  },
+  {
+   "source_id": "SRC-VA-HUG-RANGE",
+   "title": "Viola range — The Orchestra: A User's Manual (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/viola_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hug_range",
+   "text_sha256": "cb08f0371b0d8d99da71f28da5c33ee52e37962350d63413b1c77d564a454d0f"
+  },
+  {
+   "source_id": "SRC-VA-HUGM-LEFTHAND",
+   "title": "Viola lefthand — The Orchestra: A User's Manual (Andrew Hugill, Philharmonia)",
+   "url": "https://andrewhugill.com/manuals/viola/lefthand.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_hugm_lefthand",
+   "text_sha256": "c3be0d72c91dda9951381350b17698c5927b8c60a2331783e4b541b4f3148ec3"
+  },
+  {
+   "source_id": "SRC-VA-PHIL",
+   "title": "Viola — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/viola/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_phil",
+   "text_sha256": "18d8e186d682e63ebce25c843b02a3886a3adba78310b885ff9634703f7bfea9"
+  },
+  {
+   "source_id": "SRC-VA-TOR",
+   "title": "Bowed Strings | viola — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/instruments/viola",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_tor",
+   "text_sha256": "74acd07b119d00d3e202e0a14997a38a450849bdffa58b0fbf3fc18c4952ed9a"
+  },
+  {
+   "source_id": "SRC-VA-WIKI",
+   "title": "Viola — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Viola",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "va_wiki",
+   "text_sha256": "d946f8f6e909a13d644380f6e27eee64ca7630fc6827a7ba6d000c61b8a7bc33"
+  },
+  {
+   "source_id": "SRC-INTMUS-TRANSP",
+   "title": "Instrument Transposition and Range — Integrated Music Theory",
+   "url": "https://intmus.github.io/inttheory/12-reading-scores/a1-insttransandrange.html",
+   "kind": "secondary",
+   "origin_group": "intmus",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_intmus_transp",
+   "text_sha256": "0321e3490285e757055cb33382e67cb58c4cbbd11a0f1ec3c0fd3abed2fdccb3"
+  },
+  {
+   "source_id": "SRC-MYMT-G7",
+   "title": "Instruments (ABRSM Grade 7) — My Music Theory",
+   "url": "https://mymusictheory.com/orchestration/instruments-abrsm-grade-7/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_mymt_g7",
+   "text_sha256": "ac982562ae4e953b9a00cc1dd4c6a694d7e0823ca46a99509561e5a1b8a8a818"
+  },
+  {
+   "source_id": "SRC-MYMT-STD",
+   "title": "Standard Orchestral Instruments — My Music Theory",
+   "url": "https://mymusictheory.com/orchestration/standard-orchestral-instruments/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_mymt_std",
+   "text_sha256": "ef28d30a3391a20757ea05228194f6ba954c67db1b8b9d0887a3feb0b29480cb"
+  },
+  {
+   "source_id": "SRC-MYMT-STRINGS",
+   "title": "The Strings — My Music Theory",
+   "url": "https://mymusictheory.com/orchestration/the-strings/",
+   "kind": "secondary",
+   "origin_group": "mymusictheory",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_mymt_strings",
+   "text_sha256": "97088ff6d668a5996f6a9cfb84709b73535026bce7cd08fbe61c358a5d3f4dfb"
+  },
+  {
+   "source_id": "SRC-ST-01A",
+   "title": "HMU 397 Orchestration notes 01a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_01a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_st_01a",
+   "text_sha256": "61c59b17d71252ca78b603e92a257cd39cd832f663dc6932b8353116e0ef4e7a"
+  },
+  {
+   "source_id": "SRC-ST-02A",
+   "title": "HMU 397 Orchestration notes 02a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_st_02a",
+   "text_sha256": "ad7a844e5aea53d0f2e063c6ced862ba9edb4606999437f4b10a95e45811a229"
+  },
+  {
+   "source_id": "SRC-ST-02B",
+   "title": "HMU 397 Orchestration notes 02b (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_02b.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_st_02b",
+   "text_sha256": "102e4c0a9e18d4f057642de448b1c78a9c5eccb257d070929deca4864f755e16"
+  },
+  {
+   "source_id": "SRC-ST-03A",
+   "title": "HMU 397 Orchestration notes 03a (Andy Brick, Stevens Institute of Technology)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_03a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_st_03a",
+   "text_sha256": "65db12a6149b3c0f482ae2bbda6a5b3d494e8ca3b9d53d29b9caa225de1173aa"
+  },
+  {
+   "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+   "title": "Bowed Strings | alternative-timbres — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/alternative-timbres",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_tor_alternative-timbres",
+   "text_sha256": "d7ddd6910a2c424938b4304615100a8e2f868254fb295e23a2b93d79da8ff308"
+  },
+  {
+   "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+   "title": "Bowed Strings | left-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/left-hand-techniques",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_tor_left-hand-techniques",
+   "text_sha256": "2fced9b57b4ac179a1681aa81f99c70267f988522f17c24215175ce61d145d04"
+  },
+  {
+   "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+   "title": "Bowed Strings | right-hand-techniques — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/right-hand-techniques",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_tor_right-hand-techniques",
+   "text_sha256": "a6040ae8c40da89f4c3f90e9d89125c77edff386611b09b7a1d71041178c4c6d"
+  },
+  {
+   "source_id": "SRC-TOR-STRING-BASICS",
+   "title": "Bowed Strings | string-basics — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/bowed-strings/string-basics",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_tor_string-basics",
+   "text_sha256": "d839bb8250a904eeefc772bdddf57cff55083a260af9503302646183455e3cf1"
+  },
+  {
+   "source_id": "SRC-WIKI-DOUBLE-STOP",
+   "title": "Double stop — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Double_stop",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_wiki_Double_stop",
+   "text_sha256": "60bd7625498ab8dee2e8eadcafb3ff47e49b7afeb7d32b1646ca7452884bdf90"
+  },
+  {
+   "source_id": "SRC-WIKI-VIOLIN-FAMILY",
+   "title": "Violin family — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Violin_family",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-24",
+   "cache_stem": "vn_wiki_Violin_family",
+   "text_sha256": "6368cb26e82e7a69cbbe8821886e238b7b462eed3d212d8de1ae11ee29cfb4f8"
+  }
+ ],
+ "capability_matrix": [
+  {
+   "technique": "triple_stop",
+   "label": "세 음 화음",
+   "instrument_claim": "VLA-I-015",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "quadruple_stop",
+   "label": "네 음 화음",
+   "instrument_claim": "VLA-I-016",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "VLA-I-024",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "instrument_claim": "VLA-I-026",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "left_hand_pizzicato",
+   "label": "왼손 피치카토",
+   "instrument_claim": "VLA-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "natural_harmonics",
+   "label": "자연 하모닉스",
+   "instrument_claim": "VLA-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "artificial_harmonics",
+   "label": "인공 하모닉스",
+   "instrument_claim": "VLA-I-030",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토",
+   "instrument_claim": "VLA-I-033",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "detache",
+   "label": "데타셰",
+   "instrument_claim": "VLA-I-034",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "martele",
+   "label": "마르텔레",
+   "instrument_claim": "VLA-I-035",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "spiccato",
+   "label": "스피카토",
+   "instrument_claim": "VLA-I-036",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "pizzicato",
+   "label": "피치카토",
+   "instrument_claim": "VLA-I-037",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "snap_pizzicato",
+   "label": "스냅 피치카토",
+   "instrument_claim": "VLA-I-038",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "bowed_tremolo",
+   "label": "활 트레몰로",
+   "instrument_claim": "VLA-I-040",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "VLA-I-049",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "portamento",
+   "label": "포르타멘토",
+   "instrument_claim": "VLA-I-050",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "fingered_tremolo",
+   "label": "손가락 트레몰로",
+   "instrument_claim": "VLA-I-052",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "subject_terms": [
+  "viola",
+  "violas"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "Hugill의 비올라·첼로 쪽 문장 가운데 상당수는 바이올린 쪽과 글자까지 같다. 근거마다 note에 적었다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "claims": [
+  {
+   "id": "VLA-I-001",
+   "layer": "physical",
+   "profile_field": "open_strings",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "네 줄의 개방현은 낮은 줄부터 C3(48), G3(55), D4(62), A4(69)다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-CONSTRUCTION",
+     "locator": "본문 331번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There are normally four strings on a viola, tuned to C3, G3, D4, A4",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    },
+    {
+     "source_id": "SRC-ST-02A",
+     "locator": "본문 1121번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "b. Viola C-G-D-A",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "음 이름뿐. 옥타브는 같은 단체의 음역 줄(C2, c3=mid)로 확인"
+    },
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 527번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "viola is tuned down a fifth.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "바이올린의 G3-D4-A4-E5를 완전5도 낮춘 값과 같음"
+    },
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 1119번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The strings from low to high are typically tuned to C3, G3, D4, and A4.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "IV_C": 48,
+    "III_G": 55,
+    "II_D": 62,
+    "I_A": 69
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "A01",
+     "match": "same",
+     "ref": "docs/ike/viola/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-002",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "표준 조율에서 가장 낮은 음은 C3(48)다.",
+   "scope": "표준 조율. 줄을 낮춰 매는 스코르다투라는 다룸 밖",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 1888번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "1. Clef, Range C2-A5 (c3=mid) (note adler uses c4=mid)",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "C3 = 가운데 도(원문 c3=mid)"
+    },
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 1471번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is larger than the violin, and its lowest note is a perfect 5th lower than the violin.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "바이올린의 G3에서 완전5도 아래"
+    },
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 3376번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "130 Hz – 1.8 kHz",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "130 Hz는 C3(130.8 Hz) 근처"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "midi": 48,
+    "note": "C3"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "A02",
+     "match": "same",
+     "ref": "docs/ike/viola/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-003",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "비올라로 A6(93)까지 낼 수 있다.",
+   "scope": "숙련된 연주자",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 1888번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "1. Clef, Range C2-A5 (c3=mid) (note adler uses c4=mid)",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "C3 = 가운데 도(원문 c3=mid)"
+    },
+    {
+     "source_id": "SRC-VA-HUG-RANGE",
+     "locator": "본문 269번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "then click note to hear sound played on Viola",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 오선 그림 images/violarange.jpg를 읽음",
+     "note": "그림에서 읽은 값: C3부터 C7까지. A6이 들어 있음"
+    },
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 3376번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "130 Hz – 1.8 kHz",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "1.8 kHz는 A6(1760 Hz) 근처"
+    },
+    {
+     "source_id": "SRC-WIKI-VIOLIN-FAMILY",
+     "locator": "본문 3469번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "viola: C3 to A6 (conservative)",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도)"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": {
+    "midi": 93,
+    "note": "A6"
+   },
+   "conditions": [
+    "가장 높은 한계가 아니다. C7까지 소리를 싣는 자료가 있다",
+    "관현악에서 권하는 윗끝은 확인하지 못했다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "A03",
+     "match": "same",
+     "ref": "docs/ike/viola/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-004",
+   "layer": "physical",
+   "profile_field": "range_recommended_midi[1]",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "관현악 파트에서 권하는 음역의 윗끝.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-RANGE",
+     "locator": "본문 197번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Extreme high notes:",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "관현악에서 권하는 비올라의 윗끝을 음 이름으로 말하는 자료"
+  },
+  {
+   "id": "VLA-I-005",
+   "layer": "physical",
+   "profile_field": "transposition_semitones",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "비올라는 이조하지 않는다. 적은 음과 나는 음이 같다.",
+   "scope": "보통의 악보",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUGM-LEFTHAND",
+     "locator": "본문 690번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "VIOLA Section: Strings Transposing? No",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-INTMUS-TRANSP",
+     "locator": "본문 6090번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "they read and sound at the pitch written. This group includes: voice piano violin viola",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-STRING-BASICS",
+     "locator": "본문 4199번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The only transposing instrument in the bowed string family is the double bass, which sounds one octave lower than notated.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "활현악기 전체를 말함. 물리 T1이라 악기군 자료로 세지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 0,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "A04",
+     "match": "same",
+     "ref": "docs/ike/viola/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-006",
+   "layer": "physical",
+   "profile_field": "notation",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "비올라 악보는 알토 음자리표로 적고, 높은 음이 이어지면 높은음자리표로 바꾼다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 556번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "viola is normally written in alto clef, though higher passages, requiring frequent or multiple ledger lines, may be written in treble clef.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-MYMT-STD",
+     "locator": "본문 2317번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The viola uses the alto clef.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "높은음자리표는 말하지 않음"
+    },
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 13715번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Viola music employs the treble clef when there are substantial sections of music written in a higher register.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "default": "alto",
+    "high": "treble"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: viola 가까이의 bass clef, tenor clef, treble clef / 범위: 받아 둔 본문 37개 / 결과: 3곳. 비올라의 높은음자리표를 말한 곳과 다른 악기의 음자리표를 적은 표. 어긋나는 말은 없었다"
+  },
+  {
+   "id": "VLA-I-007",
+   "layer": "physical",
+   "profile_field": "family",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "비올라는 바이올린보다 크고 음이 낮은, 바이올린족의 알토 악기다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 1421번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The viola is the alto voice of the String family. It is larger than the violin, and its lowest note is a perfect 5th lower than the violin.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 696번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "viola is slightly larger and heavier.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "바이올린족의 알토",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: viola 가까이의 smaller than, same size as / 범위: 받아 둔 본문 37개 / 결과: 0곳. 반대되는 말 없음"
+  },
+  {
+   "id": "VLA-I-008",
+   "layer": "physical",
+   "profile_field": "structure.vs_violin",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "비올라는 바이올린보다 조금 크고 무거우며 줄이 길다. 그래서 같은 음정이라도 손을 더 벌려야 한다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 734번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Having longer strings, pitches are somewhat further away from one another, requiring a larger stretch to reach comparable intervals, and making it a bit harder to play in tune.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 2283번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Same rules as violin. Hand required to spread just a little more at any interval.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 6603번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the notes are spread out further along the fingerboard, although they do not usually require different fingerings.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "vs_violin": "더 크고, 줄이 길고, 간격이 넓음"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: viola 가까이의 closer together, narrower, smaller stretch / 범위: 받아 둔 본문 37개 / 결과: 1곳. 한 곳. 첼로와 베이스가 바이올린·비올라보다 음 간격이 멀다는 문장이었다. 비올라의 간격이 바이올린보다 좁다는 말은 없었다"
+  },
+  {
+   "id": "VLA-I-009",
+   "layer": "physical",
+   "profile_field": "dimensions.body_mm",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "몸통 길이는 정해져 있지 않다. 온 크기는 380~460 mm이고 평균 410 mm쯤이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 3468번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A full-size viola's body is between 25 and 100 mm (1 and 4 in) longer than the body of a full-size violin (i.e., between 38 and 46 cm [15–18 in]), with an average length of 41 cm (16 in).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 1958번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "there are no fixed dimensions for a viola",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "tertiary_only",
+   "needed": "몸통 치수를 숫자로 말하는 비백과 자료"
+  },
+  {
+   "id": "VLA-I-010",
+   "layer": "physical",
+   "profile_field": "dimensions.string_mm",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "울림줄 길이는 바이올린보다 길다. 몇 mm인지는 확인하지 못했다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 734번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Having longer strings, pitches are somewhat further away from one another, requiring a larger stretch to reach comparable intervals, and making it a bit harder to play in tune.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "비올라의 울림줄 길이를 mm로 적은 자료"
+  },
+  {
+   "id": "VLA-I-011",
+   "layer": "physical",
+   "profile_field": "structure.response",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "비올라는 바이올린보다 줄이 굵고 활이 무거우며, 활의 변화에 소리가 조금 늦게 따라온다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 8056번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "However, the thicker strings also mean that the viola responds to changes in bowing more slowly.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 8545번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Viola bows, at 70–74 g (2.5–2.6 oz), are heavier than violin bows (58–61 g [2.0–2.2 oz]).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "tertiary_only",
+   "needed": "발음의 빠르기나 활의 무게를 말하는 비백과 자료"
+  },
+  {
+   "id": "VLA-I-012",
+   "layer": "physical",
+   "profile_field": "polyphony",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "두 줄을 함께 그어 두 음을 동시에 이어 낼 수 있다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "locator": "본문 369번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Two strings sounded together.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "locator": "본문 535번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Will work at any dynamic.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 6280번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The most difficult double stop to play in tune on violin, viola, and cello is the perfect fifth",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 2283번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Same rules as violin. Hand required to spread just a little more at any interval.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": 2,
+   "conditions": [
+    "두 음이 서로 다른 줄에 놓이고 한 손 자리에서 짚일 때",
+    "세 음 이상은 따로 다룬다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "A05",
+     "match": "same",
+     "ref": "docs/ike/viola/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-013",
+   "layer": "physical",
+   "profile_field": "physical_limits.one_note_per_string",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "겹음은 서로 다른 줄에 한 음씩 놓아야 한다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "locator": "본문 369번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Two strings sounded together.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 2280번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "1. Same rules as violin.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "같은 문서의 바이올린 규칙: any single note on a string different from and adjacent to open string"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "한 줄에 한 음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-014",
+   "layer": "physical",
+   "profile_field": "physical_limits.adjacent_strings",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "활로 켜는 겹음의 두 음은 이웃한 줄에 있어야 한다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 2280번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "1. Same rules as violin.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 규칙은 different from and adjacent to open string"
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 5609번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The two pitches of the double stop must be played on adjacent strings.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "활현악기 전체를 말함. 한계라서 악기군 자료로 세지 않음(4판 3-2)"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "비올라에서 한계로 직접 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-015",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "세 음 화음은 세게 켤 때만 잠깐 함께 울리고, 그 밖에는 보통 펼쳐서 낸다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "locator": "본문 701번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On a solo instrument, triple stops only work at loud dynamics, otherwise they would be arpeggiated.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 7351번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For all the pitches to sound at the same time, the less common method, the dynamic must be forte or higher, and the pitches can only be held for no more than approximately a half a second.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-MYMT-G7",
+     "locator": "본문 1688번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A triple-stop chord is normally played in an arpeggiated manner, starting at the lowest note.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The viola and cello are tuned to the same notes, but the cello is an octave lower.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 4문장. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능(펼침 또는 센 소리)",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "A05",
+     "match": "same",
+     "ref": "docs/ike/viola/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "triple_stop"
+  },
+  {
+   "id": "VLA-I-016",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "네 음 화음은 보통 펼치거나 나누어서 낸다. 바이올린보다 어렵고 효과가 적다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "locator": "본문 837번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Four strings sounded, normally as an arpeggiation or broken chord.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 1264번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "viola quadruple stops are more difficult to play and less effective than those on the violin.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 7599번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "quadruple stops are possible only on violin and viola. More often, the broken chord method is used.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능(펼침)",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "quadruple_stop"
+  },
+  {
+   "id": "VLA-I-017",
+   "layer": "physical",
+   "profile_field": "physical_limits.hand_span",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "한 자리에서 첫째부터 넷째 손가락까지 덮는 음정.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 1943번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "2. Fingering very similar to violin",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 993번째 글자부터",
+     "read": "full",
+     "supports": "no",
+     "excerpt": "On violin, in first position (the lowest position), a span of about a fourth is possible from first to fourth finger.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "바이올린의 값. 비올라에 옮기지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "비올라의 손 폭을 음정으로 말하는 자료"
+  },
+  {
+   "id": "VLA-I-018",
+   "layer": "performance",
+   "profile_field": "physical_limits.fingering",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "운지는 바이올린과 거의 같다. 간격만 더 벌린다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 1943번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "2. Fingering very similar to violin",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 6603번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the notes are spread out further along the fingerboard, although they do not usually require different fingerings.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "바이올린과 거의 같음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-019",
+   "layer": "performance",
+   "profile_field": "timbre.overall",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "비올라는 바이올린보다 어둡고 부드러운 소리를 낸다. 높은 음역도 바이올린만큼 화려하지 않다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 911번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "viola is darker and mellower. The upper register does not share the brilliance of the violin.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 803번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The viola’s tone is thicker and darker than the violin",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "바이올린보다 어둡고 부드러움",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-020",
+   "layer": "performance",
+   "profile_field": "timbre.c_string",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "C현은 개성이 뚜렷하고 어둡다. 낮은 두 줄은 소리가 풍부하고 어두워 일부러 지정해 쓴다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 2204번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "IV C String = Characteristic, somber, austere",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 3003번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lower strings have a richer, darker sound and to exploit this it is quite common for composers to write that a particular phrase should be played on a particular string.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "어둡고 풍부함",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-021",
+   "layer": "performance",
+   "profile_field": "timbre.a_string",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "A현은 화려하고 콧소리 같으며 쇳소리가 난다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-03A",
+     "locator": "본문 2009번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "I. A String = Brilliant, Nasal Wirey",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "A현의 음색을 말하는 다른 단체의 자료. D현과 G현도 Stevens 한 곳뿐이다"
+  },
+  {
+   "id": "VLA-I-022",
+   "layer": "performance",
+   "profile_field": "timbre.lower_string",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "같은 음이라도 낮은 줄의 높은 자리에서 켜면 소리가 더 어둡다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 3003번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The lower strings have a richer, darker sound",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 3342번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Open strings project more than stopped strings",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 높이의 음을 두 줄에서 견준 비올라 자료"
+  },
+  {
+   "id": "VLA-I-023",
+   "layer": "performance",
+   "profile_field": "notation",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "특정 줄로 연주하게 하려면 sul C, sul G처럼 줄 이름을 적는다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 3162번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Played on a single string until otherwise indicated, thus sul C, sul G, sul D, sul A.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-MYMT-G7",
+     "locator": "본문 2498번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "“sul G” means “use the G string”",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The viola and cello are tuned to the same notes, but the cello is an octave lower.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 4문장. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "sul C",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: sul C·G·D·A, una corda / 범위: 받아 둔 본문 37개 / 결과: 16곳. una corda를 첫째 줄의 뜻으로 적는 방법도 있었다. 어긋나는 말은 없었다"
+  },
+  {
+   "id": "VLA-I-024",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "비브라토는 손목과 손가락을 움직여 음높이를 오르내리게 하는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-LEFTHAND",
+     "locator": "본문 222번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pitch undulation created by motion of the wrist and finger.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 15443번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Produced by rocking the stopping finger back and forth on the fingerboard, the amount of vibrato employed varies from performer to performer.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "vibrato"
+  },
+  {
+   "id": "VLA-I-025",
+   "layer": "performance",
+   "profile_field": "envelope.vibrato_width",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "비올라 연주자 가운데 일부는 바이올린보다 넓고 강한 비브라토를 쓴다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 7433번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "wider and more intense vibrato in the left hand, facilitated by employing the fleshier pad of the finger rather than the tip",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "tertiary_only",
+   "needed": "비올라 비브라토의 빠르기와 폭을 말하는 비백과 자료"
+  },
+  {
+   "id": "VLA-I-026",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "스타카토는 음을 짧게 끊어 다음 음과 떼는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 2197번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Short notes, alternate bows.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 8419번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Most staccato passages are performed on-the-string.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "비올라나 악기군의 스타카토를 음 길이로 말하는 다른 단체의 자료",
+   "technique": "staccato"
+  },
+  {
+   "id": "VLA-I-027",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "왼손 피치카토는 활을 쥔 손이 아니라 왼손으로 뜯는 연주법이고 음 위에 +로 적는다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-PLUCKING",
+     "locator": "본문 1047번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Plucked with left hand rather than bowing hand. Notated with a + over the note. Use with extreme caution.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-ST-02B",
+     "locator": "본문 7981번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "most successful on open string while RH is bowing",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 연주법을 말하는 다른 단체의 자료",
+   "technique": "left_hand_pizzicato"
+  },
+  {
+   "id": "VLA-I-028",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "자연 하모닉스는 개방현의 마디를 가볍게 건드려 내는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+     "locator": "본문 697번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The string is lightly fingered at a nodal point to produce a \"fluted\" sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 6468번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "with natural harmonics, the “stopped” pitch is an open string.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "natural_harmonics"
+  },
+  {
+   "id": "VLA-I-029",
+   "layer": "performance",
+   "profile_field": "physical_limits.natural_partials",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "자연 하모닉스는 여섯째 배음까지가 쓸 만하다. 그보다 높은 것은 믿기 어렵다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 6710번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "On violin, viola, and cello, only the first six partials are practical to play.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+     "locator": "본문 1409번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There are more natural harmonics, but these are relatively unreliable.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-ST-02B",
+     "locator": "본문 9363번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "To be safe, dont go beyond 5th partial.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "Stevens는 다섯째까지를 안전하다고 적음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": {
+    "practical": 6
+   },
+   "conditions": [
+    "몇째까지인지 숫자를 말하는 자료는 TOR(여섯째)와 Stevens(활현악기 전체, 다섯째)다. Hugill은 숫자 없이 나머지는 믿기 어렵다고만 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-030",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "인공 하모닉스는 한 음을 짚고 같은 줄의 위쪽을 가볍게 건드려 내는 연주법이다. 완전4도 위를 건드리면 짚은 음보다 두 옥타브 높은 음이 난다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+     "locator": "본문 1501번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The string is stopped normally, and then fingered (with the little finger) at a point a 4th or a 5th above the stopped note.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+     "locator": "본문 1744번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the first will produce a note 2x8ves above the stopped note, the second an 8ve+5th above the stopped note.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 5292번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The resultant sound is a tone two octaves higher than the stopped pitch",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "touch_semitones": {
+     "5": 24
+    }
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "artificial_harmonics"
+  },
+  {
+   "id": "VLA-I-031",
+   "layer": "performance",
+   "profile_field": "physical_limits.touch_fifth",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "완전5도 위를 건드리는 인공 하모닉스는 짚은 음보다 옥타브+완전5도 높은 음을 낸다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+     "locator": "본문 1805번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the second an 8ve+5th above the stopped note.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 5771번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Other intervals may be lightly touched as well, though they are harder to execute.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": {
+    "touch_semitones": 7,
+    "sounds": 19
+   },
+   "conditions": [
+    "4도를 건드리는 것보다 어렵다는 자료가 있다",
+    "손을 벌려야 하는 폭은 확인하지 못했다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-032",
+   "layer": "performance",
+   "profile_field": "timbre.harmonics",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "비올라의 하모닉스는 바이올린보다 울림이 조금 더 있고 내기 쉽다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 1179번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "have slightly more body and resonance than violin harmonics, and are easier to play.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-033",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 1963번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "slurred notes played in a single bow, without breaks.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 13713번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Long slurs that cannot be played in one bow direction, at a given dynamic and tempo, should not be notated with a slur.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "비올라나 비올라를 포함한 악기군의 레가토를 말하는 다른 단체의 자료",
+   "technique": "legato"
+  },
+  {
+   "id": "VLA-I-034",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "데타셰는 음마다 활의 방향을 바꾸어 따로 켜는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 1897번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Separated notes, played with separate bows.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 6938번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A continual alternation between down- and up-",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 26문장. 한 활의 시간표는 바이올린과 비올라의 것. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "detache"
+  },
+  {
+   "id": "VLA-I-035",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "마르텔레는 강한 악센트로 시작해 다음 음과 사이를 떼는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 2516번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Also indicated by accents. In a single bow, but very separated notes.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 9418번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Instead, it rests directly on the string, and is suddenly tugged, creating a strong accent.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 26문장. 한 활의 시간표는 바이올린과 비올라의 것. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "한 활 안에서 뗀 음",
+     "source": "Hugill",
+     "reason": "자료마다 음마다 활을 바꾸는지를 다르게 적는다. 문장은 그 점을 말하지 않는다",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "martele"
+  },
+  {
+   "id": "VLA-I-036",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "스피카토는 활을 줄에서 튀겨 짧은 음을 내는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 2315번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Played =\"off-the-string\", i.e. bounced bow.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 9897번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Spiccato articulations are produced by rebounding the bow off-the-string",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 26문장. 한 활의 시간표는 바이올린과 비올라의 것. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "spiccato"
+  },
+  {
+   "id": "VLA-I-037",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "피치카토는 활 대신 손가락으로 줄을 뜯는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-PLUCKING",
+     "locator": "본문 180번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Plucking the string, as opposed to bowing (arco).",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-MYMT-G7",
+     "locator": "본문 606번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pizzicato (or pizz.) is an instruction to pluck the string with a finger, rather than the normal method of using the bow.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The viola and cello are tuned to the same notes, but the cello is an octave lower.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 4문장. 비올라를 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 1025번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pizzicato normally involves plucking the string with the flesh of fingers on the right hand.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "pizzicato"
+  },
+  {
+   "id": "VLA-I-038",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "스냅(바르톡) 피치카토는 줄을 당겼다 놓아 지판에 부딪히게 하는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-PLUCKING",
+     "locator": "본문 414번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "allowing it to 'snap' sharply against the fingerboard.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기나 활현악기 전체의 스냅 피치카토를 말하는 다른 단체의 자료",
+   "technique": "snap_pizzicato"
+  },
+  {
+   "id": "VLA-I-039",
+   "layer": "performance",
+   "profile_field": "physical_limits.pizz_speed",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "피치카토는 ♩=84의 16분음표보다 빠르게 쓰지 않는 것이 좋다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 2138번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "as a rule of thumb, don’t write pizzicato sixteenth notes faster than q=84.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "뜯는 빠르기를 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-040",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "활 트레몰로는 활을 짧고 빠르게 오가며 같은 음을 되풀이하는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 2780번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "is a very rapid alternation of up and down bows.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-MYMT-G7",
+     "locator": "본문 1816번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "is a shimmering effect created by quickly alternating between up and down bows.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The viola and cello are tuned to the same notes, but the cello is an octave lower.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 4문장. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "bowed_tremolo"
+  },
+  {
+   "id": "VLA-I-041",
+   "layer": "performance",
+   "profile_field": "techniques.sul_ponticello",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "술 폰티첼로는 브리지 가까이, 술 타스토는 지판 위를 긋는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 2870번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Bowed near the bridge.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 2913번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Bowed over the fingerboard.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 11111번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "By bowing near the bridge, an eerie, scratchy, glassy tone emerges.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 10846번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Bowing over the fingerboard results in a soft, fuzzy, almost flutelike tone.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "sul_ponticello": "브리지 가까이",
+    "sul_tasto": "지판 위"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-042",
+   "layer": "performance",
+   "profile_field": "techniques.col_legno",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "콜 레뇨는 활털 대신 활대를 쓴다. 활대로 치는 것이 battuto, 긋는 것이 tratto다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 1628번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "= hit with the wood of the bow",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 1738번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "= drag wood of the bow across the string(s).",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 12118번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Bowing with the wood creates a frail, eerie tone that is possible only at soft dynamics.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "battuto": "침",
+    "tratto": "그음"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "TOR은 긋는 쪽(Bowing with the wood)만 근거로 쓴다. 치는 쪽은 Striking the strings with the wood로 따로 적는다"
+  },
+  {
+   "id": "VLA-I-043",
+   "layer": "performance",
+   "profile_field": "techniques.mute_time",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "약음기를 달고 떼는 데 몇 초를 비워 둔다. Hugill은 5초쯤을 권한다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-MUTEHARMONICS",
+     "locator": "본문 450번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is usually best to allow about 5 seconds for players to put on or remove a mute.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 9676번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "leave at least four seconds of silence to enable a player to attach the mute, and two seconds to remove the mute.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "seconds_about": 5
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-044",
+   "layer": "performance",
+   "profile_field": "techniques.bow_direction",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "내림활은 강박에, 올림활은 여린박에 흔히 쓴다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 727번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Strong, and therefore used often on downbeats.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-VA-HUG-BOWING",
+     "locator": "본문 936번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "and therefore used often on upbeats.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 1919번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Since downbeats are normally stressed metrically, playing a down- bow at the beginning of a measure is most idiomatic.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 26문장. 한 활의 시간표는 바이올린과 비올라의 것. 비올라를 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 12573번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Up-beats are usually executed with up-bows, while downbeats are played with down-bows.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 26문장. 한 활의 시간표는 바이올린과 비올라의 것. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "down": "강박",
+    "up": "여린박"
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-045",
+   "layer": "performance",
+   "profile_field": "physical_limits.slur_capacity",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "한 활에 이어 켤 수 있는 양은 빠르기와 셈여림에 따라 달라진다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 4906번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Though a fair question, many variables affect the answer, including the tempo, duration of pitches, and dynamics.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 26문장. 한 활의 시간표는 바이올린과 비올라의 것. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-046",
+   "layer": "performance",
+   "profile_field": "physical_limits.slur_across",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "이웃하지 않은 줄의 두 음은 이음줄로 잇지 않는다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 13574번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In this case, the bow will need to be lifted or stopped to move to the other string.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 26문장. 한 활의 시간표는 바이올린과 비올라의 것. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-047",
+   "layer": "performance",
+   "profile_field": "timbre.open_string",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "개방현은 짚은 음과 음색이 다르다. 관현악 연주자는 드러나는 선율에서 개방현을 피하는 편이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 3480번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "yet orchestral players tend to avoid open strings in exposed",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 3551번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Because their timbre is substantially different, and vibrato cannot be applied to these notes, they tend to stick out in melodic passages.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-048",
+   "layer": "performance",
+   "profile_field": "physical_limits.open_vibrato",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "개방현에는 비브라토를 걸 수 없다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 15585번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Vibrato cannot be applied to open strings",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "활현악기 전체를 말함. 한계라서 악기군 자료로 세지 않음(4판 3-2)"
+    },
+    {
+     "source_id": "SRC-VA-HUG-LEFTHAND",
+     "locator": "본문 500번째 글자부터",
+     "read": "full",
+     "supports": "no",
+     "excerpt": "It is possible to execute vibrato on open strings, but this is not normally done unless specifically requested.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "바이올린 쪽에도 같은 문장이 있다"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "가능하지만 보통 하지 않는다",
+     "source": "Hugill",
+     "reason": "자료가 서로 반대다",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "어떤 방법을 비브라토로 보는지 밝히는 자료"
+  },
+  {
+   "id": "VLA-I-049",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "글리산도는 손가락을 줄 위에서 미끄러뜨려 음높이를 이어 바꾸는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-LEFTHAND",
+     "locator": "본문 924번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A continuous slide in pitch.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-02A",
+     "locator": "본문 2695번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Slide finger on string",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "a bowed stringed instrument such as a violin, a viola, a cello, or a double bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 6문장. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "glissando"
+  },
+  {
+   "id": "VLA-I-050",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "포르타멘토는 두 음을 잇는 표현으로 쓰는 미끄러짐이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-LEFTHAND",
+     "locator": "본문 1303번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A slide from one pitch to another",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 20498번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Sliding into a pitch for expressive purposes, is similar to a glissando",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "portamento"
+  },
+  {
+   "id": "VLA-I-051",
+   "layer": "performance",
+   "profile_field": "physical_limits.gliss_across",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "글리산도가 줄을 바꾸면 그 자리에서 소리가 끊긴다. 이어지는 글리산도는 한 줄 안에서 낸다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 19029번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There will be breaks in the glissando as the player switches strings",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-052",
+   "layer": "performance",
+   "profile_field": "techniques",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "손가락 트레몰로는 온음보다 넓은 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-LEFTHAND",
+     "locator": "본문 2096번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A trill between two notes more than a tone apart.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-ALTERNATIVE-TIMBRES",
+     "locator": "본문 16736번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Fingered tremolos quickly oscillate between two pitches, resembling trills.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 32문장. 단3도를 건드리는 하모닉스는 첼로에서만 고려하라는 예외가 있음. 비올라를 뺀 다른 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "fingered_tremolo"
+  },
+  {
+   "id": "VLA-I-053",
+   "layer": "performance",
+   "profile_field": "physical_limits.position",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "포지션은 손을 옮기지 않고 닿는 음들의 범위다. 높은 포지션일수록 음정을 맞추기 어렵다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 798번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The notes that can be reached without moving the location of the hand on the fingerboard constitute a position.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 3156번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pitches in higher positions are generally more difficult to play in tune than those in lower",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기나 활현악기 전체의 포지션을 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-054",
+   "layer": "physical",
+   "profile_field": "physical_limits.position_spacing",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "손이 지판 위쪽으로 갈수록 음 사이의 간격이 좁아진다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 1240번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Pitches get closer together as the hand moves higher on the fingerboard",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-055",
+   "layer": "performance",
+   "profile_field": "physical_limits.stopped_fifth",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "두 줄을 모두 짚는 완전5도는 한 손가락으로 두 줄을 눌러야 해서 음정을 맞추기 어렵다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 6280번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The most difficult double stop to play in tune on violin, viola, and cello is the perfect fifth, since it requires both pitches to be stopped with the same finger",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "같은 말을 하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-056",
+   "layer": "performance",
+   "profile_field": "physical_limits.open_double_stop",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "겹음에 개방현이 들어 있으면 연주하기 쉽다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-LEFT-HAND-TECHNIQUES",
+     "locator": "본문 5680번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Double stops that include one or two open strings are easy to play.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 24문장. 손 폭 4도는 바이올린을 두고 한 말. 비올라를 뺀 문장은 없음"
+     }
+    },
+    {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "locator": "본문 215번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Check fingerings, and use open strings wherever possible.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "개방현이 든 겹음이 쉬움",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-057",
+   "layer": "performance",
+   "profile_field": "section_use.divisi",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "합주 파트에 적은 화음은 보통 나누어(divisi) 연주한다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-HUG-CHORDS",
+     "locator": "본문 273번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Remember that a viola section will play chords divisi unless otherwise instructed.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-MYMT-STRINGS",
+     "locator": "본문 1946번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "“divisi/div.” = instrumental section divided into two parts",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "Notice that the viola and cello are tuned to the same notes, except the cello is an octave lower.",
+      "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 3문장. 더블베이스만 4도 조율이라는 예외. 비올라를 뺀 문장은 없음"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "div.",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-058",
+   "layer": "performance",
+   "profile_field": "physical_limits.bow_seconds",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "한 활의 길이는 셈여림에 따라 pp 10~15초 이상, ff 1~3초다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 5470번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the maximum amount of time a bow stroke can last at the dynamics given for violin and viola. pp = 10-15+ seconds p = 8-12 seconds mp = 6-9 seconds mf = 4-8 seconds f = 2-5 seconds ff = 1-3 seconds",
+     "excerpt_type": "table_value",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "한 활의 시간을 말하는 다른 단체의 자료"
+  },
+  {
+   "id": "VLA-I-059",
+   "layer": "performance",
+   "profile_field": "section_use",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "현악 합주에서 주로 가운데 성부를 맡는다. 큰 편성은 보통 12명이다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-WIKI",
+     "locator": "본문 2059번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The viola often plays the \"inner voices\" in string quartets and symphonic writing, and it is more likely than the first violin to play accompaniment parts.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 1561번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A typical symphony orchestra will have twelve violas seated two to a desk for a large orchestral work.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 2154번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The viola is most often scored as the alto voice of the string ensemble.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-01A",
+     "locator": "본문 2356번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "12 Violas",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "8명",
+     "source": "TOR string-basics의 예",
+     "reason": "편성 크기가 다른 예다",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": {
+    "role": "가운데 성부",
+    "players": 12
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "VLA-I-060",
+   "layer": "performance",
+   "profile_field": "section_use.solo",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "독주에서는 바이올린 연주자가 켜는 것을 대부분 켤 수 있다. 민첩함은 바이올린과 같다는 자료와 조금 못하다는 자료가 있다.",
+   "scope": "현대 표준 어쿠스틱 비올라",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-VA-PHIL",
+     "locator": "본문 1262번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Violas can be every bit as agile as the other Strings",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-VA-TOR",
+     "locator": "본문 1005번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "viola is not quite as agile as a violin. That said, first rate violists are capable of playing anything a violinist could play.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "바이올린만큼 민첩하지는 않다",
+     "source": "TOR",
+     "reason": "평가가 갈린다",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "빠르기를 잰 자료"
+  }
+ ]
+}

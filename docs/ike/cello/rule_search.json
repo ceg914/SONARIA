@@ -1,0 +1,159 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "cello",
+ "rules_rev": 1,
+ "model": {
+  "assumed": {
+   "length": [
+    680,
+    690,
+    700
+   ],
+   "easy": [
+    90,
+    100,
+    110
+   ],
+   "never": [
+    220,
+    240,
+    260
+   ],
+   "plan_near": 4,
+   "thumb": true
+  },
+  "status": "가정. 승인된 값이 아니다"
+ },
+ "checks": {
+  "VCL-R-01": {
+   "question": "가장 낮은 줄보다 낮은 음을 낼 수 없다고 하는가",
+   "cases": 128,
+   "judged": 36,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VCL-R-02 두 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 261,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VCL-R-02 세 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 4114,
+   "judged": 1591,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VCL-R-02 네 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 2079,
+   "judged": 1230,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VCL-R-02 다섯 음": {
+   "question": "함께 울릴 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 21,
+   "judged": 21,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VCL-R-04 (버린 문장: 바이올린의 반음 5 폭을 그대로 씀)": {
+   "question": "닿기 쉽다고 한 겹음이 이 악기의 길이에서도 닿는가",
+   "cases": 510,
+   "judged": 510,
+   "blocks_possible": 0,
+   "passes_impossible": 95,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": [
+     [
+      36,
+      67
+     ],
+     [
+      36,
+      68
+     ],
+     [
+      36,
+      69
+     ],
+     [
+      36,
+      70
+     ],
+     [
+      36,
+      71
+     ]
+    ]
+   }
+  },
+  "VCL-R-08 자연": {
+   "question": "표의 값이 줄을 나눈 비율에서 나오는 음과 같은가",
+   "cases": 4,
+   "judged": 4,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VCL-R-08 인공": {
+   "question": "건드린 자리에서 나는 음이 승인 값과 같은가",
+   "cases": 1,
+   "judged": 1,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "VCL-R-05": {
+   "question": "배정한 줄과 자리에서 그 음이 나는가",
+   "cases": 451,
+   "judged": 451,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  }
+ },
+ "not_searchable": [
+  "VCL-R-03",
+  "VCL-R-06",
+  "VCL-R-07",
+  "VCL-R-09",
+  "VCL-R-10",
+  "VCL-R-11",
+  "VCL-R-12"
+ ],
+ "note": "not_searchable은 셀 수 있는 조건이 없는 규칙이다. 반례가 없다는 뜻이 아니라 찾아보지 못했다는 뜻이다. '버린 문장'은 규칙으로 쓰지 않았고 반례는 버린 까닭이다"
+}

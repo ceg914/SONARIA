@@ -1,0 +1,311 @@
+{
+ "date": "2026-12-24",
+ "note": "반대 근거와 악기군 예외를 찾은 검색의 결과 전체. 결론은 나온 문장을 읽고 적었다",
+ "exceptions": {
+  "vn_st_02a": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|however|viola|cello|cellos|celli)\\b[^.]*\\.",
+   "hits": [
+    "Viola C-G-D-A c.",
+    "Celli C-G-D-A e.",
+    "mp4 viola scale.",
+    "mp4 cello scale.",
+    "mp4 Stops The technique of playing two notes simultaneously on a bowed stringed instrument such as a violin, a viola, a cello, or a double bass.",
+    "mov (note how it is impossible to play all 4 notes exactly at the same time."
+   ],
+   "conclusion": "첼로를 뺀 문장은 없음"
+  },
+  "vn_mymt_g7": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|however|viola|cello|cellos|celli)\\b[^.]*\\.",
+   "hits": [
+    "This is not an exhaustive list however, and you should strive to increase your knowledge by studying musical scores as you listen along, and look up any unfamiliar words or symbols you find.",
+    "Luckily, they are not difficult to remember! The viola and cello are tuned to the same notes, but the cello is an octave lower.",
+    "Look at these example viola notes, and consider whether the player has to use an open string or not: 1.",
+    "However, since the range of the piano is so wide, it is quite common to find the treble clef used for the left hand, when it is playing high notes, or for the bass clef to be used for the right hand, for low notes."
+   ],
+   "conclusion": "첼로를 뺀 문장은 없음"
+  },
+  "vn_tor_left-hand-techniques": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|however|viola|cello|cellos|celli)\\b[^.]*\\.",
+   "hits": [
+    "View fullsize Figure 1: Fingerings for the violin Figure 1: Fingerings for the violin As can be expected, the notes on cello and bass are further apart than on violin and viola.",
+    "For this reason, notes are further apart on the cello and bass than they are on violin or viola, and the lower instruments are restricted to a narrower range in comparable positions.",
+    "Because their timbre is substantially different, and vibrato cannot be applied to these notes, they tend to stick out in melodic passages.",
+    "The obvious exception to this is the open IV string, the lowest tone attainable on the instrument.",
+    "However, multiple stops can sacrifice the clear tone and refined vibrato that is possible with single pitches, and can be harder to play.",
+    "However, higher double stops are more difficult to play in tune.",
+    "The most difficult double stop to play in tune on violin, viola, and cello is the perfect fifth, since it requires both pitches to be stopped with the same finger; intonation becomes increasingly more difficult as the fifth moves up the fingerboard.",
+    "Double basses cannot play triple stops in this manner, and quadruple stops are possible only on violin and viola.",
+    "When writing triple or quadruple stops for violin, viola, or cello, keep the following guidelines in mind.",
+    "A perfect fifth or sixth combined with a smaller interval or an octave is possible on violin or viola, but is difficult to play.",
+    "Stacked perfect fifths are not feasible, since it requires a single finger to stop more than two strings.",
+    "Cello: Left Hand Inflections Cello: Scale Fingering More strings-related chapters from Extreme Orchestration Bowed Strings | String Basics The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+    "Read more → Bowed Strings | Violin The violin generally takes the soprano role of the strings, though it is possible to score violin below viola, or even upper register cello.",
+    "Read more → Bowed Strings | Viola The viola is most often scored as the alto voice of the string ensemble.",
+    "In fact, the word for viola in German is alto.",
+    "Viola can effectively double the violin in unison, or down an octave, and it is often written in unison or up an octave from the cello.",
+    "Read more → Bowed Strings | Cello Although the cello often takes on the baritone or bass role of the string section, it can also function as the tenor, alto, or even soprano voice.",
+    "In the mid-range, cello can contribute inner notes of harmonic constructions.",
+    "Most of the techniques for violin, viola, and cello are possible on bass as well, and this instruments blends well with the other strings.",
+    "The sound quality of bassoons, however, differs significantly enough from the oboes to merit a family of their own.",
+    "Comparable to the way string basses commonly double the cellos an octave lower (like adding an organ “16-foot” stop), the tuba is acoustically designed to provide depth and strength to the bass voice.",
+    "However, following the guidelines set below will allow you to deliver comprehensible, easy to read percussion parts.",
+    "Read more → Bowed Strings | String Basics The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+    "Read more → Bowed Strings | Violin The violin generally takes the soprano role of the strings, though it is possible to score violin below viola, or even upper register cello."
+   ],
+   "conclusion": "첼로는 음 사이가 멀고 같은 자리에서 닿는 범위가 좁음, 네 음 동시 발음은 바이올린과 비올라만, 완전5도나 6도에 더 작은 음정이나 옥타브를 얹는 화음은 바이올린과 비올라의 이야기라는 예외가 있음"
+  },
+  "vn_tor_alternative-timbres": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|however|viola|cello|cellos|celli)\\b[^.]*\\.",
+   "hits": [
+    "A plucked bass or cello note will sustain for a much longer time than one on violin.",
+    "However, with harmonics, it is possible to sound higher partials in the overtone series.",
+    "View fullsize Touch-4 harmonics are common on cello, and they must be played in thumb position (see p.",
+    "View fullsize On violin, viola, and cello, only the first six partials are practical to play.",
+    "Below, all the possible natural harmonics on the C string of a cello are shown.",
+    "Transposing the chart down a perfect 5th gives harmonics for the viola; down an octave and a fifth gives cello harmonics (but remember that touch-5 is impossible on cello).",
+    "Harmonics are easier to play and speak more clearly on cello and bass, due to the longer and thicker strings.",
+    "Touch-m3 artificial harmonics should only be considered on the cello.",
+    "However, quite high natural harmonic partials are possible.",
+    "Vibrato is usually not possible with harmonics.",
+    "However, occasionally, you may find yourself at a rehearsal with a muteless participant.",
+    "Some reasons for retuning the string are: to expand the range of the instrument lower than the normal lowest string; to change the timbre (tuning the strings higher makes the sound brighter, tuning lower makes it darker); to have a different open string note, perhaps to be used as a drone; to allow for different natural harmonics; to facilitate new multiple stops that are not possible with standard tuning.",
+    "However, this device creates some challenges.",
+    "Vibrato cannot be applied to open strings, though these notes are so naturally resonant that their vibrations simulate a stopped vibrato pitch.",
+    "Almost without exception, string glissandos should be marked with a slur, since they are usually performed in one bow stroke.",
+    "Most effective on the more resonant, lower string instruments, but possible on violin and viola as well.",
+    "Instrument Studies for Eyes and Ears (ISFEE) | Timbres String Length Chart More strings-related chapters from Extreme Orchestration Bowed Strings | String Basics The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+    "Read more → Bowed Strings | Violin The violin generally takes the soprano role of the strings, though it is possible to score violin below viola, or even upper register cello.",
+    "Read more → Bowed Strings | Viola The viola is most often scored as the alto voice of the string ensemble.",
+    "In fact, the word for viola in German is alto.",
+    "Viola can effectively double the violin in unison, or down an octave, and it is often written in unison or up an octave from the cello.",
+    "Read more → Bowed Strings | Cello Although the cello often takes on the baritone or bass role of the string section, it can also function as the tenor, alto, or even soprano voice.",
+    "In the mid-range, cello can contribute inner notes of harmonic constructions.",
+    "Most of the techniques for violin, viola, and cello are possible on bass as well, and this instruments blends well with the other strings.",
+    "The sound quality of bassoons, however, differs significantly enough from the oboes to merit a family of their own.",
+    "Comparable to the way string basses commonly double the cellos an octave lower (like adding an organ “16-foot” stop), the tuba is acoustically designed to provide depth and strength to the bass voice.",
+    "However, following the guidelines set below will allow you to deliver comprehensible, easy to read percussion parts.",
+    "Read more → Bowed Strings | String Basics The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+    "Read more → Bowed Strings | Violin The violin generally takes the soprano role of the strings, though it is possible to score violin below viola, or even upper register cello.",
+    "Like the cello, the instrument is fixed to the ground with an endpin.",
+    "” Read more → Recommended Resources on the World Wide Web Contrabass, brief description VISIT SITE > “The double-bass is the contrabass instrument of the string section and is not strictly speaking a member of the violin family (violin, viola, cello).",
+    "In its modern form it is a hybrid, combining elements of both the viola da gamba and the violin families."
+   ],
+   "conclusion": "5도를 건드리는 하모닉스는 첼로에서 불가능, 4도를 건드리는 하모닉스는 엄지 포지션이 필요, 단3도를 건드리는 하모닉스는 첼로만 고려라는 예외가 있음"
+  },
+  "vn_st_02b": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|however|viola|cello|cellos|celli)\\b[^.]*\\.",
+   "hits": [
+    "Bass and Celli bows shorter Legato bowing Legato bowing Adler Movie legato.",
+    "Similar to a fingered tremolo, the undulating tremolo is a fast alternation between two notes greater than a 2nd (trill) However in an undulating tremolo, the player creates the undulation by crossing or playing two different strings very rapidly.",
+    "HOWEVER: Sul Ponticello is played close to the bridge but not literally on it."
+   ],
+   "conclusion": "첼로와 베이스의 활이 더 짧다는 예외가 있음"
+  },
+  "vn_tor_right-hand-techniques": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|however|viola|cello|cellos|celli)\\b[^.]*\\.",
+   "hits": [
+    "When playing a down-bow on the top strings of violin or viola, the bow physically moves downwards.",
+    "However, when playing a down- bow on cello or bass, because of the position in which the instrument is held, the bow actually travels to the right side rather than downwards.",
+    "However, this is only to illustrate a point.",
+    "However, try to be as specific and accurate as possible, so that players will adopt your bowings, making the music sound as you envisioned.",
+    "Use the following as an approximate guide for the maximum amount of time a bow stroke can last at the dynamics given for violin and viola.",
+    "Though cellos and basses are the largest string instruments, their bows are shorter than those used for other string instruments.",
+    "Such is the case for prolonged notes, which cannot possibly be performed in one bow direction.",
+    "This technique is not feasible with pitches in rapid succession.",
+    "Instrument Studies for Eyes and Ears (ISFEE) | Cello Right Hand Inflections Bow Directions, Speed and Pressure More Bow Colors ADDING BOWINGS.",
+    "When adding bowings, keep the following guidelines in mind: With the exception of special effects or contrasting dynamics, try to have approximately equal durations of down- and up-bows in a given passage.",
+    "Long slurs that cannot be played in one bow direction, at a given dynamic and tempo, should not be notated with a slur.",
+    "However, some solutions are more successful than others.",
+    "As an orchestrator, however, be as specific as possible about your goals so the player will better understand how to achieve them.",
+    "More strings-related chapters from Extreme Orchestration Bowed Strings | String Basics The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+    "Read more → Bowed Strings | Violin The violin generally takes the soprano role of the strings, though it is possible to score violin below viola, or even upper register cello.",
+    "Read more → Bowed Strings | Viola The viola is most often scored as the alto voice of the string ensemble.",
+    "In fact, the word for viola in German is alto.",
+    "Viola can effectively double the violin in unison, or down an octave, and it is often written in unison or up an octave from the cello.",
+    "Read more → Bowed Strings | Cello Although the cello often takes on the baritone or bass role of the string section, it can also function as the tenor, alto, or even soprano voice.",
+    "In the mid-range, cello can contribute inner notes of harmonic constructions.",
+    "Most of the techniques for violin, viola, and cello are possible on bass as well, and this instruments blends well with the other strings.",
+    "The sound quality of bassoons, however, differs significantly enough from the oboes to merit a family of their own.",
+    "Comparable to the way string basses commonly double the cellos an octave lower (like adding an organ “16-foot” stop), the tuba is acoustically designed to provide depth and strength to the bass voice.",
+    "However, following the guidelines set below will allow you to deliver comprehensible, easy to read percussion parts.",
+    "Read more → Bowed Strings | String Basics The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+    "Read more → Bowed Strings | Violin The violin generally takes the soprano role of the strings, though it is possible to score violin below viola, or even upper register cello."
+   ],
+   "conclusion": "첼로 활은 더 짧아 한 활의 시간이 더 짧음, 시간표는 바이올린과 비올라의 것, 내림활이 오른쪽으로 움직인다는 예외가 있음"
+  },
+  "vn_mymt_strings": {
+   "pattern": "[^.]*\\b(except|exception|unlike|cannot|not possible|impossible|not feasible|only on|however|viola|cello|cellos|celli)\\b[^.]*\\.",
+   "hits": [
+    "Last Updated on 29 August 2023 by Victoria Williams ABRSM6, Orchestration Standard Instruments Violin (treble clef) Viola (alto clef) Cello (bass clef, also tenor/treble clefs for high pitched sections) Double bass (bass clef, sounds an octave lower than written) Open String Tunings When a string player plays a note without pressing a finger down anywhere on the string, this is called an “open note”.",
+    "= use an open string Notice that the viola and cello are tuned to the same notes, except the cello is an octave lower.",
+    "Notice that the violin, viola and cello are tuned in 5ths, whereas the double bass is tuned in 4ths."
+   ],
+   "conclusion": "첼로를 뺀 문장은 없음"
+  }
+ },
+ "counter": [
+  {
+   "pattern": "cello[^.]{0,60}(alto) clef|alto clef[^.]{0,40}cello|octave (lower|higher) than (it was|written)",
+   "files": 39,
+   "hits": [
+    {
+     "file": "vc_wiki",
+     "text": "nything written for the violin can be played on the 5 string cello, sounding an octave lower than written.[19] Few educational works specifically devoted to the cello existed before the"
+    },
+    {
+     "file": "vc_wiki_play",
+     "text": "n and Mozart, when they wrote for cello in the treble clef, penned the music an octave higher than it was to sound. Romberg simplified notation, limiting cello music to three clefs—the "
+    },
+    {
+     "file": "vc_wiki_tech",
+     "text": "n and Mozart, when they wrote for cello in the treble clef, penned the music an octave higher than it was to sound. Romberg simplified notation, limiting cello music to three clefs—the "
+    },
+    {
+     "file": "vn_mymt_ranges",
+     "text": "dern symphony orchestra. Please note: The symbol “8va” means the note sounds an octave higher than written, and “15ma” means two octaves higher. “8vb” is found below the stave and means "
+    },
+    {
+     "file": "vn_mymt_ranges",
+     "text": "two octaves higher. “8vb” is found below the stave and means the note sounds an octave lower than written. The ranges are for notes as written for each instrument, so the actual concert"
+    },
+    {
+     "file": "vn_mymt_std",
+     "text": "arinet Violin Trumpet, French horn These instruments use the bass clef: Bassoon Cello, double bass Trombone, tuba Timpani The viola uses the alto clef. Transposing Instruments Some instruments produce a different note to the one w"
+    },
+    {
+     "file": "vn_mymt_std",
+     "text": "ched in F) Double bass (the only standard orchestral instrument which sounds an octave lower than written) There are lots of other instruments of course, but these are the only ones you"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": "Williams ABRSM6, Orchestration Standard Instruments Violin (treble clef) Viola (alto clef) Cello (bass clef, also tenor/treble clefs for high pitched sections) Double bass (bas"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": "tenor/treble clefs for high pitched sections) Double bass (bass clef, sounds an octave lower than written) Open String Tunings When a string player plays a note without pressing a finge"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": "s the double bass is tuned in 4ths. Don’t forget that the double bass sounds an octave lower than written (which is why there is a little 8 on the clef here). It might help you to remem"
+    },
+    {
+     "file": "vn_intmus_transp",
+     "text": "o lessen the number of ledger lines necessary. These include: viola (default is alto clef, can switch to treble if necessary) cello (default is bass clef, often switches to tenor (or even treble!)when necessary)"
+    }
+   ],
+   "conclusion": "옛 작곡가가 높은음자리표를 한 옥타브 높게 적었다는 문장이 있었다. 범위에 적었다. 나머지는 다른 악기의 이야기였다"
+  },
+  {
+   "pattern": "cello[^.]{0,50}(not (really )?a member|gamba family)|cello[^.]{0,40}smaller than",
+   "files": 39,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "without an? endpin|no endpin|no end pin",
+   "files": 39,
+   "hits": [
+    {
+     "file": "vc_wiki",
+     "text": "hem. In the Baroque period, the cello was held between the calves, as there was no endpin at that time. The endpin was \"introduced by Adrien Servais c. 1845 to give the "
+    },
+    {
+     "file": "vc_wiki_play",
+     "text": " finest musicians, including Friedrich Dotzauer. Although Dotzauer still played without an endpin, he was the first to advocate holding the bow closer to the frog—the ebony end "
+    },
+    {
+     "file": "vc_wiki_tech",
+     "text": " finest musicians, including Friedrich Dotzauer. Although Dotzauer still played without an endpin, he was the first to advocate holding the bow closer to the frog—the ebony end "
+    }
+   ],
+   "conclusion": "모두 바로크나 옛 연주자의 이야기였다"
+  },
+  {
+   "pattern": "cello[^.]{0,80}(closer together|smaller stretch)",
+   "files": 39,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "(cello|celli)[^.]{0,40}bows?[^.]{0,40}longer",
+   "files": 39,
+   "hits": [],
+   "conclusion": "반대되는 말 없음"
+  },
+  {
+   "pattern": "\\bsul [CGDA]\\b|una corda",
+   "files": 39,
+   "hits": [
+    {
+     "file": "vc_hug_bowing",
+     "text": "led bouncing on the string. Sometimes notated with multiple dots over the note. sul G Played on a single string until otherwise indicated, thus sul C, sul G, sul D, "
+    },
+    {
+     "file": "vc_hug_bowing",
+     "text": " over the note. sul G Played on a single string until otherwise indicated, thus sul C, sul G, sul D, sul A. Lends a particular colour to the timbre. sul A, D, G or C"
+    },
+    {
+     "file": "vc_hug_bowing",
+     "text": "he note. sul G Played on a single string until otherwise indicated, thus sul C, sul G, sul D, sul A. Lends a particular colour to the timbre. sul A, D, G or C: Copyr"
+    },
+    {
+     "file": "vc_hug_bowing",
+     "text": ". sul G Played on a single string until otherwise indicated, thus sul C, sul G, sul D, sul A. Lends a particular colour to the timbre. sul A, D, G or C: Copyright © "
+    },
+    {
+     "file": "vc_hug_bowing",
+     "text": " Played on a single string until otherwise indicated, thus sul C, sul G, sul D, sul A. Lends a particular colour to the timbre. sul A, D, G or C: Copyright © 2015 An"
+    },
+    {
+     "file": "vc_hug_bowing",
+     "text": "ated, thus sul C, sul G, sul D, sul A. Lends a particular colour to the timbre. sul A, D, G or C: Copyright © 2015 Andrew Hugill. All rights reserved. top"
+    },
+    {
+     "file": "vc_phil",
+     "text": "write that a particular phrase should be played on a particular string. Writing Sul C (on the C) or Sul G above the music asks the player to continue playing on the "
+    },
+    {
+     "file": "vc_phil",
+     "text": "lar phrase should be played on a particular string. Writing Sul C (on the C) or Sul G above the music asks the player to continue playing on the low C or G string wh"
+    },
+    {
+     "file": "vn_mymt_g7",
+     "text": "f a particular string, to indicate that that string must be used. For example, “sul G” means “use the G string”. Open string. String players get many different notes"
+    },
+    {
+     "file": "vn_mymt_g7",
+     "text": " string’s fundamental pitch. For example, a notated D includes the instruction “sul D”. Look at these example viola notes, and consider whether the player has to use"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": " if their instrument has a string tuned to that particular pitch. String Words “sul A” = use the A string “arco” = use the bow as normal “una corda” = 1st string “pi"
+    },
+    {
+     "file": "vn_mymt_strings",
+     "text": " pitch. String Words “sul A” = use the A string “arco” = use the bow as normal “una corda” = 1st string “pizzicato” = pluck with the finger “due corde” = 2nd string “div"
+    },
+    {
+     "file": "vn_st_02b",
+     "text": "t go beyond 5th partial. c. Must specify string on which harmonic is played (ie Sul G or IV on Violin) d. Most common notation is a little circle above the SOUNDING "
+    },
+    {
+     "file": "vn_st_04a",
+     "text": "Unlikely- weak register... lackluster (adler audio 2-8) 2. 2nd Violin- Unlikely-Sul G... better choice Sul G but 2 fewer players than V1(adler audio 2-9) 3 Viola - U"
+    },
+    {
+     "file": "vn_st_04a",
+     "text": "... lackluster (adler audio 2-8) 2. 2nd Violin- Unlikely-Sul G... better choice Sul G but 2 fewer players than V1(adler audio 2-9) 3 Viola - Unlikely -again weak reg"
+    },
+    {
+     "file": "vn_st_04a",
+     "text": "hony 6 Mvt 3 Rehearsal K On youtube As we saw in the brahms, the \"earthy, rich\" Sul G helped what was otherwise a very weak line played on the middle strings of the "
+    },
+    {
+     "file": "vn_tor_left-hand-techniques",
+     "text": "e the Roman numeral (ex. IV), or the word sul, followed by the string name (ex. sul G). If no indication is made, the choice of strings is left to the performer. Thi"
+    }
+   ],
+   "conclusion": "una corda를 첫째 줄의 뜻으로 적는 방법도 있었다. 어긋나는 말은 없었다"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "ike.export_matrix.v1",
+ "script": "docs/ike/tools/ike_export_matrix.py",
+ "engines": {
+  "engine": {
+   "module_sha256": "41c6663ecf9f82869b77f7ad247d3d0c99b12ae4773cc311129f37540e89fa7a",
+   "patches": {
+    "ViolaEns-KS.sfz": {
+     "patch_sha256": "212b7fc8221f77615274aa584ce1c71f5260d02077d4374e2ae08c0afb15fa3d",
+     "cases": {
+      "I 전 음역 훑기+화음 2트랙+stem, CPU 부하": {
+       "exports": 24,
+       "files_per_export": 3,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 39.6,
+       "truth_sha256": "421292d97b6530f3",
+       "truth_rms_dbfs": -24.39
+      },
+      "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하": {
+       "exports": 18,
+       "files_per_export": 1,
+       "status": {
+        "done": 18
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 15.9,
+       "truth_sha256": "489fbe727d621328",
+       "truth_rms_dbfs": -24.39
+      }
+     }
+    }
+   }
+  }
+ }
+}

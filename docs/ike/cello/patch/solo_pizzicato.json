@@ -1,0 +1,1042 @@
+{
+ "schema": "ike.patch_results.v4",
+ "patch_spec_version": "4",
+ "date": "2026-12-24",
+ "patch": "CelloSoloPizzicato.sfz",
+ "patch_sha256": "234f549212852c842e749e3cfa98a7785dea0cd23a04981a2b6b4a027b9c0b53",
+ "script": "docs/ike/tools/ike_patch_probe.py",
+ "script_sha256": "659a7bf0659e291357b221399da7560e6a544e63268e3ca9fd1d2e53fcbd029f",
+ "render_conditions": "offline, 48000 Hz, float32, stereo, 이펙터·지연 보정 끔, 매 음 앞 키스위치 재입력",
+ "file_checks": {
+  "PF-01": {
+   "result": "PASS",
+   "samples": 31,
+   "missing": []
+  },
+  "PF-02": {
+   "result": "PASS",
+   "union": [
+    [
+     36,
+     84
+    ]
+   ],
+   "keys_missing_per_keyswitch": {
+    "None": []
+   }
+  },
+  "PF-03": {
+   "result": "N/A",
+   "keyswitch_zone": [],
+   "default": null
+  },
+  "PF-04": {
+   "result": "PASS"
+  },
+  "PF-05": {
+   "result": "측정",
+   "random": {
+    "None": []
+   },
+   "round_robin": true
+  },
+  "PF-06": {
+   "result": "측정",
+   "loop_opcodes": [
+    "loop_mode"
+   ],
+   "wav_with_smpl_loop": 0,
+   "loops": false,
+   "regions": 32,
+   "looping_regions": 0
+  },
+  "PF-07": {
+   "result": "측정",
+   "opcodes": [
+    "ampeg_decay",
+    "ampeg_sustain",
+    "ampeg_vel2decay",
+    "hikey",
+    "lokey",
+    "loop_mode",
+    "pitch_keycenter",
+    "sample",
+    "seq_length",
+    "seq_position",
+    "tune",
+    "volume"
+   ],
+   "cc_opcodes": [],
+   "trigger_opcode": false,
+   "choke_opcodes": [],
+   "loop_mode": [
+    "one_shot"
+   ]
+  },
+  "PF-08": {
+   "result": "측정",
+   "techniques_named": {
+    "staccato": false,
+    "vibrato": false,
+    "legato": false,
+    "flutter_tongue": false,
+    "double_tongue": false,
+    "triple_tongue": false,
+    "harmonics": false,
+    "multiphonics": false,
+    "glissando": false,
+    "pres_de_la_table": false,
+    "damped": false,
+    "bisbigliando": false,
+    "nail": false
+   }
+  },
+  "PF-09": {
+   "result": "측정",
+   "files": []
+  },
+  "PF-11": {
+   "result": "측정",
+   "by_keyswitch": {
+    "None": {
+     "sample_roots": [
+      36,
+      38,
+      39,
+      40,
+      41,
+      43,
+      44,
+      46,
+      47,
+      49,
+      50,
+      52,
+      53,
+      55,
+      56,
+      58,
+      60,
+      61,
+      62,
+      64,
+      65,
+      67,
+      68,
+      69,
+      70,
+      72,
+      73,
+      75,
+      77,
+      79,
+      80
+     ],
+     "max_shift_semitones": 5
+    }
+   }
+  },
+  "PF-12": {
+   "result": "PASS",
+   "threshold_db": -40.0,
+   "cut": {},
+   "fast_ending": {},
+   "end_db_range": [
+    -77.9,
+    -64.8
+   ]
+  },
+  "PF-10": {
+   "result": "PASS",
+   "truncated": {}
+  }
+ },
+ "articulations": [
+  {
+   "keyswitch": null,
+   "label": null,
+   "regions": 32,
+   "key_spans": [
+    [
+     36,
+     84
+    ]
+   ],
+   "velocity_layers": [
+    {
+     "key_spans": [
+      [
+       36,
+       84
+      ]
+     ],
+     "layers": [
+      [
+       0,
+       127
+      ]
+     ]
+    }
+   ],
+   "velocity_gap_keys": [],
+   "random_ranges": [],
+   "round_robin": true,
+   "sample_roots": [
+    36,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    46,
+    47,
+    49,
+    50,
+    52,
+    53,
+    55,
+    56,
+    58,
+    60,
+    61,
+    62,
+    64,
+    65,
+    67,
+    68,
+    69,
+    70,
+    72,
+    73,
+    75,
+    77,
+    79,
+    80
+   ],
+   "max_shift_semitones": 5,
+   "sample_seconds": [
+    1.07,
+    3.52
+   ],
+   "class": "sustain"
+  }
+ ],
+ "note": "Sonatina Symphonic Orchestra 'Cello Solo Pizzicato.sfz'(커밋 825e240)를 ike_flatten_sfz.py로 푼 사본(FLAC을 WAV로). 패치 해시는 사본의 것이다",
+ "render_checks": {
+  "PE-00": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "None": {
+     "result": "PASS",
+     "residual_peak_dbfs": -240.0,
+     "same_as_fresh_engine": "변주가 있어 비교하지 않음"
+    }
+   }
+  },
+  "PE-01": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "None": {
+     "should_sound_but_silent": [],
+     "no_sound": [],
+     "too_quiet": [],
+     "should_be_silent_but_sounds": [],
+     "sounding": [
+      [
+       36,
+       84
+      ]
+     ]
+    }
+   }
+  },
+  "PE-02": {
+   "result": "FAIL",
+   "by_keyswitch": {
+    "None": {
+     "result": "FAIL",
+     "methods_disagree": {},
+     "keys_judged": 26,
+     "median_cents": 4.8,
+     "worst_abs_cents": 1177.8,
+     "over_20": {
+      "36": 1177.8,
+      "37": -23.2,
+      "39": -24.1,
+      "43": 31.9,
+      "45": 25.9,
+      "49": -29.3,
+      "50": -30.4,
+      "51": -30.3,
+      "62": 29.1
+     },
+     "short_note_keys": 23,
+     "short_keys": [
+      [
+       40,
+       42
+      ],
+      [
+       52,
+       54
+      ],
+      [
+       66,
+       66
+      ],
+      [
+       69,
+       84
+      ]
+     ],
+     "short_worst_abs_cents": 4921.8
+    }
+   }
+  },
+  "PE-03": {
+   "result": "N/A",
+   "keyswitch_alone_peak_dbfs": {},
+   "same_sound_pairs": [],
+   "waveform_correlation": {},
+   "persist_of_10": {
+    "None": 10
+   },
+   "key": 60
+  },
+  "PE-04": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "None": {
+     "renders_per_point": 8,
+     "result": "PASS",
+     "keys": {
+      "38": {
+       "worst_drop_db": 0,
+       "range_db": 54.8,
+       "layer_step_db": {}
+      },
+      "60": {
+       "worst_drop_db": 0,
+       "range_db": 54.7,
+       "layer_step_db": {}
+      },
+      "81": {
+       "worst_drop_db": 0,
+       "range_db": 53.5,
+       "layer_step_db": {}
+      }
+     }
+    }
+   }
+  },
+  "PE-05": {
+   "result": "측정",
+   "by_keyswitch": {
+    "None": {
+     "grade": "A",
+     "median_t10_ms_vel100": 1.2,
+     "median_t10_ms_vel40": 1.2,
+     "grade_vel40": "A",
+     "range_ms_vel100": [
+      0.6,
+      9.2
+     ],
+     "by_octave_ms_vel100": {
+      "C2": 4.92,
+      "C3": 1.66,
+      "C4": 1.07,
+      "C5": 1.02,
+      "C6": 0.83
+     },
+     "result": "측정"
+    }
+   }
+  },
+  "PE-06": {
+   "result": "측정",
+   "by_keyswitch": {
+    "None": {
+     "result": "측정",
+     "keys": {
+      "38": {
+       "attack_t10_t90_ms": 11.2,
+       "release_to_-60db_ms": 790.1,
+       "release_capped": false,
+       "held_to_-60db_ms": 601.7,
+       "held_capped": false,
+       "release_effect_at_1s_db": 12.6,
+       "release_click_ratio": 0.32
+      },
+      "60": {
+       "attack_t10_t90_ms": 6.1,
+       "release_to_-60db_ms": 736.8,
+       "release_capped": false,
+       "held_to_-60db_ms": 552.7,
+       "held_capped": false,
+       "release_effect_at_1s_db": 0.1,
+       "release_click_ratio": 0.33
+      },
+      "81": {
+       "attack_t10_t90_ms": 4.1,
+       "release_to_-60db_ms": 0.0,
+       "release_capped": false,
+       "held_to_-60db_ms": 0.0,
+       "held_capped": false,
+       "release_effect_at_1s_db": null,
+       "release_click_ratio": 0.83
+      }
+     }
+    }
+   }
+  },
+  "PE-07": {
+   "result": "FAIL",
+   "looped": false,
+   "by_keyswitch": {
+    "None": {
+     "result": "FAIL",
+     "looped": false,
+     "keys": {
+      "38": {
+       "last_sound_s": 1.59,
+       "recording_last_sound_s": 1.767,
+       "max_sustain_s": 0.79,
+       "ok": false
+      },
+      "60": {
+       "last_sound_s": 1.537,
+       "recording_last_sound_s": 1.756,
+       "max_sustain_s": 0.87,
+       "ok": false
+      },
+      "81": {
+       "last_sound_s": 0.559,
+       "recording_last_sound_s": 0.636,
+       "max_sustain_s": 0.22,
+       "ok": false
+      }
+     },
+     "decay_ms_by_key": {
+      "36": {
+       "-20": 697.0,
+       "-40": 1732.2,
+       "-60": 2655.2,
+       "recording_end": [],
+       "recording_s": 3.52,
+       "db_per_s": 19.1
+      },
+      "39": {
+       "-20": 199.3,
+       "-40": 870.2,
+       "-60": 1323.4,
+       "recording_end": [],
+       "recording_s": 2.41,
+       "db_per_s": 36.3
+      },
+      "42": {
+       "-20": 174.5,
+       "-40": 695.0,
+       "-60": 1307.9,
+       "recording_end": [],
+       "recording_s": 2.02,
+       "db_per_s": 43.09
+      },
+      "45": {
+       "-20": 349.6,
+       "-40": 1069.5,
+       "-60": 1697.8,
+       "recording_end": [],
+       "recording_s": 2.76,
+       "db_per_s": 32.22
+      },
+      "48": {
+       "-20": 512.0,
+       "-40": 941.6,
+       "-60": 1657.0,
+       "recording_end": [],
+       "recording_s": 2.87,
+       "db_per_s": 41.43
+      },
+      "51": {
+       "-20": 339.6,
+       "-40": 876.7,
+       "-60": 1643.6,
+       "recording_end": [],
+       "recording_s": 3.03,
+       "db_per_s": 41.39
+      },
+      "54": {
+       "-20": 173.9,
+       "-40": 590.8,
+       "-60": 1182.3,
+       "recording_end": [],
+       "recording_s": 1.58,
+       "db_per_s": 41.73
+      },
+      "57": {
+       "-20": 244.6,
+       "-40": 834.7,
+       "-60": 1260.4,
+       "recording_end": [],
+       "recording_s": 2.09,
+       "db_per_s": 38.29
+      },
+      "60": {
+       "-20": 302.8,
+       "-40": 718.8,
+       "-60": 1250.1,
+       "recording_end": [],
+       "recording_s": 2.48,
+       "db_per_s": 49.76
+      },
+      "63": {
+       "-20": 390.0,
+       "-40": 901.8,
+       "-60": 1403.3,
+       "recording_end": [],
+       "recording_s": 2.15,
+       "db_per_s": 34.79
+      },
+      "66": {
+       "-20": 262.0,
+       "-40": 746.1,
+       "-60": 1207.5,
+       "recording_end": [],
+       "recording_s": 2.06,
+       "db_per_s": 43.89
+      },
+      "69": {
+       "-20": 203.6,
+       "-40": 458.3,
+       "-60": 813.8,
+       "recording_end": [],
+       "recording_s": 2.22,
+       "db_per_s": null
+      },
+      "72": {
+       "-20": 153.4,
+       "-40": 260.3,
+       "-60": 593.3,
+       "recording_end": [],
+       "recording_s": 1.23,
+       "db_per_s": null
+      },
+      "75": {
+       "-20": 119.1,
+       "-40": 278.7,
+       "-60": 606.2,
+       "recording_end": [],
+       "recording_s": 1.57,
+       "db_per_s": null
+      },
+      "78": {
+       "-20": 165.3,
+       "-40": 303.4,
+       "-60": 693.5,
+       "recording_end": [],
+       "recording_s": 1.32,
+       "db_per_s": null
+      },
+      "81": {
+       "-20": 71.7,
+       "-40": 230.6,
+       "-60": 521.8,
+       "recording_end": [],
+       "recording_s": 1.15,
+       "db_per_s": null
+      },
+      "84": {
+       "-20": 57.4,
+       "-40": 182.2,
+       "-60": 494.9,
+       "recording_end": [],
+       "recording_s": 0.97,
+       "db_per_s": null
+      }
+     },
+     "cause": "unknown"
+    }
+   }
+  },
+  "PE-08": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "None": {
+     "result": "PASS",
+     "reason": null,
+     "class": "sustain",
+     "distinct_waveforms": {
+      "38": 2,
+      "60": 2,
+      "81": 2
+     },
+     "min_repeat_ms": {
+      "38": 125,
+      "60": 125,
+      "81": 125
+     },
+     "notes": {
+      "38@125ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -32.9,
+       "spread_db": 0.9,
+       "method": "own_contribution"
+      },
+      "38@500ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -38.4,
+       "spread_db": 1.17,
+       "method": "own_contribution"
+      },
+      "60@125ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -33.2,
+       "spread_db": 2.43,
+       "method": "own_contribution"
+      },
+      "60@500ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -38.2,
+       "spread_db": 3.0,
+       "method": "own_contribution"
+      },
+      "81@125ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -40.2,
+       "spread_db": 0.17,
+       "method": "own_contribution"
+      },
+      "81@500ms": {
+       "sounded": 8,
+       "of": 8,
+       "missing": 0,
+       "loudest_dbfs": -46.2,
+       "spread_db": 0.16,
+       "method": "own_contribution"
+      }
+     }
+    }
+   }
+  },
+  "PE-09": {
+   "result": "FAIL",
+   "by_keyswitch": {
+    "None": {
+     "result": "FAIL",
+     "worst_adjacent_db": 12.5,
+     "over_4db": {
+      "36-37": 8.82,
+      "42-43": 10.79,
+      "51-52": 6.52,
+      "54-55": 5.08,
+      "68-69": 5.01,
+      "78-79": 12.5
+     },
+     "total_spread_db": 33.41,
+     "by_octave_median_dbfs": {
+      "C2": -47.78,
+      "C3": -48.38,
+      "C4": -49.17,
+      "C5": -56.95,
+      "C6": -74.48
+     },
+     "cause": "unknown"
+    }
+   }
+  },
+  "PE-10": {
+   "result": "PASS",
+   "by_keyswitch": {
+    "None": {
+     "result": "PASS",
+     "random_exception": false,
+     "keys": {
+      "38": {
+       "non_finite": 0,
+       "peak_dbfs": -18.7,
+       "dc_dbfs": -120.6,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": true
+      },
+      "60": {
+       "non_finite": 0,
+       "peak_dbfs": -18.3,
+       "dc_dbfs": -115.6,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": true
+      },
+      "81": {
+       "non_finite": 0,
+       "peak_dbfs": -18.6,
+       "dc_dbfs": -125.8,
+       "idle_peak_dbfs": -240.0,
+       "bit_identical": true
+      }
+     }
+    }
+   },
+   "fresh_engine_repeat": {
+    "engine": "sfizz",
+    "keys": [
+     36,
+     48,
+     60,
+     72,
+     84
+    ],
+    "busy_processes": 8,
+    "idle": {
+     "renders": 16,
+     "different": 0,
+     "variants": 1,
+     "first_difference_ms_after_note": [],
+     "level_change_db": [],
+     "held_note_level_change_db": []
+    },
+    "loaded": {
+     "renders": 16,
+     "different": 0,
+     "variants": 1,
+     "first_difference_ms_after_note": [],
+     "level_change_db": [],
+     "held_note_level_change_db": []
+    },
+    "different_renders": 0,
+    "different_from_ram_render": 0,
+    "sample_failures": 0
+   }
+  },
+  "PE-11": {
+   "result": "PASS",
+   "waited_s": 5.0,
+   "wait_capped": false,
+   "tail_peak_dbfs": -240.0,
+   "last_sound_after_release_ms": 1001.8,
+   "voices": 0
+  },
+  "PE-13": {
+   "result": "N/A",
+   "polyphony": 256,
+   "by_keyswitch": {
+    "None": {
+     "result": "N/A",
+     "reason": "변주가 있어 따로 친 음의 합과 비교할 수 없다"
+    }
+   }
+  },
+  "PE-12": {
+   "result": "WARN",
+   "engine_offset_db": 4.36,
+   "sounding_mismatch": {},
+   "by_keyswitch": {
+    "None": {
+     "result": "N/A",
+     "reason": "변주가 있는 샘플은 비교하지 않는다"
+    }
+   },
+   "cause": "engine"
+  }
+ },
+ "engines": {
+  "sfizz": {
+   "name": "sfizz",
+   "version": "1.2.3",
+   "unknown_opcodes": []
+  },
+  "liquidsfz": {
+   "name": "liquidsfz",
+   "version": "0.4.2",
+   "unknown_opcodes": []
+  }
+ },
+ "per_key": {
+  "None": {
+   "level_db_vel100": {
+    "36": -41.07,
+    "37": -49.89,
+    "38": -50.59,
+    "39": -51.03,
+    "40": -53.9,
+    "41": -54.63,
+    "42": -55.13,
+    "43": -44.34,
+    "44": -44.95,
+    "45": -45.37,
+    "46": -45.37,
+    "47": -45.68,
+    "48": -46.07,
+    "49": -44.31,
+    "50": -44.68,
+    "51": -45.09,
+    "52": -51.61,
+    "53": -52.56,
+    "54": -53.49,
+    "55": -48.41,
+    "56": -48.88,
+    "57": -49.3,
+    "58": -47.88,
+    "59": -48.35,
+    "60": -48.82,
+    "61": -47.64,
+    "62": -47.84,
+    "63": -48.05,
+    "64": -49.52,
+    "65": -49.89,
+    "66": -50.25,
+    "67": -48.0,
+    "68": -48.52,
+    "69": -53.53,
+    "70": -54.21,
+    "71": -54.97,
+    "72": -52.94,
+    "73": -54.06,
+    "74": -55.14,
+    "75": -54.42,
+    "76": -55.36,
+    "77": -56.37,
+    "78": -57.52,
+    "79": -70.02,
+    "80": -70.64,
+    "81": -71.51,
+    "82": -72.58,
+    "83": -73.54,
+    "84": -74.48
+   },
+   "cents": {
+    "36": 1177.8,
+    "37": -23.2,
+    "38": -19.3,
+    "39": -24.1,
+    "40": -36.2,
+    "41": -17.0,
+    "42": -36.0,
+    "43": 31.9,
+    "44": 2.3,
+    "45": 25.9,
+    "46": 8.2,
+    "47": -8.2,
+    "48": 8.9,
+    "49": -29.3,
+    "50": -30.4,
+    "51": -30.3,
+    "52": 5.9,
+    "53": 32.2,
+    "54": 5.7,
+    "55": 4.7,
+    "56": 19.1,
+    "57": 3.9,
+    "58": 4.9,
+    "59": 4.3,
+    "60": 4.7,
+    "61": 16.7,
+    "62": 29.1,
+    "63": 16.5,
+    "64": 16.1,
+    "65": 0.0,
+    "66": 14.4,
+    "67": 9.2,
+    "68": 5.9,
+    "69": 12.3,
+    "70": 9.6,
+    "71": 12.2,
+    "72": 24.4,
+    "73": 8.7,
+    "74": 24.8,
+    "75": 12.7,
+    "76": 9.4,
+    "77": 12.7,
+    "78": 9.6,
+    "79": 1.1,
+    "80": 11.2,
+    "81": -1162.2,
+    "82": 2.7,
+    "83": -4921.8,
+    "84": -5.7
+   },
+   "t10_ms_vel100": {
+    "36": 3.2,
+    "37": 4.6,
+    "38": 4.4,
+    "39": 4.1,
+    "40": 5.8,
+    "41": 5.5,
+    "42": 5.2,
+    "43": 9.2,
+    "44": 8.6,
+    "45": 8.2,
+    "46": 2.2,
+    "47": 2.1,
+    "48": 2.0,
+    "49": 0.9,
+    "50": 0.8,
+    "51": 0.8,
+    "52": 9.2,
+    "53": 8.7,
+    "54": 8.2,
+    "55": 1.8,
+    "56": 2.0,
+    "57": 1.6,
+    "58": 1.2,
+    "59": 1.2,
+    "60": 1.1,
+    "61": 1.1,
+    "62": 1.1,
+    "63": 1.0,
+    "64": 0.6,
+    "65": 0.6,
+    "66": 0.6,
+    "67": 1.1,
+    "68": 1.1,
+    "69": 1.2,
+    "70": 1.1,
+    "71": 1.0,
+    "72": 0.7,
+    "73": 0.6,
+    "74": 0.6,
+    "75": 1.6,
+    "76": 1.5,
+    "77": 1.4,
+    "78": 1.3,
+    "79": 1.1,
+    "80": 1.0,
+    "81": 1.0,
+    "82": 0.9,
+    "83": 0.9,
+    "84": 0.8
+   }
+  }
+ },
+ "cause_evidence": {
+  "fixed_gain_db": {
+   "sfizz": {
+    "mono/veltrack0/vel127": -11.51,
+    "mono/veltrack0/vel64": -11.51,
+    "mono/veltrack100/vel127": -11.51,
+    "mono/veltrack100/vel64": -11.51,
+    "stereo/veltrack0/vel127": -11.52,
+    "stereo/veltrack0/vel64": -11.52,
+    "stereo/veltrack100/vel127": -11.52,
+    "stereo/veltrack100/vel64": -11.52
+   },
+   "liquidsfz": {
+    "mono/veltrack0/vel127": -7.16,
+    "mono/veltrack0/vel64": -7.16,
+    "mono/veltrack100/vel127": -7.16,
+    "mono/veltrack100/vel64": -7.16,
+    "stereo/veltrack0/vel127": -7.16,
+    "stereo/veltrack0/vel64": -7.16,
+    "stereo/veltrack100/vel127": -7.16,
+    "stereo/veltrack100/vel64": -7.16
+   }
+  },
+  "by_keyswitch": {
+   "None": {
+    "label": null,
+    "render_minus_expected": {
+     "level_db_worst": {
+      "at": "36",
+      "diff": -2.951
+     },
+     "onset_ms_worst": {
+      "at": "55",
+      "diff": 0.458
+     },
+     "velocity_curve_db_worst": {
+      "at": "60@8",
+      "diff": -8.48
+     },
+     "end": {
+      "38": {
+       "render_s": 1.401,
+       "diff_s": -0.3659,
+       "ok": false
+      },
+      "60": {
+       "render_s": 1.537,
+       "diff_s": -0.219,
+       "ok": false
+      },
+      "81": {
+       "render_s": 0.522,
+       "diff_s": -0.1144,
+       "ok": false
+      }
+     }
+    },
+    "matches": {
+     "level": false,
+     "onset": true,
+     "velocity": false,
+     "end": false
+    },
+    "velocity_drop_db": {
+     "with_volume": {
+      "38": 0.0,
+      "60": 0.0,
+      "81": 0.0
+     },
+     "recording_only": {
+      "38": 0.0,
+      "60": 0.0,
+      "81": 0.0
+     }
+    },
+    "adjacent_level_db": {
+     "with_volume": 12.3,
+     "recording_only": 12.3,
+     "over_6db_with_volume": 4,
+     "over_6db_recording_only": 4
+    },
+    "expected_t10_ms": {
+     "vel100_median": 1.2,
+     "vel40_median": 1.2
+    },
+    "expected_level_first_87ms_dbfs": {
+     "38": -31.5,
+     "60": -32.1,
+     "81": -38.6
+    },
+    "variants_per_note": 2,
+    "unmodelled_opcodes": [
+     "ampeg_decay",
+     "ampeg_sustain",
+     "ampeg_vel2decay",
+     "loop_mode",
+     "seq_length",
+     "seq_position"
+    ],
+    "cause": {
+     "PE-04": "unknown",
+     "PE-05": "recording",
+     "PE-07": "unknown",
+     "PE-08": {
+      "not_sounding": "unknown",
+      "uneven": "unknown",
+      "same_waveform": "unknown"
+     },
+     "PE-09": "unknown"
+    }
+   }
+  }
+ },
+ "listening": {
+  "LV-01": "미실시",
+  "LV-02": "미실시",
+  "LV-03": "미실시",
+  "LV-04": "미실시",
+  "LV-05": "미실시",
+  "LV-06": "미실시",
+  "LV-07": "미실시"
+ }
+}
