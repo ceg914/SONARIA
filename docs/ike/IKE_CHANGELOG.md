@@ -2,6 +2,13 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-B (2026-12-24)
+
+내용과 결과는 [IKE_P2B_BOWED_REPORT.md](IKE_P2B_BOWED_REPORT.md), 계획은 [IKE_P2B_BOWED_PLAN.md](IKE_P2B_BOWED_PLAN.md).
+
+- 비올라·첼로의 주장, 규칙, 승인 데이터를 만들고 활현악기 공통 지식 4개를 확정했다.
+- 끝난 뒤 다른 세션이 본체 시험과 하프 인용문을 다시 확인했다(보고서의 덧붙임, TD-46, TD-50).
+
 ## P2-A (2026-12-23)
 
 내용과 결과는 [IKE_P2A_VIOLIN_REPORT.md](IKE_P2A_VIOLIN_REPORT.md), 계획은 [IKE_P2A_PLAN.md](IKE_P2A_PLAN.md).
