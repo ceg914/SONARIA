@@ -1,0 +1,564 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "grand_piano",
+ "profile_id": "profile.grand_piano.modern_acoustic",
+ "date": "2026-12-24",
+ "questions_sha256": "e6ba686dd3ba44b306bc2dfa335428dec3a9ab204be6e0a0c73576169f6856d8",
+ "files": {
+  "eu_11_2.txt": "e58548174f49b79fc111cbefd7348b47f354453c6d8db5ad09d161bc9c629c68",
+  "fpp_II24.txt": "3b479a8de00223496a276516712fc72f72aed9e5b4f9a2530597e9273329b3f9",
+  "fpp_III14.txt": "b57472e3e62dfbc6bcaaa6c0bc41c216543eebc8b745a3b4ecb51a6fafdebe5f",
+  "fpp_III17.txt": "d8cf14a09ada0ad5dcb041fd174923ed406f83eb0ce54d991f6f7e8703a42b93",
+  "kth_aske_timing.txt": "ee1a792a9c396dd6dcdfb44b49cdd9c4bfebc1d864f159ecb9e3d5f059e441df",
+  "pb_how-to-make-a-piano-room-sou.txt": "5f8b3208c2b20fae49e34d56a5e60ef32655b8cb81155612339acf69a9c533a4",
+  "pb_piano-buying-basics.txt": "c0a0ed6183ad3819355bd4eb822544630922f96b370afd4986743d31c5f883cf",
+  "pb_the-vertical-piano-is-not-de.txt": "98eb2ead08a48192212e9b6950afd7345f4e9be3b4c521e6def6147889266a46",
+  "tor_piano.txt": "c6c63c3c055505cf341192d35bcbdd26389f04e99ed7eff11e242adfe0b222fe",
+  "wiki_Action_piano.txt": "7fad4057b4e2d0ed5230fdfb902d69a18f3922d781310c7f15be716cfbc8a71d",
+  "wiki_Piano.txt": "49273f451d7c2e86c80aaa8548aaf962ab9701f478c788ebcbe530e90f271e0f",
+  "wiki_Piano_pedals.txt": "2f8186c49c48093d9f9a21eaac879dbcd958fb2062eaa5d38569d9ba6a3ce90b",
+  "yam_mechanism3.txt": "1ef58df20c63bfda316fea013ac9b18b1dd040b6dbb596a2cfbfbf8f78cc29a7",
+  "yam_selection1.txt": "09dbab7c3a9863303cfdb1ad0a4e6e7d4703be366d2a6386b35fe56f37bf3bf0",
+  "yam_trivia8.txt": "fa61599f24f4b5cb5326c7f71736b714a0ffd1f88b7e7efe8eff039695cf6abd"
+ },
+ "snippets_sha256": "bc806dad75bab60ceac208299fd50e42537df5145d5c15208b1bdc321d0e3710",
+ "answers": [
+  {
+   "question": "D01",
+   "status": "answered",
+   "answer": "그랜드: 울림판이 수평이고, 해머가 올라가 줄을 아래에서 친다. 업라이트: 울림판과 줄·틀이 수직이고, 해머가 수평으로 움직여 줄을 옆에서 친다.",
+   "evidence": [
+    {
+     "file": "wiki_Action_piano.txt",
+     "excerpt": "In the grand piano, the soundboard is horizontal; the hammer rises and strikes the string(s) from below, and gravity is used to restore the damper and hammer to their resting positions.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "백과"
+    },
+    {
+     "file": "wiki_Action_piano.txt",
+     "excerpt": "In an upright piano, the soundboard is vertical; the hammer strikes the string(s) from the side, and a combination of gravity and springs are used to restore the damper and hammer to their resting positions.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "백과"
+    },
+    {
+     "file": "wiki_Piano.txt",
+     "excerpt": "Upright pianos, also called vertical pianos, are more compact with a vertical structure of the frame and strings.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "백과. vertical pianos라고도 부름"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "방향을 분명히 말한 문장은 백과에서만 찾았다. 그랜드의 줄이 수평이라고 글자 그대로 말한 문장은 찾지 못했다(울림판이 수평이고 아래에서 친다는 말뿐이다)."
+  },
+  {
+   "question": "D02",
+   "status": "answered",
+   "answer": "그랜드: 중력(해머 자체의 무게)으로 돌아온다. 업라이트: 스프링에 의존한다. 백과의 액션 문서는 중력과 스프링을 함께 쓴다고 하고, 브라이들 끈도 돕는다고 한다.",
+   "evidence": [
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "Because the hammers return to their rest position under their own weight, repetition, in which the notes are repeated quickly such as when playing trills, is smooth (key repetition as fast as about 14 times per second is possible).",
+     "about": "grand",
+     "nature": "fact",
+     "note": "Grand piano 항목 아래의 문장"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Grand action has a repetition lever to aid in the speed and reliability of repetition of notes, and is gravity-assisted, rather than dependent on arti-ficial contrivances (springs, straps) to return hammers to rest.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "vertical과 견주는 대목. arti-ficial은 원문 표기"
+    },
+    {
+     "file": "pb_the-vertical-piano-is-not-de.txt",
+     "excerpt": "Assisted by gravity, and able to repeat without their keys having to completely return to rest position, grands are typically capable of faster, more reliable repetition than verticals, which rely on springs to assist in resetting the action.",
+     "about": "both",
+     "nature": "fact",
+     "note": "업라이트를 verticals로 부름. 긴 문장의 뒷부분"
+    },
+    {
+     "file": "wiki_Action_piano.txt",
+     "excerpt": "In an upright piano, the soundboard is vertical; the hammer strikes the string(s) from the side, and a combination of gravity and springs are used to restore the damper and hammer to their resting positions.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "백과"
+    }
+   ],
+   "conflicts": "업라이트에 대해 Yamaha와 wiki_Piano는 스프링만 말하고, wiki_Action_piano는 중력과 스프링을 함께 말한다.",
+   "not_directly_stated": "중력과 스프링이 각각 얼마나 기여하는지는 확인할 수 없다."
+  },
+  {
+   "question": "D03",
+   "status": "answered",
+   "answer": "그랜드: 반복이 더 빠르고 믿을 만하다. 이중 반복 장치가 있고, 그 핵심인 반복 레버는 레버 몸체(위펜에 해당)의 일부로 스프링이 받치며 해머 롤러가 그 위에 놓인다. Yamaha는 초당 약 14회라고 한다. 업라이트: KTH는 이 장치가 들어 있지 않다고 하고, Yamaha는 초당 약 7회라고 한다.",
+   "evidence": [
+    {
+     "file": "kth_aske_timing.txt",
+     "excerpt": "The action of the grand piano features a special construction for fast repetitions, the double-repetition mechanism, not incorporated in the action of the upright piano.",
+     "about": "both",
+     "nature": "fact",
+     "note": ""
+    },
+    {
+     "file": "kth_aske_timing.txt",
+     "excerpt": "The hammer rests via the hammer roller on the spring-supported repetition lever, a part of the lever body.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "현대 그랜드(Steinway) 액션 그림의 설명"
+    },
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "Hammers rely on springs to return to the at-rest posit ion, and so there is a limit to fast repetition such as is used when playing trills (key repetition as fast as about seven times per second is possible).",
+     "about": "upright",
+     "nature": "limit",
+     "note": "Upright piano 항목. posit ion은 원문 표기. 같은 글이 그랜드는 약 14회라고 함"
+    },
+    {
+     "file": "yam_mechanism3.txt",
+     "excerpt": "Functionally, the key can be played a maximum of 15 times per second.",
+     "about": "piano",
+     "nature": "limit",
+     "note": "이중 이스케이프먼트를 설명하는 글. 이 문장은 종류를 밝히지 않음"
+    }
+   ],
+   "conflicts": "Yamaha 안에서 그랜드 약 14회와, 종류를 밝히지 않은 최대 15회가 함께 나온다.",
+   "not_directly_stated": "초당 횟수는 Yamaha에서만 찾았고 측정 방법은 확인할 수 없다. 레버 몸체가 위펜에 해당한다는 것은 두 문서의 설명을 견준 해석이다."
+  },
+  {
+   "question": "D04",
+   "status": "partial",
+   "answer": "그랜드: 이중 반복 장치를 쓰면 건반을 이동 거리의 약 3분의 1만 올리면 되고, 끝까지 돌아올 필요가 없다. 업라이트: 필요한 높이를 수치로 말한 문장은 찾지 못했다. 그랜드가 '끝까지 돌아오지 않아도' 되는 점이 업라이트와의 차이로 제시될 뿐이다.",
+   "evidence": [
+    {
+     "file": "kth_aske_timing.txt",
+     "excerpt": "In order to use the double-repetition feature, the key is let up only about a third of its travel after a stroke.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "바로 앞 문장이 그랜드의 장치라고 밝힘"
+    },
+    {
+     "file": "pb_the-vertical-piano-is-not-de.txt",
+     "excerpt": "Assisted by gravity, and able to repeat without their keys having to completely return to rest position, grands are typically capable of faster, more reliable repetition than verticals, which rely on springs to assist in resetting the action.",
+     "about": "both",
+     "nature": "fact",
+     "note": "업라이트를 verticals로 부름. 긴 문장의 뒷부분"
+    },
+    {
+     "file": "yam_mechanism3.txt",
+     "excerpt": "This mechanism allows the pianist to quickly repeat a note without having to fully release the key.",
+     "about": "piano",
+     "nature": "fact",
+     "note": "이중 이스케이프먼트에 관한 문장"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "업라이트 건반이 끝까지 올라와야만 다시 칠 수 있다고 못 박은 문장은 찾지 못했다."
+  },
+  {
+   "question": "D05",
+   "status": "answered",
+   "answer": "그랜드: 건반과 액션 전체가 옆(보통 오른쪽)으로 움직여, 세 줄 음은 두 줄만 친다. 음량이 줄고 음색도 조금 달라진다. 업라이트: 대부분 해머가 줄 가까이 옮겨져 치는 거리가 줄고 음량이 준다. 음색 변화는 거의 없다고 한다. 일부 고급 업라이트는 그랜드와 비슷하게 작동한다.",
+   "evidence": [
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "Shifts the entire action assembly to the right, changing not only the sound volume, but also making minute changes to the tone.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "Grand piano 항목"
+    },
+    {
+     "file": "tor_piano.txt",
+     "excerpt": "On all grand pianos, the leftmost pedal, called the una corda pedal (Italian for “one string,” which is somewhat inaccurate), slightly shifts the keyboard and hammers to the right, so that the only two of the triple-strung strings are struck, while the double-strung and wound strings are struck a bit off-center; the result is a slight but perceptible change in color, and softens the sounds as much as one dynamic level.",
+     "about": "grand",
+     "nature": "fact",
+     "note": ""
+    },
+    {
+     "file": "fpp_II24.txt",
+     "excerpt": "In most uprights, the soft pedal causes all the hammers to move closer to the strings, thus restricting hammer motion and decreasing the volume.",
+     "about": "upright",
+     "nature": "convention",
+     "note": "'대부분'이라는 조건"
+    },
+    {
+     "file": "fpp_II24.txt",
+     "excerpt": "The soft pedal on most uprights has a negligible effect on timbre.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "같은 글이 예외도 말함: There are a few upscale uprights in which the soft pedal works similarly to that of the grands."
+    }
+   ],
+   "conflicts": "백과는 드물게 왼쪽으로 움직이는 그랜드도 있다고 한다. 업라이트 음색은 FPP가 '무시할 만하다', 백과가 '변화 없다'고 한다. 치는 줄 수는 st_13이 '한 줄(때로 두 줄)', 다른 자료가 '세 줄 가운데 두 줄'이라고 한다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "D06",
+   "status": "answered",
+   "answer": "그랜드: 가운데는 대개 소스테누토로, 페달 직전에 친 음의 댐퍼만 든 채로 둔다. 값싼 그랜드는 이를 빼고 저음 서스테인을 두기도 한다. 업라이트: 새 악기는 대부분 약음(연습) 페달이다. 오래된 것과 일부 새 것은 저음 서스테인이나 기능 없는 페달이다. 소스테누토는 드물고 비싼 모델에 있다. 두 페달: 유럽 시장용 유럽 피아노 다수가 꽤 최근까지 두 페달이었다. 백과는 유럽에서 그랜드와 업라이트 모두 두 페달이 표준이라고 한다.",
+   "evidence": [
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "Sostenuto pedal (middle pedal): Keeps the dampers raised and away from the strings of any keys played just before depressing the pedal.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "Grand piano 항목"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "On most new vertical pianos, the middle pedal operates a mute that reduces the sound volume by about 50%, a feature often appreciated by family members of beginning students.",
+     "about": "upright",
+     "nature": "convention",
+     "note": "vertical pianos로 부름"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Only inexpensive new and used grands omit the sostenuto, usually in favor of a bass sustain.",
+     "about": "grand",
+     "nature": "convention",
+     "note": "같은 글: 유럽 시장용 유럽 피아노 다수는 최근까지 두 페달"
+    },
+    {
+     "file": "wiki_Piano_pedals.txt",
+     "excerpt": "True sostenuto is rare on uprights, except for more expensive models such as those from Steinway and Bechstein.",
+     "about": "upright",
+     "nature": "convention",
+     "note": "백과"
+    }
+   ],
+   "conflicts": "Piano Buyer는 두 페달을 '꽤 최근까지'의 일로, 백과는 유럽의 현재 표준으로 적는다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "D07",
+   "status": "partial",
+   "answer": "그랜드: 댐퍼가 줄 위에 놓여 납추의 무게로 눌린다. 업라이트: 스프링이 댐퍼를 줄에 되돌리고, 건반을 누르면 위펜의 스푼이 댐퍼 장치를 움직인다. 페달의 기능은 둘 다 모든 댐퍼를 들어 울림을 잇는 것이다.",
+   "evidence": [
+    {
+     "file": "kth_aske_timing.txt",
+     "excerpt": "The damper rests on the string, pulled down by lead weights.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "현대 그랜드 액션의 설명"
+    },
+    {
+     "file": "yam_mechanism3.txt",
+     "excerpt": "When the finger is lifted from the key, the dampers touch the strings from above and stop the strings from vibrating.",
+     "about": "piano",
+     "nature": "fact",
+     "note": "종류를 밝히지 않음. 위에서 닿는다는 점은 그랜드 구조와 맞음"
+    },
+    {
+     "file": "wiki_Action_piano.txt",
+     "excerpt": "The mechanism to move the damper off the string(s) for the upright action differs from the grand action.",
+     "about": "both",
+     "nature": "fact",
+     "note": "백과"
+    },
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "Dampers remain lifted even if the fingers are taken off the keys, sustaining all played notes.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "Upright piano의 오른쪽 페달 설명"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "업라이트 댐퍼가 줄의 앞쪽, 해머의 위나 아래 어디에 있는지 말한 문장은 찾지 못했다. 페달을 밟는 느낌이나 효과의 차이도 찾지 못했다."
+  },
+  {
+   "question": "D08",
+   "status": "answered",
+   "answer": "그랜드: Yamaha는 액션의 회전 관성이 커서 칠 때 건반이 더 무겁게 느껴진다고 한다. 건반이 더 길어 지렛대가 좋고 표현 조절이 쉽다고 한다. FPP는 특히 빠르고 어려운 대목이 더 쉽다고 한다. 업라이트: 건반은 더 가볍게 느껴지지만, FPP는 큰 소리를 내려면 더 세게 눌러야 하고 덜 너그럽다고 한다.",
+   "evidence": [
+    {
+     "file": "yam_trivia8.txt",
+     "excerpt": "When playing, the keys of a grand piano feel heavier than those of an upright, because the inertia related to the rotational movement in the action of a grand piano is greater than that of the mechanism of an upright piano.",
+     "about": "both",
+     "nature": "fact",
+     "note": ""
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Longer keys provide better leverage, allowing for significantly greater control of musical expression.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "Grand Advantages 항목"
+    },
+    {
+     "file": "fpp_III17.txt",
+     "excerpt": "An argument can be made in favor of uprights, at least for beginners, because uprights require firmer playing and may be better for early finger development (you need to press harder in order to make louder sounds).",
+     "about": "upright",
+     "nature": "fact",
+     "note": "저자가 논란이 있는 주장이라고 밝힘"
+    },
+    {
+     "file": "fpp_III14.txt",
+     "excerpt": "In particular, grands are easier to play than uprights, especially for fast, difficult passages.",
+     "about": "both",
+     "nature": "fact",
+     "note": "저자의 견해"
+    }
+   ],
+   "conflicts": "Yamaha는 그랜드가 더 무겁게 느껴진다고 하고, FPP는 업라이트가 더 세게 쳐야 하며 그랜드가 치기 쉽다고 한다. 앞은 건반의 관성, 뒤는 음량을 얻는 힘과 연주 난이도여서 같은 것을 말하지는 않는다.",
+   "not_directly_stated": "두 악기의 건반 무게(g)나 길이를 견준 측정값은 찾지 못했다."
+  },
+  {
+   "question": "D09",
+   "status": "answered",
+   "answer": "그랜드: 길이로 잰다. 백과는 약 1.5~3 m라고 한다. Piano Buyer는 5′ 미만은 음악적으로 타협된 것, 약 6′부터 전문가급, 연주회용은 약 9′라고 한다. 업라이트: 바닥부터의 높이로 잰다. 스피넷 40″ 미만, 콘솔 40~43·44″, 스튜디오 44~47″, 업라이트 약 48″ 이상이며 새 악기는 약 52″까지다. 소리: 짧은 줄과 작은 울림판은 음색을 해치고, 긴 줄은 소리를 크고 풍부하게 하며 비조화성을 낮춘다.",
+   "evidence": [
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "The tone is also compromised by the shorter strings and smaller soundboard.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "spinet과 console에 관한 문장"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Verticals about 48″ and taller, called uprights, are the best musically.",
+     "about": "upright",
+     "nature": "convention",
+     "note": "verticals로 부르고, 큰 것만 uprights라 함"
+    },
+    {
+     "file": "eu_11_2.txt",
+     "excerpt": "But the very lowest notes on this small piano do not give a very satisfying sound — this is the reason that a concert grand piano needs to be so large, to allow longer and therefore relatively lighter strings to be used.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "작은 피아노는 Broadwood 베이비 그랜드"
+    },
+    {
+     "file": "fpp_III17.txt",
+     "excerpt": "The small height of spinets limits the string length, which is the main limitation on sound output.",
+     "about": "upright",
+     "nature": "limit",
+     "note": "spinets로 부름"
+    }
+   ],
+   "conflicts": "스튜디오의 높이를 Piano Buyer는 약 44~47″, 백과는 42~45″로 적는다.",
+   "not_directly_stated": "두 악기의 실제 줄 길이를 나란히 견준 수치는 찾지 못했다."
+  },
+  {
+   "question": "D10",
+   "status": "answered",
+   "answer": "그랜드: 셈여림 폭이 넓고 소리가 풍부하며 서스테인이 매끄럽다고 한다. 업라이트: 닫힌 구조이고 표현의 세밀한 조절이 더 어렵다고 한다. 예외: 크고 비싼 업라이트는 작고 싼 그랜드에 맞먹고, 좋은 업라이트는 질 낮은 그랜드(5.2피트 미만 대부분 포함)보다 낫다고 한다.",
+   "evidence": [
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "The grand piano offers a wide dynamic range, rich resonance, diverse tonality, and responsive touch.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "제조사의 권유 글"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Despite the disadvantages noted above, some of the larger, more expensive verticals do musically rival smaller, less expensive grands.",
+     "about": "both",
+     "nature": "fact",
+     "note": "verticals로 부름. 예외를 말함"
+    },
+    {
+     "file": "fpp_III17.txt",
+     "excerpt": "Another factor is piano quality: good uprights are superior to low quality grands (which includes most grands under 5.2 feet).",
+     "about": "both",
+     "nature": "fact",
+     "note": "저자의 평가"
+    }
+   ],
+   "conflicts": "FPP는 베이비 그랜드(약 5′2″ 미만)의 소리가 대개 불만족스럽다면서도, 일부 제조사의 새 모델은 받아들일 만하다고 한다.",
+   "not_directly_stated": "두 악기의 셈여림 폭이나 서스테인을 같은 조건에서 잰 값은 찾지 못했다. Piano Buyer의 64~103dB는 연주회용 그랜드 세 모델에 바탕을 둔 값이다."
+  },
+  {
+   "question": "D11",
+   "status": "answered",
+   "answer": "그랜드: 소리가 주변 면에 반사되고 섞인 뒤 연주자에게 닿는다. 방 모서리 근처에서 45°로 놓고 뚜껑을 방 안쪽으로 열어 자리를 찾으라고 한다. 독주회에서는 거의 늘 뚜껑을 연다. 업라이트: 소리가 연주자 얼굴로 되돌아오는 경향이 있다. 보통 벽에 붙이며, 짧은 벽의 1/5이나 1/3 지점을 권한다.",
+   "evidence": [
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Sound develops in a more aesthetically pleasing manner by bouncing off nearby surfaces and blending before reaching player’s ears, making it easier to control musical expression.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "Grand Advantages 항목"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Sound tends to bounce back into player’s face, making subtle control of musical expression more difficult.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "Vertical Disadvantages 항목"
+    },
+    {
+     "file": "pb_how-to-make-a-piano-room-sou.txt",
+     "excerpt": "Vertical pianos are best placed against a room’s short wall, with the center of the piano one-fifth or one-third of that wall’s length from the nearest corner.",
+     "about": "upright",
+     "nature": "convention",
+     "note": "vertical pianos로 부름"
+    },
+    {
+     "file": "fpp_III17.txt",
+     "excerpt": "Performances at recitals almost always require the lid to be open, resulting in a more sensitive piano.",
+     "about": "grand",
+     "nature": "convention",
+     "note": "그랜드의 뚜껑을 다루는 대목"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "업라이트의 윗뚜껑을 여는 효과와, 두 악기의 방사 방향을 잰 자료는 찾지 못했다."
+  },
+  {
+   "question": "D12",
+   "status": "answered",
+   "answer": "그랜드: 중급을 넘는 학생, 진지한 연주, 숙련된 연주자가 서는 공연장에 권한다. 업라이트: 음악적 요구가 단순하거나 예산과 공간이 부족할 때 알맞다고 한다. 스피넷·콘솔은 가벼운 용도나 초보자용, 스튜디오는 음악학교 연습실에서 흔하다. 다만 중급까지는 악기 종류의 차이가 동기, 교사, 연습법보다 작고, 업라이트로 주로 연습해 높은 기량에 이른 연주자도 있다고 한다.",
+   "evidence": [
+    {
+     "file": "fpp_III17.txt",
+     "excerpt": "Students above intermediate level will need a grand piano because the most technically difficult music is harder (if not impossible) to play on most uprights and electronics.",
+     "about": "both",
+     "nature": "limit",
+     "note": "저자의 견해. 전자 피아노도 함께 말함"
+    },
+    {
+     "file": "fpp_III17.txt",
+     "excerpt": "There are great pianists who became technically advanced practicing mostly on uprights.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "그랜드가 필수라는 전제에 대한 반례"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Once students progress to an intermediate or advanced stage, they are likely to need a larger instrument.",
+     "about": "upright",
+     "nature": "convention",
+     "note": "spinet·console 다음 단계를 말함. 그랜드라고 못 박지 않음"
+    },
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "If You're Serious About Playing, a Grand Piano Is the One",
+     "about": "grand",
+     "nature": "convention",
+     "note": "제조사 글의 제목"
+    }
+   ],
+   "conflicts": "FPP는 피아노가 없는 사람이 새로 업라이트를 살 강한 이유가 없다고 하고, Piano Buyer는 큰 고급 업라이트가 공간이 아쉬울 때 좋은 선택일 수 있다고 한다.",
+   "not_directly_stated": "재즈나 대중음악에 업라이트를 권하는 문장은 찾지 못했다."
+  },
+  {
+   "question": "D13",
+   "status": "partial",
+   "answer": "그랜드: 건반, 레버 몸체(위펜), 해머, 댐퍼가 큰 네 부분이다. 캡스턴, 잭, 반복 레버, 백체크 등이 있고 백체크는 건반 쪽에 있다. 업라이트: 위펜, 잭, 해머 버트, 캐처, 브라이들, 스푼, 댐퍼 레버가 있고 백체크는 위펜 쪽에 있다. 이중 반복 장치는 없다고 한다. 스피넷: 해머 위치가 낮아 드롭 액션을 쓴다. 액션이 건반 아래에 있고 건반 뒤에 붙은 수직 철사로 움직인다.",
+   "evidence": [
+    {
+     "file": "kth_aske_timing.txt",
+     "excerpt": "Principally, the action consists of four major parts: the key, the lever body with appurtenant parts, the hammer and the damper (see Fig. 1).",
+     "about": "grand",
+     "nature": "fact",
+     "note": "Steinway 그랜드 액션 그림의 설명"
+    },
+    {
+     "file": "wiki_Action_piano.txt",
+     "excerpt": "In the upright action, the wippen has a pivot on the main rail (9); as the jack end of the wippen rises for the hammer strike, the other end of the wippen falls, pushing the connected spoon (11) toward the string(s).",
+     "about": "upright",
+     "nature": "fact",
+     "note": "백과"
+    },
+    {
+     "file": "wiki_Piano.txt",
+     "excerpt": "Unlike all other pianos, the spinet action is located below the keys, operated by vertical wires that are attached to the backs of the keys.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "백과. spinet"
+    },
+    {
+     "file": "wiki_Piano.txt",
+     "excerpt": "The low position of the hammers required the use of a \"drop action\" to preserve a reasonable keyboard height.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "백과. spinet upright"
+    }
+   ],
+   "conflicts": "같은 부품을 KTH는 lever body, 백과는 wippen, Yamaha는 whippen으로 적는다.",
+   "not_directly_stated": "업라이트 액션의 세부와 드롭 액션의 설명은 백과에서만 찾았다."
+  },
+  {
+   "question": "D14",
+   "status": "answered",
+   "answer": "그랜드: 울림판이 수평이고 길이로 구분한다. 베이비, 팔러(부두아), 콘서트 그랜드로 부르는데 이름은 때와 곳에 따라 다르다. 전문가는 baby보다 small grand라는 말을 선호한다고 한다. 업라이트: 틀과 줄이 수직이며 vertical piano라고도 한다. 높이에 따라 spinet, console, studio, upright로 나눈다. 넓게는 수직형 전체, 좁게는 가장 큰 종류만 upright라 한다.",
+   "evidence": [
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Verticals about 48″ and taller, called uprights, are the best musically.",
+     "about": "upright",
+     "nature": "convention",
+     "note": "좁은 뜻의 upright. 전체는 verticals"
+    },
+    {
+     "file": "pb_piano-buying-basics.txt",
+     "excerpt": "Although there is no exact definition, a small grand is generally one less than about 5½’ long.",
+     "about": "grand",
+     "nature": "convention",
+     "note": "괄호 안 문장으로, 바로 앞에서 small grand라는 말을 선호한다고 함"
+    },
+    {
+     "file": "yam_selection1.txt",
+     "excerpt": "\"Piano\" originally referred to a grand piano.",
+     "about": "grand",
+     "nature": "fact",
+     "note": "제조사의 말"
+    },
+    {
+     "file": "wiki_Piano.txt",
+     "excerpt": "Upright pianos, also called vertical pianos, are more compact with a vertical structure of the frame and strings.",
+     "about": "upright",
+     "nature": "fact",
+     "note": "백과"
+    }
+   ],
+   "conflicts": "upright의 범위가 다르다. Piano Buyer는 약 48″ 이상만, wiki_Piano의 첫 정의는 수직형 전체를 가리킨다. 백과는 스튜디오보다 큰 것을 upright라 부른다고도 적는다.",
+   "not_directly_stated": "그랜드를 한 문장으로 정의한 비백과 자료는 찾지 못했다."
+  }
+ ],
+ "extra_searches": [
+  "upright/vertical + repetition, repeat, jack / times per second",
+  "let up only about / without having to fully release",
+  "sostenuto / middle pedal / partial soft pedal",
+  "damper + upright, grand, lead weight, from above, gravity",
+  "studio pianos / longer keys / Grands under, between (pb)",
+  "lid / against the wall / upright + wall, lid, soundboard",
+  "spinet / drop action / sticker / baby grand",
+  "upright (백과와 pb를 뺀 단체)",
+  "uprights? (fpp_III17)",
+  "pedal / Horizontal / Vertical / height / length (yam_selection1)",
+  "sostenuto / vertical / studio / intermediate (pb_piano-buying-basics)",
+  "drop action / main rail / Grand pianos are, have (wiki, tor)"
+ ],
+ "wanted": [
+  "업라이트 액션의 제조사 설명서나 기술자 자료: 댐퍼의 위치, 다시 칠 수 있는 건반 높이, 백과에만 기댄 부품 구조를 확인하려고",
+  "두 악기의 초당 반복 횟수를 같은 조건에서 잰 자료: Yamaha의 7회, 14회, 15회를 독립적으로 확인하려고",
+  "두 악기의 건반 무게, 건반 길이, 줄 길이를 나란히 적은 제원표: 터치와 크기 차이를 수치로 확인하려고",
+  "두 악기의 방사 방향, 셈여림 폭, 서스테인을 견준 음향 측정: 지금 근거는 대부분 평가나 권유 글이기 때문",
+  "줄과 울림판의 방향을 말하는 백과 밖의 자료: D01의 근거가 백과뿐이기 때문"
+ ],
+ "independence": {
+  "level": "full",
+  "checked_by": "본 조사 세션",
+  "how": "저장소와 웹을 볼 수 없는 별도 폴더에서 읽기 도구만 주었다. 발췌는 조사 전에 커밋한 낱말로 도구가 뽑았다",
+  "outside_paths": [],
+  "usage": {
+   "label": "p2c_blind_grand_piano",
+   "started": "2026-12-24T05:44:17.936Z",
+   "seconds": 93,
+   "tool_uses": 14,
+   "permission_denials": [],
+   "responses": 4,
+   "start_context": 5073,
+   "last_context": 64714,
+   "new_tokens": 67426,
+   "output_tokens": 13404,
+   "cache_read": 92138
+  }
+ }
+}

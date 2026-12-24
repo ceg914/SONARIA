@@ -1,0 +1,331 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "files_searched": 152,
+ "chars_given": 85720,
+ "by_question": {
+  "D01": {
+   "found": 48,
+   "given": 9,
+   "groups": {
+    "wikipedia": 16,
+    "fpp": 11,
+    "kth": 10,
+    "euphonics": 6,
+    "yamaha": 5
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_II22",
+    "fpp_t7",
+    "kth_wein_motion",
+    "kth_wein_weinreic",
+    "wiki_Action_piano",
+    "wiki_Piano",
+    "yam_manufacturing3"
+   ]
+  },
+  "D02": {
+   "found": 53,
+   "given": 9,
+   "groups": {
+    "pianobuyer": 3,
+    "fpp": 27,
+    "wikipedia": 17,
+    "kth": 2,
+    "stevens": 1,
+    "yamaha": 3
+   },
+   "given_files": [
+    "fpp_III1",
+    "kth_conk_howdoes",
+    "pb_piano-buying-basics",
+    "pb_the-vertical-piano-is-not-de",
+    "st_13",
+    "wiki_Action_piano",
+    "yam_manufacturing3"
+   ]
+  },
+  "D03": {
+   "found": 76,
+   "given": 9,
+   "groups": {
+    "fpp": 41,
+    "kth": 6,
+    "pianobuyer": 13,
+    "wikipedia": 8,
+    "yamaha": 5,
+    "euphonics": 2,
+    "tor": 1
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_III5",
+    "fpp_III7",
+    "kth_aske_timing",
+    "pb_piano-buying-basics",
+    "tor_piano",
+    "wiki_Action_piano",
+    "yam_selection1",
+    "yam_structure3"
+   ]
+  },
+  "D04": {
+   "found": 24,
+   "given": 9,
+   "groups": {
+    "pianobuyer": 4,
+    "yamaha": 4,
+    "euphonics": 1,
+    "fpp": 4,
+    "intmus": 1,
+    "kth": 1,
+    "wikipedia": 9
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_II10",
+    "intmus_transp",
+    "kth_aske_timing",
+    "pb_digital-piano-basics-part-1",
+    "pb_the-vertical-piano-is-not-de",
+    "wiki_Action_piano",
+    "yam_mechanism3",
+    "yam_mechanism5"
+   ]
+  },
+  "D05": {
+   "found": 171,
+   "given": 9,
+   "groups": {
+    "wikipedia": 48,
+    "euphonics": 32,
+    "fpp": 40,
+    "pianobuyer": 13,
+    "tor": 5,
+    "stevens": 2,
+    "yamaha": 12,
+    "kth": 19
+   },
+   "given_files": [
+    "eu_7_3",
+    "fpp_II24",
+    "kth_aske_hammres",
+    "pb_digital-piano-basics-part-1",
+    "st_13",
+    "tor_piano",
+    "wiki_Piano",
+    "wiki_Piano_pedals",
+    "yam_manufacturing2"
+   ]
+  },
+  "D06": {
+   "found": 78,
+   "given": 9,
+   "groups": {
+    "pianobuyer": 10,
+    "stevens": 3,
+    "wikipedia": 41,
+    "yamaha": 6,
+    "fpp": 11,
+    "kth": 1,
+    "philharmonia": 1,
+    "tor": 5
+   },
+   "given_files": [
+    "fpp_t3",
+    "kth_wogr_stringtension",
+    "pb_piano-buying-basics",
+    "phil_keys",
+    "st_13",
+    "tor_introduction",
+    "wiki_Piano",
+    "yam_selection1"
+   ]
+  },
+  "D07": {
+   "found": 70,
+   "given": 9,
+   "groups": {
+    "wikipedia": 39,
+    "yamaha": 5,
+    "fpp": 7,
+    "pianobuyer": 8,
+    "stevens": 4,
+    "tor": 7
+   },
+   "given_files": [
+    "fpp_II22",
+    "fpp_II23",
+    "pb_digital-piano-basics-part-1",
+    "st_13",
+    "tor_introduction",
+    "wiki_Action_piano",
+    "yam_manufacturing4",
+    "yam_mechanism3"
+   ]
+  },
+  "D08": {
+   "found": 371,
+   "given": 9,
+   "groups": {
+    "fpp": 176,
+    "pianobuyer": 73,
+    "euphonics": 15,
+    "kth": 27,
+    "philharmonia": 1,
+    "stevens": 2,
+    "tor": 9,
+    "wikipedia": 31,
+    "yamaha": 37
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_III17",
+    "kth_aske_askenflt",
+    "pb_digital-piano-basics-part-1",
+    "phil_keys",
+    "st_13",
+    "tor_introduction",
+    "wiki_Action_piano",
+    "yam_maintenance1"
+   ]
+  },
+  "D09": {
+   "found": 86,
+   "given": 9,
+   "groups": {
+    "kth": 17,
+    "pianobuyer": 25,
+    "wikipedia": 15,
+    "euphonics": 15,
+    "fpp": 9,
+    "tor": 4,
+    "yamaha": 1
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_II24",
+    "kth_aske_basmidtr",
+    "kth_conk_thecastiron",
+    "pb_piano-buying-basics",
+    "tor_introduction",
+    "wiki_Piano",
+    "wiki_Piano_acoustics",
+    "yam_mechanism4"
+   ]
+  },
+  "D10": {
+   "found": 113,
+   "given": 9,
+   "groups": {
+    "fpp": 24,
+    "pianobuyer": 24,
+    "wikipedia": 15,
+    "yamaha": 36,
+    "kth": 11,
+    "tor": 3
+   },
+   "given_files": [
+    "fpp_III17",
+    "kth_aske_pianist",
+    "pb_digital-piano-basics-part-1",
+    "pb_piano-buying-basics",
+    "tor_introduction",
+    "wiki_Action_piano",
+    "wiki_Piano",
+    "yam_selection1"
+   ]
+  },
+  "D11": {
+   "found": 152,
+   "given": 9,
+   "groups": {
+    "pianobuyer": 24,
+    "tor": 3,
+    "wikipedia": 12,
+    "euphonics": 13,
+    "fpp": 30,
+    "intmus": 6,
+    "kth": 29,
+    "yamaha": 35
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_II18",
+    "intmus_transp",
+    "kth_aske_askenflt",
+    "pb_how-to-make-a-piano-room-sou",
+    "tor_piano",
+    "wiki_Piano",
+    "yam_maintenance1"
+   ]
+  },
+  "D12": {
+   "found": 63,
+   "given": 9,
+   "groups": {
+    "fpp": 16,
+    "pianobuyer": 11,
+    "tor": 3,
+    "wikipedia": 19,
+    "euphonics": 3,
+    "kth": 10,
+    "yamaha": 1
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_III12",
+    "fpp_III17",
+    "kth_aske_stricont",
+    "pb_the-vertical-piano-is-not-de",
+    "pb_voicing-and-tone",
+    "tor_piano",
+    "wiki_Piano",
+    "yam_manufacturing1"
+   ]
+  },
+  "D13": {
+   "found": 168,
+   "given": 9,
+   "groups": {
+    "fpp": 71,
+    "kth": 15,
+    "wikipedia": 32,
+    "pianobuyer": 30,
+    "yamaha": 14,
+    "euphonics": 6
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_III1",
+    "fpp_III7",
+    "kth_aske_timing",
+    "pb_frequently-asked-questions-p",
+    "wiki_Action_piano",
+    "yam_trivia8"
+   ]
+  },
+  "D14": {
+   "found": 89,
+   "given": 9,
+   "groups": {
+    "euphonics": 5,
+    "wikipedia": 31,
+    "fpp": 14,
+    "kth": 9,
+    "pianobuyer": 21,
+    "tor": 3,
+    "yamaha": 6
+   },
+   "given_files": [
+    "eu_11_2",
+    "fpp_II25",
+    "kth_conk_conklin",
+    "pb_digital-piano-basics-part-1",
+    "tor_piano",
+    "wiki_Piano",
+    "yam_manufacturing1"
+   ]
+  }
+ }
+}
