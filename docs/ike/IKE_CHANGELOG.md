@@ -2,6 +2,15 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-C (2026-12-24)
+
+내용과 결과는 [IKE_P2C_PIANO_REPORT.md](IKE_P2C_PIANO_REPORT.md), 계획은 [IKE_P2C_PIANO_PLAN.md](IKE_P2C_PIANO_PLAN.md).
+
+- 피아노 공통, 그랜드, 업라이트의 주장과 규칙을 만들었다. 그랜드와 업라이트는 승인 데이터를 냈고, 공통은 비교 검토 수정 비율이 38.1%라 배포를 보류했다.
+- 프로토콜과 음원 명세는 4판 그대로다. 피아노 보충 시험 PP-01~12는 재기 전에 계획에 적었다.
+- 새 도구: `ike_piano_probe.py`(보충 시험), `ike_piano_rules.py`(계산기와 반례 탐색), `ike_piano_listening.py`(청취 파일). 앞에 있던 도구는 고치지 않았다.
+- 새 기술 부채 TD-51~56. 생성 스크립트는 `archive/p2c_build/`에 있다.
+
 ## P2-B (2026-12-24)
 
 내용과 결과는 [IKE_P2B_BOWED_REPORT.md](IKE_P2B_BOWED_REPORT.md), 계획은 [IKE_P2B_BOWED_PLAN.md](IKE_P2B_BOWED_PLAN.md).

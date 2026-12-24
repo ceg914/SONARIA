@@ -1,0 +1,48 @@
+{
+ "schema": "ike.usage.p2c.v1",
+ "date": "2026-12-24",
+ "unit": "새 토큰(캐시에서 읽은 것은 뺌)",
+ "handover_estimate": 30000,
+ "main": 673078,
+ "main_last_context": 277106,
+ "independent": 335950,
+ "total": 1039028,
+ "sessions": {
+  "블라인드(공통)": {
+   "new_tokens": 83498,
+   "output_tokens": 17509,
+   "cache_read": 114713,
+   "seconds": 123
+  },
+  "블라인드(두 악기의 차이)": {
+   "new_tokens": 67426,
+   "output_tokens": 13404,
+   "cache_read": 92138,
+   "seconds": 93
+  },
+  "비교 검토": {
+   "new_tokens": 159638,
+   "output_tokens": 27972,
+   "cache_read": 481117,
+   "seconds": 210
+  },
+  "재검토": {
+   "new_tokens": 20187,
+   "output_tokens": 3725,
+   "cache_read": 7782,
+   "seconds": 34
+  },
+  "둘째 재검토": {
+   "new_tokens": 5201,
+   "output_tokens": 1266,
+   "cache_read": 8933,
+   "seconds": 13
+  }
+ },
+ "limits": {
+  "target": 1000000,
+  "independent": 610000,
+  "stop": 1150000,
+  "absolute": 1400000
+ }
+}

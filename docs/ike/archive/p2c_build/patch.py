@@ -14,7 +14,7 @@ for n,(name,i,lib,lic) in G.items():
     f=M/f'pp_{n}.json'
     if f.exists():
         shutil.copy(f,f'{o}/{n}_pp.json'); r=json.load(open(f)); row['pp']={k:v['result'] for k,v in r['tests'].items()}; row.setdefault('measured_in',[]).append(f'{o}/{n}_pp.json')
-        pp=row['pp']; row['features']={'서스테인(CC64)':pp['PP-01'] if pp['PP-02']=='지원' else '부분','반 페달':{'켜고 끄기':'없음(켜고 끄기만)','연속':'부분(샘플이 세 단계로 바뀜)'}[pp['PP-03']],'소스테누토(CC66)':pp['PP-04'],'소프트(CC67)':pp['PP-05'],'페달을 밟을 때의 공명':'페달 소음 녹음만' if n=='knight' else '있음(따로 녹음한 페달 샘플)' if n=='steinway' else pp['PP-06'],'릴리스 샘플':'없음(영역 없음)' if n in('vsco_u','fluidr3','timgm') else '작게 있음(-60 dBFS 아래라 문턱으로는 없음)','댐퍼 없는 높은 음':'101번부터 비슷하게 남음' if n=='knight' else '없음(모두 멈춤)','세기에 따른 음색':pp['PP-10'],'반복음(페달)':pp['PP-11']}
+        pp=row['pp']; row['features']={'서스테인(CC64)':pp['PP-01'] if pp['PP-02']=='지원' else '부분','반 페달':{'켜고 끄기':'없음(켜고 끄기만)','연속':'부분(샘플이 세 단계로 바뀜)'}[pp['PP-03']],'소스테누토(CC66)':pp['PP-04'],'소프트(CC67)':pp['PP-05'],'페달을 밟을 때의 공명':'페달 소음 녹음만' if n=='knight' else '있음(따로 녹음한 페달 샘플)' if n=='steinway' else pp['PP-06'],'릴리스 샘플':'없음(영역 없음)' if n in('vsco_u','fluidr3','timgm','musescore') else '작게 있음(-60 dBFS 아래라 문턱으로는 없음)','댐퍼 없는 높은 음':'101번부터 비슷하게 남음' if n=='knight' else '없음(모두 멈춤)','세기에 따른 음색':pp['PP-10'],'반복음(페달)':pp['PP-11']}
     else: row['pp']='미검증(30분 안에 끝나지 않음)'; row['features']='미검증'
     T.append(row)
 shutil.copy(M/'diagnosis.json','docs/ike/piano/patch/diagnosis.json')

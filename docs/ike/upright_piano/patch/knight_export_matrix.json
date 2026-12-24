@@ -1,0 +1,146 @@
+{
+ "schema": "ike.export_matrix.v1",
+ "script": "docs/ike/tools/ike_export_matrix.py",
+ "engines": {
+  "knight": {
+   "module_sha256": "3c2b4d0dd7310c097ee49cb438a1cdac65c6823f0d307f69257ab23405ab3001",
+   "patches": {
+    "Upright Piano, Knight.sfz": {
+     "patch_sha256": "38a336299a5e98d8dc6cdb010a0efe600ab00968b2ad1af9003af7694b5e8297",
+     "cases": {
+      "A 정상 부하": {
+       "exports": 12,
+       "files_per_export": 1,
+       "status": {
+        "done": 12
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 3.3,
+       "truth_sha256": "2de44d50b68491aa",
+       "truth_rms_dbfs": -39.35
+      },
+      "B CPU 부하": {
+       "exports": 24,
+       "files_per_export": 1,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 9.5,
+       "truth_sha256": "2de44d50b68491aa",
+       "truth_rms_dbfs": -39.35
+      },
+      "C 8트랙+stem, CPU 부하": {
+       "exports": 12,
+       "files_per_export": 9,
+       "status": {
+        "done": 12
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 34.3,
+       "truth_sha256": "5c93bdc9d922f5e3",
+       "truth_rms_dbfs": -29.58
+      },
+      "D 15초 지속음, CPU 부하": {
+       "exports": 12,
+       "files_per_export": 1,
+       "status": {
+        "done": 12
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 4.0,
+       "truth_sha256": "360c470e509c68e8",
+       "truth_rms_dbfs": -44.78
+      },
+      "E 연속 50번, CPU 부하": {
+       "exports": 50,
+       "files_per_export": 1,
+       "status": {
+        "done": 50
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 20.2,
+       "truth_sha256": "2de44d50b68491aa",
+       "truth_rms_dbfs": -39.35
+      },
+      "F 동시에 3개씩, CPU 부하": {
+       "exports": 18,
+       "files_per_export": 1,
+       "status": {
+        "done": 18
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 3.0,
+       "truth_sha256": "2de44d50b68491aa",
+       "truth_rms_dbfs": -39.35
+      },
+      "G 샘플 재사용(느린 렌더), 부하 없음": {
+       "exports": 4,
+       "files_per_export": 1,
+       "status": {
+        "done": 4
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 52.4,
+       "truth_sha256": "17de0b7587e32030",
+       "truth_rms_dbfs": -39.32
+      },
+      "H 샘플 재사용(느린 렌더), CPU 부하": {
+       "exports": 4,
+       "files_per_export": 1,
+       "status": {
+        "done": 4
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 52.9,
+       "truth_sha256": "17de0b7587e32030",
+       "truth_rms_dbfs": -39.32
+      },
+      "I 전 음역 훑기+화음 2트랙+stem, CPU 부하": {
+       "exports": 24,
+       "files_per_export": 3,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 100.3,
+       "truth_sha256": "4249e6eb4d4dc989",
+       "truth_rms_dbfs": -29.2
+      },
+      "J 전 음역 훑기+화음 2트랙, 동시에 3개씩, CPU 부하": {
+       "exports": 18,
+       "files_per_export": 1,
+       "status": {
+        "done": 18
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 33.6,
+       "truth_sha256": "aee27d6b70f32870",
+       "truth_rms_dbfs": -29.2
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "schema": "ike.export_matrix.v1",
+ "script": "docs/ike/tools/ike_export_matrix.py",
+ "engines": {
+  "steinway": {
+   "module_sha256": "3c2b4d0dd7310c097ee49cb438a1cdac65c6823f0d307f69257ab23405ab3001",
+   "patches": {
+    "Grand Piano, Steinway B.sfz": {
+     "patch_sha256": "4cccb40dbbb16742a3308f5c96286e41eb7e2d51c4ad4b8a3418292c4c6b49e3",
+     "cases": {
+      "A 정상 부하": {
+       "exports": 12,
+       "files_per_export": 1,
+       "status": {
+        "done": 12
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 2.7,
+       "truth_sha256": "3b264bc610d4d3f3",
+       "truth_rms_dbfs": -43.49
+      },
+      "B CPU 부하": {
+       "exports": 24,
+       "files_per_export": 1,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 8.0,
+       "truth_sha256": "3b264bc610d4d3f3",
+       "truth_rms_dbfs": -43.49
+      },
+      "D 15초 지속음, CPU 부하": {
+       "exports": 12,
+       "files_per_export": 1,
+       "status": {
+        "done": 12
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 4.7,
+       "truth_sha256": "3b508ad81fb6db7f",
+       "truth_rms_dbfs": -50.09
+      },
+      "E 연속 50번, CPU 부하": {
+       "exports": 50,
+       "files_per_export": 1,
+       "status": {
+        "done": 50
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 18.7,
+       "truth_sha256": "3b264bc610d4d3f3",
+       "truth_rms_dbfs": -43.49
+      },
+      "F 동시에 3개씩, CPU 부하": {
+       "exports": 18,
+       "files_per_export": 1,
+       "status": {
+        "done": 18
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 2.4,
+       "truth_sha256": "3b264bc610d4d3f3",
+       "truth_rms_dbfs": -43.49
+      },
+      "I 전 음역 훑기+화음 2트랙+stem, CPU 부하": {
+       "exports": 24,
+       "files_per_export": 3,
+       "status": {
+        "done": 24
+       },
+       "different_from_truth": 0,
+       "worst_level_loss_db": 0.0,
+       "reported_done_but_wrong": 0,
+       "seconds": 66.3,
+       "truth_sha256": "22a887bbda6f1d2b",
+       "truth_rms_dbfs": -32.25
+      }
+     }
+    }
+   }
+  }
+ },
+ "not_measured": {
+  "C, G, H, J": "C는 8트랙과 메모리에 전부 올린 정답 사본을 함께 만들다 14 GB에서 메모리 부족으로 멈췄다. G·H·J는 돌리지 않았다"
+ }
+}
