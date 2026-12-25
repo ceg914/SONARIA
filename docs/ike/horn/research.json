@@ -4,12 +4,17 @@
  "instrument": "horn",
  "profile_id": "profile.horn.modern_double_f_bflat",
  "default_subject": "현대 F/B♭ 더블 호른",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-25",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-25",
+   "what": "비교 검토 반영. 문장을 고친 주장: HRN-I-002, HRN-I-003, HRN-I-013, HRN-I-014, HRN-I-020, HRN-I-023, HRN-I-028, HRN-I-030, HRN-I-031. 근거나 조건을 더한 주장: "
   }
  ],
  "baseline": {
@@ -410,13 +415,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN01",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -426,6 +433,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -477,16 +494,20 @@
    "approved_value": {
     "old_bass_clef_semitones": 5
    },
-   "conditions": [],
+   "conditions": [
+    "옛 악보의 낮은음자리표에만 쓴다. 현대 악보의 낮은음자리표에는 쓰지 않는다"
+   ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN01",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -498,6 +519,30 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 배포되는 값에 옛 악보만이라는 조건이 없었다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 3
+     }
     }
    ],
    "counter_search": "찾은 말: 낮은음자리표 / 범위: 받아 둔 본문 106개 / 결과: 22곳. 현대식은 높은음자리표와 같은 관계라는 말과 옛 방식이 따로 있다는 말이 함께 나온다. 서로 어긋나지 않는다"
@@ -509,7 +554,7 @@
    "tier": "T1",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "페달 톤을 뺀 음역의 아래끝은 나는 음 B1(35), 적는 음 F♯2이다.",
+   "statement": "페달 톤을 뺀 음역의 아래끝은 자료에 따라 나는 음 B1(35, 적는 음 F♯2) 또는 그보다 반음 아래 B♭1(34, 적는 음 F2)이다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -544,6 +589,16 @@
      "found_by": "blind",
      "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 적는 음. 한 옥타브 올려 읽는다",
      "note": "적는 음 F2, 나는 음 B♭1. 반음 낮다"
+    },
+    {
+     "source_id": "SRC-HUG-HORN-RANGE",
+     "locator": "본문 240번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The notes below written F (C2-E2) are 'pedals' and should be handled with extreme caution!",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "적는 음"
     }
    ],
    "conflicts": [
@@ -558,23 +613,32 @@
      "source": "Wikipedia",
      "reason": "적는 음인지 나는 음인지 밝히지 않아 견주지 못함",
      "resolved": true
+    },
+    {
+     "value": "적는 음 F2 아래가 페달 톤",
+     "source": "Philharmonia(Hugill)",
+     "reason": "TOR는 F2부터 페달 톤으로 센다. 두 경계를 문장에 함께 적었다",
+     "resolved": true
     }
    ],
    "verdict": "conditional",
    "approved_value": 35,
    "conditions": [
     "이 아래의 페달 톤은 따로 다룬다(HRN-I-005)",
-    "아래로 갈수록 어둡고 흐려지며 반응이 느리다(TOR)"
+    "아래로 갈수록 어둡고 흐려지며 반응이 느리다(TOR)",
+    "값 35는 두 경계 가운데 높은 쪽이다. 34(나는 음 B♭1)까지 보통 음역으로 세는 자료가 둘 있다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "HN02",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -586,6 +650,36 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 페달 톤의 경계를 한 자료의 값으로 단정했다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "페달 톤을 뺀 음역의 아래끝은 나는 음 B1(35), 적는 음 F♯2이다.",
+     "previous": {
+      "statement": "페달 톤을 뺀 음역의 아래끝은 나는 음 B1(35), 적는 음 F♯2이다.",
+      "scope": "종류를 밝히지 않은 현대 밸브 호른",
+      "approved_value": 35,
+      "conditions": [
+       "이 아래의 페달 톤은 따로 다룬다(HRN-I-005)",
+       "아래로 갈수록 어둡고 흐려지며 반응이 느리다(TOR)"
+      ]
+     }
     }
    ]
   },
@@ -641,13 +735,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN02",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -657,6 +753,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -719,13 +825,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN03",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -735,6 +843,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -842,13 +960,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN04",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -858,6 +978,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -917,13 +1047,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN05",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -933,6 +1065,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1005,13 +1147,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN06",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1021,6 +1165,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1067,13 +1221,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN06",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1083,6 +1239,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1135,13 +1301,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN07",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1151,6 +1319,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1225,7 +1403,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "중심 음역 아래(적는 음 D3~B3, 나는 음 G2~E3)는 소리가 어둡고 덜 또렷하다.",
+   "statement": "TOR에 따르면 중심 음역 아래(적는 음 D3~B3, 나는 음 G2~E3)는 소리가 어둡고 덜 또렷하다. 경계는 자료마다 다르며 Stevens는 적는 음 F3부터를 밝고 영웅적이라고 한다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -1248,23 +1426,42 @@
      "excerpt_type": "table_value",
      "found_by": "blind",
      "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 적는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 4390번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Bright and Heroic (F2-C4)",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "적는 음, C3=가운데 도"
     }
    ],
-   "conflicts": [],
+   "conflicts": [
+    {
+     "value": "적는 음 F3~B3이 밝고 영웅적",
+     "source": "Stevens",
+     "reason": "TOR는 같은 구간을 어둡다고 한다. 어느 쪽인지 정하지 않고 둘을 적었다",
+     "resolved": true
+    }
+   ],
    "verdict": "conditional",
    "approved_value": "어둡고 덜 또렷함",
    "conditions": [
-    "음역을 나누는 경계는 자료마다 다르다. Stevens는 적는 음 F2~C3을 어둡고 흐리다, C3~F3을 깊고 단단하다고 나눈다"
+    "Stevens는 적는 음 F2~C3을 어둡고 흐리다, C3~F3을 깊고 단단하다, F3~C5를 밝고 영웅적이라고 나눈다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "HN08",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1276,6 +1473,35 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: Stevens는 적는 음 F3부터를 밝다고 한다. 겹치는 구간의 상충이 빠졌다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "중심 음역 아래(적는 음 D3~B3, 나는 음 G2~E3)는 소리가 어둡고 덜 또렷하다.",
+     "previous": {
+      "statement": "중심 음역 아래(적는 음 D3~B3, 나는 음 G2~E3)는 소리가 어둡고 덜 또렷하다.",
+      "scope": "종류를 밝히지 않은 현대 밸브 호른",
+      "approved_value": "어둡고 덜 또렷함",
+      "conditions": [
+       "음역을 나누는 경계는 자료마다 다르다. Stevens는 적는 음 F2~C3을 어둡고 흐리다, C3~F3을 깊고 단단하다고 나눈다"
+      ]
+     }
     }
    ]
   },
@@ -1286,7 +1512,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "중심 음역 위는 밝고 화려하며 영웅적인 소리가 난다. 여리게 불기는 더 어렵다.",
+   "statement": "적는 음 C5(나는 음 F4) 위는 밝고 화려하며 영웅적인 소리가 난다. TOR는 여리게 불기가 더 어렵다고 한다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -1310,23 +1536,36 @@
      "excerpt_type": "table_value",
      "found_by": "blind",
      "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 적는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-TOR-HORN-FAMILY",
+     "locator": "본문 5481번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "is around the octave written from C4 to C5, sounding F3 to F4",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "적는 음"
     }
    ],
    "conflicts": [],
    "verdict": "conditional",
    "approved_value": "밝고 영웅적, 여리게 불기 어려움",
    "conditions": [
-    "경계는 자료마다 다르다"
+    "경계는 자료마다 다르다. C5는 TOR의 경계이고 Stevens는 C5 아래도 밝고 영웅적이라고 한다",
+    "여리게 불기 어렵다는 말은 TOR 한 단체의 것이다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "HN08",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1338,6 +1577,35 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: '중심 음역'의 뜻이 보류 주장에만 있었다. 경계를 문장에 적었다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "중심 음역 위는 밝고 화려하며 영웅적인 소리가 난다. 여리게 불기는 더 어렵다.",
+     "previous": {
+      "statement": "중심 음역 위는 밝고 화려하며 영웅적인 소리가 난다. 여리게 불기는 더 어렵다.",
+      "scope": "종류를 밝히지 않은 현대 밸브 호른",
+      "approved_value": "밝고 영웅적, 여리게 불기 어려움",
+      "conditions": [
+       "경계는 자료마다 다르다"
+      ]
+     }
     }
    ]
   },
@@ -1404,13 +1672,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN09",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1420,6 +1690,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1533,13 +1813,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN09",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1549,6 +1831,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1653,13 +1945,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN10",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1669,6 +1963,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1683,7 +1987,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다.",
+   "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 다만 빠른 악구는 호른에 잘 맞지 않고 낮은 음역은 반응이 느리다고 한다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -1705,23 +2009,34 @@
      "excerpt": "Like the Horns, there is nothing in the mouth of the Trumpet player so the Trumpets (all brass) easily handle double and triple tonguing.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-HORN-FAMILY",
+     "locator": "본문 8439번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Rapid passagework is not idiomatic to the horn, and fast music, even when played perfectly, lacks the brilliance and clarity it would have on the trumpet.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
     }
    ],
    "conflicts": [],
    "verdict": "conditional",
-   "approved_value": "가능",
+   "approved_value": "가능. 빠른 악구는 잘 맞지 않음",
    "conditions": [
     "낮은 음역은 반응이 느려 날렵한 텅잉에 어울리지 않는다(TOR)"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "HN10",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1733,6 +2048,35 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 빠른 악구가 호른에 맞지 않는다는 TOR의 말이 빠졌다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다.",
+     "previous": {
+      "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다.",
+      "scope": "종류를 밝히지 않은 현대 밸브 호른",
+      "approved_value": "가능",
+      "conditions": [
+       "낮은 음역은 반응이 느려 날렵한 텅잉에 어울리지 않는다(TOR)"
+      ]
+     }
     }
    ],
    "technique": "multi_tonguing",
@@ -1826,13 +2170,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN11",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1842,6 +2188,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1855,7 +2211,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "반음 트릴은 전 음역에서 된다. 온음 트릴은 반음보다 어렵다고 하는 자료가 둘이고, 위쪽 음역에서는 입술 트릴도 쓴다.",
+   "statement": "반음 트릴은 전 음역에서 된다. 온음 트릴은 반음보다 어렵다고 하는 자료가 둘이고, 중간·위 음역에서는 입술 트릴도 쓴다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -1887,6 +2243,15 @@
      "excerpt": "Trills are easy to produce as a 1/2 step a little harder with a whole step.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-HORN-EFFECTS",
+     "locator": "본문 758번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Lip trills between two harmonics work well in the upper and middle registers.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [
@@ -1900,15 +2265,17 @@
    "verdict": "approved",
    "approved_value": "반음은 전 음역. 온음은 더 어려움",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "HN12",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1920,6 +2287,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 입술 트릴이 되는 음역을 원문보다 좁게 적었다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "반음 트릴은 전 음역에서 된다. 온음 트릴은 반음보다 어렵다고 하는 자료가 둘이고, 위쪽 음역에서는 입술 트릴도 쓴다.",
+     "previous": {
+      "statement": "반음 트릴은 전 음역에서 된다. 온음 트릴은 반음보다 어렵다고 하는 자료가 둘이고, 위쪽 음역에서는 입술 트릴도 쓴다.",
+      "scope": "종류를 밝히지 않은 현대 밸브 호른",
+      "approved_value": "반음은 전 음역. 온음은 더 어려움",
+      "conditions": []
+     }
     }
    ],
    "technique": "trill"
@@ -1970,13 +2364,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN12",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -1986,6 +2382,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2038,13 +2444,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN13",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2054,6 +2462,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2168,13 +2586,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN15",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2184,6 +2604,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2197,8 +2627,8 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "손으로 벨을 완전히 막으면(핸드 스토핑) 짚은 음보다 반음쯤 높아지고 날카로운 쇳소리가 난다. 연주자가 운지로 맞추므로 악보에는 원하는 음을 그대로 적고 +로 표시한다.",
-   "scope": "종류를 밝히지 않은 현대 밸브 호른",
+   "statement": "손으로 벨을 완전히 막으면(핸드 스토핑) 날카로운 쇳소리가 나고 음이 올라간다. F관에서는 반음, B♭관에서는 온음의 2/3쯤이라고 한다. 운지 보정은 연주자가 하므로 악보에는 원하는 음을 그대로 적고 +로 표시한다.",
+   "scope": "현대 밸브 호른. 올라가는 폭은 F관과 B♭관이 다르다. 값 1은 F관의 값이다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -2237,23 +2667,43 @@
      "excerpt": "The most common score markings for a stopped horn are \"gestopft\" or \"bouche\" or simply a \"+\" over those notes to be stopped.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-HO-PLAY002",
+     "locator": "본문 2535번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When blowing normally, hand-stopping will raise the pitch of the F tube by a semi-tone, and the B♭tube by a two-thirds tone.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
-   "conflicts": [],
-   "verdict": "approved",
+   "conflicts": [
+    {
+     "value": "B♭관은 온음의 2/3쯤 올라감",
+     "source": "Yamaha",
+     "reason": "값 1은 F관으로 범위를 좁혔다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
    "approved_value": {
     "sounding_vs_fingered_semitones": 1
    },
-   "conditions": [],
-   "wording_rev": 1,
+   "conditions": [
+    "B♭관에서 온음의 2/3쯤 올라간다는 말은 Yamaha 한 단체의 것이다. TOR와 Stevens는 관을 나누지 않고 반음이라고 한다"
+   ],
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "HN15",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2265,6 +2715,35 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "conditional",
+     "reason": "비교 검토: F관의 반음을 B♭관까지 넓혔다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "손으로 벨을 완전히 막으면(핸드 스토핑) 짚은 음보다 반음쯤 높아지고 날카로운 쇳소리가 난다. 연주자가 운지로 맞추므로 악보에는 원하는 음을 그대로 적고 +로 표시한다.",
+     "previous": {
+      "statement": "손으로 벨을 완전히 막으면(핸드 스토핑) 짚은 음보다 반음쯤 높아지고 날카로운 쇳소리가 난다. 연주자가 운지로 맞추므로 악보에는 원하는 음을 그대로 적고 +로 표시한다.",
+      "scope": "종류를 밝히지 않은 현대 밸브 호른",
+      "approved_value": {
+       "sounding_vs_fingered_semitones": 1
+      },
+      "conditions": []
+     }
     }
    ],
    "technique": "hand_stop",
@@ -2360,17 +2839,20 @@
    },
    "conditions": [
     "부르는 이름이 다르다. Yamaha는 half-mute, TOR는 half-stopping이나 echo horn이라고 한다",
-    "Philharmonia는 드물게 쓴다고 적는다"
+    "Philharmonia는 드물게 쓴다고 적는다",
+    "내려가는 폭은 관을 나누지 않은 말이거나 F 호른의 예다. B♭관의 폭은 확인하지 못했다"
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN15",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2382,6 +2864,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: Yamaha의 예는 F 호른이다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [
+       "부르는 이름이 다르다. Yamaha는 half-mute, TOR는 half-stopping이나 echo horn이라고 한다",
+       "Philharmonia는 드물게 쓴다고 적는다"
+      ],
+      "evidence": 2
+     }
     }
    ],
    "technique": "half_stop"
@@ -2424,6 +2933,16 @@
      "excerpt": "Whereas the horns have a single mute that is inserted into the bell, the Trumpets have many mutes that greatly change the color of the instrument.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 5311번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "this not only subdues the volume ant ANY dynamic but changes the color and texture of the instrument",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "같은 문장이 네 악기 절에 되풀이된다. 이 위치는 호른 절이다"
     }
    ],
    "conflicts": [],
@@ -2432,13 +2951,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN14",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2450,6 +2971,30 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 크기를 줄인다고 직접 말하는 문장을 더했다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 3
+     }
     }
    ],
    "technique": "mute",
@@ -2501,13 +3046,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN14",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2517,6 +3064,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2568,13 +3125,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN16",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2584,6 +3143,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2626,13 +3195,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN17",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2642,6 +3213,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2685,13 +3266,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "HN17",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#comparison"
    },
    "history": [
     {
@@ -2701,6 +3284,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

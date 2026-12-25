@@ -1,0 +1,330 @@
+{
+ "schema": "ike.octave_check.v1",
+ "script": "docs/ike/tools/ike_octave_check.py",
+ "rows": [
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_A#1_v1_1.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": -7.3,
+   "half_vs_whole_db": -49.9
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_A0_v1_1.wav",
+   "pitch_keycenter": 33,
+   "odd_vs_even_db": -2.8,
+   "half_vs_whole_db": -40.6
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_A2_v1_1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": -12.0,
+   "half_vs_whole_db": -68.3
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_C1_v1_1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -1.3,
+   "half_vs_whole_db": -45.4
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_C3_v1_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": 4.8,
+   "half_vs_whole_db": -58.2
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D#1_v1_1.wav",
+   "pitch_keycenter": 39,
+   "odd_vs_even_db": 1.1,
+   "half_vs_whole_db": -54.7
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D2_v1_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 2.0,
+   "half_vs_whole_db": -51.7
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D4_v1_1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 21.9,
+   "half_vs_whole_db": -61.1
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_F2_v1_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 4.8,
+   "half_vs_whole_db": -51.7
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_F4_v1_1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 17.6,
+   "half_vs_whole_db": -64.4
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_G1_v1_1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": -6.7,
+   "half_vs_whole_db": -54.5
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_A#1_v2_1.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": -4.9,
+   "half_vs_whole_db": -57.1
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_A2_v2_1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": -7.6,
+   "half_vs_whole_db": -68.7
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_C1_v2_1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -0.3,
+   "half_vs_whole_db": -43.4
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_C3_v2_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": -0.8,
+   "half_vs_whole_db": -45.4
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D#1_v2_1.wav",
+   "pitch_keycenter": 39,
+   "odd_vs_even_db": -5.9,
+   "half_vs_whole_db": -53.8
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D2_v2_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 5.9,
+   "half_vs_whole_db": -56.8
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_F2_v2_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 5.0,
+   "half_vs_whole_db": -56.2
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_G1_v2_1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": -8.2,
+   "half_vs_whole_db": -50.5
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_A#1_v3_1.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": -5.1,
+   "half_vs_whole_db": -49.5
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_A2_v3_1.wav",
+   "pitch_keycenter": 57,
+   "odd_vs_even_db": -5.1,
+   "half_vs_whole_db": -56.4
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_C1_v3_1.wav",
+   "pitch_keycenter": 36,
+   "odd_vs_even_db": -0.1,
+   "half_vs_whole_db": -43.2
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_C3_v3_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": -5.9,
+   "half_vs_whole_db": -40.0
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D#1_v3_1.wav",
+   "pitch_keycenter": 39,
+   "odd_vs_even_db": -7.0,
+   "half_vs_whole_db": -60.0
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D2_v3_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 8.0,
+   "half_vs_whole_db": -61.0
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_F2_v3_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 6.6,
+   "half_vs_whole_db": -54.3
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_G1_v3_1.wav",
+   "pitch_keycenter": 43,
+   "odd_vs_even_db": -6.3,
+   "half_vs_whole_db": -49.4
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_C3_v4_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": -9.8,
+   "half_vs_whole_db": -49.8
+  },
+  {
+   "patch": "FHornSus.sfz",
+   "sample": "MOHorn_sus_D2_v4_1.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 6.0,
+   "half_vs_whole_db": -53.9
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_A#1_v1_1.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": 0.8,
+   "half_vs_whole_db": -31.3
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_A#3_v1_1.wav",
+   "pitch_keycenter": 70,
+   "odd_vs_even_db": 24.7,
+   "half_vs_whole_db": -60.7
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_C3_v1_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": -2.2,
+   "half_vs_whole_db": -33.9
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_D#2_v1_1.wav",
+   "pitch_keycenter": 51,
+   "odd_vs_even_db": -1.4,
+   "half_vs_whole_db": -55.9
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_D#3_v1_1.wav",
+   "pitch_keycenter": 63,
+   "odd_vs_even_db": 10.5,
+   "half_vs_whole_db": -44.8
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_D4_v1_1.wav",
+   "pitch_keycenter": 74,
+   "odd_vs_even_db": 10.3,
+   "half_vs_whole_db": -66.7
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_F2_v1_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 3.8,
+   "half_vs_whole_db": -62.0
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_F4_v1_1.wav",
+   "pitch_keycenter": 77,
+   "odd_vs_even_db": 5.0,
+   "half_vs_whole_db": -69.0
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_G#3_v1_1.wav",
+   "pitch_keycenter": 68,
+   "odd_vs_even_db": 18.2,
+   "half_vs_whole_db": -40.0
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_A#1_v2_1.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": -1.5,
+   "half_vs_whole_db": -48.0
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_A#3_v2_1.wav",
+   "pitch_keycenter": 70,
+   "odd_vs_even_db": 9.8,
+   "half_vs_whole_db": -53.5
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_C3_v2_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": -11.2,
+   "half_vs_whole_db": -60.7
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_D#2_v2_1.wav",
+   "pitch_keycenter": 51,
+   "odd_vs_even_db": 5.4,
+   "half_vs_whole_db": -50.4
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_D#3_v2_1.wav",
+   "pitch_keycenter": 63,
+   "odd_vs_even_db": 4.4,
+   "half_vs_whole_db": -63.1
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_F2_v2_1.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 5.4,
+   "half_vs_whole_db": -58.3
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_G#3_v2_1.wav",
+   "pitch_keycenter": 68,
+   "odd_vs_even_db": 2.0,
+   "half_vs_whole_db": -57.0
+  },
+  {
+   "patch": "FHornMute.sfz",
+   "sample": "MOHorn_mute_C3_v3_1.wav",
+   "pitch_keycenter": 60,
+   "odd_vs_even_db": -9.3,
+   "half_vs_whole_db": -56.0
+  }
+ ],
+ "double_pitch": [],
+ "half_pitch": []
+}

@@ -4,12 +4,17 @@
  "instrument": "trumpet",
  "profile_id": "profile.trumpet.b_flat_valved",
  "default_subject": "표준 B♭ 밸브 트럼펫",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-25",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-25",
+   "what": "비교 검토 반영. 문장을 고친 주장: TRP-I-001, TRP-I-002, TRP-I-013, TRP-I-017, TRP-I-021, TRP-I-026, TRP-I-029, TRP-I-030. 근거나 조건을 더한 주장: "
   }
  ],
  "baseline": {
@@ -393,16 +398,20 @@
    "conflicts": [],
    "verdict": "approved",
    "approved_value": -2,
-   "conditions": [],
+   "conditions": [
+    "B♭ 트럼펫의 값이다. C 트럼펫은 적는 대로 난다"
+   ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR01",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -414,6 +423,30 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 배포되는 값에 B♭ 트럼펫만이라는 조건이 없었다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 3
+     }
     }
    ]
   },
@@ -481,16 +514,20 @@
    ],
    "verdict": "approved",
    "approved_value": 52,
-   "conditions": [],
+   "conditions": [
+    "페달 톤과 조율관을 늘여 내는 음은 넣지 않은 값이다"
+   ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR02",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -502,6 +539,30 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 배포되는 값에 페달 톤과 조율관의 예외가 없었다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 4
+     }
     }
    ],
    "notes": "조율관을 움직여 적는 음 F3을 내는 악기도 있다(Philharmonia)"
@@ -575,13 +636,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR02",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -591,6 +654,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -709,13 +782,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR03",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -725,6 +800,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -927,13 +1012,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR05",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -943,6 +1030,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1008,13 +1105,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR06",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1024,6 +1123,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1070,13 +1179,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR07",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1086,6 +1197,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1145,13 +1266,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR07",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1161,6 +1284,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1204,13 +1337,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR08",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1220,6 +1355,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1265,6 +1410,15 @@
      "excerpt_type": "table_value",
      "found_by": "research",
      "note": "표의 옥타브가 서로 어긋나 경계는 쓰지 않는다"
+    },
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 4080번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Although the loudness of the instrument definitely increases the higher it gets",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
@@ -1273,13 +1427,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR08",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1291,6 +1447,30 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 높을수록 커진다고 직접 말하는 문장을 더했다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 3
+     }
     }
    ]
   },
@@ -1425,13 +1605,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR09",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1441,6 +1623,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1505,7 +1697,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "높은 음은 특히 힘들고 지친다. 쉬는 자리가 다른 악기보다 더 중요하다.",
+   "statement": "높은 음은 특히 힘들고 지친다. 금관은 다른 악기보다 쉬는 자리가 훨씬 중요하다.",
    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
    "basis": "direct",
    "premises": [],
@@ -1552,15 +1744,17 @@
    "verdict": "approved",
    "approved_value": "높은 음은 피로가 큼. 쉼이 중요",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "TR09",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1572,6 +1766,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 금관 전체를 비금관과 견준 말을 트럼펫의 말처럼 적었다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "높은 음은 특히 힘들고 지친다. 쉬는 자리가 다른 악기보다 더 중요하다.",
+     "previous": {
+      "statement": "높은 음은 특히 힘들고 지친다. 쉬는 자리가 다른 악기보다 더 중요하다.",
+      "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+      "approved_value": "높은 음은 피로가 큼. 쉼이 중요",
+      "conditions": []
+     }
     }
    ],
    "notes": "15초라는 값은 TOR 하나가 예로 든 것이다. 규칙의 숫자로 쓰지 않는다"
@@ -1678,13 +1899,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR10",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1694,6 +1917,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1752,13 +1985,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR10",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1768,6 +2003,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1798,12 +2043,13 @@
     },
     {
      "source_id": "SRC-ST-10",
-     "locator": "본문 4906번째 글자부터",
+     "locator": "본문 11617번째 글자부터",
      "read": "full",
      "supports": "yes",
      "excerpt": "If the player does not see a slur, he will play each note articulated by separating each note with a slight pause.",
      "excerpt_type": "sentence",
-     "found_by": "research"
+     "found_by": "research",
+     "note": "같은 문장이 여러 악기 절에 되풀이된다. 이 위치는 트럼펫 절이다"
     }
    ],
    "conflicts": [],
@@ -1812,13 +2058,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR11",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1830,6 +2078,30 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 검토 뒤 스스로 찾음. 인용 위치가 호른 절이었다. 같은 문장이 있는 트럼펫 절로 바로잡음. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 2
+     }
     }
    ],
    "technique": "legato"
@@ -1885,13 +2157,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR12",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -1901,6 +2175,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2050,13 +2334,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR13",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2066,6 +2352,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2109,13 +2405,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR13",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2125,6 +2423,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2138,7 +2446,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "비브라토를 쓸 수 있다. 고전 음악에서는 아껴 쓴다고 한다.",
+   "statement": "비브라토를 쓸 수 있다. 미국의 고전 금관 주자는 아껴 쓴다고 한다.",
    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
    "basis": "direct",
    "premises": [],
@@ -2169,19 +2477,21 @@
    ],
    "conflicts": [],
    "verdict": "conditional",
-   "approved_value": "가능. 고전에서는 아껴 씀",
+   "approved_value": "가능. 미국 고전 주자는 아껴 쓴다고 함",
    "conditions": [
     "TOR는 미국의 고전 금관 주자 이야기라고 밝힌다. 나라와 장르에 따라 다를 수 있다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "TR13",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2193,6 +2503,35 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 미국의 고전 금관 주자 이야기를 고전 음악 전체로 넓혔다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "비브라토를 쓸 수 있다. 고전 음악에서는 아껴 쓴다고 한다.",
+     "previous": {
+      "statement": "비브라토를 쓸 수 있다. 고전 음악에서는 아껴 쓴다고 한다.",
+      "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+      "approved_value": "가능. 고전에서는 아껴 씀",
+      "conditions": [
+       "TOR는 미국의 고전 금관 주자 이야기라고 밝힌다. 나라와 장르에 따라 다를 수 있다"
+      ]
+     }
     }
    ],
    "technique": "vibrato"
@@ -2258,13 +2597,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR14",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2274,6 +2615,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2332,13 +2683,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR14",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2348,6 +2701,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2361,7 +2724,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "피콜로 트럼펫(B♭)은 표준 B♭ 트럼펫보다 한 옥타브 높게 난다. 표준 B♭ 트럼펫과 다른 악기로 다룬다.",
+   "statement": "B♭ 피콜로 트럼펫은 관 길이가 표준 B♭ 트럼펫의 절반이고 배음이 한 옥타브 높다. 보통 쓰는 음역에는 차이가 없다고 적은 자료도 있다.",
    "scope": "B♭ 피콜로 트럼펫. 기본 대상이 아니다",
    "basis": "direct",
    "premises": [],
@@ -2374,21 +2737,32 @@
      "excerpt": "It is half the size of the standard B♭ trumpet, with partials sounding an octave higher than that instrument.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TRUMPET-RANGE",
+     "locator": "본문 338번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "There is normally no difference in range between a Bb trumpet and a piccolo trumpet",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "한 옥타브 위",
+   "approved_value": "배음이 한 옥타브 위. 음역이 한 옥타브 위라는 뜻이 아님",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "TR15",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2400,6 +2774,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 배음이 한 옥타브 높다는 말을 음역이나 이조의 말로 읽을 수 있다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "피콜로 트럼펫(B♭)은 표준 B♭ 트럼펫보다 한 옥타브 높게 난다. 표준 B♭ 트럼펫과 다른 악기로 다룬다.",
+     "previous": {
+      "statement": "피콜로 트럼펫(B♭)은 표준 B♭ 트럼펫보다 한 옥타브 높게 난다. 표준 B♭ 트럼펫과 다른 악기로 다룬다.",
+      "scope": "B♭ 피콜로 트럼펫. 기본 대상이 아니다",
+      "approved_value": "한 옥타브 위",
+      "conditions": []
+     }
     }
    ],
    "counter_search": "찾은 말: 피콜로와 음역 차이 없음 / 범위: 받아 둔 본문 106개 / 결과: 6곳. Philharmonia는 \"보통 음역에 차이가 없다\"고 한다. 적는 음의 음역 쪽 설명이라 배음이 한 옥타브 높다는 말과 부딪치는지 가릴 수 없다. 그래서 음역이 아니라 배음의 높이로만 적었다"
@@ -2411,7 +2812,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "관현악에서는 트럼펫 세 대가 흔하다. 두 대에서 네 대까지 쓴다.",
+   "statement": "관현악에서는 트럼펫 세 대가 흔하다. 보통 두 대에서 네 대를 쓴다.",
    "scope": "관현악",
    "basis": "direct",
    "premises": [],
@@ -2433,21 +2834,32 @@
      "excerpt": "There are generally two to four trumpets in an orchestra.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HUG-SECTION-BRASS",
+     "locator": "본문 430번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "there are numerous variations on this, including massively expanded groupings where required",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": "보통 2~4대",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "TR16",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2459,6 +2871,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 원문은 '일반적으로'이다. 네 대를 상한처럼 적었다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "관현악에서는 트럼펫 세 대가 흔하다. 두 대에서 네 대까지 쓴다.",
+     "previous": {
+      "statement": "관현악에서는 트럼펫 세 대가 흔하다. 두 대에서 네 대까지 쓴다.",
+      "scope": "관현악",
+      "approved_value": "보통 2~4대",
+      "conditions": []
+     }
     }
    ]
   },
@@ -2499,13 +2938,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TR17",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#comparison"
    },
    "history": [
     {
@@ -2515,6 +2956,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

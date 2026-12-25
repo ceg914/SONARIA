@@ -76,7 +76,7 @@
   {
    "id": "TRP-E-001",
    "layer": "engine",
-   "statement": "음높이는 다섯 패치 모두 평균율에서 20센트 안이다. 지속음 넷은 최대 6.7센트, 스타카토의 짧은 음은 최대 31.6센트다.",
+   "statement": "지속음 넷의 음높이는 평균율에서 최대 6.7센트다. 스타카토는 판정한 건반에서 최대 12.9센트이고, 짧은 음으로 분류한 건반에서는 최대 31.6센트다.",
    "measured_in": [
     "tr_sus.json",
     "tr_vib.json",
@@ -84,7 +84,17 @@
     "tr_straight.json",
     "tr_harmon.json"
    ],
-   "limits": "velocity 100의 값이다. 짧은 음은 계산이 약해 판정하지 않는다"
+   "limits": "velocity 100의 값이다. 짧은 음은 계산이 약해 판정하지 않는다",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "reason": "비교 검토: '다섯 패치 모두 20센트 안'은 같은 문장의 스타카토 짧은 음 최대 31.6센트(measurements.json tr_stac.short_worst_abs_cents)와 어긋난다.",
+     "previous": {
+      "statement": "음높이는 다섯 패치 모두 평균율에서 20센트 안이다. 지속음 넷은 최대 6.7센트, 스타카토의 짧은 음은 최대 31.6센트다.",
+      "limits": "velocity 100의 값이다. 짧은 음은 계산이 약해 판정하지 않는다"
+     }
+    }
+   ]
   },
   {
    "id": "TRP-E-002",
@@ -199,6 +209,15 @@
     "bp_timgm_59.json"
    ],
    "limits": "비교용이다. MuseScore General은 재는 시간이 넘어 확인하지 못했다"
+  },
+  {
+   "id": "TRP-E-011",
+   "layer": "engine",
+   "statement": "VSCO 트럼펫 지속음으로 열 가지 내보내기 조건에서 178번 내보냈다. 기준 파일과 다른 것도, 끝났다고 했지만 틀린 것도 없었다.",
+   "measured_in": [
+    "tr_sus_export.json"
+   ],
+   "limits": "지속음 패치 하나의 값이다. 비교 검토 뒤에 더했다"
   }
  ]
 }
