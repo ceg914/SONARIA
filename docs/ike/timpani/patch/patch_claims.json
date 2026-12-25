@@ -1,7 +1,7 @@
 {
  "schema": "ike.timpani_patch_claims.v1",
  "date": "2026-12-24",
- "status": "측정값. 청취 미실시",
+ "status": "측정값. 청취는 따로 timpani/listening_results.json",
  "note": "실제 팀파니에 있는 연주법이 음원에 있다고 보지 않는다",
  "license": "VSCO 2 CE와 VCSL의 LICENSE 파일이 CC0 1.0이다",
  "sources": {

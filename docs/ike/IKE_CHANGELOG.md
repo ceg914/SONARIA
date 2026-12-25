@@ -11,6 +11,7 @@
 - 새 도구: `ike_timpani_probe.py`, `ike_timpani_rules.py`, `ike_timpani_listening.py`. 앞에 있던 도구는 고치지 않았다.
 - `schema/ike_voice_states.json`에 팀파니를 더했다. `common/percussion.json`은 후보 목록이고 공통으로 확정한 것은 없다.
 - 새 기술 부채 TD-59~63. 생성 스크립트는 `archive/p2d_build/`에 있다.
+- 청취 답(2026-12-25)을 `timpani/listening_results.json`에 기록했다. T1·T4·T5는 소리별 점수가 없어 부분 실시다. 측정 판정과 주장은 그대로다.
 
 ## P2-C.1 (2026-12-24)
 
