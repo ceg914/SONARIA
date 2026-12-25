@@ -1,0 +1,366 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "files_searched": 94,
+ "chars_given": 70818,
+ "by_question": {
+  "HN01": {
+   "found": 62,
+   "given": 7,
+   "groups": {
+    "tor": 25,
+    "wikipedia": 10,
+    "stevens": 22,
+    "yamaha": 3,
+    "philharmonia": 1,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_horns",
+    "hyp_trumpet",
+    "st_10",
+    "tor_horn_family",
+    "wiki_French_horn",
+    "yam_ho_structure002"
+   ]
+  },
+  "HN02": {
+   "found": 161,
+   "given": 7,
+   "groups": {
+    "tor": 40,
+    "stevens": 39,
+    "yamaha": 34,
+    "philharmonia": 11,
+    "wikipedia": 31,
+    "hyperphysics": 6
+   },
+   "given_files": [
+    "hug_horn_range",
+    "hyp_trumpet",
+    "st_06b",
+    "st_10",
+    "tor_horn_family",
+    "wiki_French_horn",
+    "yam_ho_mechanism003"
+   ]
+  },
+  "HN03": {
+   "found": 180,
+   "given": 7,
+   "groups": {
+    "wikipedia": 48,
+    "tor": 53,
+    "stevens": 50,
+    "philharmonia": 9,
+    "yamaha": 15,
+    "hyperphysics": 5
+   },
+   "given_files": [
+    "hug_horn_range",
+    "hyp_trumpet",
+    "st_10",
+    "st_13",
+    "tor_horn_family",
+    "wiki_French_horn",
+    "yam_tr_trivia009"
+   ]
+  },
+  "HN04": {
+   "found": 268,
+   "given": 7,
+   "groups": {
+    "wikipedia": 65,
+    "yamaha": 91,
+    "philharmonia": 4,
+    "stevens": 42,
+    "vsl": 1,
+    "tor": 60,
+    "hyperphysics": 5
+   },
+   "given_files": [
+    "hug_horn_extended",
+    "hyp_trumpet",
+    "st_11",
+    "tor_horn_family",
+    "vsl_horn",
+    "wiki_French_horn",
+    "yam_ho_trivia002"
+   ]
+  },
+  "HN05": {
+   "found": 231,
+   "given": 7,
+   "groups": {
+    "wikipedia": 67,
+    "tor": 40,
+    "hyperphysics": 9,
+    "yamaha": 84,
+    "vsl": 1,
+    "philharmonia": 4,
+    "stevens": 26
+   },
+   "given_files": [
+    "hug_horn_construction",
+    "hyp_brassa2",
+    "st_10",
+    "tor_horn_family",
+    "vsl_horn",
+    "wiki_French_horn",
+    "yam_ho_mechanism"
+   ]
+  },
+  "HN06": {
+   "found": 193,
+   "given": 7,
+   "groups": {
+    "stevens": 31,
+    "wikipedia": 53,
+    "tor": 55,
+    "hyperphysics": 14,
+    "yamaha": 31,
+    "philharmonia": 8,
+    "vsl": 1
+   },
+   "given_files": [
+    "hug_horn_mutes",
+    "hyp_trumpet",
+    "st_10",
+    "tor_introduction",
+    "vsl_horn",
+    "wiki_Brass_instrument",
+    "yam_ho_structure002"
+   ]
+  },
+  "HN07": {
+   "found": 210,
+   "given": 7,
+   "groups": {
+    "yamaha": 48,
+    "wikipedia": 79,
+    "tor": 46,
+    "philharmonia": 4,
+    "stevens": 28,
+    "hyperphysics": 4,
+    "vsl": 1
+   },
+   "given_files": [
+    "hug_horn_effects",
+    "hyp_trumpet",
+    "st_10",
+    "tor_horn_family",
+    "vsl_horn",
+    "wiki_French_horn",
+    "yam_ho_mechanism003"
+   ]
+  },
+  "HN08": {
+   "found": 184,
+   "given": 7,
+   "groups": {
+    "stevens": 41,
+    "tor": 68,
+    "yamaha": 31,
+    "philharmonia": 8,
+    "wikipedia": 29,
+    "orchestre_metropolitain": 1,
+    "vsl": 1,
+    "hyperphysics": 5
+   },
+   "given_files": [
+    "hug_horn_range",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "tormod_om_horn",
+    "wiki_French_horn",
+    "yam_ho_structure002"
+   ]
+  },
+  "HN09": {
+   "found": 90,
+   "given": 7,
+   "groups": {
+    "yamaha": 12,
+    "wikipedia": 26,
+    "stevens": 28,
+    "tor": 18,
+    "philharmonia": 3,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hyp_brassa2",
+    "phil_horn",
+    "st_06b",
+    "st_08a",
+    "tor_introduction",
+    "wiki_Natural_horn",
+    "yam_ho_mechanism003"
+   ]
+  },
+  "HN10": {
+   "found": 161,
+   "given": 7,
+   "groups": {
+    "tor": 43,
+    "stevens": 53,
+    "philharmonia": 8,
+    "wikipedia": 38,
+    "yamaha": 18,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_horn_articulations",
+    "hyp_trumpet",
+    "st_10",
+    "tor_horn_family",
+    "wiki_French_horn",
+    "yam_ho_mechanism"
+   ]
+  },
+  "HN11": {
+   "found": 106,
+   "given": 7,
+   "groups": {
+    "stevens": 38,
+    "tor": 15,
+    "wikipedia": 34,
+    "yamaha": 10,
+    "philharmonia": 6,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_horns",
+    "hyp_trumpet",
+    "st_06b",
+    "st_10",
+    "tor_horn_family",
+    "wiki_Shake_music",
+    "yam_ho_play003"
+   ]
+  },
+  "HN12": {
+   "found": 75,
+   "given": 7,
+   "groups": {
+    "philharmonia": 2,
+    "stevens": 22,
+    "tor": 13,
+    "wikipedia": 14,
+    "yamaha": 24
+   },
+   "given_files": [
+    "hug_horn_effects",
+    "st_10",
+    "tor_introduction",
+    "wiki_Shake_music",
+    "yam_ho_play003"
+   ]
+  },
+  "HN13": {
+   "found": 48,
+   "given": 7,
+   "groups": {
+    "stevens": 24,
+    "tor": 7,
+    "wikipedia": 10,
+    "philharmonia": 6,
+    "yamaha": 1
+   },
+   "given_files": [
+    "hug_horn_mutes",
+    "st_10",
+    "tor_introduction",
+    "wiki_French_horn",
+    "yam_ho_selection004"
+   ]
+  },
+  "HN14": {
+   "found": 211,
+   "given": 7,
+   "groups": {
+    "stevens": 40,
+    "tor": 49,
+    "wikipedia": 58,
+    "philharmonia": 14,
+    "yamaha": 45,
+    "vsl": 1,
+    "hyperphysics": 4
+   },
+   "given_files": [
+    "hug_horn_mutes",
+    "hyp_trumpet",
+    "st_10",
+    "tor_introduction",
+    "vsl_horn",
+    "wiki_Trumpet",
+    "yam_ho_structure"
+   ]
+  },
+  "HN15": {
+   "found": 143,
+   "given": 7,
+   "groups": {
+    "yamaha": 46,
+    "wikipedia": 50,
+    "tor": 25,
+    "stevens": 17,
+    "philharmonia": 3,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hug_horn_mutes",
+    "hyp_trumpet",
+    "st_10",
+    "tor_horn_family",
+    "wiki_Natural_horn",
+    "yam_ho_play002"
+   ]
+  },
+  "HN16": {
+   "found": 354,
+   "given": 7,
+   "groups": {
+    "wikipedia": 77,
+    "yamaha": 82,
+    "philharmonia": 22,
+    "tor": 102,
+    "stevens": 67,
+    "hyperphysics": 1,
+    "orchestre_metropolitain": 2,
+    "vsl": 1
+   },
+   "given_files": [
+    "hyp_trumpet",
+    "phil_horn",
+    "st_10",
+    "tor_horn_family",
+    "tormod_om_horn",
+    "wiki_French_horn",
+    "yam_ho_trivia002"
+   ]
+  },
+  "HN17": {
+   "found": 265,
+   "given": 7,
+   "groups": {
+    "wikipedia": 71,
+    "tor": 66,
+    "yamaha": 73,
+    "orchestre_metropolitain": 1,
+    "philharmonia": 6,
+    "vsl": 1,
+    "stevens": 43,
+    "hyperphysics": 4
+   },
+   "given_files": [
+    "hug_horn_mutes",
+    "st_10",
+    "tor_horn_family",
+    "tormod_om_horn",
+    "vsl_horn",
+    "wiki_French_horn",
+    "yam_ho_structure002"
+   ]
+  }
+ }
+}

@@ -1,0 +1,370 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "files_searched": 67,
+ "chars_given": 71480,
+ "by_question": {
+  "TR01": {
+   "found": 59,
+   "given": 7,
+   "groups": {
+    "wikipedia": 15,
+    "stevens": 12,
+    "tor": 22,
+    "yamaha": 6,
+    "philharmonia": 2,
+    "vsl": 1,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_trumpets",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "vsl_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_structure003"
+   ]
+  },
+  "TR02": {
+   "found": 139,
+   "given": 7,
+   "groups": {
+    "stevens": 20,
+    "philharmonia": 13,
+    "yamaha": 28,
+    "wikipedia": 34,
+    "tor": 38,
+    "hyperphysics": 6
+   },
+   "given_files": [
+    "hug_trumpet_range",
+    "hug_trumpets",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_trivia007"
+   ]
+  },
+  "TR03": {
+   "found": 172,
+   "given": 7,
+   "groups": {
+    "wikipedia": 56,
+    "yamaha": 11,
+    "tor": 52,
+    "philharmonia": 11,
+    "stevens": 36,
+    "vsl": 1,
+    "hyperphysics": 5
+   },
+   "given_files": [
+    "hug_trumpet_effects",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "vsl_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_trivia003"
+   ]
+  },
+  "TR04": {
+   "found": 222,
+   "given": 7,
+   "groups": {
+    "wikipedia": 67,
+    "philharmonia": 5,
+    "stevens": 28,
+    "yamaha": 56,
+    "hyperphysics": 5,
+    "tor": 61
+   },
+   "given_files": [
+    "hug_trumpet_extended",
+    "hyp_trumpet",
+    "st_11",
+    "tor_trumpet",
+    "wiki_French_horn",
+    "wiki_Trumpet",
+    "yam_tr_index"
+   ]
+  },
+  "TR05": {
+   "found": 181,
+   "given": 7,
+   "groups": {
+    "wikipedia": 66,
+    "tor": 39,
+    "hyperphysics": 9,
+    "yamaha": 43,
+    "vsl": 1,
+    "philharmonia": 1,
+    "stevens": 22
+   },
+   "given_files": [
+    "hug_trumpet_mutes",
+    "hyp_brassa2",
+    "st_08a",
+    "tor_trumpet",
+    "vsl_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_play"
+   ]
+  },
+  "TR06": {
+   "found": 205,
+   "given": 7,
+   "groups": {
+    "wikipedia": 59,
+    "hyperphysics": 14,
+    "stevens": 27,
+    "tor": 54,
+    "yamaha": 43,
+    "philharmonia": 7,
+    "vsl": 1
+   },
+   "given_files": [
+    "hug_trumpet_construction",
+    "hyp_trumpet",
+    "st_08a",
+    "tor_introduction",
+    "vsl_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_structure"
+   ]
+  },
+  "TR07": {
+   "found": 203,
+   "given": 7,
+   "groups": {
+    "wikipedia": 78,
+    "yamaha": 45,
+    "hyperphysics": 4,
+    "tor": 43,
+    "stevens": 26,
+    "philharmonia": 6,
+    "vsl": 1
+   },
+   "given_files": [
+    "hug_trumpet_range",
+    "hyp_trumpet",
+    "st_08a",
+    "tor_trumpet",
+    "vsl_trumpet",
+    "wiki_Piccolo_trumpet",
+    "yam_tr_mechanism002"
+   ]
+  },
+  "TR08": {
+   "found": 174,
+   "given": 7,
+   "groups": {
+    "tor": 72,
+    "stevens": 33,
+    "philharmonia": 5,
+    "yamaha": 23,
+    "wikipedia": 34,
+    "orchestre_metropolitain": 1,
+    "vsl": 1,
+    "hyperphysics": 5
+   },
+   "given_files": [
+    "hug_trumpet_range",
+    "hyp_trumpet",
+    "st_08a",
+    "tor_trumpet",
+    "tormod_om_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_trivia009"
+   ]
+  },
+  "TR09": {
+   "found": 77,
+   "given": 7,
+   "groups": {
+    "wikipedia": 27,
+    "stevens": 15,
+    "tor": 17,
+    "yamaha": 11,
+    "philharmonia": 4,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_trumpet_player",
+    "hyp_brassa",
+    "st_08a",
+    "tor_introduction",
+    "wiki_Natural_horn",
+    "wiki_Trumpet",
+    "yam_tr_structure003"
+   ]
+  },
+  "TR10": {
+   "found": 139,
+   "given": 7,
+   "groups": {
+    "philharmonia": 11,
+    "wikipedia": 38,
+    "stevens": 40,
+    "tor": 45,
+    "hyperphysics": 1,
+    "yamaha": 4
+   },
+   "given_files": [
+    "hug_trumpet_articulations",
+    "hug_trumpet_player",
+    "hyp_trumpet",
+    "st_08a",
+    "tor_introduction",
+    "wiki_Trumpet",
+    "yam_ho_selection004"
+   ]
+  },
+  "TR11": {
+   "found": 99,
+   "given": 7,
+   "groups": {
+    "wikipedia": 36,
+    "yamaha": 7,
+    "tor": 16,
+    "philharmonia": 7,
+    "stevens": 30,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_trumpet_extended",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_mechanism003"
+   ]
+  },
+  "TR12": {
+   "found": 67,
+   "given": 7,
+   "groups": {
+    "wikipedia": 16,
+    "philharmonia": 2,
+    "stevens": 11,
+    "tor": 14,
+    "yamaha": 24
+   },
+   "given_files": [
+    "hug_trumpet_effects",
+    "st_10",
+    "tor_introduction",
+    "wiki_Shake_music",
+    "wiki_Trumpet",
+    "yam_tr_index"
+   ]
+  },
+  "TR13": {
+   "found": 45,
+   "given": 7,
+   "groups": {
+    "stevens": 18,
+    "wikipedia": 12,
+    "tor": 8,
+    "philharmonia": 4,
+    "yamaha": 3
+   },
+   "given_files": [
+    "hug_trumpet_effects",
+    "st_10",
+    "tor_introduction",
+    "tor_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_structure003"
+   ]
+  },
+  "TR14": {
+   "found": 276,
+   "given": 7,
+   "groups": {
+    "wikipedia": 91,
+    "tor": 57,
+    "philharmonia": 22,
+    "stevens": 47,
+    "yamaha": 44,
+    "hyperphysics": 14,
+    "vsl": 1
+   },
+   "given_files": [
+    "hug_trumpet_mutes",
+    "hyp_trumpet",
+    "st_08a",
+    "tor_trumpet",
+    "vsl_trumpet",
+    "wiki_Trumpet",
+    "yam_tr_trivia"
+   ]
+  },
+  "TR15": {
+   "found": 134,
+   "given": 7,
+   "groups": {
+    "wikipedia": 46,
+    "tor": 26,
+    "stevens": 18,
+    "philharmonia": 9,
+    "yamaha": 33,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hug_trumpet_construction",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "wiki_Piccolo_trumpet",
+    "yam_tr_index"
+   ]
+  },
+  "TR16": {
+   "found": 304,
+   "given": 7,
+   "groups": {
+    "yamaha": 54,
+    "tor": 107,
+    "philharmonia": 24,
+    "stevens": 39,
+    "wikipedia": 75,
+    "orchestre_metropolitain": 1,
+    "hyperphysics": 2,
+    "vsl": 2
+   },
+   "given_files": [
+    "hug_section_brass",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "tormod_om_trumpet",
+    "wiki_Brass_instrument",
+    "yam_tr_trivia004"
+   ]
+  },
+  "TR17": {
+   "found": 273,
+   "given": 7,
+   "groups": {
+    "orchestre_metropolitain": 1,
+    "wikipedia": 88,
+    "tor": 77,
+    "stevens": 36,
+    "yamaha": 57,
+    "philharmonia": 7,
+    "vsl": 1,
+    "hyperphysics": 6
+   },
+   "given_files": [
+    "hug_trumpets",
+    "hyp_trumpet",
+    "st_10",
+    "tor_trumpet",
+    "tormod_om_trumpet",
+    "wiki_Piccolo_trumpet",
+    "yam_tr_structure003"
+   ]
+  }
+ }
+}

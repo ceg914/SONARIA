@@ -10,6 +10,9 @@
   last_context  마지막 응답의 문맥 크기. 화면에 나오는 subagent_tokens와 같은 값이고 상한 61만은 이 값의 합이다
   new_tokens    새로 읽고 쓴 토큰의 합 = 입력 + 캐시 쓰기 + 출력
   cache_read    캐시에서 다시 읽은 토큰의 합. 응답마다 앞의 문맥 전체가 다시 잡히므로 크다
+
+--handover N을 주면 앞 세션이 쓴 인계 몫을 더한 전체 합계와 한도까지 남은 값을 budget에 적는다. 주지 않으면 결과가 전과 같다.
+  --handover 210000 [--limit 이름=값 ...] [--next 다음 일의 어림] [--reserve 떼어 둘 몫] [--stop 견줄 한도 이름]
 """
 from __future__ import annotations
 
@@ -50,6 +53,15 @@ def read(path: Path, since: str = "", until: str = "9") -> tuple[list[dict], str
     return list(by_id.values()), first, len(tools)
 
 
+def budget(new_tokens: int, handover: int, limits: dict[str, int], nxt: int = 0, reserve: int = 0, stop: str = "") -> dict:
+    """인계 몫을 더한 합계와 한도마다 남은 값. stop을 주면 다음 일과 떼어 둘 몫까지 더해도 그 한도 안인지 may_start에 적는다."""
+    total = new_tokens + handover
+    out = {"handover": handover, "measured": new_tokens, "total_with_handover": total, "left": {k: v - total for k, v in limits.items()}}
+    if stop:
+        out |= {"next": nxt, "reserve": reserve, "stop": stop, "expected": total + nxt + reserve, "may_start": total + nxt + reserve <= limits[stop]}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--main", type=Path)
@@ -58,7 +70,17 @@ def main():
     ap.add_argument("--since", default="")
     ap.add_argument("--until", default="9")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--handover", type=int, help="앞 세션이 쓴 인계 몫(새 토큰)")
+    ap.add_argument("--limit", action="append", default=[], help="이름=값")
+    ap.add_argument("--next", type=int, default=0)
+    ap.add_argument("--reserve", type=int, default=0)
+    ap.add_argument("--stop", default="")
     a = ap.parse_args()
+    limits = {k: int(v) for k, v in (x.split("=", 1) for x in a.limit)}
+    if a.handover is None and (limits or a.next or a.reserve or a.stop):
+        ap.error("--limit, --next, --reserve, --stop은 --handover와 함께 쓴다")
+    if a.stop and a.stop not in limits:
+        ap.error("--stop의 이름이 --limit에 없다")
     folder = a.agents or a.main.with_suffix("") / "subagents"
     agents = {}
     for p in sorted(folder.glob("agent-*.jsonl")):
@@ -79,6 +101,8 @@ def main():
     out = {"schema": "ike.usage.v2", "since": a.since, "agents": dict(sorted(agents.items(), key=lambda x: x[1]["started"])),
            "agents_total": {k: tot(k) for k in ("start_context", "last_context", "new_tokens", "output_tokens", "cache_read")}, "main": ms,
            "all_new_tokens": tot("new_tokens") + ms["new_tokens"], "all_output_tokens": tot("output_tokens") + ms["output_tokens"], "all_cache_read": tot("cache_read") + ms["cache_read"]}
+    if a.handover is not None:
+        out["budget"] = budget(out["all_new_tokens"], a.handover, limits, a.next, a.reserve, a.stop)
     text = json.dumps(out, ensure_ascii=False, indent=1)
     if a.out:
         a.out.write_text(text, encoding="utf-8")
