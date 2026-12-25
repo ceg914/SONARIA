@@ -4,7 +4,7 @@
  "instrument": "trumpet",
  "profile_id": "profile.trumpet.b_flat_valved",
  "default_subject": "표준 B♭ 밸브 트럼펫",
- "revision": 2,
+ "revision": 3,
  "revision_history": [
   {
    "revision": 1,
@@ -15,6 +15,11 @@
    "revision": 2,
    "date": "2026-12-25",
    "what": "비교 검토 반영. 문장을 고친 주장: TRP-I-001, TRP-I-002, TRP-I-013, TRP-I-017, TRP-I-021, TRP-I-026, TRP-I-029, TRP-I-030. 근거나 조건을 더한 주장: "
+  },
+  {
+   "revision": 3,
+   "date": "2026-12-25",
+   "what": "첫 재검토 반영. 고친 주장: TRP-I-015, TRP-I-021, TRP-I-022, TRP-I-017. 보류로 내린 주장: TRP-I-013"
   }
  ],
  "baseline": {
@@ -411,7 +416,7 @@
      "ref": "docs/ike/trumpet/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -447,6 +452,16 @@
       "conditions": [],
       "evidence": 3
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -527,7 +542,7 @@
      "ref": "docs/ike/trumpet/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -563,6 +578,16 @@
       "conditions": [],
       "evidence": 4
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "notes": "조율관을 움직여 적는 음 F3을 내는 악기도 있다(Philharmonia)"
@@ -1396,7 +1421,7 @@
      "source_id": "SRC-ST-10",
      "locator": "본문 10528번째 글자부터",
      "read": "full",
-     "supports": "yes",
+     "supports": "partial",
      "excerpt": "In the highest register, the instrument requires a lot of air pressure to achieve the note and in the lowest register it is difficult to control the pitch.",
      "excerpt_type": "sentence",
      "found_by": "blind"
@@ -1422,8 +1447,8 @@
     }
    ],
    "conflicts": [],
-   "verdict": "approved",
-   "approved_value": "보표 위는 여리게 불기 어려움",
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [],
    "wording_rev": 1,
    "review": {
@@ -1434,8 +1459,8 @@
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "cannot_verify",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -1471,8 +1496,35 @@
       "conditions": [],
       "evidence": 3
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 hold(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "held",
+     "reason": "재검토: '높을수록 커진다'와 '보표 위에서는 여리게 불기가 매우 어렵다'를 직접 말하는 것은 TOR 한 단체뿐이라 T2에 못 미친다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "높을수록 소리가 커진다. 보표 위에서는 여리게 불기가 매우 어렵다.",
+      "conditions": [],
+      "approved_value": "보표 위는 여리게 불기 어려움"
+     }
     }
-   ]
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "높을수록 커지고 보표 위에서 여리게 불기 어렵다고 직접 말하는 비백과 단체 하나 더. 지금은 TOR뿐이다"
   },
   {
    "id": "TRP-I-014",
@@ -1549,7 +1601,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다.",
+   "statement": "금관은 숨을 쉴 자리를 악보에 두어야 한다. TOR는 낮은 음과 센 소리가 숨을 더 쓴다고 한다.",
    "scope": "금관 전체를 말하는 자료",
    "basis": "direct",
    "premises": [],
@@ -1603,17 +1655,17 @@
    "conditions": [
     "금관 전체를 말하는 자료만 있음. 트럼펫 한 종의 값이 아니다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "reviewed",
+    "state": "unreviewed",
     "wording_rev": 1,
     "blind": {
      "question": "TR09",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -1635,6 +1687,34 @@
      "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토: '낮은 음과 센 소리가 숨을 더 쓴다'는 TOR만 말하는데 두 단체가 말한 것처럼 읽힌다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다.",
+      "conditions": [
+       "금관 전체를 말하는 자료만 있음. 트럼펫 한 종의 값이 아니다"
+      ],
+      "approved_value": "쉴 자리가 필요. 낮은 음과 f가 숨을 더 씀"
+     },
+     "previous_statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다."
     }
    ]
   },
@@ -1738,6 +1818,15 @@
       "includes": "Trumpets: Bb and C most common.",
       "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
      }
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10528번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the highest register, the instrument requires a lot of air pressure to achieve the note and in the lowest register it is difficult to control the pitch.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
     }
    ],
    "conflicts": [],
@@ -1746,15 +1835,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TR09",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -1792,6 +1881,31 @@
       "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
       "approved_value": "높은 음은 피로가 큼. 쉼이 중요",
       "conditions": []
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토: 높은 음이 힘들다는 둘째 단체의 근거를 이 주장에도 달았다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "높은 음은 특히 힘들고 지친다. 금관은 다른 악기보다 쉬는 자리가 훨씬 중요하다.",
+      "conditions": [],
+      "approved_value": "높은 음은 피로가 큼. 쉼이 중요"
      }
     }
    ],
@@ -2027,7 +2141,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. 악보에 슬러가 없으면 연주자는 음을 다시 끊는다.",
+   "statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. Stevens에 따르면 악보에 슬러가 없으면 연주자는 음을 다시 끊는다.",
    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
    "basis": "direct",
    "premises": [],
@@ -2056,17 +2170,17 @@
    "verdict": "approved",
    "approved_value": "슬러로 적음",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "reviewed",
+    "state": "unreviewed",
     "wording_rev": 1,
     "blind": {
      "question": "TR11",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -2102,6 +2216,32 @@
       "conditions": [],
       "evidence": 2
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토: '슬러가 없으면 다시 끊는다'는 Stevens만 말한다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. 악보에 슬러가 없으면 연주자는 음을 다시 끊는다.",
+      "conditions": [],
+      "approved_value": "슬러로 적음"
+     },
+     "previous_statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. 악보에 슬러가 없으면 연주자는 음을 다시 끊는다."
     }
    ],
    "technique": "legato"
@@ -2113,7 +2253,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "트릴은 밸브나 입술로 한다. 눌러야 할 밸브가 많을수록 다루기 어렵다.",
+   "statement": "트릴은 밸브나 입술로 한다. Stevens는 눌러야 할 밸브가 많을수록 다루기 어렵다고 한다. TOR는 밸브 금관 전체에 대해, 배음이 가까운 음역의 온음 밸브 트릴은 다른 배음으로 넘어갈 수 있다고 한다.",
    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
    "basis": "direct",
    "premises": [],
@@ -2155,17 +2295,17 @@
    "verdict": "approved",
    "approved_value": "밸브와 입술",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "reviewed",
+    "state": "unreviewed",
     "wording_rev": 1,
     "blind": {
      "question": "TR12",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -2187,6 +2327,32 @@
      "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토: '밸브가 많을수록 어렵다'는 Stevens만 말한다. 규칙 TRP-R-09가 쓰는 TOR의 온음 트릴 내용은 주장 문장에 없다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "트릴은 밸브나 입술로 한다. 눌러야 할 밸브가 많을수록 다루기 어렵다.",
+      "conditions": [],
+      "approved_value": "밸브와 입술"
+     },
+     "previous_statement": "트릴은 밸브나 입술로 한다. 눌러야 할 밸브가 많을수록 다루기 어렵다."
     }
    ],
    "technique": "trill"
@@ -2342,7 +2508,7 @@
      "ref": "docs/ike/trumpet/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -2362,6 +2528,16 @@
      "to": "conditional",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2483,15 +2659,15 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TR13",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -2532,6 +2708,16 @@
        "TOR는 미국의 고전 금관 주자 이야기라고 밝힌다. 나라와 장르에 따라 다를 수 있다"
       ]
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "vibrato"
@@ -2754,15 +2940,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TR15",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -2801,6 +2987,16 @@
       "approved_value": "한 옥타브 위",
       "conditions": []
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: 피콜로와 음역 차이 없음 / 범위: 받아 둔 본문 106개 / 결과: 6곳. Philharmonia는 \"보통 음역에 차이가 없다\"고 한다. 적는 음의 음역 쪽 설명이라 배음이 한 옥타브 높다는 말과 부딪치는지 가릴 수 없다. 그래서 음역이 아니라 배음의 높이로만 적었다"
@@ -2851,15 +3047,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TR16",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/trumpet/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
     {
@@ -2898,6 +3094,16 @@
       "approved_value": "보통 2~4대",
       "conditions": []
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },

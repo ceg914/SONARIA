@@ -4,7 +4,7 @@
  "instrument": "horn",
  "profile_id": "profile.horn.modern_double_f_bflat",
  "default_subject": "현대 F/B♭ 더블 호른",
- "revision": 2,
+ "revision": 3,
  "revision_history": [
   {
    "revision": 1,
@@ -15,6 +15,11 @@
    "revision": 2,
    "date": "2026-12-25",
    "what": "비교 검토 반영. 문장을 고친 주장: HRN-I-002, HRN-I-003, HRN-I-013, HRN-I-014, HRN-I-020, HRN-I-023, HRN-I-028, HRN-I-030, HRN-I-031. 근거나 조건을 더한 주장: "
+  },
+  {
+   "revision": 3,
+   "date": "2026-12-25",
+   "what": "첫 재검토 반영. 고친 주장: HRN-I-002, HRN-I-004, HRN-I-015, HRN-I-027, HRN-I-020, HRN-I-028"
   }
  ],
  "baseline": {
@@ -456,8 +461,8 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "옛 악보의 낮은음자리표는 한 옥타브 낮게 적어, 적는 음보다 완전4도 높게 난다. 옛 작곡가들은 F가 아닌 조로도 적었다.",
-   "scope": "옛 악보. 현대 악보에는 쓰지 않는다",
+   "statement": "옛 방식의 낮은음자리표는 한 옥타브 낮게 적어, 적는 음보다 완전4도 높게 난다. 지금은 쓰지 않는 방식이지만 20세기 악보에도 많이 남아 있다. 옛 작곡가들은 F가 아닌 조로도 적었다.",
+   "scope": "옛 방식으로 적은 악보. 지금 새로 쓰는 악보에는 쓰지 않는다",
    "basis": "direct",
    "premises": [],
    "evidence": [
@@ -495,19 +500,19 @@
     "old_bass_clef_semitones": 5
    },
    "conditions": [
-    "옛 악보의 낮은음자리표에만 쓴다. 현대 악보의 낮은음자리표에는 쓰지 않는다"
+    "옛 방식으로 적은 낮은음자리표에만 쓴다. 20세기 악보에도 남아 있어 작곡 연도만으로 정하지 않는다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "reviewed",
+    "state": "unreviewed",
     "wording_rev": 1,
     "blind": {
      "question": "HN01",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -543,6 +548,36 @@
       "conditions": [],
       "evidence": 3
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토: '옛 악보에만, 현대 악보에는 쓰지 않는다'만 읽으면 20세기 악보를 현대 악보로 보고 옛 방식을 놓칠 수 있다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "옛 악보의 낮은음자리표는 한 옥타브 낮게 적어, 적는 음보다 완전4도 높게 난다. 옛 작곡가들은 F가 아닌 조로도 적었다.",
+      "conditions": [
+       "옛 악보의 낮은음자리표에만 쓴다. 현대 악보의 낮은음자리표에는 쓰지 않는다"
+      ],
+      "approved_value": {
+       "old_bass_clef_semitones": 5
+      }
+     },
+     "previous_statement": "옛 악보의 낮은음자리표는 한 옥타브 낮게 적어, 적는 음보다 완전4도 높게 난다. 옛 작곡가들은 F가 아닌 조로도 적었다."
     }
    ],
    "counter_search": "찾은 말: 낮은음자리표 / 범위: 받아 둔 본문 106개 / 결과: 22곳. 현대식은 높은음자리표와 같은 관계라는 말과 옛 방식이 따로 있다는 말이 함께 나온다. 서로 어긋나지 않는다"
@@ -630,15 +665,15 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN02",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -680,6 +715,16 @@
        "아래로 갈수록 어둡고 흐려지며 반응이 느리다(TOR)"
       ]
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -690,7 +735,7 @@
    "tier": "T1",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "음역의 위끝을 적는 음 C6, 나는 음 F5(77)로 적은 자료가 셋이다. 그 위도 낼 수 있지만 힘과 안정이 줄어든다.",
+   "statement": "Philharmonia와 Stevens는 음역의 위끝을 적는 음 C6, 나는 음 F5(77)로 적는다. TOR는 대체로 C6과 그 위도 낼 수 있지만, 적는 음 A5 위로는 높아질수록 힘과 안정이 줄어든다고 한다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -733,17 +778,17 @@
     "물리적 위끝이 아니다. TOR는 그 위도 낼 수 있다고 한다",
     "적는 음 A5(나는 음 D5) 위로 갈수록 힘과 안정이 줄어든다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "reviewed",
+    "state": "unreviewed",
     "wording_rev": 1,
     "blind": {
      "question": "HN02",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -765,6 +810,35 @@
      "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토: TOR는 적는 C6을 위끝으로 적지 않았다. 따라서 '위끝으로 적은 자료가 셋'은 맞지 않는다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "음역의 위끝을 적는 음 C6, 나는 음 F5(77)로 적은 자료가 셋이다. 그 위도 낼 수 있지만 힘과 안정이 줄어든다.",
+      "conditions": [
+       "물리적 위끝이 아니다. TOR는 그 위도 낼 수 있다고 한다",
+       "적는 음 A5(나는 음 D5) 위로 갈수록 힘과 안정이 줄어든다"
+      ],
+      "approved_value": 77
+     },
+     "previous_statement": "음역의 위끝을 적는 음 C6, 나는 음 F5(77)로 적은 자료가 셋이다. 그 위도 낼 수 있지만 힘과 안정이 줄어든다."
     }
    ]
   },
@@ -833,7 +907,7 @@
      "ref": "docs/ike/horn/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -853,6 +927,16 @@
      "to": "approved",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1453,15 +1537,15 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN08",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -1502,6 +1586,16 @@
        "음역을 나누는 경계는 자료마다 다르다. Stevens는 적는 음 F2~C3을 어둡고 흐리다, C3~F3을 깊고 단단하다고 나눈다"
       ]
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -1557,15 +1651,15 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN08",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -1606,6 +1700,16 @@
        "경계는 자료마다 다르다"
       ]
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -1616,7 +1720,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다.",
+   "statement": "금관은 숨을 쉴 자리를 악보에 두어야 한다. TOR는 낮은 음과 센 소리가 숨을 더 쓴다고 한다.",
    "scope": "금관 전체를 말하는 자료",
    "basis": "direct",
    "premises": [],
@@ -1670,17 +1774,17 @@
    "conditions": [
     "금관 전체를 말하는 자료만 있음. 호른 한 종의 값이 아니다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "reviewed",
+    "state": "unreviewed",
     "wording_rev": 1,
     "blind": {
      "question": "HN09",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -1702,6 +1806,34 @@
      "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토: '낮은 음과 센 소리가 숨을 더 쓴다'는 TOR만 말하는데 두 단체가 말한 것처럼 읽힌다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다.",
+      "conditions": [
+       "금관 전체를 말하는 자료만 있음. 호른 한 종의 값이 아니다"
+      ],
+      "approved_value": "쉴 자리가 필요. 낮은 음과 f가 숨을 더 씀"
+     },
+     "previous_statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다."
     }
    ]
   },
@@ -1987,7 +2119,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 다만 빠른 악구는 호른에 잘 맞지 않고 낮은 음역은 반응이 느리다고 한다.",
+   "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. TOR는 빠른 악구가 호른에 잘 맞지 않고, 중저음역과 저음역은 반응이 느리다고 한다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -2024,19 +2156,19 @@
    "verdict": "conditional",
    "approved_value": "가능. 빠른 악구는 잘 맞지 않음",
    "conditions": [
-    "낮은 음역은 반응이 느려 날렵한 텅잉에 어울리지 않는다(TOR)"
+    "중저음역과 저음역은 반응이 느려 날렵한 텅잉에 어울리지 않는다(TOR)"
    ],
-   "wording_rev": 2,
+   "wording_rev": 3,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 1,
+    "wording_rev": 2,
     "blind": {
      "question": "HN10",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
     "verdict": "restate",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -2077,6 +2209,34 @@
        "낮은 음역은 반응이 느려 날렵한 텅잉에 어울리지 않는다(TOR)"
       ]
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 restate(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토: TOR는 중저음역과 저음역이 느리다고 하는데 '낮은 음역'으로 좁혔다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 다만 빠른 악구는 호른에 잘 맞지 않고 낮은 음역은 반응이 느리다고 한다.",
+      "conditions": [
+       "낮은 음역은 반응이 느려 날렵한 텅잉에 어울리지 않는다(TOR)"
+      ],
+      "approved_value": "가능. 빠른 악구는 잘 맞지 않음"
+     },
+     "previous_statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 다만 빠른 악구는 호른에 잘 맞지 않고 낮은 음역은 반응이 느리다고 한다."
     }
    ],
    "technique": "multi_tonguing",
@@ -2267,15 +2427,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN12",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -2314,6 +2474,16 @@
       "approved_value": "반음은 전 음역. 온음은 더 어려움",
       "conditions": []
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "trill"
@@ -2452,7 +2622,7 @@
      "ref": "docs/ike/horn/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -2472,6 +2642,16 @@
      "to": "approved",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2547,7 +2727,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "현대 호른도 오른손을 벨에 넣고 분다. 손의 자리와 모양으로 음색과 음정을 다듬는다.",
+   "statement": "현대 호른도 오른손을 벨에 넣고 분다. 그 손으로 음색과 음정을 다듬는다.",
    "scope": "종류를 밝히지 않은 현대 밸브 호른",
    "basis": "direct",
    "premises": [],
@@ -2584,17 +2764,17 @@
    "verdict": "approved",
    "approved_value": "벨 속의 오른손이 기본",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "reviewed",
+    "state": "unreviewed",
     "wording_rev": 1,
     "blind": {
      "question": "HN15",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -2616,6 +2796,32 @@
      "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토: 손의 '모양'으로 다듬는다는 말은 실린 근거에 없다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "현대 호른도 오른손을 벨에 넣고 분다. 손의 자리와 모양으로 음색과 음정을 다듬는다.",
+      "conditions": [],
+      "approved_value": "벨 속의 오른손이 기본"
+     },
+     "previous_statement": "현대 호른도 오른손을 벨에 넣고 분다. 손의 자리와 모양으로 음색과 음정을 다듬는다."
     }
    ],
    "technique": "right_hand"
@@ -2691,19 +2897,19 @@
     "sounding_vs_fingered_semitones": 1
    },
    "conditions": [
-    "B♭관에서 온음의 2/3쯤 올라간다는 말은 Yamaha 한 단체의 것이다. TOR와 Stevens는 관을 나누지 않고 반음이라고 한다"
+    "B♭관의 폭은 Yamaha 한 단체의 말이다. TOR는 관을 나누지 않고 반음이라고 한다"
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN15",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
     "verdict": "restate",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -2743,6 +2949,35 @@
        "sounding_vs_fingered_semitones": 1
       },
       "conditions": []
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 restate(3번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토: 조건에 Stevens가 반음이라고 한다고 적었으나 원문에 없다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "손으로 벨을 완전히 막으면(핸드 스토핑) 날카로운 쇳소리가 나고 음이 올라간다. F관에서는 반음, B♭관에서는 온음의 2/3쯤이라고 한다. 운지 보정은 연주자가 하므로 악보에는 원하는 음을 그대로 적고 +로 표시한다.",
+      "conditions": [
+       "B♭관에서 온음의 2/3쯤 올라간다는 말은 Yamaha 한 단체의 것이다. TOR와 Stevens는 관을 나누지 않고 반음이라고 한다"
+      ],
+      "approved_value": {
+       "sounding_vs_fingered_semitones": 1
+      }
      }
     }
    ],
@@ -2852,7 +3087,7 @@
      "ref": "docs/ike/horn/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -2891,6 +3126,16 @@
       ],
       "evidence": 2
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "half_stop"
@@ -2959,7 +3204,7 @@
      "ref": "docs/ike/horn/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/horn/review.json#comparison"
+    "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
     {
@@ -2995,6 +3240,16 @@
       "conditions": [],
       "evidence": 3
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "mute",
