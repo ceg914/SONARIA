@@ -4,7 +4,7 @@
  "instrument": "horn",
  "profile_id": "profile.horn.modern_double_f_bflat",
  "default_subject": "현대 F/B♭ 더블 호른",
- "revision": 3,
+ "revision": 4,
  "revision_history": [
   {
    "revision": 1,
@@ -14,12 +14,17 @@
   {
    "revision": 2,
    "date": "2026-12-25",
-   "what": "비교 검토 반영. 문장을 고친 주장: HRN-I-002, HRN-I-003, HRN-I-013, HRN-I-014, HRN-I-020, HRN-I-023, HRN-I-028, HRN-I-030, HRN-I-031. 근거나 조건을 더한 주장: "
+   "what": "비교 검토 반영. 문장을 고친 주장: HRN-I-003, HRN-I-013, HRN-I-014, HRN-I-020, HRN-I-023, HRN-I-028. 근거나 조건을 더한 주장: HRN-I-002, HRN-I-030, HRN-I-031"
   },
   {
    "revision": 3,
    "date": "2026-12-25",
    "what": "첫 재검토 반영. 고친 주장: HRN-I-002, HRN-I-004, HRN-I-015, HRN-I-027, HRN-I-020, HRN-I-028"
+  },
+  {
+   "revision": 4,
+   "date": "2026-12-25",
+   "what": "둘째 재검토 반영. HRN-I-020, HRN-I-028을 보류로 내림. 문장은 그대로"
   }
  ],
  "baseline": {
@@ -257,7 +262,7 @@
    "instrument_claim": "HRN-I-020",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "yes",
+   "instrument": "unknown",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -341,7 +346,7 @@
    "instrument_claim": "HRN-I-028",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "yes",
+   "instrument": "unknown",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -504,14 +509,14 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN01",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "agree",
     "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
@@ -554,7 +559,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 restate(2번째 문장)",
+     "reason": "재검토 판정 restate(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -578,6 +583,16 @@
       }
      },
      "previous_statement": "옛 악보의 낮은음자리표는 한 옥타브 낮게 적어, 적는 음보다 완전4도 높게 난다. 옛 작곡가들은 F가 아닌 조로도 적었다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: 낮은음자리표 / 범위: 받아 둔 본문 106개 / 결과: 22곳. 현대식은 높은음자리표와 같은 관계라는 말과 옛 방식이 따로 있다는 말이 함께 나온다. 서로 어긋나지 않는다"
@@ -721,7 +736,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -780,14 +795,14 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN02",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "agree",
     "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
@@ -816,7 +831,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 restate(2번째 문장)",
+     "reason": "재검토 판정 restate(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -839,6 +854,16 @@
       "approved_value": 77
      },
      "previous_statement": "음역의 위끝을 적는 음 C6, 나는 음 F5(77)로 적은 자료가 셋이다. 그 위도 낼 수 있지만 힘과 안정이 줄어든다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -935,7 +960,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(2번째 문장)",
+     "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1592,7 +1617,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1706,7 +1731,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1776,14 +1801,14 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN09",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "agree",
     "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
@@ -1812,7 +1837,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 restate(2번째 문장)",
+     "reason": "재검토 판정 restate(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1834,6 +1859,16 @@
       "approved_value": "쉴 자리가 필요. 낮은 음과 f가 숨을 더 씀"
      },
      "previous_statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2153,21 +2188,21 @@
     }
    ],
    "conflicts": [],
-   "verdict": "conditional",
-   "approved_value": "가능. 빠른 악구는 잘 맞지 않음",
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [
     "중저음역과 저음역은 반응이 느려 날렵한 텅잉에 어울리지 않는다(TOR)"
    ],
    "wording_rev": 3,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 2,
+    "state": "reviewed",
+    "wording_rev": 3,
     "blind": {
      "question": "HN10",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "cannot_verify",
     "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
@@ -2215,7 +2250,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 restate(3번째 문장)",
+     "reason": "재검토 판정 restate(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2237,10 +2272,35 @@
       "approved_value": "가능. 빠른 악구는 잘 맞지 않음"
      },
      "previous_statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 다만 빠른 악구는 호른에 잘 맞지 않고 낮은 음역은 반응이 느리다고 한다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "둘째 재검토 판정 hold(3번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "held",
+     "reason": "둘째 재검토: 조건의 '날렵한 텅잉에 어울리지 않는다(TOR)'는 packet에서 확인할 수 없다. TOR 원문이 'somewhat slow to res…'에서 잘려 있다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "approved_value": "가능. 빠른 악구는 잘 맞지 않음"
+     }
     }
    ],
    "technique": "multi_tonguing",
-   "notes": "1초에 몇 번까지인지 말한 자료는 없다"
+   "notes": "1초에 몇 번까지인지 말한 자료는 없다",
+   "hold_reason": "not_reviewed",
+   "needed": "재검토를 두 번 했고 지금 문장과 조건에 agree를 받지 못했다. 다음 개정에서 이 제안으로 고쳐 다시 검토한다: 더블·트리플 텅잉으로 매우 빠른 아티큘레이션을 낼 수 있다. TOR는 빠른 악구가 호른에 잘 맞지 않고, 중저음역과 저음역은 반응이 다소 느리다고 한다."
   },
   {
    "id": "HRN-I-021",
@@ -2480,7 +2540,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2650,7 +2710,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(2번째 문장)",
+     "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2766,14 +2826,14 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "HN15",
      "match": "same",
      "ref": "docs/ike/horn/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "agree",
     "ref": "docs/ike/horn/review.json#reread"
    },
    "history": [
@@ -2802,7 +2862,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 restate(2번째 문장)",
+     "reason": "재검토 판정 restate(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2822,6 +2882,16 @@
       "approved_value": "벨 속의 오른손이 기본"
      },
      "previous_statement": "현대 호른도 오른손을 벨에 넣고 분다. 손의 자리와 모양으로 음색과 음정을 다듬는다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "right_hand"
@@ -2892,10 +2962,8 @@
      "resolved": true
     }
    ],
-   "verdict": "conditional",
-   "approved_value": {
-    "sounding_vs_fingered_semitones": 1
-   },
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [
     "B♭관의 폭은 Yamaha 한 단체의 말이다. TOR는 관을 나누지 않고 반음이라고 한다"
    ],
@@ -2956,7 +3024,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 restate(3번째 문장)",
+     "reason": "재검토 판정 restate(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2979,10 +3047,37 @@
        "sounding_vs_fingered_semitones": 1
       }
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "둘째 재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "held",
+     "reason": "둘째 재검토: 배포되는 값과 조건만 읽으면 값 1이 F관의 값이라는 것과 B♭관의 폭이 얼마인지 알 수 없다. 그 내용은 범위에만 있다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "approved_value": {
+       "sounding_vs_fingered_semitones": 1
+      }
+     }
     }
    ],
    "technique": "hand_stop",
-   "notes": "끝나면 o로 푼다. 물리적으로는 한 단계 아래 배음보다 조금 높아지는 것이라고 한다(Yamaha)"
+   "notes": "끝나면 o로 푼다. 물리적으로는 한 단계 아래 배음보다 조금 높아지는 것이라고 한다(Yamaha)",
+   "hold_reason": "not_reviewed",
+   "needed": "재검토를 두 번 했고 지금 문장과 조건에 agree를 받지 못했다. 다음 개정에서 이 제안으로 고쳐 다시 검토한다: 문장은 그대로 둔다. 조건: '값 1은 F관의 값이다. Yamaha는 B♭관에서는 온음의 2/3쯤 올라간다고 한다(한 단체의 말). TOR는 관을 나누지 않고 반음이라고 한다.'"
   },
   {
    "id": "HRN-I-029",
@@ -3132,7 +3227,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 agree(2번째 문장)",
+     "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -3246,7 +3341,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(2번째 문장)",
+     "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"

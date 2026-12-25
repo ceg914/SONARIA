@@ -14,7 +14,7 @@
   {
    "revision": 2,
    "date": "2026-12-25",
-   "what": "비교 검토 반영. 문장을 고친 주장: TRP-I-001, TRP-I-002, TRP-I-013, TRP-I-017, TRP-I-021, TRP-I-026, TRP-I-029, TRP-I-030. 근거나 조건을 더한 주장: "
+   "what": "비교 검토 반영. 문장을 고친 주장: TRP-I-017, TRP-I-026, TRP-I-029, TRP-I-030. 근거나 조건을 더한 주장: TRP-I-001, TRP-I-002, TRP-I-013, TRP-I-021"
   },
   {
    "revision": 3,
@@ -458,7 +458,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(2번째 문장)",
+     "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -584,7 +584,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(2번째 문장)",
+     "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1502,7 +1502,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 hold(2번째 문장)",
+     "reason": "재검토 판정 hold(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1657,14 +1657,14 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TR09",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "agree",
     "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
@@ -1693,7 +1693,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 restate(2번째 문장)",
+     "reason": "재검토 판정 restate(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1715,6 +1715,16 @@
       "approved_value": "쉴 자리가 필요. 낮은 음과 f가 숨을 더 씀"
      },
      "previous_statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -1888,7 +1898,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -1907,6 +1917,16 @@
       "conditions": [],
       "approved_value": "높은 음은 피로가 큼. 쉼이 중요"
      }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "notes": "15초라는 값은 TOR 하나가 예로 든 것이다. 규칙의 숫자로 쓰지 않는다"
@@ -2172,14 +2192,14 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TR11",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "agree",
     "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
@@ -2222,7 +2242,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 restate(2번째 문장)",
+     "reason": "재검토 판정 restate(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2242,6 +2262,16 @@
       "approved_value": "슬러로 적음"
      },
      "previous_statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. 악보에 슬러가 없으면 연주자는 음을 다시 끊는다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "legato"
@@ -2297,14 +2327,14 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TR12",
      "match": "same",
      "ref": "docs/ike/trumpet/blind.json"
     },
-    "verdict": "restate",
+    "verdict": "agree",
     "ref": "docs/ike/trumpet/review.json#reread"
    },
    "history": [
@@ -2333,7 +2363,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 restate(2번째 문장)",
+     "reason": "재검토 판정 restate(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2353,6 +2383,16 @@
       "approved_value": "밸브와 입술"
      },
      "previous_statement": "트릴은 밸브나 입술로 한다. 눌러야 할 밸브가 많을수록 다루기 어렵다."
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "둘째 재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "trill"
@@ -2536,7 +2576,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 agree(2번째 문장)",
+     "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2714,7 +2754,7 @@
      "type": "reviewed",
      "from": "conditional",
      "to": "conditional",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -2993,7 +3033,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
@@ -3100,7 +3140,7 @@
      "type": "reviewed",
      "from": "approved",
      "to": "approved",
-     "reason": "재검토 판정 agree(3번째 문장)",
+     "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"

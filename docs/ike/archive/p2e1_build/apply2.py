@@ -7,7 +7,7 @@ for inst in ('trumpet', 'horn'):
     B = Path(f'docs/ike/{inst}'); d, rl, pc = (json.loads((B/f).read_text()) for f in ('research.json', 'composition_rules.json', 'patch/patch_claims.json')); assert d['revision'] == 2
     by = {c['id']: c for c in d['claims']}; DATA[inst] = dict(B=B, d=d, rl=rl, pc=pc, by=by, t=[], r=[], p=[])
     for i, v in rr['claims'].items():
-        if i in by: by[i]['history'].append({'date': D, 'type': 'reviewed', 'from': by[i]['verdict'], 'to': by[i]['verdict'], 'reason': f"재검토 판정 {v['verdict']}({by[i]['wording_rev']+1}번째 문장)", 'by': '재검토 세션 1', 'criteria_version': 'v4', 'cause': 'none'}); by[i]['review'].update(state='reviewed', wording_rev=by[i]['wording_rev'], verdict='cannot_verify' if v['verdict'] == 'hold' else v['verdict'], ref=f'docs/ike/{inst}/review.json#reread')
+        if i in by: by[i]['history'].append({'date': D, 'type': 'reviewed', 'from': by[i]['verdict'], 'to': by[i]['verdict'], 'reason': f"재검토 판정 {v['verdict']}({by[i]['wording_rev']}번째 문장)", 'by': '재검토 세션 1', 'criteria_version': 'v4', 'cause': 'none'}); by[i]['review'].update(state='reviewed', wording_rev=by[i]['wording_rev'], verdict='cannot_verify' if v['verdict'] == 'hold' else v['verdict'], ref=f'docs/ike/{inst}/review.json#reread')
 W = lambda i: DATA['trumpet' if i[0] == 'T' else 'horn']
 def ch(i, why, st=None, cond=None, verdict=None, listed=True, **k):
     w = W(i); c = w['by'][i]; prev = {q: c.get(q) for q in ('statement', 'conditions', 'approved_value')}; frm = c['verdict']; ps = c['statement']

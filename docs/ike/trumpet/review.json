@@ -1,0 +1,520 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "trumpet",
+ "date": "2026-12-25",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션 하나가 두 악기를 한 묶음으로 봄",
+  "reread": "고친 것과 규칙의 근거를 인용문과 함께 받은 새 세션",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 24,
+  "changed_by_verdict": [
+   "TRP-I-017",
+   "TRP-I-026",
+   "TRP-I-029",
+   "TRP-I-030"
+  ],
+  "ratio": 0.167,
+  "limit": 0.3,
+  "within_limit": true,
+  "patch": {
+   "total": 13,
+   "changed": [
+    "TRP-E-001"
+   ],
+   "ratio": 0.077
+  },
+  "rules": {
+   "total": 19,
+   "changed": [
+    "TRP-R-09",
+    "TRP-R-10"
+   ],
+   "ratio": 0.105
+  },
+  "all_items": {
+   "total": 56,
+   "changed": [
+    "TRP-I-017",
+    "TRP-I-026",
+    "TRP-I-029",
+    "TRP-I-030",
+    "TRP-E-001",
+    "TRP-R-09",
+    "TRP-R-10"
+   ],
+   "ratio": 0.125
+  },
+  "reworded_after_review": [
+   "TRP-I-015",
+   "TRP-I-017",
+   "TRP-I-021",
+   "TRP-I-022",
+   "TRP-I-026",
+   "TRP-I-029",
+   "TRP-I-030"
+  ],
+  "evidence_or_condition_changed": [
+   "TRP-I-001",
+   "TRP-I-002",
+   "TRP-I-013"
+  ],
+  "note": "합격 여부는 악기 주장의 비율로 정한다. 음원 주장과 규칙의 비율도 함께 적는다. 보류 주장은 분모에 없다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_brass.txt",
+  "usage": {
+   "seconds": 173,
+   "new_tokens": 127563,
+   "output_tokens": 29272
+  },
+  "shared_with": "trumpet, horn",
+  "claims": {
+   "TRP-I-001": {
+    "verdict": "agree"
+   },
+   "TRP-I-002": {
+    "verdict": "agree",
+    "note": "52(E3)는 다시 계산해도 맞다. 조율관을 늘인 적는 음 F3 예외는 메모에만 있으니 조건 칸에도 두면 좋다."
+   },
+   "TRP-I-003": {
+    "verdict": "agree",
+    "note": "E6(Hugill)과 Stevens의 E5(C3=가운데 도 표기)는 같은 음이고, 나는 음 D6=86이다."
+   },
+   "TRP-I-005": {
+    "verdict": "agree"
+   },
+   "TRP-I-008": {
+    "verdict": "agree"
+   },
+   "TRP-I-009": {
+    "verdict": "agree"
+   },
+   "TRP-I-010": {
+    "verdict": "agree"
+   },
+   "TRP-I-011": {
+    "verdict": "agree"
+   },
+   "TRP-I-012": {
+    "verdict": "agree"
+   },
+   "TRP-I-013": {
+    "verdict": "agree",
+    "note": "붙은 인용문은 '높을수록 커진다'를 직접 말하지 않는다. texts/tor_trumpet.txt의 'Although the loudness of the instrument definitely increases the higher it gets'를 근거에 더하는 것이 좋다."
+   },
+   "TRP-I-015": {
+    "verdict": "agree",
+    "note": "'낮은 음·센 소리'는 TOR 한 단체의 문장이다. Stevens는 숨 쉴 자리가 필요하다는 앞 문장만 받친다."
+   },
+   "TRP-I-017": {
+    "verdict": "restate",
+    "problem": "'쉬는 자리가 다른 악기보다 더 중요하다'는 원문에서 금관 전체를 비금관 악기와 견준 말이다. 트럼펫 문장으로 적으면 다른 금관보다 더 중요하다는 뜻으로 읽힌다.",
+    "evidence": "Periods of rest are far more essential for brass than for other instruments! (texts/tor_introduction.txt)",
+    "proposed_statement": "높은 음은 특히 힘들고 지친다. 금관은 다른 악기보다 쉬는 자리가 훨씬 중요하다."
+   },
+   "TRP-I-019": {
+    "verdict": "agree"
+   },
+   "TRP-I-020": {
+    "verdict": "agree",
+    "note": "'길게 이으면 매우 어렵다'는 Stevens 한 단체의 말이다."
+   },
+   "TRP-I-021": {
+    "verdict": "agree",
+    "note": "'슬러가 없으면 다시 끊는다'는 Stevens 한 단체의 말이다."
+   },
+   "TRP-I-022": {
+    "verdict": "agree"
+   },
+   "TRP-I-024": {
+    "verdict": "agree"
+   },
+   "TRP-I-025": {
+    "verdict": "agree",
+    "note": "'효과가 크다'는 Stevens 한 단체의 말이고, 원문은 'As with all brass'이다."
+   },
+   "TRP-I-026": {
+    "verdict": "restate",
+    "problem": "근거는 '미국의 고전 금관 주자'가 아껴 쓴다는 말이다. 문장은 이를 고전 음악 전체의 트럼펫 관습으로 넓혔다. 조건 칸에만 한정이 있다.",
+    "evidence": "American classical brass players use vibrato sparingly, occasionally adding a touch to a lyric line. (texts/tor_introduction.txt)",
+    "proposed_statement": "비브라토를 쓸 수 있다. 미국의 고전 금관 주자는 아껴 쓴다고 한다."
+   },
+   "TRP-I-027": {
+    "verdict": "agree",
+    "note": "메모의 '가장 큰 소리'는 원문이 'tends to be the loudest mute'이다. '대체로 가장 큰'으로 적는 것이 맞다."
+   },
+   "TRP-I-028": {
+    "verdict": "agree"
+   },
+   "TRP-I-029": {
+    "verdict": "restate",
+    "problem": "TOR가 말한 것은 배음(partials)이 한 옥타브 높다는 것이다. '한 옥타브 높게 난다'는 음역이나 이조 관계로 읽힌다. Hugill은 보통 음역에 차이가 없다고 적는다. '다른 악기로 다룬다'는 인용문에 없다.",
+    "evidence": "with partials sounding an octave higher than that instrument (texts/tor_trumpet.txt) / There is normally no difference in range between a Bb trumpet and a piccolo trumpet (texts/hug_trumpet_range.txt)",
+    "proposed_statement": "B♭ 피콜로 트럼펫은 관 길이가 표준 B♭ 트럼펫의 절반이고 배음이 한 옥타브 높다. 보통 쓰는 음역에는 차이가 없다고 적은 자료도 있다.",
+    "proposed_scope": "B♭ 피콜로 트럼펫. 기본 대상이 아니다"
+   },
+   "TRP-I-030": {
+    "verdict": "restate",
+    "problem": "원문은 '일반적으로 2~4대'이다. 문장은 '보통'이 빠져 4대를 상한처럼 말한다. Hugill은 크게 늘린 편성도 있다고 적는다.",
+    "evidence": "There are generally two to four trumpets in an orchestra. (texts/tormod_om_trumpet.txt) / including massively expanded groupings where required (texts/hug_section_brass.txt)",
+    "proposed_statement": "관현악에서는 트럼펫 세 대가 흔하다. 보통 두 대에서 네 대를 쓴다."
+   },
+   "TRP-I-031": {
+    "verdict": "agree"
+   }
+  },
+  "patch": {
+   "TRP-P-001": {
+    "verdict": "agree"
+   },
+   "TRP-P-002": {
+    "verdict": "agree"
+   },
+   "TRP-P-003": {
+    "verdict": "agree"
+   },
+   "TRP-E-001": {
+    "verdict": "restate",
+    "problem": "'다섯 패치 모두 20센트 안'은 같은 문장의 스타카토 짧은 음 최대 31.6센트(measurements.json tr_stac.short_worst_abs_cents)와 어긋난다.",
+    "proposed_statement": "지속음 넷의 음높이는 평균율에서 최대 6.7센트다. 스타카토는 판정한 건반에서 최대 12.9센트이고, 짧은 음으로 분류한 건반에서는 최대 31.6센트다."
+   },
+   "TRP-E-002": {
+    "verdict": "agree"
+   },
+   "TRP-E-003": {
+    "verdict": "agree"
+   },
+   "TRP-E-004": {
+    "verdict": "agree"
+   },
+   "TRP-E-005": {
+    "verdict": "agree"
+   },
+   "TRP-E-006": {
+    "verdict": "agree"
+   },
+   "TRP-E-007": {
+    "verdict": "agree"
+   },
+   "TRP-E-008": {
+    "verdict": "agree"
+   },
+   "TRP-E-009": {
+    "verdict": "agree"
+   },
+   "TRP-E-010": {
+    "verdict": "agree"
+   }
+  },
+  "rules": {
+   "TRP-R-01": {
+    "verdict": "agree"
+   },
+   "TRP-R-02": {
+    "verdict": "agree"
+   },
+   "TRP-R-03": {
+    "verdict": "agree"
+   },
+   "TRP-R-04": {
+    "verdict": "agree"
+   },
+   "TRP-R-05": {
+    "verdict": "agree",
+    "problem": "setting이 solo라 합주에서는 숨 점검이 빠질 수 있다. 근거 주장은 독주에 한정되지 않으니 칸의 뜻을 확인해야 한다."
+   },
+   "TRP-R-06": {
+    "verdict": "agree"
+   },
+   "TRP-R-07": {
+    "verdict": "agree"
+   },
+   "TRP-R-08": {
+    "verdict": "agree"
+   },
+   "TRP-R-09": {
+    "verdict": "restate",
+    "problem": "근거는 '눌러야 하는 밸브의 수'인데 규칙은 '바뀌는 밸브의 수'를 센다. 값이 달라진다. 온음 밸브 트릴 문제는 TOR의 금관 전체 말이며 주장 문장에는 없다.",
+    "proposed_rule": "트릴에서 눌러야 하는 밸브가 많을수록 어렵다고 알린다. 밸브 금관 전체를 말한 자료(TOR)에 따르면, 배음이 촘촘한 음역의 온음 밸브 트릴은 다른 배음으로 미끄러질 수 있다."
+   },
+   "TRP-R-10": {
+    "verdict": "restate",
+    "problem": "낮은 음역의 어려움은 Stevens의 말이다. TOR는 하프 밸브 글리산도가 다소 부정확해도 효과적이고 배음 글리산도가 덜 효과적이라고 한다. 규칙에는 이 상충이 빠졌다.",
+    "proposed_rule": "글리산도는 음역에 따라 방법이 다르다고 알린다. 낮은 음역은 하프 밸브, 높은 음역은 배음을 훑는다. 어느 쪽이 더 잘 되는지는 자료가 갈린다고 알린다."
+   },
+   "TRP-R-11": {
+    "verdict": "agree"
+   },
+   "TRP-R-12": {
+    "verdict": "agree"
+   },
+   "TRP-R-13": {
+    "verdict": "agree"
+   },
+   "TRE-R-01": {
+    "verdict": "agree"
+   },
+   "TRE-R-02": {
+    "verdict": "agree"
+   },
+   "TRE-R-03": {
+    "verdict": "agree"
+   },
+   "TRE-R-04": {
+    "verdict": "agree",
+    "problem": "근거 TRP-E-005는 지속음 넷의 값이다. '지속음·약음기 패치에서'라고 적으면 더 정확하다."
+   },
+   "TRE-R-05": {
+    "verdict": "agree"
+   },
+   "TRE-R-06": {
+    "verdict": "agree"
+   }
+  },
+  "common": {
+   "BRS-01": {
+    "verdict": "agree"
+   },
+   "BRS-02": {
+    "verdict": "agree"
+   },
+   "BRS-03": {
+    "verdict": "agree"
+   },
+   "BRS-04": {
+    "verdict": "agree"
+   },
+   "BRS-05": {
+    "verdict": "agree"
+   },
+   "BRS-06": {
+    "verdict": "agree"
+   },
+   "BRS-07": {
+    "verdict": "agree"
+   },
+   "BRS-08": {
+    "verdict": "agree"
+   },
+   "BRS-09": {
+    "verdict": "agree"
+   },
+   "BRS-10": {
+    "verdict": "agree"
+   }
+  },
+  "mixing": [
+   "TRP-I-029: 배음의 높이(피콜로)와 음역·나는 음의 높이가 섞여 읽힌다.",
+   "TRP-I-017: 금관 전체와 비금관의 비교가 트럼펫의 비교처럼 읽힌다.",
+   "TRP-E-001: 긴 음의 판정값(20센트 안)과 짧은 음의 값(31.6센트)이 한 문장에 섞였다."
+  ],
+  "release": [
+   "두 배포 데이터의 techniques: 승인·조건부 연주법 주장이 unconfirmed에 있고 values에 없는 연주법의 제안을 금지한다. 그런데 TRP-R-07~12, HRN-R-09~12는 연주법을 제안한다. application이 규칙보다 먼저라 규칙이 막히거나 서로 어긋난다.",
+   "trumpet_rel transposition -2: conditions가 비어 'B♭ 트럼펫만, C 트럼펫은 적는 대로'라는 범위가 사라진다.",
+   "range_general_midi의 아래끝(52, 35): 트럼펫 52에는 조건이 없어 페달 톤·조율관 예외가 사라진다. 호른 35에는 34로 보는 자료가 있다는 말이 없다.",
+   "range_general_midi의 위끝(86, 77): 조건을 읽지 않으면 물리적 상한으로 읽힐 수 있다."
+  ],
+  "missing": [
+   "피콜로와 B♭ 트럼펫의 음역에 차이가 없다는 Hugill의 말이 TRP-I-029의 상충 칸에 없다. 반증 탐색 설명에만 있다."
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "TRP-I-001": [
+    "비교 검토: 배포되는 값에 B♭ 트럼펫만이라는 조건이 없었다. 문장은 그대로"
+   ],
+   "TRP-I-002": [
+    "비교 검토: 배포되는 값에 페달 톤과 조율관의 예외가 없었다. 문장은 그대로"
+   ],
+   "TRP-I-013": [
+    "비교 검토: 높을수록 커진다고 직접 말하는 문장을 더했다. 문장은 그대로",
+    "재검토: '높을수록 커진다'와 '보표 위에서는 여리게 불기가 매우 어렵다'를 직접 말하는 것은 TOR 한 단체뿐이라 T2에 못 미친다."
+   ],
+   "TRP-I-015": [
+    "재검토: '낮은 음과 센 소리가 숨을 더 쓴다'는 TOR만 말하는데 두 단체가 말한 것처럼 읽힌다."
+   ],
+   "TRP-I-017": [
+    "비교 검토: 금관 전체를 비금관과 견준 말을 트럼펫의 말처럼 적었다",
+    "재검토: 높은 음이 힘들다는 둘째 단체의 근거를 이 주장에도 달았다"
+   ],
+   "TRP-I-021": [
+    "비교 검토: 검토 뒤 스스로 찾음. 인용 위치가 호른 절이었다. 같은 문장이 있는 트럼펫 절로 바로잡음. 문장은 그대로",
+    "재검토: '슬러가 없으면 다시 끊는다'는 Stevens만 말한다."
+   ],
+   "TRP-I-022": [
+    "재검토: '밸브가 많을수록 어렵다'는 Stevens만 말한다. 규칙 TRP-R-09가 쓰는 TOR의 온음 트릴 내용은 주장 문장에 없다."
+   ],
+   "TRP-I-026": [
+    "비교 검토: 미국의 고전 금관 주자 이야기를 고전 음악 전체로 넓혔다"
+   ],
+   "TRP-I-029": [
+    "비교 검토: 배음이 한 옥타브 높다는 말을 음역이나 이조의 말로 읽을 수 있다"
+   ],
+   "TRP-I-030": [
+    "비교 검토: 원문은 '일반적으로'이다. 네 대를 상한처럼 적었다"
+   ]
+  },
+  "not_accepted": {
+   "techniques 칸의 미확인 표시": "배포 도구의 표시 방식이다. 도구를 고치지 않고 규칙 파일의 defaults.techniques에 읽는 법을 적음"
+  }
+ },
+ "after_limit": {
+  "note": "재검토는 두 번까지라 더 읽히지 않았다. 악기 주장은 보류로 내렸고, 음원 쪽은 검토가 준 문장을 그대로 옮기고 숫자를 시험으로 확인했다",
+  "held": [
+   "TRP-I-013"
+  ],
+  "adopted_without_reread": [],
+  "removed_rules": [
+   "TRP-R-04"
+  ]
+ },
+ "cumulative": {
+  "claims": [
+   "TRP-I-013",
+   "TRP-I-015",
+   "TRP-I-017",
+   "TRP-I-021",
+   "TRP-I-022",
+   "TRP-I-026",
+   "TRP-I-029",
+   "TRP-I-030"
+  ],
+  "ratio": 0.333,
+  "note": "비교 검토와 재검토를 합쳐 한 번이라도 agree가 아니었던 악기 주장. 합격 기준에는 쓰지 않는 참고값이다"
+ },
+ "reread": [
+  {
+   "prompt": "docs/ike/prompts/reread_brass.txt",
+   "usage": {
+    "seconds": 151,
+    "new_tokens": 61548,
+    "output_tokens": 25228
+   },
+   "claims": {
+    "TRP-I-001": {
+     "verdict": "agree"
+    },
+    "TRP-I-002": {
+     "verdict": "agree"
+    },
+    "TRP-I-013": {
+     "verdict": "hold",
+     "problem": "'높을수록 커진다'와 '보표 위에서는 여리게 불기가 매우 어렵다'를 직접 말하는 것은 TOR 한 단체뿐이라 T2에 못 미친다.",
+     "evidence": "Stevens의 'In the highest register ... a lot of air pressure to achieve the note'는 음을 내는 데 드는 힘 이야기다. 'Brilliant and Strident (B5-E5)'는 음색 이야기다. 둘 다 높을수록 커진다거나 여리게 불기 어렵다고 말하지 않는다.",
+     "proposed_statement": "TOR에 따르면 높을수록 소리가 커지고, 보표 위에서는 여리게 불기가 매우 어렵다.",
+     "note": "제안 문장은 T3·조건부로 낮출 때 쓴다."
+    },
+    "TRP-I-015": {
+     "verdict": "restate",
+     "problem": "'낮은 음과 센 소리가 숨을 더 쓴다'는 TOR만 말하는데 두 단체가 말한 것처럼 읽힌다.",
+     "evidence": "Stevens 08a는 숨 쉴 시간을 두라고만 한다. 'Low notes use more air'와 'f passages will require twice as many breaths'는 모두 TOR다.",
+     "proposed_statement": "금관은 숨을 쉴 자리를 악보에 두어야 한다. TOR는 낮은 음과 센 소리가 숨을 더 쓴다고 한다."
+    },
+    "TRP-I-017": {
+     "verdict": "agree",
+     "note": "높은 음이 힘들다는 쪽의 둘째 단체 근거는 TRP-I-013에 실린 Stevens 'In the highest register ... a lot of air pressure'이므로 이 주장에도 달아야 한다. '지친다'와 '다른 악기보다 훨씬'은 TOR의 표현이고, Stevens 08a는 목관과 견준다."
+    },
+    "TRP-I-021": {
+     "verdict": "restate",
+     "problem": "'슬러가 없으면 다시 끊는다'는 Stevens만 말한다.",
+     "evidence": "Hugill은 'Legato is played without tonguing'만 말한다. 슬러가 없을 때의 연주는 Stevens 10의 문장이고, 08a도 같은 단체다.",
+     "proposed_statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. Stevens에 따르면 악보에 슬러가 없으면 연주자는 음을 다시 끊는다."
+    },
+    "TRP-I-022": {
+     "verdict": "restate",
+     "problem": "'밸브가 많을수록 어렵다'는 Stevens만 말한다. 규칙 TRP-R-09가 쓰는 TOR의 온음 트릴 내용은 주장 문장에 없다.",
+     "evidence": "Stevens: 'the more pistons that need to be depressed ... the more awkward'. TOR는 배음이 가까운 음역의 온음 밸브 트릴을 말하며 밸브 수는 말하지 않는다.",
+     "proposed_statement": "트릴은 밸브나 입술로 한다. Stevens는 눌러야 할 밸브가 많을수록 다루기 어렵다고 한다. TOR는 밸브 금관 전체에 대해, 배음이 가까운 음역의 온음 밸브 트릴은 다른 배음으로 넘어갈 수 있다고 한다."
+    },
+    "TRP-I-024": {
+     "verdict": "agree",
+     "note": "조건의 'TOR는 하프 밸브가 조금 부정확해도 효과적'이라는 부분은 이 묶음의 원문에서 확인할 수 없다. 'harmonic glisses are less effective'만 확인된다."
+    },
+    "TRP-I-026": {
+     "verdict": "agree"
+    },
+    "TRP-I-029": {
+     "verdict": "agree",
+     "note": "TOR 원문은 '관 길이'가 아니라 'half the size'다. Hugill의 'normally no difference in range'는 '대개 음역 차이가 없다'가 더 가깝고, 4밸브 악기는 예외라고 덧붙인다."
+    },
+    "TRP-I-030": {
+     "verdict": "agree",
+     "note": "'두 대에서 네 대'는 OM의 말이다. 세 대가 흔하다는 Hugill의 말에는 'Probably'가 붙어 있다."
+    },
+    "TRP-E-001": {
+     "verdict": "agree",
+     "note": "'지속음 넷'에는 약음기 패치 둘이 들어 있다."
+    },
+    "TRP-E-005": {
+     "verdict": "restate",
+     "problem": "실린 측정값은 CC11·CC7·CC1의 음량 변화(dB)뿐이다. 음색이 그대로인지는 확인할 수 없다. 'CC로 나지 않는다'는 재 본 세 CC보다 넓다.",
+     "evidence": "cc_drop_db: 지속음 넷에서 CC11·CC7은 20.1 dB, CC1은 0.0 dB. 음색(스펙트럼) 측정값은 없다.",
+     "proposed_statement": "누르는 동안 CC11과 CC7은 크기를 바꾸고(127에서 40으로 20.1 dB) CC1은 크기 반응이 없다. | 한계: 지속음 패치 넷의 값이다. 음색 변화는 이 측정값으로 확인하지 않았고, 다른 CC는 재지 않았다. 스타카토는 짧아서 판정하지 않는다"
+    },
+    "TRP-E-011": {
+     "verdict": "agree"
+    }
+   },
+   "rules": {
+    "TRP-R-09": {
+     "verdict": "restate",
+     "problem": "밸브 수에 관한 말은 Stevens만의 것인데 출처 표시가 없다. TOR의 온음 트릴 내용은 TRP-I-022 문장에도 넣어야 규칙이 주장보다 넓지 않다.",
+     "proposed_rule": "Stevens에 따르면 트릴에서 눌러야 하는 밸브가 많을수록 어렵다고 알린다. 밸브 금관 전체를 말한 자료(TOR)에 따르면, 배음이 촘촘한 음역의 온음 밸브 트릴은 다른 배음으로 미끄러질 수 있다."
+    },
+    "TRP-R-10": {
+     "verdict": "agree"
+    },
+    "TRE-R-04": {
+     "verdict": "weaken",
+     "problem": "음색이 따라오지 않는다는 것은 실린 음량 측정값만으로 확인할 수 없다.",
+     "proposed_rule": "지속음과 약음기 패치에서 한 음 안의 크레셴도는 CC11로 크기를 바꿔 낸다. 음색 변화까지 난다고 말하지 않는다."
+    },
+    "TRP-R-05": {
+     "verdict": "restate",
+     "problem": "낮고 센 대목 이야기는 TOR만의 것이고 금관 전체에 대한 말이다.",
+     "proposed_rule": "긴 악구에 숨 쉴 자리가 있는지 살핀다. 금관 전체를 말한 TOR에 따르면 낮은 음과 센 대목에서 더 자주 필요하다고 알린다."
+    }
+   }
+  },
+  {
+   "prompt": "docs/ike/prompts/reread2_brass.txt",
+   "usage": {
+    "seconds": 65,
+    "new_tokens": 26001,
+    "output_tokens": 10716
+   },
+   "claims": {
+    "TRP-I-015": {
+     "verdict": "agree"
+    },
+    "TRP-I-017": {
+     "verdict": "agree"
+    },
+    "TRP-I-021": {
+     "verdict": "agree"
+    },
+    "TRP-I-022": {
+     "verdict": "agree"
+    },
+    "TRP-E-005": {
+     "verdict": "agree"
+    }
+   },
+   "rules": {
+    "TRP-R-05": {
+     "verdict": "agree"
+    },
+    "TRP-R-09": {
+     "verdict": "agree"
+    },
+    "TRE-R-04": {
+     "verdict": "agree"
+    }
+   }
+  }
+ ]
+}

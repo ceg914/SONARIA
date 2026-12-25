@@ -1,0 +1,780 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "trumpet",
+ "profile_id": "profile.trumpet.b_flat_valved",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "7ff86f994f01249272573b4618105f25023ca62e975e72a2534d1f89eaf562f6",
+  "revision": 3
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "TRP-I-001",
+    "field": "transposition_semitones",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "B♭ 트럼펫은 적는 음보다 장2도(반음 2개) 낮은 음이 난다.",
+    "value": -2,
+    "scope": "B♭ 트럼펫. C 트럼펫은 적는 대로 난다",
+    "conditions": [
+     "B♭ 트럼펫의 값이다. C 트럼펫은 적는 대로 난다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-002",
+    "field": "range_general_midi[0]",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "밸브만으로 내는 가장 낮은 음은 적는 음 F♯3, 나는 음 E3(52)이다. 페달 톤은 넣지 않은 값이다.",
+    "value": 52,
+    "scope": "B♭ 트럼펫, 조율관을 늘이지 않은 보통 상태",
+    "conditions": [
+     "페달 톤과 조율관을 늘여 내는 음은 넣지 않은 값이다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-003",
+    "field": "range_general_midi[1]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "음역의 위끝을 적는 음 E6, 나는 음 D6(86)으로 적은 자료가 둘 있다. 누구나 편하게 내는 음은 아니다.",
+    "value": 86,
+    "scope": "B♭ 트럼펫",
+    "conditions": [
+     "정해진 물리적 위끝이 아니다. 연주자에 따라 달라진다(TOR)",
+     "적는 음 C6 위에서는 둥근 소리가 줄고, 대부분의 관현악 주자는 적는 음 D6 위를 편하게 여기지 않는다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-008",
+    "field": "physical_limits.sound_source",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "입술을 마우스피스에 대고 떨어 소리를 낸다.",
+    "value": "입술 떨림",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-009",
+    "field": "physical_limits.pitch_selection",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "음높이는 밸브로 정한 관 길이와, 입술로 고른 배음 두 가지로 정해진다.",
+    "value": "관 길이 × 배음",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-010",
+    "field": "structure.valves",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "밸브는 보통 세 개다. 누르면 관이 길어져 음이 1번은 온음, 2번은 반음, 3번은 온음 반만큼 낮아진다.",
+    "value": {
+     "valve_1": -2,
+     "valve_2": -1,
+     "valve_3": -3
+    },
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-011",
+    "field": "physical_limits.valve_combination",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "밸브를 함께 누르면 더한 길이가 정확히 맞지 않아 음정이 어긋난다. 1번과 3번, 셋을 다 누른 음은 높게 난다.",
+    "value": "조합하면 음이 높아짐",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [
+     "연주자가 조율관과 입술로 고친다. 고친 뒤의 음이 틀린다는 뜻은 아니다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-029",
+    "field": "structure.other_sizes",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "B♭ 피콜로 트럼펫은 관 길이가 표준 B♭ 트럼펫의 절반이고 배음이 한 옥타브 높다. 보통 쓰는 음역에는 차이가 없다고 적은 자료도 있다.",
+    "value": "배음이 한 옥타브 위. 음역이 한 옥타브 위라는 뜻이 아님",
+    "scope": "B♭ 피콜로 트럼펫. 기본 대상이 아니다",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-031",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "금관악기다. 금관 가운데 소프라노를 맡는다.",
+    "value": "금관악기",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "TRP-I-005",
+    "field": "physical_limits.extreme_high",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "재즈 리드 주자나 세션 연주자는 보통의 위끝보다 훨씬 높은 음도 낸다. 관현악 주자에게 기대할 음역은 아니다.",
+    "value": "주자에 따라 더 높음",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식). 전문 연주자",
+    "conditions": [
+     "재즈 리드·세션 연주자의 이야기다. TOR는 마우스피스와 주법이 다르다고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-012",
+    "field": "expression.timbre.low",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "적는 음 F♯3~C4쯤의 가장 낮은 음역은 몸집과 윤기가 모자라고 둔하다.",
+    "value": "둔하고 윤기가 적음",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-015",
+    "field": "breath",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "금관은 숨을 쉴 자리를 악보에 두어야 한다. TOR는 낮은 음과 센 소리가 숨을 더 쓴다고 한다.",
+    "value": "쉴 자리가 필요. 낮은 음과 f가 숨을 더 씀",
+    "scope": "금관 전체를 말하는 자료",
+    "conditions": [
+     "금관 전체를 말하는 자료만 있음. 트럼펫 한 종의 값이 아니다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-017",
+    "field": "difficulty.endurance",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "높은 음은 특히 힘들고 지친다. 금관은 다른 악기보다 쉬는 자리가 훨씬 중요하다.",
+    "value": "높은 음은 피로가 큼. 쉼이 중요",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-019",
+    "field": "technique_basics.tonguing",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "떼어 부는 음과 스타카토는 음마다 혀로 시작한다.",
+    "value": "음마다 텅잉",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-020",
+    "field": "techniques.multi_tonguing",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 아주 길게 이어 쓰는 것은 매우 어렵다.",
+    "value": "가능. 길게 이으면 매우 어려움",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-021",
+    "field": "techniques.legato",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. Stevens에 따르면 악보에 슬러가 없으면 연주자는 음을 다시 끊는다.",
+    "value": "슬러로 적음",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-022",
+    "field": "techniques.trill",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "트릴은 밸브나 입술로 한다. Stevens는 눌러야 할 밸브가 많을수록 다루기 어렵다고 한다. TOR는 밸브 금관 전체에 대해, 배음이 가까운 음역의 온음 밸브 트릴은 다른 배음으로 넘어갈 수 있다고 한다.",
+    "value": "밸브와 입술",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-024",
+    "field": "techniques.glissando",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "글리산도는 낮은 음역에서 하프 밸브로, 높은 음역에서 배음을 훑어 낸다.",
+    "value": "낮은 음역은 하프 밸브, 높은 음역은 배음",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [
+     "낮은 음역에서는 그럴듯하게 내기 어렵다고 한다(Stevens). TOR는 하프 밸브가 조금 부정확해도 효과적이고 배음 글리산도는 덜하다고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-025",
+    "field": "techniques.flutter",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "플러터 텅잉(혀를 굴리는 텅잉)을 할 수 있고 효과가 크다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-026",
+    "field": "techniques.vibrato",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "비브라토를 쓸 수 있다. 미국의 고전 금관 주자는 아껴 쓴다고 한다.",
+    "value": "가능. 미국 고전 주자는 아껴 쓴다고 함",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [
+     "TOR는 미국의 고전 금관 주자 이야기라고 밝힌다. 나라와 장르에 따라 다를 수 있다"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TRP-I-027",
+    "field": "techniques.mute",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "스트레이트, 컵, 하먼, 버킷, 플런저 약음기를 쓴다. 크기만 줄이는 것이 아니라 음색을 바꾼다.",
+    "value": [
+     "straight",
+     "cup",
+     "harmon",
+     "bucket",
+     "plunger"
+    ],
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-028",
+    "field": "physical_limits.mute_change",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "약음기를 끼우고 뺄 시간을 악보에 두어야 한다. 버킷처럼 큰 것은 더 걸린다.",
+    "value": "시간이 필요",
+    "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TRP-I-030",
+    "field": "expression.orchestral_use",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "관현악에서는 트럼펫 세 대가 흔하다. 보통 두 대에서 네 대를 쓴다.",
+    "value": "보통 2~4대",
+    "scope": "관현악",
+    "conditions": [],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TRP-I-001",
+     "field": "transposition_semitones",
+     "value": -2,
+     "conditions": [
+      "B♭ 트럼펫의 값이다. C 트럼펫은 적는 대로 난다"
+     ]
+    }
+   ]
+  },
+  "range_general_midi": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TRP-I-002",
+     "field": "range_general_midi[0]",
+     "value": 52,
+     "conditions": [
+      "페달 톤과 조율관을 늘여 내는 음은 넣지 않은 값이다"
+     ]
+    },
+    {
+     "claim_id": "TRP-I-003",
+     "field": "range_general_midi[1]",
+     "value": 86,
+     "conditions": [
+      "정해진 물리적 위끝이 아니다. 연주자에 따라 달라진다(TOR)",
+      "적는 음 C6 위에서는 둥근 소리가 줄고, 대부분의 관현악 주자는 적는 음 D6 위를 편하게 여기지 않는다"
+     ]
+    }
+   ]
+  },
+  "polyphony": {
+   "unconfirmed": [
+    "TRP-I-007"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "최대 동시 발음 수를 임의로 정하기",
+    "단선율 악기라고 말하기",
+    "미확인을 이유로 화음을 지우거나 줄이기"
+   ],
+   "instead": "voices의 texture와 max_voices를 따른다. 모르는 것은 모른다고 알리고, 사용자가 적은 화음은 그대로 둔다",
+   "voices": {
+    "texture": "unconfirmed",
+    "texture_claims": [],
+    "guide": "여러 음을 함께 낼 수 있는지 확인되지 않음. 단선율 악기라고도 다성 악기라고도 말하지 않는다. 사용자가 적은 화음은 그대로 두고, AI가 새 화음을 넣기 전에는 사용자에게 묻는다",
+    "max_voices": {
+     "status": "unconfirmed",
+     "guide": "최대 동시 발음 수를 모른다. 숫자를 정하지 않고, 음 수를 이유로 음을 지우거나 줄이지 않는다"
+    },
+    "patch_limit": {
+     "status": "unconfirmed",
+     "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"
+    },
+    "engine_limit": {
+     "status": "configured",
+     "value": 256,
+     "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"
+    },
+    "note": "멀티포닉스(TRP-I-007)는 보류다. 한 번에 한 음이라고 직접 말한 자료도 찾지 못했다"
+   }
+  },
+  "techniques": {
+   "unconfirmed": [
+    "TRP-I-014",
+    "TRP-I-019",
+    "TRP-I-020",
+    "TRP-I-021",
+    "TRP-I-022",
+    "TRP-I-023",
+    "TRP-I-024",
+    "TRP-I-025",
+    "TRP-I-026",
+    "TRP-I-027"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "TRP-I-006"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TRP-I-005",
+     "field": "physical_limits.extreme_high",
+     "value": "주자에 따라 더 높음",
+     "conditions": [
+      "재즈 리드·세션 연주자의 이야기다. TOR는 마우스피스와 주법이 다르다고 한다"
+     ]
+    },
+    {
+     "claim_id": "TRP-I-008",
+     "field": "physical_limits.sound_source",
+     "value": "입술 떨림",
+     "conditions": []
+    },
+    {
+     "claim_id": "TRP-I-009",
+     "field": "physical_limits.pitch_selection",
+     "value": "관 길이 × 배음",
+     "conditions": []
+    },
+    {
+     "claim_id": "TRP-I-011",
+     "field": "physical_limits.valve_combination",
+     "value": "조합하면 음이 높아짐",
+     "conditions": [
+      "연주자가 조율관과 입술로 고친다. 고친 뒤의 음이 틀린다는 뜻은 아니다"
+     ]
+    },
+    {
+     "claim_id": "TRP-I-028",
+     "field": "physical_limits.mute_change",
+     "value": "시간이 필요",
+     "conditions": []
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [
+    "TRP-I-016"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TRP-I-015",
+     "field": "breath",
+     "value": "쉴 자리가 필요. 낮은 음과 f가 숨을 더 씀",
+     "conditions": [
+      "금관 전체를 말하는 자료만 있음. 트럼펫 한 종의 값이 아니다"
+     ]
+    }
+   ]
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [
+    "TRP-I-004"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TRP-I-031",
+     "field": "family",
+     "value": "금관악기",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "음자리표를 자동으로 정하기"
+   ],
+   "instead": "사용자에게 묻는다"
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "brassy",
+   "label": "쿠이브레(brassy)",
+   "instrument_claim": "TRP-I-014",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "instrument_claim": "TRP-I-019",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "multi_tonguing",
+   "label": "더블·트리플 텅잉",
+   "instrument_claim": "TRP-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토·슬러",
+   "instrument_claim": "TRP-I-021",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "trill",
+   "label": "밸브 트릴",
+   "instrument_claim": "TRP-I-022",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "shake",
+   "label": "셰이크",
+   "instrument_claim": "TRP-I-023",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TRP-I-024",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "flutter",
+   "label": "플러터 텅잉",
+   "instrument_claim": "TRP-I-025",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "TRP-I-026",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mute",
+   "label": "약음기",
+   "instrument_claim": "TRP-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "TRP-I-004",
+   "statement": "가장 유연하고 날렵한 음역은 적는 음 C4~G5, 나는 음 B♭3~F5(58~77)이다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TRP-I-006",
+   "statement": "표준 음역 아래의 페달 톤도 낼 수 있지만 내기 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TRP-I-007",
+   "statement": "불면서 노래하거나 배음을 갈라 두 음을 함께 내는 특수 주법(멀티포닉스)이 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "두 음을 함께 낼 수 있다고 설명하는 비백과 단체 하나 더. 한 번에 한 음이라고 직접 말하는 자료도 찾지 못함"
+  },
+  {
+   "claim_id": "TRP-I-013",
+   "statement": "높을수록 소리가 커진다. 보표 위에서는 여리게 불기가 매우 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "높을수록 커지고 보표 위에서 여리게 불기 어렵다고 직접 말하는 비백과 단체 하나 더. 지금은 TOR뿐이다"
+  },
+  {
+   "claim_id": "TRP-I-014",
+   "statement": "거칠고 날카로운 \"brassy\" 소리(쿠이브레)는 f 이상에서만 난다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "한계(limit)는 이 악기를 직접 말하는 비백과 단체 둘이 필요"
+  },
+  {
+   "claim_id": "TRP-I-016",
+   "statement": "한 숨에 이어 불 수 있는 시간.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "초나 마디로 적은 비백과 단체 둘"
+  },
+  {
+   "claim_id": "TRP-I-018",
+   "statement": "큰 도약이 많은 악구는 다른 악기보다 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TRP-I-023",
+   "statement": "셰이크는 배음 사이를 입술로 빠르게 오가는 효과다. 부르는 범위는 자료마다 다르다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "셰이크의 뜻을 하나로 말하는 자료"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 23,
+  "groups": {
+   "hyperphysics": {
+    "used_by": 3,
+    "used_ratio": 0.13,
+    "fails_without": 1,
+    "fails_ratio": 0.043,
+    "claims": [
+     "TRP-I-001"
+    ]
+   },
+   "orchestre_metropolitain": {
+    "used_by": 2,
+    "used_ratio": 0.087,
+    "fails_without": 1,
+    "fails_ratio": 0.043,
+    "claims": [
+     "TRP-I-030"
+    ]
+   },
+   "philharmonia": {
+    "used_by": 14,
+    "used_ratio": 0.609,
+    "fails_without": 8,
+    "fails_ratio": 0.348,
+    "claims": [
+     "TRP-I-002",
+     "TRP-I-003",
+     "TRP-I-019",
+     "TRP-I-021",
+     "TRP-I-024",
+     "TRP-I-025",
+     "TRP-I-026",
+     "TRP-I-030"
+    ]
+   },
+   "stevens": {
+    "used_by": 14,
+    "used_ratio": 0.609,
+    "fails_without": 10,
+    "fails_ratio": 0.435,
+    "claims": [
+     "TRP-I-001",
+     "TRP-I-002",
+     "TRP-I-003",
+     "TRP-I-008",
+     "TRP-I-012",
+     "TRP-I-015",
+     "TRP-I-017",
+     "TRP-I-021",
+     "TRP-I-024",
+     "TRP-I-025"
+    ]
+   },
+   "tor": {
+    "used_by": 11,
+    "used_ratio": 0.478,
+    "fails_without": 5,
+    "fails_ratio": 0.217,
+    "claims": [
+     "TRP-I-012",
+     "TRP-I-015",
+     "TRP-I-017",
+     "TRP-I-026",
+     "TRP-I-029"
+    ]
+   },
+   "wikipedia": {
+    "used_by": 5,
+    "used_ratio": 0.217,
+    "fails_without": 0,
+    "fails_ratio": 0.0,
+    "claims": []
+   },
+   "yamaha": {
+    "used_by": 4,
+    "used_ratio": 0.174,
+    "fails_without": 1,
+    "fails_ratio": 0.043,
+    "claims": [
+     "TRP-I-008"
+    ]
+   }
+  }
+ }
+}

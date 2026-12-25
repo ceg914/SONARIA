@@ -71,7 +71,7 @@ for inst, i, name, f in (('trumpet', 'TRP-E-011', '트럼펫', 'tr_sus_export.js
 pk = ''; TX = Path('build/ike_brass/txt')
 for inst, w in DATA.items():
     assert not w['r'].BAD, w['r'].BAD
-    d = w['d']; d['revision'] = 2; d['revision_history'].append(dict(revision=2, date=D, what='비교 검토 반영. 문장을 고친 주장: '+', '.join(sorted(i for i in w['touched'] if w['by'][i]['wording_rev'])) + '. 근거나 조건을 더한 주장: '+', '.join(sorted(i for i in w['touched'] if not w['by'][i]['wording_rev']))))
+    d = w['d']; d['revision'] = 2; d['revision_history'].append(dict(revision=2, date=D, what='비교 검토 반영. 문장을 고친 주장: '+', '.join(sorted(i for i in w['touched'] if w['by'][i]['wording_rev'] > 1)) + '. 근거나 조건을 더한 주장: '+', '.join(sorted(i for i in w['touched'] if w['by'][i]['wording_rev'] == 1))))
     have = {s['source_id'] for s in d['sources']}; assert not {e['source_id'] for c in d['claims'] for e in c['evidence']} - have, 'source 추가 필요'
     (w['B']/'research.json').write_text(json.dumps(d, ensure_ascii=False, indent=1)); (w['B']/'composition_rules.json').write_text(json.dumps(w['rl'], ensure_ascii=False, indent=1)); (w['B']/'patch/patch_claims.json').write_text(json.dumps(w['pc'], ensure_ascii=False, indent=1))
     RR = {x['id']: x for x in w['rl']['rules'] + w['rl']['patch_rules']['rules']}; need = {x for i in w['rules'] for x in RR[i]['claims'] if x in w['by']}; sup = sorted(need - w['touched'])

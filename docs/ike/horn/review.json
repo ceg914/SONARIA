@@ -1,0 +1,617 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "horn",
+ "date": "2026-12-25",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션 하나가 두 악기를 한 묶음으로 봄",
+  "reread": "고친 것과 규칙의 근거를 인용문과 함께 받은 새 세션",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 28,
+  "changed_by_verdict": [
+   "HRN-I-003",
+   "HRN-I-013",
+   "HRN-I-020",
+   "HRN-I-023",
+   "HRN-I-028"
+  ],
+  "ratio": 0.179,
+  "limit": 0.3,
+  "within_limit": true,
+  "patch": {
+   "total": 12,
+   "changed": [],
+   "ratio": 0.0
+  },
+  "rules": {
+   "total": 18,
+   "changed": [
+    "HRN-R-04",
+    "HRN-R-05",
+    "HRN-R-10",
+    "HRN-R-12",
+    "HRE-R-04"
+   ],
+   "ratio": 0.278
+  },
+  "all_items": {
+   "total": 58,
+   "changed": [
+    "HRN-I-003",
+    "HRN-I-013",
+    "HRN-I-020",
+    "HRN-I-023",
+    "HRN-I-028",
+    "HRN-R-04",
+    "HRN-R-05",
+    "HRN-R-10",
+    "HRN-R-12",
+    "HRE-R-04"
+   ],
+   "ratio": 0.172
+  },
+  "reworded_after_review": [
+   "HRN-I-002",
+   "HRN-I-003",
+   "HRN-I-004",
+   "HRN-I-013",
+   "HRN-I-014",
+   "HRN-I-015",
+   "HRN-I-020",
+   "HRN-I-023",
+   "HRN-I-027",
+   "HRN-I-028"
+  ],
+  "evidence_or_condition_changed": [
+   "HRN-I-030",
+   "HRN-I-031"
+  ],
+  "note": "합격 여부는 악기 주장의 비율로 정한다. 음원 주장과 규칙의 비율도 함께 적는다. 보류 주장은 분모에 없다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_brass.txt",
+  "usage": {
+   "seconds": 173,
+   "new_tokens": 127563,
+   "output_tokens": 29272
+  },
+  "shared_with": "trumpet, horn",
+  "claims": {
+   "HRN-I-001": {
+    "verdict": "agree"
+   },
+   "HRN-I-002": {
+    "verdict": "agree"
+   },
+   "HRN-I-003": {
+    "verdict": "restate",
+    "problem": "페달 톤 경계를 F♯로만 단정했다. Hugill은 적는 F 아래를 페달이라 하고 Stevens는 적는 F를 음역 끝으로 둔다. 둘을 따르면 나는 음 B♭1(34)이다. 상충 칸에는 Hugill이 빠졌다.",
+    "evidence": "The notes below written F (C2-E2) are 'pedals' (texts/hug_horn_range.txt) / Range = F1-C5 (texts/st_10.txt) / down to written F♯, sounding B1 (texts/tor_horn_family.txt)",
+    "proposed_statement": "페달 톤을 뺀 음역의 아래끝은 자료에 따라 나는 음 B1(35, 적는 음 F♯2) 또는 그보다 반음 아래 B♭1(34, 적는 음 F2)이다."
+   },
+   "HRN-I-004": {
+    "verdict": "agree"
+   },
+   "HRN-I-005": {
+    "verdict": "agree",
+    "note": "TOR의 'p~mf에서 비교적 단단함'은 조건 칸에도 남기면 좋다."
+   },
+   "HRN-I-007": {
+    "verdict": "agree"
+   },
+   "HRN-I-008": {
+    "verdict": "agree"
+   },
+   "HRN-I-009": {
+    "verdict": "agree"
+   },
+   "HRN-I-010": {
+    "verdict": "agree"
+   },
+   "HRN-I-011": {
+    "verdict": "agree"
+   },
+   "HRN-I-013": {
+    "verdict": "restate",
+    "problem": "조건 칸은 Stevens의 낮은 두 구간만 옮겼다. 같은 표는 적는 음 F3~C5를 'Bright and Heroic'이라 한다. 이는 TOR가 어둡다고 한 D3~B3의 윗부분(F3~B3)과 부딪친다.",
+    "evidence": "Deep and Solid (C2-F2) … Bright and Heroic (F2-C4) (texts/st_10.txt, C3=가운데 도)",
+    "proposed_statement": "TOR에 따르면 중심 음역 아래(적는 음 D3~B3, 나는 음 G2~E3)는 소리가 어둡고 덜 또렷하다. 경계는 자료마다 다르며 Stevens는 적는 음 F3부터를 밝고 영웅적이라고 한다."
+   },
+   "HRN-I-014": {
+    "verdict": "agree",
+    "note": "'중심 음역'(적는 음 C4~C5)의 정의는 보류인 HRN-I-006에 있다. 문장에 '적는 음 C5 위(TOR)'를 넣으면 혼자서도 읽힌다. '여리게 불기 어렵다'는 TOR 한 단체의 말이다."
+   },
+   "HRN-I-015": {
+    "verdict": "agree",
+    "note": "'낮은 음·센 소리'는 TOR 한 단체의 문장이다."
+   },
+   "HRN-I-017": {
+    "verdict": "agree"
+   },
+   "HRN-I-019": {
+    "verdict": "agree"
+   },
+   "HRN-I-020": {
+    "verdict": "restate",
+    "problem": "조건이 낮은 음역만 말한다. TOR는 같은 쪽에서 빠른 악구 자체가 호른답지 않고 트럼펫 같은 또렷함이 없다고 한다. 이 예외가 빠졌다.",
+    "evidence": "Rapid passagework is not idiomatic to the horn, and fast music, even when played perfectly, lacks the brilliance and clarity it would have on the trumpet. (texts/tor_horn_family.txt)",
+    "proposed_statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 다만 빠른 악구는 호른에 잘 맞지 않고 낮은 음역은 반응이 느리다고 한다."
+   },
+   "HRN-I-022": {
+    "verdict": "agree"
+   },
+   "HRN-I-023": {
+    "verdict": "restate",
+    "problem": "'위쪽 음역에서는 입술 트릴도 쓴다'는 원문보다 좁다. Hugill은 위와 중간 음역이라 하고, TOR는 적는 음 G4(나는 음 C4) 위라고 한다.",
+    "evidence": "Lip trills between two harmonics work well in the upper and middle registers. (texts/hug_horn_effects.txt)",
+    "proposed_statement": "반음 트릴은 전 음역에서 된다. 온음 트릴은 반음보다 어렵다고 하는 자료가 둘이고, 중간·위 음역에서는 입술 트릴도 쓴다."
+   },
+   "HRN-I-024": {
+    "verdict": "agree"
+   },
+   "HRN-I-025": {
+    "verdict": "agree"
+   },
+   "HRN-I-027": {
+    "verdict": "agree"
+   },
+   "HRN-I-028": {
+    "verdict": "restate",
+    "problem": "'반음쯤 높아진다'를 F/B♭ 더블 호른 전체에 적었다. Yamaha는 B♭관에서는 2/3 온음 올라간다고 한다. 따라서 '운지로 맞춘다'도 B♭관에서는 반음 옮김만으로 된다고 말할 수 없다.",
+    "evidence": "When blowing normally, hand-stopping will raise the pitch of the F tube by a semi-tone, and the B♭tube by a two-thirds tone. (texts/yam_ho_play002.txt)",
+    "proposed_statement": "손으로 벨을 완전히 막으면(핸드 스토핑) 날카로운 쇳소리가 나고 음이 올라간다. F관에서는 반음, B♭관에서는 온음의 2/3쯤이라고 한다. 운지 보정은 연주자가 하므로 악보에는 원하는 음을 그대로 적고 +로 표시한다.",
+    "proposed_scope": "현대 밸브 호른. 올라가는 폭은 F관과 B♭관이 다르다. 값 1은 F관의 값이다"
+   },
+   "HRN-I-030": {
+    "verdict": "agree",
+    "note": "Yamaha의 예는 F 호른이다(texts/yam_ho_play002.txt). B♭관의 내림 폭은 확인할 수 없다."
+   },
+   "HRN-I-031": {
+    "verdict": "agree",
+    "note": "'크기를 줄인다'는 붙은 인용문에 없다. texts/st_10.txt의 'not only subdues the volume at ANY dynamic but changes the color'를 더하면 된다."
+   },
+   "HRN-I-032": {
+    "verdict": "agree",
+    "note": "TOR의 대비는 센 음의 이야기이고, 여린 스토핑은 비음이 덜하다고 한다. 일반적인 '다르다'는 Stevens가 받친다."
+   },
+   "HRN-I-033": {
+    "verdict": "agree"
+   },
+   "HRN-I-034": {
+    "verdict": "agree"
+   },
+   "HRN-I-035": {
+    "verdict": "agree"
+   }
+  },
+  "patch": {
+   "HRN-P-001": {
+    "verdict": "agree"
+   },
+   "HRN-P-002": {
+    "verdict": "agree"
+   },
+   "HRN-P-003": {
+    "verdict": "agree"
+   },
+   "HRN-E-001": {
+    "verdict": "agree",
+    "problem": "숫자는 맞다. 다만 '기본음이 거의 없어'라는 원인은 measurements.json만으로는 확인할 수 없다."
+   },
+   "HRN-E-002": {
+    "verdict": "agree"
+   },
+   "HRN-E-003": {
+    "verdict": "agree"
+   },
+   "HRN-E-004": {
+    "verdict": "agree"
+   },
+   "HRN-E-005": {
+    "verdict": "agree"
+   },
+   "HRN-E-006": {
+    "verdict": "agree"
+   },
+   "HRN-E-007": {
+    "verdict": "agree"
+   },
+   "HRN-E-008": {
+    "verdict": "agree"
+   },
+   "HRN-E-009": {
+    "verdict": "agree"
+   }
+  },
+  "rules": {
+   "HRN-R-01": {
+    "verdict": "agree"
+   },
+   "HRN-R-02": {
+    "verdict": "agree"
+   },
+   "HRN-R-03": {
+    "verdict": "agree"
+   },
+   "HRN-R-04": {
+    "verdict": "restate",
+    "problem": "HRN-I-004와 TOR에 따르면 힘과 안정이 줄기 시작하는 곳은 적는 음 A5(나는 음 D5, 74) 위다. F5(77)는 적힌 위끝이다. 규칙은 줄어드는 시작점을 F5로 옮겼다.",
+    "proposed_rule": "나는 음 D5(74) 위로는 높아질수록 힘과 안정이 줄어든다고 알린다. F5(77) 위는 자료가 적은 위끝을 넘는다고 표시한다. 막지 않는다."
+   },
+   "HRN-R-05": {
+    "verdict": "restate",
+    "problem": "'중심 음역'의 정의가 보류 주장(HRN-I-006)에만 있어 적용 기준이 없다. TOR의 문장은 적는 음 C5~A5 구간을 말한다.",
+    "proposed_rule": "적는 음 C5(나는 음 F4, 65) 위의 음에 여린 셈여림이 붙으면 더 어렵다고 알린다(TOR 기준). 막지 않는다."
+   },
+   "HRN-R-06": {
+    "verdict": "agree",
+    "problem": "setting이 solo인 점은 TRP-R-05와 같이 확인해야 한다."
+   },
+   "HRN-R-07": {
+    "verdict": "agree"
+   },
+   "HRN-R-08": {
+    "verdict": "agree"
+   },
+   "HRN-R-09": {
+    "verdict": "agree"
+   },
+   "HRN-R-10": {
+    "verdict": "restate",
+    "problem": "'반음 운지는 연주자가 맞춘다'는 F관에만 맞는다. Yamaha는 B♭관에서 2/3 온음 올라간다고 한다.",
+    "proposed_rule": "막은 음은 바라는 음을 그대로 적고 +로 표시하고 o로 푼다. 운지 보정은 연주자가 한다. 올라가는 폭은 F관과 B♭관이 다르므로 AI가 음을 옮기지 않는다."
+   },
+   "HRN-R-11": {
+    "verdict": "agree"
+   },
+   "HRN-R-12": {
+    "verdict": "restate",
+    "problem": "글리산도를 배음 훑기로만 정했다. Hugill은 배음 글리산도가 표준이지만 손으로 반음을 미끄러뜨릴 수도 있다고 한다.",
+    "proposed_rule": "보통의 글리산도는 배음을 훑는 것이라고 알린다. 손으로 반음을 미끄러뜨리는 방법도 있다. 고른 반음계 글리산도로 바꿔 주지 않는다."
+   },
+   "HRN-R-13": {
+    "verdict": "agree"
+   },
+   "HRE-R-01": {
+    "verdict": "agree"
+   },
+   "HRE-R-02": {
+    "verdict": "agree"
+   },
+   "HRE-R-03": {
+    "verdict": "agree"
+   },
+   "HRE-R-04": {
+    "verdict": "restate",
+    "problem": "두 경계의 큰 차이는 지속음·스타카토의 값이다. 약음기는 최대 5.5 dB이고 큰 자리도 다르다. 패치를 밝히지 않았다.",
+    "proposed_rule": "VSCO 지속음과 스타카토는 47~48번과 66~67번에서 이웃 건반의 크기가 크게 다르다."
+   },
+   "HRE-R-05": {
+    "verdict": "agree"
+   }
+  },
+  "common": {
+   "BRS-01": {
+    "verdict": "agree"
+   },
+   "BRS-02": {
+    "verdict": "agree"
+   },
+   "BRS-03": {
+    "verdict": "agree"
+   },
+   "BRS-04": {
+    "verdict": "agree"
+   },
+   "BRS-05": {
+    "verdict": "agree"
+   },
+   "BRS-06": {
+    "verdict": "agree"
+   },
+   "BRS-07": {
+    "verdict": "agree"
+   },
+   "BRS-08": {
+    "verdict": "agree"
+   },
+   "BRS-09": {
+    "verdict": "agree"
+   },
+   "BRS-10": {
+    "verdict": "agree"
+   }
+  },
+  "mixing": [
+   "HRN-I-028·HRN-R-10: F관의 스토핑 폭(반음)을 B♭관까지 포함한 더블 호른 전체에 적었다.",
+   "HRN-I-030: Yamaha의 근거는 F 호른의 예다. B♭관은 확인할 수 없다."
+  ],
+  "release": [
+   "horn_rel notation: old_bass_clef_semitones 5가 status usable이고 conditions가 비어 있다. 현대 악보의 낮은음자리표에도 적용될 수 있으니 '옛 악보에만'을 조건으로 넣어야 한다.",
+   "horn_rel polyphony: why가 '이 필드를 다룬 주장이 없음'이고 unconfirmed가 비어 있는데, 같은 칸의 note는 HRN-I-007(조건부)을 말한다. 서로 어긋난다.",
+   "두 배포 데이터의 techniques: 승인·조건부 연주법 주장이 unconfirmed에 있고 values에 없는 연주법의 제안을 금지한다. 그런데 TRP-R-07~12, HRN-R-09~12는 연주법을 제안한다. application이 규칙보다 먼저라 규칙이 막히거나 서로 어긋난다.",
+   "range_general_midi의 아래끝(52, 35): 트럼펫 52에는 조건이 없어 페달 톤·조율관 예외가 사라진다. 호른 35에는 34로 보는 자료가 있다는 말이 없다.",
+   "range_general_midi의 위끝(86, 77): 조건을 읽지 않으면 물리적 상한으로 읽힐 수 있다."
+  ],
+  "missing": [
+   "호른 페달 경계에서 Hugill의 '적는 F 아래가 페달'이 HRN-I-003의 상충 칸에 없다.",
+   "TOR의 '빠른 악구는 호른에 맞지 않는다'가 HRN-I-020과 텅잉 관련 규칙에 없다.",
+   "HRN-I-006이 보류인데 HRN-I-013·014와 HRN-R-05가 '중심 음역'을 기준으로 쓴다."
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "HRN-I-002": [
+    "비교 검토: 배포되는 값에 옛 악보만이라는 조건이 없었다. 문장은 그대로",
+    "재검토: '옛 악보에만, 현대 악보에는 쓰지 않는다'만 읽으면 20세기 악보를 현대 악보로 보고 옛 방식을 놓칠 수 있다."
+   ],
+   "HRN-I-003": [
+    "비교 검토: 페달 톤의 경계를 한 자료의 값으로 단정했다"
+   ],
+   "HRN-I-004": [
+    "재검토: TOR는 적는 C6을 위끝으로 적지 않았다. 따라서 '위끝으로 적은 자료가 셋'은 맞지 않는다."
+   ],
+   "HRN-I-013": [
+    "비교 검토: Stevens는 적는 음 F3부터를 밝다고 한다. 겹치는 구간의 상충이 빠졌다"
+   ],
+   "HRN-I-014": [
+    "비교 검토: '중심 음역'의 뜻이 보류 주장에만 있었다. 경계를 문장에 적었다"
+   ],
+   "HRN-I-015": [
+    "재검토: '낮은 음과 센 소리가 숨을 더 쓴다'는 TOR만 말하는데 두 단체가 말한 것처럼 읽힌다."
+   ],
+   "HRN-I-020": [
+    "비교 검토: 빠른 악구가 호른에 맞지 않는다는 TOR의 말이 빠졌다",
+    "재검토: TOR는 중저음역과 저음역이 느리다고 하는데 '낮은 음역'으로 좁혔다.",
+    "둘째 재검토: 조건의 '날렵한 텅잉에 어울리지 않는다(TOR)'는 packet에서 확인할 수 없다. TOR 원문이 'somewhat slow to res…'에서 잘려 있다."
+   ],
+   "HRN-I-023": [
+    "비교 검토: 입술 트릴이 되는 음역을 원문보다 좁게 적었다"
+   ],
+   "HRN-I-027": [
+    "재검토: 손의 '모양'으로 다듬는다는 말은 실린 근거에 없다."
+   ],
+   "HRN-I-028": [
+    "비교 검토: F관의 반음을 B♭관까지 넓혔다",
+    "재검토: 조건에 Stevens가 반음이라고 한다고 적었으나 원문에 없다",
+    "둘째 재검토: 배포되는 값과 조건만 읽으면 값 1이 F관의 값이라는 것과 B♭관의 폭이 얼마인지 알 수 없다. 그 내용은 범위에만 있다."
+   ],
+   "HRN-I-030": [
+    "비교 검토: Yamaha의 예는 F 호른이다. 문장은 그대로"
+   ],
+   "HRN-I-031": [
+    "비교 검토: 크기를 줄인다고 직접 말하는 문장을 더했다. 문장은 그대로"
+   ]
+  },
+  "not_accepted": {
+   "techniques 칸의 미확인 표시": "배포 도구의 표시 방식이다. 도구를 고치지 않고 규칙 파일의 defaults.techniques에 읽는 법을 적음",
+   "polyphony 칸의 why와 note가 어긋남": "배포 도구가 멀티포닉스를 techniques에서 다루기 때문이다. 도구를 고치지 않고 defaults.polyphony에 적음"
+  }
+ },
+ "after_limit": {
+  "note": "재검토는 두 번까지라 더 읽히지 않았다. 악기 주장은 보류로 내렸고, 음원 쪽은 검토가 준 문장을 그대로 옮기고 숫자를 시험으로 확인했다",
+  "held": [
+   "HRN-I-020",
+   "HRN-I-028"
+  ],
+  "adopted_without_reread": [
+   "HRN-E-001",
+   "HRE-R-04"
+  ],
+  "removed_rules": [
+   "HRN-R-10"
+  ]
+ },
+ "cumulative": {
+  "claims": [
+   "HRN-I-002",
+   "HRN-I-003",
+   "HRN-I-004",
+   "HRN-I-013",
+   "HRN-I-015",
+   "HRN-I-020",
+   "HRN-I-023",
+   "HRN-I-027",
+   "HRN-I-028"
+  ],
+  "ratio": 0.321,
+  "note": "비교 검토와 재검토를 합쳐 한 번이라도 agree가 아니었던 악기 주장. 합격 기준에는 쓰지 않는 참고값이다"
+ },
+ "reread": [
+  {
+   "prompt": "docs/ike/prompts/reread_brass.txt",
+   "usage": {
+    "seconds": 151,
+    "new_tokens": 61548,
+    "output_tokens": 25228
+   },
+   "claims": {
+    "HRN-I-002": {
+     "verdict": "restate",
+     "problem": "'옛 악보에만, 현대 악보에는 쓰지 않는다'만 읽으면 20세기 악보를 현대 악보로 보고 옛 방식을 놓칠 수 있다.",
+     "evidence": "TOR: 'this convention can still be found in many 20th-century scores, but ... it is considered obsolete.'",
+     "proposed_statement": "옛 방식의 낮은음자리표는 한 옥타브 낮게 적어, 적는 음보다 완전4도 높게 난다. 지금은 쓰지 않는 방식이지만 20세기 악보에도 많이 남아 있다. 옛 작곡가들은 F가 아닌 조로도 적었다."
+    },
+    "HRN-I-003": {
+     "verdict": "agree"
+    },
+    "HRN-I-004": {
+     "verdict": "restate",
+     "problem": "TOR는 적는 C6을 위끝으로 적지 않았다. 따라서 '위끝으로 적은 자료가 셋'은 맞지 않는다.",
+     "evidence": "TOR: 'generally playable to written C6 (sounding F5) and beyond'. 범위의 끝으로 적은 것은 Philharmonia의 698 Hz와 Stevens의 C5(C3=가운데 도)다.",
+     "proposed_statement": "Philharmonia와 Stevens는 음역의 위끝을 적는 음 C6, 나는 음 F5(77)로 적는다. TOR는 대체로 C6과 그 위도 낼 수 있지만, 적는 음 A5 위로는 높아질수록 힘과 안정이 줄어든다고 한다."
+    },
+    "HRN-I-005": {
+     "verdict": "agree"
+    },
+    "HRN-I-013": {
+     "verdict": "agree",
+     "note": "D3~B3이 어둡다는 것은 TOR의 말이다. Stevens와 겹치는 것은 더 낮은 쪽(적는 F2~C3)이 어둡다는 점이다."
+    },
+    "HRN-I-014": {
+     "verdict": "agree",
+     "note": "TOR의 밝은 구간은 적는 A5 언저리까지이고, 그 위는 힘이 줄어든다고 한다."
+    },
+    "HRN-I-015": {
+     "verdict": "restate",
+     "problem": "'낮은 음과 센 소리가 숨을 더 쓴다'는 TOR만 말하는데 두 단체가 말한 것처럼 읽힌다.",
+     "evidence": "Stevens 08a는 숨 쉴 시간을 두라고만 한다. 낮은 음과 f 이야기는 TOR의 문장이다.",
+     "proposed_statement": "금관은 숨을 쉴 자리를 악보에 두어야 한다. TOR는 낮은 음과 센 소리가 숨을 더 쓴다고 한다."
+    },
+    "HRN-I-020": {
+     "verdict": "restate",
+     "problem": "TOR는 중저음역과 저음역이 느리다고 하는데 '낮은 음역'으로 좁혔다.",
+     "evidence": "TOR: 'The middle-low and low registers of the horn are somewhat slow to respond'.",
+     "proposed_statement": "더블·트리플 텅잉으로 매우 빠른 아티큘레이션을 낼 수 있다. 다만 TOR는 빠른 악구가 호른에 잘 맞지 않고, 중저음역과 저음역은 반응이 느리다고 한다.",
+     "note": "조건의 '낮은 음역'도 '중저음역과 저음역'으로 맞춘다."
+    },
+    "HRN-I-023": {
+     "verdict": "agree"
+    },
+    "HRN-I-025": {
+     "verdict": "agree"
+    },
+    "HRN-I-027": {
+     "verdict": "restate",
+     "problem": "손의 '모양'으로 다듬는다는 말은 실린 근거에 없다.",
+     "evidence": "TOR는 벨 속의 오른손이 소리에 영향을 주고 음정을 맞춘다고 한다. Yamaha는 음정과 음색의 작은 조정, Hugill은 음색과 음정 변화를 말한다.",
+     "proposed_statement": "현대 호른도 오른손을 벨에 넣고 분다. 그 손으로 음색과 음정을 다듬는다."
+    },
+    "HRN-I-028": {
+     "verdict": "restate",
+     "problem": "조건의 'Stevens는 반음이라고 한다'는 실린 원문에서 확인할 수 없다.",
+     "evidence": "실린 Stevens 문장은 비음 섞인 소리와 '+'·'o' 표시만 말한다. 올라가는 폭은 보이지 않는다. 반음은 TOR와 Yamaha에서 확인된다.",
+     "proposed_statement": "손으로 벨을 완전히 막으면(핸드 스토핑) 날카로운 쇳소리가 나고 음이 올라간다. F관에서는 반음, B♭관에서는 온음의 2/3쯤이라고 한다. 운지 보정은 연주자가 하므로 악보에는 원하는 음을 그대로 적고 +로 표시한다. | 조건: B♭관의 폭은 Yamaha 한 단체의 것이다. TOR는 관을 나누지 않고 반음이라고 한다"
+    },
+    "HRN-I-030": {
+     "verdict": "agree"
+    },
+    "HRN-I-031": {
+     "verdict": "agree"
+    },
+    "HRN-P-002": {
+     "verdict": "agree"
+    },
+    "HRN-E-001": {
+     "verdict": "restate",
+     "problem": "스타카토의 21.6센트는 판정하지 않는 짧은 음 44건반의 값인데 '모든 건반이 25센트 안'에 넣었다. 트럼펫(TRP-E-001)의 처리와도 어긋난다.",
+     "evidence": "hn_stac: keys_judged 1(최대 14.3), short_note_keys 44(최대 21.6).",
+     "proposed_statement": "음높이는 배음 전체로 구한 값으로 지속음은 평균율에서 최대 10.4센트, 약음기는 최대 3.6센트다. 스타카토는 판정한 건반 1개에서 14.3센트이고, 짧은 음으로 분류한 44개 건반은 최대 21.6센트로 나왔지만 판정하지 않는다. 지속음의 33~47번과 약음기의 46~48번은 두 계산법이 어긋났다. 원본 녹음 46개를 따로 보니 적힌 음의 두 배 높이나 절반 높이로 볼 녹음은 없었다.",
+     "note": "어긋난 폭이 '한 옥타브 이상'인지는 실린 측정값에서 확인할 수 없다. 녹음 46개와 옥타브 판정은 값과 맞는다."
+    },
+    "HRN-E-004": {
+     "verdict": "restate",
+     "problem": "스타카토는 66~67번만 적어 비슷하게 큰 37~38번이 빠졌다. 규칙 HRE-R-04가 말하는 스타카토 47~48번 값도 주장에 없다.",
+     "evidence": "hn_stac over_4db: 37-38 10.06, 47-48 8.31, 66-67 10.59.",
+     "proposed_statement": "이웃 건반의 크기 차가 크다. 지속음은 47~48번에서 9.9 dB, 66~67번에서 8.8 dB, 스타카토는 37~38번에서 10.1 dB, 47~48번에서 8.3 dB, 66~67번에서 10.6 dB, 약음기는 최대 5.5 dB다."
+    },
+    "HRN-E-010": {
+     "verdict": "agree"
+    }
+   },
+   "rules": {
+    "HRN-R-03": {
+     "verdict": "agree"
+    },
+    "HRN-R-04": {
+     "verdict": "restate",
+     "problem": "D5 경계는 TOR만의 것이다. '1·3번에 준다'는 근거로 단 HRN-I-004에 없다.",
+     "proposed_rule": "TOR에 따르면 나는 음 D5(74) 위로는 높아질수록 힘과 안정이 줄어든다고 알린다. F5(77) 위는 자료가 적은 위끝을 넘는다고 표시한다. 막지 않는다. 1·3번에 주는 안은 근거 주장을 달기 전까지 제안으로만 둔다."
+    },
+    "HRN-R-05": {
+     "verdict": "agree"
+    },
+    "HRN-R-10": {
+     "verdict": "restate",
+     "problem": "F관과 B♭관의 폭이 다르다는 것은 Yamaha만의 말인데 단정했다.",
+     "proposed_rule": "막은 음은 바라는 음을 그대로 적고 +로 표시하고 o로 푼다. 운지 보정은 연주자가 한다. Yamaha는 올라가는 폭이 F관과 B♭관에서 다르다고 하므로 AI가 음을 옮기지 않는다."
+    },
+    "HRN-R-12": {
+     "verdict": "restate",
+     "problem": "'보통의 글리산도'와 손으로 반음 미끄러뜨리기는 Hugill만의 말이고 HRN-I-025 문장에는 없다.",
+     "proposed_rule": "배음을 훑는 글리산도가 효과적이라고 알린다. Hugill은 이것을 표준 글리산도로 보고, 손으로 반음을 미끄러뜨리는 방법도 적는다. 고른 반음계 글리산도로 바꿔 주지 않는다."
+    },
+    "HRE-R-04": {
+     "verdict": "restate",
+     "problem": "스타카토의 큰 경계인 37~38번(10.1 dB)이 빠졌다.",
+     "proposed_rule": "VSCO 지속음은 47~48번과 66~67번, 스타카토는 37~38번, 47~48번, 66~67번에서 이웃 건반의 크기가 크게 다르다."
+    },
+    "HRN-R-06": {
+     "verdict": "restate",
+     "problem": "낮고 센 대목 이야기는 TOR만의 것이고 금관 전체에 대한 말이다.",
+     "proposed_rule": "긴 악구에 숨 쉴 자리가 있는지 살핀다. 금관 전체를 말한 TOR에 따르면 낮은 음과 센 대목에서 더 자주 필요하다고 알린다."
+    }
+   }
+  },
+  {
+   "prompt": "docs/ike/prompts/reread2_brass.txt",
+   "usage": {
+    "seconds": 65,
+    "new_tokens": 26001,
+    "output_tokens": 10716
+   },
+   "claims": {
+    "HRN-I-002": {
+     "verdict": "agree"
+    },
+    "HRN-I-004": {
+     "verdict": "agree",
+     "note": "Philharmonia는 적는 음 C6이 아니라 진동수 상한 698 Hz(나는 음 F5)만 적는다. C6은 완전5도 환산값이며 계산은 맞다."
+    },
+    "HRN-I-015": {
+     "verdict": "agree"
+    },
+    "HRN-I-020": {
+     "verdict": "hold",
+     "problem": "조건의 '날렵한 텅잉에 어울리지 않는다(TOR)'는 packet에서 확인할 수 없다. TOR 원문이 'somewhat slow to res…'에서 잘려 있다.",
+     "evidence": "TOR-HORN-FAMILY: 'The middle-low and low registers of the horn are somewhat slow to res…'. 텅잉에 관한 뒷부분은 보이지 않는다.",
+     "proposed_statement": "더블·트리플 텅잉으로 매우 빠른 아티큘레이션을 낼 수 있다. TOR는 빠른 악구가 호른에 잘 맞지 않고, 중저음역과 저음역은 반응이 다소 느리다고 한다.",
+     "note": "해당 TOR 문장 전체를 근거에 실으면 조건을 확인할 수 있다. 그러지 못하면 조건을 '중저음역과 저음역은 반응이 다소 느리다(TOR)'로 줄인다. Hugill의 말은 '반복음'이 아니라 'very rapid articulation'이다."
+    },
+    "HRN-I-027": {
+     "verdict": "agree"
+    },
+    "HRN-I-028": {
+     "verdict": "restate",
+     "problem": "배포되는 값과 조건만 읽으면 값 1이 F관의 값이라는 것과 B♭관의 폭이 얼마인지 알 수 없다. 그 내용은 범위에만 있다.",
+     "evidence": "YAM-HO-PLAY002: 'raise the pitch of the F tube by a semi-tone, and the B♭tube by a two-thirds tone.' TOR: 'a m2nd above the fingered note'.",
+     "proposed_statement": "문장은 그대로 둔다. 조건: '값 1은 F관의 값이다. Yamaha는 B♭관에서는 온음의 2/3쯤 올라간다고 한다(한 단체의 말). TOR는 관을 나누지 않고 반음이라고 한다.'"
+    },
+    "HRN-E-001": {
+     "verdict": "restate",
+     "problem": "두 계산법의 차가 모두 '한 옥타브 이상'은 아니다. 지속음의 여러 건반은 1200센트에 조금 못 미친다.",
+     "evidence": "43번: -3.1과 1192.6으로 차 1195.7센트. 42번: 차 1195.4센트. 33번: 차 약 1902센트.",
+     "proposed_statement": "음높이는 배음 전체로 구한 값으로 지속음은 평균율에서 최대 10.4센트, 약음기는 최대 3.6센트다. 스타카토는 판정한 건반 1개에서 14.3센트이고, 짧은 음으로 분류한 44개 건반은 최대 21.6센트로 나왔지만 판정하지 않는다. 지속음의 33~47번과 약음기의 46~48번은 두 계산법이 약 한 옥타브 또는 그 이상 어긋났다. 원본 녹음 46개를 따로 보니 적힌 음의 두 배 높이나 절반 높이로 볼 녹음은 없었다.",
+     "note": "약음기 46~48번의 차이 값은 packet의 측정값이 잘려 있어 크기를 확인할 수 없다."
+    },
+    "HRN-E-004": {
+     "verdict": "agree"
+    }
+   },
+   "rules": {
+    "HRN-R-06": {
+     "verdict": "agree"
+    },
+    "HRE-R-04": {
+     "verdict": "weaken",
+     "problem": "근거 HRN-E-004의 한계(velocity 100에서 잰 값, 스타카토는 변주에 따라 달라짐)가 빠져 모든 세기와 변주에 해당하는 말로 읽힌다.",
+     "proposed_rule": "velocity 100에서 재면 VSCO 지속음은 47~48번과 66~67번, 스타카토는 37~38번, 47~48번, 66~67번에서 이웃 건반의 크기가 크게 다르다. 스타카토는 변주에 따라 달라진다. | 할 일: 그 경계를 지나는 선율이면 크기를 고르게 하는 안을 낸다. 음원 파일은 고치지 않는다"
+    },
+    "HRN-R-10": {
+     "verdict": "weaken",
+     "problem": "할 일의 '약음기와 다른 소리라고 알린다'는 근거 주장 HRN-I-028·027의 문장이나 인용문에서 확인할 수 없다.",
+     "proposed_rule": "막은 음은 바라는 음을 그대로 적고 +로 표시하고 o로 푼다. 운지 보정은 연주자가 한다. Yamaha는 올라가는 폭이 F관과 B♭관에서 다르다고 하므로 AI가 음을 옮기지 않는다. | 할 일: 악보의 음을 옮기지 않는다"
+    },
+    "HRN-R-12": {
+     "verdict": "agree"
+    },
+    "HRN-R-04": {
+     "verdict": "agree"
+    }
+   }
+  }
+ ]
+}

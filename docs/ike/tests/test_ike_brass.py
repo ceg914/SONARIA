@@ -35,7 +35,8 @@ def test_ratio_is_counted_from_verdicts(i):
     c, v = r["correction"], r["comparison"]["claims"]
     bad = [k for k, x in v.items() if x["verdict"] != "agree"]
     assert bad == c["changed_by_verdict"] and c["ratio"] == round(len(bad) / len(v), 3) <= c["limit"] == 0.3
-    assert set(v) == out(i)
+    assert set(v) == out(i) | set(r["after_limit"]["held"]) - {k for k in r["after_limit"]["held"] if k not in v}
+    assert r["cumulative"]["ratio"] > 0.3  # 재검토까지 합치면 30%를 넘는다. 보고서에 적은 값이다
 
 
 @BOTH
@@ -46,8 +47,14 @@ def test_everything_changed_was_read_again(i):
         read |= {**x["claims"], **x["rules"]}
     k = r["correction"]
     changed = set(k["reworded_after_review"] + k["evidence_or_condition_changed"] + k["patch"]["changed"] + k["rules"]["changed"])
-    changed |= {x["id"] for x in load(f"{i}/composition_rules.json")["rules"] if "history" in x}
-    assert changed and all(read[x]["verdict"] == "agree" for x in changed)
+    rules = load(f"{i}/composition_rules.json")
+    changed |= {x["id"] for x in rules["rules"] + rules["patch_rules"]["rules"] if "history" in x}
+    changed |= {x["id"] for x in load(f"{i}/patch/patch_claims.json")["claims"] if "history" in x}
+    left = r["after_limit"]  # 재검토 두 번을 다 쓴 뒤 남은 것. 숨기지 않고 이름을 적어 둔다
+    rest = {x for x in changed if read[x]["verdict"] != "agree"}
+    assert rest <= set(left["held"] + left["adopted_without_reread"] + left["removed_rules"])
+    assert all(c[x]["verdict"] == "held" for x in left["held"])
+    assert not {x["id"] for x in rules["rules"]} & set(left["removed_rules"])
     assert all(c[x]["review"]["verdict"] == "agree" and c[x]["review"]["wording_rev"] == c[x]["wording_rev"] for x in out(i))
 
 
@@ -70,7 +77,7 @@ def test_written_and_sounding_pitch():
     assert B.written(53, "horn", old_bass_clef=True) == 48  # 옛 낮은음자리표: 적는 음보다 완전4도 높게 난다
     t, h = by("trumpet"), by("horn")
     assert (t["TRP-I-001"]["approved_value"], t["TRP-I-002"]["approved_value"], h["HRN-I-003"]["approved_value"], h["HRN-I-004"]["approved_value"]) == (-2, 52, 35, 77)
-    assert t["TRP-I-001"]["conditions"] and "옛 악보" in h["HRN-I-002"]["conditions"][0]
+    assert t["TRP-I-001"]["conditions"] and "옛 방식" in h["HRN-I-002"]["conditions"][0]
 
 
 @BOTH
@@ -80,9 +87,10 @@ def test_rule_search(i):
     assert B.seconds_needed("breath") is None
 
 
-def test_stopping_is_tied_to_the_f_side():
+def test_stopping_is_held_and_no_rule_uses_it():
     c = by("horn")["HRN-I-028"]
-    assert "F관에서는 반음" in c["statement"] and "값 1은 F관" in c["scope"] and c["verdict"] == "conditional"
+    assert c["verdict"] == "held" and "F관에서는 반음" in c["statement"] and c["approved_value"] is None
+    assert not any("HRN-I-028" in x["claims"] for x in load("horn/composition_rules.json")["rules"])
 
 
 def test_brass_is_only_a_candidate_list():
@@ -98,6 +106,14 @@ def test_patch_statements_match_the_measurements():
     long = max(pitch(f"trumpet/patch/tr_{n}.json")["worst_abs_cents"] for n in ("sus", "vib", "straight", "harmon"))
     s = pitch("trumpet/patch/tr_stac.json")
     assert re.findall(r"[\d.]+센트", t["TRP-E-001"]) == [f"{x}센트" for x in (long, s["worst_abs_cents"], s["short_worst_abs_cents"])]
+    h = {c["id"]: c["statement"] for c in load("horn/patch/patch_claims.json")["claims"]}
+    q = {n: pitch(f"horn/patch/hn_{n}.json") for n in ("sus", "mute", "stac")}
+    want = [q["sus"]["worst_abs_cents"], q["mute"]["worst_abs_cents"], q["stac"]["worst_abs_cents"], q["stac"]["short_worst_abs_cents"]]
+    assert re.findall(r"[\d.]+센트", h["HRN-E-001"]) == [f"{x}센트" for x in want]
+    r4 = next(x["rule"] for x in load("horn/composition_rules.json")["patch_rules"]["rules"] if x["id"] == "HRE-R-04")
+    near = lambda n: load(f"horn/patch/hn_{n}.json")["render_checks"]["PE-09"]["by_keyswitch"]["None"]["over_4db"]  # noqa: E731
+    big = [k for n in ("sus", "stac") for k, v in near(n).items() if v >= 8]
+    assert re.findall(r"(\d+)~(\d+)번", r4) == [tuple(k.split("-")) for k in big]
     rows = load("horn/patch/hn_octave.json")["rows"]
     assert len(rows) == 46 and min(r["odd_vs_even_db"] for r in rows) > -30 and max(r["half_vs_whole_db"] for r in rows) < -30
     for f in ("trumpet/patch/tr_sus_export.json", "horn/patch/hn_sus_export.json"):
