@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ike_pitch  # noqa: E402
 from ike_timpani_probe import POLY, SR, Src as Base, centroid, cents, corr, db, envelope, hz, rms, tick, timbre  # noqa: E402
 
-KEYS = {"trumpet": (58, 63, 68, 73, 79), "horn": (48, 53, 58, 63, 70)}
-SPAN = {"trumpet": (52, 84), "horn": (41, 77)}
+KEYS = {"trumpet": (58, 63, 68, 73, 79), "horn": (48, 53, 58, 63, 70), "trombone": (43, 48, 53, 58, 62), "tuba": (32, 38, 44, 50, 57)}
+SPAN = {"trumpet": (52, 84), "horn": (41, 77), "trombone": (40, 70), "tuba": (29, 62)}
 
 
 class Src(Base):
@@ -38,7 +38,10 @@ def t10(x):
     return round(float(np.argmax(a >= a.max() / 10)) / SR * 1000, 1)
 
 
-def tests(r, inst, opened):
+NA = "해당 없음"  # 짧은 소리(--short). P2-E2에서 재기 전에 더함(TD-67)
+
+
+def tests(r, inst, opened, short=False):
     on = lambda k, v=100, t=0.0: (t, "on", k, v)  # noqa: E731
     keys, T = KEYS[inst], {}
     body = lambda x: x[int(.2 * SR):SR]  # noqa: E731
@@ -49,22 +52,22 @@ def tests(r, inst, opened):
         rows[k] = {"centroid_hz": c, "rms_db": {v: round(rms(x, 0, .8), 1) for v, x in lv.items()}, "ratio": round(c[120] / max(c[20], 1), 2)}
     T["BP-01"] = {"result": timbre(rows), "keys": rows}
     cc = {}
-    for n in (11, 7, 1):
+    for n in () if short else (11, 7, 1):
         rows = {}
         for k in keys:
             a, b = (r([(0.0, "cc", n, 127), on(k)] + e, 2.05)[int(1.5 * SR):int(2 * SR)] for e in ([], [(1.0, "cc", n, 40)]))
             rows[k] = {"drop_db": round(rms(a, 0, .5) - rms(b, 0, .5), 1), "centroid_ratio": round(centroid(b) / max(centroid(a), 1), 2)}
         q = [abs(v["drop_db"]) for v in rows.values()]
         cc[f"CC{n}"] = {"result": "반응" if min(q) >= 6 else "반응 없음" if max(q) < .5 else "약함", "keys": rows}
-    T["BP-02"] = {"result": {k: v["result"] for k, v in cc.items()}, **cc}
+    T["BP-02"] = {"result": NA if short else {k: v["result"] for k, v in cc.items()}, **cc}
     rows = {}
     for k in keys:
         x = r([on(k)], 20.0)
         d = rms(x, 15, 18) - rms(x, 2, 4)
         e = envelope(x, win=.05)
         late = np.maximum.accumulate(e[::-1])[::-1]
-        rows[k] = {"late_minus_early_db": round(d, 1), "to_minus20db_s": next((round(i * .05, 2) for i in range(int(e.argmax()), len(e)) if late[i] <= e.max() / 10), None)}
-    T["BP-03"] = {"result": "이어짐" if all(abs(v["late_minus_early_db"]) <= 6 for v in rows.values()) else "끝까지 이어지지 않음", "keys": rows}
+        rows[k] = {"early_db": round(rms(x, 2, 4), 1), "late_minus_early_db": round(d, 1), "to_minus20db_s": next((round(i * .05, 2) for i in range(int(e.argmax()), len(e)) if late[i] <= e.max() / 10), None)}
+    T["BP-03"] = {"result": NA if short else "이어짐" if all(abs(v["late_minus_early_db"]) <= 6 and v["early_db"] > -80 for v in rows.values()) else "끝까지 이어지지 않음", "keys": rows}
     if opened:
         rows = {}
         for k in keys:
@@ -73,11 +76,11 @@ def tests(r, inst, opened):
         n = max(sum(v["centroid_ratio"] >= 1.15 for v in rows.values()), sum(v["centroid_ratio"] <= .87 for v in rows.values()))
         T["BP-04"] = {"result": "차이 있음" if n >= 4 else "고르지 않음", "open": opened.path.name, "open_program": opened.program, "keys": rows}
     rows = {}
-    for k in keys:
+    for k in () if short else keys:
         a, b = [on(k), (.55, "off", k, 0)], [on(k + 2, 100, .5), (1.0, "off", k + 2, 0)]
         both, mix = r(a + b, 1.5), r(a, 1.5) + r(b, 1.5)
         rows[k] = round(db(np.sqrt(np.mean((both - mix) ** 2))) - db(np.sqrt(np.mean(both ** 2))), 1)
-    T["BP-05"] = {"result": "레가토 전환 없음(두 음을 겹칠 뿐)" if max(rows.values()) <= -60 else "겹친 것과 다름", "difference_db": rows}
+    T["BP-05"] = {"result": NA if short else "레가토 전환 없음(두 음을 겹칠 뿐)" if max(rows.values()) <= -60 else "겹친 것과 다름", "difference_db": rows}
     if r.kind == "fluidsynth":
         rows = {}
         for k in keys:
@@ -113,12 +116,13 @@ def main():
     ap.add_argument("--program", type=int, default=0)
     ap.add_argument("--open", type=Path)
     ap.add_argument("--open-program", type=int)
+    ap.add_argument("--short", action="store_true", help="스타카토 같은 짧은 소리. BP-02·03·05를 해당 없음으로 둔다")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     import hashlib
     r = Src(a.patch, a.program)
     opened = Src(a.open, 0) if a.open else Src(a.patch, a.open_program) if a.open_program is not None else None
-    T = tests(r, a.inst, opened)
+    T = tests(r, a.inst, opened, a.short)
     res = {"schema": "ike.brass_probe.v1", "date": "2026-12-25", "name": a.name, "patch": a.patch.name, "program": a.program, "patch_sha256": hashlib.sha256(a.patch.read_bytes()).hexdigest(),
            "script": "docs/ike/tools/ike_brass_probe.py", "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "render_conditions": f"offline, {SR} Hz, 동시 발음 {POLY}, 렌더마다 새 엔진",
            "engine": {k: r.info[k] for k in ("engine", "engine_version")}, "preset": next((n for k, n in r.info.get("presets", []) if k == a.program), None) if r.kind == "fluidsynth" else None, "tests": T}

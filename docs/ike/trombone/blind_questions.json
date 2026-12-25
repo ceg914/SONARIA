@@ -1,0 +1,199 @@
+{
+ "schema": "ike.blind_questions.v3",
+ "instrument": "trombone",
+ "profile_id": "profile.trombone.tenor_no_f_attachment",
+ "date": "2026-12-25",
+ "criteria_version": "v4",
+ "subject": "F 밸브가 없는 테너 트롬본. 다른 종류는 이름을 적고 섞지 않는다.",
+ "rules": [
+  "읽은 문서의 문장으로만 답한다. 기억은 근거가 아니다",
+  "답을 찾지 못하면 not_found로 둔다",
+  "음높이는 옥타브 표기를 확인하고 scientific(C4=가운데 도=MIDI 60)으로 환산한다. 확인하지 못하면 환산하지 않고 원문대로 적는다",
+  "질문의 전제를 믿지 않는다. 자료가 반대로 말하면 그대로 적는다",
+  "질문마다 서로 다른 단체의 자료로 답한다. 서로 다르게 말하면 둘 다 적는다",
+  "'보통 그렇게 한다'와 '그 이상은 할 수 없다'를 구별해 nature에 convention, limit, fact 가운데 하나로 적는다",
+  "근거마다 about을 적는다: tenor(F 밸브 없는 테너), tenor_f(F 밸브 있는 테너), bass(베이스), unspecified(종류를 밝히지 않은 트롬본), alto, valve(밸브 트롬본), brass(금관 전체), other",
+  "음높이를 옮길 때 자료가 적는 음(written)을 말하는지 나는 음(sounding)을 말하는지 basis에 적는다. 자료가 밝히지 않으면 unknown"
+ ],
+ "snippets": {
+  "before": 140,
+  "after": 280,
+  "per_question": 7,
+  "note": "낱말은 영어 정규식이고 대소문자를 가리지 않는다. 본문을 읽기 전에 정했다. 한 단체에서 질문마다 두 곳까지만 뽑는다",
+  "per_group": 2
+ },
+ "questions": [
+  {
+   "id": "TB01",
+   "tier": "T1",
+   "ask": "기본으로 쓰는 트롬본은 무슨 조이고, 적은 음은 나는 음과 어떤 관계인가? 음자리표에 따라 다른가? 다른 조나 다른 방식으로 적는 경우는?",
+   "words": [
+    "transpos",
+    "sounds?\\b[^.]{0,60}(lower|higher|written|below|above)",
+    "concert pitch|written (pitch|note)",
+    "treble clef|bass clef|old notation|key signature"
+   ]
+  },
+  {
+   "id": "TB02",
+   "tier": "T1",
+   "ask": "보통 쓰는 음역은 어디까지인가? 적는 음인지 나는 음인지 자료가 밝히는가? 자료마다 다르면 모두 적는다.",
+   "words": [
+    "\\brange\\b",
+    "lowest|highest",
+    "[A-G][♭#♯b]?[1-6]\\b[^.]{0,40}(to|through|–|-)"
+   ]
+  },
+  {
+   "id": "TB03",
+   "tier": "T1",
+   "ask": "극단적인 음역(아주 높거나 낮은 음, 페달 톤)은 어디까지이고 누가 낼 수 있다고 하는가?",
+   "words": [
+    "pedal",
+    "extreme|upper register|high register|above (high|the)",
+    "professional|advanced|virtuos|jazz|lead"
+   ]
+  },
+  {
+   "id": "TB04",
+   "tier": "T1",
+   "ask": "한 악기로 두 음 이상을 함께 내는 것에 관해 무엇이라 하는가(멀티포닉스, 노래하며 불기 포함)? 한 번에 한 음이라고 직접 말하는 자료가 있는가?",
+   "words": [
+    "multiphonic|chords?\\b",
+    "(one|two|single|more than one) notes? (at|simult)",
+    "sing|hum|monophon|simultaneous"
+   ]
+  },
+  {
+   "id": "TB05",
+   "tier": "T2",
+   "ask": "소리는 어떻게 나는가? 입술, 마우스피스, 관, 벨의 몫은? 앙부슈어를 어떻게 설명하는가?",
+   "words": [
+    "lips?\\b[^.]{0,60}(vibrat|buzz)",
+    "mouthpiece",
+    "embouchure",
+    "\\bbell\\b"
+   ]
+  },
+  {
+   "id": "TB06",
+   "tier": "T2",
+   "ask": "관의 길이는 얼마이고 음높이와 어떤 관계인가? 배음열에서 어떤 음을 내는가?",
+   "words": [
+    "(feet|metres|meters|cm|inches|length)",
+    "harmonic|overtone|partial",
+    "fundamental|resonan"
+   ]
+  },
+  {
+   "id": "TB07",
+   "tier": "T2",
+   "ask": "슬라이드의 자리는 몇이고 자리마다 음이 얼마나 달라지는가? 같은 음을 다른 자리에서 낼 수 있는가? 먼 자리로 옮기는 일의 어려움, F 밸브(트리거)가 하는 일은?",
+   "words": [
+    "slide",
+    "(first|second|third|fourth|fifth|sixth|seventh|\\d(st|nd|rd|th)) (position|valve)|positions?\\b|valve",
+    "trigger|attachment|compensat|semitone|half[- ]step|whole[- ]step|intonation|alternate"
+   ]
+  },
+  {
+   "id": "TB08",
+   "tier": "T2",
+   "ask": "음역마다 음색과 크기는 어떻게 다른가? 셈여림에 따라 음색이 달라진다고 하는가?",
+   "words": [
+    "(low|middle|high|upper|lower) (register|range)",
+    "timbre|tone colou?r|bright|brilliant|mellow|warm|dark|brassy",
+    "dynamic|\\bloud|soft|fortissimo|pianissimo"
+   ]
+  },
+  {
+   "id": "TB09",
+   "tier": "T2",
+   "ask": "숨과 악구에 관해 무엇이라 하는가? 얼마나 오래 이어 불 수 있다고 하는가? 쉬어야 한다는 말은?",
+   "words": [
+    "breath|air (supply|stream|flow)",
+    "phras|sustain|long notes?",
+    "rest\\b|rests\\b|endurance|tir(e|ing)|fatigue|stamina"
+   ]
+  },
+  {
+   "id": "TB10",
+   "tier": "T2",
+   "ask": "텅잉은 어떻게 하는가? 스타카토, 더블·트리플 텅잉, 빠른 반복음에 관해 무엇이라 하는가? 빠르기의 한계를 말하는가?",
+   "words": [
+    "tongu",
+    "staccato|repeated|articulat",
+    "double|triple|rapid|fast|agil"
+   ]
+  },
+  {
+   "id": "TB11",
+   "tier": "T2",
+   "ask": "레가토와 슬러는 어떻게 하는가? 음 사이에 혀를 쓰는가? 슬라이드가 움직이는 동안의 소리는 어떻게 하는가? 넓은 도약에서 무엇이 어렵다고 하는가?",
+   "words": [
+    "legato|slur",
+    "leap|jump|interval|skip",
+    "miss|crack|split|accura|difficult|risk|smear"
+   ]
+  },
+  {
+   "id": "TB12",
+   "tier": "T2",
+   "ask": "트릴은 어떻게 하는가(입술, 밸브, 슬라이드)? 되지 않거나 어려운 트릴은? 셰이크, 트레몰로에 관해 무엇이라 하는가?",
+   "words": [
+    "trill",
+    "shake|lip trill",
+    "tremolo|alternat"
+   ]
+  },
+  {
+   "id": "TB13",
+   "tier": "T2",
+   "ask": "글리산도는 어떻게 내고 어디까지 이어지는가(슬라이드, 밸브, 배음)? 폴, 벤드, 플러터 텅잉, 비브라토(슬라이드 비브라토 포함)에 관해 무엇이라 하는가?",
+   "words": [
+    "gliss|portament|smear|fall|doit|bend|half[- ]valve",
+    "flutter",
+    "vibrato"
+   ]
+  },
+  {
+   "id": "TB14",
+   "tier": "T2",
+   "ask": "약음기는 어떤 종류가 있고 소리가 어떻게 달라지는가? 끼우고 빼는 데 시간이 얼마나 필요하다고 하는가? 악보에 어떻게 적는가?",
+   "words": [
+    "\\bmut(e|es|ed|ing)\\b",
+    "straight|cup|harmon|bucket|plunger|wah|sordin|senza",
+    "time|seconds|bars|insert|remov"
+   ]
+  },
+  {
+   "id": "TB15",
+   "tier": "T2",
+   "ask": "테너 트롬본, F 밸브가 있는 트롬본, 베이스 트롬본, 알토 트롬본은 무엇이 다르고 어디에 쓰는가? 관현악의 기본은 무엇이라 하는가?",
+   "words": [
+    "tenor|bass|alto",
+    "F attachment|trigger|single|double",
+    "standard|common|usual|orchestra|countr|German|American|French|British"
+   ]
+  },
+  {
+   "id": "TB16",
+   "tier": "T2",
+   "ask": "관현악과 합주에서는 보통 몇 대를 쓰고 어떻게 나누는가? 트롬본과 튜바가 함께 맡는 일, 독주와 합주의 차이는?",
+   "words": [
+    "(one|two|three|four|single)[^.]{0,40}(trombones?|tubas?)",
+    "first|second|third|section|trio|chorale",
+    "solo|unison|double|ensemble|orchestra"
+   ]
+  },
+  {
+   "id": "TB17",
+   "tier": "T3",
+   "ask": "어떤 종류의 악기로 분류하고 무엇이라 부르는가?",
+   "words": [
+    "(is|are) (a|an)?[^.]{0,40}(brass|aerophone|instrument)",
+    "famil|classif",
+    "name|called|known as"
+   ]
+  }
+ ]
+}

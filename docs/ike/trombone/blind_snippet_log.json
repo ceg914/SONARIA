@@ -1,0 +1,351 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "files_searched": 71,
+ "chars_given": 72545,
+ "by_question": {
+  "TB01": {
+   "found": 50,
+   "given": 7,
+   "groups": {
+    "wikipedia": 10,
+    "stevens": 12,
+    "tor": 24,
+    "yamaha": 4
+   },
+   "given_files": [
+    "st_10",
+    "tor_scoring",
+    "tor_tuba",
+    "wiki_Trombone",
+    "wiki_Tuba",
+    "yam_tr_mechanism004"
+   ]
+  },
+  "TB02": {
+   "found": 126,
+   "given": 7,
+   "groups": {
+    "wikipedia": 35,
+    "stevens": 24,
+    "tor": 36,
+    "philharmonia": 15,
+    "yamaha": 10,
+    "hyperphysics": 6
+   },
+   "given_files": [
+    "hug_trombone_range",
+    "hyp_trombone",
+    "st_10",
+    "tor_tuba",
+    "wiki_Trombone",
+    "yam_tr_play003"
+   ]
+  },
+  "TB03": {
+   "found": 185,
+   "given": 7,
+   "groups": {
+    "wikipedia": 65,
+    "tor": 50,
+    "stevens": 41,
+    "yamaha": 16,
+    "philharmonia": 7,
+    "hyperphysics": 6
+   },
+   "given_files": [
+    "hug_trombone_range",
+    "hyp_trombone",
+    "st_10",
+    "tor_trombone",
+    "wiki_Trombone",
+    "yam_tu_trivia003"
+   ]
+  },
+  "TB04": {
+   "found": 220,
+   "given": 7,
+   "groups": {
+    "wikipedia": 61,
+    "philharmonia": 5,
+    "stevens": 30,
+    "yamaha": 59,
+    "tor": 62,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_trombone_extended",
+    "hug_tuba_extended",
+    "hyp_brassa2",
+    "st_11",
+    "tor_trombone",
+    "wiki_Trombone",
+    "yam_tr_mechanism"
+   ]
+  },
+  "TB05": {
+   "found": 190,
+   "given": 7,
+   "groups": {
+    "yamaha": 52,
+    "wikipedia": 60,
+    "tor": 39,
+    "hyperphysics": 9,
+    "philharmonia": 7,
+    "stevens": 23
+   },
+   "given_files": [
+    "hug_tuba_extended",
+    "hyp_brassa2",
+    "st_10",
+    "tor_trombone",
+    "wiki_Trombone",
+    "yam_tr_play"
+   ]
+  },
+  "TB06": {
+   "found": 197,
+   "given": 7,
+   "groups": {
+    "yamaha": 45,
+    "wikipedia": 50,
+    "hyperphysics": 12,
+    "tor": 56,
+    "stevens": 27,
+    "philharmonia": 7
+   },
+   "given_files": [
+    "hug_trombone_construction",
+    "hyp_brassa",
+    "hyp_trombone",
+    "st_10",
+    "tor_trombone",
+    "wiki_Trombone",
+    "yam_tr_trivia011"
+   ]
+  },
+  "TB07": {
+   "found": 290,
+   "given": 7,
+   "groups": {
+    "yamaha": 87,
+    "wikipedia": 107,
+    "tor": 57,
+    "stevens": 26,
+    "philharmonia": 11,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hug_trombone_range",
+    "hyp_trombone",
+    "st_10",
+    "tor_trombone",
+    "wiki_Trombone",
+    "yam_tr_play002"
+   ]
+  },
+  "TB08": {
+   "found": 148,
+   "given": 7,
+   "groups": {
+    "stevens": 32,
+    "tor": 65,
+    "philharmonia": 8,
+    "yamaha": 14,
+    "wikipedia": 26,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_trombone_range",
+    "hyp_brassa2",
+    "st_08a",
+    "st_10",
+    "tor_tuba",
+    "wiki_Embouchure",
+    "yam_tr_selection003"
+   ]
+  },
+  "TB09": {
+   "found": 70,
+   "given": 7,
+   "groups": {
+    "tor": 16,
+    "stevens": 21,
+    "wikipedia": 17,
+    "philharmonia": 5,
+    "yamaha": 8,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_trombone_construction",
+    "hyp_brassa2",
+    "st_08a",
+    "st_13",
+    "tor_introduction",
+    "wiki_Embouchure",
+    "yam_tr_trivia009"
+   ]
+  },
+  "TB10": {
+   "found": 133,
+   "given": 7,
+   "groups": {
+    "philharmonia": 11,
+    "tor": 43,
+    "stevens": 43,
+    "wikipedia": 31,
+    "yamaha": 4,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_trombone_articulations",
+    "hyp_trombone",
+    "st_10",
+    "tor_introduction",
+    "wiki_Tonguing",
+    "yam_tr_play003"
+   ]
+  },
+  "TB11": {
+   "found": 96,
+   "given": 7,
+   "groups": {
+    "yamaha": 5,
+    "wikipedia": 37,
+    "tor": 10,
+    "stevens": 32,
+    "philharmonia": 9,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_trombone_player",
+    "hyp_trombone",
+    "st_10",
+    "tor_introduction",
+    "wiki_Trombone",
+    "yam_tr_mechanism006"
+   ]
+  },
+  "TB12": {
+   "found": 72,
+   "given": 7,
+   "groups": {
+    "philharmonia": 2,
+    "tor": 13,
+    "stevens": 14,
+    "yamaha": 29,
+    "wikipedia": 14
+   },
+   "given_files": [
+    "hug_trombone_effects",
+    "st_10",
+    "tor_introduction",
+    "wiki_Trombone",
+    "yam_tr_trivia006",
+    "yam_tu_play003"
+   ]
+  },
+  "TB13": {
+   "found": 59,
+   "given": 7,
+   "groups": {
+    "stevens": 18,
+    "yamaha": 6,
+    "tor": 10,
+    "philharmonia": 7,
+    "wikipedia": 17,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_trombone_effects",
+    "hyp_trombone",
+    "st_10",
+    "tor_trombone",
+    "wiki_Tonguing",
+    "yam_tr_mechanism002"
+   ]
+  },
+  "TB14": {
+   "found": 261,
+   "given": 7,
+   "groups": {
+    "philharmonia": 24,
+    "tor": 57,
+    "stevens": 52,
+    "yamaha": 52,
+    "wikipedia": 65,
+    "hyperphysics": 11
+   },
+   "given_files": [
+    "hug_trombone_effects",
+    "hug_trombone_mutes",
+    "hyp_brassa",
+    "st_10",
+    "tor_introduction",
+    "wiki_Trombone",
+    "yam_tr_mechanism006"
+   ]
+  },
+  "TB15": {
+   "found": 419,
+   "given": 7,
+   "groups": {
+    "yamaha": 92,
+    "wikipedia": 126,
+    "tor": 108,
+    "stevens": 64,
+    "philharmonia": 25,
+    "hyperphysics": 4
+   },
+   "given_files": [
+    "hug_trombone_construction",
+    "hyp_brassa2",
+    "st_08a",
+    "tor_trombone",
+    "wiki_Trombone",
+    "yam_tr_mechanism"
+   ]
+  },
+  "TB16": {
+   "found": 411,
+   "given": 7,
+   "groups": {
+    "philharmonia": 29,
+    "yamaha": 93,
+    "wikipedia": 119,
+    "tor": 111,
+    "stevens": 57,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hug_trombone_construction",
+    "hug_trombones",
+    "hyp_trombone",
+    "st_10",
+    "tor_trombone",
+    "wiki_Trombone",
+    "yam_tr_trivia010"
+   ]
+  },
+  "TB17": {
+   "found": 274,
+   "given": 7,
+   "groups": {
+    "tor": 77,
+    "stevens": 38,
+    "wikipedia": 78,
+    "yamaha": 63,
+    "philharmonia": 12,
+    "hyperphysics": 6
+   },
+   "given_files": [
+    "hyp_trombone",
+    "phil_tuba",
+    "st_10",
+    "st_14",
+    "tor_trombone",
+    "wiki_Brass_instrument",
+    "yam_tu_structure004"
+   ]
+  }
+ }
+}

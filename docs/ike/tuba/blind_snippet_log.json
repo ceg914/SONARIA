@@ -1,0 +1,346 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "files_searched": 60,
+ "chars_given": 72032,
+ "by_question": {
+  "TU01": {
+   "found": 45,
+   "given": 7,
+   "groups": {
+    "philharmonia": 1,
+    "wikipedia": 9,
+    "tor": 23,
+    "stevens": 11,
+    "yamaha": 1
+   },
+   "given_files": [
+    "hug_tuba_construction",
+    "st_10",
+    "tor_tuba",
+    "wiki_Tuba",
+    "yam_tu_trivia012"
+   ]
+  },
+  "TU02": {
+   "found": 102,
+   "given": 7,
+   "groups": {
+    "tor": 32,
+    "stevens": 19,
+    "yamaha": 8,
+    "philharmonia": 12,
+    "wikipedia": 29,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hug_tuba_range",
+    "hyp_brassa2",
+    "st_10",
+    "tor_tuba",
+    "wiki_Tuba",
+    "yam_tu_structure003"
+   ]
+  },
+  "TU03": {
+   "found": 185,
+   "given": 7,
+   "groups": {
+    "yamaha": 35,
+    "wikipedia": 58,
+    "tor": 50,
+    "stevens": 35,
+    "philharmonia": 6,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_tubas",
+    "hyp_brassa2",
+    "st_10",
+    "tor_tuba",
+    "wiki_Tuba",
+    "yam_tu_trivia007"
+   ]
+  },
+  "TU04": {
+   "found": 180,
+   "given": 7,
+   "groups": {
+    "philharmonia": 5,
+    "stevens": 25,
+    "wikipedia": 52,
+    "yamaha": 39,
+    "tor": 57,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hug_tuba_extended",
+    "hyp_brassa2",
+    "hyp_harmon",
+    "st_11",
+    "tor_tuba",
+    "wiki_Trombone",
+    "yam_tu_trivia007"
+   ]
+  },
+  "TU05": {
+   "found": 158,
+   "given": 7,
+   "groups": {
+    "yamaha": 42,
+    "tor": 36,
+    "wikipedia": 50,
+    "hyperphysics": 4,
+    "philharmonia": 4,
+    "stevens": 22
+   },
+   "given_files": [
+    "hug_tuba_extended",
+    "hyp_brassa2",
+    "st_10",
+    "tor_tuba",
+    "tormod_contrabass_tuba",
+    "wiki_Brass_instrument",
+    "yam_tu_play003"
+   ]
+  },
+  "TU06": {
+   "found": 160,
+   "given": 7,
+   "groups": {
+    "stevens": 27,
+    "wikipedia": 40,
+    "tor": 49,
+    "hyperphysics": 6,
+    "yamaha": 32,
+    "philharmonia": 6
+   },
+   "given_files": [
+    "hug_tuba_construction",
+    "hyp_harmon",
+    "st_10",
+    "tor_introduction",
+    "wiki_Brass_instrument",
+    "yam_tu_trivia007"
+   ]
+  },
+  "TU07": {
+   "found": 223,
+   "given": 7,
+   "groups": {
+    "yamaha": 48,
+    "wikipedia": 93,
+    "stevens": 26,
+    "tor": 51,
+    "hyperphysics": 1,
+    "philharmonia": 4
+   },
+   "given_files": [
+    "hug_tuba_effects",
+    "hyp_tuba",
+    "st_10",
+    "tor_introduction",
+    "tor_trombone",
+    "wiki_Tuba",
+    "yam_tu_play002"
+   ]
+  },
+  "TU08": {
+   "found": 129,
+   "given": 7,
+   "groups": {
+    "tor": 59,
+    "stevens": 30,
+    "yamaha": 9,
+    "philharmonia": 8,
+    "wikipedia": 21,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hyp_brassa2",
+    "phil_tuba",
+    "st_08a",
+    "st_10",
+    "tor_tuba",
+    "wiki_Tuba",
+    "yam_tu_selection002"
+   ]
+  },
+  "TU09": {
+   "found": 59,
+   "given": 7,
+   "groups": {
+    "philharmonia": 3,
+    "tor": 15,
+    "stevens": 15,
+    "wikipedia": 15,
+    "yamaha": 10,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_tuba_player",
+    "hyp_brassa2",
+    "st_08a",
+    "tor_introduction",
+    "tor_tuba",
+    "wiki_Embouchure",
+    "yam_tu_mechanism"
+   ]
+  },
+  "TU10": {
+   "found": 108,
+   "given": 7,
+   "groups": {
+    "philharmonia": 10,
+    "stevens": 38,
+    "tor": 39,
+    "wikipedia": 21
+   },
+   "given_files": [
+    "hug_tuba_articulations",
+    "st_10",
+    "tor_introduction",
+    "tor_tuba",
+    "wiki_Embouchure"
+   ]
+  },
+  "TU11": {
+   "found": 74,
+   "given": 7,
+   "groups": {
+    "stevens": 27,
+    "tor": 10,
+    "yamaha": 3,
+    "philharmonia": 4,
+    "wikipedia": 28,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hyp_harmon",
+    "phil_tuba",
+    "st_10",
+    "tor_introduction",
+    "wiki_Tuba",
+    "yam_tu_mechanism"
+   ]
+  },
+  "TU12": {
+   "found": 34,
+   "given": 7,
+   "groups": {
+    "philharmonia": 2,
+    "stevens": 11,
+    "tor": 11,
+    "yamaha": 1,
+    "wikipedia": 9
+   },
+   "given_files": [
+    "hug_tuba_effects",
+    "st_10",
+    "tor_introduction",
+    "wiki_Trombone",
+    "wiki_Tuba",
+    "yam_tu_play003"
+   ]
+  },
+  "TU13": {
+   "found": 42,
+   "given": 7,
+   "groups": {
+    "stevens": 17,
+    "philharmonia": 4,
+    "tor": 9,
+    "yamaha": 1,
+    "wikipedia": 11
+   },
+   "given_files": [
+    "hug_tuba_effects",
+    "st_10",
+    "tor_introduction",
+    "wiki_Tuba",
+    "yam_tu_play"
+   ]
+  },
+  "TU14": {
+   "found": 215,
+   "given": 7,
+   "groups": {
+    "philharmonia": 17,
+    "tor": 57,
+    "stevens": 46,
+    "wikipedia": 55,
+    "yamaha": 36,
+    "hyperphysics": 4
+   },
+   "given_files": [
+    "hug_tuba_effects",
+    "hyp_brassa2",
+    "st_10",
+    "tor_tuba",
+    "wiki_Brass_instrument",
+    "yam_tu_trivia007"
+   ]
+  },
+  "TU15": {
+   "found": 337,
+   "given": 7,
+   "groups": {
+    "yamaha": 76,
+    "philharmonia": 17,
+    "wikipedia": 104,
+    "tor": 97,
+    "stevens": 41,
+    "hyperphysics": 2
+   },
+   "given_files": [
+    "hug_tuba_construction",
+    "hug_tubas",
+    "hyp_brassa2",
+    "st_08a",
+    "tormod_contrabass_tuba",
+    "wiki_Tuba",
+    "yam_tu_trivia007"
+   ]
+  },
+  "TU16": {
+   "found": 348,
+   "given": 7,
+   "groups": {
+    "philharmonia": 19,
+    "wikipedia": 100,
+    "tor": 100,
+    "stevens": 45,
+    "yamaha": 84
+   },
+   "given_files": [
+    "hug_tuba_player",
+    "phil_tuba",
+    "st_10",
+    "st_11",
+    "tor_tuba",
+    "wiki_Tuba",
+    "yam_tr_trivia009"
+   ]
+  },
+  "TU17": {
+   "found": 251,
+   "given": 7,
+   "groups": {
+    "yamaha": 66,
+    "wikipedia": 70,
+    "stevens": 34,
+    "tor": 71,
+    "philharmonia": 7,
+    "hyperphysics": 3
+   },
+   "given_files": [
+    "hug_tubas",
+    "hyp_tuba",
+    "st_10",
+    "st_14",
+    "tor_trombone",
+    "wiki_Tuba",
+    "yam_tu_trivia002"
+   ]
+  }
+ }
+}
