@@ -1,0 +1,563 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "trombone",
+ "date": "2026-12-25",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션 하나가 두 악기를 한 묶음으로 봄",
+  "reread": "고친 것과 규칙의 근거를 인용문과 함께 받은 새 세션",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 28,
+  "changed_by_verdict": [
+   "TBN-I-003",
+   "TBN-I-006",
+   "TBN-I-018",
+   "TBN-I-026",
+   "TBN-I-030",
+   "TBN-I-035"
+  ],
+  "ratio": 0.214,
+  "limit": 0.3,
+  "within_limit": true,
+  "patch": {
+   "total": 13,
+   "changed": [
+    "TBN-E-002",
+    "TBN-E-005"
+   ],
+   "ratio": 0.154
+  },
+  "rules": {
+   "total": 19,
+   "changed": [
+    "TBN-R-02",
+    "TBP-R-01",
+    "TBP-R-02",
+    "TBP-R-04",
+    "TBP-R-06"
+   ],
+   "ratio": 0.263
+  },
+  "all_items": {
+   "total": 60,
+   "changed": [
+    "TBN-I-003",
+    "TBN-I-006",
+    "TBN-I-018",
+    "TBN-I-026",
+    "TBN-I-030",
+    "TBN-I-035",
+    "TBN-E-002",
+    "TBN-E-005",
+    "TBN-R-02",
+    "TBP-R-01",
+    "TBP-R-02",
+    "TBP-R-04",
+    "TBP-R-06"
+   ],
+   "ratio": 0.217
+  },
+  "reworded_after_review": [
+   "TBN-I-003",
+   "TBN-I-006",
+   "TBN-I-018",
+   "TBN-I-026",
+   "TBN-I-030",
+   "TBN-I-035"
+  ],
+  "evidence_or_condition_changed": [
+   "TBN-I-005",
+   "TBN-I-020",
+   "TBN-I-032"
+  ],
+  "note": "합격 여부는 악기 주장의 비율로 정한다. 음원 주장과 규칙의 비율도 함께 적는다. 보류 주장은 분모에 없다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_low_brass.txt",
+  "usage": {
+   "seconds": 208,
+   "new_tokens": 137532,
+   "output_tokens": 35414
+  },
+  "shared_with": "trombone, tuba",
+  "claims": {
+   "TBN-I-001": {
+    "verdict": "agree"
+   },
+   "TBN-I-002": {
+    "verdict": "agree"
+   },
+   "TBN-I-003": {
+    "verdict": "restate",
+    "problem": "'페달 톤을 빼면 가장 낮은 음은 E2'라고만 적어 falset 음의 예외가 빠졌다. 백과는 F 밸브 없는 트롬본에서 숙련자가 B♭1과 E2 사이에 약한 falset 음을 낼 수 있다고 적는다.",
+    "evidence": "⟦Skilled players can produce \"falset\" notes between these, but the sound is relatively weak and not usually used in performance.⟧ (texts/wiki_Trombone.txt)",
+    "proposed_statement": "페달 톤과 falset 음을 빼면, 슬라이드 자리로 내는 가장 낮은 음은 E2(40)이다."
+   },
+   "TBN-I-005": {
+    "verdict": "agree",
+    "note": "조건의 '전문 주자는 D5 위도 낸다'는 TOR 원문('may be comfortable up to D5 and beyond … performed with a degree of caution')보다 단정적이다. '편하게 낼 수도 있으나 조심해 분다'가 원문에 가깝다."
+   },
+   "TBN-I-006": {
+    "verdict": "restate",
+    "problem": "문장은 E2와 B♭1 사이가 빈다고 하면서 값은 B1(35)을 뺀 [36,39]이다. 백과의 falset 예외도 빠졌고, 반증 탐색의 '빈 음을 채운다는 말은 아니다'는 본문과 반대다.",
+    "evidence": "⟦there is a gap between B♭1 (the fundamental in first position) and E2 … Skilled players can produce \"falset\" notes between these⟧ (texts/wiki_Trombone.txt). ⟦To bridge the gap between the 7th position E and the low Bb pedal⟧ (texts/st_10.txt)",
+    "proposed_statement": "F 밸브가 없는 테너는 슬라이드 자리로는 7번의 E2와 1번의 페달 B♭1 사이(B1~E♭2)가 빈다. TOR는 C2에서 E♭2까지의 음이 없다고 적는다. 백과는 숙련자가 이 사이를 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다고 한다. 값은 [35,39]."
+   },
+   "TBN-I-007": {
+    "verdict": "agree"
+   },
+   "TBN-I-009": {
+    "verdict": "agree"
+   },
+   "TBN-I-010": {
+    "verdict": "agree"
+   },
+   "TBN-I-011": {
+    "verdict": "agree"
+   },
+   "TBN-I-012": {
+    "verdict": "agree"
+   },
+   "TBN-I-014": {
+    "verdict": "agree"
+   },
+   "TBN-I-015": {
+    "verdict": "agree"
+   },
+   "TBN-I-016": {
+    "verdict": "agree"
+   },
+   "TBN-I-018": {
+    "verdict": "restate",
+    "problem": "'입술이 지치므로 쉬는 자리'를 직접 말한 것은 TOR뿐이다. Stevens 인용문은 몸의 부담과 숨을 말하며 입술이나 쉼은 말하지 않는다.",
+    "evidence": "⟦Periods of rest are far more essential for brass than for other instruments!⟧ (texts/tor_introduction.txt). ⟦must allow enough time for breath and must not overwrite to a point of extreme physical excertion⟧ (texts/st_08a.txt)",
+    "proposed_statement": "금관은 몸에 부담이 크니 무리하게 이어 쓰지 않는다. TOR는 입술이 지치므로 금관에는 쉬는 시간이 다른 악기보다 훨씬 더 필요하다고 한다."
+   },
+   "TBN-I-020": {
+    "verdict": "agree",
+    "note": "붙은 인용문에서 '음마다 혀로'를 직접 말한 것은 Philharmonia뿐이고 Yamaha 문장은 혀를 써 보라는 말이다. st_08a의 'Articulated (tongued) / Default playing with no phrase markings'를 근거에 붙여야 두 단체가 된다."
+   },
+   "TBN-I-021": {
+    "verdict": "agree"
+   },
+   "TBN-I-023": {
+    "verdict": "agree"
+   },
+   "TBN-I-024": {
+    "verdict": "agree"
+   },
+   "TBN-I-025": {
+    "verdict": "agree"
+   },
+   "TBN-I-026": {
+    "verdict": "restate",
+    "problem": "'가장 가까운 음까지 미끄러진 뒤 건너뛴다'는 Philharmonia 한 곳의 방법(보통 그렇게 한다)이다. TOR가 말하는 흉내는 립 글리산도와 슬라이드 글리산도를 합치는 것으로 다른 방법이다.",
+    "evidence": "⟦are usually 'faked' by sliding to the nearest available pitch then leaping⟧ (texts/hug_trombone_effects.txt). ⟦Lip glisses can be combined with slide glisses to “fake” impossible slide glisses.⟧ (texts/tor_trombone.txt)",
+    "proposed_statement": "한 배음에서 안 되는 글리산도는 흉내로 처리할 수 있다. Philharmonia는 보통 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다고 하고, TOR는 립 글리산도와 슬라이드 글리산도를 합칠 수 있다고 한다."
+   },
+   "TBN-I-027": {
+    "verdict": "agree"
+   },
+   "TBN-I-028": {
+    "verdict": "agree"
+   },
+   "TBN-I-029": {
+    "verdict": "agree"
+   },
+   "TBN-I-030": {
+    "verdict": "restate",
+    "problem": "'숨을 세게 넣으면'은 Stevens만 말한다. Philharmonia는 cuivré가 쇳소리이며 말로 지시한다고만 적는다.",
+    "evidence": "⟦if the player forces an extreme amount of air through the instrument, it produces a very extreme brassy sound⟧ (texts/st_10.txt). ⟦Cuivré A brassy sound. Notated with a verbal instruction.⟧ (texts/hug_trombone_effects.txt)",
+    "proposed_statement": "쇳소리 같은 brassy 음색을 낼 수 있고 말로 적어 지시한다. Stevens는 숨을 아주 세게 밀어 넣으면 이 소리가 난다고 한다."
+   },
+   "TBN-I-032": {
+    "verdict": "agree",
+    "note": "붙은 인용문에서 음색 변화를 말한 비백과 단체는 Stevens뿐이다. 백과의 'to alter its timbre'(wiki_Trombone)를 근거에 붙이면 좋다."
+   },
+   "TBN-I-033": {
+    "verdict": "agree"
+   },
+   "TBN-I-034": {
+    "verdict": "agree"
+   },
+   "TBN-I-035": {
+    "verdict": "restate",
+    "problem": "'알토·테너·베이스가 흔하고'는 근거와 반대다. Philharmonia는 알토가 비교적 드물다고 적는다.",
+    "evidence": "⟦Trombones come in three main sizes: alto, tenor and bass.⟧ … The alto is relatively rare (texts/hug_trombones.txt)",
+    "proposed_statement": "금관악기다. 주된 크기는 알토·테너·베이스이고 테너가 표준이다. Philharmonia는 알토가 비교적 드물다고 한다."
+   }
+  },
+  "patch": {
+   "TBN-P-001": {
+    "verdict": "agree",
+    "note": "폴더 이름은 묶음 안의 자료로 확인할 수 없다."
+   },
+   "TBN-P-002": {
+    "verdict": "agree"
+   },
+   "TBN-P-003": {
+    "verdict": "agree"
+   },
+   "TBN-P-004": {
+    "verdict": "agree"
+   },
+   "TBN-E-001": {
+    "verdict": "agree"
+   },
+   "TBN-E-002": {
+    "verdict": "restate",
+    "problem": "4.7~7.0초와 5.3~6.9초는 measurements.json에서 확인되지 않는다. 세 건반의 max_sustain_s는 지속음 4.2·6.46·5.74, 비브라토 4.66·5.72·4.32이다. 다른 원본에서 온 값이면 그 필드를 붙여야 한다.",
+    "proposed_statement": "지속음은 끝까지 눌러도 4.2~6.5초, 비브라토는 4.3~5.7초(세 건반의 max_sustain_s)에서 소리가 끝난다."
+   },
+   "TBN-E-003": {
+    "verdict": "agree"
+   },
+   "TBN-E-004": {
+    "verdict": "agree"
+   },
+   "TBN-E-005": {
+    "verdict": "restate",
+    "problem": "지속음은 층 경계의 차(layer_step_db)를, 스타카토는 worst_drop_db를 써서 잣대가 섞였다. 스타카토는 velocity 63 층 경계에서 36·52·67번이 4.8·5.3·4.8 dB 작아져 '최대 3.8 dB'보다 크다.",
+    "proposed_statement": "세게 칠수록 작아지는 자리가 있다. velocity 63의 층 경계에서 지속음의 36번은 10.1 dB, 스타카토의 36·52·67번은 4.8~5.3 dB 작아진다."
+   },
+   "TBN-E-006": {
+    "verdict": "agree"
+   },
+   "TBN-E-007": {
+    "verdict": "agree"
+   },
+   "TBN-E-008": {
+    "verdict": "agree"
+   },
+   "TBN-E-009": {
+    "verdict": "agree",
+    "note": "57은 0부터 센 프로그램 번호로 보인다. 그 점을 적으면 좋다."
+   }
+  },
+  "rules": {
+   "TBN-R-01": {
+    "verdict": "agree"
+   },
+   "TBN-R-02": {
+    "verdict": "restate",
+    "problem": "35~39를 '없는 음'이라고 하면 백과의 falset 예외와 어긋난다.",
+    "proposed_rule": "B1~E♭2(35~39)는 기본 프로필(F 밸브 없는 테너)의 슬라이드 자리로는 낼 수 없는 음이라고 알린다. 숙련자의 약한 falset 음은 예외이며 보통 연주에는 쓰지 않는다."
+   },
+   "TBN-R-03": {
+    "verdict": "agree"
+   },
+   "TBN-R-04": {
+    "verdict": "agree"
+   },
+   "TBN-R-05": {
+    "verdict": "agree"
+   },
+   "TBN-R-06": {
+    "verdict": "agree",
+    "note": "TBN-I-026을 고치면 '흉내 낼 수 있다'로 맞추고 TOR의 방법도 함께 알리는 것이 좋다."
+   },
+   "TBN-R-07": {
+    "verdict": "agree"
+   },
+   "TBN-R-08": {
+    "verdict": "agree"
+   },
+   "TBN-R-09": {
+    "verdict": "agree"
+   },
+   "TBN-R-10": {
+    "verdict": "agree"
+   },
+   "TBN-R-11": {
+    "verdict": "agree"
+   },
+   "TBN-R-12": {
+    "verdict": "agree"
+   },
+   "TBN-R-13": {
+    "verdict": "agree"
+   },
+   "TBP-R-01": {
+    "verdict": "restate",
+    "problem": "'5~7초쯤'은 측정값 4.2~6.5초와 다르다. 비브라토도 같은 제한이 있다.",
+    "proposed_rule": "VSCO 지속음과 비브라토는 4~6.5초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다."
+   },
+   "TBP-R-02": {
+    "verdict": "restate",
+    "problem": "'글리산도 샘플이 없다'는 파일 이름에 없다는 확인보다 넓다.",
+    "proposed_rule": "파일 이름에 글리산도 샘플이 없다. 지속음·비브라토는 음을 겹쳐도 미끄러지지 않는다."
+   },
+   "TBP-R-03": {
+    "verdict": "agree"
+   },
+   "TBP-R-04": {
+    "verdict": "restate",
+    "problem": "비브라토 패치는 41~67번이라 35~39번이 나지 않는다. falset 예외도 빠졌다.",
+    "proposed_rule": "35~39번은 지속음과 스타카토에서 소리가 난다(비브라토는 41번부터). 그래도 F 밸브 없는 테너의 슬라이드 자리로는 낼 수 없는 음이다."
+   },
+   "TBP-R-05": {
+    "verdict": "agree"
+   },
+   "TBP-R-06": {
+    "verdict": "restate",
+    "problem": "잰 것은 36번뿐인데 34~37번 전체로 적었다. SFZ 구간은 묶음에서 확인할 수 없다.",
+    "proposed_rule": "지속음의 36번은 velocity 63에서 갑자기 작아진다(10.1 dB). 같은 SFZ 구간의 이웃 건반은 확인한다."
+   }
+  },
+  "common": {
+   "BRS-01": {
+    "verdict": "agree"
+   },
+   "BRS-02": {
+    "verdict": "agree"
+   },
+   "BRS-03": {
+    "verdict": "agree"
+   },
+   "BRS-04": {
+    "verdict": "agree"
+   },
+   "BRS-05": {
+    "verdict": "agree",
+    "problem": "TBN·TUB의 '음마다 혀로'는 붙은 인용문이 Philharmonia 하나다. st_08a의 근거를 붙여야 한다."
+   },
+   "BRS-06": {
+    "verdict": "restate",
+    "problem": "'금관 전체를 말하는 자료만 있다'는 틀렸다. TUB-I-016에는 튜바를 직접 말한 TOR와 Yamaha가 있다. 반대로 TUB-I-016은 '악보에 쉴 자리'가 아니라 숨이 많이 든다는 주장이다."
+   },
+   "BRS-07": {
+    "verdict": "restate",
+    "problem": "'금관 전체를 말한 자료 하나와 이름뿐'은 틀렸다. 트롬본은 Philharmonia의 트롬본 문장이 있고, 튜바의 TOR는 음색 변화가 다른 금관보다 작다고 직접 말한다."
+   },
+   "BRS-08": {
+    "verdict": "agree"
+   },
+   "BRS-09": {
+    "verdict": "restate",
+    "problem": "트롬본과 튜바에서 '입술이 지쳐서 쉼이 중요하다'는 TOR 하나의 말이다. 두 악기 주장에 단체 이름이 필요하다."
+   },
+   "BRS-10": {
+    "verdict": "agree"
+   }
+  },
+  "mixing": [
+   "TBP-R-04: 지속음·스타카토의 건반 범위를 비브라토를 포함한 음원 전체의 말로 적었다.",
+   "TBN-E-005: 지속음과 스타카토에 서로 다른 측정 항목을 썼다."
+  ],
+  "release": [
+   "trombone_rel의 range_general_midi는 values가 비어 있어 TBN-I-003(40)이 빠진다. 빈 음 TBN-I-006도 배포 값에 없어, 35~39번이 패치에서 소리 나는 음으로 통과할 수 있다.",
+   "두 rel의 techniques.unconfirmed에는 승인 대상 주장(TBN-I-020 등, TUB-I-020 등)과 보류 주장(008·022·009)이 섞여 있어 승인 주장이 '사실 미확인'으로 읽힌다.",
+   "trombone_rel의 pedal_tone [32,34]는 낼 수 있는 페달 톤의 전부로 읽힐 수 있다. 두 단체가 함께 든 구간일 뿐이다.",
+   "trombone_rel의 range_recommended_midi는 위끝([1]=70)만 있다. 조건의 '전문 주자는 D5 위도 낸다'는 원문의 'may … with caution'보다 단정적이다.",
+   "tuba_rel의 range_general_midi [26,65]는 베이스·콘트라베이스의 값이다. 배포 값에는 이 범위 표시가 없다."
+  ],
+  "missing": [
+   "wiki_Trombone의 falset 문장(B♭1과 E2 사이)이 TBN-I-003·006, TBN-R-02, TBP-R-04에 반영되지 않았다. TBN-I-006의 반증 탐색 결과도 고쳐야 한다.",
+   "TBN-I-020과 TUB-I-020의 두 번째 근거(st_08a 'Articulated (tongued) / Default playing with no phrase markings')가 붙어 있지 않다.",
+   "TBN-E-002와 TUB-E-002의 초 값이 measurements.json의 어느 필드와도 맞지 않는다. 생성에 쓴 원본을 확인해야 한다."
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "TBN-I-003": [
+    "비교 검토: falset 음의 예외가 빠졌다"
+   ],
+   "TBN-I-005": [
+    "비교 검토: TOR의 'may be comfortable'보다 단정적이었다. 문장은 그대로"
+   ],
+   "TBN-I-006": [
+    "비교 검토: 값에서 B1(35)이 빠졌고 falset 음의 예외가 없었다"
+   ],
+   "TBN-I-018": [
+    "비교 검토: 입술이 지친다는 말은 TOR 하나의 것이다"
+   ],
+   "TBN-I-020": [
+    "비교 검토: 음마다 혀를 쓴다고 직접 말한 단체가 하나였다. Stevens의 표를 더했다. 문장은 그대로"
+   ],
+   "TBN-I-026": [
+    "비교 검토: 두 단체가 말하는 흉내의 방법이 다르다"
+   ],
+   "TBN-I-030": [
+    "비교 검토: 숨을 세게 넣는다는 말은 Stevens 하나의 것이다"
+   ],
+   "TBN-I-032": [
+    "비교 검토: 음색 변화를 직접 말한 백과의 문장을 더했다. 문장은 그대로"
+   ],
+   "TBN-I-035": [
+    "비교 검토: 알토는 드물다는 말과 어긋났다"
+   ]
+  },
+  "not_accepted": {
+   "techniques와 notation 칸의 미확인 표시": "배포 도구의 표시 방식이다. 도구를 고치지 않고 규칙 파일의 defaults에 읽는 법을 적음",
+   "range_general_midi의 빈 값": "위끝이 보류라 도구가 두 끝을 함께 비운다. defaults.range에 아래끝과 빈 음을 쓰는 법을 적음"
+  }
+ },
+ "after_limit": {
+  "note": "악기 주장은 모두 agree로 끝났다. 음원 규칙 둘은 둘째 재검토가 고치라고 해서 준 문장을 그대로 옮겼고 더 읽히지 않았다",
+  "held": [],
+  "adopted_without_reread": [
+   "TBP-R-02",
+   "TBP-R-06"
+  ],
+  "removed_rules": []
+ },
+ "cumulative": {
+  "claims": [
+   "TBN-I-003",
+   "TBN-I-006",
+   "TBN-I-018",
+   "TBN-I-026",
+   "TBN-I-030",
+   "TBN-I-035"
+  ],
+  "ratio": 0.214,
+  "note": "비교 검토와 재검토를 합쳐 한 번이라도 agree가 아니었던 악기 주장. 합격 기준에는 쓰지 않는 참고값이다"
+ },
+ "reread": [
+  {
+   "prompt": "docs/ike/prompts/reread_low_brass.txt",
+   "usage": {
+    "seconds": 94,
+    "new_tokens": 49291,
+    "output_tokens": 15640
+   },
+   "claims": {
+    "TBN-I-003": {
+     "verdict": "agree"
+    },
+    "TBN-I-005": {
+     "verdict": "agree",
+     "note": "Stevens의 B♭3은 B♭4(70)로 맞게 옮겼다. 조건의 '조심스럽게 불기 쉽다'는 TOR 원문이 'notes in this range a…'에서 잘려 이 묶음으로는 확인할 수 없다."
+    },
+    "TBN-I-006": {
+     "verdict": "agree"
+    },
+    "TBN-I-011": {
+     "verdict": "agree",
+     "note": "직접 말하는 비백과 단체가 Stevens와 TOR 둘이라, 주어진 기준으로는 T3보다 높게 매길 수 있다."
+    },
+    "TBN-I-018": {
+     "verdict": "agree"
+    },
+    "TBN-I-020": {
+     "verdict": "agree"
+    },
+    "TBN-I-026": {
+     "verdict": "agree"
+    },
+    "TBN-I-030": {
+     "verdict": "hold",
+     "problem": "인용한 Stevens 문장은 트롬본 절이 아니라 트럼펫 절에 있다. 그 인용만으로는 트롬본에 관한 Stevens의 말이 서지 않고, 그러면 근거가 Philharmonia 한 단체가 되어 T2에 못 미친다.",
+     "evidence": "SRC-ST-10 인용 앞은 '3. Microtonal Glissandi … the Trumpet player can produce…'이고 뒤에 'Trombone (Adler CD 3, trombone.mov)' 머리가 온다. TUB-I-033 [1]의 앞 원문에는 튜바 머리 바로 앞에도 'a very extreme brassy sound. Use the marking \"Brassy\"…'가 있다. 트롬본 절의 항목으로 보이지만 끝부분만 보인다.",
+     "proposed_statement": "쇳소리 같은 brassy(cuivré) 음색을 낼 수 있고 말로 적어 지시한다. Stevens는 숨을 아주 세게 밀어 넣으면 이 소리가 난다고 한다.",
+     "note": "문장은 그대로 둔다. st_10의 트롬본 절(튜바 머리 앞) 문장으로 인용을 바꾸고 '숨을 세게' 부분이 거기 있는지 확인하면 된다. 없으면 Stevens 문장을 빼고 등급을 낮춘다."
+    },
+    "TBN-I-032": {
+     "verdict": "agree",
+     "note": "조건의 두 부분은 원문이 잘려 확인할 수 없다. 하나는 Stevens의 '컵과 스트레이트만'('Most trombone players have Cup and Straig…'), 다른 하나는 TOR의 '낮은 음역에서는 덜 효과적'('altho…')이다."
+    },
+    "TBN-I-035": {
+     "verdict": "agree",
+     "note": "Philharmonia 외에 Stevens와 TOR도 직접 말하므로, T3은 주어진 기준보다 낮게 매긴 것일 수 있다."
+    },
+    "TBN-P-003": {
+     "verdict": "agree"
+    },
+    "TBN-P-004": {
+     "verdict": "agree",
+     "note": "루프 수와 변주 수는 측정값과 맞는다. 파일 이름 목록은 묶음에 없어 '이름에 없다'는 부분은 직접 확인할 수 없다."
+    },
+    "TBN-E-002": {
+     "verdict": "agree"
+    },
+    "TBN-E-005": {
+     "verdict": "agree"
+    },
+    "TBN-E-007": {
+     "verdict": "agree"
+    },
+    "TBN-E-010": {
+     "verdict": "agree"
+    }
+   },
+   "rules": {
+    "TBN-R-02": {
+     "verdict": "agree"
+    },
+    "TBN-R-06": {
+     "verdict": "agree"
+    },
+    "TBN-R-10": {
+     "verdict": "agree"
+    },
+    "TBP-R-01": {
+     "verdict": "weaken",
+     "problem": "TBN-E-002는 지속음과 비브라토를 각각 세 건반만 잰 값인데, 규칙은 모든 건반의 값처럼 말한다. 40 dB 작아지는 때는 4.2초부터다.",
+     "proposed_rule": "VSCO 트롬본 지속음과 비브라토는 루프가 없어 녹음이 끝나면 소리가 없어진다. 잰 세 건반씩에서는 4.7~7.0초에 끝났고(40 dB 작아지는 때는 4.2~6.5초) 다른 건반은 재지 않았다."
+    },
+    "TBP-R-02": {
+     "verdict": "weaken",
+     "problem": "근거는 파일 이름에 샘플이 없다는 것과 음을 겹쳐도 이어지지 않는다는 것뿐이다. 피치 벤드를 확인하지 않았으므로 '이 음원으로는 나지 않는다'는 근거보다 넓다.",
+     "proposed_rule": "파일 이름에 글리산도 샘플이 없고, 지속음·비브라토는 음을 겹쳐도 미끄러지지 않는다. 악보에는 남기고, 샘플과 음 겹치기로는 글리산도가 나지 않는다고 알린다. 피치 벤드로 하는 흉내는 확인하지 않았다."
+    },
+    "TBP-R-04": {
+     "verdict": "agree",
+     "problem": "스타카토에서 소리가 난다는 것과 비브라토가 41번부터라는 것은 TBN-P-003에 없고 측정값의 zone에서 확인된다. 내용은 맞으며, 근거에 zone 측정을 함께 적는 편이 좋다."
+    },
+    "TBP-R-06": {
+     "verdict": "weaken",
+     "problem": "'34~37번이 같은 녹음을 쓴다'는 말은 TBN-E-005에 없고 이 묶음으로 확인할 수 없다. 측정값의 기준 음 목록에는 37번도 따로 있다.",
+     "proposed_rule": "지속음의 36번은 velocity 63의 층 경계에서 10.1 dB 작아진다. 34·35·37번은 재지 않았다."
+    }
+   }
+  },
+  {
+   "prompt": "docs/ike/prompts/reread2_low_brass.txt",
+   "usage": {
+    "seconds": 39,
+    "new_tokens": 10082,
+    "output_tokens": 6374
+   },
+   "claims": {
+    "TBN-I-030": {
+     "verdict": "agree",
+     "note": "새로 실린 원문에서 'Brassy' 항목은 트롬본 절의 Coloristic effects 5번이며 튜바 머리 앞에 있습니다. 앞 재검토의 보류 사유는 풀립니다. Philharmonia와 Stevens(비백과) 두 단체가 직접 말하므로 T2에 맞고, 범위 '종류를 밝히지 않은 트롬본'도 맞습니다. 참고로 Stevens는 표기를 'Cuivre'가 아닌 'Brassy'로 쓰라고 하고, Philharmonia는 Cuivré 항목에서 brassy sound라고 설명합니다."
+    },
+    "TBN-E-002": {
+     "verdict": "agree",
+     "note": "지속음 4.7~7.0초와 4.2~6.5초, 비브라토 5.3~6.9초와 4.3~5.7초가 측정값과 맞습니다."
+    },
+    "TBN-P-004": {
+     "verdict": "agree",
+     "note": "파일 목록이 packet에 없어 루프, 변주 수, 파일 이름은 대조할 수 없습니다. 이 판정은 문장과 적힌 한계가 어긋나지 않는다는 뜻입니다."
+    },
+    "TBN-E-007": {
+     "verdict": "agree",
+     "note": "CC11·CC7·CC1 반응, 20.1 dB, 음 겹치기 결과는 packet의 측정값에 없어 대조할 수 없습니다. 범위를 지속음·비브라토로 한정한 점은 적절합니다."
+    },
+    "TBN-E-005": {
+     "verdict": "agree",
+     "note": "지속음 36번의 10.1 dB는 측정값(-10.12)과 맞습니다. 스타카토 36·52·67번의 4.8~5.3 dB는 측정값에 없어 대조할 수 없습니다."
+    }
+   },
+   "rules": {
+    "TBP-R-01": {
+     "verdict": "agree"
+    },
+    "TBP-R-02": {
+     "verdict": "weaken",
+     "problem": "'샘플과 음 겹치기로는 글리산도가 나지 않는다'는 근거보다 넓습니다. 샘플 쪽 근거는 파일 이름에 글리산도가 없다는 것뿐이고 소리로 확인하지 않았습니다(TBN-P-004). 음 겹치기 판정은 지속음·비브라토에만 있고 스타카토는 판정하지 않았습니다(TBN-E-007).",
+     "proposed_rule": "파일 이름에 글리산도 샘플이 없고(소리로 확인한 것은 아니다), 지속음·비브라토는 두 음을 겹쳐도 글리산도로 이어지지 않는다. 악보에는 글리산도를 남기고, 이 음원에서 글리산도 소리를 내는 방법은 확인되지 않았다고 알린다. 피치 벤드로 하는 흉내는 확인하지 않았다."
+    },
+    "TBP-R-06": {
+     "verdict": "restate",
+     "problem": "'34·35·37번은 재지 않았다'만 읽으면 틀립니다. 37번은 velocity 100의 이웃 건반 크기 차(37-38)에 측정값이 있으므로, 재지 않은 대상을 velocity 63 층 경계로 한정해야 합니다. '36번 근처의 세기'는 건반 근처인지 velocity 근처인지 알 수 없고, 피할 값인 velocity 63이 할 일에 빠져 있습니다.",
+     "proposed_rule": "지속음의 36번은 velocity 63의 층 경계를 넘어 세게 치면 10.1 dB 작아진다. 34·35·37번의 이 경계는 재지 않았다. 할 일: 36번에서는 velocity 63 경계를 넘나드는 세기를 피하는 안을 낸다. 34·35·37번은 이 경계를 재지 않았다고 알린다. 음원 파일은 고치지 않는다."
+    }
+   }
+  }
+ ]
+}

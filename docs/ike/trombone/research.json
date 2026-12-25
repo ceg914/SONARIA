@@ -4,12 +4,17 @@
  "instrument": "trombone",
  "profile_id": "profile.trombone.tenor_no_f_attachment",
  "default_subject": "F 밸브 없는 테너 트롬본",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-25",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-25",
+   "what": "비교 검토 반영. 문장을 고친 주장: TBN-I-003, TBN-I-006, TBN-I-018, TBN-I-026, TBN-I-030, TBN-I-035. 근거나 조건을 더한 주장: TBN-I-005, TBN-I-020, TBN-I-032"
   }
  ],
  "baseline": {
@@ -427,13 +432,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB01",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -443,6 +450,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -507,13 +524,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB06",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -523,6 +542,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -536,7 +565,7 @@
    "tier": "T1",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "페달 톤을 빼면 가장 낮은 음은 E2(40)이다.",
+   "statement": "페달 톤과 falset 음을 빼면, 슬라이드 자리로 내는 가장 낮은 음은 E2(40)이다.",
    "scope": "F 밸브 없는 테너 트롬본",
    "basis": "direct",
    "premises": [],
@@ -570,21 +599,32 @@
      "excerpt_type": "sentence",
      "found_by": "blind",
      "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 48112번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Skilled players can produce \"falset\" notes between these, but the sound is relatively weak and not usually used in performance.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": 40,
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TB02",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -594,6 +634,43 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: falset 음의 예외가 빠졌다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "페달 톤을 빼면 가장 낮은 음은 E2(40)이다.",
+     "previous": {
+      "statement": "페달 톤을 빼면 가장 낮은 음은 E2(40)이다.",
+      "scope": "F 밸브 없는 테너 트롬본",
+      "approved_value": 40,
+      "conditions": []
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -734,17 +811,19 @@
    "verdict": "conditional",
    "approved_value": 70,
    "conditions": [
-    "낼 수 있는 음의 끝이 아니다. 전문 주자는 D5 위도 낸다(TOR)"
+    "낼 수 있는 음의 끝이 아니다. TOR는 전문 주자가 D5 위까지 편할 수도 있으나 조심스럽게 불기 쉽다고 한다"
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB02",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -754,6 +833,41 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: TOR의 'may be comfortable'보다 단정적이었다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [
+       "낼 수 있는 음의 끝이 아니다. 전문 주자는 D5 위도 낸다(TOR)"
+      ]
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -766,7 +880,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "F 밸브가 없는 테너는 7번 자리의 E2와 1번 자리의 페달 B♭1 사이가 빈다. TOR는 C2와 E♭2 사이의 음이 없다고 적는다.",
+   "statement": "F 밸브가 없는 테너는 슬라이드 자리로는 7번의 E2와 1번의 페달 B♭1 사이(B1~E♭2)가 빈다. TOR는 C2에서 E♭2까지의 음이 없다고 적는다. 백과는 숙련자가 이 사이를 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다고 한다.",
    "scope": "F 밸브 없는 테너 트롬본",
    "basis": "direct",
    "premises": [],
@@ -790,24 +904,35 @@
      "excerpt_type": "sentence",
      "found_by": "research",
      "pitch_convention": "옥타브를 적지 않음. 같은 절의 음역 E1과 페달 B♭0에 해당"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 48112번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Skilled players can produce \"falset\" notes between these, but the sound is relatively weak and not usually used in performance.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": [
-    36,
+    35,
     39
    ],
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TB02",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -819,10 +944,50 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 값에서 B1(35)이 빠졌고 falset 음의 예외가 없었다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "F 밸브가 없는 테너는 7번 자리의 E2와 1번 자리의 페달 B♭1 사이가 빈다. TOR는 C2와 E♭2 사이의 음이 없다고 적는다.",
+     "previous": {
+      "statement": "F 밸브가 없는 테너는 7번 자리의 E2와 1번 자리의 페달 B♭1 사이가 빈다. TOR는 C2와 E♭2 사이의 음이 없다고 적는다.",
+      "scope": "F 밸브 없는 테너 트롬본",
+      "approved_value": [
+       36,
+       39
+      ],
+      "conditions": []
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
-   "notes": "B1(35)도 이 사이에 든다. TOR는 F 밸브로도 B1은 쉽게 나지 않는다고 따로 적는다",
-   "counter_search": "찾은 말: 폴스 톤 / 범위: 받아 둔 본문 101개 / 결과: 3곳. 백과가 숙련자는 더 낮은 falset 음도 낸다고 한다. 빈 음을 채운다는 말은 아니다"
+   "notes": "TOR는 F 밸브로도 B1은 쉽게 나지 않는다고 따로 적는다",
+   "counter_search": "찾은 말: 폴스 톤 / 범위: 받아 둔 본문 101개 / 결과: 3곳. 백과가 숙련자는 이 사이의 음을 약한 falset으로 낸다고 한다. 문장에 적었다"
   },
   {
    "id": "TBN-I-007",
@@ -894,13 +1059,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB03",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -910,6 +1077,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1034,13 +1211,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB05",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1050,6 +1229,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1115,13 +1304,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB06",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1131,6 +1322,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1195,13 +1396,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB07",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -1211,6 +1414,26 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1277,13 +1500,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB07",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1293,6 +1518,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1399,13 +1634,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB06",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1415,6 +1652,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1458,13 +1705,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB17",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1474,6 +1723,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1529,13 +1788,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB09",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1545,6 +1806,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1610,7 +1881,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+   "statement": "금관은 몸에 부담이 크니 무리하게 이어 쓰지 않는다. TOR는 입술이 지치므로 금관에는 쉬는 시간이 다른 악기보다 훨씬 더 필요하다고 한다.",
    "scope": "종류를 밝히지 않은 트롬본",
    "basis": "direct",
    "premises": [],
@@ -1646,19 +1917,21 @@
    ],
    "conflicts": [],
    "verdict": "conditional",
-   "approved_value": "쉬는 자리 필요",
+   "approved_value": "무리하게 이어 쓰지 않음",
    "conditions": [
     "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TB09",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -1668,6 +1941,45 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 입술이 지친다는 말은 TOR 하나의 것이다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+     "previous": {
+      "statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+      "scope": "종류를 밝히지 않은 트롬본",
+      "approved_value": "쉬는 자리 필요",
+      "conditions": [
+       "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+      ]
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1772,6 +2084,20 @@
      "excerpt": "Once you are able to blow properly (toe, too, tee), try using positioning and tonguing to produce sound.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 9623번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Articulated (tongued) Default playing with no phrase markings",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trombone: Tenor most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
     }
    ],
    "conflicts": [],
@@ -1780,13 +2106,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB10",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -1796,6 +2124,40 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 음마다 혀를 쓴다고 직접 말한 단체가 하나였다. Stevens의 표를 더했다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 3
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1841,13 +2203,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB10",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1857,6 +2221,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1977,13 +2351,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB11",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -1993,6 +2369,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2045,13 +2431,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB12",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -2061,6 +2449,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2122,13 +2520,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB13",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -2138,6 +2538,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2151,7 +2561,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "한 배음에서 안 되는 글리산도는 가짜로 처리한다. 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다.",
+   "statement": "한 배음에서 안 되는 글리산도는 흉내로 처리할 수 있다. Philharmonia는 보통 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다고 하고, TOR는 립 글리산도와 슬라이드 글리산도를 합칠 수 있다고 한다.",
    "scope": "종류를 밝히지 않은 트롬본",
    "basis": "direct",
    "premises": [],
@@ -2181,15 +2591,17 @@
    "conditions": [
     "TOR는 배음을 넘는 립 글리산도에서 끊기는 자리가 들린다고 한다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TB13",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -2199,6 +2611,45 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 두 단체가 말하는 흉내의 방법이 다르다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "한 배음에서 안 되는 글리산도는 가짜로 처리한다. 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다.",
+     "previous": {
+      "statement": "한 배음에서 안 되는 글리산도는 가짜로 처리한다. 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다.",
+      "scope": "종류를 밝히지 않은 트롬본",
+      "approved_value": "흉내로 가능",
+      "conditions": [
+       "TOR는 배음을 넘는 립 글리산도에서 끊기는 자리가 들린다고 한다"
+      ]
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2255,13 +2706,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB13",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -2271,6 +2724,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2314,13 +2777,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB13",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -2330,6 +2795,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2373,13 +2848,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB13",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -2389,6 +2866,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2402,7 +2889,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "숨을 세게 넣으면 쇳소리 같은 brassy 음색이 난다. 말로 적어 지시한다.",
+   "statement": "쇳소리 같은 brassy 음색을 낼 수 있고 말로 적어 지시한다. Stevens는 숨을 아주 세게 밀어 넣으면 이 소리가 난다고 한다.",
    "scope": "종류를 밝히지 않은 트롬본",
    "basis": "direct",
    "premises": [],
@@ -2430,15 +2917,17 @@
    "verdict": "approved",
    "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TB08",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -2448,6 +2937,53 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 숨을 세게 넣는다는 말은 Stevens 하나의 것이다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "숨을 세게 넣으면 쇳소리 같은 brassy 음색이 난다. 말로 적어 지시한다.",
+     "previous": {
+      "statement": "숨을 세게 넣으면 쇳소리 같은 brassy 음색이 난다. 말로 적어 지시한다.",
+      "scope": "종류를 밝히지 않은 트롬본",
+      "approved_value": "가능",
+      "conditions": []
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 hold(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 2",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2553,6 +3089,15 @@
      "excerpt": "Practically all mutes that are available on the trumpet can be found for trombone.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 53014번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A variety of mutes can be used with the trombone to alter its timbre.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
@@ -2564,13 +3109,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB14",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -2580,6 +3127,43 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "evidence_added",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 음색 변화를 직접 말한 백과의 문장을 더했다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [
+       "Stevens는 컵과 스트레이트만 대개 갖고 있다고 한다",
+       "TOR는 트롬본 약음기를 늘 구할 수 있는 것은 아니며 낮은 음역에서는 덜 효과적이라고 한다"
+      ],
+      "evidence": 3
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2625,13 +3209,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB14",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -2641,6 +3227,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2694,13 +3290,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TB16",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#comparison"
    },
    "history": [
     {
@@ -2710,6 +3308,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2722,7 +3330,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "금관악기다. 알토·테너·베이스가 흔하고 테너가 표준이다.",
+   "statement": "금관악기다. 주된 크기는 알토·테너·베이스이고 테너가 표준이다. Philharmonia는 알토가 비교적 드물다고 한다.",
    "scope": "종류를 밝히지 않은 트롬본",
    "basis": "direct",
    "premises": [],
@@ -2753,21 +3361,41 @@
      "excerpt": "The term “trombone” refers by default to the tenor trombone",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TROMBONES",
+     "locator": "본문 149번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Trombones come in three main sizes: alto, tenor and bass.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TROMBONES",
+     "locator": "본문 335번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The alto is relatively rare and is pitched a fourth higher than the tenor.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": "금관악기, 테너가 표준",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TB15",
      "match": "same",
      "ref": "docs/ike/trombone/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone/review.json#reread"
    },
    "history": [
     {
@@ -2777,6 +3405,43 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 알토는 드물다는 말과 어긋났다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "금관악기다. 알토·테너·베이스가 흔하고 테너가 표준이다.",
+     "previous": {
+      "statement": "금관악기다. 알토·테너·베이스가 흔하고 테너가 표준이다.",
+      "scope": "종류를 밝히지 않은 트롬본",
+      "approved_value": "금관악기, 테너가 표준",
+      "conditions": []
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }

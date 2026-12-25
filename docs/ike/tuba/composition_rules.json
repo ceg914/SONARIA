@@ -37,7 +37,9 @@
   "pitch": "음은 모두 나는 음(MIDI 번호)이다. 튜바는 적는 음과 같다",
   "hard": "강제 규칙은 없다. 음역의 끝은 특수 주법이나 연주자에 따라 넘을 수 있고, 시간의 한계는 승인된 숫자가 없다",
   "numbers": "한 숨의 길이, 텅잉의 빠르기, 약음기를 바꾸는 시간, 쉬는 길이는 숫자를 넣지 않는다. 근거가 한 단체뿐이거나 없다",
-  "techniques": "application.techniques의 미확인은 \"이 음원에서 되는지 확인되지 않음\"이다"
+  "techniques": "application.techniques의 미확인은 \"이 음원에서 되는지 확인되지 않음\"이다. 악기에서 확인된 연주법은 layers.performance에 있다. 규칙이 연주법을 말할 때는 악보의 표시와 안내로만 쓰고, 음원에서 그 소리가 난다고 하지 않는다",
+  "notation": "application.notation이 미확인이어도 이조와 음자리표는 TUB-I-001을 따른다",
+  "range": "range_general_midi 26~65는 베이스·콘트라베이스 튜바의 값이다. 유포늄에 쓰지 않는다. 물리적 한계가 아니며 conditions와 함께 읽는다"
  },
  "rules": [
   {
@@ -147,14 +149,24 @@
     "realistic": "표시만 한다",
     "free": "그대로 둔다. 표시만 단다"
    },
-   "setting": "solo",
+   "setting": "any",
    "note": "두 배쯤 자주라는 숫자는 TOR의 말이다. 관현악의 튜바는 보통 한 대라 엇갈려 쉴 사람이 없다(TUB-I-032)",
-   "calculator": "seconds_needed"
+   "calculator": "seconds_needed",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "reason": "비교 검토: 모드가 solo인데, note는 관현악 튜바가 한 대라 엇갈려 쉴 사람이 없다고 한다. 그러면 합주에서 이 점검이 빠진다.",
+     "previous": {
+      "rule": "숨 쉴 자리를 트럼펫보다 자주 두는지 살핀다.",
+      "setting": "solo"
+     }
+    }
+   ]
   },
   {
    "id": "TUB-R-06",
    "topic": "피로",
-   "rule": "쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다.",
+   "rule": "금관은 몸에 부담이 크니 쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다.",
    "enforcement": "advisory",
    "layers": [
     "performance"
@@ -162,7 +174,7 @@
    "claims": [
     "TUB-I-019"
    ],
-   "ai_action": "베이스 트롬본이나 콘트라베이스에 나누는 안을 낸다. 몇 초까지라고 말하지 않는다",
+   "ai_action": "다른 파트에 나누는 안을 낸다. 몇 초까지라고 말하지 않는다",
    "nature": "musical",
    "about": "instrument",
    "modes": {
@@ -170,7 +182,17 @@
     "free": "그대로 둔다. 표시만 단다"
    },
    "setting": "any",
-   "calculator": "seconds_needed"
+   "calculator": "seconds_needed",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "reason": "비교 검토: ai_action의 '베이스 트롬본이나 콘트라베이스에 나누기'는 근거 주장에 없다. '콘트라베이스'가 현악기인지 튜바인지도 알 수 없다.",
+     "previous": {
+      "rule": "쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다.",
+      "ai_action": "베이스 트롬본이나 콘트라베이스에 나누는 안을 낸다. 몇 초까지라고 말하지 않는다"
+     }
+    }
+   ]
   },
   {
    "id": "TUB-R-07",
@@ -217,7 +239,7 @@
   {
    "id": "TUB-R-09",
    "topic": "트릴과 트레몰로",
-   "rule": "낮은 음역의 트릴은 두 음이 뭉개진다고 알린다. 트레몰로는 느리고 효과가 적다고 알린다.",
+   "rule": "가장 낮은 음역의 트릴은 몹시 뭉개질 수 있다고 알린다. 트레몰로는 느리고 효과가 적다고 알린다.",
    "enforcement": "advisory",
    "layers": [
     "performance"
@@ -234,7 +256,16 @@
     "free": "그대로 둔다. 표시만 단다"
    },
    "setting": "any",
-   "note": "불가능이라고 말하지 않는다"
+   "note": "불가능이라고 말하지 않는다",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "reason": "비교 검토: '두 음이 뭉개진다'는 트레몰로의 '구별되지 않는다'와 섞인 말이다. 트릴 근거는 'woolly'이다.",
+     "previous": {
+      "rule": "낮은 음역의 트릴은 두 음이 뭉개진다고 알린다. 트레몰로는 느리고 효과가 적다고 알린다."
+     }
+    }
+   ]
   },
   {
    "id": "TUB-R-10",
@@ -259,7 +290,7 @@
   {
    "id": "TUB-R-11",
    "topic": "플러터",
-   "rule": "플러터 텅잉은 짧게 쓰는 안을 낸다.",
+   "rule": "플러터 텅잉은 아껴 쓰는 안을 낸다. Philharmonia는 매우 힘들다고, Stevens는 효과적이라고 한다.",
    "enforcement": "advisory",
    "layers": [
     "performance"
@@ -267,14 +298,24 @@
    "claims": [
     "TUB-I-026"
    ],
-   "ai_action": "힘들다는 평을 함께 알린다",
+   "ai_action": "두 평을 함께 알린다",
    "nature": "uncommon",
    "about": "instrument",
    "modes": {
     "realistic": "표시만 한다",
     "free": "그대로 둔다. 표시만 단다"
    },
-   "setting": "any"
+   "setting": "any",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "reason": "비교 검토: 원문은 'Use sparsely'(드물게 아껴 쓰기)이지 '짧게'가 아니다. Stevens의 '매우 효과적'도 알려야 한다.",
+     "previous": {
+      "rule": "플러터 텅잉은 짧게 쓰는 안을 낸다.",
+      "ai_action": "힘들다는 평을 함께 알린다"
+     }
+    }
+   ]
   },
   {
    "id": "TUB-R-12",
@@ -327,7 +368,7 @@
    {
     "id": "TUP-R-01",
     "topic": "지속음의 길이",
-    "rule": "VSCO 지속음은 3.5~5초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다.",
+    "rule": "VSCO 튜바 지속음은 루프가 없어 녹음이 끝나면 소리가 없어진다. 잰 세 건반에서는 3.5~5.2초에 끝났고(40 dB 작아지는 때는 3.2~4.4초) 다른 건반은 재지 않았다.",
     "enforcement": "advisory",
     "layers": [
      "engine",
@@ -344,7 +385,23 @@
      "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
      "free": "막지 않는다. 표시만 한다"
     },
-    "setting": "any"
+    "setting": "any",
+    "history": [
+     {
+      "date": "2026-12-25",
+      "reason": "비교 검토: '3.5~5초쯤'은 측정값 3.2~4.4초와 다르다.",
+      "previous": {
+       "rule": "VSCO 지속음은 3.5~5초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다."
+      }
+     },
+     {
+      "date": "2026-12-25",
+      "reason": "재검토: TUB-E-002는 세 건반만 잰 값인데, 규칙은 모든 건반의 값처럼 말한다. 40 dB 작아지는 때는 3.2초부터다.",
+      "previous": {
+       "rule": "VSCO 지속음은 3.5~5.2초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다."
+      }
+     }
+    ]
    },
    {
     "id": "TUP-R-02",
@@ -409,7 +466,7 @@
    {
     "id": "TUP-R-05",
     "topic": "고르지 않은 크기",
-    "rule": "59번과 60번 사이에서 크기가 11 dB 달라진다.",
+    "rule": "지속음은 velocity 100에서 59번과 60번 사이의 크기가 11 dB 다르다. 다른 세기에서의 차이는 이 값으로 말하지 않는다.",
     "enforcement": "advisory",
     "layers": [
      "engine"
@@ -424,12 +481,28 @@
      "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
      "free": "막지 않는다. 표시만 한다"
     },
-    "setting": "any"
+    "setting": "any",
+    "history": [
+     {
+      "date": "2026-12-25",
+      "reason": "비교 검토: 11 dB 차는 지속음의 값인데 패치가 적혀 있지 않다.",
+      "previous": {
+       "rule": "59번과 60번 사이에서 크기가 11 dB 달라진다."
+      }
+     },
+     {
+      "date": "2026-12-25",
+      "reason": "재검토: 11 dB는 velocity 100에서 잰 값인데 그 조건이 빠졌다. 다른 세기에서도 같은지는 확인할 수 없다.",
+      "previous": {
+       "rule": "지속음은 59번과 60번 사이에서 크기가 11 dB 달라진다."
+      }
+     }
+    ]
    },
    {
     "id": "TUP-R-06",
     "topic": "크레셴도와 레가토",
-    "rule": "한 음 안의 크레셴도는 CC11로 크기만 바뀐다. 음을 겹쳐도 레가토로 이어지지 않는다.",
+    "rule": "지속음에서 한 음 안의 크레셴도는 CC11로 크기만 바뀐다. 음을 겹쳐도 레가토로 이어지지 않는다.",
     "enforcement": "advisory",
     "layers": [
      "engine"
@@ -444,7 +517,16 @@
      "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
      "free": "막지 않는다. 표시만 한다"
     },
-    "setting": "any"
+    "setting": "any",
+    "history": [
+     {
+      "date": "2026-12-25",
+      "reason": "비교 검토: 잰 것은 지속음이다",
+      "previous": {
+       "rule": "한 음 안의 크레셴도는 CC11로 크기만 바뀐다. 음을 겹쳐도 레가토로 이어지지 않는다."
+      }
+     }
+    ]
    }
   ]
  },

@@ -4,12 +4,17 @@
  "instrument": "tuba",
  "profile_id": "profile.tuba.orchestral_key_undecided",
  "default_subject": "관현악 튜바(조 미확인)",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-25",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-25",
+   "what": "비교 검토 반영. 문장을 고친 주장: TUB-I-003, TUB-I-019, TUB-I-023, TUB-I-029. 근거나 조건을 더한 주장: TUB-I-020, TUB-I-028, TUB-I-033"
   }
  ],
  "baseline": {
@@ -434,13 +439,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU01",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -450,6 +457,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -550,7 +567,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "튜바는 F, E♭, C, B♭의 네 가지 조로 만든다.",
+   "statement": "튜바의 주된 조는 F, E♭, C, B♭ 네 가지다.",
    "scope": "베이스·콘트라베이스 튜바. 유포늄 따위는 뺀다",
    "basis": "direct",
    "premises": [],
@@ -592,15 +609,17 @@
     "B♭"
    ],
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TU15",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -610,6 +629,48 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: Yamaha의 말은 '주된 조'다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "튜바는 F, E♭, C, B♭의 네 가지 조로 만든다.",
+     "previous": {
+      "statement": "튜바는 F, E♭, C, B♭의 네 가지 조로 만든다.",
+      "scope": "베이스·콘트라베이스 튜바. 유포늄 따위는 뺀다",
+      "approved_value": [
+       "F",
+       "E♭",
+       "C",
+       "B♭"
+      ],
+      "conditions": []
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -673,13 +734,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU02",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -689,6 +752,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -758,13 +831,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU02",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -774,6 +849,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -882,13 +967,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU03",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -898,6 +985,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -952,13 +1049,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU08",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -968,6 +1067,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1078,13 +1187,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU05",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -1094,6 +1205,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1150,13 +1271,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU06",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -1166,6 +1289,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1215,13 +1348,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU07",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -1231,6 +1366,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1285,13 +1430,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU07",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -1301,6 +1448,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1420,13 +1577,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU17",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -1436,6 +1595,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1491,13 +1660,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU09",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -1507,6 +1678,26 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1632,7 +1823,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+   "statement": "금관은 몸에 부담이 크니 무리하게 이어 쓰지 않는다. TOR는 입술이 지치므로 금관에는 쉬는 시간이 다른 악기보다 훨씬 더 필요하다고 한다.",
    "scope": "종류를 밝히지 않은 관현악 튜바",
    "basis": "direct",
    "premises": [],
@@ -1668,19 +1859,21 @@
    ],
    "conflicts": [],
    "verdict": "conditional",
-   "approved_value": "쉬는 자리 필요",
+   "approved_value": "무리하게 이어 쓰지 않음",
    "conditions": [
     "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TU09",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -1690,6 +1883,45 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 입술이 지친다는 말은 TOR 하나의 것이다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+     "previous": {
+      "statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+      "scope": "종류를 밝히지 않은 관현악 튜바",
+      "approved_value": "쉬는 자리 필요",
+      "conditions": [
+       "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+      ]
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1733,6 +1965,20 @@
      "excerpt": "All kinds of tonguing and fast-moving passagework are technically available",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 9623번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Articulated (tongued) Default playing with no phrase markings",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Tuba: BBb& CC Tuba most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
     }
    ],
    "conflicts": [],
@@ -1741,13 +1987,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU10",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -1757,6 +2005,40 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "evidence_added",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 음마다 혀를 쓴다고 직접 말한 단체가 하나였다. Stevens의 표를 더했다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 3
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1811,13 +2093,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU10",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -1827,6 +2111,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1870,13 +2164,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU11",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -1886,6 +2182,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1899,7 +2205,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "트릴을 낸다. 낮은 음역에서는 뭉개진다. Philharmonia는 보풀이 인 듯하다고, Stevens는 우르릉거린다고 적는다.",
+   "statement": "트릴을 낸다. Philharmonia는 가장 낮은 음역의 트릴이 몹시 뭉개진다고 한다. Stevens는 낮은 음역에서는 강한 우르릉거림, 높은 음역에서는 더 장중한 물결이 되는 효과라고 적는다.",
    "scope": "종류를 밝히지 않은 관현악 튜바",
    "basis": "direct",
    "premises": [],
@@ -1921,23 +2227,34 @@
      "excerpt": "Trills can be handled very easily on the Tuba and although they are not employed often",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 27144번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "yielding a very intense ruumbling in the lower registers and a more majestic undulation in the upper registers",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "conditional",
    "approved_value": "가능",
    "conditions": [
-    "낮은 음역에서는 두 음이 뚜렷하지 않다"
+    "가장 낮은 음역에서는 몹시 뭉개진다(Philharmonia)"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TU12",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -1947,6 +2264,45 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 트레몰로의 말이 트릴의 조건에 섞였고, Stevens의 말은 뭉개진다는 뜻이 아니다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "트릴을 낸다. 낮은 음역에서는 뭉개진다. Philharmonia는 보풀이 인 듯하다고, Stevens는 우르릉거린다고 적는다.",
+     "previous": {
+      "statement": "트릴을 낸다. 낮은 음역에서는 뭉개진다. Philharmonia는 보풀이 인 듯하다고, Stevens는 우르릉거린다고 적는다.",
+      "scope": "종류를 밝히지 않은 관현악 튜바",
+      "approved_value": "가능",
+      "conditions": [
+       "낮은 음역에서는 두 음이 뚜렷하지 않다"
+      ]
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1990,13 +2346,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU12",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -2006,6 +2364,26 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2051,13 +2429,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU13",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -2067,6 +2447,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2119,13 +2509,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU13",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -2135,6 +2527,26 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2185,13 +2597,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU13",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -2201,6 +2615,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2252,17 +2676,19 @@
    "verdict": "conditional",
    "approved_value": "스트레이트 하나",
    "conditions": [
-    "약음기를 가져오라고 미리 적어야 한다(Stevens)"
+    "주자에게 약음기를 가져오라고 따로 요청해야 한다(Stevens)"
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU14",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -2272,6 +2698,41 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 원문은 주자에게 따로 요청하라는 말이다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [
+       "약음기를 가져오라고 미리 적어야 한다(Stevens)"
+      ]
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2316,23 +2777,34 @@
      "excerpt": "It takes a long time to insert or remove a tuba mute.",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 20202번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It takes up to 10 seconds to securely place a mute in the instrument (longer for tuba)",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "conditional",
    "approved_value": "긴 시간 필요",
    "conditions": [
-    "초로 적은 값은 없다"
+    "TOR는 금관 약음기를 끼우는 데 길게는 10초, 튜바는 그보다 더 걸린다고 적는다. 튜바의 초 값은 없다"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "TU14",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -2342,6 +2814,45 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: '초로 적은 값은 없다'는 조건이 틀렸다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous_statement": "약음기를 끼우고 빼는 데 시간이 오래 걸린다. TOR는 다른 금관보다 훨씬 오래 걸린다고 한다.",
+     "previous": {
+      "statement": "약음기를 끼우고 빼는 데 시간이 오래 걸린다. TOR는 다른 금관보다 훨씬 오래 걸린다고 한다.",
+      "scope": "종류를 밝히지 않은 관현악 튜바",
+      "approved_value": "긴 시간 필요",
+      "conditions": [
+       "초로 적은 값은 없다"
+      ]
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2384,13 +2895,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU14",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -2400,6 +2913,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2503,13 +3026,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU16",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -2519,6 +3044,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2567,16 +3102,20 @@
    "conflicts": [],
    "verdict": "approved",
    "approved_value": "금관의 베이스",
-   "conditions": [],
+   "conditions": [
+    "선율을 말한 Philharmonia의 문장은 유포늄까지 넣은 튜바족 이야기다"
+   ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU16",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#reread"
    },
    "history": [
     {
@@ -2586,6 +3125,40 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: Philharmonia의 선율 문장은 유포늄을 넣은 '튜바들'의 말이다. 문장은 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "conditions": [],
+      "evidence": 3
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2628,13 +3201,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "TU17",
      "match": "same",
      "ref": "docs/ike/tuba/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/tuba/review.json#comparison"
    },
    "history": [
     {
@@ -2644,6 +3219,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-25",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

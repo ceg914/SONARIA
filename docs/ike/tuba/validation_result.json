@@ -1,0 +1,10 @@
+{
+ "file": "research.json",
+ "sha256": "5cba88c141efc5336c719411be38a3e00be58c8e49aa92b693fc84f2e2c1bac6",
+ "counts": {
+  "error": 0,
+  "warning": 0,
+  "unverifiable": 0
+ },
+ "findings": []
+}

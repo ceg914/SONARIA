@@ -1,0 +1,514 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "tuba",
+ "date": "2026-12-25",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션 하나가 두 악기를 한 묶음으로 봄",
+  "reread": "고친 것과 규칙의 근거를 인용문과 함께 받은 새 세션",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 27,
+  "changed_by_verdict": [
+   "TUB-I-003",
+   "TUB-I-019",
+   "TUB-I-023",
+   "TUB-I-029"
+  ],
+  "ratio": 0.148,
+  "limit": 0.3,
+  "within_limit": true,
+  "patch": {
+   "total": 11,
+   "changed": [
+    "TUB-E-001",
+    "TUB-E-002"
+   ],
+   "ratio": 0.182
+  },
+  "rules": {
+   "total": 19,
+   "changed": [
+    "TUB-R-05",
+    "TUB-R-06",
+    "TUB-R-09",
+    "TUB-R-11",
+    "TUP-R-01",
+    "TUP-R-05"
+   ],
+   "ratio": 0.316
+  },
+  "all_items": {
+   "total": 57,
+   "changed": [
+    "TUB-I-003",
+    "TUB-I-019",
+    "TUB-I-023",
+    "TUB-I-029",
+    "TUB-E-001",
+    "TUB-E-002",
+    "TUB-R-05",
+    "TUB-R-06",
+    "TUB-R-09",
+    "TUB-R-11",
+    "TUP-R-01",
+    "TUP-R-05"
+   ],
+   "ratio": 0.211
+  },
+  "reworded_after_review": [
+   "TUB-I-003",
+   "TUB-I-019",
+   "TUB-I-023",
+   "TUB-I-029"
+  ],
+  "evidence_or_condition_changed": [
+   "TUB-I-020",
+   "TUB-I-028",
+   "TUB-I-033"
+  ],
+  "note": "합격 여부는 악기 주장의 비율로 정한다. 음원 주장과 규칙의 비율도 함께 적는다. 보류 주장은 분모에 없다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_low_brass.txt",
+  "usage": {
+   "seconds": 208,
+   "new_tokens": 137532,
+   "output_tokens": 35414
+  },
+  "shared_with": "trombone, tuba",
+  "claims": {
+   "TUB-I-001": {
+    "verdict": "agree"
+   },
+   "TUB-I-003": {
+    "verdict": "restate",
+    "problem": "Yamaha는 '주된 조'가 넷이라고 했는데 문장은 튜바를 이 네 조로만 만든다고 읽힌다.",
+    "evidence": "⟦the four main pitches are F, E♭, C, and B♭.⟧ (texts/yam_tu_structure003.txt)",
+    "proposed_statement": "튜바의 주된 조는 F, E♭, C, B♭ 네 가지다."
+   },
+   "TUB-I-004": {
+    "verdict": "agree"
+   },
+   "TUB-I-005": {
+    "verdict": "agree"
+   },
+   "TUB-I-007": {
+    "verdict": "agree"
+   },
+   "TUB-I-008": {
+    "verdict": "agree"
+   },
+   "TUB-I-010": {
+    "verdict": "agree"
+   },
+   "TUB-I-011": {
+    "verdict": "agree"
+   },
+   "TUB-I-012": {
+    "verdict": "agree"
+   },
+   "TUB-I-013": {
+    "verdict": "agree",
+    "note": "값 '4개 이상'은 조건의 '셋인 튜바도 있다(백과)'와 함께 읽어야 한다. 값만 쓰면 모든 튜바가 넷 이상으로 읽힌다."
+   },
+   "TUB-I-015": {
+    "verdict": "agree"
+   },
+   "TUB-I-016": {
+    "verdict": "agree"
+   },
+   "TUB-I-019": {
+    "verdict": "restate",
+    "problem": "'입술이 지치므로 쉬는 자리'를 직접 말한 것은 TOR뿐이다. Stevens 인용문은 몸의 부담과 숨만 말한다.",
+    "evidence": "⟦Periods of rest are far more essential for brass than for other instruments!⟧ (texts/tor_introduction.txt). ⟦must not overwrite to a point of extreme physical excertion⟧ (texts/st_08a.txt)",
+    "proposed_statement": "금관은 몸에 부담이 크니 무리하게 이어 쓰지 않는다. TOR는 입술이 지치므로 금관에는 쉬는 시간이 다른 악기보다 훨씬 더 필요하다고 한다."
+   },
+   "TUB-I-020": {
+    "verdict": "agree",
+    "note": "붙은 TOR 인용문은 모든 텅잉이 가능하다는 말이지 음마다 혀를 쓴다는 말이 아니다. st_08a의 'Articulated (tongued)'를 근거에 붙여야 한다."
+   },
+   "TUB-I-021": {
+    "verdict": "agree",
+    "note": "근거 [2]는 st_10의 트롬본 절에서 뽑았다. 같은 문장이 튜바 절에도 있으므로 인용 위치를 튜바 절로 바꾼다."
+   },
+   "TUB-I-022": {
+    "verdict": "agree"
+   },
+   "TUB-I-023": {
+    "verdict": "restate",
+    "problem": "Stevens의 '우르릉거림'은 낮은 음역에서 얻는 좋은 효과로 적은 말이라 '뭉개진다'의 근거가 아니다. 조건의 '두 음이 뚜렷하지 않다'는 Philharmonia가 트레몰로를 두고 한 말이다.",
+    "evidence": "⟦All trills are possible on the tuba, but those in the bottom register are extremely 'woolly'.⟧ 와 트레몰로 항목의 ⟦The pitches are indistinguishable in the bottom register.⟧ (texts/hug_tuba_effects.txt). 'wonderful results yielding a very intense ruumbling in the lower registers' (texts/st_10.txt)",
+    "proposed_statement": "트릴을 낸다. Philharmonia는 가장 낮은 음역의 트릴이 몹시 뭉개진다고 한다. Stevens는 낮은 음역에서는 강한 우르릉거림, 높은 음역에서는 더 장중한 물결이 되는 효과라고 적는다. ('두 음이 뚜렷하지 않다'는 조건은 지운다.)"
+   },
+   "TUB-I-024": {
+    "verdict": "agree"
+   },
+   "TUB-I-025": {
+    "verdict": "agree"
+   },
+   "TUB-I-026": {
+    "verdict": "agree"
+   },
+   "TUB-I-027": {
+    "verdict": "agree"
+   },
+   "TUB-I-028": {
+    "verdict": "agree",
+    "note": "조건의 '미리 적어야 한다'는 원문으로는 '주자에게 따로 요청해야 한다'이다."
+   },
+   "TUB-I-029": {
+    "verdict": "restate",
+    "problem": "문장은 근거대로지만 조건 '초로 적은 값은 없다'는 틀렸다. TOR 개론은 금관 약음기를 안정되게 끼우는 데 10초까지 들고 튜바는 더 길다고 적는다.",
+    "evidence": "⟦takes up to 10 seconds to securely place a mute in the instrument (longer for tuba)⟧ (texts/tor_introduction.txt)",
+    "proposed_statement": "약음기를 끼우고 빼는 데 시간이 오래 걸린다. TOR는 다른 금관보다 훨씬 오래 걸린다고 한다. (조건: TOR는 금관에 길게는 10초, 튜바는 그보다 더라고 적는다. 튜바의 정확한 초 값은 없다.)"
+   },
+   "TUB-I-030": {
+    "verdict": "agree"
+   },
+   "TUB-I-032": {
+    "verdict": "agree"
+   },
+   "TUB-I-033": {
+    "verdict": "agree",
+    "note": "Philharmonia의 선율 문장은 유포늄을 포함한 'tubas' 전체를 두고 한 말이다."
+   },
+   "TUB-I-034": {
+    "verdict": "agree"
+   }
+  },
+  "patch": {
+   "TUB-P-001": {
+    "verdict": "agree"
+   },
+   "TUB-P-002": {
+    "verdict": "agree"
+   },
+   "TUB-P-003": {
+    "verdict": "agree"
+   },
+   "TUB-E-001": {
+    "verdict": "restate",
+    "problem": "'가장 큰 값은 30번의 66.8센트'는 길게 판정한 14건반에만 맞다. 짧다고 판정한 20건반에는 1091센트, 3087센트의 계산값이 있다.",
+    "proposed_statement": "지속음은 29~31번이 평균율보다 22.7~25.1센트 낮고 나머지는 20센트 안이다. 스타카토는 판정한 14건반 중 6건반이 20센트를 넘고 가장 큰 값은 30번의 66.8센트다. 나머지 20건반은 짧아 판정하지 않았으며 1000센트가 넘는 계산값도 있어 음높이를 확인하지 못했다. 29번과 33번은 두 계산법이 어긋났다."
+   },
+   "TUB-E-002": {
+    "verdict": "restate",
+    "problem": "3.5~5.2초는 measurements.json에서 확인되지 않는다. 세 건반의 max_sustain_s는 3.37·3.2·4.37초다.",
+    "proposed_statement": "지속음은 끝까지 눌러도 3.2~4.4초(세 건반의 max_sustain_s)에서 소리가 끝난다."
+   },
+   "TUB-E-003": {
+    "verdict": "agree"
+   },
+   "TUB-E-004": {
+    "verdict": "agree"
+   },
+   "TUB-E-005": {
+    "verdict": "agree"
+   },
+   "TUB-E-006": {
+    "verdict": "agree"
+   },
+   "TUB-E-007": {
+    "verdict": "agree"
+   },
+   "TUB-E-008": {
+    "verdict": "agree"
+   }
+  },
+  "rules": {
+   "TUB-R-01": {
+    "verdict": "agree"
+   },
+   "TUB-R-02": {
+    "verdict": "agree"
+   },
+   "TUB-R-03": {
+    "verdict": "agree"
+   },
+   "TUB-R-04": {
+    "verdict": "agree"
+   },
+   "TUB-R-05": {
+    "verdict": "restate",
+    "problem": "모드가 solo인데, note는 관현악 튜바가 한 대라 엇갈려 쉴 사람이 없다고 한다. 그러면 합주에서 이 점검이 빠진다.",
+    "proposed_rule": "숨 쉴 자리를 트럼펫보다 자주 두는지 살핀다. (setting: any)"
+   },
+   "TUB-R-06": {
+    "verdict": "restate",
+    "problem": "ai_action의 '베이스 트롬본이나 콘트라베이스에 나누기'는 근거 주장에 없다. '콘트라베이스'가 현악기인지 튜바인지도 알 수 없다.",
+    "proposed_rule": "쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다. (ai_action: 다른 파트에 나누는 안을 낸다. 몇 초까지라고 말하지 않는다)"
+   },
+   "TUB-R-07": {
+    "verdict": "agree",
+    "note": "'지친다'는 Philharmonia가 트리플을 두고 한 말이고 Stevens는 2·3연 모두 '어렵다'고 한다."
+   },
+   "TUB-R-08": {
+    "verdict": "agree"
+   },
+   "TUB-R-09": {
+    "verdict": "restate",
+    "problem": "'두 음이 뭉개진다'는 트레몰로의 '구별되지 않는다'와 섞인 말이다. 트릴 근거는 'woolly'이다.",
+    "proposed_rule": "가장 낮은 음역의 트릴은 몹시 뭉개질 수 있다고 알린다. 트레몰로는 느리고 효과가 적다고 알린다."
+   },
+   "TUB-R-10": {
+    "verdict": "agree"
+   },
+   "TUB-R-11": {
+    "verdict": "restate",
+    "problem": "원문은 'Use sparsely'(드물게 아껴 쓰기)이지 '짧게'가 아니다. Stevens의 '매우 효과적'도 알려야 한다.",
+    "proposed_rule": "플러터 텅잉은 아껴 쓰는 안을 낸다. Philharmonia는 매우 힘들다고, Stevens는 효과적이라고 한다."
+   },
+   "TUB-R-12": {
+    "verdict": "agree"
+   },
+   "TUB-R-13": {
+    "verdict": "agree"
+   },
+   "TUP-R-01": {
+    "verdict": "restate",
+    "problem": "'3.5~5초쯤'은 측정값 3.2~4.4초와 다르다.",
+    "proposed_rule": "VSCO 지속음은 3~4.5초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다."
+   },
+   "TUP-R-02": {
+    "verdict": "agree"
+   },
+   "TUP-R-03": {
+    "verdict": "agree"
+   },
+   "TUP-R-04": {
+    "verdict": "agree"
+   },
+   "TUP-R-05": {
+    "verdict": "restate",
+    "problem": "11 dB 차는 지속음의 값인데 패치가 적혀 있지 않다.",
+    "proposed_rule": "지속음은 59번과 60번 사이에서 크기가 11 dB 달라진다."
+   },
+   "TUP-R-06": {
+    "verdict": "agree",
+    "note": "지속음에서 잰 값이므로 '지속음'을 넣는 것이 좋다."
+   }
+  },
+  "common": {
+   "BRS-01": {
+    "verdict": "agree"
+   },
+   "BRS-02": {
+    "verdict": "agree"
+   },
+   "BRS-03": {
+    "verdict": "agree"
+   },
+   "BRS-04": {
+    "verdict": "agree"
+   },
+   "BRS-05": {
+    "verdict": "agree",
+    "problem": "TBN·TUB의 '음마다 혀로'는 붙은 인용문이 Philharmonia 하나다. st_08a의 근거를 붙여야 한다."
+   },
+   "BRS-06": {
+    "verdict": "restate",
+    "problem": "'금관 전체를 말하는 자료만 있다'는 틀렸다. TUB-I-016에는 튜바를 직접 말한 TOR와 Yamaha가 있다. 반대로 TUB-I-016은 '악보에 쉴 자리'가 아니라 숨이 많이 든다는 주장이다."
+   },
+   "BRS-07": {
+    "verdict": "restate",
+    "problem": "'금관 전체를 말한 자료 하나와 이름뿐'은 틀렸다. 트롬본은 Philharmonia의 트롬본 문장이 있고, 튜바의 TOR는 음색 변화가 다른 금관보다 작다고 직접 말한다."
+   },
+   "BRS-08": {
+    "verdict": "agree"
+   },
+   "BRS-09": {
+    "verdict": "restate",
+    "problem": "트롬본과 튜바에서 '입술이 지쳐서 쉼이 중요하다'는 TOR 하나의 말이다. 두 악기 주장에 단체 이름이 필요하다."
+   },
+   "BRS-10": {
+    "verdict": "agree"
+   }
+  },
+  "mixing": [
+   "TUB-I-023: 트레몰로의 '두 음이 구별되지 않는다'가 트릴의 조건으로 옮겨졌고 TUB-R-09에도 이어졌다.",
+   "TUB-I-021: 근거 [2]는 st_10의 트롬본 절 문장이다(튜바 절에도 같은 문장이 있다).",
+   "TUB-R-06: '콘트라베이스'가 현악기인지 콘트라베이스 튜바인지 갈리지 않는다.",
+   "TUB-I-033: Philharmonia의 선율 문장은 유포늄을 포함한 튜바족의 말이다."
+  ],
+  "release": [
+   "tuba_rel의 notation은 '이 필드를 다룬 주장이 없음, 음자리표를 사용자에게 묻기'인데, 승인 대상 TUB-I-001은 낮은음자리표에 적는다고 한다. 서로 어긋나게 읽힌다.",
+   "trombone_rel의 range_general_midi는 values가 비어 있어 TBN-I-003(40)이 빠진다. 빈 음 TBN-I-006도 배포 값에 없어, 35~39번이 패치에서 소리 나는 음으로 통과할 수 있다.",
+   "두 rel의 techniques.unconfirmed에는 승인 대상 주장(TBN-I-020 등, TUB-I-020 등)과 보류 주장(008·022·009)이 섞여 있어 승인 주장이 '사실 미확인'으로 읽힌다.",
+   "tuba_rel의 physical_limits.mute_change 조건 '초로 적은 값은 없다'는 TOR의 '10초, 튜바는 더 길게'와 어긋난다.",
+   "tuba_rel의 range_general_midi [26,65]는 베이스·콘트라베이스의 값이다. 배포 값에는 이 범위 표시가 없다."
+  ],
+  "missing": [
+   "TBN-I-020과 TUB-I-020의 두 번째 근거(st_08a 'Articulated (tongued) / Default playing with no phrase markings')가 붙어 있지 않다.",
+   "TOR 개론의 '금관 약음기 10초까지, 튜바는 더 길게'가 TUB-I-029에 붙어 있지 않다.",
+   "TBN-E-002와 TUB-E-002의 초 값이 measurements.json의 어느 필드와도 맞지 않는다. 생성에 쓴 원본을 확인해야 한다."
+  ]
+ },
+ "resolution": {
+  "claims": {
+   "TUB-I-003": [
+    "비교 검토: Yamaha의 말은 '주된 조'다"
+   ],
+   "TUB-I-019": [
+    "비교 검토: 입술이 지친다는 말은 TOR 하나의 것이다"
+   ],
+   "TUB-I-020": [
+    "비교 검토: 음마다 혀를 쓴다고 직접 말한 단체가 하나였다. Stevens의 표를 더했다. 문장은 그대로"
+   ],
+   "TUB-I-023": [
+    "비교 검토: 트레몰로의 말이 트릴의 조건에 섞였고, Stevens의 말은 뭉개진다는 뜻이 아니다"
+   ],
+   "TUB-I-028": [
+    "비교 검토: 원문은 주자에게 따로 요청하라는 말이다. 문장은 그대로"
+   ],
+   "TUB-I-029": [
+    "비교 검토: '초로 적은 값은 없다'는 조건이 틀렸다"
+   ],
+   "TUB-I-033": [
+    "비교 검토: Philharmonia의 선율 문장은 유포늄을 넣은 '튜바들'의 말이다. 문장은 그대로"
+   ]
+  },
+  "not_accepted": {
+   "techniques와 notation 칸의 미확인 표시": "배포 도구의 표시 방식이다. 도구를 고치지 않고 규칙 파일의 defaults에 읽는 법을 적음",
+   "range_general_midi에 튜바 종류가 없음": "defaults.range에 적음"
+  }
+ },
+ "after_limit": {
+  "note": "남은 것 없음",
+  "held": [],
+  "adopted_without_reread": [],
+  "removed_rules": []
+ },
+ "cumulative": {
+  "claims": [
+   "TUB-I-003",
+   "TUB-I-019",
+   "TUB-I-023",
+   "TUB-I-029"
+  ],
+  "ratio": 0.148,
+  "note": "비교 검토와 재검토를 합쳐 한 번이라도 agree가 아니었던 악기 주장. 합격 기준에는 쓰지 않는 참고값이다"
+ },
+ "reread": [
+  {
+   "prompt": "docs/ike/prompts/reread_low_brass.txt",
+   "usage": {
+    "seconds": 94,
+    "new_tokens": 49291,
+    "output_tokens": 15640
+   },
+   "claims": {
+    "TUB-I-003": {
+     "verdict": "agree"
+    },
+    "TUB-I-016": {
+     "verdict": "agree"
+    },
+    "TUB-I-019": {
+     "verdict": "agree"
+    },
+    "TUB-I-020": {
+     "verdict": "agree"
+    },
+    "TUB-I-023": {
+     "verdict": "agree"
+    },
+    "TUB-I-024": {
+     "verdict": "agree",
+     "note": "Stevens의 원문은 'somewhat ineffective'(다소 효과가 적다)이다."
+    },
+    "TUB-I-026": {
+     "verdict": "agree",
+     "note": "[1]의 인용 위치는 목록과 뒤따르는 글리산도 문장으로 보아 튜바 절이 아닌 것 같다. 같은 문장이 튜바 절의 트레몰로 다음에도 있으므로(TUB-I-024 [1]의 뒤 원문) 인용 위치를 그쪽으로 바꾼다."
+    },
+    "TUB-I-028": {
+     "verdict": "agree"
+    },
+    "TUB-I-029": {
+     "verdict": "agree"
+    },
+    "TUB-I-033": {
+     "verdict": "agree"
+    },
+    "TUB-P-003": {
+     "verdict": "agree",
+     "note": "파일 이름 목록은 묶음에 없어 '이름에 없다'는 부분은 직접 확인할 수 없다."
+    },
+    "TUB-E-001": {
+     "verdict": "agree"
+    },
+    "TUB-E-002": {
+     "verdict": "agree"
+    },
+    "TUB-E-006": {
+     "verdict": "agree"
+    },
+    "TUB-E-007": {
+     "verdict": "agree"
+    },
+    "TUB-E-009": {
+     "verdict": "agree"
+    }
+   },
+   "rules": {
+    "TUB-R-05": {
+     "verdict": "agree"
+    },
+    "TUB-R-06": {
+     "verdict": "agree"
+    },
+    "TUB-R-09": {
+     "verdict": "agree"
+    },
+    "TUB-R-11": {
+     "verdict": "agree"
+    },
+    "TUP-R-01": {
+     "verdict": "weaken",
+     "problem": "TUB-E-002는 세 건반만 잰 값인데, 규칙은 모든 건반의 값처럼 말한다. 40 dB 작아지는 때는 3.2초부터다.",
+     "proposed_rule": "VSCO 튜바 지속음은 루프가 없어 녹음이 끝나면 소리가 없어진다. 잰 세 건반에서는 3.5~5.2초에 끝났고(40 dB 작아지는 때는 3.2~4.4초) 다른 건반은 재지 않았다."
+    },
+    "TUP-R-05": {
+     "verdict": "weaken",
+     "problem": "11 dB는 velocity 100에서 잰 값인데 그 조건이 빠졌다. 다른 세기에서도 같은지는 확인할 수 없다.",
+     "proposed_rule": "지속음은 velocity 100에서 59번과 60번 사이의 크기가 11 dB 다르다. 다른 세기에서의 차이는 이 값으로 말하지 않는다."
+    },
+    "TUP-R-06": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "prompt": "docs/ike/prompts/reread2_low_brass.txt",
+   "usage": {
+    "seconds": 39,
+    "new_tokens": 10082,
+    "output_tokens": 6374
+   },
+   "claims": {
+    "TUB-E-002": {
+     "verdict": "agree",
+     "note": "3.5~5.2초와 3.2~4.4초가 측정값과 맞습니다."
+    },
+    "TUB-P-003": {
+     "verdict": "agree",
+     "note": "파일 목록이 packet에 없어 루프, 변주 수, 파일 이름은 대조할 수 없습니다. 이 판정은 문장과 적힌 한계가 어긋나지 않는다는 뜻입니다."
+    },
+    "TUB-E-006": {
+     "verdict": "agree",
+     "note": "지속음 59~60번의 11.0 dB는 측정값(10.95)과 맞습니다. 스타카토 36~37번의 7.3 dB는 측정값에 없어 대조할 수 없습니다."
+    }
+   },
+   "rules": {
+    "TUP-R-01": {
+     "verdict": "agree"
+    },
+    "TUP-R-05": {
+     "verdict": "agree"
+    }
+   }
+  }
+ ]
+}

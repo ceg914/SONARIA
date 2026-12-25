@@ -1,0 +1,854 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "trombone",
+ "profile_id": "profile.trombone.tenor_no_f_attachment",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "a241738cc40bd397bbde45d78ea4cfe3d8c75b6ac70292e972de9cd2b18eb2a2",
+  "revision": 2
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "TBN-I-001",
+    "field": "transposition_semitones",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "트롬본은 이조하지 않는다. 적은 음이 그대로 난다.",
+    "value": 0,
+    "scope": "관현악 기보",
+    "conditions": [
+     "영국 브라스밴드에서는 높은음자리표의 B♭ 이조 악기로 적는다(Wikipedia)"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-002",
+    "field": "structure.open_fundamental",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "슬라이드를 당겨 둔 1번 자리의 기본음은 B♭1(34)이다.",
+    "value": 34,
+    "scope": "테너 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-003",
+    "field": "range_general_midi[0]",
+    "tier": "T1",
+    "verdict": "approved",
+    "statement": "페달 톤과 falset 음을 빼면, 슬라이드 자리로 내는 가장 낮은 음은 E2(40)이다.",
+    "value": 40,
+    "scope": "F 밸브 없는 테너 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-006",
+    "field": "range_gap_midi",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "F 밸브가 없는 테너는 슬라이드 자리로는 7번의 E2와 1번의 페달 B♭1 사이(B1~E♭2)가 빈다. TOR는 C2에서 E♭2까지의 음이 없다고 적는다. 백과는 숙련자가 이 사이를 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다고 한다.",
+    "value": [
+     35,
+     39
+    ],
+    "scope": "F 밸브 없는 테너 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-007",
+    "field": "physical_limits.pedal_tone",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "페달 톤을 낸다. B♭1에서 A♭1까지는 두 단체가 모두 든다. TOR는 G1 아래가 테너에서 까다롭다고 한다.",
+    "value": [
+     32,
+     34
+    ],
+    "scope": "테너 트롬본",
+    "conditions": [
+     "Stevens는 불안정하고 느리게 움직이니 전문 주자에게 맡기라고 한다",
+     "Philharmonia는 테너에서 자주 쓰지 않는다고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-009",
+    "field": "physical_limits.sound_source",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "입술을 마우스피스에 대고 떨어 소리를 낸다.",
+    "value": "입술 떨림",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-010",
+    "field": "physical_limits.pitch_selection",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "음높이는 슬라이드로 정한 관 길이와, 입술로 고른 배음 두 가지로 정해진다.",
+    "value": "관 길이 × 배음",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-011",
+    "field": "structure.slide_positions",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "슬라이드 자리는 일곱이다. 한 자리 내밀 때마다 반음 낮아져, 1번에서 7번까지 증4도(반음 6개)를 덮는다.",
+    "value": {
+     "positions": 7,
+     "semitones_per_step": -1,
+     "span": 6
+    },
+    "scope": "F 밸브 없는 테너 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-012",
+    "field": "structure.f_attachment",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "F 밸브를 쓰면 쓸 수 있는 슬라이드 자리가 여섯으로 준다. 아래로는 C2까지 이어진다.",
+    "value": {
+     "positions": 6,
+     "low_midi": 36
+    },
+    "scope": "F 밸브가 있는 테너 트롬본(기본 프로필이 아님)",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-014",
+    "field": "structure.tube_length_cm",
+    "tier": "T3",
+    "verdict": "conditional",
+    "statement": "관 길이는 270 cm로 적는다.",
+    "value": 270,
+    "scope": "종류를 밝히지 않은 트롬본. 슬라이드를 당긴 길이로 보이지만 두 자료가 밝히지 않는다",
+    "conditions": [
+     "슬라이드 위치를 밝히지 않은 값이다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-015",
+    "field": "structure.bore",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "원통형 관이 길게 이어지고 벨 쪽에서 넓어진다. 슬라이드로 음을 고른다.",
+    "value": "원통형",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-025",
+    "field": "techniques.glissando_limit",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "슬라이드 글리산도는 같은 배음 안에서만 이어진다. 한 번에 가장 넓은 폭은 증4도(반음 6개)다.",
+    "value": 6,
+    "scope": "F 밸브 없는 테너 트롬본",
+    "conditions": [],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "TBN-I-035",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "금관악기다. 주된 크기는 알토·테너·베이스이고 테너가 표준이다. Philharmonia는 알토가 비교적 드물다고 한다.",
+    "value": "금관악기, 테너가 표준",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "TBN-I-005",
+    "field": "range_recommended_midi[1]",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "B♭4(70)까지는 두 단체가 모두 쓸 음역에 넣는다. TOR는 F3~B♭4를 가장 돋보이는 음역으로 꼽고 Stevens는 B♭4를 음역의 끝으로 적는다.",
+    "value": 70,
+    "scope": "테너 트롬본",
+    "conditions": [
+     "낼 수 있는 음의 끝이 아니다. TOR는 전문 주자가 D5 위까지 편할 수도 있으나 조심스럽게 불기 쉽다고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-016",
+    "field": "physical_limits.breath",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "숨 쉴 자리가 악보에 있어야 한다. TOR는 금관이 센 악구에서 여린 악구보다 두 배 자주 숨을 쉰다고 한다.",
+    "value": "숨 자리 필요",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [
+     "금관 전체를 말한 자료다. 트롬본의 숫자가 아니다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-018",
+    "field": "physical_limits.fatigue",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "금관은 몸에 부담이 크니 무리하게 이어 쓰지 않는다. TOR는 입술이 지치므로 금관에는 쉬는 시간이 다른 악기보다 훨씬 더 필요하다고 한다.",
+    "value": "무리하게 이어 쓰지 않음",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [
+     "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-020",
+    "field": "techniques.tonguing",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "떼어 부는 음은 하나하나 혀로 시작한다. 스타카토도 모두 혀를 쓴다고 Philharmonia가 적는다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-021",
+    "field": "techniques.multi_tonguing",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "더블·트리플 텅잉으로 빠르게 끊는다. Stevens는 길게 이어지면 매우 어렵다고 한다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [
+     "빠르기의 숫자는 없다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-023",
+    "field": "notation.slur",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "이어 불 음에는 슬러를 적는다. Stevens는 슬러가 없으면 음마다 조금씩 떼어 분다고 한다. TOR는 트롬본의 슬러를 기술이 아니라 음악의 표시로 읽으라고 한다.",
+    "value": "슬러로 적음",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TBN-I-024",
+    "field": "techniques.trill",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "트릴은 입술로 낸다. 배음 사이가 좁은 높은 음역에서 더 잘 된다.",
+    "value": "높은 음역에서 가능",
+    "scope": "F 밸브 없는 테너 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-026",
+    "field": "techniques.glissando_fake",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "한 배음에서 안 되는 글리산도는 흉내로 처리할 수 있다. Philharmonia는 보통 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다고 하고, TOR는 립 글리산도와 슬라이드 글리산도를 합칠 수 있다고 한다.",
+    "value": "흉내로 가능",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [
+     "TOR는 배음을 넘는 립 글리산도에서 끊기는 자리가 들린다고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-027",
+    "field": "techniques.vibrato",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "비브라토는 입술이나 슬라이드로 낸다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-028",
+    "field": "techniques.flutter",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "플러터 텅잉을 낸다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-029",
+    "field": "techniques.microtone",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "슬라이드로 반음보다 좁은 음정을 쉽게 낸다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-030",
+    "field": "techniques.brassy",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "쇳소리 같은 brassy 음색을 낼 수 있고 말로 적어 지시한다. Stevens는 숨을 아주 세게 밀어 넣으면 이 소리가 난다고 한다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-032",
+    "field": "techniques.mute",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "약음기는 스트레이트, 컵, 하먼, 버킷, 플런저 따위가 있다. 크기만이 아니라 음색을 바꾼다.",
+    "value": "여러 종류",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [
+     "Stevens는 컵과 스트레이트만 대개 갖고 있다고 한다",
+     "TOR는 트롬본 약음기를 늘 구할 수 있는 것은 아니며 낮은 음역에서는 덜 효과적이라고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TBN-I-033",
+    "field": "physical_limits.mute_change",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "약음기를 끼우고 빼는 데 시간이 든다. 뺄 자리도 악보에 적는다.",
+    "value": "시간 필요",
+    "scope": "종류를 밝히지 않은 트롬본",
+    "conditions": [
+     "TOR는 금관 약음기를 안정되게 끼우는 데 길게는 10초가 든다고 한다. 이 숫자는 한 단체의 말이다"
+    ],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "TBN-I-034",
+    "field": "section.orchestra",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "관현악의 트롬본은 보통 세 대다. TOR는 큰 관현악에서 테너 둘과 베이스 하나를 표준으로 적는다.",
+    "value": 3,
+    "scope": "관현악",
+    "conditions": [
+     "시대와 곡에 따라 다르다(Philharmonia)"
+    ],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TBN-I-001",
+     "field": "transposition_semitones",
+     "value": 0,
+     "conditions": [
+      "영국 브라스밴드에서는 높은음자리표의 B♭ 이조 악기로 적는다(Wikipedia)"
+     ]
+    }
+   ]
+  },
+  "range_general_midi": {
+   "unconfirmed": [
+    "TBN-I-004"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "일부만 확인됨",
+   "forbidden": [
+    "악기 음역 안이라고 판정하기",
+    "음역에 맞춰 옥타브 옮기기"
+   ],
+   "instead": "패치에서 소리 나는 건반으로만 검사하고 '악기 음역 미확인'을 알린다"
+  },
+  "polyphony": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "최대 동시 발음 수를 임의로 정하기",
+    "단선율 악기라고 말하기",
+    "미확인을 이유로 화음을 지우거나 줄이기"
+   ],
+   "instead": "voices의 texture와 max_voices를 따른다. 모르는 것은 모른다고 알리고, 사용자가 적은 화음은 그대로 둔다",
+   "voices": {
+    "texture": "unconfirmed",
+    "texture_claims": [],
+    "guide": "여러 음을 함께 낼 수 있는지 확인되지 않음. 단선율 악기라고도 다성 악기라고도 말하지 않는다. 사용자가 적은 화음은 그대로 두고, AI가 새 화음을 넣기 전에는 사용자에게 묻는다",
+    "max_voices": {
+     "status": "unconfirmed",
+     "guide": "최대 동시 발음 수를 모른다. 숫자를 정하지 않고, 음 수를 이유로 음을 지우거나 줄이지 않는다"
+    },
+    "patch_limit": {
+     "status": "unconfirmed",
+     "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"
+    },
+    "engine_limit": {
+     "status": "configured",
+     "value": 256,
+     "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"
+    },
+    "note": "멀티포닉스(TBN-I-008)는 보류다. 한 번에 한 음이라고 직접 말한 자료도 찾지 못했다"
+   }
+  },
+  "techniques": {
+   "unconfirmed": [
+    "TBN-I-008",
+    "TBN-I-020",
+    "TBN-I-021",
+    "TBN-I-022",
+    "TBN-I-024",
+    "TBN-I-025",
+    "TBN-I-026",
+    "TBN-I-027",
+    "TBN-I-028",
+    "TBN-I-029",
+    "TBN-I-030",
+    "TBN-I-032"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "TBN-I-017",
+    "TBN-I-019",
+    "TBN-I-031"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TBN-I-007",
+     "field": "physical_limits.pedal_tone",
+     "value": [
+      32,
+      34
+     ],
+     "conditions": [
+      "Stevens는 불안정하고 느리게 움직이니 전문 주자에게 맡기라고 한다",
+      "Philharmonia는 테너에서 자주 쓰지 않는다고 한다"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-009",
+     "field": "physical_limits.sound_source",
+     "value": "입술 떨림",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-010",
+     "field": "physical_limits.pitch_selection",
+     "value": "관 길이 × 배음",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-016",
+     "field": "physical_limits.breath",
+     "value": "숨 자리 필요",
+     "conditions": [
+      "금관 전체를 말한 자료다. 트롬본의 숫자가 아니다"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-018",
+     "field": "physical_limits.fatigue",
+     "value": "무리하게 이어 쓰지 않음",
+     "conditions": [
+      "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-033",
+     "field": "physical_limits.mute_change",
+     "value": "시간 필요",
+     "conditions": [
+      "TOR는 금관 약음기를 안정되게 끼우는 데 길게는 10초가 든다고 한다. 이 숫자는 한 단체의 말이다"
+     ]
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TBN-I-005",
+     "field": "range_recommended_midi[1]",
+     "value": 70,
+     "conditions": [
+      "낼 수 있는 음의 끝이 아니다. TOR는 전문 주자가 D5 위까지 편할 수도 있으나 조심스럽게 불기 쉽다고 한다"
+     ]
+    }
+   ]
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TBN-I-035",
+     "field": "family",
+     "value": "금관악기, 테너가 표준",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TBN-I-023",
+     "field": "notation.slur",
+     "value": "슬러로 적음",
+     "conditions": []
+    }
+   ]
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "multiphonics",
+   "label": "멀티포닉스",
+   "instrument_claim": "TBN-I-008",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tonguing",
+   "label": "텅잉",
+   "instrument_claim": "TBN-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "multi_tonguing",
+   "label": "더블·트리플 텅잉",
+   "instrument_claim": "TBN-I-021",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토·슬러",
+   "instrument_claim": "TBN-I-022",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "lip_trill",
+   "label": "입술 트릴",
+   "instrument_claim": "TBN-I-024",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TBN-I-025",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "TBN-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "flutter",
+   "label": "플러터 텅잉",
+   "instrument_claim": "TBN-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "microtone",
+   "label": "미분음",
+   "instrument_claim": "TBN-I-029",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "brassy",
+   "label": "쿠이브레(brassy)",
+   "instrument_claim": "TBN-I-030",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mute",
+   "label": "약음기",
+   "instrument_claim": "TBN-I-032",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "TBN-I-004",
+   "statement": "위끝은 자료마다 다르다. Stevens는 B♭4, Philharmonia의 한 쪽은 523 Hz(C5), 다른 쪽은 F5로 적는다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "같은 위끝을 적은 단체 둘"
+  },
+  {
+   "claim_id": "TBN-I-008",
+   "statement": "불면서 악기 안으로 노래하면 두 음이 함께 난다. 멀티포닉스라고 한다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "방법을 직접 설명하는 비백과 단체 하나 더. 한 번에 한 음이라고 직접 말한 자료도 찾지 못함"
+  },
+  {
+   "claim_id": "TBN-I-013",
+   "statement": "같은 음을 다른 자리의 다른 배음으로도 낼 수 있다. 백과는 B♭3을 1번이나 5번 자리의 예로 든다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TBN-I-017",
+   "statement": "한 숨에 몇 초까지 부는지 적은 자료를 찾지 못했다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "초로 적은 자료 둘"
+  },
+  {
+   "claim_id": "TBN-I-019",
+   "statement": "빠르게 움직이는 악구는 트럼펫·호른·튜바만큼 빠르게 불기 어렵다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TBN-I-022",
+   "statement": "레가토에서 혀를 쓰는지는 자료가 갈린다. TOR는 슬라이드가 움직이는 소리를 가리려면 어느 정도 혀를 써야 한다고 하고, Philharmonia는 혀 없이 분다고 적는다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "슬라이드 레가토를 직접 설명하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TBN-I-031",
+   "statement": "세기가 바뀌면 음색도 함께 바뀔 수 있다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TBN-I-036",
+   "statement": "관현악 테너의 대부분은 F 밸브가 있다고 TOR가 적는다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 28,
+  "groups": {
+   "hyperphysics": {
+    "used_by": 2,
+    "used_ratio": 0.071,
+    "fails_without": 0,
+    "fails_ratio": 0.0,
+    "claims": []
+   },
+   "philharmonia": {
+    "used_by": 15,
+    "used_ratio": 0.536,
+    "fails_without": 8,
+    "fails_ratio": 0.286,
+    "claims": [
+     "TBN-I-003",
+     "TBN-I-021",
+     "TBN-I-024",
+     "TBN-I-026",
+     "TBN-I-028",
+     "TBN-I-029",
+     "TBN-I-030",
+     "TBN-I-033"
+    ]
+   },
+   "stevens": {
+    "used_by": 24,
+    "used_ratio": 0.857,
+    "fails_without": 13,
+    "fails_ratio": 0.464,
+    "claims": [
+     "TBN-I-003",
+     "TBN-I-005",
+     "TBN-I-006",
+     "TBN-I-007",
+     "TBN-I-016",
+     "TBN-I-018",
+     "TBN-I-021",
+     "TBN-I-024",
+     "TBN-I-025",
+     "TBN-I-028",
+     "TBN-I-029",
+     "TBN-I-030",
+     "TBN-I-033"
+    ]
+   },
+   "tor": {
+    "used_by": 18,
+    "used_ratio": 0.643,
+    "fails_without": 7,
+    "fails_ratio": 0.25,
+    "claims": [
+     "TBN-I-005",
+     "TBN-I-006",
+     "TBN-I-007",
+     "TBN-I-016",
+     "TBN-I-018",
+     "TBN-I-025",
+     "TBN-I-026"
+    ]
+   },
+   "wikipedia": {
+    "used_by": 5,
+    "used_ratio": 0.179,
+    "fails_without": 0,
+    "fails_ratio": 0.0,
+    "claims": []
+   },
+   "yamaha": {
+    "used_by": 5,
+    "used_ratio": 0.179,
+    "fails_without": 1,
+    "fails_ratio": 0.036,
+    "claims": [
+     "TBN-I-009"
+    ]
+   }
+  }
+ }
+}

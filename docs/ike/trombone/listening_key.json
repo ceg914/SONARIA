@@ -1,0 +1,87 @@
+{
+ "schema": "ike.listening_key.v1",
+ "status": "미실시",
+ "level": "소리마다 봉우리를 -6 dBFS로 맞춤. 묶음 사이의 크기는 견주지 않는다",
+ "files": {
+  "C1": {
+   "what": [
+    "TimGM6mb",
+    "VSCO TromboneSus",
+    "FluidR3 GM"
+   ],
+   "seconds": 15.0,
+   "sha256": "3cceb4f920349013e0352d3a291f178f312638491ddd445927a6a28d3cb44d2c"
+  },
+  "C2": {
+   "what": [
+    "TimGM6mb",
+    "VSCO TubaSus",
+    "FluidR3 GM"
+   ],
+   "seconds": 15.0,
+   "sha256": "06464e91a213e6a6aa9c494b2df1cfc408507a52124f649c94c4e86037a40708"
+  },
+  "C3": {
+   "what": "36번, 59번. velocity 20에서 124까지 13씩. 측정에서 트롬본은 63, 튜바는 84에서 작아졌다",
+   "seconds": 14.0,
+   "sha256": "e17b86e4c1623cec773aa5b6bf6a29ab47b635bff28509f30640830b40445ea8"
+  },
+  "C4": {
+   "what": "스타카토 패치, 53번과 41번을 0.14초마다 20번. 변주는 트롬본 둘(무작위), 튜바 넷(차례)",
+   "seconds": 9.0,
+   "sha256": "9a97b5eed1e1d8806ac39e91f94bc4e624ad52745b2ec20a483bb626c3b75973"
+  },
+  "C5": {
+   "what": "40~62번. 측정에서 59-60번 사이가 11.0 dB 벌어졌다",
+   "seconds": 12.0,
+   "sha256": "7201dfb51941492747aa7380c837fa882c0b4c3c4c2afb7c5c64f6575ac97caf"
+  },
+  "C6": {
+   "what": "틈 없이 붙인 음. 이 음원에는 레가토 전환 녹음이 없다",
+   "seconds": 10.0,
+   "sha256": "67735a8470c03e8ee7ff858cd52c7d134c7bc6c21f7bd6051be463066bafdc26"
+  },
+  "C7": {
+   "what": "53번, 41번. 루프가 없어 녹음이 끝나면 소리도 끝난다",
+   "seconds": 28.0,
+   "sha256": "c02472be8088504e3bb9d2cd9e3c473a5019e27298da84be3a3c2ba8caa1e9ac"
+  },
+  "C8": {
+   "what": {
+    "패치와 건반": [
+     [
+      "tu",
+      30
+     ],
+     [
+      "tu",
+      41
+     ],
+     [
+      "tus",
+      30
+     ],
+     [
+      "tus",
+      33
+     ],
+     [
+      "tus",
+      48
+     ]
+    ],
+    "기준음": "평균율의 배음 여섯 개를 합친 소리. 녹음이 아니다"
+   },
+   "seconds": 22.5,
+   "sha256": "c9668aeadc6396e703dd6f78cc7a6a75c3bd8226c7f0d48f9b38bf1b11eb1426"
+  },
+  "C9": {
+   "what": [
+    "TromboneSus",
+    "TromboneVib"
+   ],
+   "seconds": 10.0,
+   "sha256": "715608a063a19d1e540dc5a1eb4b7149aabfb4811ba0035255823be4e2406056"
+  }
+ }
+}

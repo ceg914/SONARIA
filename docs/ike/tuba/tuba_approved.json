@@ -1,0 +1,844 @@
+{
+ "schema": "ike.release.v4",
+ "instrument": "tuba",
+ "profile_id": "profile.tuba.orchestral_key_undecided",
+ "criteria_version": "v4",
+ "generated_from": {
+  "file": "research.json",
+  "sha256": "5cba88c141efc5336c719411be38a3e00be58c8e49aa92b693fc84f2e2c1bac6",
+  "revision": 2
+ },
+ "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
+ "layers": {
+  "physical": [
+   {
+    "claim_id": "TUB-I-001",
+    "field": "transposition_semitones",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "튜바는 조와 관계없이 이조하지 않는다. 적은 음이 그대로 나고 낮은음자리표에 적는다.",
+    "value": 0,
+    "scope": "관현악 기보",
+    "conditions": [
+     "브라스밴드에서는 E♭·B♭ 튜바를 높은음자리표의 이조 악기로 적는다(Wikipedia)"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-003",
+    "field": "variants",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "튜바의 주된 조는 F, E♭, C, B♭ 네 가지다.",
+    "value": [
+     "F",
+     "E♭",
+     "C",
+     "B♭"
+    ],
+    "scope": "베이스·콘트라베이스 튜바. 유포늄 따위는 뺀다",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-004",
+    "field": "range_general_midi[0]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "보통 쓰는 가장 낮은 음은 D1(26)이다.",
+    "value": 26,
+    "scope": "베이스·콘트라베이스 튜바",
+    "conditions": [
+     "낼 수 있는 음의 끝이 아니다. B♭0까지 내기도 한다(Philharmonia, TOR)"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-005",
+    "field": "range_general_midi[1]",
+    "tier": "T1",
+    "verdict": "conditional",
+    "statement": "F4(65)까지는 두 단체가 모두 음역에 넣는다. Philharmonia는 F4, Stevens는 G4를 위끝으로 적는다.",
+    "value": 65,
+    "scope": "베이스·콘트라베이스 튜바",
+    "conditions": [
+     "낼 수 있는 음의 끝이 아니다. 독주곡에는 더 높은 음도 있다(Wikipedia)"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-010",
+    "field": "physical_limits.sound_source",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "입술을 마우스피스에 대고 떨어 소리를 낸다.",
+    "value": "입술 떨림",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-011",
+    "field": "physical_limits.pitch_selection",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "음높이는 밸브로 정한 관 길이와, 입술로 고른 배음 두 가지로 정해진다.",
+    "value": "관 길이 × 배음",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-012",
+    "field": "structure.valve_lowers",
+    "tier": "T3",
+    "verdict": "conditional",
+    "statement": "밸브를 누르면 관이 길어져 음이 낮아진다. Yamaha는 1번 온음, 2번 반음, 3번 온음 반, 4번 온음 둘 반으로 적는다.",
+    "value": {
+     "valve_1": -2,
+     "valve_2": -1,
+     "valve_3": -3,
+     "valve_4": -5
+    },
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "밸브마다의 반음 수는 Yamaha의 말이다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-013",
+    "field": "structure.valve_count",
+    "tier": "T3",
+    "verdict": "conditional",
+    "statement": "밸브는 네 개 이상인 악기가 많다. 다섯 개짜리도 있다.",
+    "value": "4개 이상",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "밸브가 셋인 튜바도 있다고 백과가 적는다. TOR는 모두 넷 이상이라고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-015",
+    "field": "structure.bore",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "넓은 원추형 관이다.",
+    "value": "원추형",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-034",
+    "field": "family",
+    "tier": "T3",
+    "verdict": "approved",
+    "statement": "금관악기이고, 금관에서 가장 낮은 자리를 맡는다.",
+    "value": "금관악기",
+    "scope": "이 데이터의 튜바. 유포늄·바그너 튜바·수자폰은 넣지 않는다",
+    "conditions": [],
+    "nature": "fact"
+   }
+  ],
+  "performance": [
+   {
+    "claim_id": "TUB-I-007",
+    "field": "physical_limits.high_register",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "높은 음역에서는 소리가 약해진다. Stevens는 F3~G4를, TOR는 C4~G♯4를 든다.",
+    "value": "약해짐",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "Stevens는 약해지지만 여전히 강렬하다고 덧붙인다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-008",
+    "field": "physical_limits.low_response",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "아주 낮은 음은 소리가 늦게 나온다.",
+    "value": "느린 발음",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "늦는 시간의 숫자는 없다"
+    ],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "TUB-I-016",
+    "field": "physical_limits.breath",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "트럼펫보다 숨이 많이 든다. TOR는 트럼펫이나 호른 주자보다 두 배쯤 자주 숨을 쉰다고 한다.",
+    "value": "숨이 많이 듦",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "두 배라는 숫자는 TOR의 말이다",
+     "초로 적은 값은 없다"
+    ],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "TUB-I-019",
+    "field": "physical_limits.fatigue",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "금관은 몸에 부담이 크니 무리하게 이어 쓰지 않는다. TOR는 입술이 지치므로 금관에는 쉬는 시간이 다른 악기보다 훨씬 더 필요하다고 한다.",
+    "value": "무리하게 이어 쓰지 않음",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-020",
+    "field": "techniques.tonguing",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "떼어 부는 음은 하나하나 혀로 시작한다. 스타카토도 모두 혀를 쓴다고 Philharmonia가 적는다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-021",
+    "field": "techniques.multi_tonguing",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "더블·트리플 텅잉을 낸다. 길게 이어 쓰지 않는다. Philharmonia는 트리플이 특히 지친다고 한다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "빠르기의 숫자는 없다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-022",
+    "field": "techniques.legato",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. Stevens는 슬러로 적어야 한다고 한다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-023",
+    "field": "techniques.trill",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "트릴을 낸다. Philharmonia는 가장 낮은 음역의 트릴이 몹시 뭉개진다고 한다. Stevens는 낮은 음역에서는 강한 우르릉거림, 높은 음역에서는 더 장중한 물결이 되는 효과라고 적는다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "가장 낮은 음역에서는 몹시 뭉개진다(Philharmonia)"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-024",
+    "field": "techniques.tremolo",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "트레몰로는 느리고 효과가 적다. Philharmonia는 낮은 음역에서 두 음이 구별되지 않는다고 한다.",
+    "value": "가능하나 느림",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "TUB-I-025",
+    "field": "techniques.glissando",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "글리산도는 낮은 음역에서 하프 밸브로, 높은 음역에서 배음을 훑어 낸다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "Stevens는 배음이 먼 낮은 음역에서 그럴듯하게 내기 어렵다고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-026",
+    "field": "techniques.flutter",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "플러터 텅잉을 낸다.",
+    "value": "가능",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "Philharmonia는 튜바에서 매우 힘드니 아껴 쓰라고 한다"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-027",
+    "field": "techniques.vibrato",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "관현악에서 비브라토는 드물게 쓴다. TOR는 미국의 클래식 금관 주자를 두고 하는 말이다.",
+    "value": "아껴 씀",
+    "scope": "관현악",
+    "conditions": [
+     "독주에서는 다를 수 있다. 확인한 자료는 없다"
+    ],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TUB-I-028",
+    "field": "techniques.mute",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "튜바에는 스트레이트 약음기만 쓴다.",
+    "value": "스트레이트 하나",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "주자에게 약음기를 가져오라고 따로 요청해야 한다(Stevens)"
+    ],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-029",
+    "field": "physical_limits.mute_change",
+    "tier": "T2",
+    "verdict": "conditional",
+    "statement": "약음기를 끼우고 빼는 데 시간이 오래 걸린다. TOR는 다른 금관보다 훨씬 오래 걸린다고 한다.",
+    "value": "긴 시간 필요",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [
+     "TOR는 금관 약음기를 끼우는 데 길게는 10초, 튜바는 그보다 더 걸린다고 적는다. 튜바의 초 값은 없다"
+    ],
+    "nature": "limit"
+   },
+   {
+    "claim_id": "TUB-I-030",
+    "field": "physical_limits.mute_timbre",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "약음기는 음색을 바꾼다.",
+    "value": "음색이 바뀜",
+    "scope": "종류를 밝히지 않은 관현악 튜바",
+    "conditions": [],
+    "nature": "fact"
+   },
+   {
+    "claim_id": "TUB-I-032",
+    "field": "section.orchestra",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "관현악에는 보통 튜바가 한 대다.",
+    "value": 1,
+    "scope": "관현악",
+    "conditions": [],
+    "nature": "convention"
+   },
+   {
+    "claim_id": "TUB-I-033",
+    "field": "section.role",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "금관의 베이스를 맡는다. 다른 금관과 잘 섞인다. Philharmonia와 Stevens는 선율이나 독주도 해낸다고 한다.",
+    "value": "금관의 베이스",
+    "scope": "관현악",
+    "conditions": [
+     "선율을 말한 Philharmonia의 문장은 유포늄까지 넣은 튜바족 이야기다"
+    ],
+    "nature": "convention"
+   }
+  ],
+  "patch": [],
+  "engine": []
+ },
+ "application": {
+  "transposition_semitones": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TUB-I-001",
+     "field": "transposition_semitones",
+     "value": 0,
+     "conditions": [
+      "브라스밴드에서는 E♭·B♭ 튜바를 높은음자리표의 이조 악기로 적는다(Wikipedia)"
+     ]
+    }
+   ]
+  },
+  "range_general_midi": {
+   "unconfirmed": [],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TUB-I-004",
+     "field": "range_general_midi[0]",
+     "value": 26,
+     "conditions": [
+      "낼 수 있는 음의 끝이 아니다. B♭0까지 내기도 한다(Philharmonia, TOR)"
+     ]
+    },
+    {
+     "claim_id": "TUB-I-005",
+     "field": "range_general_midi[1]",
+     "value": 65,
+     "conditions": [
+      "낼 수 있는 음의 끝이 아니다. 독주곡에는 더 높은 음도 있다(Wikipedia)"
+     ]
+    }
+   ]
+  },
+  "polyphony": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "최대 동시 발음 수를 임의로 정하기",
+    "단선율 악기라고 말하기",
+    "미확인을 이유로 화음을 지우거나 줄이기"
+   ],
+   "instead": "voices의 texture와 max_voices를 따른다. 모르는 것은 모른다고 알리고, 사용자가 적은 화음은 그대로 둔다",
+   "voices": {
+    "texture": "unconfirmed",
+    "texture_claims": [],
+    "guide": "여러 음을 함께 낼 수 있는지 확인되지 않음. 단선율 악기라고도 다성 악기라고도 말하지 않는다. 사용자가 적은 화음은 그대로 두고, AI가 새 화음을 넣기 전에는 사용자에게 묻는다",
+    "max_voices": {
+     "status": "unconfirmed",
+     "guide": "최대 동시 발음 수를 모른다. 숫자를 정하지 않고, 음 수를 이유로 음을 지우거나 줄이지 않는다"
+    },
+    "patch_limit": {
+     "status": "unconfirmed",
+     "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"
+    },
+    "engine_limit": {
+     "status": "configured",
+     "value": 256,
+     "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"
+    },
+    "note": "멀티포닉스(TUB-I-009)는 보류다. 한 번에 한 음이라고 직접 말한 자료도 찾지 못했다"
+   }
+  },
+  "techniques": {
+   "unconfirmed": [
+    "TUB-I-009",
+    "TUB-I-020",
+    "TUB-I-021",
+    "TUB-I-022",
+    "TUB-I-023",
+    "TUB-I-024",
+    "TUB-I-025",
+    "TUB-I-026",
+    "TUB-I-027",
+    "TUB-I-028"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "악기에서 확인된 연주법은 layers.performance에 있다. 음원에서 되는지가 이 데이터에 붙지 않아 자동으로 쓰지 않는다",
+   "forbidden": [
+    "values에 없는 연주법을 자동으로 넣거나 제안하기"
+   ],
+   "instead": "기본 연주법만 쓴다. 사용자가 직접 고르면 확인되지 않았음을 알리고 허용한다"
+  },
+  "physical_limits": {
+   "unconfirmed": [
+    "TUB-I-017",
+    "TUB-I-018",
+    "TUB-I-031"
+   ],
+   "status": "usable_with_conditions",
+   "values": [
+    {
+     "claim_id": "TUB-I-007",
+     "field": "physical_limits.high_register",
+     "value": "약해짐",
+     "conditions": [
+      "Stevens는 약해지지만 여전히 강렬하다고 덧붙인다"
+     ]
+    },
+    {
+     "claim_id": "TUB-I-008",
+     "field": "physical_limits.low_response",
+     "value": "느린 발음",
+     "conditions": [
+      "늦는 시간의 숫자는 없다"
+     ]
+    },
+    {
+     "claim_id": "TUB-I-010",
+     "field": "physical_limits.sound_source",
+     "value": "입술 떨림",
+     "conditions": []
+    },
+    {
+     "claim_id": "TUB-I-011",
+     "field": "physical_limits.pitch_selection",
+     "value": "관 길이 × 배음",
+     "conditions": []
+    },
+    {
+     "claim_id": "TUB-I-016",
+     "field": "physical_limits.breath",
+     "value": "숨이 많이 듦",
+     "conditions": [
+      "두 배라는 숫자는 TOR의 말이다",
+      "초로 적은 값은 없다"
+     ]
+    },
+    {
+     "claim_id": "TUB-I-019",
+     "field": "physical_limits.fatigue",
+     "value": "무리하게 이어 쓰지 않음",
+     "conditions": [
+      "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+     ]
+    },
+    {
+     "claim_id": "TUB-I-029",
+     "field": "physical_limits.mute_change",
+     "value": "긴 시간 필요",
+     "conditions": [
+      "TOR는 금관 약음기를 끼우는 데 길게는 10초, 튜바는 그보다 더 걸린다고 적는다. 튜바의 초 값은 없다"
+     ]
+    },
+    {
+     "claim_id": "TUB-I-030",
+     "field": "physical_limits.mute_timbre",
+     "value": "음색이 바뀜",
+     "conditions": []
+    }
+   ]
+  },
+  "envelope": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "breath": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "range_recommended_midi": {
+   "unconfirmed": [
+    "TUB-I-006"
+   ],
+   "status": "restricted",
+   "values": [],
+   "why": "보류되었거나 검토되지 않은 주장뿐",
+   "forbidden": [
+    "사실로 설명하기",
+    "자동 수정의 근거로 쓰기"
+   ],
+   "instead": "쓰지 않는다"
+  },
+  "family": {
+   "unconfirmed": [],
+   "status": "usable",
+   "values": [
+    {
+     "claim_id": "TUB-I-034",
+     "field": "family",
+     "value": "금관악기",
+     "conditions": []
+    }
+   ]
+  },
+  "notation": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기",
+    "음자리표를 자동으로 정하기"
+   ],
+   "instead": "사용자에게 묻는다"
+  },
+  "name": {
+   "unconfirmed": [],
+   "status": "restricted",
+   "values": [],
+   "why": "이 필드를 다룬 주장이 없음",
+   "forbidden": [
+    "사실로 설명하기"
+   ],
+   "instead": "표시 이름은 사용자가 정한 것을 쓴다"
+  }
+ },
+ "capability_matrix": [
+  {
+   "technique": "multiphonics",
+   "label": "멀티포닉스",
+   "instrument_claim": "TUB-I-009",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tonguing",
+   "label": "텅잉",
+   "instrument_claim": "TUB-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "multi_tonguing",
+   "label": "더블·트리플 텅잉",
+   "instrument_claim": "TUB-I-021",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토·슬러",
+   "instrument_claim": "TUB-I-022",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "trill",
+   "label": "밸브 트릴",
+   "instrument_claim": "TUB-I-023",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tremolo",
+   "label": "트레몰로",
+   "instrument_claim": "TUB-I-024",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TUB-I-025",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "flutter",
+   "label": "플러터 텅잉",
+   "instrument_claim": "TUB-I-026",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "TUB-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mute",
+   "label": "약음기",
+   "instrument_claim": "TUB-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "not_released": [
+  {
+   "claim_id": "TUB-I-002",
+   "statement": "관현악 튜바의 기본 조는 정하지 못했다. Yamaha는 B♭이 브라스밴드와 관현악에 널리 쓰인다고 하고, TOR는 미국 주자 대부분이 F와 CC를 가져온다고 하고, Stevens는 C와 BB♭이 가장 흔하다고 한다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "같은 조를 관현악의 기본이라고 직접 말하는 비백과 단체 둘"
+  },
+  {
+   "claim_id": "TUB-I-006",
+   "statement": "민첩하고 셈여림이 자유로운 음역은 C2~G3(36~55)이다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TUB-I-009",
+   "statement": "불면서 악기 안으로 노래하면 두 음이 함께 난다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "튜바의 멀티포닉스를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TUB-I-014",
+   "statement": "관 길이는 자료마다 다르다. Yamaha는 B♭ 튜바를 약 540 cm, Philharmonia는 조를 밝히지 않고 416 cm로 적는다.",
+   "verdict": "held",
+   "why": "unresolved_conflict",
+   "needed": "조를 밝힌 관 길이 자료 둘"
+  },
+  {
+   "claim_id": "TUB-I-017",
+   "statement": "길고 낮고 센 음은 도중에 다시 불어야 한다. 숨 쉴 자리를 악보에 적어 주는 편이 좋다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "claim_id": "TUB-I-018",
+   "statement": "한 숨에 몇 초까지 부는지 적은 자료를 찾지 못했다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "초로 적은 자료 둘"
+  },
+  {
+   "claim_id": "TUB-I-031",
+   "statement": "세기가 바뀔 때 음색이 바뀌는 정도가 다른 금관보다 작다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  }
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "source_dependence": {
+  "released_literature_claims": 27,
+  "groups": {
+   "hyperphysics": {
+    "used_by": 2,
+    "used_ratio": 0.074,
+    "fails_without": 0,
+    "fails_ratio": 0.0,
+    "claims": []
+   },
+   "philharmonia": {
+    "used_by": 17,
+    "used_ratio": 0.63,
+    "fails_without": 9,
+    "fails_ratio": 0.333,
+    "claims": [
+     "TUB-I-005",
+     "TUB-I-021",
+     "TUB-I-022",
+     "TUB-I-023",
+     "TUB-I-024",
+     "TUB-I-025",
+     "TUB-I-026",
+     "TUB-I-027",
+     "TUB-I-032"
+    ]
+   },
+   "stevens": {
+    "used_by": 19,
+    "used_ratio": 0.704,
+    "fails_without": 13,
+    "fails_ratio": 0.481,
+    "claims": [
+     "TUB-I-003",
+     "TUB-I-005",
+     "TUB-I-007",
+     "TUB-I-008",
+     "TUB-I-019",
+     "TUB-I-021",
+     "TUB-I-022",
+     "TUB-I-023",
+     "TUB-I-024",
+     "TUB-I-025",
+     "TUB-I-026",
+     "TUB-I-028",
+     "TUB-I-030"
+    ]
+   },
+   "tor": {
+    "used_by": 16,
+    "used_ratio": 0.593,
+    "fails_without": 8,
+    "fails_ratio": 0.296,
+    "claims": [
+     "TUB-I-007",
+     "TUB-I-008",
+     "TUB-I-016",
+     "TUB-I-019",
+     "TUB-I-027",
+     "TUB-I-028",
+     "TUB-I-030",
+     "TUB-I-032"
+    ]
+   },
+   "yamaha": {
+    "used_by": 8,
+    "used_ratio": 0.296,
+    "fails_without": 2,
+    "fails_ratio": 0.074,
+    "claims": [
+     "TUB-I-003",
+     "TUB-I-016"
+    ]
+   }
+  }
+ }
+}

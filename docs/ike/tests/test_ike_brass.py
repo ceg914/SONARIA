@@ -93,11 +93,11 @@ def test_stopping_is_held_and_no_rule_uses_it():
     assert not any("HRN-I-028" in x["claims"] for x in load("horn/composition_rules.json")["rules"])
 
 
-def test_brass_is_only_a_candidate_list():
+def test_first_two_instruments_support_the_candidates():
+    """공통 여부는 P2-E2에서 정했다(test_ike_low_brass.py). 여기서는 트럼펫·호른의 근거가 그대로인지만 본다."""
     p = load("common/brass.json")
     ids = set(by("trumpet")) | set(by("horn"))
-    assert p["status"] == "candidates_only" and len(p["candidates"]) == 10 and not any(x["common"] for x in p["candidates"])
-    assert all(x["status"]["trombone"] == x["status"]["tuba"] == "미검증" and set(x["claims"]) <= ids for x in p["candidates"])
+    assert len(p["candidates"]) == 10 and all({c for c in x["claims"] if c[:3] in ("TRP", "HRN")} <= ids for x in p["candidates"])
 
 
 def test_patch_statements_match_the_measurements():
