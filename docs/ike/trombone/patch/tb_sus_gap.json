@@ -1,0 +1,8 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "TromboneSus.sfz",
+ "patch_sha256": "373f28cfaaeedcd2b21e404063fa80b3d40ee969abe0af74d4735ae10d5712bd",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": []
+}

@@ -1,0 +1,8 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "TubaStac.sfz",
+ "patch_sha256": "47ae62ea5064424535164dea68210b5ff5f60fb461b172f34f746608c64eeac4",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": []
+}

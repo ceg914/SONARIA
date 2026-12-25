@@ -1,0 +1,28 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "tuba",
+ "model": {
+  "assumed": {},
+  "status": "운지의 정답 모형이 없다. 튜바의 조가 미확인이다"
+ },
+ "results": {
+  "운지": {
+   "question": "기본 조가 미확인이면 운지를 답하지 않는가",
+   "answers": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "숫자를 모를 때": {
+   "question": "승인된 숫자가 없으면 판단을 미루는가",
+   "answers": [
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

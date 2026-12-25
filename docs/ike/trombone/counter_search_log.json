@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-25",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "fundamental[^.]{0,40}(F1|E♭|A1|C2)",
+   "files": 101,
+   "count": 3,
+   "hits": [
+    {
+     "file": "tor_introduction",
+     "text": ": View fullsize * Although trombones and tubas are notated at pitch, their open fundamental may be B♭, F, C, or E♭. Sidebar: The Inherent Dysfunction of Valves: Arithmetical vs. Geometrical The "
+    },
+    {
+     "file": "tor_trombone",
+     "text": "ree-quarter size trombone, is a p4 higher than the tenor trombone with the open fundamental E♭2, . Throughout the 18th and much of the 19th century it was the top instrument "
+    },
+    {
+     "file": "tor_tuba",
+     "text": "mouthpiece. Tubas come in a variety of sizes, the most common being the F (open fundamental is F1), the CC (open fundamental is C1), and the BB♭ (open fundamental is B♭0). Even "
+    }
+   ],
+   "conclusion": "F1은 F 튜바, E♭2는 알토 트롬본의 이야기다"
+  },
+  {
+   "pattern": "fals?et|false tone",
+   "files": 101,
+   "count": 3,
+   "hits": [
+    {
+     "file": "wiki_Trombone",
+     "text": "refore an E♮ – a tritone below B♭. Most experienced trombonists can play lower \"falset\" notes and much lower pedal notes (first partials or fundamentals, which have a"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": ") and E2 (the first harmonic in seventh position). Skilled players can produce \"falset\" notes between these, but the sound is relatively weak and not usually used in "
+    },
+    {
+     "file": "wiki_Tuba",
+     "text": "es are easily produced, compared to other brass instruments.[139] Resonance and false tones [edit] Some tubas have a strong, useful resonance that deviates from the instr"
+    }
+   ],
+   "conclusion": "백과가 숙련자는 더 낮은 falset 음도 낸다고 한다. 빈 음을 채운다는 말은 아니다"
+  },
+  {
+   "pattern": "(six|eight|6|8)( slide)? positions",
+   "files": 101,
+   "count": 6,
+   "hits": [
+    {
+     "file": "st_10",
+     "text": "d mouthpiece 2. The tenor and alto slide has 7 positions. The bass tromobne has 6 positions. As the player extends outward to each successive position, the tube gets longe"
+    },
+    {
+     "file": "tor_trombone",
+     "text": "ent is now longer, the slide has to move farther to create a half-step, so only 6 slide positions are possible with the trigger engaged, covering a p4 instead of a tritone. Not "
+    },
+    {
+     "file": "tor_trombone",
+     "text": "n used in the lowest register, where partials are further apart. There are only 6 positions with the F trigger engaged, but they are numbered I through VII, with V omitted"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "lly lowers the instrument a perfect fourth into B♭, providing the first five or six positions from the tenor trombone slide. Some alto models also have a valve called a tril"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "ions must also be one-third longer when the valve is engaged, resulting in only six positions available on the F slide, to low C2. Thus, the F attachment cannot provide the "
+    },
+    {
+     "file": "yam_tr_play003",
+     "text": "ed? Take a look at the position diagram. When set to F, the slide is reduced to six positions over the entire length of the slide. Using valve #2, or both valve #1 and valve"
+    }
+   ],
+   "conclusion": "여섯 자리는 F 밸브를 쓸 때와 베이스 트롬본, 여섯 자리까지는 알토의 이야기다. F 밸브 없는 테너를 일곱이 아니라고 한 곳은 없다"
+  },
+  {
+   "pattern": "(trigger|attachment)[^.]{0,80}(seven|7) positions",
+   "files": 101,
+   "count": 0,
+   "hits": [],
+   "conclusion": "일곱 자리가 다 된다는 말은 없다"
+  },
+  {
+   "pattern": "trombone[^.]{0,80}(\\d+ ?(cm|feet|foot|m\\b)|9′)",
+   "files": 101,
+   "count": 9,
+   "hits": [
+    {
+     "file": "hyp_trombone",
+     "text": "ts Brass instruments Musical instruments HyperPhysics***** Sound R Nave Go Back Trombone Details The trombone has a length of 270 cm. A common design pitch is B-flat. If the tube is made wider with respect to its"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "s (90% copper, 10% zinc). Some manufacturers offer interchangeable bells. Tenor trombone bells are usually between 7 and 9 in (18–23 cm) in diameter, with most being between 7+1⁄2 and 8+1⁄2 in (19–22 cm). The smalle"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "-bore instruments, while the larger sizes are common on orchestral models. Bass trombone bells can be 10+1⁄2 in (27 cm) or more, with most being between 9+1⁄2 and 10 in (24 and 25 cm). The bell may "
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "heir American counterparts. Bell sizes remain very large in all sizes of German trombone and a bass trombone bell may exceed 10 inches (25 cm) in diameter. Valve attachments in tenor and bass trombones were first seen in "
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "-key piano keyboard) is the lowest attainable note on a 9-foot (2.7 m) B♭ tenor trombone, requiring a full 7 feet 4 inches (2.24 m) of tubing. On trombones without an F attachment, there is a g"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "ire dedicated parts to double choir parts. While the tubing length of the tenor trombone (slide fully retracted) has remained a fairly constant 9 feet (9′), the conceptual pitch of trombones has changed through history due to changing"
+    },
+    {
+     "file": "yam_tr_mechanism003",
+     "text": "en? Each trombone has a maximum slide position it can be played at. For a tenor trombone this is around 60 cm. This is right around the maximum distance that the average Japanese adult male"
+    },
+    {
+     "file": "yam_tr_mechanism006",
+     "text": "ha Corporation The Structure of the Trombone [Experiment] Let's make a straight trombone Extend the slide and the tubing would be nearly 4 m long! If you straightened the entire tubing of a typical tenor trombone, it wou"
+    },
+    {
+     "file": "yam_tr_mechanism006",
+     "text": "ld be nearly 4 m long! If you straightened the entire tubing of a typical tenor trombone, it would end up being 270 cm from mouthpiece to the end of the bell. Extending the slide would bring this to"
+    }
+   ],
+   "conclusion": "백과도 슬라이드를 당긴 테너를 9피트(2.7 m)로 적는다. 다른 값은 벨의 지름이나 슬라이드의 길이다"
+  },
+  {
+   "pattern": "trombone[^.]{0,80}conical|conical[^.]{0,80}trombone",
+   "files": 101,
+   "count": 4,
+   "hits": [
+    {
+     "file": "torall_tuba",
+     "text": "ll display here. HomepageAerophonesNon-Free AerophonesTrumpetsChromatic TrumpetsConical boreTubaValved Trumpets Timbre and Orchestration Resource Previous Previous Trombone Next Next Timpani à propos écrits EN Projet ACTOR"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "et) and -one (a suffix meaning 'large'), so the name means 'large trumpet'. The trombone has a predominantly cylindrical bore like the trumpet, in contrast to the more conical brass instruments like the cornet, the flugelhorn, the baritone, and the euphon"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "ury.[5] The 17th-century trombone had slightly smaller dimensions than a modern trombone, with a bell that was more conical and less flared. Modern period performers use the term \"sackbut\" to distinguish"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "ped into a compact flugelhorn shape.[35] It retains the cylindrical bore of the trombone, rather than the conical bore of either the flugelhorn or bugle, and thus is similar in playing characte"
+    }
+   ],
+   "conclusion": "원추형은 다른 악기나 옛 트롬본의 벨을 말한다"
+  },
+  {
+   "pattern": "\\d+ ?seconds?",
+   "files": 101,
+   "count": 1,
+   "hits": [
+    {
+     "file": "tor_introduction",
+     "text": "e in a soft passage — and mutes are often used in such passages. It takes up to 10 seconds to securely place a mute in the instrument (longer for tuba), and even longer i"
+    }
+   ],
+   "conclusion": "트롬본이 한 숨에 부는 시간을 말한 곳은 없다"
+  },
+  {
+   "pattern": "slur[^.]{0,80}trombone|trombone[^.]{0,80}slur",
+   "files": 101,
+   "count": 2,
+   "hits": [
+    {
+     "file": "tor_trombone",
+     "text": "can be played as different partials in the same slide position. This means that slur marks in trombone parts are to be understood musically rather than technically; slurring versus t"
+    },
+    {
+     "file": "wiki_Tonguing",
+     "text": "up and not tongue any of the other notes, unless those notes have accent marks. Trombone players must lightly tongue many slurs by tonguing \"da\"; otherwise, the result would be a glissando. The bagpipes req"
+    }
+   ],
+   "conclusion": "슬러를 적지 말라는 말은 없다"
+  },
+  {
+   "pattern": "(alto|bass) trombone (is|was) (the )?(standard|most common)",
+   "files": 101,
+   "count": 0,
+   "hits": [],
+   "conclusion": "없다"
+  }
+ ]
+}

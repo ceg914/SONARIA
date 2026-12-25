@@ -1,0 +1,260 @@
+{
+ "schema": "ike.vibrato.v1",
+ "test": "PE-14",
+ "patch": "TubaSus.sfz",
+ "patch_sha256": "19108d85bb4fbfa21e6b754f01ae1b578f8e33cd1c0ef7b41fee9bc16a6d6ef8",
+ "script": "docs/ike/tools/ike_vibrato.py",
+ "script_sha256": "c0da089d12ec4c13483b39dc5009e2cb58135803c36bc5068793e64e6af54b44",
+ "thresholds": {
+  "present_extent_cents": 8.0,
+  "absent_extent_cents": 4.0,
+  "share": 0.5,
+  "band_hz": [
+   3.0,
+   10.0
+  ]
+ },
+ "summary": {
+  "sus": {
+   "recordings": 23,
+   "present": 1,
+   "absent": 17,
+   "unclear": 5,
+   "too_short": 0,
+   "median_rate_hz": 3.2,
+   "median_extent_cents": 9.0
+  }
+ },
+ "rows": [
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#0_v1_rr1_Mid.wav",
+   "pitch_keycenter": 34,
+   "verdict": "absent",
+   "rate_hz": 4.9,
+   "extent_cents": 2.0,
+   "share": 0.32,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#0_v2_rr1_Mid.wav",
+   "pitch_keycenter": 34,
+   "verdict": "absent",
+   "rate_hz": 4.3,
+   "extent_cents": 2.3,
+   "share": 0.37,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#0_v3_rr1_Mid.wav",
+   "pitch_keycenter": 34,
+   "verdict": "unclear",
+   "rate_hz": 3.8,
+   "extent_cents": 6.2,
+   "share": 0.25,
+   "seconds": 2.78
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#1_v1_rr1_Mid.wav",
+   "pitch_keycenter": 46,
+   "verdict": "present",
+   "rate_hz": 3.2,
+   "extent_cents": 9.0,
+   "share": 0.76,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#1_v2_rr1_Mid.wav",
+   "pitch_keycenter": 46,
+   "verdict": "absent",
+   "rate_hz": 3.6,
+   "extent_cents": 3.8,
+   "share": 0.72,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#1_v3_rr1_Mid.wav",
+   "pitch_keycenter": 46,
+   "verdict": "unclear",
+   "rate_hz": 3.5,
+   "extent_cents": 4.6,
+   "share": 0.26,
+   "seconds": 2.73
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#2_v1_rr1_Mid.wav",
+   "pitch_keycenter": 58,
+   "verdict": "unclear",
+   "rate_hz": 6.0,
+   "extent_cents": 5.5,
+   "share": 0.17,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#2_v2_rr1_Mid.wav",
+   "pitch_keycenter": 58,
+   "verdict": "absent",
+   "rate_hz": 3.1,
+   "extent_cents": 1.2,
+   "share": 0.41,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_A#2_v3_rr1_Mid.wav",
+   "pitch_keycenter": 58,
+   "verdict": "absent",
+   "rate_hz": 4.9,
+   "extent_cents": 0.6,
+   "share": 0.29,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_D#1_v1_rr1_Mid.wav",
+   "pitch_keycenter": 39,
+   "verdict": "absent",
+   "rate_hz": 4.6,
+   "extent_cents": 1.2,
+   "share": 0.18,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_D#1_v2_rr1_Mid.wav",
+   "pitch_keycenter": 39,
+   "verdict": "absent",
+   "rate_hz": 3.3,
+   "extent_cents": 1.3,
+   "share": 0.4,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_D#1_v3_rr1_Mid.wav",
+   "pitch_keycenter": 39,
+   "verdict": "unclear",
+   "rate_hz": 3.7,
+   "extent_cents": 8.6,
+   "share": 0.2,
+   "seconds": 2.28
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_D2_v1_rr1_Mid.wav",
+   "pitch_keycenter": 50,
+   "verdict": "absent",
+   "rate_hz": 3.3,
+   "extent_cents": 1.8,
+   "share": 0.22,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_D2_v2_rr1_Mid.wav",
+   "pitch_keycenter": 50,
+   "verdict": "absent",
+   "rate_hz": 3.0,
+   "extent_cents": 2.0,
+   "share": 0.38,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_D2_v3_rr1_Mid.wav",
+   "pitch_keycenter": 50,
+   "verdict": "absent",
+   "rate_hz": 4.2,
+   "extent_cents": 1.6,
+   "share": 0.09,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_D3_v1_rr1_Mid.wav",
+   "pitch_keycenter": 62,
+   "verdict": "absent",
+   "rate_hz": 4.2,
+   "extent_cents": 2.4,
+   "share": 0.43,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_F0_v1_rr1_Mid.wav",
+   "pitch_keycenter": 29,
+   "verdict": "unclear",
+   "rate_hz": 3.0,
+   "extent_cents": 12.9,
+   "share": 0.44,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_F1_v1_rr1_Mid.wav",
+   "pitch_keycenter": 41,
+   "verdict": "absent",
+   "rate_hz": 7.0,
+   "extent_cents": 1.3,
+   "share": 0.24,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_F1_v2_rr1_Mid.wav",
+   "pitch_keycenter": 41,
+   "verdict": "absent",
+   "rate_hz": 3.1,
+   "extent_cents": 1.6,
+   "share": 0.33,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_F1_v3_rr1_Mid.wav",
+   "pitch_keycenter": 41,
+   "verdict": "absent",
+   "rate_hz": 3.4,
+   "extent_cents": 2.7,
+   "share": 0.2,
+   "seconds": 1.97
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_F2_v1_rr1_Mid.wav",
+   "pitch_keycenter": 53,
+   "verdict": "absent",
+   "rate_hz": 3.7,
+   "extent_cents": 3.4,
+   "share": 0.34,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_F2_v2_rr1_Mid.wav",
+   "pitch_keycenter": 53,
+   "verdict": "absent",
+   "rate_hz": 4.0,
+   "extent_cents": 1.0,
+   "share": 0.18,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "Tuba3_sus_F2_v3_rr1_Mid.wav",
+   "pitch_keycenter": 53,
+   "verdict": "absent",
+   "rate_hz": 3.0,
+   "extent_cents": 3.1,
+   "share": 0.61,
+   "seconds": 2.11
+  }
+ ]
+}

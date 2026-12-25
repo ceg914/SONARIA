@@ -1,0 +1,516 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "date": "2026-12-25",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "instrument": "tuba",
+ "profile_id": "profile.tuba.orchestral_key_undecided",
+ "patch": null,
+ "settings": {
+  "solo": "혼자 연주할 때",
+  "section": "같은 악기 여럿이 함께일 때",
+  "any": "둘 다"
+ },
+ "defaults": {
+  "application_first": "배포 데이터(tuba_approved.json)의 application이 이 규칙보다 먼저다. 동시 발음은 application.polyphony.voices를 따른다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다. 튜바는 적는 음과 같다",
+  "hard": "강제 규칙은 없다. 음역의 끝은 특수 주법이나 연주자에 따라 넘을 수 있고, 시간의 한계는 승인된 숫자가 없다",
+  "numbers": "한 숨의 길이, 텅잉의 빠르기, 약음기를 바꾸는 시간, 쉬는 길이는 숫자를 넣지 않는다. 근거가 한 단체뿐이거나 없다",
+  "techniques": "application.techniques의 미확인은 \"이 음원에서 되는지 확인되지 않음\"이다"
+ },
+ "rules": [
+  {
+   "id": "TUB-R-01",
+   "topic": "기보와 소리",
+   "rule": "튜바는 나는 음을 낮은음자리표에 그대로 적는다. 어느 조의 튜바로 부는지는 악보를 바꾸지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TUB-I-001"
+   ],
+   "ai_action": "브라스밴드 악보라면 이조 기보인지 묻는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보에 그대로 적는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "기본 조는 미확인이다(TUB-I-002)",
+   "calculator": "fingering"
+  },
+  {
+   "id": "TUB-R-02",
+   "topic": "낮은 음",
+   "rule": "D1(26)보다 낮은 음에는 주자와 악기에 따라 다르다고 표시한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TUB-I-004"
+   ],
+   "ai_action": "벗어난 음을 표시한다. 스스로 옥타브를 옮기지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "B♭0까지 낸다는 자료가 둘 있어 낼 수 없다고 말하지 않는다",
+   "calculator": "zone"
+  },
+  {
+   "id": "TUB-R-03",
+   "topic": "높은 음",
+   "rule": "F4(65)보다 높은 음에는 주자에 따라 다르다고 표시한다. 그 아래라도 높은 음역은 소리가 약해진다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "TUB-I-005",
+    "TUB-I-007"
+   ],
+   "ai_action": "음을 낮추거나 다른 악기에 주는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "약해지는 자리는 자료마다 다르다(Stevens F3부터, TOR C4부터)",
+   "calculator": "zone"
+  },
+  {
+   "id": "TUB-R-04",
+   "topic": "아주 낮은 음의 빠르기",
+   "rule": "아주 낮은 음역의 빠른 악구에는 소리가 늦게 나온다고 표시한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-008"
+   ],
+   "ai_action": "음을 높이거나 음 수를 줄이는 안을 낸다. 몇 ms라고 말하지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TUB-R-05",
+   "topic": "숨",
+   "rule": "숨 쉴 자리를 트럼펫보다 자주 두는지 살핀다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-016"
+   ],
+   "ai_action": "쉴 자리를 제안하고 악보에 적는다. 몇 초까지라고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "두 배쯤 자주라는 숫자는 TOR의 말이다. 관현악의 튜바는 보통 한 대라 엇갈려 쉴 사람이 없다(TUB-I-032)",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TUB-R-06",
+   "topic": "피로",
+   "rule": "쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-019"
+   ],
+   "ai_action": "베이스 트롬본이나 콘트라베이스에 나누는 안을 낸다. 몇 초까지라고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TUB-R-07",
+   "topic": "빠른 반복음",
+   "rule": "빠른 반복음은 더블·트리플 텅잉으로 낼 수 있다고 알린다. 길게 이어지면 지친다고 표시한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-021"
+   ],
+   "ai_action": "빠르기의 한계 숫자를 말하지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TUB-R-08",
+   "topic": "이음줄",
+   "rule": "이어 불 음에는 슬러를 적는다. 슬러가 없으면 음마다 혀로 시작한다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-020",
+    "TUB-I-022"
+   ],
+   "ai_action": "레가토로 들리기를 바라는지 묻고 슬러를 넣는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보에 슬러를 적는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any"
+  },
+  {
+   "id": "TUB-R-09",
+   "topic": "트릴과 트레몰로",
+   "rule": "낮은 음역의 트릴은 두 음이 뭉개진다고 알린다. 트레몰로는 느리고 효과가 적다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-023",
+    "TUB-I-024"
+   ],
+   "ai_action": "음을 높이거나 다른 악기에 주는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "불가능이라고 말하지 않는다"
+  },
+  {
+   "id": "TUB-R-10",
+   "topic": "글리산도",
+   "rule": "글리산도는 음역에 따라 방법이 다르다고 알린다. 낮은 음역은 하프 밸브, 높은 음역은 배음을 훑는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-025"
+   ],
+   "ai_action": "어떤 소리를 바라는지 묻는다. 고른 반음계 글리산도로 바꿔 주지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any"
+  },
+  {
+   "id": "TUB-R-11",
+   "topic": "플러터",
+   "rule": "플러터 텅잉은 짧게 쓰는 안을 낸다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-026"
+   ],
+   "ai_action": "힘들다는 평을 함께 알린다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any"
+  },
+  {
+   "id": "TUB-R-12",
+   "topic": "약음기",
+   "rule": "약음기는 스트레이트로 적고, 끼우고 뺄 긴 쉼을 둔다. 미리 가져오라고 적는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-028",
+    "TUB-I-029"
+   ],
+   "ai_action": "앞뒤에 쉴 자리가 없으면 표시한다. 몇 초라고 말하지 않는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TUB-R-13",
+   "topic": "편성",
+   "rule": "관현악에서는 한 대를 기본으로 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TUB-I-032"
+   ],
+   "ai_action": "대수를 묻는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "section"
+  }
+ ],
+ "patch_rules": {
+  "patch": "VSCO 2 CE",
+  "kind": "음원의 이야기. 실제 악기의 규칙과 섞지 않는다",
+  "measured_in": "docs/ike/tuba/patch",
+  "rules": [
+   {
+    "id": "TUP-R-01",
+    "topic": "지속음의 길이",
+    "rule": "VSCO 지속음은 3.5~5초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TUB-E-002",
+     "TUB-P-003"
+    ],
+    "ai_action": "긴 음을 표시하고 음을 다시 시작하거나 루프가 있는 음원을 쓰는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TUP-R-02",
+    "topic": "연주법 바꾸기",
+    "rule": "Tuba-KS에서만 키스위치 84·85번으로 지속음과 스타카토를 바꾼다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "TUB-P-001"
+    ],
+    "ai_action": "다른 패치면 트랙을 나누는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TUP-R-03",
+    "topic": "음원의 음역",
+    "rule": "29번 아래와 62번 위에는 소리가 없다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "TUB-P-002"
+    ],
+    "ai_action": "벗어난 음을 표시한다. 악기의 한계라고 말하지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TUP-R-04",
+    "topic": "음정",
+    "rule": "지속음의 29~31번은 23~25센트 낮다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "TUB-E-001"
+    ],
+    "ai_action": "그 음을 길게 쓰면 음정을 확인하라고 알린다. 음원 파일은 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TUP-R-05",
+    "topic": "고르지 않은 크기",
+    "rule": "59번과 60번 사이에서 크기가 11 dB 달라진다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "TUB-E-006"
+    ],
+    "ai_action": "그 경계를 지나는 선율이면 크기를 고르게 하는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TUP-R-06",
+    "topic": "크레셴도와 레가토",
+    "rule": "한 음 안의 크레셴도는 CC11로 크기만 바뀐다. 음을 겹쳐도 레가토로 이어지지 않는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "TUB-E-007"
+    ],
+    "ai_action": "소리가 악보의 지시와 다르다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   }
+  ]
+ },
+ "unconfirmed": [
+  {
+   "topic": "기본 조와 운지",
+   "enforcement": "none",
+   "why": "관현악의 기본 조를 한 가지로 대는 자료 둘이 없다",
+   "claims": [
+    "TUB-I-002"
+   ],
+   "if_user_asks": "B♭, C, E♭, F를 모두 쓴다고 답하고 갈리는 출처를 댄다. 운지를 만들지 않는다"
+  },
+  {
+   "topic": "한 숨에 이어 불 수 있는 시간",
+   "enforcement": "none",
+   "why": "초로 적은 자료가 없다",
+   "claims": [
+    "TUB-I-018"
+   ],
+   "if_user_asks": "확인되지 않았다고 답한다"
+  },
+  {
+   "topic": "길고 낮고 센 음",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "TUB-I-017"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "한 번에 나는 음의 수",
+   "enforcement": "none",
+   "why": "특수 주법을 말한 단체가 하나이고 그 글이 트롬본을 가리킨다. 한 음이라고 직접 말한 자료는 없다",
+   "claims": [
+    "TUB-I-009"
+   ],
+   "if_user_asks": "단선율로도 다성으로도 정하지 않는다. 사용자가 적은 화음은 그대로 둔다"
+  },
+  {
+   "topic": "가장 민첩한 음역",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "TUB-I-006"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "관 길이",
+   "enforcement": "none",
+   "why": "자료마다 다르고 조가 밝혀지지 않았다",
+   "claims": [
+    "TUB-I-014"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "세기에 따른 음색",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "TUB-I-031"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  }
+ ]
+}

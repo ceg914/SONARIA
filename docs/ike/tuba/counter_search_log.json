@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-25",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "(first|second|third|fourth) valve[^.]{0,60}(raise|higher)",
+   "files": 101,
+   "count": 0,
+   "hits": [],
+   "conclusion": "튜바의 밸브가 음을 올린다는 말은 없다"
+  },
+  {
+   "pattern": "tubas?[^.]{0,80}(three|3|six|6)( piston| rotary)?[- ]valve",
+   "files": 101,
+   "count": 6,
+   "hits": [
+    {
+     "file": "wiki_Brass_instrument",
+     "text": "l tubas are still built like this, with five valves being common on CC- and BB♭-tubas and five or six valves on F-tubas.[citation needed ] Compensating double horns can also suffer from t"
+    },
+    {
+     "file": "wiki_Tuba",
+     "text": "33] From the late 19th century until around the 1950s in France, the orchestral tuba was the small French tuba built in 8′ C with six piston valves. It was based on the euphonium-sized bass saxhorn, which had been built since "
+    },
+    {
+     "file": "wiki_Tuba",
+     "text": "uba used only when the extra weight is desired.[72] In Vienna, the Wienerkonzerttuba is an F tuba with six rotary valves, three for each hand. The British orchestral tuba from the late 19th century u"
+    },
+    {
+     "file": "wiki_Tuba",
+     "text": "ented horizontally so the buttons are at the front, operated from the side.[77] Tubas are made with three to six valves, but among professional players, tubas with four and five are the most common."
+    },
+    {
+     "file": "wiki_Tuba",
+     "text": "instruments made to conserve weight; the sousaphone usually has three valves. F tubas usually have five or six valves,[77] including the six-valved Wienerkonzerttuba used in Austria.[99] Depressing a valve adds a length of tub"
+    },
+    {
+     "file": "wiki_Tuba",
+     "text": "a length of tubing to the instrument, lowering its fundamental pitch. On modern tubas, the first three valves work the same way as other valved brass instruments: the first lowers the pitc"
+    }
+   ],
+   "conclusion": "백과가 셋에서 여섯까지 있다고 적는다. 조건에 남겼다"
+  },
+  {
+   "pattern": "tuba[^.]{0,80}cylindrical|cylindrical[^.]{0,80}tuba",
+   "files": 101,
+   "count": 1,
+   "hits": [
+    {
+     "file": "wiki_Brass_instrument",
+     "text": "ensembles; a quintet typically contains: two trumpets one horn one trombone one tuba or bass trombone Big bands and other jazz bands commonly contain cylindrical bore brass instruments. A big band typically includes: four trumpets four tenor"
+    }
+   ],
+   "conclusion": "튜바를 원통형이라고 한 곳은 없다"
+  },
+  {
+   "pattern": "\\d+ ?seconds?",
+   "files": 101,
+   "count": 1,
+   "hits": [
+    {
+     "file": "tor_introduction",
+     "text": "e in a soft passage — and mutes are often used in such passages. It takes up to 10 seconds to securely place a mute in the instrument (longer for tuba), and even longer i"
+    }
+   ],
+   "conclusion": "튜바가 한 숨에 부는 시간을 말한 곳은 없다"
+  },
+  {
+   "pattern": "tuba[^.]{0,60}woodwind",
+   "files": 101,
+   "count": 0,
+   "hits": [],
+   "conclusion": "없다"
+  }
+ ]
+}

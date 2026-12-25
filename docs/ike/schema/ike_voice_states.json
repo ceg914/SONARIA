@@ -15,6 +15,8 @@
   "trumpet": {"texture": "unconfirmed", "texture_claims": [], "note": "멀티포닉스(TRP-I-007)는 보류다. 한 번에 한 음이라고 직접 말한 자료도 찾지 못했다"},
   "horn": {"texture": "unconfirmed", "texture_claims": [], "note": "특수 주법으로 두 음을 낼 수 있다(HRN-I-007, 조건부). 보통 연주에서 한 음인지는 직접 말한 자료가 없어 다성으로도 단선율로도 정하지 않는다"},
   "cello": {"texture": "unconfirmed", "texture_claims": [], "note": "두 음을 함께 긋는다는 주장(VCL-I-013)이 보류다. 한 연주자가 활로 켜는 세 음과 네 음 화음은 보통 펼쳐서 낸다(VCL-I-016). 뜯는 화음과 여러 사람이 나누어 켜는 화음은 이 말에 들지 않는다"},
+  "trombone": {"texture": "unconfirmed", "texture_claims": [], "note": "멀티포닉스(TBN-I-008)는 보류다. 한 번에 한 음이라고 직접 말한 자료도 찾지 못했다"},
+  "tuba": {"texture": "unconfirmed", "texture_claims": [], "note": "멀티포닉스(TUB-I-009)는 보류다. 한 번에 한 음이라고 직접 말한 자료도 찾지 못했다"},
   "flute": {"texture": "unconfirmed", "texture_claims": [], "note": "한 음만 낸다는 주장(FLT-I-010)과 멀티포닉 주장(FLT-I-011)이 모두 보류다"},
   "clarinet": {"texture": "unconfirmed", "texture_claims": [], "note": "한 음만 낸다는 주장(CLR-I-008)과 멀티포닉 주장(CLR-I-009)이 모두 보류다"},
   "piano": {"texture": "polyphonic", "texture_claims": ["PNO-I-032"], "note": "낮은 음을 겹친 화음을 말하는 승인 주장에서 왔다. 두 손이 누를 수 있는 최대 음 수(PNO-I-006)는 보류다"},

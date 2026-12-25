@@ -1,0 +1,138 @@
+{
+ "schema": "ike.brass_patch_claims.v1",
+ "date": "2026-12-25",
+ "status": "측정값. 청취는 아직 하지 않음",
+ "note": "실제 악기에 있는 연주법이 음원에 있다고 보지 않는다. 악기 지식의 근거로도 쓰지 않는다",
+ "license": "VSCO 2 CE의 LICENSE 파일이 CC0 1.0이다",
+ "sources": {
+  "vsco": "6dd651d55dde97fd4028699be9d4481f26917891 (SFZ 브랜치)"
+ },
+ "results": [
+  "bp_fluidr3_58.json",
+  "bp_timgm_58.json",
+  "bp_tu_stac.json",
+  "bp_tu_sus.json",
+  "tu_ks.json",
+  "tu_ks_gap.json",
+  "tu_octave.json",
+  "tu_stac.json",
+  "tu_stac_gap.json",
+  "tu_sus.json",
+  "tu_sus_export.json",
+  "tu_sus_gap.json",
+  "tu_sus_vib.json"
+ ],
+ "claims": [
+  {
+   "id": "TUB-P-001",
+   "layer": "patch",
+   "statement": "VSCO의 튜바는 SFZ 세 개다. 지속음, 스타카토, 둘을 키스위치로 묶은 것. 키스위치는 84번(지속음, 처음 상태)과 85번(스타카토)이다. 튜바의 조와 연주자 수는 파일에 적혀 있지 않다.",
+   "measured_in": [
+    "tu_sus.json",
+    "tu_stac.json",
+    "tu_ks.json"
+   ],
+   "limits": "파일 이름과 규정에서 읽은 것이다"
+  },
+  {
+   "id": "TUB-P-002",
+   "layer": "patch",
+   "statement": "건반 범위는 세 패치 모두 29~62번이다. 녹음 하나를 지속음은 최대 2반음, 스타카토는 5반음 옮겨 쓴다.",
+   "measured_in": [
+    "tu_sus.json",
+    "tu_stac.json",
+    "tu_ks.json"
+   ],
+   "limits": "실제 튜바의 음역이 아니다. D1(26)과 F4(65)까지 가지 않는다"
+  },
+  {
+   "id": "TUB-P-003",
+   "layer": "patch",
+   "statement": "루프가 없다. 스타카토에는 차례로 도는 변주가 넷 있고 지속음은 하나다. 약음기, 트릴, 플러터, 글리산도, 레가토는 파일 이름에 없다.",
+   "measured_in": [
+    "tu_sus.json",
+    "tu_stac.json",
+    "tu_ks.json"
+   ],
+   "limits": "이름에 없다는 뜻이다. 소리로 확인한 것이 아니다"
+  },
+  {
+   "id": "TUB-E-001",
+   "layer": "engine",
+   "statement": "지속음은 29~31번이 평균율보다 22.7~25.1센트 낮고 나머지는 20센트 안이다. 스타카토는 짧아서 계산이 약하다. 여섯 건반이 20센트를 넘었고 가장 큰 값은 30번의 66.8센트다. 29번과 33번은 두 계산법이 어긋났다.",
+   "measured_in": [
+    "tu_sus.json",
+    "tu_stac.json"
+   ],
+   "limits": "velocity 100의 값이다. 스타카토의 값은 실제로 들리는 음높이와 다를 수 있어 청취로 확인한다"
+  },
+  {
+   "id": "TUB-E-002",
+   "layer": "engine",
+   "statement": "지속음은 끝까지 눌러도 3.5~5.2초 뒤 녹음이 끝난다.",
+   "measured_in": [
+    "tu_sus.json"
+   ],
+   "limits": "세 건반의 값이다. 녹음의 길이이고, 연주자가 한 숨에 불 수 있는 시간이 아니다"
+  },
+  {
+   "id": "TUB-E-003",
+   "layer": "engine",
+   "statement": "발음 시작은 velocity 100에서 중앙값이 지속음 30.6 ms, 스타카토 17.8 ms다.",
+   "measured_in": [
+    "tu_sus.json",
+    "tu_stac.json"
+   ],
+   "limits": "가장 큰 값의 -20 dB에 닿는 때다. 지속음은 음에 따라 0.9~40.2 ms다"
+  },
+  {
+   "id": "TUB-E-004",
+   "layer": "engine",
+   "statement": "지속음은 세기를 올리면 음색이 함께 바뀐다. velocity 120의 중심 주파수가 20의 1.35~3.22배다. 스타카토는 0.86~1.81배로 건반마다 다르다. 32번은 오히려 어두워진다.",
+   "measured_in": [
+    "bp_tu_sus.json",
+    "bp_tu_stac.json"
+   ],
+   "limits": "다섯 건반에서 쟀다"
+  },
+  {
+   "id": "TUB-E-005",
+   "layer": "engine",
+   "statement": "세게 칠수록 작아지는 자리가 있다. 층이 바뀔 때 스타카토는 velocity 63에서 2.7~7.8 dB, 지속음의 59번은 velocity 84에서 4.9 dB 작아진다.",
+   "measured_in": [
+    "tu_sus.json",
+    "tu_stac.json"
+   ],
+   "limits": "명세가 고른 세 건반의 값이다"
+  },
+  {
+   "id": "TUB-E-006",
+   "layer": "engine",
+   "statement": "이웃 건반의 크기 차는 최대 지속음 11.0 dB(59~60번), 스타카토 7.3 dB(36~37번)다.",
+   "measured_in": [
+    "tu_sus.json",
+    "tu_stac.json"
+   ],
+   "limits": "velocity 100의 값이다"
+  },
+  {
+   "id": "TUB-E-007",
+   "layer": "engine",
+   "statement": "누르는 동안 CC11과 CC7은 크기만 바꾸고(127에서 40으로 20.1 dB) CC1은 반응이 없다. 두 음을 겹쳐도 레가토로 이어지지 않고 두 소리가 겹칠 뿐이다.",
+   "measured_in": [
+    "bp_tu_sus.json"
+   ],
+   "limits": "지속음의 값이다. 스타카토는 짧아서 판정하지 않는다"
+  },
+  {
+   "id": "TUB-E-008",
+   "layer": "engine",
+   "statement": "GM 음원의 58번(Tuba)은 FluidR3와 TimGM6mb 모두 눌러 있는 동안 소리가 이어지고, 세기를 바꿔도 음색이 그대로다.",
+   "measured_in": [
+    "bp_fluidr3_58.json",
+    "bp_timgm_58.json"
+   ],
+   "limits": "비교용이다. 튜바의 조가 적혀 있지 않다"
+  }
+ ]
+}

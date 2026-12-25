@@ -1,0 +1,2654 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "tuba",
+ "profile_id": "profile.tuba.orchestral_key_undecided",
+ "default_subject": "관현악 튜바(조 미확인)",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-25",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/tuba/blind.json": "a35bef22f8397b3bd16f09391d5fe57568213565ad8f7706d802bd79da3175e8",
+   "docs/ike/tuba/blind_questions.json": "e6e95441175686a2004731e2bb13749e2ef3f2d9a03c3203e416292eca7f8cb8",
+   "docs/ike/common/low_brass_source_pool.json": "431e9bb28b75cd1b60a730706e268cf4cb304e3c85f11bc84055a3ad9511115f"
+  },
+  "git_commit": "8a4ec74"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-HUG-SECTION-BRASS",
+   "title": "The Orchestra: A User's Manual — section_brass (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/section_brass.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_section_brass",
+   "text_sha256": "8d10236a9425a850b4d1ffc7241c3cb83d05dc25333a4f708dbb9c611042decf"
+  },
+  {
+   "source_id": "SRC-HUG-TUBA-ARTICULATIONS",
+   "title": "The Orchestra: A User's Manual — tuba_articulations (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/tuba_articulations.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_tuba_articulations",
+   "text_sha256": "6c965c0606a7eae0dff8cf4d22f746fe01c7fd40a94c123a1e02d3915602e1e5"
+  },
+  {
+   "source_id": "SRC-HUG-TUBA-CONSTRUCTION",
+   "title": "The Orchestra: A User's Manual — tuba_construction (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/tuba_construction.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_tuba_construction",
+   "text_sha256": "34d0f774ac1898602d4bcd827da012422d3b45f947f0cf157492a9763d7e5635"
+  },
+  {
+   "source_id": "SRC-HUG-TUBA-EFFECTS",
+   "title": "The Orchestra: A User's Manual — tuba_effects (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/tuba_effects.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_tuba_effects",
+   "text_sha256": "1bd642d231f9f32c36e9f3469fd66528a168106a530f26a3f9759d959d4ee2cb"
+  },
+  {
+   "source_id": "SRC-HUG-TUBA-EXTENDED",
+   "title": "The Orchestra: A User's Manual — tuba_extended (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/tuba_extended.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_tuba_extended",
+   "text_sha256": "8e0ddf46e23563f8d04eb5c415968efee921b4f34d8af2cd02571a6c5ac91abc"
+  },
+  {
+   "source_id": "SRC-HUG-TUBA-MUTES",
+   "title": "The Orchestra: A User's Manual — tuba_mutes (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/tuba_mutes.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_tuba_mutes",
+   "text_sha256": "c199002a446427a5a0060b7c9daf6eca41b868197cf37925983c5ea566a3ebee"
+  },
+  {
+   "source_id": "SRC-HUG-TUBA-RANGE",
+   "title": "The Orchestra: A User's Manual — tuba_range (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/tuba_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_tuba_range",
+   "text_sha256": "135d97ce49b4ea1a13b3ba3ca460e59cc0c3b42cbf4db0a7010c3e15b6b177eb"
+  },
+  {
+   "source_id": "SRC-HUG-TUBAS",
+   "title": "The Orchestra: A User's Manual — tubas (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/tubas.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_tubas",
+   "text_sha256": "c7eebbe2f61bf3f9cb42f2d3ec086d26b249e7f344cdf638b88437679d43098a"
+  },
+  {
+   "source_id": "SRC-HYP-TUBA",
+   "title": "HyperPhysics — tuba (C. R. Nave, Georgia State University)",
+   "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Music/tuba.html",
+   "kind": "secondary",
+   "origin_group": "hyperphysics",
+   "accessed": "2026-12-25",
+   "cache_stem": "hyp_tuba",
+   "text_sha256": "f6b78335f2cc1c5259d51aa5f67d5e6e19a53608081337905e137baef46df7ab"
+  },
+  {
+   "source_id": "SRC-PHIL-TUBA",
+   "title": "Tuba — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/tuba/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "phil_tuba",
+   "text_sha256": "a45f2e938fcb07b49c5d477532499c2689678ac31e7943cf8c4dc236ccdef2fb"
+  },
+  {
+   "source_id": "SRC-ST-08A",
+   "title": "HMU397 notes 08a (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_08a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-25",
+   "cache_stem": "st_08a",
+   "text_sha256": "944a6fb328c620411fdc7f4706f5780d1a8e6186fc614ef548deae67872c7f5d"
+  },
+  {
+   "source_id": "SRC-ST-10",
+   "title": "HMU397 notes 10 (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_10.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-25",
+   "cache_stem": "st_10",
+   "text_sha256": "0fa93f30ce51c1740ddeb7df3abbd367b8696f3fceffa51885e97b77772b85bf"
+  },
+  {
+   "source_id": "SRC-TOR-INTRODUCTION",
+   "title": "Brass | introduction — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/brass/introduction",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-25",
+   "cache_stem": "tor_introduction",
+   "text_sha256": "374ed8bb47538f05ac2c716a4b40314d295d1f4ccfb5ef7384ef82938752e1ee"
+  },
+  {
+   "source_id": "SRC-TOR-TUBA",
+   "title": "Brass | tuba — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/brass/tuba",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-25",
+   "cache_stem": "tor_tuba",
+   "text_sha256": "bdc98b4e799fda663ca8b46a293b831e433a66f33dca6901ac9e1dce160d18fe"
+  },
+  {
+   "source_id": "SRC-WIKI-TUBA",
+   "title": "Tuba — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tuba",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-25",
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1391920439",
+   "cache_stem": "wiki_Tuba",
+   "text_sha256": "68c3446850851652687da31346291536f9f49bb246d78d87773b8380d3b7fd33"
+  },
+  {
+   "source_id": "SRC-YAM-TU-MECHANISM002",
+   "title": "Musical Instrument Guide: Tuba — mechanism002 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/mechanism/mechanism002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tu_mechanism002",
+   "text_sha256": "b65863e5f032c85b4f77c58f6138b1d8599faa86f48fea8263ce58c04529b6c8"
+  },
+  {
+   "source_id": "SRC-YAM-TU-PLAY",
+   "title": "Musical Instrument Guide: Tuba — play (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/play/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tu_play",
+   "text_sha256": "51802e1cde33fa2b1e6ff171cacc4ff82c906c00ff040c43a16f32d4f8b39c80"
+  },
+  {
+   "source_id": "SRC-YAM-TU-PLAY002",
+   "title": "Musical Instrument Guide: Tuba — play002 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/play/play002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tu_play002",
+   "text_sha256": "54d0879a0050139f86a19ce9eaef46c670b203cd5131bec647abb0081037085d"
+  },
+  {
+   "source_id": "SRC-YAM-TU-PLAY003",
+   "title": "Musical Instrument Guide: Tuba — play003 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/play/play003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tu_play003",
+   "text_sha256": "0d04ab3e1afb7fcda1febc4f181b007bf790e7bc5fbcb12f1a3a90b24e59504e"
+  },
+  {
+   "source_id": "SRC-YAM-TU-SELECTION",
+   "title": "Musical Instrument Guide: Tuba — selection (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/selection/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tu_selection",
+   "text_sha256": "b01c4526b60150e16d01e01483ba4f483b9e235b6af402cb1a98c7c2612e2ecf"
+  },
+  {
+   "source_id": "SRC-YAM-TU-STRUCTURE003",
+   "title": "Musical Instrument Guide: Tuba — structure003 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/structure/structure003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tu_structure003",
+   "text_sha256": "2078ad97ac123055f3e06cc29ca0798ca4ac9415630750506c839699c5808073"
+  },
+  {
+   "source_id": "SRC-YAM-TU-TRIVIA012",
+   "title": "Musical Instrument Guide: Tuba — trivia012 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/trivia/trivia012.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tu_trivia012",
+   "text_sha256": "784d92926aa88a0dd25e63c1259f43ddf1642d76820fa7acc82977f1192cee83"
+  }
+ ],
+ "subject_terms": [
+  "tuba",
+  "tubas",
+  "tubist",
+  "tubists",
+  "brass"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "multiphonics",
+   "label": "멀티포닉스",
+   "instrument_claim": "TUB-I-009",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tonguing",
+   "label": "텅잉",
+   "instrument_claim": "TUB-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "multi_tonguing",
+   "label": "더블·트리플 텅잉",
+   "instrument_claim": "TUB-I-021",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토·슬러",
+   "instrument_claim": "TUB-I-022",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "trill",
+   "label": "밸브 트릴",
+   "instrument_claim": "TUB-I-023",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tremolo",
+   "label": "트레몰로",
+   "instrument_claim": "TUB-I-024",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TUB-I-025",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "flutter",
+   "label": "플러터 텅잉",
+   "instrument_claim": "TUB-I-026",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "TUB-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mute",
+   "label": "약음기",
+   "instrument_claim": "TUB-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "TUB-I-001",
+   "layer": "physical",
+   "profile_field": "transposition_semitones",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "튜바는 조와 관계없이 이조하지 않는다. 적은 음이 그대로 나고 낮은음자리표에 적는다.",
+   "scope": "관현악 기보",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-CONSTRUCTION",
+     "locator": "본문 345번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "they are not treated as transposing instruments and are notated at concert pitch in bass clef.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 24269번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "One should write for tuba in bass clef such that the written note is the same as the desired sounding pitch",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TU-TRIVIA012",
+     "locator": "본문 282번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For the euphonium and tuba, however, music is written in the key of C",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "브라스밴드는 이조해서 적음",
+     "source": "Wikipedia",
+     "reason": "관현악이 아닌 다른 기보 관행이다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": 0,
+   "conditions": [
+    "브라스밴드에서는 E♭·B♭ 튜바를 높은음자리표의 이조 악기로 적는다(Wikipedia)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU01",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-002",
+   "layer": "physical",
+   "profile_field": "default_key",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "관현악 튜바의 기본 조는 정하지 못했다. Yamaha는 B♭이 브라스밴드와 관현악에 널리 쓰인다고 하고, TOR는 미국 주자 대부분이 F와 CC를 가져온다고 하고, Stevens는 C와 BB♭이 가장 흔하다고 한다.",
+   "scope": "관현악",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TU-SELECTION",
+     "locator": "본문 760번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Among these, the B♭ tuba is widely used in brass bands and orchestras.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 2007번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most American tubists will bring an F tuba and a CC tuba to performances",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 1694번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Tuba: BBb& CC Tuba most common.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "관현악의 기본이라는 말은 없음"
+    },
+    {
+     "source_id": "SRC-WIKI-TUBA",
+     "locator": "본문 11451번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the orchestral tuba was the small French tuba built in 8′ C with six piston valves.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "19세기 말~1950년대 프랑스"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "B♭ / F와 C / C와 B♭",
+     "source": "Yamaha, TOR, Stevens",
+     "reason": "같은 조 하나를 관현악의 기본으로 대는 비백과 단체 둘이 없다",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU15",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "같은 조를 관현악의 기본이라고 직접 말하는 비백과 단체 둘",
+   "notes": "계획의 기준대로 운지 계산기를 만들지 않는다"
+  },
+  {
+   "id": "TUB-I-003",
+   "layer": "physical",
+   "profile_field": "variants",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "튜바는 F, E♭, C, B♭의 네 가지 조로 만든다.",
+   "scope": "베이스·콘트라베이스 튜바. 유포늄 따위는 뺀다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TU-STRUCTURE003",
+     "locator": "본문 305번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the four main pitches are F, E♭, C, and B♭.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HYP-TUBA",
+     "locator": "본문 340번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the basses in F, E-flat, CC, and BB-f",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 23900번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Today, the most common Tubas available are the C and BBb although the F, Bb tenor, and Eb are also available.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": [
+    "F",
+    "E♭",
+    "C",
+    "B♭"
+   ],
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU15",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-004",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "보통 쓰는 가장 낮은 음은 D1(26)이다.",
+   "scope": "베이스·콘트라베이스 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-RANGE",
+     "locator": "본문 311번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Bass and Contrabass Tubas have the same range of D1-F4 (although they can sometimes extend down as far as Bb0).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음. 이 쪽은 표기를 밝히지 않는다. 같은 자료의 트럼펫 쪽(F#3~E6)이 이 표기에 맞는다"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 24743번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range = D0-G3",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 3186번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Although D1 is commonly given as the bottom of the practical range, tubists seem very happy to display their low C1’s and even B♭0’s, although these must be approached with caution.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "41 Hz(E1)",
+     "source": "Philharmonia의 다른 쪽",
+     "reason": "같은 단체의 두 쪽이 다르다. D1을 적은 단체가 셋이라 D1을 쓴다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": 26,
+   "conditions": [
+    "낼 수 있는 음의 끝이 아니다. B♭0까지 내기도 한다(Philharmonia, TOR)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU02",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-005",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F4(65)까지는 두 단체가 모두 음역에 넣는다. Philharmonia는 F4, Stevens는 G4를 위끝으로 적는다.",
+   "scope": "베이스·콘트라베이스 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-RANGE",
+     "locator": "본문 311번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Bass and Contrabass Tubas have the same range of D1-F4",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음. 이 쪽은 표기를 밝히지 않는다. 같은 자료의 트럼펫 쪽(F#3~E6)이 이 표기에 맞는다"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 24743번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range = D0-G3",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 3368번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "From C4 to G♯4, the tuba can sound a bit tenuous, providing the lowest high-sounding music in the orchestra.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "G4",
+     "source": "Stevens",
+     "reason": "F4도 그 음역 안에 든다",
+     "resolved": true
+    },
+    {
+     "value": "262 Hz(C4)",
+     "source": "Philharmonia의 다른 쪽",
+     "reason": "같은 단체의 두 쪽이 다르다. 음역을 음이름으로 적은 쪽을 쓴다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": 65,
+   "conditions": [
+    "낼 수 있는 음의 끝이 아니다. 독주곡에는 더 높은 음도 있다(Wikipedia)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU02",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-006",
+   "layer": "performance",
+   "profile_field": "range_recommended_midi",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "민첩하고 셈여림이 자유로운 음역은 C2~G3(36~55)이다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 2902번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The heart of the tuba’s range is from C2 to G3; in this region it can play with agility and dynamic/articulation flexibility that rivals the trumpet and surpasses the trombone and horn.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-WIKI-TUBA",
+     "locator": "본문 2769번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "While the range from F1 to C4 (middle C) is easily accessible on any size of tuba",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU02",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TUB-I-007",
+   "layer": "performance",
+   "profile_field": "physical_limits.high_register",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "높은 음역에서는 소리가 약해진다. Stevens는 F3~G4를, TOR는 C4~G♯4를 든다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 3368번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "From C4 to G♯4, the tuba can sound a bit tenuous, providing the lowest high-sounding music in the orchestra.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 24800번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "F2-G3 Gets weaker but still intense",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "약해짐",
+   "conditions": [
+    "Stevens는 약해지지만 여전히 강렬하다고 덧붙인다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU03",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-008",
+   "layer": "performance",
+   "profile_field": "physical_limits.low_response",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "아주 낮은 음은 소리가 늦게 나온다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 3088번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In its lowest octave, the slow response of the air column itself makes the instrument less agile.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 25557번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The Tuba speaks slow in the bottom of its range.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TU-PLAY",
+     "locator": "본문 1759번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "a little more time is required for the sound to emerge after you start playing.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "낮은 음만 말한 것이 아님"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "느린 발음",
+   "conditions": [
+    "늦는 시간의 숫자는 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU08",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-009",
+   "layer": "physical",
+   "profile_field": "polyphony",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "불면서 악기 안으로 노래하면 두 음이 함께 난다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-EXTENDED",
+     "locator": "본문 1092번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Multiphonics are achieved by singing into the instrument while playing.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "이어지는 문장이 트롬본을 말한다. 트롬본 쪽의 글을 옮긴 것으로 보인다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU04",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "튜바의 멀티포닉스를 직접 말하는 비백과 단체 하나 더",
+   "technique": "multiphonics",
+   "notes": "단선율로도 다성으로도 정하지 않는다"
+  },
+  {
+   "id": "TUB-I-010",
+   "layer": "physical",
+   "profile_field": "physical_limits.sound_source",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "입술을 마우스피스에 대고 떨어 소리를 낸다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TU-PLAY003",
+     "locator": "본문 240번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "students practice \"buzzing\" by making a lip trill without using any instrument at all. This gives a sense of the technique needed to produce notes.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HYP-TUBA",
+     "locator": "본문 14번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tuba refers to a family of lip-vibrated, upright, valved, metal wind instruments with a folded tube of wide, conical bore.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 312번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All brass instruments produce their sound when lips are vibrated into a mouthpiece.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "입술 떨림",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU05",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-011",
+   "layer": "physical",
+   "profile_field": "physical_limits.pitch_selection",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음높이는 밸브로 정한 관 길이와, 입술로 고른 배음 두 가지로 정해진다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-CONSTRUCTION",
+     "locator": "본문 715번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Sound production on any tuba uses the harmonic series and is controlled by the valves",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 2094번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "2) The particular partial in the harmonic series of that fundamental, selected by the player’s embouchure.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-YAM-TU-MECHANISM002",
+     "locator": "본문 843번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The pitch drops in proportion to the increased tube length in each case.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "관 길이 × 배음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU06",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-012",
+   "layer": "physical",
+   "profile_field": "structure.valve_lowers",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "밸브를 누르면 관이 길어져 음이 낮아진다. Yamaha는 1번 온음, 2번 반음, 3번 온음 반, 4번 온음 둘 반으로 적는다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TU-MECHANISM002",
+     "locator": "본문 964번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the first valve lowers the pitch one tone, the second valve a semitone, the third valve one and a half tones, and the fourth valve two and a half tones.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 24391번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "More akin to the French Horn, the tuba uses a system of valves to effective change the length of the tubing.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": {
+    "valve_1": -2,
+    "valve_2": -1,
+    "valve_3": -3,
+    "valve_4": -5
+   },
+   "conditions": [
+    "밸브마다의 반음 수는 Yamaha의 말이다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU07",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 밸브가 음을 올림 / 범위: 받아 둔 본문 101개 / 결과: 0곳. 튜바의 밸브가 음을 올린다는 말은 없다"
+  },
+  {
+   "id": "TUB-I-013",
+   "layer": "physical",
+   "profile_field": "structure.valve_count",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "밸브는 네 개 이상인 악기가 많다. 다섯 개짜리도 있다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 2402번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All tubas have at least 4 valves, which may be piston or rotary; the function of the extra valve(s) is to improve intonation and facility.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TU-PLAY002",
+     "locator": "본문 371번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Furthermore, some tubas have five valves.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TUBA-CONSTRUCTION",
+     "locator": "본문 802번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "A fourth valve bridges the gap between harmonic series",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "4개 이상",
+   "conditions": [
+    "밸브가 셋인 튜바도 있다고 백과가 적는다. TOR는 모두 넷 이상이라고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU07",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 밸브 셋·여섯인 튜바 / 범위: 받아 둔 본문 101개 / 결과: 6곳. 백과가 셋에서 여섯까지 있다고 적는다. 조건에 남겼다"
+  },
+  {
+   "id": "TUB-I-014",
+   "layer": "physical",
+   "profile_field": "structure.tube_length_cm",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "관 길이는 자료마다 다르다. Yamaha는 B♭ 튜바를 약 540 cm, Philharmonia는 조를 밝히지 않고 416 cm로 적는다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TU-MECHANISM002",
+     "locator": "본문 1538번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "For the tuba with the lowest tonal range (the B♭ tuba), your breath goes approximately 5.40 meters when no valves are depressed",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-PHIL-TUBA",
+     "locator": "본문 1910번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tube Length 416 cm",
+     "excerpt_type": "table_value",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "540 cm / 416 cm",
+     "source": "Yamaha, Philharmonia",
+     "reason": "조가 다른 악기일 수 있으나 Philharmonia가 밝히지 않는다",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU06",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "조를 밝힌 관 길이 자료 둘"
+  },
+  {
+   "id": "TUB-I-015",
+   "layer": "physical",
+   "profile_field": "structure.bore",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "넓은 원추형 관이다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBAS",
+     "locator": "본문 277번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most modern instruments have a conical bore",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 921번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The bore of the tuba, the widest of the brass section, is conical, ending with an extreme flare to the bell.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HYP-TUBA",
+     "locator": "본문 72번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "metal wind instruments with a folded tube of wide, conical bore.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "원추형",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU17",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 원통형 튜바 / 범위: 받아 둔 본문 101개 / 결과: 1곳. 튜바를 원통형이라고 한 곳은 없다"
+  },
+  {
+   "id": "TUB-I-016",
+   "layer": "performance",
+   "profile_field": "physical_limits.breath",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "트럼펫보다 숨이 많이 든다. TOR는 트럼펫이나 호른 주자보다 두 배쯤 자주 숨을 쉰다고 한다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 4598번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It takes more air to produce a sound on the tuba than on other brass in any range at any dynamic.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TU-PLAY",
+     "locator": "본문 357번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the tuba requires more lung capacity than a clarinet or trumpet, but it pales in comparison to the flute.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27184번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "숨이 많이 듦",
+   "conditions": [
+    "두 배라는 숫자는 TOR의 말이다",
+    "초로 적은 값은 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU09",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-017",
+   "layer": "performance",
+   "profile_field": "physical_limits.long_low_loud",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "길고 낮고 센 음은 도중에 다시 불어야 한다. 숨 쉴 자리를 악보에 적어 주는 편이 좋다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 4696번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Sustained long, low, loud notes will invariably need to be re-attacked.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 4909번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Composers should show an awareness of breathing limitations by providing some indications of where a performer might breathe.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU09",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TUB-I-018",
+   "layer": "performance",
+   "profile_field": "physical_limits.max_note_duration",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "한 숨에 몇 초까지 부는지 적은 자료를 찾지 못했다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-RANGE",
+     "locator": "본문 481번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "longest possible notes",
+     "excerpt_type": "heading",
+     "found_by": "research",
+     "note": "소리 자료의 제목. 숫자가 없음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU09",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "초로 적은 자료 둘",
+   "counter_search": "찾은 말: 초 단위 숫자 / 범위: 받아 둔 본문 101개 / 결과: 1곳. 튜바가 한 숨에 부는 시간을 말한 곳은 없다"
+  },
+  {
+   "id": "TUB-I-019",
+   "layer": "performance",
+   "profile_field": "physical_limits.fatigue",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27518번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Periods of rest are far more essential for brass than for other instruments!",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 6901번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The composer/orchestrator must allow enough time for breath and must not overwrite to a point of extreme physical excertion.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Tuba: BBb& CC Tuba most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "쉬는 자리 필요",
+   "conditions": [
+    "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU09",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-020",
+   "layer": "performance",
+   "profile_field": "techniques.tonguing",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "떼어 부는 음은 하나하나 혀로 시작한다. 스타카토도 모두 혀를 쓴다고 Philharmonia가 적는다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-ARTICULATIONS",
+     "locator": "본문 260번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Each individual note is tongued and separated.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TUBA-ARTICULATIONS",
+     "locator": "본문 346번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Short and separated notes (all tongued).",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 4139번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All kinds of tonguing and fast-moving passagework are technically available",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU10",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "tonguing"
+  },
+  {
+   "id": "TUB-I-021",
+   "layer": "performance",
+   "profile_field": "techniques.multi_tonguing",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "더블·트리플 텅잉을 낸다. 길게 이어 쓰지 않는다. Philharmonia는 트리플이 특히 지친다고 한다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-ARTICULATIONS",
+     "locator": "본문 1013번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Triple tonguing in particular is very tiring on the tuba. Do not write for long periods.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 25425번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Like the Horns, there is nothing in the mouth of the tuba player so the Tubas (all brass) easily handle double and triple tonguing.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 25606번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As such 2x tonguing is more effective than 3x. Long extended periods of 2x or 3x tonguing is very difficult so dont over do it.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "가능",
+   "conditions": [
+    "빠르기의 숫자는 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU10",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "multi_tonguing"
+  },
+  {
+   "id": "TUB-I-022",
+   "layer": "performance",
+   "profile_field": "techniques.legato",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. Stevens는 슬러로 적어야 한다고 한다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-ARTICULATIONS",
+     "locator": "본문 176번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Legato is played without tonguing.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 25245번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This slur tells the player to NOT rearticulate the next note.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU11",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "legato"
+  },
+  {
+   "id": "TUB-I-023",
+   "layer": "performance",
+   "profile_field": "techniques.trill",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "트릴을 낸다. 낮은 음역에서는 뭉개진다. Philharmonia는 보풀이 인 듯하다고, Stevens는 우르릉거린다고 적는다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-EFFECTS",
+     "locator": "본문 569번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All trills are possible on the tuba, but those in the bottom register are extremely 'woolly'.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 26998번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Trills can be handled very easily on the Tuba and although they are not employed often",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "가능",
+   "conditions": [
+    "낮은 음역에서는 두 음이 뚜렷하지 않다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU12",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "trill"
+  },
+  {
+   "id": "TUB-I-024",
+   "layer": "performance",
+   "profile_field": "techniques.tremolo",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "트레몰로는 느리고 효과가 적다. Philharmonia는 낮은 음역에서 두 음이 구별되지 않는다고 한다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-EFFECTS",
+     "locator": "본문 730번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Very slow and awkward. The pitches are indistinguishable in the bottom register.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 27258번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tremolos can be played but are somewhat ineffective as they speak slowly",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능하나 느림",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU12",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "tremolo"
+  },
+  {
+   "id": "TUB-I-025",
+   "layer": "performance",
+   "profile_field": "techniques.glissando",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "글리산도는 낮은 음역에서 하프 밸브로, 높은 음역에서 배음을 훑어 낸다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-EFFECTS",
+     "locator": "본문 438번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Half-valves in the lower register, and harmonic series or 'lip' glissando in the upper register.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 27560번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Most often the player will \"half valve\" or partially close the piston while manipulating the lip. In the higher register, the partials are closer and the effect is more convincing",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "가능",
+   "conditions": [
+    "Stevens는 배음이 먼 낮은 음역에서 그럴듯하게 내기 어렵다고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU13",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "glissando"
+  },
+  {
+   "id": "TUB-I-026",
+   "layer": "performance",
+   "profile_field": "techniques.flutter",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "플러터 텅잉을 낸다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-ARTICULATIONS",
+     "locator": "본문 1166번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A rolled 'r' tonguing. A very demanding technique on the tuba. Use sparsely.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 27353번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Fluttertongue. As with all brass, very effective.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "매우 힘들다 / 매우 효과적이다",
+     "source": "Philharmonia, Stevens",
+     "reason": "낼 수 있다는 데는 같다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": "가능",
+   "conditions": [
+    "Philharmonia는 튜바에서 매우 힘드니 아껴 쓰라고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU13",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "flutter"
+  },
+  {
+   "id": "TUB-I-027",
+   "layer": "performance",
+   "profile_field": "techniques.vibrato",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "관현악에서 비브라토는 드물게 쓴다. TOR는 미국의 클래식 금관 주자를 두고 하는 말이다.",
+   "scope": "관현악",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TUBA-EFFECTS",
+     "locator": "본문 312번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Vibrato is used sparingly in the orchestra.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 9982번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "American classical brass players use vibrato sparingly, occasionally adding a touch to a lyric line.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "아껴 씀",
+   "conditions": [
+    "독주에서는 다를 수 있다. 확인한 자료는 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU13",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "vibrato"
+  },
+  {
+   "id": "TUB-I-028",
+   "layer": "performance",
+   "profile_field": "techniques.mute",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "튜바에는 스트레이트 약음기만 쓴다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 5047번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Muting in the tuba family is limited to straight mutes.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 26539번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The Tuba uses only the straight mute.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TUBA-MUTES",
+     "locator": "본문 153번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "There are two common kinds of tuba mute: Plywood: Metal",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "재료의 구별"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "스트레이트 하나",
+   "conditions": [
+    "약음기를 가져오라고 미리 적어야 한다(Stevens)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU14",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "mute"
+  },
+  {
+   "id": "TUB-I-029",
+   "layer": "performance",
+   "profile_field": "physical_limits.mute_change",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "약음기를 끼우고 빼는 데 시간이 오래 걸린다. TOR는 다른 금관보다 훨씬 오래 걸린다고 한다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 5297번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It takes significantly longer to insert and remove a tuba mute than comparable mutes on other brass instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 26318번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "it takes considerable time to place and remove the mute into and out of the instrument and ample time must be alloted.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TUBA-MUTES",
+     "locator": "본문 270번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It takes a long time to insert or remove a tuba mute.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "긴 시간 필요",
+   "conditions": [
+    "초로 적은 값은 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU14",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-030",
+   "layer": "performance",
+   "profile_field": "physical_limits.mute_timbre",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "약음기는 음색을 바꾼다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 5173번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the use of a mute can add a bit of quiet edge to the sound, making a better match for other muted brass.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 26708번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Like the strings this not only subdues the volume ant ANY dynamic but changes the color and texture of the instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "음색이 바뀜",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU14",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-031",
+   "layer": "performance",
+   "profile_field": "physical_limits.dynamics_timbre",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "세기가 바뀔 때 음색이 바뀌는 정도가 다른 금관보다 작다.",
+   "scope": "종류를 밝히지 않은 관현악 튜바",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 3699번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the timbral response to degrees of dynamics is less dramatic than on other brass instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 28270번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "if the player forces an extreme amount of air through the instrument, it produces a very extreme brassy sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "아주 세게 불 때의 말"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU08",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TUB-I-032",
+   "layer": "performance",
+   "profile_field": "section.orchestra",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "관현악에는 보통 튜바가 한 대다.",
+   "scope": "관현악",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 2541번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Although orchestras normally employ only one tuba player",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HUG-SECTION-BRASS",
+     "locator": "본문 336번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Probably the most common orchestral combination is: 4 horns 3 trumpets 3 trombones 1 tuba",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 1,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU16",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-033",
+   "layer": "performance",
+   "profile_field": "section.role",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "금관의 베이스를 맡는다. 다른 금관과 잘 섞인다. Philharmonia와 Stevens는 선율이나 독주도 해낸다고 한다.",
+   "scope": "관현악",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TUBA",
+     "locator": "본문 4501번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the tuba blends extraordinarily well at all dynamic levels inside and outside the brass section.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 23754번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The tuba is the bass of the brass choir. It blends very well with trombones, trumpets and horns and can handle itself admirably in solo passages.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HUG-TUBAS",
+     "locator": "본문 686번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The tubas are of course the bass instrument of the brass section, but they are more than capable of playing melodies in the tenor register.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "금관의 베이스",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU16",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TUB-I-034",
+   "layer": "physical",
+   "profile_field": "family",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "금관악기이고, 금관에서 가장 낮은 자리를 맡는다.",
+   "scope": "이 데이터의 튜바. 유포늄·바그너 튜바·수자폰은 넣지 않는다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TU-STRUCTURE003",
+     "locator": "본문 169번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tubas are brass instruments with the lowest tonal range",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TUBAS",
+     "locator": "본문 686번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The tubas are of course the bass instrument of the brass section",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "금관악기",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TU17",
+     "match": "same",
+     "ref": "docs/ike/tuba/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 목관 / 범위: 받아 둔 본문 101개 / 결과: 0곳. 없다"
+  }
+ ]
+}

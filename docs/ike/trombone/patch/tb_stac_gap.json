@@ -1,0 +1,269 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "TromboneStac.sfz",
+ "patch_sha256": "b3f0eb29f4106524f670dd6cf6109d633388e6cc8f613112296c7b814038a6db",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": [
+  {
+   "keyswitch": null,
+   "key": 56,
+   "velocity": [
+    0,
+    41
+   ],
+   "covered": 0.5,
+   "played_velocity": 20,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 56,
+   "velocity": [
+    31,
+    62
+   ],
+   "covered": 0.5,
+   "played_velocity": 46,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 56,
+   "velocity": [
+    42,
+    83
+   ],
+   "covered": 0.5,
+   "played_velocity": 62,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 56,
+   "velocity": [
+    63,
+    94
+   ],
+   "covered": 0.5,
+   "played_velocity": 78,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 56,
+   "velocity": [
+    84,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 105,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 57,
+   "velocity": [
+    0,
+    41
+   ],
+   "covered": 0.5,
+   "played_velocity": 20,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 57,
+   "velocity": [
+    31,
+    62
+   ],
+   "covered": 0.5,
+   "played_velocity": 46,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 57,
+   "velocity": [
+    42,
+    83
+   ],
+   "covered": 0.5,
+   "played_velocity": 62,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 57,
+   "velocity": [
+    63,
+    94
+   ],
+   "covered": 0.5,
+   "played_velocity": 78,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 57,
+   "velocity": [
+    84,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 105,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 58,
+   "velocity": [
+    0,
+    41
+   ],
+   "covered": 0.5,
+   "played_velocity": 20,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 58,
+   "velocity": [
+    31,
+    62
+   ],
+   "covered": 0.5,
+   "played_velocity": 46,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 58,
+   "velocity": [
+    42,
+    83
+   ],
+   "covered": 0.5,
+   "played_velocity": 62,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 58,
+   "velocity": [
+    63,
+    94
+   ],
+   "covered": 0.5,
+   "played_velocity": 78,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 58,
+   "velocity": [
+    84,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 105,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 59,
+   "velocity": [
+    0,
+    41
+   ],
+   "covered": 0.5,
+   "played_velocity": 20,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 59,
+   "velocity": [
+    31,
+    62
+   ],
+   "covered": 0.5,
+   "played_velocity": 46,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 59,
+   "velocity": [
+    42,
+    83
+   ],
+   "covered": 0.5,
+   "played_velocity": 62,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 59,
+   "velocity": [
+    63,
+    94
+   ],
+   "covered": 0.5,
+   "played_velocity": 78,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 59,
+   "velocity": [
+    84,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 105,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  }
+ ]
+}

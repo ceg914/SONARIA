@@ -1,0 +1,533 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "date": "2026-12-25",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "instrument": "trombone",
+ "profile_id": "profile.trombone.tenor_no_f_attachment",
+ "patch": null,
+ "settings": {
+  "solo": "혼자 연주할 때",
+  "section": "같은 악기 여럿이 함께일 때",
+  "any": "둘 다"
+ },
+ "defaults": {
+  "application_first": "배포 데이터(trombone_approved.json)의 application이 이 규칙보다 먼저다. 동시 발음은 application.polyphony.voices를 따른다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다. 트롬본은 적는 음과 같다",
+  "hard": "강제 규칙은 없다. 음역의 끝은 특수 주법이나 연주자에 따라 넘을 수 있고, 시간의 한계는 승인된 숫자가 없다",
+  "numbers": "한 숨의 길이, 텅잉의 빠르기, 약음기를 바꾸는 시간, 쉬는 길이는 숫자를 넣지 않는다. 근거가 한 단체뿐이거나 없다",
+  "techniques": "application.techniques의 미확인은 \"이 음원에서 되는지 확인되지 않음\"이다"
+ },
+ "rules": [
+  {
+   "id": "TBN-R-01",
+   "topic": "기보와 소리",
+   "rule": "트롬본은 나는 음을 그대로 적는다. 옮겨 적지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TBN-I-001"
+   ],
+   "ai_action": "영국 브라스밴드 악보라면 B♭ 이조 기보인지 묻는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보에 그대로 적는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any"
+  },
+  {
+   "id": "TBN-R-02",
+   "topic": "F 밸브 없이 없는 음",
+   "rule": "B1~E♭2(35~39)는 기본 프로필(F 밸브 없는 테너)에 없는 음이라고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TBN-I-006",
+    "TBN-I-003",
+    "TBN-I-011"
+   ],
+   "ai_action": "F 밸브가 있는 악기나 베이스 트롬본을 쓰는지 묻는다. 스스로 옥타브를 옮기지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시하고 확인을 받는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "F 밸브가 있으면 C2까지 이어진다(TBN-I-012). B1은 그래도 쉽지 않다고 TOR가 적는다",
+   "calculator": "zone"
+  },
+  {
+   "id": "TBN-R-03",
+   "topic": "페달 톤",
+   "rule": "B♭1과 그 아래 음은 페달 톤이라고 표시한다. G1보다 낮으면 테너에서 까다롭다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TBN-I-007"
+   ],
+   "ai_action": "한 음씩 천천히 쓰는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "A1·A♭1도 페달 톤이다. G1 아래가 까다롭다는 것은 TOR의 말이다",
+   "calculator": "zone"
+  },
+  {
+   "id": "TBN-R-04",
+   "topic": "높은 음",
+   "rule": "B♭4(70)보다 높은 음에는 주자에 따라 다르다고 표시한다. 위끝을 정해 막지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-005"
+   ],
+   "ai_action": "누가 연주하는지 묻는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "위끝의 숫자는 자료마다 달라 보류다(TBN-I-004)",
+   "calculator": "zone"
+  },
+  {
+   "id": "TBN-R-05",
+   "topic": "슬라이드 글리산도",
+   "rule": "두 음이 한 배음 안에 있고 증4도(반음 6개)를 넘지 않을 때만 끊기지 않는 글리산도라고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TBN-I-025",
+    "TBN-I-011"
+   ],
+   "ai_action": "계산기로 이을 수 있는 배음과 자리를 보여 준다. 안 되면 흉내로 처리하는 방법을 알린다",
+   "nature": "physical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "같은 배음이 없는 좁은 음정도 안 된다. TOR는 D♯3-F♯3을 예로 든다",
+   "calculator": "slide_gliss"
+  },
+  {
+   "id": "TBN-R-06",
+   "topic": "안 되는 글리산도",
+   "rule": "한 배음에서 안 되는 글리산도는 가까운 음까지 미끄러진 뒤 건너뛰어 흉내 낸다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-026"
+   ],
+   "ai_action": "그대로 둘지, 되는 음정으로 바꿀지 묻는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "slide_gliss"
+  },
+  {
+   "id": "TBN-R-07",
+   "topic": "이음줄",
+   "rule": "이어 불 음에는 슬러를 적는다. 혀를 쓰는지는 정하지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-023"
+   ],
+   "ai_action": "레가토로 들리기를 바라는지 묻고 슬러를 넣는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보에 슬러를 적는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "레가토에 가벼운 혀를 쓰는지는 자료가 갈려 보류다(TBN-I-022)",
+   "calculator": "same_position"
+  },
+  {
+   "id": "TBN-R-08",
+   "topic": "트릴",
+   "rule": "트릴은 입술 트릴이라고 알린다. 낮은 음역에서는 잘 안 된다고 표시한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-024"
+   ],
+   "ai_action": "음을 높이거나 다른 악기에 주는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "경계가 되는 음의 숫자는 없다"
+  },
+  {
+   "id": "TBN-R-09",
+   "topic": "숨",
+   "rule": "긴 악구에 숨 쉴 자리가 있는지 살핀다. 센 대목일수록 자주 필요하다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-016"
+   ],
+   "ai_action": "쉴 자리를 제안한다. 몇 초까지라고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "합주에서는 두 사람이 엇갈려 쉬는 안을 낼 수 있지만 그 근거 주장은 없다. 제안으로만 둔다",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TBN-R-10",
+   "topic": "피로",
+   "rule": "쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-018"
+   ],
+   "ai_action": "다른 파트에 나누는 안을 낸다. 몇 초까지라고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TBN-R-11",
+   "topic": "빠른 반복음",
+   "rule": "빠른 반복음은 더블·트리플 텅잉으로 낼 수 있다고 알린다. 아주 길게 이어지면 어렵다고 표시한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-021"
+   ],
+   "ai_action": "빠르기의 한계 숫자를 말하지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TBN-R-12",
+   "topic": "약음기",
+   "rule": "약음기는 종류를 적는다. 끼우고 뺄 시간이 악보에 있는지 살피고, 뺄 자리도 적는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-032",
+    "TBN-I-033"
+   ],
+   "ai_action": "종류를 묻고 앞뒤에 쉴 자리가 없으면 표시한다. 컵과 스트레이트가 아니면 미리 구해야 할 수 있다고 알린다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "10초라는 숫자는 TOR 한 곳의 말이라 규칙에 넣지 않는다",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "TBN-R-13",
+   "topic": "편성",
+   "rule": "관현악에서는 세 대를 기본으로 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "TBN-I-034"
+   ],
+   "ai_action": "셋째가 베이스 트롬본인지 묻는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "section",
+   "note": "테너 둘과 베이스 하나는 TOR의 말이다"
+  }
+ ],
+ "patch_rules": {
+  "patch": "VSCO 2 CE",
+  "kind": "음원의 이야기. 실제 악기의 규칙과 섞지 않는다",
+  "measured_in": "docs/ike/trombone/patch",
+  "rules": [
+   {
+    "id": "TBP-R-01",
+    "topic": "지속음의 길이",
+    "rule": "VSCO 지속음은 5~7초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TBN-E-002",
+     "TBN-P-004"
+    ],
+    "ai_action": "긴 음을 표시하고 음을 다시 시작하거나 루프가 있는 음원을 쓰는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TBP-R-02",
+    "topic": "글리산도",
+    "rule": "글리산도 샘플이 없다. 음을 겹쳐도 미끄러지지 않는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "TBN-P-004",
+     "TBN-E-007"
+    ],
+    "ai_action": "악보에는 남기고 이 음원으로는 나지 않는다고 알린다. 피치 벤드로 하는 흉내는 확인하지 않았다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TBP-R-03",
+    "topic": "음원의 음역",
+    "rule": "지속음은 65번 위에 소리가 없다. 스타카토는 70번까지다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "TBN-P-002"
+    ],
+    "ai_action": "벗어난 음을 표시한다. 악기의 한계라고 말하지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TBP-R-04",
+    "topic": "기본 프로필에 없는 음",
+    "rule": "35~39번은 음원에서 소리가 난다. 그래도 F 밸브 없는 테너에는 없는 음이다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "TBN-P-003"
+    ],
+    "ai_action": "소리가 난다고 연주할 수 있다고 말하지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TBP-R-05",
+    "topic": "크레셴도",
+    "rule": "한 음 안의 크레셴도는 CC11로 크기만 바뀐다. 비브라토 패치는 세기를 바꿔도 음색이 그대로다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "TBN-E-007",
+     "TBN-E-004"
+    ],
+    "ai_action": "그대로 쓸지 묻는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "TBP-R-06",
+    "topic": "고르지 않은 크기",
+    "rule": "지속음의 34~37번은 velocity 63에서 갑자기 작아진다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "TBN-E-005"
+    ],
+    "ai_action": "그 근처의 세기를 피하는 안을 낸다. 음원 파일은 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   }
+  ]
+ },
+ "unconfirmed": [
+  {
+   "topic": "위끝",
+   "enforcement": "none",
+   "why": "B♭4, C5, F5로 갈린다",
+   "claims": [
+    "TBN-I-004"
+   ],
+   "if_user_asks": "갈린다고 답하고 출처를 댄다"
+  },
+  {
+   "topic": "레가토의 혀",
+   "enforcement": "none",
+   "why": "TOR와 Philharmonia가 어긋난다",
+   "claims": [
+    "TBN-I-022"
+   ],
+   "if_user_asks": "갈린다고 답하고 출처를 댄다"
+  },
+  {
+   "topic": "한 숨에 이어 불 수 있는 시간",
+   "enforcement": "none",
+   "why": "초로 적은 자료가 없다",
+   "claims": [
+    "TBN-I-017"
+   ],
+   "if_user_asks": "확인되지 않았다고 답한다"
+  },
+  {
+   "topic": "한 번에 나는 음의 수",
+   "enforcement": "none",
+   "why": "특수 주법으로 두 음을 내는 방법을 설명한 단체가 하나다. 한 음이라고 직접 말한 자료는 없다",
+   "claims": [
+    "TBN-I-008"
+   ],
+   "if_user_asks": "단선율로도 다성으로도 정하지 않는다. 사용자가 적은 화음은 그대로 둔다"
+  },
+  {
+   "topic": "빠른 악구의 어려움",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "TBN-I-019"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "대체 자리",
+   "enforcement": "none",
+   "why": "방법을 설명한 비백과 단체가 하나다",
+   "claims": [
+    "TBN-I-013"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "세기에 따른 음색",
+   "enforcement": "none",
+   "why": "직접 말한 단체가 하나다",
+   "claims": [
+    "TBN-I-031"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "관현악 테너의 F 밸브",
+   "enforcement": "none",
+   "why": "대부분 있다는 말이 한 단체뿐이다",
+   "claims": [
+    "TBN-I-036"
+   ],
+   "if_user_asks": "기본 프로필은 F 밸브 없는 테너라고 밝히고 출처를 붙여 알린다"
+  }
+ ]
+}

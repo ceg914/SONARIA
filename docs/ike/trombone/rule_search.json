@@ -1,0 +1,64 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "trombone",
+ "model": {
+  "assumed": {
+   "open_fundamental_hz": 58.27,
+   "slide_max_ratio": 1.4142,
+   "f_attachment": false
+  },
+  "status": "이상적인 배음으로 셈한 모형이다. 실제 악기의 음정과 연주의 쉽고 어려움은 넣지 않았다"
+ },
+ "results": {
+  "빈 음": {
+   "question": "F 밸브 없이 없다고 한 음이 정말 어느 자리·배음에서도 안 나는가. 나머지는 모두 나는가",
+   "cases": 47,
+   "judged": 47,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "슬라이드 글리산도": {
+   "question": "이을 수 있다고 한 두 음이 한 배음에서 관 길이만 바꿔 이어지는가",
+   "cases": 861,
+   "judged": 861,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "자리를 두고 옮기기": {
+   "question": "같은 자리에서 난다고 한 두 음이 거의 같은 관 길이(반음의 1/5 안)에서 나는가",
+   "cases": 861,
+   "judged": 861,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "자료의 예": {
+   "question": "TOR가 이을 수 없다고 든 D♯3-F♯3, 백과가 든 B♭3의 1번·5번 자리",
+   "D♯3-F♯3": false,
+   "B♭3 자리": [
+    1,
+    5
+   ]
+  },
+  "숫자를 모를 때": {
+   "question": "승인된 숫자가 없으면 판단을 미루는가",
+   "answers": [
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

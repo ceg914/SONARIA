@@ -1,0 +1,707 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "trombone",
+ "profile_id": "profile.trombone.tenor_no_f_attachment",
+ "date": "2026-12-25",
+ "questions_sha256": "cb0962bbb31664549b82676b364732ea8d5b0d904a64c2d4354ad8269a15b46c",
+ "files": {
+  "hug_section_brass.txt": "4d9634cf0fe2a236a4f487df864b240942bd0f2ea72ecf62b40dcfa0adc7f0b3",
+  "hug_trombone_articulations.txt": "d4b5f0a6f982e8fe0f1bce51804090a808b85c1b8add9398bb25be7b66570f29",
+  "hug_trombone_effects.txt": "bade8316695bde72101261f26995106a1609e0ec1fa1978c298563d818fbbadb",
+  "hug_trombone_extended.txt": "5f16cd7d5ce242d77a0f399cc81f13863b675086d6d1f9de313562f80cd60c46",
+  "hug_trombone_mutes.txt": "5bdf7b5a3ed0f50bcc23c173ac63f2a89960b9f47ae22c9687fef3c84438671d",
+  "hug_trombone_range.txt": "0d97a30f5fd862e4fa4ce8078e8e04e454c24e668a2b6344bef520c9a9f6447b",
+  "hug_trombones.txt": "ef66d21baa4184691636a0072ca5a275417c6b071c71740292525dcc267f51fc",
+  "hyp_brassa2.txt": "06b8b88136dce2af5c296ea775e929d59b6a07dbfd4ff7fc238f9f7a0dd9c54f",
+  "hyp_trombone.txt": "4abadda9fb8b08841ec7ad6acd0ded8da0db8cf7e5a464a34675dadb0758a683",
+  "phil_trombone.txt": "b0db348e453fc448e79d0f6036302bce6ab83f22053339511d78f4ec83018ccb",
+  "st_08a.txt": "430c3fc31e74383b6540256ed242a52529756388b9f0e69a37b39b1debd688cc",
+  "st_10.txt": "183472c65f5e8834c2123b276925ffb77ac2c3bd0cfc08eec3d8b0a74cf5eb13",
+  "tor_introduction.txt": "3ca5c32085551671521247bbff5c8e4eac16eabb50f2f5e529f765e285e0068f",
+  "tor_trombone.txt": "533d7b96b07d1de29b276de4ed9301d00e90cb706dbb85e190e05e6513bdb60e",
+  "wiki_Brass_instrument.txt": "07f2e119ebfc07620973a079ce2e07b19f5189dd68d0019f72b34fe082ca208a",
+  "wiki_Tonguing.txt": "c95e36795f83f664300e6b0867b98a30c68a642468ded5cdad34098e31cc53b6",
+  "wiki_Trombone.txt": "5c32d2a4b6b9f8d524d7e82398886d01009292cf82e7aeaf5271576fd1a7b2fe",
+  "yam_tr_play.txt": "4db0d340534e80d5b8cd2ce9ac80d7f26fe7b24e69a4a18a15ca003b42446648",
+  "yam_tr_trivia006.txt": "8d0ba78dd35a71a710dc5c79e3976fb426a8171c63c66bf02837dec5bae068ac",
+  "yam_tr_trivia011.txt": "bcce0122feb46d2853c3e8b0d7a876e6d55b509445010576b10fc65a7dd4423c"
+ },
+ "independence": {
+  "level": "full",
+  "how": "ike_session.py. 질문, 정해 둔 낱말로 뽑은 발췌, 본문만 든 폴더에서 읽기 도구만으로 답했다",
+  "paths_outside_box": [],
+  "quotes_not_verbatim": 0
+ },
+ "usage": {
+  "label": "P2-E2 블라인드 trombone",
+  "started": "2026-12-25T09:07:27.955Z",
+  "seconds": 81,
+  "tool_uses": 10,
+  "permission_denials": [],
+  "responses": 4,
+  "start_context": 5130,
+  "last_context": 59085,
+  "new_tokens": 61977,
+  "output_tokens": 14593,
+  "cache_read": 85770
+ },
+ "answers": [
+  {
+   "question": "TB01",
+   "status": "answered",
+   "answer": "테너 트롬본의 기음은 B♭이다. 보통 비이조 악기로 다뤄 실음(C)으로 적고, 낮은음자리표를 쓰며 높은 음은 테너 음자리표로도 적는다. 예외로 영국 브라스밴드에서는 높은음자리표의 B♭ 이조 악기로 적는다.",
+   "evidence": [
+    {
+     "file": "yam_tr_trivia011.txt",
+     "excerpt": "Although the trombone's fundamental tone is B♭, unlike for a trumpet, the instrument's sheet music is always written for C.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "sounding",
+     "note": "'always'라고 하지만 백과는 예외를 든다"
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "Both instruments have B♭1 as their open fundamental, although they (like all members of the trombone family) are written in concert pitch.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "sounding",
+     "note": "테너와 베이스를 함께 말한다"
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "In British brass-band music the tenor trombone is treated as a B♭ transposing instrument, written in treble clef",
+     "about": "tenor",
+     "nature": "convention",
+     "basis": "written",
+     "note": "이조 표기의 예외"
+    }
+   ],
+   "conflicts": "Yamaha와 Extreme Orchestration은 언제나 실음 표기라고 하는 듯 말하지만, 백과는 브라스밴드의 이조 표기를 든다.",
+   "not_directly_stated": "브라스밴드 표기에서 적은 음과 나는 음의 정확한 음정은 확인한 발췌에 없다."
+  },
+  {
+   "question": "TB02",
+   "status": "answered",
+   "answer": "자료마다 다르다. 백과는 페달 톤을 뺀 최저음을 E2로 하고 위는 이론상 열려 있다고 한다. Philharmonia 자료(Hugill)는 표준 최고음을 F5로 하되 더 높이 낼 수 있다고 한다. 같은 단체의 다른 쪽은 82–523 Hz(계산하면 약 E2–C5, 이 환산은 검토자의 것)를 든다. Extreme Orchestration은 F3–B♭4를 대표 음역으로 꼽는다.",
+   "evidence": [
+    {
+     "file": "hug_trombone_range.txt",
+     "excerpt": "F5 is the standard top note, but it is possible to go higher",
+     "about": "tenor",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": "옥타브 표기법은 이 문장에 밝히지 않았다"
+    },
+    {
+     "file": "phil_trombone.txt",
+     "excerpt": "Frequency Range 82 – 523 Hz Tube Length 270 cm",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "주파수 표기"
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "The register from F3 to Bb4 is the showcase register for the tenor trombone",
+     "about": "tenor",
+     "nature": "convention",
+     "basis": "sounding",
+     "note": "전체 음역이 아니라 가장 돋보이는 음역. 실음 표기라는 진술에 기대었다"
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "While the lowest note of the tenor trombone's range (excluding fundamentals or pedal notes) is E2, the trombone's upper range is theoretically open-ended.",
+     "about": "tenor",
+     "nature": "limit",
+     "basis": "unknown",
+     "note": "아래는 한계, 위는 열려 있음"
+    }
+   ],
+   "conflicts": "상한이 C5(Hz 환산), D5 이상(Extreme Orchestration의 연주자 편안 범위), F5(표준 최고음)로 갈린다.",
+   "not_directly_stated": "Hz 범위가 F 밸브 없는 테너의 것인지는 밝히지 않았다."
+  },
+  {
+   "question": "TB03",
+   "status": "answered",
+   "answer": "페달 톤은 트롬본에서 특히 효과적이지만 테너는 G1 아래가 문제가 된다. 3번 자리 아래쪽(더 먼 자리)의 테너 페달 톤은 드물게 쓴다. 높은 음은 전문 연주자가 D5 이상도 편안할 수 있으나 조심스럽게 연주되기 쉽다. 숙련자는 페달 톤보다 더 낮은 'falset' 음도 낸다고 백과는 적는다.",
+   "evidence": [
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "Below G1 pedal tones become problematic for tenor trombones, but remain effective for the bass trombone.",
+     "about": "tenor",
+     "nature": "limit",
+     "basis": "sounding",
+     "note": "어려워진다는 말이며 불가능하다는 말은 아니다"
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "While professional players may be comfortable up to D5 and beyond, notes in this range are likely to be performed with a degree of caution",
+     "about": "tenor",
+     "nature": "convention",
+     "basis": "sounding",
+     "note": "전문 연주자 기준"
+    },
+    {
+     "file": "hug_trombone_range.txt",
+     "excerpt": "Note that pedal notes are not often used on tenor or alto trombones",
+     "about": "tenor",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "Most experienced trombonists can play lower \"falset\" notes and much lower pedal notes (first partials or fundamentals, which have a peculiar metallic rumbling sound).",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": "경험 많은 연주자"
+    }
+   ],
+   "conflicts": "Extreme Orchestration은 페달 톤이 효과적이라 하면서, 같은 단체의 다른 글은 테너 페달 톤을 3번 자리 아래로는 드물게 쓴다고 한다. Hugill은 테너에서 자주 쓰지 않는다고 한다.",
+   "not_directly_stated": "절대적인 최고음은 어느 확인 문장에도 없다."
+  },
+  {
+   "question": "TB04",
+   "status": "partial",
+   "answer": "연주하면서 악기에 대고 노래하면 멀티포닉스가 나며, 트롬본에서는 쉽고 효과적이다. 다만 부는 음보다 낮은 음을 노래하기는 어렵다. 한 번에 한 음만 낸다고 직접 말한 문장은 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "hug_trombone_extended.txt",
+     "excerpt": "Multiphonics are achieved by singing into the instrument while playing.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trombone_extended.txt",
+     "excerpt": "Easy and effective on the trombone, although it is hard to sing a note lower in pitch than the one being played.",
+     "about": "unspecified",
+     "nature": "limit",
+     "basis": "",
+     "note": "어렵다는 말"
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "Solo and chamber music compositions in this style may utilize extended techniques, including vocalized, multiphonic, and percussive sounds.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": "특정 양식의 곡"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "'한 번에 한 음'이라는 직접 진술."
+  },
+  {
+   "question": "TB05",
+   "status": "partial",
+   "answer": "마우스피스 안에서 입술이 떨려 관 속 공기 기둥을 진동시킨다. 벨은 소리를 키우고 높은 배음이 고르게 나게 한다. 마우스피스는 입술이 떨 자리를 주고 높은 공명을 낮춘다. 공기 흐름의 저항은 앙부슈어뿐이라고 한다.",
+   "evidence": [
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "All brass instruments produce their sound when lips are vibrated into a mouthpiece.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "a flaring bell at the end of the tubing, which not only amplifies the sound but also helps the higher partials to speak clearly and evenly.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hyp_brassa2.txt",
+     "excerpt": "Besides providing the place for the player's lips to vibrate, the mouthpiece lowers the high resonances of the instrument (the mouthpiece effect).",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "yam_tr_play.txt",
+     "excerpt": "Be careful not to puff out your cheeks or change the shape of your lips.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": "초보자용 부는 법"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "트롬본 앙부슈어의 근육이나 입 모양에 대한 자세한 설명은 확인하지 못했다."
+  },
+  {
+   "question": "TB06",
+   "status": "answered",
+   "answer": "관 길이는 270 cm이고 흔한 설계 음은 B♭이다. 테너의 개방 기음은 1번 자리에서 B♭1이다. 슬라이드를 늘리면 음이 낮아진다. 배음열은 종(벨)과 마우스피스 효과로 근사한 것이며, 10번째 배음 위는 드물게 쓰고 7·11번째는 거의 4분음 낮다.",
+   "evidence": [
+    {
+     "file": "phil_trombone.txt",
+     "excerpt": "Frequency Range 82 – 523 Hz Tube Length 270 cm",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "hyp_trombone.txt",
+     "excerpt": "The trombone has a length of 270 cm. A common design pitch is B-flat.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "Trumpets and trombones rarely play above the 10th partial, and the 7th and 11th partials are nearly a quarter-tone flat.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hyp_trombone.txt",
+     "excerpt": "For the trombone, the lowest resonance is significantly lower than the numerical fundamental frequency of the harmonic series.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "페달 톤은 윗 공명의 결합으로 생긴다고 이어진다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "270 cm가 어느 자리의 길이인지는 확인한 문장에 없다(1번 자리라고 추정하지 않는다)."
+  },
+  {
+   "question": "TB07",
+   "status": "answered",
+   "answer": "테너 슬라이드는 7자리이고 한 자리 뻗을 때마다 반음 낮아져 한 기음에서 증4도를 덮는다. 같은 음을 다른 자리에서 낼 수 있다(예: B♭3은 1번 또는 5번). 빠른 악구에서는 대체 자리로 이동을 줄인다. F 트리거는 관을 1/3 늘려 기음을 F1로 낮추고, 이때는 자리가 6개이며 어색한 악구를 쉽게 한다(F 밸브 테너의 일).",
+   "evidence": [
+    {
+     "file": "st_10.txt",
+     "excerpt": "As the player extends outward to each successive position, the tube gets longer and the note is lowered by 1/2 step.",
+     "about": "tenor",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "앞 문장: 테너·알토 7자리, 베이스는 6자리"
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "The slide provides 7 positions, a tritone’s worth of fundamentals allowing for complete control over intonation and making glissandos of up to a tritone playable.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "Trombonists make frequent use of alternate positions to minimize slide movement in rapid passages; for instance, B♭3 may be played in first or fifth position.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "Since the instrument is now longer, the slide has to move farther to create a half-step, so only 6 slide positions are possible with the trigger engaged",
+     "about": "tenor_f",
+     "nature": "limit",
+     "basis": "sounding",
+     "note": "F 밸브 없는 테너와 섞지 말 것"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "먼 자리 이동이 걸리는 시간은 확인하지 못했다."
+  },
+  {
+   "question": "TB08",
+   "status": "partial",
+   "answer": "F3–B♭4는 힘, 노래하는 음색, 폭넓은 셈여림이 가장 잘 드러나는 음역이다. 페달 톤은 f에서 힘과 색이 뚜렷하고 조용한 저음도 낸다. 전체 음색은 부드럽고 따뜻한 것부터 크고 금속적인 것까지 간다. 셈여림 변화는 음량만큼 음색에도 영향을 줄 수 있다.",
+   "evidence": [
+    {
+     "file": "hug_trombone_range.txt",
+     "excerpt": "N.B. changes in dynamics may affect timbre as much as apparent volume level",
+     "about": "tenor",
+     "nature": "fact",
+     "basis": "",
+     "note": "'may'"
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "Pedal tones are more effective on the trombone than any other brass instrument, sounding with remarkable power and color at ƒ levels and capable of providing a quiet but solid bass if needed.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "It has a very subdued rich and warm mellow tone that can become extremely huge brassy and bold.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "저·중·고 음역을 하나씩 나눠 음색과 음량을 말한 트롬본 문장은 확인하지 못했다."
+  },
+  {
+   "question": "TB09",
+   "status": "partial",
+   "answer": "금관은 목관보다 공기가 더 든다. 저음과 f는 숨을 더 쓰고, 입술 지구력 때문에 쉼이 훨씬 필요하다. 슬러 악구는 한 숨에 분다. 몇 초까지 이어 부는지는 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "f passages will require twice as many breaths (per time unit) as p passages.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": "지침"
+    },
+    {
+     "file": "st_08a.txt",
+     "excerpt": "The composer/orchestrator must allow enough time for breath and must not overwrite to a point of extreme physical excertion.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": "원문 철자 그대로"
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "Periods of rest are far more essential for brass than for other instruments!",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "지속 시간의 수치. Hugill의 'Longest possible notes'와 'Stamina'는 항목 이름만 확인했다."
+  },
+  {
+   "question": "TB10",
+   "status": "partial",
+   "answer": "논레가토는 음마다 혀로 끊고, 스타카토는 모두 혀를 써서 짧게 끊는다. 빠른 반복음은 싱글, 더 빠르면 더블·트리플 텅잉을 쓴다. 긴 더블·트리플 텅잉은 매우 어렵다고 한다. 빠르기의 수치 한계는 없다.",
+   "evidence": [
+    {
+     "file": "hug_trombone_articulations.txt",
+     "excerpt": "Short and separated notes (all tongued).",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": "Staccato 설명"
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "These are reliably effective when single tongued or, at faster speeds, double or triple tongued.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": "반복음"
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "Long extended periods of 2x or 3x tonguing is very difficult so dont over do it.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": "트럼펫 항목에서 'all brass'를 말하는 대목"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "트롬본의 텅잉 속도 한계 수치."
+  },
+  {
+   "question": "TB11",
+   "status": "answered",
+   "answer": "자료가 갈린다. Hugill은 레가토를 텅잉 없이 분다고 한다. Extreme Orchestration은 같은 자리에서 다른 배음으로 옮기는 경우가 아니면 슬라이드 이동을 감추려 어느 정도 텅잉해야 한다고 한다. 백과는 많은 슬러를 가볍게 'da'로 텅잉해야 하며 안 그러면 글리산도가 된다고 한다. 큰 도약이 많은 악구는 금관에서 훨씬 어렵다.",
+   "evidence": [
+    {
+     "file": "hug_trombone_articulations.txt",
+     "excerpt": "Legato is played without tonguing",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "some degree of tonguing must be used to hide the movement of the slide between pitches, unless adjacent notes can be played as different partials in the same slide position.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "playing a passage with many large leaps is substantially more difficult on brass than on other instruments.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": "앞 문장은 높은 음에 바로 들어가기의 어려움"
+    },
+    {
+     "file": "wiki_Tonguing.txt",
+     "excerpt": "Trombone players must lightly tongue many slurs by tonguing \"da\"; otherwise, the result would be a glissando.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "Hugill의 '텅잉 없이'와 Extreme Orchestration·백과의 '가벼운 텅잉 필요'가 어긋난다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "TB12",
+   "status": "answered",
+   "answer": "트릴은 입술로 하며, 배음 간격이 좁은 높은 음역일수록 효과적이다. 배음이 온음이나 반음 간격인 곳에서만 된다. 낮은 트릴과 셰이크는 어색하다. 백과는 슬라이드 트롬본의 트릴이 어렵다고 한다. 간격이 큰 배음의 트레몰로는 셰이크라 부른다.",
+   "evidence": [
+    {
+     "file": "hug_trombone_effects.txt",
+     "excerpt": "Trills are executed with the lip, and are more effective higher up the harmonic series, where the distance between notes is smaller.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": "셰이크도 같다고 이어진다"
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "Lip trills: Generally smoother but can only be performed in registers where partials are a whole-step or half-step apart.",
+     "about": "brass",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "yam_tr_trivia006.txt",
+     "excerpt": "Leave the slide in the same position, and produce a sound as you quickly switch back and forth between blowing methods.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": "립 트릴"
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "Trills, though generally simple with valves, are difficult on the slide trombone.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "되지 않는 트릴의 음이름 목록."
+  },
+  {
+   "question": "TB13",
+   "status": "partial",
+   "answer": "글리산도는 슬라이드로 내며, 한 배음 안에서는 자연스럽고 최대 증4도다. 배음을 넘으면 '가짜'로 처리한다. 비브라토는 입술이나 슬라이드로 한다. 플러터 텅잉은 모든 금관에서 효과적이다. 트롬본의 폴과 벤드를 따로 설명한 문장은 확인하지 못했다.",
+   "evidence": [
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "Every pitch in a glissando must have the same harmonic number, and a tritone is the largest interval that can be performed as a glissando.",
+     "about": "unspecified",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trombone_effects.txt",
+     "excerpt": "Vibrato on the trombone may be produced either by lip or slide motion. Slide vibrato can be quite exaggerated if required.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "making glissandos of up to a tritone playable.",
+     "about": "unspecified",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "Fluttertongue. As with all brass, very effective.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": "트롬본 항목에도 같은 문장이 있다"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "트롬본의 폴·벤드."
+  },
+  {
+   "question": "TB14",
+   "status": "answered",
+   "answer": "스트레이트, 컵, 하먼, 버킷, 플런저, 햇 등이 있다. 벨 안에 끼우거나 벨에 걸거나 앞에서 손에 들고 움직여 음색을 바꾼다. 약음기 하나를 안정되게 끼우는 데 최대 10초가 걸리고 교체는 더 걸린다. 'mute'(con sordina 등)로 적고 해제 지점도 표시한다.",
+   "evidence": [
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "It takes up to 10 seconds to securely place a mute in the instrument (longer for tuba), and even longer if one kind of mute is replacing another.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trombone_mutes.txt",
+     "excerpt": "As with all mutes, allow time for inserting and removing, and indicate when the player is required to remove the mute at the end of a muted passage.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "The straight, cup, harmon, and pixie mutes are held in place inside the bell with cork grips, while the bucket mute fits over the bell.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "약음기별 음색 차이는 이번에 확인한 문장이 거의 없다."
+  },
+  {
+   "question": "TB15",
+   "status": "answered",
+   "answer": "테너가 표준이고, 저음이 필요하면 베이스를 더하며, 알토는 4도 높고 드물다. 베이스는 테너와 관 길이가 같되 보어와 벨, 마우스피스가 커서 저음에 유리하고 밸브를 갖는다. 관현악 테너 대부분은 F 어태치먼트가 있다. 표준 편성은 테너 2, 베이스 1이다.",
+   "evidence": [
+    {
+     "file": "hug_trombones.txt",
+     "excerpt": "The tenor is the standard instrument and features in most brass sections.",
+     "about": "tenor",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "While most orchestral tenor trombones have an F attachment, all bass trombones have one, usually with a second attachment, either an E attachment, or a G♭ attachment.",
+     "about": "tenor_f",
+     "nature": "convention",
+     "basis": "",
+     "note": "대상 악기(F 밸브 없음)는 관현악에서 소수라는 뜻이 된다"
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "disregarding a possible extra trigger not involved in this example, bass trombones are exactly the same length as tenor trombones.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trombones.txt",
+     "excerpt": "The alto is relatively rare and is pitched a fourth higher than the tenor.",
+     "about": "alto",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "TB16",
+   "status": "partial",
+   "answer": "관현악은 흔히 트롬본 3대와 튜바 1대이며, 대편성의 트롬본은 테너 2와 베이스 1이다. 백과는 테너 2~3, 베이스 1~2로 넓게 적는다. 트롬본과 튜바는 잘 섞인다. 총주에서 베이스 트롬본과 튜바가 페달 음을 함께 맡은 예가 있다.",
+   "evidence": [
+    {
+     "file": "hug_section_brass.txt",
+     "excerpt": "Probably the most common orchestral combination is: 4 horns 3 trumpets 3 trombones 1 tuba",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trombone.txt",
+     "excerpt": "The standard trombone section in a large orchestra is two tenor trombones and one bass trombone.",
+     "about": "other",
+     "nature": "convention",
+     "basis": "",
+     "note": "테너와 베이스 혼합 편성"
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "It blends very well with trombones, trumpets and horns and can handle itself admirably in solo passages.",
+     "about": "other",
+     "nature": "fact",
+     "basis": "",
+     "note": "주어는 튜바"
+    },
+    {
+     "file": "wiki_Brass_instrument.txt",
+     "excerpt": "two or three tenor trombones one or two bass trombones",
+     "about": "other",
+     "nature": "convention",
+     "basis": "",
+     "note": "시대와 양식에 따라 다르다고 전제"
+    }
+   ],
+   "conflicts": "백과의 편성 범위가 다른 자료보다 넓다.",
+   "not_directly_stated": "독주와 합주에서의 연주 차이."
+  },
+  {
+   "question": "TB17",
+   "status": "answered",
+   "answer": "금관악기이며 입술 진동으로 소리 내는 에어로폰(Hornbostel–Sachs 423.22)이다. 원통형 보어와 슬라이드를 가진다. 영어로 18세기 초까지는 sackbut이라 불렀다. 크기에 따라 알토, 테너, 베이스 트롬본으로 부른다.",
+   "evidence": [
+    {
+     "file": "hug_trombones.txt",
+     "excerpt": "All three instruments have a cylindrical bore and a slide for selecting pitches.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "The trombone is a musical instrument in the brass family.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trombone.txt",
+     "excerpt": "Hornbostel–Sachs classification423.22 (Sliding aerophone sounded by lip vibration)",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": ""
+  }
+ ],
+ "extra_searches": [
+  "pedal|D5|F5|low/high register (트롬본 파일)",
+  "트롬본 약음기·호흡·지구력",
+  "legato|slur|tongu|leap",
+  "trombone section|one note at a time|monophonic",
+  "트롬본 harmonic|length|embouchure",
+  "Below G1|standard trombone section|concert pitch",
+  "mute changes|single tongued|lip trills",
+  "phil_trombone의 embouchure·range·pedal(일치 없음)"
+ ],
+ "wanted": [
+  "Hugill의 Player's Tips(Stamina, Leaps, Glissandi)와 Longest possible notes의 본문이나 영상 전사: TB09·TB11의 빈 곳",
+  "F 밸브 없는 테너만의 음역표(옥타브 표기법 명시): 상한이 자료마다 갈림",
+  "트롬본 앙부슈어와 텅잉 속도를 설명한 교본",
+  "트롬본의 폴·벤드와 약음기별 음색을 설명한 자료"
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "schema": "ike.vibrato.v1",
+ "test": "PE-14",
+ "patch": "TromboneSus.sfz",
+ "patch_sha256": "373f28cfaaeedcd2b21e404063fa80b3d40ee969abe0af74d4735ae10d5712bd",
+ "script": "docs/ike/tools/ike_vibrato.py",
+ "script_sha256": "c0da089d12ec4c13483b39dc5009e2cb58135803c36bc5068793e64e6af54b44",
+ "thresholds": {
+  "present_extent_cents": 8.0,
+  "absent_extent_cents": 4.0,
+  "share": 0.5,
+  "band_hz": [
+   3.0,
+   10.0
+  ]
+ },
+ "summary": {
+  "sus": {
+   "recordings": 31,
+   "present": 0,
+   "absent": 31,
+   "unclear": 0,
+   "too_short": 0
+  }
+ },
+ "rows": [
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_A#0_v1_1.wav",
+   "pitch_keycenter": 34,
+   "verdict": "absent",
+   "rate_hz": 5.7,
+   "extent_cents": 1.2,
+   "share": 0.2,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_A#0_v2_1.wav",
+   "pitch_keycenter": 34,
+   "verdict": "absent",
+   "rate_hz": 7.7,
+   "extent_cents": 1.2,
+   "share": 0.23,
+   "seconds": 2.88
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_A#1_v1_1.wav",
+   "pitch_keycenter": 46,
+   "verdict": "absent",
+   "rate_hz": 7.7,
+   "extent_cents": 1.1,
+   "share": 0.19,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_A#1_v2_1.wav",
+   "pitch_keycenter": 46,
+   "verdict": "absent",
+   "rate_hz": 7.9,
+   "extent_cents": 1.9,
+   "share": 0.32,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_A#1_v3_1.wav",
+   "pitch_keycenter": 46,
+   "verdict": "absent",
+   "rate_hz": 5.1,
+   "extent_cents": 0.9,
+   "share": 0.13,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C#1_v1_1.wav",
+   "pitch_keycenter": 37,
+   "verdict": "absent",
+   "rate_hz": 7.2,
+   "extent_cents": 0.8,
+   "share": 0.28,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C#1_v2_1.wav",
+   "pitch_keycenter": 37,
+   "verdict": "absent",
+   "rate_hz": 8.2,
+   "extent_cents": 0.8,
+   "share": 0.21,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C#3_v1_1.wav",
+   "pitch_keycenter": 61,
+   "verdict": "absent",
+   "rate_hz": 7.4,
+   "extent_cents": 1.0,
+   "share": 0.3,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C#3_v2_1.wav",
+   "pitch_keycenter": 61,
+   "verdict": "absent",
+   "rate_hz": 6.1,
+   "extent_cents": 0.6,
+   "share": 0.14,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C#3_v3_1.wav",
+   "pitch_keycenter": 61,
+   "verdict": "absent",
+   "rate_hz": 6.2,
+   "extent_cents": 0.3,
+   "share": 0.15,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C3_v1_1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "absent",
+   "rate_hz": 4.8,
+   "extent_cents": 1.1,
+   "share": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C3_v2_1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "absent",
+   "rate_hz": 9.4,
+   "extent_cents": 0.7,
+   "share": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_C3_v3_1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "absent",
+   "rate_hz": 9.4,
+   "extent_cents": 0.5,
+   "share": 0.21,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D#1_v1_1.wav",
+   "pitch_keycenter": 39,
+   "verdict": "absent",
+   "rate_hz": 7.1,
+   "extent_cents": 1.8,
+   "share": 0.23,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D#1_v2_1.wav",
+   "pitch_keycenter": 39,
+   "verdict": "absent",
+   "rate_hz": 5.2,
+   "extent_cents": 1.3,
+   "share": 0.22,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D#1_v3_1.wav",
+   "pitch_keycenter": 39,
+   "verdict": "absent",
+   "rate_hz": 3.4,
+   "extent_cents": 1.2,
+   "share": 0.26,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D#3_v1_1.wav",
+   "pitch_keycenter": 63,
+   "verdict": "absent",
+   "rate_hz": 5.4,
+   "extent_cents": 0.9,
+   "share": 0.28,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D#3_v2_1.wav",
+   "pitch_keycenter": 63,
+   "verdict": "absent",
+   "rate_hz": 4.0,
+   "extent_cents": 0.7,
+   "share": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D#3_v3_1.wav",
+   "pitch_keycenter": 63,
+   "verdict": "absent",
+   "rate_hz": 4.3,
+   "extent_cents": 0.5,
+   "share": 0.24,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D2_v1_1.wav",
+   "pitch_keycenter": 50,
+   "verdict": "absent",
+   "rate_hz": 4.5,
+   "extent_cents": 1.2,
+   "share": 0.35,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D2_v2_1.wav",
+   "pitch_keycenter": 50,
+   "verdict": "absent",
+   "rate_hz": 9.1,
+   "extent_cents": 0.8,
+   "share": 0.24,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_D2_v3_1.wav",
+   "pitch_keycenter": 50,
+   "verdict": "absent",
+   "rate_hz": 9.2,
+   "extent_cents": 0.8,
+   "share": 0.23,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F1_v1_1.wav",
+   "pitch_keycenter": 41,
+   "verdict": "absent",
+   "rate_hz": 5.4,
+   "extent_cents": 1.1,
+   "share": 0.3,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F1_v2_1.wav",
+   "pitch_keycenter": 41,
+   "verdict": "absent",
+   "rate_hz": 6.7,
+   "extent_cents": 1.6,
+   "share": 0.42,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F1_v3_1.wav",
+   "pitch_keycenter": 41,
+   "verdict": "absent",
+   "rate_hz": 7.1,
+   "extent_cents": 0.9,
+   "share": 0.3,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F2_v1_1.wav",
+   "pitch_keycenter": 53,
+   "verdict": "absent",
+   "rate_hz": 7.8,
+   "extent_cents": 0.9,
+   "share": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F2_v2_1.wav",
+   "pitch_keycenter": 53,
+   "verdict": "absent",
+   "rate_hz": 10.0,
+   "extent_cents": 1.1,
+   "share": 0.44,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F2_v3_1.wav",
+   "pitch_keycenter": 53,
+   "verdict": "absent",
+   "rate_hz": 7.5,
+   "extent_cents": 1.1,
+   "share": 0.36,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F3_v1_1.wav",
+   "pitch_keycenter": 65,
+   "verdict": "absent",
+   "rate_hz": 6.4,
+   "extent_cents": 0.7,
+   "share": 0.21,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F3_v2_1.wav",
+   "pitch_keycenter": 65,
+   "verdict": "absent",
+   "rate_hz": 9.2,
+   "extent_cents": 0.5,
+   "share": 0.17,
+   "seconds": 3.0
+  },
+  {
+   "folder": "sus",
+   "sample": "tenortbn_sus_F3_v3_1.wav",
+   "pitch_keycenter": 65,
+   "verdict": "absent",
+   "rate_hz": 7.3,
+   "extent_cents": 0.6,
+   "share": 0.34,
+   "seconds": 3.0
+  }
+ ]
+}

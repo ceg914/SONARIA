@@ -1,0 +1,2849 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "trombone",
+ "profile_id": "profile.trombone.tenor_no_f_attachment",
+ "default_subject": "F 밸브 없는 테너 트롬본",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-25",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/trombone/blind.json": "308aceba93e0ac4ab44d4347b7f4e0b943816ab431ca4ced7cd34e8e64c116e8",
+   "docs/ike/trombone/blind_questions.json": "cb0962bbb31664549b82676b364732ea8d5b0d904a64c2d4354ad8269a15b46c",
+   "docs/ike/common/low_brass_source_pool.json": "431e9bb28b75cd1b60a730706e268cf4cb304e3c85f11bc84055a3ad9511115f"
+  },
+  "git_commit": "8a4ec74"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-HUG-SECTION-BRASS",
+   "title": "The Orchestra: A User's Manual — section_brass (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/section_brass.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_section_brass",
+   "text_sha256": "8d10236a9425a850b4d1ffc7241c3cb83d05dc25333a4f708dbb9c611042decf"
+  },
+  {
+   "source_id": "SRC-HUG-TROMBONE-ARTICULATIONS",
+   "title": "The Orchestra: A User's Manual — trombone_articulations (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trombone_articulations.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trombone_articulations",
+   "text_sha256": "c819a28ce78e71a4848402b6698673ea0674e8b28c70b46d36b50e13fd52b581"
+  },
+  {
+   "source_id": "SRC-HUG-TROMBONE-EFFECTS",
+   "title": "The Orchestra: A User's Manual — trombone_effects (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trombone_effects.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trombone_effects",
+   "text_sha256": "2a03a19b2b207a78bf14b7750850aa7e70f4a4d4d9d18167e199d7a690f20843"
+  },
+  {
+   "source_id": "SRC-HUG-TROMBONE-EXTENDED",
+   "title": "The Orchestra: A User's Manual — trombone_extended (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trombone_extended.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trombone_extended",
+   "text_sha256": "711e3f3d9525829cd2f93cc1203bfa262aec828a8dcc988b3147b5725ac55453"
+  },
+  {
+   "source_id": "SRC-HUG-TROMBONE-MUTES",
+   "title": "The Orchestra: A User's Manual — trombone_mutes (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trombone_mutes.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trombone_mutes",
+   "text_sha256": "74bdf4014ff6158f407c5c02cce07f01b53e698cfa1d97cc045edd138badd1ff"
+  },
+  {
+   "source_id": "SRC-HUG-TROMBONE-RANGE",
+   "title": "The Orchestra: A User's Manual — trombone_range (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trombone_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trombone_range",
+   "text_sha256": "784f933a2af80a81899f89c269af548973b50461ce0c9cdba6c18019ea3e402e"
+  },
+  {
+   "source_id": "SRC-HUG-TROMBONES",
+   "title": "The Orchestra: A User's Manual — trombones (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trombones.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trombones",
+   "text_sha256": "7a8012a6d7ec6f62176699f63f032f9d80bfd0855629da7ec78c641e9683d816"
+  },
+  {
+   "source_id": "SRC-HYP-TROMBONE",
+   "title": "HyperPhysics — trombone (C. R. Nave, Georgia State University)",
+   "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Music/trombone.html",
+   "kind": "secondary",
+   "origin_group": "hyperphysics",
+   "accessed": "2026-12-25",
+   "cache_stem": "hyp_trombone",
+   "text_sha256": "c80d4635a2622477a2a64a0bdaf2eb68afc06934baf301c8a037780b749c283e"
+  },
+  {
+   "source_id": "SRC-PHIL-TROMBONE",
+   "title": "Trombone — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/trombone/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "phil_trombone",
+   "text_sha256": "faf9bd0e5505ffb5991beb0565c3deb9e2e5a81b2c216c1b4aff8233f334e5a5"
+  },
+  {
+   "source_id": "SRC-ST-08A",
+   "title": "HMU397 notes 08a (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_08a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-25",
+   "cache_stem": "st_08a",
+   "text_sha256": "944a6fb328c620411fdc7f4706f5780d1a8e6186fc614ef548deae67872c7f5d"
+  },
+  {
+   "source_id": "SRC-ST-10",
+   "title": "HMU397 notes 10 (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_10.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-25",
+   "cache_stem": "st_10",
+   "text_sha256": "0fa93f30ce51c1740ddeb7df3abbd367b8696f3fceffa51885e97b77772b85bf"
+  },
+  {
+   "source_id": "SRC-TOR-INTRODUCTION",
+   "title": "Brass | introduction — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/brass/introduction",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-25",
+   "cache_stem": "tor_introduction",
+   "text_sha256": "374ed8bb47538f05ac2c716a4b40314d295d1f4ccfb5ef7384ef82938752e1ee"
+  },
+  {
+   "source_id": "SRC-TOR-TROMBONE",
+   "title": "Brass | trombone — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/brass/trombone",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-25",
+   "cache_stem": "tor_trombone",
+   "text_sha256": "38a2c57bd6f3bf3a0d9ab9b14e7bdf962c625a79b41d6bb067debc261dbdcae3"
+  },
+  {
+   "source_id": "SRC-WIKI-TONGUING",
+   "title": "Tonguing — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tonguing",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-25",
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1389648363",
+   "cache_stem": "wiki_Tonguing",
+   "text_sha256": "e0ccb070441d4f67ad04d41602e649e886ff4a8e5610189d135fe9a1d2ba9309"
+  },
+  {
+   "source_id": "SRC-WIKI-TROMBONE",
+   "title": "Trombone — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trombone",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-25",
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1390525913",
+   "cache_stem": "wiki_Trombone",
+   "text_sha256": "4795af9fcf2f27a39865d84bf80a4a887e4e982cb3db4c50d66a946a6a9ff34e"
+  },
+  {
+   "source_id": "SRC-YAM-TR-PLAY",
+   "title": "Musical Instrument Guide: Trombone — play (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/play/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_play",
+   "text_sha256": "5880c032083fe222cd388f6d5bdb68d06246e1c5adab16030fdf193dc6a89dba"
+  },
+  {
+   "source_id": "SRC-YAM-TR-PLAY003",
+   "title": "Musical Instrument Guide: Trombone — play003 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/play/play003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_play003",
+   "text_sha256": "f716c53f433b9d54f4066ddd64b5f681f2e51a37fa2738b138d9ae9cc3a956f1"
+  },
+  {
+   "source_id": "SRC-YAM-TR-STRUCTURE002",
+   "title": "Musical Instrument Guide: Trombone — structure002 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/structure/structure002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_structure002",
+   "text_sha256": "5096dd01bcb07f2319bd104f0193bf72b623c618581cdfbe5e27814c86d9f8de"
+  },
+  {
+   "source_id": "SRC-YAM-TR-TRIVIA006",
+   "title": "Musical Instrument Guide: Trombone — trivia006 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/trivia/trivia006.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_trivia006",
+   "text_sha256": "1bd3bcbe4d527b5527a023bb0a5e9bfbeaba9ff9f3ab3f7608710d05088c4919"
+  },
+  {
+   "source_id": "SRC-YAM-TR-TRIVIA011",
+   "title": "Musical Instrument Guide: Trombone — trivia011 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/trivia/trivia011.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_trivia011",
+   "text_sha256": "395db7eb2d38d71aa095f7f61113105954bcf09629ec7df0ad74a88164a51ee3"
+  }
+ ],
+ "subject_terms": [
+  "trombone",
+  "trombones",
+  "trombonist",
+  "trombonists",
+  "brass"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "multiphonics",
+   "label": "멀티포닉스",
+   "instrument_claim": "TBN-I-008",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "tonguing",
+   "label": "텅잉",
+   "instrument_claim": "TBN-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "multi_tonguing",
+   "label": "더블·트리플 텅잉",
+   "instrument_claim": "TBN-I-021",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토·슬러",
+   "instrument_claim": "TBN-I-022",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "lip_trill",
+   "label": "입술 트릴",
+   "instrument_claim": "TBN-I-024",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TBN-I-025",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "TBN-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "flutter",
+   "label": "플러터 텅잉",
+   "instrument_claim": "TBN-I-028",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "microtone",
+   "label": "미분음",
+   "instrument_claim": "TBN-I-029",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "brassy",
+   "label": "쿠이브레(brassy)",
+   "instrument_claim": "TBN-I-030",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mute",
+   "label": "약음기",
+   "instrument_claim": "TBN-I-032",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "TBN-I-001",
+   "layer": "physical",
+   "profile_field": "transposition_semitones",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "트롬본은 이조하지 않는다. 적은 음이 그대로 난다.",
+   "scope": "관현악 기보",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TR-TRIVIA011",
+     "locator": "본문 256번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Although the trombone's fundamental tone is B♭, unlike for a trumpet, the instrument's sheet music is always written for C.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 3630번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "they (like all members of the trombone family) are written in concert pitch.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 17000번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All three trombones are in concert pitch. They read the same note that they sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "영국 브라스밴드 악보는 B♭으로 이조",
+     "source": "Wikipedia",
+     "reason": "관현악이 아닌 다른 기보 관행이다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": 0,
+   "conditions": [
+    "영국 브라스밴드에서는 높은음자리표의 B♭ 이조 악기로 적는다(Wikipedia)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB01",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-002",
+   "layer": "physical",
+   "profile_field": "structure.open_fundamental",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "슬라이드를 당겨 둔 1번 자리의 기본음은 B♭1(34)이다.",
+   "scope": "테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 3568번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Both instruments have B♭1 as their open fundamental",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 18488번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "(pedals can produce Bb0-Ab0)",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-HYP-TROMBONE",
+     "locator": "본문 668번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "A common design pitch is B-flat.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "옥타브를 적지 않음"
+    },
+    {
+     "source_id": "SRC-YAM-TR-TRIVIA011",
+     "locator": "본문 256번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Although the trombone's fundamental tone is B♭",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "옥타브를 적지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 34,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB06",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 다른 기본음 / 범위: 받아 둔 본문 101개 / 결과: 3곳. F1은 F 튜바, E♭2는 알토 트롬본의 이야기다"
+  },
+  {
+   "id": "TBN-I-003",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "페달 톤을 빼면 가장 낮은 음은 E2(40)이다.",
+   "scope": "F 밸브 없는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 18430번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tenor Range = E1-Bb3",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-PHIL-TROMBONE",
+     "locator": "본문 2129번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Frequency Range 82 – 523 Hz",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "진동수. 82 Hz는 E2"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 37920번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "While the lowest note of the tenor trombone's range (excluding fundamentals or pedal notes) is E2",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 40,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB02",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-004",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "위끝은 자료마다 다르다. Stevens는 B♭4, Philharmonia의 한 쪽은 523 Hz(C5), 다른 쪽은 F5로 적는다.",
+   "scope": "테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 18430번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tenor Range = E1-Bb3",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-PHIL-TROMBONE",
+     "locator": "본문 2129번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Frequency Range 82 – 523 Hz",
+     "excerpt_type": "table_value",
+     "found_by": "blind",
+     "pitch_convention": "진동수. 523 Hz는 C5"
+    },
+    {
+     "source_id": "SRC-HUG-TROMBONE-RANGE",
+     "locator": "본문 214번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "F5 is the standard top note, but it is possible to go higher",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음. 이 쪽은 표기를 밝히지 않는다. 같은 자료의 트럼펫 쪽(F#3~E6)이 이 표기에 맞는다"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 5431번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "While professional players may be comfortable up to D5 and beyond, notes in this range are likely to be performed with a degree of caution",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 38019번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the trombone's upper range is theoretically open-ended.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "B♭4 / C5 / F5",
+     "source": "Stevens, Philharmonia",
+     "reason": "같은 음을 대는 단체 둘이 없다",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB02",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "같은 위끝을 적은 단체 둘"
+  },
+  {
+   "id": "TBN-I-005",
+   "layer": "performance",
+   "profile_field": "range_recommended_midi[1]",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "B♭4(70)까지는 두 단체가 모두 쓸 음역에 넣는다. TOR는 F3~B♭4를 가장 돋보이는 음역으로 꼽고 Stevens는 B♭4를 음역의 끝으로 적는다.",
+   "scope": "테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 5244번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The register from F3 to Bb4 is the showcase register for the tenor trombone",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 18430번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tenor Range = E1-Bb3",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": 70,
+   "conditions": [
+    "낼 수 있는 음의 끝이 아니다. 전문 주자는 D5 위도 낸다(TOR)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB02",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-006",
+   "layer": "physical",
+   "profile_field": "range_gap_midi",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브가 없는 테너는 7번 자리의 E2와 1번 자리의 페달 B♭1 사이가 빈다. TOR는 C2와 E♭2 사이의 음이 없다고 적는다.",
+   "scope": "F 밸브 없는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 5160번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "tenor trombones without an attachment will not have the pitches between C2 and Eb2.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 18018번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "To bridge the gap between the 7th position E and the low Bb pedal one can employ the \"F Trigger\"",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "옥타브를 적지 않음. 같은 절의 음역 E1과 페달 B♭0에 해당"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": [
+    36,
+    39
+   ],
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB02",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "B1(35)도 이 사이에 든다. TOR는 F 밸브로도 B1은 쉽게 나지 않는다고 따로 적는다",
+   "counter_search": "찾은 말: 폴스 톤 / 범위: 받아 둔 본문 101개 / 결과: 3곳. 백과가 숙련자는 더 낮은 falset 음도 낸다고 한다. 빈 음을 채운다는 말은 아니다"
+  },
+  {
+   "id": "TBN-I-007",
+   "layer": "physical",
+   "profile_field": "physical_limits.pedal_tone",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "페달 톤을 낸다. B♭1에서 A♭1까지는 두 단체가 모두 든다. TOR는 G1 아래가 테너에서 까다롭다고 한다.",
+   "scope": "테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 18488번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "(pedals can produce Bb0-Ab0)",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 4643번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Below G1 pedal tones become problematic for tenor trombones, but remain effective for the bass trombone.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY003",
+     "locator": "본문 1636번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "It is notoriously difficult to produce the pedal tone (fundamental tone) with a trombone. This is not the case with a tenor trombone.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TROMBONE-RANGE",
+     "locator": "본문 360번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Note that pedal notes are not often used on tenor or alto trombones",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "불안정하다(Stevens) / 어느 금관보다 효과적이다(TOR)",
+     "source": "Stevens, TOR",
+     "reason": "낼 수 있다는 데는 같다. 다루기 쉬운 정도의 평이 다르다",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": [
+    32,
+    34
+   ],
+   "conditions": [
+    "Stevens는 불안정하고 느리게 움직이니 전문 주자에게 맡기라고 한다",
+    "Philharmonia는 테너에서 자주 쓰지 않는다고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB03",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-008",
+   "layer": "physical",
+   "profile_field": "polyphony",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "불면서 악기 안으로 노래하면 두 음이 함께 난다. 멀티포닉스라고 한다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-EXTENDED",
+     "locator": "본문 617번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Multiphonics are achieved by singing into the instrument while playing.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 23202번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Mouth piece \"smacking\", tapping, mute pops in the bell, multiphonics etc.. Give written instructions.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "이름만 있음. 방법을 말하지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB04",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "방법을 직접 설명하는 비백과 단체 하나 더. 한 번에 한 음이라고 직접 말한 자료도 찾지 못함",
+   "technique": "multiphonics",
+   "notes": "단선율로도 다성으로도 정하지 않는다"
+  },
+  {
+   "id": "TBN-I-009",
+   "layer": "physical",
+   "profile_field": "physical_limits.sound_source",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "입술을 마우스피스에 대고 떨어 소리를 낸다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TR-PLAY",
+     "locator": "본문 426번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It's enough if your lips vibrate and you hear a blowing sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 312번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All brass instruments produce their sound when lips are vibrated into a mouthpiece.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets and trombones rarely play above the 10th partial",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 6623번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "brass players \"buzz\" their lips.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trombone: Tenor most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "입술 떨림",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB05",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-010",
+   "layer": "physical",
+   "profile_field": "physical_limits.pitch_selection",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음높이는 슬라이드로 정한 관 길이와, 입술로 고른 배음 두 가지로 정해진다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 17786번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As the player extends outward to each successive position, the tube gets longer and the note is lowered by 1/2 step.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 2094번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "2) The particular partial in the harmonic series of that fundamental, selected by the player’s embouchure.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets and trombones rarely play above the 10th partial",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY",
+     "locator": "본문 953번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When playing a trombone you can change the sound it produces just by how your lips vibrate when blowing",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 45689번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "allow the player to move to different partial in the harmonic series.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "관 길이 × 배음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB06",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-011",
+   "layer": "physical",
+   "profile_field": "structure.slide_positions",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "슬라이드 자리는 일곱이다. 한 자리 내밀 때마다 반음 낮아져, 1번에서 7번까지 증4도(반음 6개)를 덮는다.",
+   "scope": "F 밸브 없는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 17709번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The tenor and alto slide has 7 positions.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 17786번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As the player extends outward to each successive position, the tube gets longer and the note is lowered by 1/2 step. Therefore for any given fundamental, the slide produces a change of pitch equal to a tritone.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 1464번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The slide provides 7 positions, a tritone’s worth of fundamentals allowing for complete control over intonation and making glissandos of up to a tritone playable.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY003",
+     "locator": "본문 1533번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "the slide will have a larger range than the normal seven positions.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "positions": 7,
+    "semitones_per_step": -1,
+    "span": 6
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB07",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 여섯·여덟 자리 / 범위: 받아 둔 본문 101개 / 결과: 6곳. 여섯 자리는 F 밸브를 쓸 때와 베이스 트롬본, 여섯 자리까지는 알토의 이야기다. F 밸브 없는 테너를 일곱이 아니라고 한 곳은 없다"
+  },
+  {
+   "id": "TBN-I-012",
+   "layer": "physical",
+   "profile_field": "structure.f_attachment",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브를 쓰면 쓸 수 있는 슬라이드 자리가 여섯으로 준다. 아래로는 C2까지 이어진다.",
+   "scope": "F 밸브가 있는 테너 트롬본(기본 프로필이 아님)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2496번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "only 6 slide positions are possible with the trigger engaged",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY003",
+     "locator": "본문 560번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When set to F, the slide is reduced to six positions over the entire length of the slide.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 18451번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "(with \"F trigger\" extend down to C1)",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 나는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2594번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Not only does the F attachment make the notes from E♭2 down to C2 available",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "positions": 6,
+    "low_midi": 36
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB07",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: F 밸브를 쓸 때 일곱 자리 / 범위: 받아 둔 본문 101개 / 결과: 0곳. 일곱 자리가 다 된다는 말은 없다"
+  },
+  {
+   "id": "TBN-I-013",
+   "layer": "physical",
+   "profile_field": "structure.alternate_positions",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "같은 음을 다른 자리의 다른 배음으로도 낼 수 있다. 백과는 B♭3을 1번이나 5번 자리의 예로 든다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TR-PLAY003",
+     "locator": "본문 2034번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the numbers in parentheses show typical switching positions. Note that there are many switching positions in the high-tone range",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 37638번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Trombonists make frequent use of alternate positions to minimize slide movement in rapid passages; for instance, B♭3 may be played in first or fifth position.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB07",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TBN-I-014",
+   "layer": "physical",
+   "profile_field": "structure.tube_length_cm",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "관 길이는 270 cm로 적는다.",
+   "scope": "종류를 밝히지 않은 트롬본. 슬라이드를 당긴 길이로 보이지만 두 자료가 밝히지 않는다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-PHIL-TROMBONE",
+     "locator": "본문 2157번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tube Length 270 cm",
+     "excerpt_type": "table_value",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HYP-TROMBONE",
+     "locator": "본문 631번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The trombone has a length of 270 cm.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": 270,
+   "conditions": [
+    "슬라이드 위치를 밝히지 않은 값이다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB06",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 트롬본의 길이 / 범위: 받아 둔 본문 101개 / 결과: 9곳. 백과도 슬라이드를 당긴 테너를 9피트(2.7 m)로 적는다. 다른 값은 벨의 지름이나 슬라이드의 길이다"
+  },
+  {
+   "id": "TBN-I-015",
+   "layer": "physical",
+   "profile_field": "structure.bore",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "원통형 관이 길게 이어지고 벨 쪽에서 넓어진다. 슬라이드로 음을 고른다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONES",
+     "locator": "본문 410번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All three instruments have a cylindrical bore and a slide for selecting pitches.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HYP-TROMBONE",
+     "locator": "본문 412번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the tube being cylindrical up to a gradual expansion toward the bell.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "원통형",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB17",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 원추형 트롬본 / 범위: 받아 둔 본문 101개 / 결과: 4곳. 원추형은 다른 악기나 옛 트롬본의 벨을 말한다"
+  },
+  {
+   "id": "TBN-I-016",
+   "layer": "performance",
+   "profile_field": "physical_limits.breath",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "숨 쉴 자리가 악보에 있어야 한다. TOR는 금관이 센 악구에서 여린 악구보다 두 배 자주 숨을 쉰다고 한다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 6901번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The composer/orchestrator must allow enough time for breath and must not overwrite to a point of extreme physical excertion.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trombone: Tenor most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27278번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "f passages will require twice as many breaths (per time unit) as p passages.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets and trombones rarely play above the 10th partial",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "숨 자리 필요",
+   "conditions": [
+    "금관 전체를 말한 자료다. 트롬본의 숫자가 아니다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB09",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-017",
+   "layer": "performance",
+   "profile_field": "physical_limits.max_note_duration",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "한 숨에 몇 초까지 부는지 적은 자료를 찾지 못했다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-RANGE",
+     "locator": "본문 444번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Longest possible notes",
+     "excerpt_type": "heading",
+     "found_by": "research",
+     "note": "소리 자료의 제목. 숫자가 없음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB09",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "초로 적은 자료 둘",
+   "counter_search": "찾은 말: 초 단위 숫자 / 범위: 받아 둔 본문 101개 / 결과: 1곳. 트롬본이 한 숨에 부는 시간을 말한 곳은 없다"
+  },
+  {
+   "id": "TBN-I-018",
+   "layer": "performance",
+   "profile_field": "physical_limits.fatigue",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "금관은 입술이 지치므로 쉬는 자리를 둔다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27518번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Periods of rest are far more essential for brass than for other instruments!",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets and trombones rarely play above the 10th partial",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 6901번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The composer/orchestrator must allow enough time for breath and must not overwrite to a point of extreme physical excertion.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trombone: Tenor most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "쉬는 자리 필요",
+   "conditions": [
+    "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB09",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-019",
+   "layer": "performance",
+   "profile_field": "physical_limits.slide_agility",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "빠르게 움직이는 악구는 트럼펫·호른·튜바만큼 빠르게 불기 어렵다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 5814번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the peculiarities of trombone design make it difficult to replicate the velocity of passagework possible on the trumpet, horn, or even tuba.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 19510번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The trombones speak a little slower than the trumpets because the mouthpiece is a bit larger.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "발음이 느리다는 말. 이유가 다름"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB07",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TBN-I-020",
+   "layer": "performance",
+   "profile_field": "techniques.tonguing",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "떼어 부는 음은 하나하나 혀로 시작한다. 스타카토도 모두 혀를 쓴다고 Philharmonia가 적는다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-ARTICULATIONS",
+     "locator": "본문 259번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Each individual note is tongued and separated.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TROMBONE-ARTICULATIONS",
+     "locator": "본문 345번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Short and separated notes (all tongued).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY",
+     "locator": "본문 1410번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Once you are able to blow properly (toe, too, tee), try using positioning and tonguing to produce sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB10",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "tonguing"
+  },
+  {
+   "id": "TBN-I-021",
+   "layer": "performance",
+   "profile_field": "techniques.multi_tonguing",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "더블·트리플 텅잉으로 빠르게 끊는다. Stevens는 길게 이어지면 매우 어렵다고 한다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-ARTICULATIONS",
+     "locator": "본문 894번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Partial tonguing in groups of two or three (e.g. on syllables ta-ka, or ta-ka-ka) to give a very rapid articulation.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 19370번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Like the Horns, there is nothing in the mouth of the Trombone player so the Trombones (all brass) easily handle double and triple tonguing.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "가능",
+   "conditions": [
+    "빠르기의 숫자는 없다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB10",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "multi_tonguing"
+  },
+  {
+   "id": "TBN-I-022",
+   "layer": "performance",
+   "profile_field": "techniques.legato",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "레가토에서 혀를 쓰는지는 자료가 갈린다. TOR는 슬라이드가 움직이는 소리를 가리려면 어느 정도 혀를 써야 한다고 하고, Philharmonia는 혀 없이 분다고 적는다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 1714번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "some degree of tonguing must be used to hide the movement of the slide between pitches, unless adjacent notes can be played as different partials in the same slide position.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TONGUING",
+     "locator": "본문 3642번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Trombone players must lightly tongue many slurs by tonguing \"da\"; otherwise, the result would be a glissando.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HUG-TROMBONE-ARTICULATIONS",
+     "locator": "본문 184번째 글자부터",
+     "read": "full",
+     "supports": "no",
+     "excerpt": "Legato is played without tonguing",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "혀 없이 분다",
+     "source": "Philharmonia",
+     "reason": "같은 문장이 튜바 쪽에도 그대로 있는 일반 설명이라 슬라이드를 따로 다루지 않았을 수 있다. 자료가 그렇게 밝히지는 않는다",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB11",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "슬라이드 레가토를 직접 설명하는 비백과 단체 하나 더",
+   "technique": "legato"
+  },
+  {
+   "id": "TBN-I-023",
+   "layer": "performance",
+   "profile_field": "notation.slur",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "이어 불 음에는 슬러를 적는다. Stevens는 슬러가 없으면 음마다 조금씩 떼어 분다고 한다. TOR는 트롬본의 슬러를 기술이 아니라 음악의 표시로 읽으라고 한다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 19239번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "If the player does not see a slur, he will play each note articulated by separating each note with a slight pause.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 1904번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "slur marks in trombone parts are to be understood musically rather than technically",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "슬러로 적음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB11",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 트롬본의 슬러 / 범위: 받아 둔 본문 101개 / 결과: 2곳. 슬러를 적지 말라는 말은 없다"
+  },
+  {
+   "id": "TBN-I-024",
+   "layer": "performance",
+   "profile_field": "techniques.trill",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "트릴은 입술로 낸다. 배음 사이가 좁은 높은 음역에서 더 잘 된다.",
+   "scope": "F 밸브 없는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-EFFECTS",
+     "locator": "본문 768번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Trills are executed with the lip, and are more effective higher up the harmonic series, where the distance between notes is smaller.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 21490번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Since the partials of the upper registers are closer together, \"Lip Trills\" are better in the upper registers.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TR-TRIVIA006",
+     "locator": "본문 384번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Leave the slide in the same position, and produce a sound as you quickly switch back and forth between blowing methods.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "높은 음역에서 가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB12",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "lip_trill"
+  },
+  {
+   "id": "TBN-I-025",
+   "layer": "physical",
+   "profile_field": "techniques.glissando_limit",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "슬라이드 글리산도는 같은 배음 안에서만 이어진다. 한 번에 가장 넓은 폭은 증4도(반음 6개)다.",
+   "scope": "F 밸브 없는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 7287번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Trombone slide glissandos are possible only between slide positions of the same partial.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 1580번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "making glissandos of up to a tritone playable.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 22717번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A player is confined to the length of a single slide in any position for a resultant true glissandi.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 49336번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Every pitch in a glissando must have the same harmonic number, and a tritone is the largest interval that can be performed as a glissando.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 6,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB13",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "glissando"
+  },
+  {
+   "id": "TBN-I-026",
+   "layer": "performance",
+   "profile_field": "techniques.glissando_fake",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "한 배음에서 안 되는 글리산도는 가짜로 처리한다. 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-EFFECTS",
+     "locator": "본문 556번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Glissandi outside the series present more problems, and are usually 'faked' by sliding to the nearest available pitch then leaping to the desired note as quickly as possible.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 8045번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Lip glisses can be combined with slide glisses to “fake” impossible slide glisses.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "흉내로 가능",
+   "conditions": [
+    "TOR는 배음을 넘는 립 글리산도에서 끊기는 자리가 들린다고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB13",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-027",
+   "layer": "performance",
+   "profile_field": "techniques.vibrato",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "비브라토는 입술이나 슬라이드로 낸다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-EFFECTS",
+     "locator": "본문 236번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Vibrato on the trombone may be produced either by lip or slide motion. Slide vibrato can be quite exaggerated if required.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 21754번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "pitch fluctuation that is produced by a rapid undulation of the trombone slide is called a Slide Vibrato",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 10222번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Trombones may use slide vibrato.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets and trombones rarely play above the 10th partial",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB13",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "vibrato"
+  },
+  {
+   "id": "TBN-I-028",
+   "layer": "performance",
+   "profile_field": "techniques.flutter",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "플러터 텅잉을 낸다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-ARTICULATIONS",
+     "locator": "본문 1087번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A rolled 'r' tonguing. Fluttertonguing",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 21915번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Fluttertongue. As with all brass, very effective.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB13",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "flutter"
+  },
+  {
+   "id": "TBN-I-029",
+   "layer": "performance",
+   "profile_field": "techniques.microtone",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "슬라이드로 반음보다 좁은 음정을 쉽게 낸다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-EXTENDED",
+     "locator": "본문 989번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Microtones are easy on the trombone.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 22903번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The slide nature of the trombone makes it the most natural of all wind instruments to play microtones and microtonal glissandi.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB13",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "microtone"
+  },
+  {
+   "id": "TBN-I-030",
+   "layer": "performance",
+   "profile_field": "techniques.brassy",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "숨을 세게 넣으면 쇳소리 같은 brassy 음색이 난다. 말로 적어 지시한다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-EFFECTS",
+     "locator": "본문 1200번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Cuivré A brassy sound. Notated with a verbal instruction.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 23473번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "if the player forces an extreme amount of air through the instrument, it produces a very extreme brassy sound.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB08",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "brassy"
+  },
+  {
+   "id": "TBN-I-031",
+   "layer": "performance",
+   "profile_field": "physical_limits.dynamics_timbre",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "세기가 바뀌면 음색도 함께 바뀔 수 있다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-RANGE",
+     "locator": "본문 573번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "changes in dynamics may affect timbre as much as apparent volume level",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 16704번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "It has a very subdued rich and warm mellow tone that can become extremely huge brassy and bold.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "세기를 직접 말하지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB08",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TBN-I-032",
+   "layer": "performance",
+   "profile_field": "techniques.mute",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "약음기는 스트레이트, 컵, 하먼, 버킷, 플런저 따위가 있다. 크기만이 아니라 음색을 바꾼다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-MUTES",
+     "locator": "본문 712번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Cup-shaped cardboard attached to straight mute.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 20559번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the Tromobnes have many mutes that greatly change the color of the instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 6619번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Practically all mutes that are available on the trumpet can be found for trombone.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "여러 종류",
+   "conditions": [
+    "Stevens는 컵과 스트레이트만 대개 갖고 있다고 한다",
+    "TOR는 트롬본 약음기를 늘 구할 수 있는 것은 아니며 낮은 음역에서는 덜 효과적이라고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB14",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "mute"
+  },
+  {
+   "id": "TBN-I-033",
+   "layer": "performance",
+   "profile_field": "physical_limits.mute_change",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "약음기를 끼우고 빼는 데 시간이 든다. 뺄 자리도 악보에 적는다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONE-MUTES",
+     "locator": "본문 1284번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As with all mutes, allow time for inserting and removing, and indicate when the player is required to remove the mute at the end of a muted passage.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 20912번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When writing for mutes one must remember that it takes a certain amount of time for the player to insert and take out the mute.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "시간 필요",
+   "conditions": [
+    "TOR는 금관 약음기를 안정되게 끼우는 데 길게는 10초가 든다고 한다. 이 숫자는 한 단체의 말이다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB14",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-034",
+   "layer": "performance",
+   "profile_field": "section.orchestra",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "관현악의 트롬본은 보통 세 대다. TOR는 큰 관현악에서 테너 둘과 베이스 하나를 표준으로 적는다.",
+   "scope": "관현악",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 4207번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The standard trombone section in a large orchestra is two tenor trombones and one bass trombone.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HUG-SECTION-BRASS",
+     "locator": "본문 336번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Probably the most common orchestral combination is: 4 horns 3 trumpets 3 trombones 1 tuba",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 11440번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "two tenor trombones, one bass trombone, and one tuba.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": 3,
+   "conditions": [
+    "시대와 곡에 따라 다르다(Philharmonia)"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB16",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TBN-I-035",
+   "layer": "physical",
+   "profile_field": "family",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "금관악기다. 알토·테너·베이스가 흔하고 테너가 표준이다.",
+   "scope": "종류를 밝히지 않은 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TROMBONES",
+     "locator": "본문 207번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The tenor is the standard instrument and features in most brass sections.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 16920번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The tenor is the most common although the bass is very frequently used as well.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 3129번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The term “trombone” refers by default to the tenor trombone",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "금관악기, 테너가 표준",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB15",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 다른 크기가 표준 / 범위: 받아 둔 본문 101개 / 결과: 0곳. 없다"
+  },
+  {
+   "id": "TBN-I-036",
+   "layer": "physical",
+   "profile_field": "structure.f_attachment_common",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "관현악 테너의 대부분은 F 밸브가 있다고 TOR가 적는다.",
+   "scope": "관현악 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 3707번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "While most orchestral tenor trombones have an F attachment, all bass trombones have one",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TR-STRUCTURE002",
+     "locator": "본문 1575번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Tenor trombones are equipped with a piece of tubing called an \"F attachment\"",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "테너베이스를 소개하는 대목"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TB15",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더",
+   "notes": "기본 프로필(F 밸브 없음)은 사용자가 정했다. 관현악 실무와 다를 수 있다는 표시로 남긴다"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "schema": "ike.octave_check.v1",
+ "script": "docs/ike/tools/ike_octave_check.py",
+ "rows": [
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#0_v1_rr1_Mid.wav",
+   "pitch_keycenter": 34,
+   "odd_vs_even_db": -2.9,
+   "half_vs_whole_db": -37.5
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#1_v1_rr1_Mid.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": 17.6,
+   "half_vs_whole_db": -6.3
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#2_v1_rr1_Mid.wav",
+   "pitch_keycenter": 58,
+   "odd_vs_even_db": 21.3,
+   "half_vs_whole_db": -48.7
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_D#1_v1_rr1_Mid.wav",
+   "pitch_keycenter": 39,
+   "odd_vs_even_db": 12.9,
+   "half_vs_whole_db": -34.0
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_D2_v1_rr1_Mid.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 20.4,
+   "half_vs_whole_db": -42.6
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_D3_v1_rr1_Mid.wav",
+   "pitch_keycenter": 62,
+   "odd_vs_even_db": 5.7,
+   "half_vs_whole_db": -40.3
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_F0_v1_rr1_Mid.wav",
+   "pitch_keycenter": 29,
+   "odd_vs_even_db": 2.2,
+   "half_vs_whole_db": -29.6
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_F1_v1_rr1_Mid.wav",
+   "pitch_keycenter": 41,
+   "odd_vs_even_db": 0.0,
+   "half_vs_whole_db": -37.2
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_F2_v1_rr1_Mid.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 19.2,
+   "half_vs_whole_db": -50.5
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#0_v2_rr1_Mid.wav",
+   "pitch_keycenter": 34,
+   "odd_vs_even_db": -2.6,
+   "half_vs_whole_db": -41.4
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#1_v2_rr1_Mid.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": 0.5,
+   "half_vs_whole_db": -45.5
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#2_v2_rr1_Mid.wav",
+   "pitch_keycenter": 58,
+   "odd_vs_even_db": 12.4,
+   "half_vs_whole_db": -49.7
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_D#1_v2_rr1_Mid.wav",
+   "pitch_keycenter": 39,
+   "odd_vs_even_db": 6.2,
+   "half_vs_whole_db": -42.6
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_D2_v2_rr1_Mid.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 10.5,
+   "half_vs_whole_db": -42.7
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_F1_v2_rr1_Mid.wav",
+   "pitch_keycenter": 41,
+   "odd_vs_even_db": -0.1,
+   "half_vs_whole_db": -39.7
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_F2_v2_rr1_Mid.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 6.4,
+   "half_vs_whole_db": -52.6
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#0_v3_rr1_Mid.wav",
+   "pitch_keycenter": 34,
+   "odd_vs_even_db": -0.0,
+   "half_vs_whole_db": -37.7
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#1_v3_rr1_Mid.wav",
+   "pitch_keycenter": 46,
+   "odd_vs_even_db": -0.8,
+   "half_vs_whole_db": -43.3
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_A#2_v3_rr1_Mid.wav",
+   "pitch_keycenter": 58,
+   "odd_vs_even_db": 5.2,
+   "half_vs_whole_db": -52.5
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_D#1_v3_rr1_Mid.wav",
+   "pitch_keycenter": 39,
+   "odd_vs_even_db": 4.3,
+   "half_vs_whole_db": -39.0
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_D2_v3_rr1_Mid.wav",
+   "pitch_keycenter": 50,
+   "odd_vs_even_db": 5.5,
+   "half_vs_whole_db": -42.6
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_F1_v3_rr1_Mid.wav",
+   "pitch_keycenter": 41,
+   "odd_vs_even_db": -2.0,
+   "half_vs_whole_db": -40.0
+  },
+  {
+   "patch": "TubaSus.sfz",
+   "sample": "Tuba3_sus_F2_v3_rr1_Mid.wav",
+   "pitch_keycenter": 53,
+   "odd_vs_even_db": 2.8,
+   "half_vs_whole_db": -45.9
+  }
+ ],
+ "double_pitch": [],
+ "half_pitch": []
+}

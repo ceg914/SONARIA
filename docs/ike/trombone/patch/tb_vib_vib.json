@@ -1,0 +1,150 @@
+{
+ "schema": "ike.vibrato.v1",
+ "test": "PE-14",
+ "patch": "TromboneVib.sfz",
+ "patch_sha256": "9c77655235102365477ad91fd010726af6711e0647d71967a26352d1c4bffbac",
+ "script": "docs/ike/tools/ike_vibrato.py",
+ "script_sha256": "c0da089d12ec4c13483b39dc5009e2cb58135803c36bc5068793e64e6af54b44",
+ "thresholds": {
+  "present_extent_cents": 8.0,
+  "absent_extent_cents": 4.0,
+  "share": 0.5,
+  "band_hz": [
+   3.0,
+   10.0
+  ]
+ },
+ "summary": {
+  "vib": {
+   "recordings": 12,
+   "present": 4,
+   "absent": 0,
+   "unclear": 8,
+   "too_short": 0,
+   "median_rate_hz": 4.8,
+   "median_extent_cents": 12.1
+  }
+ },
+ "rows": [
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_A#1_v1_1.wav",
+   "pitch_keycenter": 46,
+   "verdict": "present",
+   "rate_hz": 5.4,
+   "extent_cents": 12.0,
+   "share": 0.68,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_A#2_v1_1.wav",
+   "pitch_keycenter": 58,
+   "verdict": "unclear",
+   "rate_hz": 4.7,
+   "extent_cents": 7.0,
+   "share": 0.63,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_C2_v1_1.wav",
+   "pitch_keycenter": 48,
+   "verdict": "present",
+   "rate_hz": 5.2,
+   "extent_cents": 8.1,
+   "share": 0.5,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_C3_v1_1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "unclear",
+   "rate_hz": 4.7,
+   "extent_cents": 8.0,
+   "share": 0.68,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_D#2_v1_1.wav",
+   "pitch_keycenter": 51,
+   "verdict": "unclear",
+   "rate_hz": 4.8,
+   "extent_cents": 7.4,
+   "share": 0.65,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_D#3_v1_1.wav",
+   "pitch_keycenter": 63,
+   "verdict": "unclear",
+   "rate_hz": 4.5,
+   "extent_cents": 6.3,
+   "share": 0.71,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_D3_v1_1.wav",
+   "pitch_keycenter": 62,
+   "verdict": "unclear",
+   "rate_hz": 4.7,
+   "extent_cents": 5.9,
+   "share": 0.52,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_F1_v1_1.wav",
+   "pitch_keycenter": 41,
+   "verdict": "present",
+   "rate_hz": 4.5,
+   "extent_cents": 18.5,
+   "share": 0.75,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_F2_v1_1.wav",
+   "pitch_keycenter": 53,
+   "verdict": "unclear",
+   "rate_hz": 4.5,
+   "extent_cents": 4.9,
+   "share": 0.34,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_G#1_v1_1.wav",
+   "pitch_keycenter": 44,
+   "verdict": "present",
+   "rate_hz": 4.5,
+   "extent_cents": 12.1,
+   "share": 0.55,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_G#2_v1_1.wav",
+   "pitch_keycenter": 56,
+   "verdict": "unclear",
+   "rate_hz": 4.9,
+   "extent_cents": 7.5,
+   "share": 0.52,
+   "seconds": 3.0
+  },
+  {
+   "folder": "vib",
+   "sample": "tenortbn_vib_G#2_v1_2.wav",
+   "pitch_keycenter": 56,
+   "verdict": "unclear",
+   "rate_hz": 4.7,
+   "extent_cents": 7.9,
+   "share": 0.59,
+   "seconds": 3.0
+  }
+ ]
+}
