@@ -82,7 +82,8 @@ def test_patch_statements_match_the_measurements():
 
 def test_listening_scores_are_raw_and_do_not_settle_the_pitch():
     r = load("timpani/listening_results.json")
-    assert load("timpani/listening_key.json")["status"] == r["status"] == "부분 실시"
+    assert load("timpani/listening_key.json")["status"] == r["status"] == "실시"
     assert [a["raw"] for a in r["answers"].values()] == ["T1: 4", "T2: 3", "T3: 4", "T4: 2", "T5: 3", "T6: 4", "T7: 4", "T8: 3"]
-    assert {k for k, a in r["answers"].items() if a["result"] == "소리별 판정 없음"} == {"T1", "T4", "T5"}  # 여러 소리에 점수가 하나
+    assert {k: set(a["by_sound"].values()) for k, a in r["answers"].items() if "by_sound" in a} == {"T1": {4}, "T4": {2}, "T5": {3}}  # 소리마다 같다고 답함
+    assert "답 없음" in r["answers"]["T2"]["limits"]
     assert load("timpani/patch/tp_vsco_hit.json")["tests"]["TP-01"]["result"] == "FAIL"  # 청취가 측정을 덮지 않는다

@@ -1,6 +1,6 @@
 {
  "schema": "ike.listening_key.v1",
- "status": "부분 실시",
+ "status": "실시",
  "level": "소리마다 봉우리를 -6 dBFS로 맞춤. 묶음 사이의 크기는 견주지 않는다",
  "files": {
   "T1": {

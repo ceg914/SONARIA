@@ -10,7 +10,7 @@
   {"id": "PRC-03", "statement": "친 뒤에는 힘을 더하지 않으므로 소리가 줄어든다", "claims": ["TMP-I-039"], "status": {"timpani": "팀파니에서 조건부"}, "watch": "울림이 이어진다는 말만 확인했다. 줄어드는 시간은 모른다. 활로 켜는 타악기도 있다", "common": false},
   {"id": "PRC-04", "statement": "손이나 천을 대어 울림을 멈추거나 줄인다", "claims": ["TMP-I-037", "TMP-I-038"], "status": {"timpani": "팀파니에서 확인"}, "watch": "튜블러 벨이나 첼레스타처럼 페달 댐퍼가 있는 악기는 방법이 다를 수 있다", "common": false},
   {"id": "PRC-05", "statement": "이어지는 소리는 빠르게 되풀이해 쳐서 만든다", "claims": ["TMP-I-033"], "status": {"timpani": "팀파니에서 확인"}, "watch": "롤의 방법과 빠르기는 악기마다 다르다", "common": false},
-  {"id": "PRC-06", "statement": "같은 음을 되풀이할 때 샘플 변주가 없으면 기계처럼 들릴 수 있다", "claims": [], "measured_in": ["docs/ike/timpani/patch/patch_claims.json"], "status": {"timpani": "보류"}, "watch": "파형이 같다는 것만 쟀다. 그렇게 들리는지는 청취(T4)를 해야 안다. 악기가 아니라 음원의 이야기다", "common": false},
+  {"id": "PRC-06", "statement": "같은 음을 되풀이할 때 샘플 변주가 없으면 기계처럼 들릴 수 있다", "claims": [], "measured_in": ["docs/ike/timpani/patch/patch_claims.json"], "status": {"timpani": "보류"}, "watch": "파형이 같다는 것만 쟀다. 청취 T4에서 변주 하나와 둘이 똑같이 2점이라 변주의 효과를 확인하지 못했다. 악기가 아니라 음원의 이야기다", "common": false},
   {"id": "PRC-07", "statement": "치지 않은 악기나 몸통이 함께 울린다", "claims": ["TMP-I-041"], "status": {"timpani": "보류"}, "watch": "치지 않은 북의 울림은 백과뿐이다. 케틀 속 공기의 몫(TMP-I-013)은 다른 이야기다", "common": false}
  ],
  "other_instruments": {"Royal Orchestra": {"튜블러 벨": "미확인"}, "Celestial Chimes": "팩의 모든 악기가 미확인"},
