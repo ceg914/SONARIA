@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 r = json.loads(Path('build/p2e2_usage.json').read_text()); ck = [json.loads(x) for x in Path('build/p2e2_checks.jsonl').read_text().split('\n') if x]; H = 0
 A = {k.split(':')[1]: v for k, v in r['agents'].items()}; m, ind = r['main']['new_tokens'], r['agents_total']['new_tokens']; tot = H + m + ind; f = lambda n: f'{n:,}'
-g = lambda *ks: sum(A[k]['new_tokens'] for k in ks); lim = [('목표', 1000000, tot), ('독립 검토', 610000, ind), ('본 작업 중단선', 1150000, next(c['total'] for c in ck if c['t'] == '둘째 재검토 직전') + g('p2e2_reread2')), ('절대 상한', 1400000, tot)]
+g = lambda *ks: sum(A[k]['new_tokens'] for k in ks); lim = [('목표', 1000000, tot), ('독립 검토', 610000, ind), ('본 작업 중단선', 1150000, next(c['total'] for c in ck if c['t'] == '둘째 재검토 직전') + g('p2e2_reread2', 'p2e2_reread2_failed')), ('절대 상한', 1400000, tot)]
 json.dump(dict(schema='ike.stage_usage.v1', stage='P2-E2', date='2026-12-25', unit='새 토큰(입력, 캐시에 새로 쓴 것, 출력)', handover_estimate=H, main=r['main'], sessions=A, independent_total=ind, total=tot, limits={a: b for a, b, _ in lim}, checkpoints=ck), open('docs/ike/common/p2e2_usage.json', 'w'), ensure_ascii=False, indent=1)
 N = dict(p2e2_blind_trombone='블라인드(트롬본)', p2e2_blind_tuba='블라인드(튜바)', p2e2_compare='비교 검토(두 악기)', p2e2_reread='재검토', p2e2_reread2='둘째 재검토', p2e2_reread2_failed='둘째 재검토(파일을 못 찾고 끝남)')
 over = tot - 1000000
@@ -32,7 +32,7 @@ Path('docs/ike/IKE_P2E2_USAGE_REPORT.md').write_text(f"""# P2-E2 사용량 보�
 |---|---|---|---|
 """ + '\n'.join(f"| {c['t']} | {f(c['total'])} | {f(c['next'])} | {'예' if c['may_start'] else '아니오'} |" for c in ck) + f"""
 
-계획의 식은 합계와 다음 일에 재검토 몫 7만을 더해 115만과 견주는 것이다. 재검토를 시작할 때부터는 그 몫을 쓰는 중이라 더하지 않았다. 
+합계와 다음 일의 어림에 뒤에 남은 검토 몫(블라인드 전 7만, 비교 검토 전 10만, 재검토 전 4만)을 더해 115만과 견주었다. 둘째 재검토부터는 더할 몫이 없다.
 
 ## 어림과 견주면
 

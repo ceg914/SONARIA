@@ -1,0 +1,155 @@
+{
+ "schema": "ike.stage_usage.v1",
+ "stage": "P2-E2",
+ "date": "2026-12-25",
+ "unit": "새 토큰(입력, 캐시에 새로 쓴 것, 출력)",
+ "handover_estimate": 0,
+ "main": {
+  "responses": 58,
+  "start_context": 272858,
+  "last_context": 354388,
+  "new_tokens": 720422,
+  "output_tokens": 115183,
+  "cache_read": 15983877
+ },
+ "sessions": {
+  "p2e2_blind_trombone": {
+   "started": "2026-12-25T09:07:27.955Z",
+   "type": "ike_session",
+   "description": "P2-E2 블라인드 trombone",
+   "tool_uses": 10,
+   "responses": 4,
+   "start_context": 5130,
+   "last_context": 59085,
+   "new_tokens": 61977,
+   "output_tokens": 14593,
+   "cache_read": 85770
+  },
+  "p2e2_blind_tuba": {
+   "started": "2026-12-25T09:07:27.960Z",
+   "type": "ike_session",
+   "description": "P2-E2 블라인드 tuba",
+   "tool_uses": 10,
+   "responses": 4,
+   "start_context": 5128,
+   "last_context": 61727,
+   "new_tokens": 64348,
+   "output_tokens": 14997,
+   "cache_read": 88000
+  },
+  "p2e2_compare": {
+   "started": "2026-12-25T09:16:38.964Z",
+   "type": "ike_session",
+   "description": "p2e2_compare",
+   "tool_uses": 22,
+   "responses": 7,
+   "start_context": 6835,
+   "last_context": 116410,
+   "new_tokens": 137532,
+   "output_tokens": 35414,
+   "cache_read": 308150
+  },
+  "p2e2_reread": {
+   "started": "2026-12-25T09:21:23.815Z",
+   "type": "ike_session",
+   "description": "p2e2_reread",
+   "tool_uses": 3,
+   "responses": 4,
+   "start_context": 5175,
+   "last_context": 51983,
+   "new_tokens": 49291,
+   "output_tokens": 15640,
+   "cache_read": 18590
+  },
+  "p2e2_reread2_failed": {
+   "started": "2026-12-25T09:23:19.213Z",
+   "type": "ike_session",
+   "description": "p2e2_reread2",
+   "tool_uses": 2,
+   "responses": 3,
+   "start_context": 5063,
+   "last_context": 6090,
+   "new_tokens": 3389,
+   "output_tokens": 847,
+   "cache_read": 13056
+  },
+  "p2e2_reread2": {
+   "started": "2026-12-25T09:23:35.697Z",
+   "type": "ike_session",
+   "description": "p2e2_reread2",
+   "tool_uses": 1,
+   "responses": 2,
+   "start_context": 5063,
+   "last_context": 15034,
+   "new_tokens": 10082,
+   "output_tokens": 6374,
+   "cache_read": 10015
+  }
+ },
+ "independent_total": 326619,
+ "total": 1047041,
+ "limits": {
+  "목표": 1000000,
+  "독립 검토": 610000,
+  "본 작업 중단선": 1150000,
+  "절대 상한": 1400000
+ },
+ "checkpoints": [
+  {
+   "t": "계획 전",
+   "next": 40000,
+   "measured": 232573,
+   "total": 232573,
+   "expected": 342573,
+   "may_start": true
+  },
+  {
+   "t": "블라인드 전",
+   "next": 130000,
+   "measured": 270817,
+   "total": 270817,
+   "expected": 470817,
+   "may_start": true
+  },
+  {
+   "t": "주장 쓰기 전",
+   "next": 60000,
+   "measured": 454615,
+   "total": 454615,
+   "expected": 584615,
+   "may_start": true
+  },
+  {
+   "t": "비교 검토 전",
+   "next": 125000,
+   "measured": 689173,
+   "total": 689173,
+   "expected": 914173,
+   "may_start": true
+  },
+  {
+   "t": "재검토 전",
+   "next": 60000,
+   "measured": 893988,
+   "total": 893988,
+   "expected": 993988,
+   "may_start": true
+  },
+  {
+   "t": "둘째 재검토 직전",
+   "next": 20000,
+   "measured": 950069,
+   "total": 950069,
+   "expected": 970069,
+   "may_start": true
+  },
+  {
+   "t": "보고 직전",
+   "next": 20000,
+   "measured": 1047041,
+   "total": 1047041,
+   "expected": 1067041,
+   "may_start": true
+  }
+ ]
+}

@@ -10,7 +10,7 @@
 - 금관 공통 지식을 정했다. 열 후보 중 BRS-01과 BRS-05만 `common`이 참이다. `common/brass.json`은 `ike.family_candidates.v3`이다.
 - 프로토콜과 음원 명세는 4판 그대로다. `ike_brass_probe.py`는 재기 전에 고쳤다(TD-67 닫음).
 - 새 도구: `ike_low_brass_rules.py`, `ike_low_brass_listening.py`. `schema/ike_voice_states.json`에 두 악기를 더했다.
-- 새 기술 부채 TD-68~70. 생성 스크립트는 `archive/p2e2_build/`에 있다.
+- 새 기술 부채 TD-68~71(TD-71은 본체 엔진 시험의 세그폴트 한 번). 생성 스크립트는 `archive/p2e2_build/`에 있다.
 
 ## P2-E1 (2026-12-25)
 
