@@ -1,0 +1,188 @@
+{
+ "schema": "ike.vibrato.v1",
+ "test": "PE-14",
+ "patch": "TrumpetStraightMuteSus.sfz",
+ "patch_sha256": "d6ea554e9de89467a1a68daa0f71ce85e349c26d27c74f68aa18172c67582214",
+ "script": "docs/ike/tools/ike_vibrato.py",
+ "script_sha256": "c0da089d12ec4c13483b39dc5009e2cb58135803c36bc5068793e64e6af54b44",
+ "thresholds": {
+  "present_extent_cents": 8.0,
+  "absent_extent_cents": 4.0,
+  "share": 0.5,
+  "band_hz": [
+   3.0,
+   10.0
+  ]
+ },
+ "summary": {
+  "straightM-sus": {
+   "recordings": 16,
+   "present": 0,
+   "absent": 12,
+   "unclear": 4,
+   "too_short": 0
+  }
+ },
+ "rows": [
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_A#2_v1_rr1.wav",
+   "pitch_keycenter": 58,
+   "verdict": "unclear",
+   "rate_hz": 4.4,
+   "extent_cents": 4.2,
+   "share": 0.15,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_A#2_v3_rr1.wav",
+   "pitch_keycenter": 58,
+   "verdict": "unclear",
+   "rate_hz": 4.3,
+   "extent_cents": 5.0,
+   "share": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_A#3_v1_rr1.wav",
+   "pitch_keycenter": 70,
+   "verdict": "absent",
+   "rate_hz": 3.7,
+   "extent_cents": 3.2,
+   "share": 0.3,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_A#3_v3_rr1.wav",
+   "pitch_keycenter": 70,
+   "verdict": "absent",
+   "rate_hz": 3.0,
+   "extent_cents": 2.2,
+   "share": 0.44,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_A4_v1_rr1.wav",
+   "pitch_keycenter": 81,
+   "verdict": "absent",
+   "rate_hz": 3.0,
+   "extent_cents": 3.2,
+   "share": 0.37,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_A4_v3_rr1.wav",
+   "pitch_keycenter": 81,
+   "verdict": "absent",
+   "rate_hz": 3.2,
+   "extent_cents": 1.4,
+   "share": 0.31,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_C3_v1_rr1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "absent",
+   "rate_hz": 3.3,
+   "extent_cents": 2.6,
+   "share": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_C3_v3_rr1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "unclear",
+   "rate_hz": 3.1,
+   "extent_cents": 4.1,
+   "share": 0.27,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_D3_v1_rr1.wav",
+   "pitch_keycenter": 62,
+   "verdict": "absent",
+   "rate_hz": 6.5,
+   "extent_cents": 1.2,
+   "share": 0.03,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_D3_v3_rr1.wav",
+   "pitch_keycenter": 62,
+   "verdict": "absent",
+   "rate_hz": 3.7,
+   "extent_cents": 2.1,
+   "share": 0.33,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_D4_v1_rr1.wav",
+   "pitch_keycenter": 74,
+   "verdict": "absent",
+   "rate_hz": 3.1,
+   "extent_cents": 2.1,
+   "share": 0.46,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_D4_v3_rr1.wav",
+   "pitch_keycenter": 74,
+   "verdict": "absent",
+   "rate_hz": 3.6,
+   "extent_cents": 4.0,
+   "share": 0.5,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_F4_v1_rr1.wav",
+   "pitch_keycenter": 77,
+   "verdict": "absent",
+   "rate_hz": 3.9,
+   "extent_cents": 3.3,
+   "share": 0.38,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_F4_v3_rr1.wav",
+   "pitch_keycenter": 77,
+   "verdict": "absent",
+   "rate_hz": 4.8,
+   "extent_cents": 1.3,
+   "share": 0.14,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_G3_v1_rr1.wav",
+   "pitch_keycenter": 67,
+   "verdict": "unclear",
+   "rate_hz": 3.0,
+   "extent_cents": 5.2,
+   "share": 0.62,
+   "seconds": 3.0
+  },
+  {
+   "folder": "straightM-sus",
+   "sample": "Sum_SHTrumpet_straightM-sus_G3_v3_rr1.wav",
+   "pitch_keycenter": 67,
+   "verdict": "absent",
+   "rate_hz": 3.2,
+   "extent_cents": 2.4,
+   "share": 0.37,
+   "seconds": 3.0
+  }
+ ]
+}

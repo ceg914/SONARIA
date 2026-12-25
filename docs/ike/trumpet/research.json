@@ -1,0 +1,2525 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "trumpet",
+ "profile_id": "profile.trumpet.b_flat_valved",
+ "default_subject": "표준 B♭ 밸브 트럼펫",
+ "revision": 1,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-25",
+   "what": "본 조사 1판. 비교 검토 전"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/trumpet/blind.json": "facc45f477de2cc3b36722db9cb8becc3f9469af2ba9083c74479246813fc191",
+   "docs/ike/trumpet/blind_questions.json": "6d91e3a9755eb1819a4432bf28c4ebd200307b90dd1a1d8729125744c2c2c1e0",
+   "docs/ike/common/brass_source_pool.json": "3425b68c6721e7cc9ba8f1887470a80470fef8079b058df00f69ab5354841d1b"
+  },
+  "git_commit": "62c4731"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-HUG-SECTION-BRASS",
+   "title": "The Orchestra: A User's Manual — section_brass (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/section_brass.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_section_brass",
+   "text_sha256": "8d10236a9425a850b4d1ffc7241c3cb83d05dc25333a4f708dbb9c611042decf"
+  },
+  {
+   "source_id": "SRC-HUG-TRUMPET-ARTICULATIONS",
+   "title": "The Orchestra: A User's Manual — trumpet_articulations (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trumpet_articulations.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trumpet_articulations",
+   "text_sha256": "c58b9c1e590038af987077c57e38c8428684ee2fb4a3b67fd147da2839bae8e2"
+  },
+  {
+   "source_id": "SRC-HUG-TRUMPET-EFFECTS",
+   "title": "The Orchestra: A User's Manual — trumpet_effects (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trumpet_effects.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trumpet_effects",
+   "text_sha256": "4aa08ff742da08abfd3cbb4a0091bbc93a5f6d6d4a0fd134d1517d875bc12311"
+  },
+  {
+   "source_id": "SRC-HUG-TRUMPET-EXTENDED",
+   "title": "The Orchestra: A User's Manual — trumpet_extended (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trumpet_extended.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trumpet_extended",
+   "text_sha256": "e3b5ca84a0d0b220e60a85ea24f88e4b7d8f6e337afe6ea56db254911de37f3b"
+  },
+  {
+   "source_id": "SRC-HUG-TRUMPET-MUTES",
+   "title": "The Orchestra: A User's Manual — trumpet_mutes (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trumpet_mutes.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trumpet_mutes",
+   "text_sha256": "90a5580699d29001e798175257bdd5b9a4d71fa26376968db1b90c576eae42fe"
+  },
+  {
+   "source_id": "SRC-HUG-TRUMPET-RANGE",
+   "title": "The Orchestra: A User's Manual — trumpet_range (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trumpet_range.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trumpet_range",
+   "text_sha256": "c325a84ef792226252c81fceffeaf87a0a401f7d65a1611a20b1e99c0d700720"
+  },
+  {
+   "source_id": "SRC-HUG-TRUMPETS",
+   "title": "The Orchestra: A User's Manual — trumpets (Andrew Hugill)",
+   "url": "https://andrewhugill.com/OrchestraManual/trumpets.html",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "hug_trumpets",
+   "text_sha256": "066c474f0ea7131971e5ff9d0efb95b4087e34a6dd7bd0362fc36f59e48a3ef0"
+  },
+  {
+   "source_id": "SRC-HYP-BRASSA2",
+   "title": "HyperPhysics — brassa2 (C. R. Nave, Georgia State University)",
+   "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Music/brassa2.html",
+   "kind": "secondary",
+   "origin_group": "hyperphysics",
+   "accessed": "2026-12-25",
+   "cache_stem": "hyp_brassa2",
+   "text_sha256": "3a340993b0646ad4deea6fb98b7e614df06e77fa841837ec728b852b80d381a1"
+  },
+  {
+   "source_id": "SRC-HYP-TRUMPET",
+   "title": "HyperPhysics — trumpet (C. R. Nave, Georgia State University)",
+   "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Music/trumpet.html",
+   "kind": "secondary",
+   "origin_group": "hyperphysics",
+   "accessed": "2026-12-25",
+   "cache_stem": "hyp_trumpet",
+   "text_sha256": "827da64196ae4b85c50928c06a8e01b2edb394f27472c817fe26475a5a46a06b"
+  },
+  {
+   "source_id": "SRC-PHIL-TRUMPET",
+   "title": "Trumpet — Philharmonia Orchestra",
+   "url": "https://philharmonia.co.uk/resources/instruments/trumpet/",
+   "kind": "secondary",
+   "origin_group": "philharmonia",
+   "accessed": "2026-12-25",
+   "cache_stem": "phil_trumpet",
+   "text_sha256": "21ebad7ad55b04b1ad07e9deedc4d812a78e1c10bb6ab6cb2f083f42e43c52e0"
+  },
+  {
+   "source_id": "SRC-ST-08A",
+   "title": "HMU397 notes 08a (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_08a.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-25",
+   "cache_stem": "st_08a",
+   "text_sha256": "944a6fb328c620411fdc7f4706f5780d1a8e6186fc614ef548deae67872c7f5d"
+  },
+  {
+   "source_id": "SRC-ST-10",
+   "title": "HMU397 notes 10 (A. Brick, Stevens)",
+   "url": "https://personal.stevens.edu/~abrick/orchestration1/files/HMU397_notes_10.html",
+   "kind": "secondary",
+   "origin_group": "stevens",
+   "accessed": "2026-12-25",
+   "cache_stem": "st_10",
+   "text_sha256": "0fa93f30ce51c1740ddeb7df3abbd367b8696f3fceffa51885e97b77772b85bf"
+  },
+  {
+   "source_id": "SRC-TOR-INTRODUCTION",
+   "title": "Brass | introduction — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/brass/introduction",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-25",
+   "cache_stem": "tor_introduction",
+   "text_sha256": "374ed8bb47538f05ac2c716a4b40314d295d1f4ccfb5ef7384ef82938752e1ee"
+  },
+  {
+   "source_id": "SRC-TOR-TRUMPET",
+   "title": "Brass | trumpet — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/brass/trumpet",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-25",
+   "cache_stem": "tor_trumpet",
+   "text_sha256": "101669d3eb0fed796d9cc6d8c990b027253b6787a504e1e746988841d5ab1529"
+  },
+  {
+   "source_id": "SRC-TORMOD-OM-TRUMPET",
+   "title": "Trumpet — Orchestre Métropolitain, Timbre and Orchestration Resource",
+   "url": "https://timbreandorchestration.org/tor/modules/instruments/resources/trumpet/orchestre-metropolitain-2c53a-b6y3w-5tdhe-75nrb",
+   "kind": "secondary",
+   "origin_group": "orchestre_metropolitain",
+   "accessed": "2026-12-25",
+   "cache_stem": "tormod_om_trumpet",
+   "text_sha256": "da0c3357cdaaa72d72ab41434423d47946de7c60ca3efbae684f39f08c135b67"
+  },
+  {
+   "source_id": "SRC-WIKI-TRUMPET",
+   "title": "Trumpet — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trumpet",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-25",
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1391202863",
+   "cache_stem": "wiki_Trumpet",
+   "text_sha256": "50c165607d4712a29c8695f65c733c1f211b146dd2e1f76f49dfc9e6fda73500"
+  },
+  {
+   "source_id": "SRC-YAM-TR-MECHANISM002",
+   "title": "Musical Instrument Guide: Trumpet — mechanism002 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trumpet/mechanism/mechanism002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_mechanism002",
+   "text_sha256": "0eb464132e8371c87f49d421cebac0101a6a8dfb60bd6d1efebed382ba07a34a"
+  },
+  {
+   "source_id": "SRC-YAM-TR-PLAY",
+   "title": "Musical Instrument Guide: Trumpet — play (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trumpet/play/",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_play",
+   "text_sha256": "00b8eda4f58abbfb73d925fd61e6e9c97e0e76ce029e13c6989efc70b48fdacf"
+  },
+  {
+   "source_id": "SRC-YAM-TR-TRIVIA007",
+   "title": "Musical Instrument Guide: Trumpet — trivia007 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trumpet/trivia/trivia007.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-25",
+   "cache_stem": "yam_tr_trivia007",
+   "text_sha256": "e6c74ef67f30419fbade448211d7f37b7bb474dd2a4a087064b55d7afc0e7952"
+  }
+ ],
+ "subject_terms": [
+  "trumpet",
+  "trumpets",
+  "trumpeter",
+  "trumpeters",
+  "brass"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "brassy",
+   "label": "쿠이브레(brassy)",
+   "instrument_claim": "TRP-I-014",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "staccato",
+   "label": "스타카토",
+   "instrument_claim": "TRP-I-019",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "multi_tonguing",
+   "label": "더블·트리플 텅잉",
+   "instrument_claim": "TRP-I-020",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "legato",
+   "label": "레가토·슬러",
+   "instrument_claim": "TRP-I-021",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "trill",
+   "label": "밸브 트릴",
+   "instrument_claim": "TRP-I-022",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "shake",
+   "label": "셰이크",
+   "instrument_claim": "TRP-I-023",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "glissando",
+   "label": "글리산도",
+   "instrument_claim": "TRP-I-024",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "flutter",
+   "label": "플러터 텅잉",
+   "instrument_claim": "TRP-I-025",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "vibrato",
+   "label": "비브라토",
+   "instrument_claim": "TRP-I-026",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  },
+  {
+   "technique": "mute",
+   "label": "약음기",
+   "instrument_claim": "TRP-I-027",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "yes",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "TRP-I-001",
+   "layer": "physical",
+   "profile_field": "transposition_semitones",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "B♭ 트럼펫은 적는 음보다 장2도(반음 2개) 낮은 음이 난다.",
+   "scope": "B♭ 트럼펫. C 트럼펫은 적는 대로 난다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HYP-TRUMPET",
+     "locator": "본문 348번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Music for all models is written as if they were C trumpets (written C sounds B-flat for a B-flat trumpet).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10335번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range = F#2-E5 (Where the Bb Trumpet sounds M2 lower).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 적는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 10204번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The most common type is the B♭ trumpet, a transposing instrument that sounds a whole step lower than written.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": -2,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR01",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-002",
+   "layer": "physical",
+   "profile_field": "range_general_midi[0]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "밸브만으로 내는 가장 낮은 음은 적는 음 F♯3, 나는 음 E3(52)이다. 페달 톤은 넣지 않은 값이다.",
+   "scope": "B♭ 트럼펫, 조율관을 늘이지 않은 보통 상태",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-RANGE",
+     "locator": "본문 161번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The written range of the trumpets is F#3 - E6.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10335번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range = F#2-E5 (Where the Bb Trumpet sounds M2 lower).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 적는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 19299번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The standard trumpet range extends from the F♯ below middle C (F♯3) to the high C (C6) two octaves above middle C.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
+    },
+    {
+     "source_id": "SRC-PHIL-TRUMPET",
+     "locator": "본문 1547번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Frequency Range 164 Hz – 1.0 kHz",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "진동수. 164 Hz는 나는 음 E3",
+     "note": "hug와 같은 단체"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "185 Hz(F♯3)를 가장 낮은 음의 진동수로 적음",
+     "source": "HyperPhysics",
+     "reason": "적는 음 F♯3의 진동수를 그대로 적은 것으로 보인다. 같은 쪽이 적는 C가 B♭으로 난다고 하므로 나는 음은 E3이다",
+     "resolved": true
+    }
+   ],
+   "verdict": "approved",
+   "approved_value": 52,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR02",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "조율관을 움직여 적는 음 F3을 내는 악기도 있다(Philharmonia)"
+  },
+  {
+   "id": "TRP-I-003",
+   "layer": "physical",
+   "profile_field": "range_general_midi[1]",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음역의 위끝을 적는 음 E6, 나는 음 D6(86)으로 적은 자료가 둘 있다. 누구나 편하게 내는 음은 아니다.",
+   "scope": "B♭ 트럼펫",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-RANGE",
+     "locator": "본문 161번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The written range of the trumpets is F#3 - E6.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10335번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Range = F#2-E5 (Where the Bb Trumpet sounds M2 lower).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 적는 음. 한 옥타브 올려 읽는다"
+    },
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 4383번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "There is no specifically defined top to the range, but the sound quality begins to lose its roundness above written C6, and most orchestral players are not comfortable above D6.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음",
+     "note": "정해진 위끝이 없다고 함"
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 19417번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "It is possible to play higher notes on the instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "적는 음 C6",
+     "source": "Wikipedia",
+     "reason": "표준 음역의 위끝. 더 높은 음도 낼 수 있다고 적음",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": 86,
+   "conditions": [
+    "정해진 물리적 위끝이 아니다. 연주자에 따라 달라진다(TOR)",
+    "적는 음 C6 위에서는 둥근 소리가 줄고, 대부분의 관현악 주자는 적는 음 D6 위를 편하게 여기지 않는다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR02",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-004",
+   "layer": "performance",
+   "profile_field": "range_recommended_midi",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "가장 유연하고 날렵한 음역은 적는 음 C4~G5, 나는 음 B♭3~F5(58~77)이다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 3984번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In most of its written range, from C4 to G5, the trumpet is a model of flexibility and agility.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10684번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "The middle register is manageable at all dynamics for professionals.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "음높이를 말하지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR02",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TRP-I-005",
+   "layer": "performance",
+   "profile_field": "physical_limits.extreme_high",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "재즈 리드 주자나 세션 연주자는 보통의 위끝보다 훨씬 높은 음도 낸다. 관현악 주자에게 기대할 음역은 아니다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식). 전문 연주자",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 4589번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "jazz lead trumpet players, using a different mouthpiece, technique and attitude about tone, regularly play in the octave above the staff — G6 is no longer a rarity.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
+    },
+    {
+     "source_id": "SRC-YAM-TR-TRIVIA007",
+     "locator": "본문 656번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In fact, performances by session musicians often extend in range up to an octave higher than the high B♭ more generally considered to be the instrument's highest note.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "보표의 자리로 적음. 적는 음인지 밝히지 않아 숫자로 옮기지 않는다"
+    },
+    {
+     "source_id": "SRC-HUG-TRUMPET-RANGE",
+     "locator": "본문 208번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "At loud dynamics, the Bb trumpet can reach written F6 and F#6.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 적는 음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "주자에 따라 더 높음",
+   "conditions": [
+    "재즈 리드·세션 연주자의 이야기다. TOR는 마우스피스와 주법이 다르다고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR03",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-006",
+   "layer": "performance",
+   "profile_field": "physical_limits.pedal_tone",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "표준 음역 아래의 페달 톤도 낼 수 있지만 내기 어렵다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HYP-TRUMPET",
+     "locator": "본문 2329번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "While the pedal tone of the trumpet can be demonstrated, it is much harder to play than with the trombone and other bass brass instruments and is not considered to be as useful, musically.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 16237번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Each overtone series on the trumpet begins with the first overtone—the fundamental of each overtone series cannot be produced except as a pedal tone.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR03",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TRP-I-007",
+   "layer": "physical",
+   "profile_field": "polyphony",
+   "tier": "T1",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "불면서 노래하거나 배음을 갈라 두 음을 함께 내는 특수 주법(멀티포닉스)이 있다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-EXTENDED",
+     "locator": "본문 580번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Multiphonics achieved by singing into the instrument are possible, but not as effective on the trumpet as on larger bore instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 15519번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Growl, Multiphonics, Ghost-Tongue Doit",
+     "excerpt_type": "heading",
+     "found_by": "research",
+     "note": "효과 이름만 있음"
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 22578번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Split tone: Trumpeters can produce more than one tone simultaneously by vibrating the two lips at different speeds.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR04",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "두 음을 함께 낼 수 있다고 설명하는 비백과 단체 하나 더. 한 번에 한 음이라고 직접 말하는 자료도 찾지 못함",
+   "notes": "단선율로도 다성으로도 정하지 않는다"
+  },
+  {
+   "id": "TRP-I-008",
+   "layer": "physical",
+   "profile_field": "physical_limits.sound_source",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "입술을 마우스피스에 대고 떨어 소리를 낸다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TR-PLAY",
+     "locator": "본문 521번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "If your lips vibrate as the instrument emits a buzzing sound, you're doing well.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HYP-BRASSA2",
+     "locator": "본문 314번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Besides providing the place for the player's lips to vibrate, the mouthpiece lowers the high resonances of the instrument (the mouthpiece effect).",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "금관 전체"
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 6623번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "brass players \"buzz\" their lips.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets: Bb and C most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27355번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Producing a brass tone and frequently changing tension to adjust pitch is hard work for the lips.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "입술 떨림",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR05",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-009",
+   "layer": "physical",
+   "profile_field": "physical_limits.pitch_selection",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "음높이는 밸브로 정한 관 길이와, 입술로 고른 배음 두 가지로 정해진다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TR-MECHANISM002",
+     "locator": "본문 1073번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "In general, the longer the tube, the lower the note.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY",
+     "locator": "본문 1055번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When playing a trumpet, you can change the sound it produces just by how your lips vibrate when blowing—no fingers required.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 2094번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "2) The particular partial in the harmonic series of that fundamental, selected by the player’s embouchure.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 7418번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The player can select the pitch from a range of overtones or harmonics by changing the lip aperture and tension (known as the embouchure).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "관 길이 × 배음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR06",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-010",
+   "layer": "physical",
+   "profile_field": "structure.valves",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "밸브는 보통 세 개다. 누르면 관이 길어져 음이 1번은 온음, 2번은 반음, 3번은 온음 반만큼 낮아진다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TR-MECHANISM002",
+     "locator": "본문 1126번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The structure of the trumpet enables the note to be lowered by one tone by pressing the first valve, by a semitone by pressing the second valve, and by one and a half tones by pressing the third valve.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HYP-TRUMPET",
+     "locator": "본문 20번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The modern trumpet has three valves and a bore that is partly cylindrical, partly conical.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "valve_1": -2,
+    "valve_2": -1,
+    "valve_3": -3
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR07",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 4번 밸브 / 범위: 받아 둔 본문 106개 / 결과: 23곳. 네 번째 밸브는 피콜로와 호른의 이야기다. 표준 트럼펫은 셋으로 적는다"
+  },
+  {
+   "id": "TRP-I-011",
+   "layer": "physical",
+   "profile_field": "physical_limits.valve_combination",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "밸브를 함께 누르면 더한 길이가 정확히 맞지 않아 음정이 어긋난다. 1번과 3번, 셋을 다 누른 음은 높게 난다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 4987번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It’s too long when used by itself (so it will sound flat) and too short when used with the first valve (it must be “lipped down” — see below) and much too short when all three are used (a tuning slide is necessary).",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-HYP-TRUMPET",
+     "locator": "본문 1372번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Note that valves 1 and 2 depressed together lengthen the tube by 26.5 cm and are not equivalent to a minor third.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 17363번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Extending the third valve slide when using the fingerings 1–3 or 1-2-3 further lowers the pitch slightly to improve intonation.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "조합하면 음이 높아짐",
+   "conditions": [
+    "연주자가 조율관과 입술로 고친다. 고친 뒤의 음이 틀린다는 뜻은 아니다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR07",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-012",
+   "layer": "performance",
+   "profile_field": "expression.timbre.low",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "적는 음 F♯3~C4쯤의 가장 낮은 음역은 몸집과 윤기가 모자라고 둔하다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 4754번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The bottom tritone of the trumpet’s range lacks body and luster, but this range can be used to fill out the sonority of quiet passages",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10809번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Dull, non descript (F#2-B2)",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "pitch_convention": "C3 = 가운데 도(같은 강의록의 06b쪽 등에 밝힘). 적는 음. 한 옥타브 올려 읽는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "둔하고 윤기가 적음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR08",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "이 음역에는 대신 쓸 운지가 없어 트릴과 빠른 악구를 조심하라고 한다(TOR)"
+  },
+  {
+   "id": "TRP-I-013",
+   "layer": "performance",
+   "profile_field": "expression.timbre.high",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "높을수록 소리가 커진다. 보표 위에서는 여리게 불기가 매우 어렵다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 4321번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Above the staff, playing quietly or subtly is very difficult.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10528번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the highest register, the instrument requires a lot of air pressure to achieve the note and in the lowest register it is difficult to control the pitch.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 10874번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Brilliant and Strident (B5-E5)",
+     "excerpt_type": "table_value",
+     "found_by": "research",
+     "note": "표의 옥타브가 서로 어긋나 경계는 쓰지 않는다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "보표 위는 여리게 불기 어려움",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR08",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-014",
+   "layer": "performance",
+   "profile_field": "expression.timbre.dynamic",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "거칠고 날카로운 \"brassy\" 소리(쿠이브레)는 f 이상에서만 난다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 26629번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "One other common timbre modification in brass is the “brassy” tone — harsh, and stridently brilliant, only possible at dynamic levels of f and above.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "note": "금관 전체를 말함. 한계(limit)에는 세지 않는다",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-HUG-TRUMPET-EFFECTS",
+     "locator": "본문 962번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "A brassy sound. Notated with a verbal instruction.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "셈여림을 말하지 않음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR08",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "한계(limit)는 이 악기를 직접 말하는 비백과 단체 둘이 필요",
+   "technique": "brassy"
+  },
+  {
+   "id": "TRP-I-015",
+   "layer": "performance",
+   "profile_field": "breath",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "숨을 쉴 자리를 악보에 두어야 한다. 낮은 음과 센 소리가 숨을 더 쓴다.",
+   "scope": "금관 전체를 말하는 자료",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 6901번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The composer/orchestrator must allow enough time for breath and must not overwrite to a point of extreme physical excertion.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets: Bb and C most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27144번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Low notes use more air than high notes.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27278번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "f passages will require twice as many breaths (per time unit) as p passages.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "쉴 자리가 필요. 낮은 음과 f가 숨을 더 씀",
+   "conditions": [
+    "금관 전체를 말하는 자료만 있음. 트럼펫 한 종의 값이 아니다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR09",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-016",
+   "layer": "performance",
+   "profile_field": "breath.duration",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "한 숨에 이어 불 수 있는 시간.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-RANGE",
+     "locator": "본문 629번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Longest possible notes",
+     "excerpt_type": "heading",
+     "found_by": "research",
+     "note": "소리 파일로만 있고 글에 초가 없음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR09",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "초나 마디로 적은 비백과 단체 둘"
+  },
+  {
+   "id": "TRP-I-017",
+   "layer": "performance",
+   "profile_field": "difficulty.endurance",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "높은 음은 특히 힘들고 지친다. 쉬는 자리가 다른 악기보다 더 중요하다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 5537번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "High notes are especially taxing: what might be relatively easy for one measure becomes nearly impossible if continued over 15 seconds; large or regular leaps can add significantly to the difficulty of a passage",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27518번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Periods of rest are far more essential for brass than for other instruments!",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-ST-08A",
+     "locator": "본문 6766번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is important to note that the brass instruments require much more air and is much more physically taxing than the wind instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "Trumpets: Bb and C most common.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "높은 음은 피로가 큼. 쉼이 중요",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR09",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "15초라는 값은 TOR 하나가 예로 든 것이다. 규칙의 숫자로 쓰지 않는다"
+  },
+  {
+   "id": "TRP-I-018",
+   "layer": "performance",
+   "profile_field": "difficulty.leaps",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "큰 도약이 많은 악구는 다른 악기보다 어렵다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 5673번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "large or regular leaps can add significantly to the difficulty of a passage, but these are possibly the only technical limitation to be observed.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 9610번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "playing a passage with many large leaps is substantially more difficult on brass than on other instruments.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR11",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "이 악기를 직접 말하는 비백과 단체 하나 더"
+  },
+  {
+   "id": "TRP-I-019",
+   "layer": "performance",
+   "profile_field": "technique_basics.tonguing",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "떼어 부는 음과 스타카토는 음마다 혀로 시작한다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-ARTICULATIONS",
+     "locator": "본문 332번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Staccato Short and separated notes (all tongued).",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-HUG-TRUMPET-ARTICULATIONS",
+     "locator": "본문 263번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Non Legato Each individual note is tongued and separated.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "음마다 텅잉",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR10",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "staccato",
+   "counter_search": "찾은 말: 혀 없이 시작하기 / 범위: 받아 둔 본문 106개 / 결과: 4곳. Breath attacks는 소리 대신 숨을 불어 넣는 특수 효과의 이름이다. 스타카토를 혀 없이 한다는 말은 없다"
+  },
+  {
+   "id": "TRP-I-020",
+   "layer": "performance",
+   "profile_field": "techniques.multi_tonguing",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "더블·트리플 텅잉으로 매우 빠른 반복음을 낼 수 있다. 아주 길게 이어 쓰는 것은 매우 어렵다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-ARTICULATIONS",
+     "locator": "본문 814번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Double & Triple Tonguing Partial tonguing in groups of two or three (e.g. on syllables ta-ka, or ta-ka-ka) to give a very rapid articulation.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 11339번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Long extended periods of 2x or 3x tonguing is very difficult so dont over do it.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 27950번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "These are reliably effective when single tongued or, at faster speeds, double or triple tongued.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능. 길게 이으면 매우 어려움",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR10",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "multi_tonguing",
+   "notes": "몇 초부터 긴 것인지, 1초에 몇 번까지인지 말한 자료는 없다"
+  },
+  {
+   "id": "TRP-I-021",
+   "layer": "performance",
+   "profile_field": "techniques.legato",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "레가토는 음마다 혀로 끊지 않고 이어 분다. 악보에 슬러가 없으면 연주자는 음을 다시 끊는다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-ARTICULATIONS",
+     "locator": "본문 222번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Legato is played without tonguing",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 4906번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "If the player does not see a slur, he will play each note articulated by separating each note with a slight pause.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "슬러로 적음",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR11",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "legato"
+  },
+  {
+   "id": "TRP-I-022",
+   "layer": "performance",
+   "profile_field": "techniques.trill",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "트릴은 밸브나 입술로 한다. 눌러야 할 밸브가 많을수록 다루기 어렵다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-EFFECTS",
+     "locator": "본문 507번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "All trills are possible on the trumpet. The use of lip or valve will depend upon the register.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 14644번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It should be noted that the more pistons that need to be depressed to execute the trill, the more awkward the execution of that trill.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 10709번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Half-step valve trills work well anywhere on valved brass, but whole-step valve trills can be a problem in regions where partials are close",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "밸브와 입술",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR12",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "trill"
+  },
+  {
+   "id": "TRP-I-023",
+   "layer": "performance",
+   "profile_field": "techniques.shake",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "셰이크는 배음 사이를 입술로 빠르게 오가는 효과다. 부르는 범위는 자료마다 다르다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 10445번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "A tremolo over larger spaced partials is termed a “shake” and usually entails moving the jaw and the instrument itself to amplify the lip trill.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 14972번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This type of trill is also called a \"shake\" in standard Jazz nomenclature.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-HUG-TRUMPET-EFFECTS",
+     "locator": "본문 649번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Tremolo or \"Shake\" Tremolos on intervals more than a minor 3rd are possible if they can be played with the same fingering, or with only one finger moving.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "입술 트릴 전체",
+     "source": "Stevens",
+     "reason": "재즈에서 부르는 이름이라고 함",
+     "resolved": false
+    },
+    {
+     "value": "넓은 배음 사이의 트레몰로",
+     "source": "TOR, Philharmonia",
+     "reason": "음정이 넓을 때만",
+     "resolved": false
+    }
+   ],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR12",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "셰이크의 뜻을 하나로 말하는 자료",
+   "technique": "shake"
+  },
+  {
+   "id": "TRP-I-024",
+   "layer": "performance",
+   "profile_field": "techniques.glissando",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "글리산도는 낮은 음역에서 하프 밸브로, 높은 음역에서 배음을 훑어 낸다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-EFFECTS",
+     "locator": "본문 353번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Half-valves in the lower register, and harmonic series or 'lip' glissando in the upper register.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 15938번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the higher register, the partials are closer and the effect is more convincing so in general, gliss works best in the upper register.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 15736번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "In the lower register where the partials are further apart, its difficult to create a convincing Gliss.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [
+    {
+     "value": "배음 글리산도는 덜 효과적",
+     "source": "TOR",
+     "reason": "Stevens는 높은 음역의 글리산도가 가장 잘 된다고 함. 어느 쪽이 나은지는 정하지 않음",
+     "resolved": true
+    }
+   ],
+   "verdict": "conditional",
+   "approved_value": "낮은 음역은 하프 밸브, 높은 음역은 배음",
+   "conditions": [
+    "낮은 음역에서는 그럴듯하게 내기 어렵다고 한다(Stevens). TOR는 하프 밸브가 조금 부정확해도 효과적이고 배음 글리산도는 덜하다고 한다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR13",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "glissando"
+  },
+  {
+   "id": "TRP-I-025",
+   "layer": "performance",
+   "profile_field": "techniques.flutter",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "플러터 텅잉(혀를 굴리는 텅잉)을 할 수 있고 효과가 크다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-ARTICULATIONS",
+     "locator": "본문 1000번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Fluttertonguing A rolled 'r' tonguing.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 15673번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Fluttertongue. As with all brass, very effective.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR13",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "flutter"
+  },
+  {
+   "id": "TRP-I-026",
+   "layer": "performance",
+   "profile_field": "techniques.vibrato",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "비브라토를 쓸 수 있다. 고전 음악에서는 아껴 쓴다고 한다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-EFFECTS",
+     "locator": "본문 234번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "This is normally used as an exaggerated effect, reminiscent of jazz.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 9982번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "American classical brass players use vibrato sparingly, occasionally adding a touch to a lyric line.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "conditional",
+   "approved_value": "가능. 고전에서는 아껴 씀",
+   "conditions": [
+    "TOR는 미국의 고전 금관 주자 이야기라고 밝힌다. 나라와 장르에 따라 다를 수 있다"
+   ],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR13",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "vibrato"
+  },
+  {
+   "id": "TRP-I-027",
+   "layer": "performance",
+   "profile_field": "techniques.mute",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "스트레이트, 컵, 하먼, 버킷, 플런저 약음기를 쓴다. 크기만 줄이는 것이 아니라 음색을 바꾼다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-MUTES",
+     "locator": "본문 159번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Straight Cone shaped object (usually metal) with three pieces of cork to hold it in the bell of the trumpet.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 12374번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Whereas the horns have a single mute that is inserted into the bell, the Trumpets have many mutes that greatly change the color of the instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 12672번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Straight Mute Harmon Mute (Stem in) (wah wah) Cup Mute Bucket Mute Plunger Mute",
+     "excerpt_type": "table_value",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TRUMPET",
+     "locator": "본문 17822번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Various types of mutes can be placed in or over the bell, which decreases volume and changes timbre.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": [
+    "straight",
+    "cup",
+    "harmon",
+    "bucket",
+    "plunger"
+   ],
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR14",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "mute",
+   "notes": "스트레이트가 기본이고 가장 큰 소리가 난다고 한다(Stevens)"
+  },
+  {
+   "id": "TRP-I-028",
+   "layer": "performance",
+   "profile_field": "physical_limits.mute_change",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "약음기를 끼우고 뺄 시간을 악보에 두어야 한다. 버킷처럼 큰 것은 더 걸린다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPET-MUTES",
+     "locator": "본문 1440번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "As with all mutes, allow time for inserting and removing, and indicate when the player is required to remove the mute at the end of a muted passage.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-ST-10",
+     "locator": "본문 13014번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Bucket Mute: A bigger mute requires more time to place on the instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-INTRODUCTION",
+     "locator": "본문 20202번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It takes up to 10 seconds to securely place a mute in the instrument (longer for tuba), and even longer if one kind of mute is replacing another.",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "family_scope": {
+      "family": "금관악기",
+      "includes": "A tuba player needs to take breaths approximately twice as often as a trumpet or horn player.",
+      "exceptions": "받아 둔 이 자료에서 이 악기를 예외로 드는 말을 찾았고 없었다"
+     }
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "시간이 필요",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR14",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "10초라는 값은 TOR 하나뿐이다. 규칙의 숫자로 쓰지 않는다"
+  },
+  {
+   "id": "TRP-I-029",
+   "layer": "physical",
+   "profile_field": "structure.other_sizes",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "피콜로 트럼펫(B♭)은 표준 B♭ 트럼펫보다 한 옥타브 높게 난다. 표준 B♭ 트럼펫과 다른 악기로 다룬다.",
+   "scope": "B♭ 피콜로 트럼펫. 기본 대상이 아니다",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TRUMPET",
+     "locator": "본문 6526번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "It is half the size of the standard B♭ trumpet, with partials sounding an octave higher than that instrument.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "한 옥타브 위",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR15",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 피콜로와 음역 차이 없음 / 범위: 받아 둔 본문 106개 / 결과: 6곳. Philharmonia는 \"보통 음역에 차이가 없다\"고 한다. 적는 음의 음역 쪽 설명이라 배음이 한 옥타브 높다는 말과 부딪치는지 가릴 수 없다. 그래서 음역이 아니라 배음의 높이로만 적었다"
+  },
+  {
+   "id": "TRP-I-030",
+   "layer": "performance",
+   "profile_field": "expression.orchestral_use",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "convention",
+   "statement": "관현악에서는 트럼펫 세 대가 흔하다. 두 대에서 네 대까지 쓴다.",
+   "scope": "관현악",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-SECTION-BRASS",
+     "locator": "본문 336번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Probably the most common orchestral combination is: 4 horns 3 trumpets 3 trombones 1 tuba but there are numerous variations on this",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TORMOD-OM-TRUMPET",
+     "locator": "본문 329번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "There are generally two to four trumpets in an orchestra.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "보통 2~4대",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR16",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ]
+  },
+  {
+   "id": "TRP-I-031",
+   "layer": "physical",
+   "profile_field": "family",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "금관악기다. 금관 가운데 소프라노를 맡는다.",
+   "scope": "종류를 밝히지 않은 트럼펫(현대 밸브식)",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-HUG-TRUMPETS",
+     "locator": "본문 147번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The trumpet is the soprano voice of the brass family.",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TORMOD-OM-TRUMPET",
+     "locator": "본문 215번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Part of the brass family, the trumpet is made from a metal alloy called brass",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "금관악기",
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "unreviewed",
+    "wording_rev": 0,
+    "blind": {
+     "question": "TR17",
+     "match": "same",
+     "ref": "docs/ike/trumpet/blind.json"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-25",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 목관, 금관이 아님 / 범위: 받아 둔 본문 106개 / 결과: 3곳. 금관이 아니라는 말은 없다"
+  }
+ ]
+}

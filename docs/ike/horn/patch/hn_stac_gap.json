@@ -1,0 +1,87 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "FHornStac.sfz",
+ "patch_sha256": "cdb75af40a2fc88f0e4f311e46677e74346004f2946606fd8905323543ca9201",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": [
+  {
+   "keyswitch": null,
+   "key": 76,
+   "velocity": [
+    0,
+    62
+   ],
+   "covered": 0.5,
+   "played_velocity": 31,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 76,
+   "velocity": [
+    42,
+    83
+   ],
+   "covered": 0.5,
+   "played_velocity": 62,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 76,
+   "velocity": [
+    63,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 95,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 77,
+   "velocity": [
+    0,
+    62
+   ],
+   "covered": 0.5,
+   "played_velocity": 31,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 77,
+   "velocity": [
+    42,
+    83
+   ],
+   "covered": 0.5,
+   "played_velocity": 62,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  },
+  {
+   "keyswitch": null,
+   "key": 77,
+   "velocity": [
+    63,
+    127
+   ],
+   "covered": 0.5,
+   "played_velocity": 95,
+   "times": 40,
+   "silent": 0,
+   "silent_on_neighbour": 0
+  }
+ ]
+}

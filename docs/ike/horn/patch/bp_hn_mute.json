@@ -1,0 +1,252 @@
+{
+ "schema": "ike.brass_probe.v1",
+ "date": "2026-12-25",
+ "name": "hn_mute",
+ "patch": "FHornMute.sfz",
+ "program": 0,
+ "patch_sha256": "54112fa5541df91a7f157929e2150ae562e116555e3b3d31827411f4ef59a076",
+ "script": "docs/ike/tools/ike_brass_probe.py",
+ "script_sha256": "82d2811f7c2fff926bb009b05857012d7060b4684e6e8fe4b53351ba8b9b19c6",
+ "render_conditions": "offline, 48000 Hz, 동시 발음 256, 렌더마다 새 엔진",
+ "engine": {
+  "engine": "sfizz",
+  "engine_version": "1.2.3"
+ },
+ "preset": null,
+ "tests": {
+  "BP-01": {
+   "result": "부분",
+   "keys": {
+    "48": {
+     "centroid_hz": {
+      "20": 526,
+      "45": 526,
+      "70": 598,
+      "95": 598,
+      "120": 598
+     },
+     "rms_db": {
+      "20": -67.6,
+      "45": -53.5,
+      "70": -53.6,
+      "95": -48.3,
+      "120": -44.3
+     },
+     "ratio": 1.14
+    },
+    "53": {
+     "centroid_hz": {
+      "20": 570,
+      "45": 570,
+      "70": 652,
+      "95": 652,
+      "120": 652
+     },
+     "rms_db": {
+      "20": -66.9,
+      "45": -52.8,
+      "70": -44.5,
+      "95": -39.2,
+      "120": -35.2
+     },
+     "ratio": 1.14
+    },
+    "58": {
+     "centroid_hz": {
+      "20": 383,
+      "45": 514,
+      "70": 514,
+      "95": 652,
+      "120": 652
+     },
+     "rms_db": {
+      "20": -65.7,
+      "45": -41.1,
+      "70": -33.4,
+      "95": -34.1,
+      "120": -30.0
+     },
+     "ratio": 1.7
+    },
+    "63": {
+     "centroid_hz": {
+      "20": 341,
+      "45": 341,
+      "70": 593,
+      "95": 593,
+      "120": 593
+     },
+     "rms_db": {
+      "20": -64.1,
+      "45": -50.0,
+      "70": -37.7,
+      "95": -32.4,
+      "120": -28.4
+     },
+     "ratio": 1.74
+    },
+    "70": {
+     "centroid_hz": {
+      "20": 474,
+      "45": 474,
+      "70": 872,
+      "95": 872,
+      "120": 872
+     },
+     "rms_db": {
+      "20": -58.5,
+      "45": -44.4,
+      "70": -39.9,
+      "95": -34.6,
+      "120": -30.5
+     },
+     "ratio": 1.84
+    }
+   }
+  },
+  "BP-02": {
+   "result": {
+    "CC11": "반응",
+    "CC7": "반응",
+    "CC1": "반응 없음"
+   },
+   "CC11": {
+    "result": "반응",
+    "keys": {
+     "48": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "53": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "58": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "63": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "70": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     }
+    }
+   },
+   "CC7": {
+    "result": "반응",
+    "keys": {
+     "48": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "53": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "58": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "63": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "70": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     }
+    }
+   },
+   "CC1": {
+    "result": "반응 없음",
+    "keys": {
+     "48": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "53": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "58": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "63": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "70": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     }
+    }
+   }
+  },
+  "BP-03": {
+   "result": "끝까지 이어지지 않음",
+   "keys": {
+    "48": {
+     "late_minus_early_db": -191.5,
+     "to_minus20db_s": 3.6
+    },
+    "53": {
+     "late_minus_early_db": -201.9,
+     "to_minus20db_s": 4.9
+    },
+    "58": {
+     "late_minus_early_db": -204.8,
+     "to_minus20db_s": 4.35
+    },
+    "63": {
+     "late_minus_early_db": -207.3,
+     "to_minus20db_s": 4.6
+    },
+    "70": {
+     "late_minus_early_db": -205.3,
+     "to_minus20db_s": 3.9
+    }
+   }
+  },
+  "BP-04": {
+   "result": "차이 있음",
+   "open": "FHornSus.sfz",
+   "open_program": 0,
+   "keys": {
+    "48": {
+     "centroid_ratio": 1.37,
+     "level_db": -13.2
+    },
+    "53": {
+     "centroid_ratio": 1.23,
+     "level_db": -1.8
+    },
+    "58": {
+     "centroid_ratio": 1.25,
+     "level_db": -1.1
+    },
+    "63": {
+     "centroid_ratio": 0.99,
+     "level_db": 0.3
+    },
+    "70": {
+     "centroid_ratio": 1.85,
+     "level_db": -10.5
+    }
+   }
+  },
+  "BP-05": {
+   "result": "레가토 전환 없음(두 음을 겹칠 뿐)",
+   "difference_db": {
+    "48": -146.9,
+    "53": -148.4,
+    "58": -148.4,
+    "63": -148.5,
+    "70": -147.0
+   }
+  }
+ }
+}

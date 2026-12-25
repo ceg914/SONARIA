@@ -1,0 +1,161 @@
+{
+ "schema": "ike.brass_patch_claims.v1",
+ "date": "2026-12-25",
+ "status": "측정값. 청취는 아직 하지 않음",
+ "note": "실제 악기에 있는 연주법이 음원에 있다고 보지 않는다. 악기 지식의 근거로도 쓰지 않는다",
+ "license": "VSCO 2 CE의 LICENSE 파일이 CC0 1.0이다",
+ "sources": {
+  "vsco": "6dd651d55dde97fd4028699be9d4481f26917891 (SFZ 브랜치)"
+ },
+ "results": [
+  "bp_fluidr3_60.json",
+  "bp_fluidr3_61.json",
+  "bp_hn_mute.json",
+  "bp_hn_stac.json",
+  "bp_hn_sus.json",
+  "bp_timgm_60.json",
+  "bp_timgm_61.json",
+  "hn_mute.json",
+  "hn_mute_gap.json",
+  "hn_mute_vib.json",
+  "hn_stac.json",
+  "hn_stac_gap.json",
+  "hn_stac_vib.json",
+  "hn_sus.json",
+  "hn_sus_gap.json",
+  "hn_sus_vib.json"
+ ],
+ "claims": [
+  {
+   "id": "HRN-P-001",
+   "layer": "patch",
+   "statement": "VSCO의 호른은 SFZ 세 개다. 지속음, 스타카토, 약음기. 키스위치는 없다. 싱글인지 더블인지, 조, 연주자 수, 약음기 종류는 파일에 적혀 있지 않다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_stac.json",
+    "hn_mute.json"
+   ],
+   "limits": "파일 이름과 규정에서 읽은 것이다"
+  },
+  {
+   "id": "HRN-P-002",
+   "layer": "patch",
+   "statement": "건반 범위는 지속음과 스타카토가 33~77번, 약음기가 46~77번이다. 기준 녹음이 60번 다음에 74번이라 그 사이 건반은 최대 7반음 옮긴 소리다. 약음기는 최대 3반음이다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_stac.json",
+    "hn_mute.json"
+   ],
+   "limits": "실제 호른의 음역이 아니다. 건반 번호는 나는 음이다"
+  },
+  {
+   "id": "HRN-P-003",
+   "layer": "patch",
+   "statement": "루프가 없다. 스타카토에만 변주가 둘 있고(무작위) 나머지는 하나다. 핸드 스토핑, 하프 스토핑, 트릴, 글리산도, 비브라토, 플러터는 파일 이름에 없다. 약음기 패치가 스토핑을 대신한다는 말도 없다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_stac.json",
+    "hn_mute.json"
+   ],
+   "limits": "이름에 없다는 뜻이다"
+  },
+  {
+   "id": "HRN-E-001",
+   "layer": "engine",
+   "statement": "음높이는 배음 전체로 구한 값으로 모든 건반이 평균율에서 25센트 안이다(지속음 10.4, 약음기 3.6, 스타카토 21.6센트). 지속음의 33~47번과 약음기의 46~48번은 기본음이 거의 없어 두 계산법이 한 옥타브 이상 어긋났다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_stac.json",
+    "hn_mute.json"
+   ],
+   "limits": "velocity 100의 값이다. 어긋난 건반은 WARN으로 두고 어느 옥타브로 들리는지는 청취로 확인한다"
+  },
+  {
+   "id": "HRN-E-002",
+   "layer": "engine",
+   "statement": "지속음은 끝까지 눌러도 건반에 따라 4~9초쯤 뒤 녹음이 끝난다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_mute.json"
+   ],
+   "limits": "녹음의 길이다. 연주자가 한 숨에 불 수 있는 시간이 아니다"
+  },
+  {
+   "id": "HRN-E-003",
+   "layer": "engine",
+   "statement": "발음 시작은 velocity 100에서 중앙값이 지속음 25.7 ms, 스타카토 9.0 ms, 약음기 11.1 ms다. 지속음에는 136 ms인 건반이 있다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_stac.json",
+    "hn_mute.json"
+   ],
+   "limits": "가장 큰 값의 -20 dB에 닿는 때다"
+  },
+  {
+   "id": "HRN-E-004",
+   "layer": "engine",
+   "statement": "이웃 건반의 크기 차가 크다. 지속음은 47~48번에서 9.9 dB, 66~67번에서 8.8 dB, 스타카토는 66~67번에서 10.6 dB, 약음기는 최대 5.5 dB다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_stac.json",
+    "hn_mute.json"
+   ],
+   "limits": "velocity 100. 스타카토는 변주에 따라 달라진다"
+  },
+  {
+   "id": "HRN-E-005",
+   "layer": "engine",
+   "statement": "세기에 따른 음색 변화는 건반마다 다르다. 지속음의 70번은 중심 주파수가 그대로이고 48번은 1.55배가 된다. 세 패치 모두 세게 쳐도 1 dB 넘게 작아지는 건반이 있다.",
+   "measured_in": [
+    "hn_sus.json",
+    "hn_stac.json",
+    "hn_mute.json",
+    "bp_hn_sus.json",
+    "bp_hn_stac.json",
+    "bp_hn_mute.json"
+   ],
+   "limits": "다섯 건반의 값이다. 세 건반에서 층 경계를 쟀다"
+  },
+  {
+   "id": "HRN-E-006",
+   "layer": "engine",
+   "statement": "누르는 동안 CC11과 CC7은 크기만 바꾸고(127에서 40으로 20.1 dB) CC1은 반응이 없다.",
+   "measured_in": [
+    "bp_hn_sus.json",
+    "bp_hn_mute.json"
+   ],
+   "limits": "지속음과 약음기의 값이다. 스타카토는 짧아서 판정하지 않는다"
+  },
+  {
+   "id": "HRN-E-007",
+   "layer": "engine",
+   "statement": "약음기 패치는 다섯 건반 중 넷에서 열린 소리보다 밝다(중심 주파수 1.23~1.85배). 63번은 거의 같다. 크기 차는 0에서 13 dB까지 고르지 않다.",
+   "measured_in": [
+    "bp_hn_mute.json"
+   ],
+   "limits": "63번의 열린 소리는 60번 녹음을 옮긴 것이다. 실제 약음기와 같다는 뜻이 아니다"
+  },
+  {
+   "id": "HRN-E-008",
+   "layer": "engine",
+   "statement": "두 음을 겹쳐도 레가토로 이어 주는 처리가 없다. 두 소리가 겹칠 뿐이다.",
+   "measured_in": [
+    "bp_hn_sus.json",
+    "bp_hn_mute.json"
+   ],
+   "limits": "지속음과 약음기에서 확인했다"
+  },
+  {
+   "id": "HRN-E-009",
+   "layer": "engine",
+   "statement": "GM 음원에서 합주 이름이 붙은 것은 60번(French Horns)과 61번(FluidR3 Brass Section, TimGM6mb Brass)이다. 눌러 있는 동안 소리가 이어지고 변주는 없다.",
+   "measured_in": [
+    "bp_fluidr3_60.json",
+    "bp_fluidr3_61.json",
+    "bp_timgm_60.json",
+    "bp_timgm_61.json"
+   ],
+   "limits": "이름만 본 것이다. 정말 여러 대를 녹음했는지는 확인하지 못했다. MuseScore General은 재는 시간이 넘어 확인하지 못했다"
+  }
+ ]
+}

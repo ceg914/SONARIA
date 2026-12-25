@@ -1,0 +1,204 @@
+{
+ "schema": "ike.brass_patch_claims.v1",
+ "date": "2026-12-25",
+ "status": "측정값. 청취는 아직 하지 않음",
+ "note": "실제 악기에 있는 연주법이 음원에 있다고 보지 않는다. 악기 지식의 근거로도 쓰지 않는다",
+ "license": "VSCO 2 CE의 LICENSE 파일이 CC0 1.0이다",
+ "sources": {
+  "vsco": "6dd651d55dde97fd4028699be9d4481f26917891 (SFZ 브랜치)"
+ },
+ "results": [
+  "bp_fluidr3_56.json",
+  "bp_fluidr3_59.json",
+  "bp_timgm_56.json",
+  "bp_timgm_59.json",
+  "bp_tr_harmon.json",
+  "bp_tr_stac.json",
+  "bp_tr_straight.json",
+  "bp_tr_sus.json",
+  "bp_tr_vib.json",
+  "tr_harmon.json",
+  "tr_harmon_gap.json",
+  "tr_harmon_vib.json",
+  "tr_stac.json",
+  "tr_stac_gap.json",
+  "tr_stac_vib.json",
+  "tr_straight.json",
+  "tr_straight_gap.json",
+  "tr_straight_vib.json",
+  "tr_sus.json",
+  "tr_sus_gap.json",
+  "tr_sus_vib.json",
+  "tr_vib.json",
+  "tr_vib_gap.json",
+  "tr_vib_vib.json"
+ ],
+ "claims": [
+  {
+   "id": "TRP-P-001",
+   "layer": "patch",
+   "statement": "VSCO의 트럼펫은 SFZ 다섯 개다. 지속음, 비브라토 지속음, 스타카토, 스트레이트 약음기, 하먼 약음기. 키스위치는 없다. 악기의 조, 연주자 수, 약음기 제품은 파일에 적혀 있지 않다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_stac.json",
+    "tr_straight.json",
+    "tr_harmon.json"
+   ],
+   "limits": "파일 이름과 규정에서 읽은 것이다"
+  },
+  {
+   "id": "TRP-P-002",
+   "layer": "patch",
+   "statement": "건반 범위는 열린 소리와 스타카토가 52~84번, 약음기 둘이 58~84번이다. 녹음 하나를 열린 소리는 최대 2반음, 약음기는 최대 3반음 옮겨 쓴다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_stac.json",
+    "tr_straight.json",
+    "tr_harmon.json"
+   ],
+   "limits": "실제 트럼펫의 음역이 아니다. 건반 번호는 나는 음이다"
+  },
+  {
+   "id": "TRP-P-003",
+   "layer": "patch",
+   "statement": "루프가 없다. 스타카토에만 같은 음의 변주가 둘 있고(무작위) 나머지는 하나다. 컵·버킷·플런저 약음기, 트릴, 셰이크, 플러터, 글리산도, 더블·트리플 텅잉은 파일 이름에 없다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_stac.json",
+    "tr_straight.json",
+    "tr_harmon.json"
+   ],
+   "limits": "이름에 없다는 뜻이다. 소리로 확인한 것이 아니다"
+  },
+  {
+   "id": "TRP-E-001",
+   "layer": "engine",
+   "statement": "음높이는 다섯 패치 모두 평균율에서 20센트 안이다. 지속음 넷은 최대 6.7센트, 스타카토의 짧은 음은 최대 31.6센트다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_stac.json",
+    "tr_straight.json",
+    "tr_harmon.json"
+   ],
+   "limits": "velocity 100의 값이다. 짧은 음은 계산이 약해 판정하지 않는다"
+  },
+  {
+   "id": "TRP-E-002",
+   "layer": "engine",
+   "statement": "지속음은 끝까지 눌러도 건반에 따라 4~9초쯤 뒤 녹음이 끝난다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_straight.json",
+    "tr_harmon.json"
+   ],
+   "limits": "녹음의 길이다. 연주자가 한 숨에 불 수 있는 시간이 아니다"
+  },
+  {
+   "id": "TRP-E-003",
+   "layer": "engine",
+   "statement": "발음 시작은 velocity 100에서 중앙값 5~13 ms, 40에서 2~16 ms다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_stac.json",
+    "tr_straight.json",
+    "tr_harmon.json"
+   ],
+   "limits": "가장 큰 값의 -20 dB에 닿는 때다. 음마다 다르고 비브라토 패치에는 65 ms인 건반이 있다"
+  },
+  {
+   "id": "TRP-E-004",
+   "layer": "engine",
+   "statement": "세기를 올리면 크기와 음색이 함께 바뀐다. 다섯 패치 모두 velocity 120의 중심 주파수가 20의 1.2배 이상이다. 층이 바뀌는 자리에서 지속음은 최대 8.4 dB 뛰고, 비브라토·스타카토·약음기 패치는 세게 쳐도 1 dB 넘게 작아지는 건반이 있다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_stac.json",
+    "tr_straight.json",
+    "tr_harmon.json",
+    "bp_tr_sus.json",
+    "bp_tr_vib.json",
+    "bp_tr_straight.json",
+    "bp_tr_harmon.json",
+    "bp_tr_stac.json"
+   ],
+   "limits": "다섯 건반에서 쟀다. 층 경계는 명세가 고른 세 건반에서 쟀다"
+  },
+  {
+   "id": "TRP-E-005",
+   "layer": "engine",
+   "statement": "누르는 동안 CC11과 CC7은 크기만 바꾸고(127에서 40으로 20.1 dB) CC1은 반응이 없다.",
+   "measured_in": [
+    "bp_tr_sus.json",
+    "bp_tr_vib.json",
+    "bp_tr_straight.json",
+    "bp_tr_harmon.json"
+   ],
+   "limits": "지속음 넷의 값이다. 크레셴도의 음색 변화는 CC로 나지 않는다. 스타카토는 짧아서 판정하지 않는다"
+  },
+  {
+   "id": "TRP-E-006",
+   "layer": "engine",
+   "statement": "이웃 건반의 크기 차는 최대 지속음 5.1 dB, 비브라토 5.4 dB, 스타카토 7.8 dB, 스트레이트 8.5 dB(64~65번), 하먼 5.6 dB다.",
+   "measured_in": [
+    "tr_sus.json",
+    "tr_vib.json",
+    "tr_stac.json",
+    "tr_straight.json",
+    "tr_harmon.json"
+   ],
+   "limits": "velocity 100. 스타카토는 변주에 따라 달라진다"
+  },
+  {
+   "id": "TRP-E-007",
+   "layer": "engine",
+   "statement": "약음기 패치는 열린 소리와 음색이 다르다. 중심 주파수가 스트레이트는 1.7~3.6배, 하먼은 58번을 빼고 1.8~4.4배이고, 크기는 8~19 dB 작다.",
+   "measured_in": [
+    "bp_tr_straight.json",
+    "bp_tr_harmon.json"
+   ],
+   "limits": "같은 건반과 velocity 100에서 견준 값이다. 실제 약음기와 같다는 뜻이 아니다"
+  },
+  {
+   "id": "TRP-E-008",
+   "layer": "engine",
+   "statement": "두 음을 겹쳐도 레가토로 이어 주는 처리가 없다. 두 소리가 겹칠 뿐이다.",
+   "measured_in": [
+    "bp_tr_sus.json",
+    "bp_tr_vib.json",
+    "bp_tr_straight.json",
+    "bp_tr_harmon.json"
+   ],
+   "limits": "지속음 넷에서 확인했다"
+  },
+  {
+   "id": "TRP-E-009",
+   "layer": "engine",
+   "statement": "비브라토는 비브라토 패치에만 녹음돼 있다. 녹음 22개 중 16개에서 재었고 중앙값은 1초에 5.8번, ±12.8센트다. 나머지 지속음 패치에서는 하나도 뚜렷하지 않았다.",
+   "measured_in": [
+    "tr_vib_vib.json",
+    "tr_sus_vib.json",
+    "tr_straight_vib.json",
+    "tr_harmon_vib.json"
+   ],
+   "limits": "원본 WAV의 값이다"
+  },
+  {
+   "id": "TRP-E-010",
+   "layer": "engine",
+   "statement": "GM 음원에서 FluidR3의 56·59번과 TimGM6mb의 56·59번은 눌러 있는 동안 소리가 이어진다. 변주는 없다. TimGM6mb는 세기를 바꿔도 음색이 그대로다.",
+   "measured_in": [
+    "bp_fluidr3_56.json",
+    "bp_fluidr3_59.json",
+    "bp_timgm_56.json",
+    "bp_timgm_59.json"
+   ],
+   "limits": "비교용이다. MuseScore General은 재는 시간이 넘어 확인하지 못했다"
+  }
+ ]
+}

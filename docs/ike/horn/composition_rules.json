@@ -1,0 +1,511 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "date": "2026-12-25",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "instrument": "horn",
+ "profile_id": "profile.horn.modern_double_f_bflat",
+ "patch": null,
+ "settings": {
+  "solo": "혼자 연주할 때",
+  "section": "같은 악기 여럿이 함께일 때",
+  "any": "둘 다"
+ },
+ "defaults": {
+  "application_first": "배포 데이터(horn_approved.json)의 application이 이 규칙보다 먼저다. 동시 발음은 application.polyphony.voices를 따른다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다. 적는 음은 HRN-R-01로 옮긴다",
+  "hard": "강제 규칙은 없다. 음역의 끝은 특수 주법이나 연주자에 따라 넘을 수 있고, 시간의 한계는 승인된 숫자가 없다",
+  "numbers": "한 숨의 길이, 텅잉의 빠르기, 약음기를 바꾸는 시간, 쉬는 길이는 숫자를 넣지 않는다. 근거가 한 단체뿐이거나 없다",
+  "techniques": "application.techniques의 미확인은 \"이 음원에서 되는지 확인되지 않음\"이다"
+ },
+ "rules": [
+  {
+   "id": "HRN-R-01",
+   "topic": "기보와 소리",
+   "rule": "호른 파트는 F로 적는다. 나는 음보다 완전5도 높게 적는다. B♭ 관을 쓰는 음도 똑같이 적는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "HRN-I-001"
+   ],
+   "ai_action": "나는 음을 기준으로 저장하고 악보를 낼 때만 옮긴다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보에 이조를 적용한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "어느 관으로 불지는 연주자가 정한다",
+   "calculator": "written"
+  },
+  {
+   "id": "HRN-R-02",
+   "topic": "옛 악보 읽기",
+   "rule": "옛 악보의 낮은음자리표는 적는 음보다 완전4도 높게 난다. 새 악보에는 이 방식을 쓰지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "HRN-I-002"
+   ],
+   "ai_action": "옛 악보를 옮길 때 어느 방식인지 묻는다. 스스로 정하지 않는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "확인을 받고 옮긴다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "written"
+  },
+  {
+   "id": "HRN-R-03",
+   "topic": "아래끝",
+   "rule": "나는 음 B1(35)보다 낮은 음은 페달 톤이라고 표시한다. 불안정하니 조심하라고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "HRN-I-003",
+    "HRN-I-005"
+   ],
+   "ai_action": "벗어난 음을 표시한다. 스스로 옥타브를 옮기지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시하고 확인을 받는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "낼 수 없다고 단정하지 않는다. 자료에 따라 경계가 반음 다르다",
+   "calculator": "zone"
+  },
+  {
+   "id": "HRN-R-04",
+   "topic": "높은 음",
+   "rule": "나는 음 F5(77) 위의 음에는 힘과 안정이 줄어드는 음역이라고 표시한다. 막지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "HRN-I-004"
+   ],
+   "ai_action": "높은 자리(1·3번)에 주는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "zone"
+  },
+  {
+   "id": "HRN-R-05",
+   "topic": "높은 음과 여린 소리",
+   "rule": "중심 음역 위의 음에 여린 셈여림이 붙으면 더 어렵다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-014"
+   ],
+   "ai_action": "음을 낮추거나 다른 파트에 주는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "경계는 자료마다 달라 숫자로 막지 않는다"
+  },
+  {
+   "id": "HRN-R-06",
+   "topic": "숨",
+   "rule": "긴 악구에 숨 쉴 자리가 있는지 살핀다. 낮고 센 대목일수록 자주 필요하다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-015"
+   ],
+   "ai_action": "쉴 자리를 제안한다. 몇 초까지라고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "합주에서는 두 사람이 엇갈려 쉬는 안을 낼 수 있지만 그 근거 주장은 없다. 제안으로만 둔다",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "HRN-R-07",
+   "topic": "피로",
+   "rule": "쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-017"
+   ],
+   "ai_action": "다른 호른에 나누는 안을 낸다. 몇 초까지라고 말하지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "HRN-R-08",
+   "topic": "이음줄",
+   "rule": "이어 연주할 음에는 슬러를 적는다. 슬러가 없으면 음마다 끊어 분다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-019",
+    "HRN-I-022"
+   ],
+   "ai_action": "레가토로 들리기를 바라는지 묻고 슬러를 넣는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보에 슬러를 적는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any"
+  },
+  {
+   "id": "HRN-R-09",
+   "topic": "트릴과 트레몰로",
+   "rule": "반음 트릴은 그대로 둔다. 온음 트릴은 반음보다 어렵다고 알린다. 트레몰로는 권하지 않는다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-023",
+    "HRN-I-024"
+   ],
+   "ai_action": "다른 악기에 주는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "불가능이라고 말하지 않는다"
+  },
+  {
+   "id": "HRN-R-10",
+   "topic": "핸드 스토핑",
+   "rule": "막은 음은 바라는 음을 그대로 적고 +로 표시하고 o로 푼다. 반음 운지는 연주자가 맞춘다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-028",
+    "HRN-I-027"
+   ],
+   "ai_action": "악보의 음을 반음 옮기지 않는다. 약음기와 다른 소리라고 알린다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "+와 o를 적는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "하프 스토핑은 짚은 음보다 반음 낮아지므로 +와 섞지 않는다(HRN-I-030)",
+   "calculator": "stopped_finger"
+  },
+  {
+   "id": "HRN-R-11",
+   "topic": "약음기와 스토핑 고르기",
+   "rule": "빨리 바꿔야 하면 약음기 대신 핸드 스토핑을 제안한다. 소리가 다르다고 함께 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-031",
+    "HRN-I-032"
+   ],
+   "ai_action": "어느 소리를 바라는지 묻는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "적는 음 C4 아래에서는 스토핑이 어렵다는 말이 있지만 한 단체뿐이다(HRN-I-029 보류)",
+   "calculator": "seconds_needed"
+  },
+  {
+   "id": "HRN-R-12",
+   "topic": "글리산도",
+   "rule": "글리산도는 배음을 훑는 것이라고 알린다. 고른 반음계 글리산도로 바꿔 주지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-025"
+   ],
+   "ai_action": "느린 아르페지오인지 빠른 립인지 묻는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any"
+  },
+  {
+   "id": "HRN-R-13",
+   "topic": "자리 나누기",
+   "rule": "관현악에서는 네 대를 기본으로 하고 1·3번에 높은 음, 2·4번에 낮은 음을 주는 안을 낸다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "HRN-I-033"
+   ],
+   "ai_action": "작곡가가 다르게 나누면 따른다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "section"
+  }
+ ],
+ "patch_rules": {
+  "patch": "VSCO 2 CE",
+  "kind": "음원의 이야기. 실제 악기의 규칙과 섞지 않는다",
+  "measured_in": "docs/ike/horn/patch",
+  "rules": [
+   {
+    "id": "HRE-R-01",
+    "topic": "지속음의 길이",
+    "rule": "VSCO 지속음은 4~9초쯤에서 녹음이 끝난다. 더 긴 음은 소리가 없어진다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "HRN-E-002",
+     "HRN-P-003"
+    ],
+    "ai_action": "긴 음을 표시하고 음을 다시 시작하거나 루프가 있는 음원을 쓰는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "HRE-R-02",
+    "topic": "연주법 바꾸기",
+    "rule": "연주법마다 다른 SFZ 파일이다. 키스위치로 바꿀 수 없다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "HRN-P-001"
+    ],
+    "ai_action": "트랙을 나누는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "HRE-R-03",
+    "topic": "핸드 스토핑",
+    "rule": "스토핑이라고 적힌 샘플이 없다. 약음기 패치를 스토핑이라고 부르지 않는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "HRN-P-003"
+    ],
+    "ai_action": "소리는 흉내일 뿐이라고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "HRE-R-04",
+    "topic": "고르지 않은 크기",
+    "rule": "47~48번과 66~67번에서 이웃 건반의 크기가 크게 다르다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "HRN-E-004",
+     "HRN-P-002"
+    ],
+    "ai_action": "그 경계를 지나는 선율이면 크기를 고르게 하는 안을 낸다. 음원 파일은 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   },
+   {
+    "id": "HRE-R-05",
+    "topic": "크레셴도와 레가토",
+    "rule": "한 음 안의 크레셴도는 CC11로 크기만 바뀐다. 음을 겹쳐도 레가토로 이어지지 않는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "HRN-E-006",
+     "HRN-E-008"
+    ],
+    "ai_action": "소리가 악보의 지시와 다르다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "any"
+   }
+  ]
+ },
+ "unconfirmed": [
+  {
+   "topic": "한 숨에 이어 불 수 있는 시간",
+   "enforcement": "none",
+   "why": "초로 적은 자료가 없다",
+   "claims": [
+    "HRN-I-016"
+   ],
+   "if_user_asks": "확인되지 않았다고 답한다"
+  },
+  {
+   "topic": "한 번에 나는 음의 최대 수",
+   "enforcement": "none",
+   "why": "특수 주법으로 두 음을 낼 수 있다는 것만 확인했다. 보통 연주에서 한 음이라고 직접 말한 자료는 없다",
+   "claims": [
+    "HRN-I-007"
+   ],
+   "if_user_asks": "단선율로도 다성으로도 정하지 않는다. 사용자가 적은 화음은 그대로 둔다"
+  },
+  {
+   "topic": "도약과 음을 놓치는 위험",
+   "enforcement": "none",
+   "why": "까닭까지 말한 단체가 하나다",
+   "claims": [
+    "HRN-I-018"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "낮은 음역의 빠른 악구",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "HRN-I-021"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "가장 날렵한 음역",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "HRN-I-006"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "스토핑이 되는 음역",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "HRN-I-029"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "플러터 텅잉",
+   "enforcement": "none",
+   "why": "호른을 직접 말한 단체가 하나다",
+   "claims": [
+    "HRN-I-026"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "B♭관이 높은 음을 쉽게 하는가",
+   "enforcement": "none",
+   "why": "직접 말한 단체가 하나다",
+   "claims": [
+    "HRN-I-012"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  }
+ ]
+}

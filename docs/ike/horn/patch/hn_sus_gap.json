@@ -1,0 +1,8 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "FHornSus.sfz",
+ "patch_sha256": "52a8ccef8baaf0dbea4b3e528b8096c89ffb5c8aafba2b69c4c38af1d64587a5",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": []
+}

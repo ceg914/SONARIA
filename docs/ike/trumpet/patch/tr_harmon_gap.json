@@ -1,0 +1,8 @@
+{
+ "schema": "ike.variant_gap.v1",
+ "patch": "TrumpetHarmonMuteSus.sfz",
+ "patch_sha256": "91432a71a4a16e7558df10594c7844595f0937fb4aa74a4bd70d7fbd18678f46",
+ "script": "docs/ike/tools/ike_variant_gap.py",
+ "script_sha256": "3da50b720cb7fc2499eb1d1f038f47bf07ea9b827cb8135763300cbb82a9caeb",
+ "gaps": []
+}

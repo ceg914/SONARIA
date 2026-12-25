@@ -1,0 +1,225 @@
+{
+ "schema": "ike.brass_probe.v1",
+ "date": "2026-12-25",
+ "name": "tr_sus",
+ "patch": "TrumpetSus.sfz",
+ "program": 0,
+ "patch_sha256": "8dc5eca44087b0f0af782b3a54ee10a263520d7756f6ed497aa1e3111eea66a6",
+ "script": "docs/ike/tools/ike_brass_probe.py",
+ "script_sha256": "82d2811f7c2fff926bb009b05857012d7060b4684e6e8fe4b53351ba8b9b19c6",
+ "render_conditions": "offline, 48000 Hz, 동시 발음 256, 렌더마다 새 엔진",
+ "engine": {
+  "engine": "sfizz",
+  "engine_version": "1.2.3"
+ },
+ "preset": null,
+ "tests": {
+  "BP-01": {
+   "result": "음색 변화 있음",
+   "keys": {
+    "58": {
+     "centroid_hz": {
+      "20": 509,
+      "45": 509,
+      "70": 1044,
+      "95": 1044,
+      "120": 1044
+     },
+     "rms_db": {
+      "20": -63.2,
+      "45": -49.1,
+      "70": -39.2,
+      "95": -33.9,
+      "120": -29.8
+     },
+     "ratio": 2.05
+    },
+    "63": {
+     "centroid_hz": {
+      "20": 452,
+      "45": 452,
+      "70": 990,
+      "95": 990,
+      "120": 990
+     },
+     "rms_db": {
+      "20": -60.3,
+      "45": -46.2,
+      "70": -33.3,
+      "95": -28.0,
+      "120": -24.0
+     },
+     "ratio": 2.19
+    },
+    "68": {
+     "centroid_hz": {
+      "20": 597,
+      "45": 597,
+      "70": 1302,
+      "95": 1302,
+      "120": 1302
+     },
+     "rms_db": {
+      "20": -60.4,
+      "45": -46.3,
+      "70": -30.3,
+      "95": -25.0,
+      "120": -21.0
+     },
+     "ratio": 2.18
+    },
+    "73": {
+     "centroid_hz": {
+      "20": 625,
+      "45": 625,
+      "70": 996,
+      "95": 996,
+      "120": 996
+     },
+     "rms_db": {
+      "20": -49.9,
+      "45": -35.8,
+      "70": -29.7,
+      "95": -24.4,
+      "120": -20.3
+     },
+     "ratio": 1.59
+    },
+    "79": {
+     "centroid_hz": {
+      "20": 894,
+      "45": 894,
+      "70": 1073,
+      "95": 1073,
+      "120": 1073
+     },
+     "rms_db": {
+      "20": -48.3,
+      "45": -34.2,
+      "70": -28.9,
+      "95": -23.6,
+      "120": -19.5
+     },
+     "ratio": 1.2
+    }
+   }
+  },
+  "BP-02": {
+   "result": {
+    "CC11": "반응",
+    "CC7": "반응",
+    "CC1": "반응 없음"
+   },
+   "CC11": {
+    "result": "반응",
+    "keys": {
+     "58": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "63": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "68": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "73": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "79": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     }
+    }
+   },
+   "CC7": {
+    "result": "반응",
+    "keys": {
+     "58": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "63": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "68": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "73": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "79": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     }
+    }
+   },
+   "CC1": {
+    "result": "반응 없음",
+    "keys": {
+     "58": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "63": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "68": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "73": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "79": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     }
+    }
+   }
+  },
+  "BP-03": {
+   "result": "끝까지 이어지지 않음",
+   "keys": {
+    "58": {
+     "late_minus_early_db": -207.4,
+     "to_minus20db_s": 4.7
+    },
+    "63": {
+     "late_minus_early_db": -212.9,
+     "to_minus20db_s": 8.15
+    },
+    "68": {
+     "late_minus_early_db": -215.4,
+     "to_minus20db_s": 7.7
+    },
+    "73": {
+     "late_minus_early_db": -217.0,
+     "to_minus20db_s": 7.25
+    },
+    "79": {
+     "late_minus_early_db": -216.1,
+     "to_minus20db_s": 9.6
+    }
+   }
+  },
+  "BP-05": {
+   "result": "레가토 전환 없음(두 음을 겹칠 뿐)",
+   "difference_db": {
+    "58": -148.2,
+    "63": -147.4,
+    "68": -149.4,
+    "73": -148.3,
+    "79": -148.2
+   }
+  }
+ }
+}

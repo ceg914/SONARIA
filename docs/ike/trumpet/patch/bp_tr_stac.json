@@ -1,0 +1,225 @@
+{
+ "schema": "ike.brass_probe.v1",
+ "date": "2026-12-25",
+ "name": "tr_stac",
+ "patch": "TrumpetStac.sfz",
+ "program": 0,
+ "patch_sha256": "089cc0a6e26a8ed2ce7967d585858cb9fa8922d0815a80ea7ca3c5f15fb56153",
+ "script": "docs/ike/tools/ike_brass_probe.py",
+ "script_sha256": "82d2811f7c2fff926bb009b05857012d7060b4684e6e8fe4b53351ba8b9b19c6",
+ "render_conditions": "offline, 48000 Hz, 동시 발음 256, 렌더마다 새 엔진",
+ "engine": {
+  "engine": "sfizz",
+  "engine_version": "1.2.3"
+ },
+ "preset": null,
+ "tests": {
+  "BP-01": {
+   "result": "음색 변화 있음",
+   "keys": {
+    "58": {
+     "centroid_hz": {
+      "20": 434,
+      "45": 744,
+      "70": 760,
+      "95": 1121,
+      "120": 1206
+     },
+     "rms_db": {
+      "20": -95.0,
+      "45": -76.7,
+      "70": -67.4,
+      "95": -59.4,
+      "120": -57.6
+     },
+     "ratio": 2.78
+    },
+    "63": {
+     "centroid_hz": {
+      "20": 450,
+      "45": 902,
+      "70": 799,
+      "95": 943,
+      "120": 943
+     },
+     "rms_db": {
+      "20": -85.7,
+      "45": -70.7,
+      "70": -62.9,
+      "95": -54.8,
+      "120": -50.7
+     },
+     "ratio": 2.1
+    },
+    "68": {
+     "centroid_hz": {
+      "20": 557,
+      "45": 868,
+      "70": 868,
+      "95": 1284,
+      "120": 1092
+     },
+     "rms_db": {
+      "20": -82.6,
+      "45": -69.4,
+      "70": -61.7,
+      "95": -53.5,
+      "120": -51.9
+     },
+     "ratio": 1.96
+    },
+    "73": {
+     "centroid_hz": {
+      "20": 786,
+      "45": 847,
+      "70": 989,
+      "95": 1318,
+      "120": 1201
+     },
+     "rms_db": {
+      "20": -81.9,
+      "45": -63.7,
+      "70": -51.5,
+      "95": -49.3,
+      "120": -46.1
+     },
+     "ratio": 1.53
+    },
+    "79": {
+     "centroid_hz": {
+      "20": 986,
+      "45": 1038,
+      "70": 1139,
+      "95": 1573,
+      "120": 1573
+     },
+     "rms_db": {
+      "20": -65.0,
+      "45": -53.2,
+      "70": -43.7,
+      "95": -53.9,
+      "120": -49.9
+     },
+     "ratio": 1.6
+    }
+   }
+  },
+  "BP-02": {
+   "result": {
+    "CC11": "약함",
+    "CC7": "약함",
+    "CC1": "반응 없음"
+   },
+   "CC11": {
+    "result": "약함",
+    "keys": {
+     "58": {
+      "drop_db": 46.9,
+      "centroid_ratio": 0.0
+     },
+     "63": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "68": {
+      "drop_db": 0.0,
+      "centroid_ratio": 0.0
+     },
+     "73": {
+      "drop_db": 31.5,
+      "centroid_ratio": 1.34
+     },
+     "79": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     }
+    }
+   },
+   "CC7": {
+    "result": "약함",
+    "keys": {
+     "58": {
+      "drop_db": 0.0,
+      "centroid_ratio": 0.0
+     },
+     "63": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "68": {
+      "drop_db": 0.0,
+      "centroid_ratio": 0.0
+     },
+     "73": {
+      "drop_db": 20.1,
+      "centroid_ratio": 1.0
+     },
+     "79": {
+      "drop_db": 33.1,
+      "centroid_ratio": 0.85
+     }
+    }
+   },
+   "CC1": {
+    "result": "반응 없음",
+    "keys": {
+     "58": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "63": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "68": {
+      "drop_db": 0.0,
+      "centroid_ratio": 0.0
+     },
+     "73": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     },
+     "79": {
+      "drop_db": 0.0,
+      "centroid_ratio": 1.0
+     }
+    }
+   }
+  },
+  "BP-03": {
+   "result": "이어짐",
+   "keys": {
+    "58": {
+     "late_minus_early_db": 0.0,
+     "to_minus20db_s": 0.3
+    },
+    "63": {
+     "late_minus_early_db": 0.0,
+     "to_minus20db_s": 0.3
+    },
+    "68": {
+     "late_minus_early_db": 0.0,
+     "to_minus20db_s": 0.35
+    },
+    "73": {
+     "late_minus_early_db": 0.0,
+     "to_minus20db_s": 0.3
+    },
+    "79": {
+     "late_minus_early_db": 0.0,
+     "to_minus20db_s": 0.4
+    }
+   }
+  },
+  "BP-05": {
+   "result": "겹친 것과 다름",
+   "difference_db": {
+    "58": -1.8,
+    "63": 2.4,
+    "68": -147.7,
+    "73": -1.5,
+    "79": -0.4
+   }
+  }
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "date": "2026-12-25",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "bass clef",
+   "files": 106,
+   "count": 22,
+   "hits": [
+    {
+     "file": "st_06a",
+     "text": " note it reads we were able to write comfortably for the instrument in standard bass clef. A similar phenomenon occurs with some of the wind instruments. Most notably, i"
+    },
+    {
+     "file": "st_10",
+     "text": "nlty to their range, fundamental, and pedal tones. One should write for tuba in bass clef such that the written note is the same as the desired sounding pitch Constructi"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "odern horn parts are written in F, sounding a perfect fifth lower than written. Bass clef is used for the lowest notes, but horn players prefer to read ledger lines belo"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "er lines below the treble clef for the middle low range; ledger lines above the bass clef should be avoided. Concert pitch scores may freely alternate between treble and"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "should be avoided. Concert pitch scores may freely alternate between treble and bass clefs, or even use the treble-8vb clef, which is better suited to the horn’s central"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "transposed parts. There is an old convention by which notes written for horn in bass clef sound a p4th higher; this convention can still be found in many 20th-century sc"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "o include a note in the horn part, declaring that all notes, including those in bass clef, sound down a p5, or simply indicating “new notation” over the first use of bas"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "lef, sound down a p5, or simply indicating “new notation” over the first use of bass clef. There is a tradition of writing horn parts without key signatures that persist"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "ulations give it a robust playfulness. Note that the “old notation” is used for bass clef: notes sound a p4 higher than written. View fullsize This duo from Haydn’s “Hor"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "transposing it down a m3; it sounds a m7 lower than written. “Old notation” for bass clef is used – the low written C1 sounds a M2 higher. View fullsize This is a brilli"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "ning and employing the 2nd horn as a “high horn” at the end. “Old notation” for bass clef is used, so it is not quite as low as it may appear. View fullsize Eight(!) hor"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "st of the time, the top staff should be in treble clef, and the bottom staff in bass clef. Read more → Bowed Strings | String Basics The bowed string family of the moder"
+    }
+   ],
+   "conclusion": "현대식은 높은음자리표와 같은 관계라는 말과 옛 방식이 따로 있다는 말이 함께 나온다. 서로 어긋나지 않는다"
+  },
+  {
+   "pattern": "\\b1[27] feet|3\\.7 m|17 feet",
+   "files": 106,
+   "count": 2,
+   "hits": [
+    {
+     "file": "phil_horn",
+     "text": " the horn is so wrapped up is that it would be very difficult to transport some 17 feet of metal if it was in a straight line. The horn has a conical bore, which means"
+    },
+    {
+     "file": "vsl_horn",
+     "text": "ss, gold brass, nickel silver Mouthpiece Funnel-shaped mouthpiece Tubing Length 3.7 m, coiled several times, predominantly conical, detachable F crook, length 105–12"
+    }
+   ],
+   "conclusion": "Philharmonia는 같은 쪽에 17피트(약 5.2 m)도 적는다. 두 관을 합친 길이인지 설명이 없다. VSL의 3.7 m는 빈 호른이다"
+  },
+  {
+   "pattern": "single horn",
+   "files": 106,
+   "count": 17,
+   "hits": [
+    {
+     "file": "wiki_French_horn",
+     "text": "ferent crooks of different lengths. Three valves control the flow of air in the single horn, which is tuned to F or less commonly B♭. The more common double horn has a fou"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "after the Second World War continued to favour the purer tone of his 1818 Raoux single horn until finally abandoning it for a four-valved B♭/A Alexander model 90 in Octobe"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": " which is light, brilliant, and open. Types [edit] Horns may be classified into single horn, double horn, compensating double horn, and triple horn as well as having the o"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": " double horn, and triple horn as well as having the option of detachable bells. Single horn in F, student model. Single horn [edit] Single horns use a single set of tubes "
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "well as having the option of detachable bells. Single horn in F, student model. Single horn [edit] Single horns use a single set of tubes connected to the valves. This all"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "option of detachable bells. Single horn in F, student model. Single horn [edit] Single horns use a single set of tubes connected to the valves. This allows for simplicity "
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": " almost all B♭ horns have a valve to put them in the key of A. The problem with single horns is the inevitable choice between accuracy or tone – while the F horn has the \""
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "ines the two into one horn with a single lead pipe and bell. Both main types of single horns are still used today as student models because they are cheaper and lighter th"
+    },
+    {
+     "file": "yam_ho_mechanism003",
+     "text": "le are the names of the various horn structures. The two big categories are the single horn and double horn, and within the single horn group there is the F horn, B♭horn, "
+    },
+    {
+     "file": "yam_ho_mechanism003",
+     "text": "res. The two big categories are the single horn and double horn, and within the single horn group there is the F horn, B♭horn, and high-F horn, that plays one octave above"
+    },
+    {
+     "file": "yam_ho_mechanism003",
+     "text": "s the number tubes increases. Let's listen to the tone of the F and B♭horns. B♭ single horn F/B♭full-double horn F/B♭/High F triple horn F tube tone *Cannot playback in th"
+    },
+    {
+     "file": "yam_ho_mechanism003",
+     "text": "s slightly higher, and there is no appropriate alternate fingering. Thus, the B♭single horn and the B♭/High F descant double horn has an extra valve to alter the pitch sli"
+    }
+   ],
+   "conclusion": "싱글 호른은 F관이나 B♭관 하나만 있는 다른 악기로 적혀 있다"
+  },
+  {
+   "pattern": "untongued|without the tongue",
+   "files": 106,
+   "count": 0,
+   "hits": [],
+   "conclusion": "스타카토를 혀 없이 한다는 말은 없다"
+  },
+  {
+   "pattern": "English horn",
+   "files": 106,
+   "count": 8,
+   "hits": [
+    {
+     "file": "st_06b",
+     "text": " 3rd flute. Oddly, they normally appear separate and above the C flutes. Oboe & English Horn Overview of Oboe Penderecki Capriccio per Oboe e Orchestra Poulenc: Ce Doux Pet"
+    },
+    {
+     "file": "st_06b",
+     "text": "of Oboe Penderecki Capriccio per Oboe e Orchestra Poulenc: Ce Doux Petit Visage English Horn & Piano G. Powning Jazz Trio The oboe and English Horn are somewhat limited in "
+    },
+    {
+     "file": "st_06b",
+     "text": "nc: Ce Doux Petit Visage English Horn & Piano G. Powning Jazz Trio The oboe and English Horn are somewhat limited in their technical prowess compared to that of the flute a"
+    },
+    {
+     "file": "st_06b",
+     "text": " but doable. Wide interval tremolos are not recommended beyond a P4th. Oboe and English Horn have special trill keys that facilitate the lower and middle register trills. O"
+    },
+    {
+     "file": "st_06b",
+     "text": "h. They are not as distinct in their color as harmonics in a flute. Overview of English Horn"
+    },
+    {
+     "file": "st_07a",
+     "text": "e standard Bb, A, Alto Eb, basset horn, Bb Bass, and Bb Contrabass. As with the English Horn, it transposes as designated by its name. That is, when a Bb clarinet reads a C"
+    },
+    {
+     "file": "wiki_Embouchure",
+     "text": "cane extending from a metal tube (oboe – staple) or placed on a bocal (bassoon, English horn). The reed is placed directly on the lips and then played like the double-lip e"
+    },
+    {
+     "file": "yam_tr_trivia006",
+     "text": "et? Why is a flugelhorn called a horn when it looks like a trumpet? As with the English horn, it is thought that the name derives from use of \"horn\" as a generic term for i"
+    }
+   ],
+   "conclusion": "English horn은 이름만 비슷한 다른 악기로 나온다"
+  },
+  {
+   "pattern": "natural horn",
+   "files": 106,
+   "count": 63,
+   "hits": [
+    {
+     "file": "st_08a",
+     "text": " tune compared to our tempered scale (Adler CD 3-32) Click to view pictures of: Natural Horn in F Natural Tumpet Natural Trombone Crooks, Valves, and Slides By the middle o"
+    },
+    {
+     "file": "st_11",
+     "text": "rarely played together. Notice how the horns are in concert pitch as these were natural horns. Also note how high the orns played. This is much less common today. Also noti"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "ve sound, reedier than the open horn, buzzy and intense when played loudly. The Natural Horn. There is an interest in the natural, valveless horn that goes far beyond its u"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "h. This passage for 3 horns in E♭ becomes especially interesting when played on natural horns. Only the 2nd horn has pitches that are well outside the harmonic series; the "
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "do attack. View fullsize Hornist-composer Robert Patterson’s recent Quartet for Natural Horn and Strings exploits the timbres created by mixing pitches outside the harmonic"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": " Valves, & Triggers Skips & Trills Tonguing, & Vibrato Colors Stopping & Muting Natural Horn Baroque Horn Wagner Tubas are called for in some of the music of Wagner and Bru"
+    },
+    {
+     "file": "tor_horn_family",
+     "text": "t of the Viennese horn but is detachable. Other tunings are used especially for natural horn parts.“ Read more → Horn: Instrument Guide — Yamaha VISIT SITE > “The horn is a"
+    },
+    {
+     "file": "wiki_Brass_instrument",
+     "text": "of brass instruments. Alphorn (wood) Conch (shell) Didgeridoo (wood, Australia) Natural horn (no valves or slides—except tuning crooks in some cases) Jazzophone Keyed bugle"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "written.[1] Related instruments Tenor horn (Alto horn) Baritone horn Mellophone Natural horn Post horn Saxhorn Vienna horn Wagner tuba Musicians List of horn players Builde"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "o the more piercing quality of the trumpet. A horn without valves is known as a natural horn, changing pitch along the natural harmonics of the instrument, similar to a bug"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "e raised or lowered by adjusting the hand position in the bell.[2] The key of a natural horn can be changed by adding different crooks of different lengths. Three valves co"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": " and players refused to use them at first, claiming that the valveless horn, or natural horn, was a better instrument. Some musicians who specialize in period instruments u"
+    }
+   ],
+   "conclusion": "내추럴 호른에 밸브가 있다는 말은 없다"
+  }
+ ]
+}

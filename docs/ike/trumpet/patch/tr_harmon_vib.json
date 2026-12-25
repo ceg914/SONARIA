@@ -1,0 +1,188 @@
+{
+ "schema": "ike.vibrato.v1",
+ "test": "PE-14",
+ "patch": "TrumpetHarmonMuteSus.sfz",
+ "patch_sha256": "91432a71a4a16e7558df10594c7844595f0937fb4aa74a4bd70d7fbd18678f46",
+ "script": "docs/ike/tools/ike_vibrato.py",
+ "script_sha256": "c0da089d12ec4c13483b39dc5009e2cb58135803c36bc5068793e64e6af54b44",
+ "thresholds": {
+  "present_extent_cents": 8.0,
+  "absent_extent_cents": 4.0,
+  "share": 0.5,
+  "band_hz": [
+   3.0,
+   10.0
+  ]
+ },
+ "summary": {
+  "harmonM-sus": {
+   "recordings": 16,
+   "present": 0,
+   "absent": 13,
+   "unclear": 3,
+   "too_short": 0
+  }
+ },
+ "rows": [
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_A#2_v1_rr1.wav",
+   "pitch_keycenter": 58,
+   "verdict": "unclear",
+   "rate_hz": 3.3,
+   "extent_cents": 5.6,
+   "share": 0.44,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_A#2_v3_rr1.wav",
+   "pitch_keycenter": 58,
+   "verdict": "absent",
+   "rate_hz": 3.1,
+   "extent_cents": 2.8,
+   "share": 0.43,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_A#3_v1_rr1.wav",
+   "pitch_keycenter": 70,
+   "verdict": "absent",
+   "rate_hz": 3.3,
+   "extent_cents": 2.5,
+   "share": 0.45,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_A#3_v3_rr1.wav",
+   "pitch_keycenter": 70,
+   "verdict": "absent",
+   "rate_hz": 3.3,
+   "extent_cents": 1.8,
+   "share": 0.23,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_A4_v1_rr1.wav",
+   "pitch_keycenter": 81,
+   "verdict": "absent",
+   "rate_hz": 4.1,
+   "extent_cents": 1.8,
+   "share": 0.17,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_A4_v3_rr1.wav",
+   "pitch_keycenter": 81,
+   "verdict": "unclear",
+   "rate_hz": 3.0,
+   "extent_cents": 4.6,
+   "share": 0.5,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_C3_v1_rr1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "absent",
+   "rate_hz": 3.8,
+   "extent_cents": 3.8,
+   "share": 0.16,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_C3_v3_rr1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "absent",
+   "rate_hz": 3.0,
+   "extent_cents": 2.1,
+   "share": 0.47,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_D#3_v1_rr1.wav",
+   "pitch_keycenter": 63,
+   "verdict": "unclear",
+   "rate_hz": 3.3,
+   "extent_cents": 6.1,
+   "share": 0.59,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_D#3_v3_rr1.wav",
+   "pitch_keycenter": 63,
+   "verdict": "absent",
+   "rate_hz": 5.4,
+   "extent_cents": 1.2,
+   "share": 0.29,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_D4_v1_rr1.wav",
+   "pitch_keycenter": 74,
+   "verdict": "absent",
+   "rate_hz": 4.2,
+   "extent_cents": 2.3,
+   "share": 0.35,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_D4_v3_rr1.wav",
+   "pitch_keycenter": 74,
+   "verdict": "absent",
+   "rate_hz": 3.3,
+   "extent_cents": 2.5,
+   "share": 0.34,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_F4_v1_rr1.wav",
+   "pitch_keycenter": 77,
+   "verdict": "absent",
+   "rate_hz": 3.9,
+   "extent_cents": 2.8,
+   "share": 0.45,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_F4_v3_rr1.wav",
+   "pitch_keycenter": 77,
+   "verdict": "absent",
+   "rate_hz": 4.8,
+   "extent_cents": 1.8,
+   "share": 0.25,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_G#3_v1_rr1.wav",
+   "pitch_keycenter": 68,
+   "verdict": "absent",
+   "rate_hz": 3.0,
+   "extent_cents": 2.0,
+   "share": 0.26,
+   "seconds": 3.0
+  },
+  {
+   "folder": "harmonM-sus",
+   "sample": "Sum_SHTrumpet_harmonM-sus_G#3_v3_rr1.wav",
+   "pitch_keycenter": 68,
+   "verdict": "absent",
+   "rate_hz": 3.8,
+   "extent_cents": 2.2,
+   "share": 0.17,
+   "seconds": 3.0
+  }
+ ]
+}

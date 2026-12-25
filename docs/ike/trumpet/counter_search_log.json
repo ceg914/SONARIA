@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-25",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "(four|fourth|4)[- ](piston )?valve",
+   "files": 106,
+   "count": 23,
+   "hits": [
+    {
+     "file": "hug_trumpet_range",
+     "text": "lly no difference in range between a Bb trumpet and a piccolo trumpet, but some 4-valve piccolo trumpets do have an additional major 3rd range below the treble staff ("
+    },
+    {
+     "file": "tor_trumpet",
+     "text": "eing difficult to play in tune. This is less of a problem in flugelhorns with a fourth valve (becoming more common), which also extends the range downward a p4. Another tru"
+    },
+    {
+     "file": "wiki_Brass_instrument",
+     "text": "hree-valve layout on almost any modern valved brass instrument. The most common four-valve layout is a superset of the well-established three-valve layout and is noted in"
+    },
+    {
+     "file": "wiki_Brass_instrument",
+     "text": "blished three-valve layout and is noted in the table, despite the exposition of four-valve and also five-valve systems (the latter used on the tuba) being incomplete in t"
+    },
+    {
+     "file": "wiki_Brass_instrument",
+     "text": "chromatically, to stay in tune, one must use this method. In instruments with a fourth valve, such as tubas, euphoniums, piccolo trumpets, etc. that valve lowers the pitch "
+    },
+    {
+     "file": "wiki_Brass_instrument",
+     "text": "y a perfect fourth, although with increasingly severe intonation problems. When four-valved models without any kind of compensation play in the corresponding register, th"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": " the purer tone of his 1818 Raoux single horn until finally abandoning it for a four-valved B♭/A Alexander model 90 in October 1951. Though he did not like the sound as m"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "e mouthpiece is placed Adjustable handrest Water key (also called a spit valve) Fourth valve to change between F and B♭ pitches Valve levers, operated with the left hand Ro"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "rame: the original horn in F, and a second, higher horn keyed in B♭. By using a fourth valve (usually operated by the thumb), the horn player can quickly switch from the de"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "alves. The two sets of tones are commonly called \"sides\" of the horn. Using the fourth valve not only changes the basic length (and thus the harmonic series and pitch) of t"
+    },
+    {
+     "file": "wiki_French_horn",
+     "text": "l double horn, the air is routed through the appropriate slide(s) by use of the fourth valve. Compensating double horns are lighter than full double horns because of this d"
+    },
+    {
+     "file": "wiki_Piccolo_trumpet",
+     "text": "from the valved Bach trumpet in D, late 19th century Playing range Range of the four-valve piccolo trumpet in B♭[1] Related instruments Clarion trumpet piccolo trombone s"
+    }
+   ],
+   "conclusion": "네 번째 밸브는 피콜로와 호른의 이야기다. 표준 트럼펫은 셋으로 적는다"
+  },
+  {
+   "pattern": "(breath|without) (attack|the tongue)|untongued",
+   "files": 106,
+   "count": 4,
+   "hits": [
+    {
+     "file": "hug_trumpet_extended",
+     "text": "ge Articulations Mutes Effects Extended Techniques Player's Tips & Tricks Links Breath attacks Blowing through the instrument. There are seven pitches available on most trum"
+    },
+    {
+     "file": "hug_trumpet_extended",
+     "text": ", though. Notate with a verbal instruction, with pitches indicated if required. Breath attacks: Clicks Clicking valves, or clicking the instrument with objects. Possible, bu"
+    },
+    {
+     "file": "hug_trumpet_player",
+     "text": "of players 'tips and tricks' to help anyone writing for trumpet. Articulations: Breath attacks: Harmon mute: High stuff: Jazz: Microtones: Mutes: Tonguing high notes: Triple"
+    },
+    {
+     "file": "wiki_Tonguing",
+     "text": " to articulation, which is how a musician begins the note (punchy, legato, or a breath attack) and how the note is released (air release, tongued release, etc.) For wind pla"
+    }
+   ],
+   "conclusion": "Breath attacks는 소리 대신 숨을 불어 넣는 특수 효과의 이름이다. 스타카토를 혀 없이 한다는 말은 없다"
+  },
+  {
+   "pattern": "piccolo trumpet[^.]{0,120}(no difference|same|lower)",
+   "files": 106,
+   "count": 6,
+   "hits": [
+    {
+     "file": "wiki_Piccolo_trumpet",
+     "text": " F, and even high C are also manufactured, but are rarer.[citation needed ] The piccolo trumpet should not be confused with the pocket trumpet, which plays in the same pitch as the regular B♭ trumpet.[2] Types and details [edit] Piccolo trumpet in"
+    },
+    {
+     "file": "wiki_Piccolo_trumpet",
+     "text": "ent, and players use a shallower mouthpiece for the piccolo trumpet. Almost all piccolo trumpets have four valves instead of three; the fourth valve usually lowers the pitch by a fourth. This extends the low range and provides alternate finge"
+    },
+    {
+     "file": "wiki_Trumpet",
+     "text": "1.48 m (4 ft 10 in). There are trumpets pitched in C, D, and E♭, as well as the piccolo trumpet in B♭ (an octave higher than the standard trumpet), and the bass trumpet (in B♭ an octave lower, or in C). The cornet is similar to the trumpet but has a conical bore (the tru"
+    },
+    {
+     "file": "wiki_Trumpet",
+     "text": "e., able to play all twelve pitches. When a fourth valve is present, as on some piccolo trumpets, it usually lowers the pitch a perfect fourth (five semitones). The overall pitch of the trumpet "
+    },
+    {
+     "file": "wiki_Trumpet",
+     "text": " trumpets in G, F, and C are also manufactured, but are less common. Almost all piccolo trumpets have four valves instead of three—the fourth valve usually lowers the pitch by a fourth, making some lower notes accessible and creating alternate fingerings for certain trills. Maurice "
+    },
+    {
+     "file": "yam_tr_structure003",
+     "text": "trument is short, it needs a fourth piston valve in order to sound lower notes. Piccolo trumpet Sample recording of a piccolo trumpet Pocket trumpet A pocket trumpet has the same length tube as a normal trumpet, but is coiled into a more compact shape. Depen"
+    }
+   ],
+   "conclusion": "Philharmonia는 \"보통 음역에 차이가 없다\"고 한다. 적는 음의 음역 쪽 설명이라 배음이 한 옥타브 높다는 말과 부딪치는지 가릴 수 없다. 그래서 음역이 아니라 배음의 높이로만 적었다"
+  },
+  {
+   "pattern": "trumpets?[^.]{0,60}(woodwind|not a brass)",
+   "files": 106,
+   "count": 3,
+   "hits": [
+    {
+     "file": "hug_section_brass_solos",
+     "text": "ilharmonia/Giulini EMI CDM 69037 2) >Fig. 34: Stopped and unstopped horns, with trumpets (decorated by strings and woodwind). Manuel de Falla: El Sombrero de Tres Picos (The Three-cornered Hat): Farruca "
+    },
+    {
+     "file": "tor_trumpet",
+     "text": "itation to be observed. If it were not for the inherent heaviness of its sound, trumpet writing could almost be as sprightly and adroit as any woodwind instrument. In its lower middle range, it is capable of warm lyricism and unobt"
+    },
+    {
+     "file": "wiki_Mute_music",
+     "text": "volume. Mutes are commonly used on string and brass instruments, especially the trumpet and trombone, and are occasionally used on woodwinds. Their effect is mostly intended for artistic use, but they can also allow pla"
+    }
+   ],
+   "conclusion": "금관이 아니라는 말은 없다"
+  }
+ ]
+}

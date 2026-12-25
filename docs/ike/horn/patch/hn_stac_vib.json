@@ -1,0 +1,406 @@
+{
+ "schema": "ike.vibrato.v1",
+ "test": "PE-14",
+ "patch": "FHornStac.sfz",
+ "patch_sha256": "cdb75af40a2fc88f0e4f311e46677e74346004f2946606fd8905323543ca9201",
+ "script": "docs/ike/tools/ike_vibrato.py",
+ "script_sha256": "c0da089d12ec4c13483b39dc5009e2cb58135803c36bc5068793e64e6af54b44",
+ "thresholds": {
+  "present_extent_cents": 8.0,
+  "absent_extent_cents": 4.0,
+  "share": 0.5,
+  "band_hz": [
+   3.0,
+   10.0
+  ]
+ },
+ "summary": {
+  "stac": {
+   "recordings": 54,
+   "present": 0,
+   "absent": 0,
+   "unclear": 0,
+   "too_short": 54
+  }
+ },
+ "rows": [
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A#1_v1_rr1.wav",
+   "pitch_keycenter": 46,
+   "verdict": "too_short",
+   "seconds": 0.13
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A#1_v2_rr1.wav",
+   "pitch_keycenter": 46,
+   "verdict": "too_short",
+   "seconds": 0.12
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A#1_v2_rr2.wav",
+   "pitch_keycenter": 46,
+   "verdict": "too_short",
+   "seconds": 0.18
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A#1_v3_rr1.wav",
+   "pitch_keycenter": 46,
+   "verdict": "too_short",
+   "seconds": 0.08
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A#1_v3_rr2.wav",
+   "pitch_keycenter": 46,
+   "verdict": "too_short",
+   "seconds": 0.11
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A0_v1_rr1.wav",
+   "pitch_keycenter": 33,
+   "verdict": "too_short",
+   "seconds": 0.1
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A0_v1_rr2.wav",
+   "pitch_keycenter": 33,
+   "verdict": "too_short",
+   "seconds": 0.05
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A2_v1_rr1.wav",
+   "pitch_keycenter": 57,
+   "verdict": "too_short",
+   "seconds": 0.08
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A2_v1_rr2.wav",
+   "pitch_keycenter": 57,
+   "verdict": "too_short",
+   "seconds": 0.0
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A2_v2_rr1.wav",
+   "pitch_keycenter": 57,
+   "verdict": "too_short",
+   "seconds": 0.03
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A2_v2_rr2.wav",
+   "pitch_keycenter": 57,
+   "verdict": "too_short",
+   "seconds": 0.03
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A2_v3_rr1.wav",
+   "pitch_keycenter": 57,
+   "verdict": "too_short",
+   "seconds": 0.06
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_A2_v3_rr2.wav",
+   "pitch_keycenter": 57,
+   "verdict": "too_short",
+   "seconds": 0.07
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C1_v1_rr1.wav",
+   "pitch_keycenter": 36,
+   "verdict": "too_short",
+   "seconds": 0.11
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C1_v1_rr2.wav",
+   "pitch_keycenter": 36,
+   "verdict": "too_short",
+   "seconds": 0.21
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C1_v2_rr1.wav",
+   "pitch_keycenter": 36,
+   "verdict": "too_short",
+   "seconds": 0.09
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C1_v2_rr2.wav",
+   "pitch_keycenter": 36,
+   "verdict": "too_short",
+   "seconds": 0.09
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C3_v1_rr1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "too_short",
+   "seconds": 0.08
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C3_v1_rr2.wav",
+   "pitch_keycenter": 60,
+   "verdict": "too_short",
+   "seconds": 0.07
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C3_v2_rr1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "too_short",
+   "seconds": 0.04
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C3_v2_rr2.wav",
+   "pitch_keycenter": 60,
+   "verdict": "too_short",
+   "seconds": 0.07
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C3_v3_rr1.wav",
+   "pitch_keycenter": 60,
+   "verdict": "too_short",
+   "seconds": 0.08
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_C3_v3_rr2.wav",
+   "pitch_keycenter": 60,
+   "verdict": "too_short",
+   "seconds": 0.08
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D#1_v1_rr1.wav",
+   "pitch_keycenter": 39,
+   "verdict": "too_short",
+   "seconds": 0.14
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D#1_v1_rr2.wav",
+   "pitch_keycenter": 39,
+   "verdict": "too_short",
+   "seconds": 0.11
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D#1_v2_rr1.wav",
+   "pitch_keycenter": 39,
+   "verdict": "too_short",
+   "seconds": 0.15
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D#1_v2_rr2.wav",
+   "pitch_keycenter": 39,
+   "verdict": "too_short",
+   "seconds": 0.14
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D2_v1_rr1.wav",
+   "pitch_keycenter": 50,
+   "verdict": "too_short",
+   "seconds": 0.05
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D2_v1_rr2.wav",
+   "pitch_keycenter": 50,
+   "verdict": "too_short",
+   "seconds": 0.03
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D2_v2_rr1.wav",
+   "pitch_keycenter": 50,
+   "verdict": "too_short",
+   "seconds": 0.13
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D2_v2_rr2.wav",
+   "pitch_keycenter": 50,
+   "verdict": "too_short",
+   "seconds": 0.15
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D2_v3_rr1.wav",
+   "pitch_keycenter": 50,
+   "verdict": "too_short",
+   "seconds": 0.05
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D2_v3_rr2.wav",
+   "pitch_keycenter": 50,
+   "verdict": "too_short",
+   "seconds": 0.05
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D4_v1_rr1.wav",
+   "pitch_keycenter": 74,
+   "verdict": "too_short",
+   "seconds": 0.01
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D4_v1_rr2.wav",
+   "pitch_keycenter": 74,
+   "verdict": "too_short",
+   "seconds": 0.02
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D4_v2_rr1.wav",
+   "pitch_keycenter": 74,
+   "verdict": "too_short",
+   "seconds": 0.02
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D4_v2_rr2.wav",
+   "pitch_keycenter": 74,
+   "verdict": "too_short",
+   "seconds": 0.03
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D4_v3_rr1.wav",
+   "pitch_keycenter": 74,
+   "verdict": "too_short",
+   "seconds": 0.03
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_D4_v3_rr2.wav",
+   "pitch_keycenter": 74,
+   "verdict": "too_short",
+   "seconds": 0.05
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F2_v1_rr1.wav",
+   "pitch_keycenter": 53,
+   "verdict": "too_short",
+   "seconds": 0.08
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F2_v1_rr2.wav",
+   "pitch_keycenter": 53,
+   "verdict": "too_short",
+   "seconds": 0.03
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F2_v2_rr1.wav",
+   "pitch_keycenter": 53,
+   "verdict": "too_short",
+   "seconds": 0.15
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F2_v2_rr2.wav",
+   "pitch_keycenter": 53,
+   "verdict": "too_short",
+   "seconds": 0.2
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F2_v3_rr1.wav",
+   "pitch_keycenter": 53,
+   "verdict": "too_short",
+   "seconds": 0.05
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F2_v3_rr2.wav",
+   "pitch_keycenter": 53,
+   "verdict": "too_short",
+   "seconds": 0.07
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F4_v1_rr1.wav",
+   "pitch_keycenter": 77,
+   "verdict": "too_short",
+   "seconds": 0.0
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F4_v1_rr2.wav",
+   "pitch_keycenter": 77,
+   "verdict": "too_short",
+   "seconds": 0.0
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F4_v2_rr1.wav",
+   "pitch_keycenter": 77,
+   "verdict": "too_short",
+   "seconds": 0.01
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F4_v2_rr2.wav",
+   "pitch_keycenter": 77,
+   "verdict": "too_short",
+   "seconds": 0.0
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_F4_v3_rr1.wav",
+   "pitch_keycenter": 77,
+   "verdict": "too_short",
+   "seconds": 0.0
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_G1_v1_rr1.wav",
+   "pitch_keycenter": 43,
+   "verdict": "too_short",
+   "seconds": 0.09
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_G1_v1_rr2.wav",
+   "pitch_keycenter": 43,
+   "verdict": "too_short",
+   "seconds": 0.09
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_G1_v2_rr1.wav",
+   "pitch_keycenter": 43,
+   "verdict": "too_short",
+   "seconds": 0.13
+  },
+  {
+   "folder": "stac",
+   "sample": "MOHorn_stac_G1_v2_rr2.wav",
+   "pitch_keycenter": 43,
+   "verdict": "too_short",
+   "seconds": 0.01
+  }
+ ]
+}
