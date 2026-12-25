@@ -1,0 +1,699 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "trumpet",
+ "profile_id": "profile.trumpet.b_flat_valved",
+ "date": "2026-12-25",
+ "questions_sha256": "6d91e3a9755eb1819a4432bf28c4ebd200307b90dd1a1d8729125744c2c2c1e0",
+ "files": {
+  "hug_section_brass.txt": "4d9634cf0fe2a236a4f487df864b240942bd0f2ea72ecf62b40dcfa0adc7f0b3",
+  "hug_trumpet_articulations.txt": "61f832bc2b354eb81ae5ca22850802f3ce8767f4feede36a779c9a05ad46b169",
+  "hug_trumpet_effects.txt": "dc9209ec58f8d06a8de2ed39b1a447e795b926c5ba19cd1d3ec36044a55ed9bf",
+  "hug_trumpet_extended.txt": "ffabbfc6a53109383c71b6095612da6230d134daa37f367aacc94aec38bf0dd5",
+  "hug_trumpet_mutes.txt": "02f5528f78c261c09522f6898a48075e674e36182b53a7ce10b7f9c1b243d0fd",
+  "hug_trumpet_range.txt": "e22ba47ab7b49a52cdedcc27c836e9651dd2f8a43fe3f43bd318e584ebba7344",
+  "hug_trumpets.txt": "36a05e4653331e2defe017142b604467a66f6a004cb6cdeb438543cb530c22e6",
+  "hyp_brassa2.txt": "06b8b88136dce2af5c296ea775e929d59b6a07dbfd4ff7fc238f9f7a0dd9c54f",
+  "hyp_trumpet.txt": "44c778ac2bd40fa7acb9378fc9ba20584d7d39d402de43f86f0354039d280b11",
+  "st_08a.txt": "430c3fc31e74383b6540256ed242a52529756388b9f0e69a37b39b1debd688cc",
+  "st_10.txt": "183472c65f5e8834c2123b276925ffb77ac2c3bd0cfc08eec3d8b0a74cf5eb13",
+  "tor_introduction.txt": "3ca5c32085551671521247bbff5c8e4eac16eabb50f2f5e529f765e285e0068f",
+  "tor_trumpet.txt": "fb114e5e28a4dab200cd68e6eff254edc8f80c3f5c0da45389b499ee07304472",
+  "tormod_om_trumpet.txt": "16a3355387313d279024b232bcc9ec7c58cce48e73fdec214efc225377f59831",
+  "vsl_trumpet.txt": "1d0cce3facdec87e9e4132bdb186a3d28011fdf8fef765e6b210f43c58fa7ff6",
+  "wiki_Brass_instrument.txt": "07f2e119ebfc07620973a079ce2e07b19f5189dd68d0019f72b34fe082ca208a",
+  "wiki_Trumpet.txt": "981562cf1d4e4ada3d657c91b810b6a92da8d2d57235fb06403ec81bdb9d6987",
+  "yam_tr_mechanism002.txt": "49d1a5246638bc4ae5a14f5befd0d58c15f0d0762be65c07a73782fbdb43a3e9",
+  "yam_tr_structure003.txt": "87d5e4eac93db8cd0aa32995e8f9d60811560e05cfdb69e833ce1372583a3606",
+  "yam_tr_trivia007.txt": "d27ac63a3fb8fd51d5fb11fe924fd263942fff452adad89f6a0b2d6459bec3b9"
+ },
+ "independence": {
+  "level": "full",
+  "how": "ike_session.py. 질문, 정해 둔 낱말로 뽑은 발췌, 본문만 든 폴더에서 읽기 도구만으로 답했다",
+  "paths_outside_box": [],
+  "quotes_not_verbatim": 0
+ },
+ "usage": {
+  "label": "P2-E1 블라인드 trumpet",
+  "started": "2026-12-25T05:39:43.372Z",
+  "seconds": 83,
+  "tool_uses": 10,
+  "permission_denials": [],
+  "responses": 4,
+  "start_context": 5122,
+  "last_context": 57392,
+  "new_tokens": 59782,
+  "output_tokens": 14829,
+  "cache_read": 84949
+ },
+ "answers": [
+  {
+   "question": "TR01",
+   "status": "partial",
+   "answer": "가장 흔한 것은 B♭ 트럼펫이며, 적은 음보다 온음(장2도) 낮게 난다. C 트럼펫은 적은 대로 난다. D·E♭·피콜로(B♭/A) 등도 있다. 자료에 따르면 연주자는 악보 지시와 상관없이 악기를 골라 쓰기도 한다.",
+   "evidence": [
+    {
+     "file": "hyp_trumpet.txt",
+     "excerpt": "Music for all models is written as if they were C trumpets (written C sounds B-flat for a B-flat trumpet).",
+     "about": "b_flat",
+     "nature": "convention",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "In actual practice, trumpet players will choose freely which instrument to use, regardless of the score indication and transposition",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": "관현악 발췌 악보 설명"
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "The most common type is the B♭ trumpet, a transposing instrument that sounds a whole step lower than written.",
+     "about": "b_flat",
+     "nature": "fact",
+     "basis": "written",
+     "note": ""
+    }
+   ],
+   "conflicts": "Philharmonia(hug_trumpets)는 가장 흔한 트럼펫으로 B♭와 E♭를 함께 든다. tor_trumpet는 B♭와 C를 기본 악기로 든다.",
+   "not_directly_stated": "음자리표에 따른 차이(낮은음자리표, 옛 기보법)는 본 발췌에서 확인하지 못했다."
+  },
+  {
+   "question": "TR02",
+   "status": "answered",
+   "answer": "Philharmonia는 적는 음 F#3–E6을 제시하고, 큰 셈여림의 B♭ 트럼펫은 적는 음 F6·F#6까지 가능하다고 한다. 백과는 F♯3–C6이고 그 위도 가능하다고 한다. tor는 적는 음 C4–G5를 가장 유연한 음역으로, C6 위부터는 음질이 무너지기 시작한다고 한다. Stevens는 원문 표기로 F#2-E5이며 옥타브 표기를 확인할 수 없어 환산하지 않았다.",
+   "evidence": [
+    {
+     "file": "hug_trumpet_range.txt",
+     "excerpt": "The written range of the trumpets is F#3 - E6. At loud dynamics, the Bb trumpet can reach written F6 and F#6.",
+     "about": "b_flat",
+     "nature": "fact",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "In most of its written range, from C4 to G5, the trumpet is a model of flexibility and agility.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "Range = F#2-E5 (Where the Bb Trumpet sounds M2 lower).",
+     "about": "b_flat",
+     "nature": "convention",
+     "basis": "written",
+     "note": "적는 음이라는 판단은 괄호의 설명에서 추론. 옥타브 체계 미표시"
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "The standard trumpet range extends from the F♯ below middle C (F♯3) to the high C (C6) two octaves above middle C.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": ""
+    }
+   ],
+   "conflicts": "상한이 C6(백과), E6(Philharmonia), Stevens의 E5(표기 체계 불명)로 다르다. HyperPhysics는 B♭ 트럼펫이 F3♯(185 Hz)부터 위로 약 3옥타브라고 하며 적는 음인지 나는 음인지 밝히지 않는다. hug_trumpets의 F#3–C6은 플루겔혼에 대한 문장이다.",
+   "not_directly_stated": "Stevens의 옥타브 표기 기준."
+  },
+  {
+   "question": "TR03",
+   "status": "answered",
+   "answer": "재즈 리드 주자는 G6까지 흔히 분다고 한다. Yamaha는 B♭ 트럼펫의 통상 최고음보다 한 옥타브 위까지 내는 연주자(세션 주자)가 있다고 한다. 페달 톤은 낼 수 있으나 어렵고 음악적 쓸모가 덜하다고 한다. 백과는 표준 최저 F♯보다 두 옥타브 반 아래까지 작곡된 예를 든다.",
+   "evidence": [
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "jazz lead trumpet players, using a different mouthpiece, technique and attitude about tone, regularly play in the octave above the staff — G6 is no longer a rarity.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "written",
+     "note": "앞 문맥이 written 음역"
+    },
+    {
+     "file": "yam_tr_trivia007.txt",
+     "excerpt": "In fact, performances by session musicians often extend in range up to an octave higher than the high B♭ more generally considered to be the instrument's highest note.",
+     "about": "b_flat",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": "기준 B♭는 '보표 셋째 줄 바로 위 B♭의 한 옥타브 위'"
+    },
+    {
+     "file": "hyp_trumpet.txt",
+     "excerpt": "While the pedal tone of the trumpet can be demonstrated, it is much harder to play than with the trombone and other bass brass instruments and is not considered to be as useful, musically.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "Composers have written notes as low as two-and-a-half octaves below the low F♯ at the bottom of the standard range.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "written",
+     "note": ""
+    }
+   ],
+   "conflicts": "tor는 대부분의 관현악 주자가 D6 위를 편하게 여기지 않는다고 하고, 재즈 리드는 G6까지 흔하다고 한다. 주자 유형의 차이다.",
+   "not_directly_stated": "물리적 절대 상한. Yamaha는 낼 수 있는 최고음이 아니라 연주할 수 있는 최고음의 문제라고 한다."
+  },
+  {
+   "question": "TR04",
+   "status": "partial",
+   "answer": "불면서 노래하는 멀티포닉스는 가능하지만 굵은 관 악기만큼 효과적이지 않다고 한다. 배음을 갈라 두 음을 내는 split tone(3·4·5도, 또는 옥타브·5도)도 가능하다고 한다. 따라서 한 음만 낼 수 있다고 전제할 수 없다.",
+   "evidence": [
+    {
+     "file": "hug_trumpet_extended.txt",
+     "excerpt": "Multiphonics achieved by singing into the instrument are possible, but not as effective on the trumpet as on larger bore instruments.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trumpet_extended.txt",
+     "excerpt": "Pretty clean 3rds, 4ths, and 5ths may be achieved this way with practice",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": "split partials"
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "Split tone: Trumpeters can produce more than one tone simultaneously by vibrating the two lips at different speeds.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "split tone의 음정을 백과는 보통 옥타브나 5도라고 하고, Philharmonia는 3·4·5도를 든다.",
+   "not_directly_stated": "한 번에 한 음이라고 직접 말하는 문장은 찾지 못했다."
+  },
+  {
+   "question": "TR05",
+   "status": "answered",
+   "answer": "약간 벌린 입술 사이로 숨을 불어 마우스피스에서 입술을 떨게 하면 관 속 공기기둥에 정상파가 생긴다. 앙부슈어(입술 구멍과 긴장)로 배음을 고른다. 마우스피스는 높은 공명을 낮추고, 벨은 소리를 증폭하고 높은 배음이 잘 나게 한다.",
+   "evidence": [
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "Beyond the mouthpiece, the most important element in the structure of all brass instruments is a flaring bell at the end of the tubing, which not only amplifies the sound but also helps the higher partials to speak clearly and evenly.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hyp_brassa2.txt",
+     "excerpt": "Besides providing the place for the player's lips to vibrate, the mouthpiece lowers the high resonances of the instrument (the mouthpiece effect).",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "The player can select the pitch from a range of overtones or harmonics by changing the lip aperture and tension (known as the embouchure).",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "TR06",
+   "status": "partial",
+   "answer": "음높이는 그 순간의 관 길이(기본음)와 입술로 고른 배음 차수로 정해지며, 관이 길수록 낮다. HyperPhysics는 148 cm를 기준으로 밸브 길이를 계산한다. 각 배음열의 기본음은 페달 톤으로만 난다.",
+   "evidence": [
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "1) The fundamental pitch of the instrument, determined by the length of the tubing of the instrument at the time the note is played, selected by valves or slide position.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hyp_trumpet.txt",
+     "excerpt": "Based on a length of 148 cm, valve 1 would have to add 17.9cm, valve 2 8.6 cm, and valve 3 would need to add 27.8 cm.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "yam_tr_mechanism002.txt",
+     "excerpt": "In general, the longer the tube, the lower the note.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "Each overtone series on the trumpet begins with the first overtone—the fundamental of each overtone series cannot be produced except as a pedal tone.",
+     "about": "unspecified",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "VSL의 C 트럼펫 페이지는 Tubing Length 65–72 cm라고 적는다. HyperPhysics의 148 cm와 크게 다른데, 무엇을 잰 값인지 확인할 수 없다.",
+   "not_directly_stated": "B♭ 트럼펫의 관 전체 길이라고 명시한 값."
+  },
+  {
+   "question": "TR07",
+   "status": "answered",
+   "answer": "보통 밸브 3개가 관을 더해 음을 낮춘다. 1번은 온음, 2번은 반음, 3번은 단3도(온음 반)이다. 조합하면 길이가 정확히 맞지 않아 음정이 어긋난다. 1·3번 슬라이드를 뽑아(1–3, 1-2-3 운지 등) 보정하고, 대체 운지도 쓴다.",
+   "evidence": [
+    {
+     "file": "yam_tr_mechanism002.txt",
+     "excerpt": "The structure of the trumpet enables the note to be lowered by one tone by pressing the first valve, by a semitone by pressing the second valve, and by one and a half tones by pressing the third valve.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "As a compromise, the length of the third valve is correct only when used in conjunction with the second valve.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hyp_trumpet.txt",
+     "excerpt": "Note that valves 1 and 2 depressed together lengthen the tube by 26.5 cm and are not equivalent to a minor third.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "Extending the third valve slide when using the fingerings 1–3 or 1-2-3 further lowers the pitch slightly to improve intonation.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "밸브 추가 길이가 Yamaha는 160·70·270 mm, HyperPhysics는 17.9·8.6·27.8 cm로 다르다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "TR08",
+   "status": "answered",
+   "answer": "가장 낮은 3온음은 몸집과 윤기가 부족하다. 중음역은 셈여림 조절이 쉽고, 보표 위에서는 조용히 불기 매우 어렵다. 높을수록 커지며 C6 위는 둥근 맛을 잃는다. 거칠고 화려한 brassy 음색은 f 이상에서만 난다.",
+   "evidence": [
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "The bottom tritone of the trumpet’s range lacks body and luster, but this range can be used to fill out the sonority of quiet passages",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "One other common timbre modification in brass is the “brassy” tone — harsh, and stridently brilliant, only possible at dynamic levels of f and above.",
+     "about": "brass",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "In the highest register, the instrument requires a lot of air pressure to achieve the note and in the lowest register it is difficult to control the pitch. The middle register is manageable at all dynamics for professionals.",
+     "about": "b_flat",
+     "nature": "fact",
+     "basis": "written",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "Stevens의 음역별 음색 구분(Dull F#2-B2, Clear C3-A5, Brilliant B5-E5)은 표기가 서로 어긋나 음높이로 환산할 수 없다."
+  },
+  {
+   "question": "TR09",
+   "status": "partial",
+   "answer": "금관은 목관보다 숨이 많이 든다. 낮은 음과 f에서 더 많이 든다. 슬러로 묶은 악구는 한 숨에 분다. 입술 지구력 때문에 휴식이 특히 중요하며, 어려운 높은 음을 15초 넘게 지속하면 거의 불가능해질 수 있다고 한다. 순환호흡이라는 기법도 있다.",
+   "evidence": [
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "f passages will require twice as many breaths (per time unit) as p passages.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "High notes are especially taxing: what might be relatively easy for one measure becomes nearly impossible if continued over 15 seconds",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "st_08a.txt",
+     "excerpt": "Like the winds, the brass will phrase all slurred passages in one breath.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "Circular breathing: A technique wind players use to produce uninterrupted tone, without pauses for breaths.",
+     "about": "other",
+     "nature": "fact",
+     "basis": "",
+     "note": "관악기 일반"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "한 숨에 최대 몇 초 이어 불 수 있는지. Philharmonia의 Longest possible notes는 음원 링크라 본문에서 수치를 확인하지 못했다."
+  },
+  {
+   "question": "TR10",
+   "status": "partial",
+   "answer": "음을 하나씩 혀로 끊고, 스타카토는 짧고 분리되게 분다. 빠른 음은 더블·트리플 텅잉('teh-keh', 'tuh teh keh')으로 쉽게 처리한다. 긴 시간의 연속 더블·트리플 텅잉은 매우 어렵다. 빨리 텅잉해도 입술의 음높이 전환은 빨라지지 않는다.",
+   "evidence": [
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "These are reliably effective when single tongued or, at faster speeds, double or triple tongued.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": "반복음"
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "Long extended periods of 2x or 3x tonguing is very difficult so dont over do it.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trumpet_articulations.txt",
+     "excerpt": "Staccato Short and separated notes (all tongued).",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "빠르기의 수치 한계(BPM, 초당 음수)."
+  },
+  {
+   "question": "TR11",
+   "status": "partial",
+   "answer": "레가토는 텅잉 없이 분다. 악보에 슬러가 있어야 다음 음을 다시 끊지 않는다. 금관은 큰 도약이 많은 악구가 다른 악기보다 훨씬 어렵고, 관용적인 빠른 음형은 작은 음정의 슬러, 반복음, 가끔의 도약을 섞는다.",
+   "evidence": [
+    {
+     "file": "hug_trumpet_articulations.txt",
+     "excerpt": "Legato is played without tonguing",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "It is extremely important in all brass instruments to understand that Legato playing must be accompanied by a slur in the notation.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "playing a passage with many large leaps is substantially more difficult on brass than on other instruments.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "배음을 잘못 짚는 현상(음 이탈)을 직접 설명한 문장은 확인하지 못했다."
+  },
+  {
+   "question": "TR12",
+   "status": "answered",
+   "answer": "밸브 트릴은 2번(반음) 또는 1번(온음) 밸브를 빠르게 움직인다. 립 트릴은 배음이 온음·반음 간격인 음역에서만 된다. 셰이크는 더 넓은 배음 간격의 트레몰로로 보고 턱과 악기를 함께 움직인다. 온음 밸브 트릴은 배음이 촘촘한 음역에서 문제가 될 수 있다.",
+   "evidence": [
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "Half-step valve trills work well anywhere on valved brass, but whole-step valve trills can be a problem in regions where partials are close",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trumpet_effects.txt",
+     "excerpt": "All trills are possible on the trumpet. The use of lip or valve will depend upon the register.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "Multiple fingering possibilities don’t exist in this region, so extra care must be taken in writing trills, tremolos, and any rapid passage-work in this register.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "written",
+     "note": "최저 음역"
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "It should be noted that the more pistons that need to be depressed to execute the trill, the more awkward the execution of that trill.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "Philharmonia는 모든 트릴이 가능하다고 하고, 다른 자료는 음역·운지에 따라 어려움이 있다고 한다. 셰이크를 Stevens는 립 트릴 자체의 재즈 용어로, tor는 넓은 배음 트레몰로로, Philharmonia는 단3도 넘는 트레몰로 항목으로 쓴다.",
+   "not_directly_stated": "되지 않는 특정 트릴 음의 목록."
+  },
+  {
+   "question": "TR13",
+   "status": "partial",
+   "answer": "글리산도는 낮은 음역에서는 반밸브, 높은 음역에서는 립(배음) 글리산도를 쓴다. 플러터는 매우 효과적이라고 한다. 반밸브 글리산도와 폴은 다소 부정확하지만 효과적이다. 비브라토는 재즈풍의 과장 효과로, 미국 클래식 금관 주자는 드물게 쓴다. 립은 불확정 글리산도이다. 벤드는 Stevens의 효과 목록에 이름만 확인했다.",
+   "evidence": [
+    {
+     "file": "hug_trumpet_effects.txt",
+     "excerpt": "Half-valves in the lower register, and harmonic series or 'lip' glissando in the upper register.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "Half-valve glisses, and “falls” are effective if somewhat imprecise on the trumpet; harmonic glisses are less effective.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "American classical brass players use vibrato sparingly, occasionally adding a touch to a lyric line.",
+     "about": "brass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "Fluttertongue. As with all brass, very effective.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "Stevens는 낮은 음역에서 설득력 있는 글리산도를 만들기 어렵다고 하고, Philharmonia는 낮은 음역 반밸브를 방법으로 제시한다. tor는 배음 글리산도가 덜 효과적이라고 한다.",
+   "not_directly_stated": "벤드와 doit의 방법 설명."
+  },
+  {
+   "question": "TR14",
+   "status": "answered",
+   "answer": "스트레이트, 컵, 하먼(와와), 버킷, 플런저, 솔로톤 등이 있다. 음량을 줄이고 음색을 바꾸며, 스트레이트는 약음기 가운데 큰 편이다. 끼우고 빼는 시간이 필요하고, tor는 끼우는 데 최대 10초라고 한다. mute, con sordino로 적고 뺄 시점도 표시한다.",
+   "evidence": [
+    {
+     "file": "tor_introduction.txt",
+     "excerpt": "It takes up to 10 seconds to securely place a mute in the instrument (longer for tuba), and even longer if one kind of mute is replacing another.",
+     "about": "brass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_trumpet_mutes.txt",
+     "excerpt": "As with all mutes, allow time for inserting and removing, and indicate when the player is required to remove the mute at the end of a muted passage.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "Bucket Mute: A bigger mute requires more time to place on the instrument.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Trumpet.txt",
+     "excerpt": "Various types of mutes can be placed in or over the bell, which decreases volume and changes timbre.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "TR15",
+   "status": "answered",
+   "answer": "높은 음은 특히 힘들고 피로하다. 보표 위 C 너머는 위험하다고 한다. B♭ 피콜로는 관이 절반이고 한 옥타브 위이며, 바로크 클라리노 성부를 다루기 쉽게 하려는 악기다. 4번 밸브로 아래를 넓히고 A로 바꿀 수도 있다. D·E♭는 조금 작고 밝으며, C는 B♭보다 약간 밝다.",
+   "evidence": [
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "The B♭ piccolo trumpet is an invention whose principal function is to make Baroque high clarino trumpet parts more manageable.",
+     "about": "piccolo",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_10.txt",
+     "excerpt": "It is very important to note that any notes above the high C above the treble clef are risky.",
+     "about": "b_flat",
+     "nature": "convention",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "tor_trumpet.txt",
+     "excerpt": "The D and E♭ trumpets are slightly smaller and brighter versions of the standard trumpet",
+     "about": "other_key",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "yam_tr_structure003.txt",
+     "excerpt": "Since the instrument is short, it needs a fourth piston valve in order to sound lower notes.",
+     "about": "piccolo",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "Philharmonia는 B♭와 피콜로의 음역이 보통 차이 없다고 적는다(적는 음 문맥). 다른 자료의 '한 옥타브 위'는 나는 음의 설명이다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "TR16",
+   "status": "partial",
+   "answer": "관현악에서는 흔히 트럼펫 3대이며, 2~4대 또는 2~3대라는 설명도 있다. 편성은 시대와 작곡가에 따라 달라진다.",
+   "evidence": [
+    {
+     "file": "hug_section_brass.txt",
+     "excerpt": "Probably the most common orchestral combination is: 4 horns 3 trumpets 3 trombones 1 tuba but there are numerous variations on this",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tormod_om_trumpet.txt",
+     "excerpt": "There are generally two to four trumpets in an orchestra.",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Brass_instrument.txt",
+     "excerpt": "two or three trumpets",
+     "about": "unspecified",
+     "nature": "convention",
+     "basis": "",
+     "note": "관현악 전형 편성 목록의 일부"
+    }
+   ],
+   "conflicts": "대수 범위가 2~4, 2~3, 통상 3으로 다르다.",
+   "not_directly_stated": "현대 트럼펫의 높은 자리와 낮은 자리 분담, 독주와 합주의 차이. Stevens의 고·저 분담 문장은 호른에 대한 것이다."
+  },
+  {
+   "question": "TR17",
+   "status": "answered",
+   "answer": "금관악기(입술로 울리는 기명악기)이며 금관족의 소프라노로 불린다. 트럼펫족에는 피콜로, 베이스 트럼펫 등이 있다. 코넷과 플루겔혼은 관련 악기로 분류된다.",
+   "evidence": [
+    {
+     "file": "hug_trumpets.txt",
+     "excerpt": "The trumpet is the soprano voice of the brass family.",
+     "about": "unspecified",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "vsl_trumpet.txt",
+     "excerpt": "Classification Aerophone, brass wind instrument",
+     "about": "other_key",
+     "nature": "fact",
+     "basis": "",
+     "note": "C 트럼펫 설명 인용"
+    },
+    {
+     "file": "yam_tr_structure003.txt",
+     "excerpt": "The cornet and the flugelhorn also fall within the trumpet family.",
+     "about": "other",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "Philharmonia는 플루겔혼과 코넷을 색스혼으로 보는 것이 더 정확하다고 하고, Yamaha는 트럼펫족에 넣는다.",
+   "not_directly_stated": "B♭ 트럼펫 자체의 Hornbostel–Sachs 번호(확인한 423.233은 피콜로 항목)."
+  }
+ ],
+ "extra_searches": [
+  "one note at a time, monophonic, two notes at once (일치 없음)",
+  "mute + time/seconds/insert/remove",
+  "third valve, 1-2-3, valve slide, sharp",
+  "seconds, circular breath, longest, rest",
+  "trill, shake, flutter, bend, pedal (tor_trumpet)",
+  "darker, brighter, brassy, mellow",
+  "tongue, highest note",
+  "multiple fingerings, valve trills, fast tonguing"
+ ],
+ "wanted": [
+  "Stevens 자료의 옥타브 표기 기준: F#2-E5를 환산하려면 필요하다",
+  "트럼펫의 낮은음자리표·옛 기보법을 다루는 관현악법 자료: TR01",
+  "트럼펫 파트 분담(1·2·3번)을 설명하는 자료: TR16",
+  "한 숨 지속 시간과 텅잉 속도의 수치가 있는 자료: TR09, TR10"
+ ]
+}
