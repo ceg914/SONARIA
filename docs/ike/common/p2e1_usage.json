@@ -5,12 +5,12 @@
  "unit": "새 토큰(입력, 캐시에 새로 쓴 것, 출력)",
  "handover_estimate": 210000,
  "main": {
-  "responses": 75,
+  "responses": 82,
   "start_context": 84810,
-  "last_context": 257282,
-  "new_tokens": 657260,
-  "output_tokens": 161038,
-  "cache_read": 14897790
+  "last_context": 264852,
+  "new_tokens": 670588,
+  "output_tokens": 165173,
+  "cache_read": 16712885
  },
  "sessions": {
   "p2e1_blind_horn": {
@@ -75,7 +75,7 @@
   }
  },
  "independent_total": 334923,
- "total": 1202183,
+ "total": 1215511,
  "limits": {
   "목표": 1000000,
   "독립 검토": 610000,
@@ -177,6 +177,14 @@
    "measured": 992183,
    "total": 1202183,
    "expected": 1262183,
+   "may_start": false
+  },
+  {
+   "t": "마지막 점검",
+   "next": 0,
+   "measured": 1005511,
+   "total": 1215511,
+   "expected": 1215511,
    "may_start": false
   }
  ]
