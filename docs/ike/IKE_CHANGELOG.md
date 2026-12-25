@@ -2,6 +2,16 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-E1 (2026-12-25)
+
+내용과 결과는 [IKE_P2E1_BRASS_REPORT.md](IKE_P2E1_BRASS_REPORT.md), 계획은 [IKE_P2E1_BRASS_PLAN.md](IKE_P2E1_BRASS_PLAN.md).
+
+- 트럼펫 31개, 호른 35개의 악기 주장과 규칙 35개(악기 24, 음원 11)를 만들었다. 비교 검토 수정 비율은 16.7%와 17.9%이고 재검토까지 합치면 33.3%와 32.1%다. 청취는 미실시다.
+- 프로토콜과 음원 명세는 4판 그대로다. 보충 시험 BP-01~09는 재기 전에 계획에 적었다.
+- 새 도구: `ike_brass_probe.py`, `ike_brass_rules.py`, `ike_brass_listening.py`. `ike_usage.py`에 한도 계산을 더했다(인자가 없으면 결과가 같다).
+- `schema/ike_voice_states.json`에 두 악기를 더했다. `common/brass.json`은 후보 목록이고 공통으로 확정한 것은 없다.
+- 새 기술 부채 TD-64~67. 생성 스크립트는 `archive/p2e1_build/`에 있다. [P2-E2 계획](IKE_P2E2_TROMBONE_TUBA_PLAN.md)은 승인 전이다.
+
 ## P2-D (2026-12-24)
 
 내용과 결과는 [IKE_P2D_TIMPANI_REPORT.md](IKE_P2D_TIMPANI_REPORT.md), 계획은 [IKE_P2D_TIMPANI_PLAN.md](IKE_P2D_TIMPANI_PLAN.md).
