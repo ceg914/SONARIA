@@ -231,6 +231,7 @@ public:
     // 함수 포인터라 할당이 없다. setWorkerThreads 전에 설정한다.
     static void setWorkerThreadHook(void (*hook)(bool started)) noexcept;
     // 종료: 작업 스레드를 timeoutMs 안에 멈추지 못하면 false(응답 없는 백엔드). 그 경우 엔진 객체를 해제하면 안 된다.
+    // 다시 불러도 안전하다. 스레드가 돌아온 뒤 다시 불러 true를 받으면 해제할 수 있다.
     bool shutdown(int timeoutMs = 1000);
 
     int64_t positionSamples() const { return posPublished_.load(std::memory_order_acquire); }
@@ -339,7 +340,7 @@ private:
     void renderTrack(Track& t, int frames, uint32_t gen) noexcept;
     void mixRegions(Track& t, int frames) noexcept;
     void runTasks() noexcept;
-    void workerLoop(int index);
+    void workerLoop(int index, uint32_t seen); // seen: 스레드를 만들기 전의 workGen_
     bool stopWorkers(int timeoutMs);
     void computeSegments(int64_t blockStart, int frames) noexcept;
 
@@ -479,7 +480,6 @@ private:
     std::atomic<bool> forceDeadline_{false};
     std::atomic<bool> audioHelps_{true};
     std::atomic<double> deadlineFraction_{0.75};
-    bool leaked_ = false;
 };
 
 } // namespace sonaria

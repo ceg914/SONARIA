@@ -4,7 +4,9 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstdio>
 #include <cstring>
+#include <exception>
 #include <stdexcept>
 #include <thread>
 
@@ -117,10 +119,11 @@ Engine::Engine(double sampleRate, int maxBlock, int ppq)
 
 Engine::~Engine() {
     shutdown_.store(true);
-    if (!leaked_ && !stopWorkers(10000)) {
-        // 응답 없는 작업 스레드: 여기까지 오면 안 된다(shutdown()이 false면 소유자가 엔진을 해제하지 않아야 함).
-        for (auto& w : workers_)
-            if (w.joinable()) w.detach();
+    if (!stopWorkers(10000)) {
+        // 작업 스레드가 백엔드 안에서 돌아오지 않는다. shutdown()이 false면 소유자가 엔진을 해제하지 않아야 하므로 여기까지
+        // 오면 안 된다. 스레드를 떼고 멤버를 해제하면 나중에 엉뚱한 곳에서 죽으므로(TD-71) 원인이 보이는 자리에서 멈춘다.
+        std::fputs("SONARIA: 작업 스레드가 멈추지 않은 엔진을 해제하려 했습니다. shutdown()이 false면 엔진을 해제하면 안 됩니다\n", stderr);
+        std::terminate();
     }
     pendingTimeline_.exchange(nullptr);
     pendingSet_.exchange(nullptr);
@@ -128,9 +131,7 @@ Engine::~Engine() {
 
 bool Engine::shutdown(int timeoutMs) {
     shutdown_.store(true);
-    const bool ok = stopWorkers(timeoutMs);
-    if (!ok) leaked_ = true;
-    return ok;
+    return stopWorkers(timeoutMs);
 }
 
 void Engine::ensureAlive() const {
@@ -986,9 +987,20 @@ void Engine::setWorkerThreads(int n) {
     if (!stopWorkers(5000)) throw std::runtime_error("작업 스레드가 응답하지 않습니다");
     workerStop_.store(false);
     workerRtApplied_.store(0);
-    for (int i = 0; i < n - 1; ++i) {
-        workerExited_.push_back(std::make_unique<std::atomic<bool>>(false));
-        workers_.emplace_back([this, i] { workerLoop(i); });
+    // 시작 세대는 스레드를 만들기 전에 여기서 읽어 넘긴다. 스레드가 스스로 읽으면, 늦게 들어온 스레드가 이미 올라간 값을
+    // 기준으로 삼아 그 정지 요청이나 첫 작업 게시를 놓치고 계속 기다린다(TD-71).
+    const uint32_t startGen = workGen_.load(std::memory_order_relaxed);
+    try {
+        workers_.reserve(static_cast<size_t>(n - 1));
+        for (int i = 0; i < n - 1; ++i) {
+            workerExited_.push_back(std::make_unique<std::atomic<bool>>(false));
+            workers_.emplace_back([this, i, startGen] { workerLoop(i, startGen); });
+        }
+    } catch (...) {
+        // 만들지 못한 스레드의 종료 표시를 빼고(남기면 정지가 끝나지 않는다) 이미 만든 스레드를 거둔다.
+        workerExited_.resize(workers_.size());
+        stopWorkers(5000);
+        throw;
     }
 }
 
@@ -1024,14 +1036,13 @@ std::atomic<void (*)(bool)> g_workerHook{nullptr};
 
 void Engine::setWorkerThreadHook(void (*hook)(bool started)) noexcept { g_workerHook.store(hook); }
 
-void Engine::workerLoop(int index) {
+void Engine::workerLoop(int index, uint32_t seen) {
 #if SONARIA_HAS_MXCSR
     _mm_setcsr(_mm_getcsr() | 0x8040u);
 #endif
     if (workerRealtime_.load() && applyThreadRealtime()) workerRtApplied_.fetch_add(1);
     auto* hook = g_workerHook.load();
     if (hook) hook(true);
-    uint32_t seen = workGen_.load(std::memory_order_acquire);
     while (true) {
         workGen_.wait(seen, std::memory_order_acquire);
         seen = workGen_.load(std::memory_order_acquire);
