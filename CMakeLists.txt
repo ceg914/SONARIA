@@ -163,8 +163,14 @@ if(SONARIA_BUILD_TESTS)
   target_link_libraries(test_effects PRIVATE sonaria_engine)
   add_test(NAME effects COMMAND test_effects)
 
+  # ENGINE-S1(TD-71): 작업 스레드 진입·정지·해제의 순서
+  add_executable(test_engine_shutdown native/tests/test_engine_shutdown.cpp)
+  target_link_libraries(test_engine_shutdown PRIVATE sonaria_engine ${CMAKE_DL_LIBS})
+  add_test(NAME engine_shutdown COMMAND test_engine_shutdown)
+  set_tests_properties(engine_shutdown PROPERTIES TIMEOUT 120)
+
   set_target_properties(test_tempo_map test_engine_core test_compensation test_step2_engine test_effects
-                        PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+                        test_engine_shutdown PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
 
   # ASan 스트레스(S2A-10): 같은 체인 교체 시나리오를 AddressSanitizer로 빌드해 UAF·이중 해제를 잡는다.
   # Linux + GCC/Clang 전용(MSVC ASan은 CI 환경이 달라 범위 밖). 느릴 수 있어 다른 타깃과 분리한다.
@@ -205,6 +211,16 @@ if(SONARIA_BUILD_TESTS)
     set_target_properties(test_effects_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
     add_test(NAME effects_asan COMMAND test_effects_asan)
     set_tests_properties(effects_asan PROPERTIES ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1")
+
+    # ENGINE-S1(TD-71): 같은 종료 시험의 ASan판
+    add_executable(test_engine_shutdown_asan native/tests/test_engine_shutdown.cpp)
+    target_link_libraries(test_engine_shutdown_asan PRIVATE sonaria_engine_asan)
+    target_compile_options(test_engine_shutdown_asan PRIVATE -fsanitize=address -fno-omit-frame-pointer -g -O1)
+    target_link_options(test_engine_shutdown_asan PRIVATE -fsanitize=address)
+    set_target_properties(test_engine_shutdown_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+    add_test(NAME engine_shutdown_asan COMMAND test_engine_shutdown_asan)
+    set_tests_properties(engine_shutdown_asan PROPERTIES TIMEOUT 300
+                         ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1")
   endif()
 
   # C++ 표준 격리 확인(compile_commands.json 사용, Makefile/Ninja 생성기에서만)
@@ -236,5 +252,6 @@ if(SONARIA_BUILD_TESTS)
   if(MSVC)
     target_compile_options(rt_alloc_probe_cxx PRIVATE /utf-8)
     target_compile_options(test_step2_engine PRIVATE /utf-8)
+    target_compile_options(test_engine_shutdown PRIVATE /utf-8)
   endif()
 endif()
