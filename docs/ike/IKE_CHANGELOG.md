@@ -2,6 +2,17 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-F.1 더블베이스 보완 검증 (2026-12-26)
+
+내용과 결과는 [IKE_P2F1_REPORT.md](IKE_P2F1_REPORT.md), 계획은 [IKE_P2F1_PLAN.md](IKE_P2F1_PLAN.md).
+
+- 앞선 악기의 판정을 바꿨다. VLN-I-051, VLA-I-033, VCL-I-039가 승인에서 보류로 내려갔다. 근거와 영향은 [IKE_BOWED_SOURCE_AUDIT.md](IKE_BOWED_SOURCE_AUDIT.md). 이전 배포본은 `archive/p2f1_before/`에 있다.
+- `common/bowed_strings.json`에서 BOW-07을 공통에서 뺐다. BOW-09의 바이올린은 조건부다.
+- 더블베이스 규칙 28개에 `check` 칸을 달고 6개의 글을 고쳤다. 이 6개는 재검토 전이다. `rev`는 4다.
+- 새 도구: `ike_overlap.py`, `ike_rule_check.py`, `ike_notes.py`, `ike_loop_check.py`, `ike_octave_judge.py`, `ike_listening_zip.py`. 고친 도구: `ike_flatten_sfz.py`(옛 판은 `archive/ike_flatten_sfz_v1.py`), `ike_octave_check.py`, `ike_validate.py`.
+- 상태를 확인하던 시험 5개(`test_ike_bowed.py`, `test_ike_violin.py`, `test_ike_voices.py`)를 위의 보류에 맞췄다. 내려간 주장 하나만 빠졌는지 보는 시험을 더했다.
+- 프로토콜과 음원 명세는 4판 그대로다. 저음 C 익스텐션은 다음 단계로 넘겼다. 기술 부채 TD-72·73을 닫고 TD-78~80을 더했다.
+
 ## P2-F 더블베이스 (2026-12-26)
 
 내용과 결과는 [IKE_P2F_DOUBLE_BASS_REPORT.md](IKE_P2F_DOUBLE_BASS_REPORT.md), 계획은 [IKE_P2F_DOUBLE_BASS_PLAN.md](IKE_P2F_DOUBLE_BASS_PLAN.md).

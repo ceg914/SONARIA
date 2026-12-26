@@ -1,0 +1,47 @@
+{
+ "schema": "ike.regression.v1",
+ "date": "2026-12-26",
+ "ike_first": {
+  "with_cache": {
+   "passed": 563,
+   "failed": 7,
+   "skipped": 2
+  },
+  "without_cache": {
+   "passed": 565,
+   "failed": 5,
+   "skipped": 2
+  },
+  "stale_state_tests": 5,
+  "flute_cache_missing": 2
+ },
+ "ike_after_fix": {
+  "with_cache": {
+   "passed": 571,
+   "failed": 2,
+   "skipped": 2
+  },
+  "without_cache": {
+   "passed": 573,
+   "failed": 0,
+   "skipped": 2
+  }
+ },
+ "remaining_failures_with_cache": [
+  "test_ike_tools.py::test_real_data_passes",
+  "test_ike_tools.py::test_damaging_any_real_claim_is_caught[인용문 한 단어 바꿈]"
+ ],
+ "why": "캐시 폴더에 네 현악기의 본문만 있다. 플루트 본문이 없어 Q02(검증 불가) 116건이 난다. 오류 코드는 Q02뿐이다",
+ "skipped": "test_ike_patch_v4.py:59 음원이 없음",
+ "ctest": {
+  "passed": 6,
+  "failed": 1,
+  "failed_test": "step2_engine SIGSEGV"
+ },
+ "step2_engine_gdb_under_load": {
+  "runs": 16,
+  "exited_normally": 14,
+  "sigsegv": 2,
+  "where": "sonaria::Engine::workerLoop, workerExited_ 읽기"
+ }
+}

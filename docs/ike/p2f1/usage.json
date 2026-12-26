@@ -1,0 +1,16 @@
+{
+ "schema": "ike.usage_summary.v1",
+ "total": 891588,
+ "handover": 50000,
+ "independent": {
+  "rules": 22930,
+  "blind": 44994,
+  "reread": 0
+ },
+ "limits": {
+  "target": 600000,
+  "stop": 750000,
+  "cap": 900000
+ },
+ "at_stop_decision": 748523
+}
