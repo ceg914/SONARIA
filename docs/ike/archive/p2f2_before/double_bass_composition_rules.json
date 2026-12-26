@@ -1,0 +1,2120 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "settings": {
+  "solo": "한 연주자. 줄 배정과 손의 제약을 본다",
+  "section": "여러 연주자. 화음은 나누는 것으로 본다",
+  "both": "둘 다"
+ },
+ "instrument": "double_bass",
+ "profile_id": "profile.double_bass.orchestral_4_string",
+ "patch": null,
+ "date": "2026-12-26",
+ "status": "제품에 통합하지 않은 설계 자료",
+ "rev": 4,
+ "defaults": {
+  "application_first": "배포 데이터(double_bass_approved.json)의 application이 이 규칙보다 먼저다",
+  "pitch": "규칙의 음은 모두 나는 음(MIDI 번호)이다. 적는 음은 12반음 높다",
+  "instrument": "표준 조율의 관현악 4현. 익스텐션, 5현, 독주 조율은 사용자가 고를 때만 쓴다",
+  "reading": "배포 데이터의 physical_limits 칸은 이름이 그럴 뿐 관습과 권고도 들어 있다. 물리적으로 안 된다고 읽지 않는다. techniques와 notation의 미확인 표시는 음원과의 연결이 없다는 뜻이고 악기 주장이 미확인이라는 뜻이 아니다"
+ },
+ "rules": [
+  {
+   "id": "DBS-R-01",
+   "topic": "최저음",
+   "rule": "익스텐션이 없는 표준 조율의 4현 더블베이스는 E1(28)보다 낮은 음을 낼 수 없다.",
+   "enforcement": "hard",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-004",
+    "DBS-I-001"
+   ],
+   "ai_action": "벗어난 음을 표시하고 익스텐션이나 5현을 쓰는지 묻는다. 스스로 옥타브를 옮기지 않는다",
+   "nature": "impossible",
+   "about": "instrument",
+   "modes": {
+    "realistic": "연주할 수 없는 음이라고 알리고 고치게 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "익스텐션, 5현, 독주 조율, 스코르다투라를 고르면 적용하지 않는다",
+   "calculator": "range_low",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: '표준 조율의 4현'에는 저음 C 익스텐션을 단 4현도 들어간다. 그 악기는 E1 아래를 낼 수 있어 hard 문장이 규칙 문장만으로는 거짓이 된다. 제외는 note에만 있다.",
+     "previous": {
+      "rule": "표준 조율의 4현 더블베이스는 E1(28)보다 낮은 음을 낼 수 없다."
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [
+     "extension",
+     "five_string",
+     "solo_tuning",
+     "fifths_tuning"
+    ],
+    "conditions": [],
+    "pitch_domain": "sounding",
+    "values": [
+     {
+      "value": 28,
+      "claim": "DBS-I-004",
+      "path": "",
+      "pitch": true
+     }
+    ],
+    "attribution": [],
+    "marks": [
+     "익스텐션이 없는",
+     "표준 조율"
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "8b76d8c81ff4f13d"
+    },
+    "evidence": {
+     "DBS-I-004": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "c793d77c01d9f211"
+     },
+     "DBS-I-001": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "01c1f6ae414e50dc"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-02",
+   "topic": "익스텐션",
+   "rule": "C1~E♭1(24~27)은 익스텐션 없는 표준 4현에는 없고, 저음 C 익스텐션이 있으면 낼 수 있는 음이라고 알린다. 모든 연주자에게 있다고 여기지 않는다.",
+   "enforcement": "conditional",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-015",
+    "DBS-I-016"
+   ],
+   "ai_action": "익스텐션이 있는지 묻는다. 없을 때를 위한 대신할 음을 함께 적자고 제안한다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 보이고 경고한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "5현에 관한 주장(DBS-I-018, DBS-I-019)은 보류이므로 이 규칙은 5현을 판단하지 않는다.",
+   "calculator": "range_low",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: 24~27번을 익스텐션 악기의 음이라고만 알리게 했다. 5현(B0나 C1)도 낼 수 있다. note의 '일부'도 근거가 없다. 다섯째 줄이 B0나 C1이면 이 네 음이 모두 아래에 든다.",
+     "previous": {
+      "rule": "C1~E♭1(24~27)은 저음 C 익스텐션이 있는 악기의 음이라고 알린다. 모든 연주자에게 있다고 여기지 않는다.",
+      "note": "5현도 이 음 가운데 일부를 낼 수 있지만 다섯째 줄의 음은 보류다(DBS-I-019)"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "reason": "재검토: '낮은 다섯째 줄'은 claims에 적은 DBS-I-015·016에 근거가 없다. 5현을 말하는 주장은 DBS-I-018이다.",
+     "previous": {
+      "rule": "C1~E♭1(24~27)은 익스텐션 없는 표준 4현에는 없고, 저음 C 익스텐션이나 낮은 다섯째 줄이 있어야 하는 음이라고 알린다. 모든 연주자에게 있다고 여기지 않는다.",
+      "note": "5현의 다섯째 줄이 어느 음인지는 보류다(DBS-I-019)"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "stage": "P2-F.1",
+     "reason": "P2-F.1 검토: 덧붙임이 보류 주장(DBS-I-018, 019)의 내용을 사실로 적었다",
+     "previous": {
+      "note": "낮은 줄을 더한 5현도 이 음을 낼 수 있지만 그 주장은 보류다(DBS-I-018, DBS-I-019)"
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "extension"
+    ],
+    "exclusions": [],
+    "conditions": [
+     {
+      "claim": "DBS-I-015",
+      "n": 0,
+      "mark": "저음 C 익스텐션이 있으면"
+     }
+    ],
+    "pitch_domain": "sounding",
+    "values": [
+     {
+      "value": 24,
+      "claim": "DBS-I-015",
+      "path": "",
+      "pitch": true
+     },
+     {
+      "value": 27,
+      "claim": "DBS-I-004",
+      "derived": "28-1"
+     }
+    ],
+    "attribution": [
+     {
+      "claim": "DBS-I-016",
+      "group": "tor"
+     }
+    ],
+    "asks_for": "extension",
+    "marks": [
+     "익스텐션"
+    ],
+    "review": {
+     "state": "needs_reread",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "a350a8f85b1bd8b4"
+    },
+    "evidence": {
+     "DBS-I-015": {
+      "verdict": "conditional",
+      "wording_rev": 1,
+      "sha": "56f1fc818381a83b"
+     },
+     "DBS-I-016": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "a98b7f1c898735c8"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-03",
+   "topic": "기보와 소리",
+   "rule": "낮은음자리표의 관현악 파트는 나는 음보다 한 옥타브 높게 적는다. 테너나 높은음자리표에서는 한 옥타브 낮게 나는지 악보에 밝힌다.",
+   "enforcement": "conditional",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-003",
+    "DBS-I-009"
+   ],
+   "ai_action": "악보로 내보낼 때 12반음을 더해 적는다. 테너·높은음자리표를 쓰면 어느 쪽인지 묻는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "악보에 그대로 적용하고 자리표가 다르면 확인을 받는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "데이터의 음은 나는 음이다. MIDI로 낼 때는 옮기지 않는다 테너·높은음자리표에서 옥타브를 밝히라는 말은 TOR의 것이다.",
+   "calculator": "written",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "stage": "P2-F.1",
+     "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+     "previous": {
+      "note": "데이터의 음은 나는 음이다. MIDI로 낼 때는 옮기지 않는다"
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "any"
+    ],
+    "exclusions": [],
+    "conditions": [
+     {
+      "claim": "DBS-I-003",
+      "n": 0,
+      "mark": "낮은음자리표의 관현악 파트"
+     }
+    ],
+    "pitch_domain": "written",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-009",
+      "group": "tor"
+     }
+    ],
+    "review": {
+     "state": "needs_reread",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "98a3b9a6c226d07f"
+    },
+    "evidence": {
+     "DBS-I-003": {
+      "verdict": "conditional",
+      "wording_rev": 1,
+      "sha": "3168ebf6b504f477"
+     },
+     "DBS-I-009": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "6036ecf12cfeec22"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-04",
+   "topic": "현 배정과 겹음",
+   "rule": "익스텐션 없는 표준 조율 4현에서, 줄마다 한 음이라고 가정하면 낮은 음부터 E1·A1·D2·G2보다 낮은 음이 있을 때 배치가 어려울 수 있다고 알리고, 이 가정의 근거가 보류 상태라고 함께 적는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-024",
+    "DBS-I-001"
+   ],
+   "ai_action": "나누기(divisi), 펼치기, 음 바꾸기를 안으로 낸다. 음을 고치지 않는다",
+   "nature": "unconfirmed",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "배치가 있다는 것은 줄이 모자라지 않다는 뜻뿐이다. 손이 닿는지, 활로 함께 그을 수 있는지는 말하지 않는다. 다른 조율이면 그 개방현으로 바꾸어 계산한다",
+   "calculator": "chord_ok",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: 보류 주장(DBS-I-024)에 기대어 '배치가 없다'고 알린다. 또 E1·A1·D2·G2 문턱은 익스텐션, 5현, 독주 조율, 스코르다투라에서는 틀리는데 R-01과 달리 제외 조건이 없다.",
+     "previous": {
+      "rule": "함께 울릴 음을 서로 다른 줄에 하나씩 놓는 배치를 찾는다. 낮은 음부터 첫째 음이 E1(28), 둘째 음이 A1(33), 셋째 음이 D2(38), 넷째 음이 G2(43)보다 낮으면 놓을 배치가 없다고 알리고 근거가 보류 상태라고 함께 적는다.",
+      "note": "배치가 있다는 것은 줄이 모자라지 않다는 뜻뿐이다. 손이 닿는지, 활로 함께 그을 수 있는지는 말하지 않는다"
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [
+     "extension",
+     "five_string",
+     "solo_tuning",
+     "fifths_tuning"
+    ],
+    "conditions": [],
+    "pitch_domain": "sounding",
+    "values": [],
+    "attribution": [],
+    "marks": [
+     "익스텐션 없는",
+     "표준 조율"
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "7917a21dd3ad7b5b"
+    },
+    "evidence": {
+     "DBS-I-024": {
+      "verdict": "held",
+      "wording_rev": 1,
+      "sha": "6ff0871a564a6ab8"
+     },
+     "DBS-I-001": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "01c1f6ae414e50dc"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-05",
+   "topic": "한 사람의 겹음",
+   "rule": "한 사람이 켤 겹음에는 개방현이 하나 끼는 음을 권한다. 개방현이 없으면 TOR은 까다롭다고 하고 Stevens는 개방현이 있어야 한다고 한다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-023",
+    "DBS-I-026"
+   ],
+   "ai_action": "개방현이 끼는 자리로 바꾸거나 나누는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "개방현이 꼭 있어야 하는지는 자료가 갈린다. 안 된다고 말하지 않는다",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: 개방현 없는 겹음을 모두 까다롭다고 표시한다. 옥타브도 걸리는데 Hugill은 옥타브를 쉽게 낸다고 한다(DBS-I-027은 보류지만 반대 본문이 있다).",
+     "previous": {
+      "rule": "한 사람이 켤 겹음에는 개방현이 하나 끼는 음을 권한다. 개방현이 없으면 까다롭다고 표시한다."
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "reason": "재검토: '옥타브는 Hugill이 쉽게 낸다'는 연결한 주장 문장(DBS-I-023, 026)에 없고 DBS-I-023의 인용문에만 있다. 그 인용문이 더블베이스만의 말인지도 packet.md로 확인할 수 없다. 개방현 없는 옥타브까지 쉽다고 읽히면 DBS-I-026과 어긋난다.",
+     "previous": {
+      "rule": "한 사람이 켤 겹음에는 개방현이 하나 끼는 음을 권한다. 개방현이 없으면 TOR은 까다롭다고 한다고 알린다. 옥타브는 Hugill이 쉽게 낸다고 한다는 말을 함께 적는다."
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [
+     {
+      "claim": "DBS-I-023",
+      "n": 0,
+      "mark": "개방현이 없으면"
+     },
+     {
+      "claim": "DBS-I-023",
+      "n": 1,
+      "skip": "세 음 이상을 말하지 않는 규칙이다"
+     }
+    ],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "6eee29d11e822344"
+    },
+    "evidence": {
+     "DBS-I-023": {
+      "verdict": "conditional",
+      "wording_rev": 1,
+      "sha": "74e14b92d6a42dcd"
+     },
+     "DBS-I-026": {
+      "verdict": "approved",
+      "wording_rev": 2,
+      "sha": "044038fc63a326c8"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-06",
+   "topic": "합주의 화음",
+   "rule": "합주 파트의 화음은 divisi로 나누어 적자고 제안한다. 한 사람이 켜는 세 음과 네 음 화음은 합주 악구에서 피한다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "DBS-I-028",
+    "DBS-I-043"
+   ],
+   "ai_action": "파트를 나누는 안을 낸다. 사용자가 non div.를 적었으면 그대로 둔다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "section",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: 참고 의견: 나누지 않는 표기가 빠졌다",
+     "previous": {
+      "rule": "합주 파트의 화음은 divisi로 나누어 적자고 제안한다. 한 사람이 켜는 세 음과 네 음 화음은 합주 악구에서 피한다고 알린다.",
+      "ai_action": "파트를 나누는 안을 낸다"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "stage": "P2-F.1",
+     "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+     "previous": {
+      "note": null
+     }
+    }
+   ],
+   "note": "나누어 맡기는 것은 Hugill, 합주에서 한 사람의 세 음·네 음 화음을 피하라는 것은 TOR의 말이다.",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [],
+    "review": {
+     "state": "needs_reread",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "24ac58b4eaa92fbd"
+    },
+    "evidence": {
+     "DBS-I-028": {
+      "verdict": "approved",
+      "wording_rev": 2,
+      "sha": "06eb04e96f3ac3e8"
+     },
+     "DBS-I-043": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "ad4266148588dfaf"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-07",
+   "topic": "높은 음",
+   "rule": "G4(67)보다 높은 음에는 음역 표의 끝을 넘는다고 표시한다. 연주할 수 없다고 말하지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-005"
+   ],
+   "ai_action": "누가 연주하는지 묻는다. 하모닉스로 낼 음인지도 묻는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "관현악에서 권하는 위끝(DBS-I-006)과 독주의 위끝(DBS-I-007)은 보류다",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [
+     {
+      "claim": "DBS-I-005",
+      "n": 0,
+      "mark": "음역 표의 끝"
+     }
+    ],
+    "pitch_domain": "sounding",
+    "values": [
+     {
+      "value": 67,
+      "claim": "DBS-I-005",
+      "path": "",
+      "pitch": true
+     }
+    ],
+    "attribution": [],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "b737a951f201a5c7"
+    },
+    "evidence": {
+     "DBS-I-005": {
+      "verdict": "conditional",
+      "wording_rev": 1,
+      "sha": "71eb61e240fe419e"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-08",
+   "topic": "자리표",
+   "rule": "낮은음자리표를 기본으로 하고 높은 음역에는 테너나 높은음자리표를 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-008",
+    "DBS-I-009"
+   ],
+   "ai_action": "자리표를 바꾸면 옥타브를 어떻게 읽는지 함께 적는다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "stage": "P2-F.1",
+     "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+     "previous": {
+      "note": null
+     }
+    }
+   ],
+   "note": "다른 자리표에서 옥타브를 어떻게 읽는지 밝히라는 말은 TOR의 것이다.",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "written",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-009",
+      "group": "tor"
+     }
+    ],
+    "review": {
+     "state": "needs_reread",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "2fd80c16974914d2"
+    },
+    "evidence": {
+     "DBS-I-008": {
+      "verdict": "approved",
+      "wording_rev": 2,
+      "sha": "a8f2b52b2e3cc08b"
+     },
+     "DBS-I-009": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "6036ecf12cfeec22"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-09",
+   "topic": "왼손의 폭",
+   "rule": "낮은 포지션에서 이어지는 음이 장2도 넘게 벌어지면 손의 자리나 줄을 옮겨야 할 수 있다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-030",
+    "DBS-I-031"
+   ],
+   "ai_action": "계산으로 막지 않는다. 옮길 시간이 있는지 연주자에게 물어보라고 권한다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "solo",
+   "note": "장2도는 첫째~넷째 손가락의 폭이다. 엄지 포지션과 높은 자리에는 적용하지 않는다. 옮기는 데 드는 시간은 자료가 없다",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [
+     {
+      "claim": "DBS-I-030",
+      "n": 0,
+      "mark": "낮은 포지션에서"
+     }
+    ],
+    "pitch_domain": "none",
+    "values": [
+     {
+      "value": 2,
+      "claim": "DBS-I-030",
+      "path": ""
+     }
+    ],
+    "attribution": [],
+    "not_used": [
+     {
+      "claim": "DBS-I-030",
+      "group": "stevens",
+      "why": "제1포지션이라는 말을 규칙에 쓰지 않음"
+     }
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "81b8fe4848b4ec86"
+    },
+    "evidence": {
+     "DBS-I-030": {
+      "verdict": "conditional",
+      "wording_rev": 1,
+      "sha": "7192bfe7075497b7"
+     },
+     "DBS-I-031": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "751e6cede02bd607"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-10",
+   "topic": "빠른 악구",
+   "rule": "Stevens는 빠른 악구가 흐려진다고 하고 TOR은 뛰어난 연주자는 할 수 있다고 한다고 알린다. 빠르기의 한계 숫자는 말하지 않는다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "DBS-I-035"
+   ],
+   "ai_action": "단순하게 만들거나 첼로에 맡기고 주요 음만 겹치는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "뛰어난 연주자는 빠른 악구를 할 수 있다고 TOR이 함께 적는다",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: '또렷하게 들리기 어렵다'는 Stevens 한 곳의 말인데 독주와 합주 모두에 일반 사실처럼 알린다.",
+     "previous": {
+      "rule": "빠른 악구는 또렷하게 들리기 어렵다고 알린다. 빠르기의 한계 숫자는 말하지 않는다."
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "2df5214df796d2a4"
+    },
+    "evidence": {
+     "DBS-I-035": {
+      "verdict": "approved",
+      "wording_rev": 2,
+      "sha": "fec40893a25fe53c"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-11",
+   "topic": "이음줄",
+   "rule": "긴 이음줄은 한 활에 들어가는지 빠르기와 셈여림을 보고 확인하라고 알린다. 활이 짧아 활을 더 자주 바꾼다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-046",
+    "DBS-I-045",
+    "DBS-I-044"
+   ],
+   "ai_action": "이음줄을 나누는 안을 낸다. 몇 초까지라고 말하지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "stage": "P2-F.1",
+     "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+     "previous": {
+      "note": null
+     }
+    }
+   ],
+   "note": "빠르기에 달렸다는 말은 Stevens가 현악기 일반에 대해 한 것이다. 활이 짧아 한 활의 시간이 더 짧다는 말은 TOR의 것이다.",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [],
+    "review": {
+     "state": "needs_reread",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "69473d5c3147264f"
+    },
+    "evidence": {
+     "DBS-I-046": {
+      "verdict": "approved",
+      "wording_rev": 2,
+      "sha": "b64e5ceda30d8a27"
+     },
+     "DBS-I-045": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "4228bcb9dee2dfb8"
+     },
+     "DBS-I-044": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "2162d21d3afcc515"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-12",
+   "topic": "활 방향",
+   "rule": "센 박에는 내림활, 여린박에는 올림활을 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "DBS-I-053"
+   ],
+   "ai_action": "악보에 활 표시를 넣을지 묻는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "흔한 쓰임이다. 지켜야 하는 것이 아니다",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-053",
+      "group": "philharmonia"
+     }
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "2f2f3cdb7889dee9"
+    },
+    "evidence": {
+     "DBS-I-053": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "d7a624a62c44af5f"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-13",
+   "topic": "하모닉스",
+   "rule": "2~5번째 배음의 자연 하모닉스는 개방현보다 12, 19, 24, 28반음 높은 음이다. 인공 하모닉스는 짚은 음의 완전4도 위나 완전5도 위를 건드려 내며, 짚은 음보다 각각 24반음, 19반음 높은 음이 난다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "DBS-I-072",
+    "DBS-I-075"
+   ],
+   "ai_action": "자연 하모닉스로 낼 수 있는 음을 보여 준다.",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "인공 하모닉스를 피하라는 문장(DBS-I-076)과 다섯째 배음보다 높은 배음(DBS-I-074)은 보류다.",
+   "calculator": "harmonics",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: 자연 하모닉스가 네 음정뿐인 것처럼 읽힌다. ai_action의 '인공 하모닉스는 독주에서만 제안한다'는 근거보다 넓다. TOR은 독주 문헌에 나와도 어렵다고 하고, ST-02B는 예외 없이 피하라고 한다.",
+     "previous": {
+      "rule": "자연 하모닉스는 개방현보다 12, 19, 24, 28반음 높은 음이다. 관현악에서는 인공 하모닉스를 피하자고 알린다.",
+      "ai_action": "자연 하모닉스로 낼 수 있는 음을 보여 준다. 인공 하모닉스는 독주에서만 제안한다"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "reason": "재검토: 근거 주장이 보류가 되어 좁힘",
+     "previous": {
+      "rule": "2~5번째 배음의 자연 하모닉스는 개방현보다 12, 19, 24, 28반음 높은 음이다. 관현악에서는 인공 하모닉스를 피하자고 알린다. 독주에서도 먼저 제안하지 않고, 사용자가 원하면 어렵다고 알린다.",
+      "claims": [
+       "DBS-I-072",
+       "DBS-I-073",
+       "DBS-I-075",
+       "DBS-I-076"
+      ],
+      "note": "다섯째 배음보다 높은 배음은 근거가 보류다(DBS-I-074)"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "stage": "P2-F.1",
+     "reason": "P2-F.1 검토: 인공 하모닉스를 뒤로 미루는 말이 보류 주장(DBS-I-076)에 기댔고, 어렵다는 자료는 근거 주장에 없다",
+     "previous": {
+      "rule": "2~5번째 배음의 자연 하모닉스는 개방현보다 12, 19, 24, 28반음 높은 음이다. 인공 하모닉스는 먼저 제안하지 않고, 사용자가 원하면 어렵다는 자료가 있다고 알린다.",
+      "ai_action": "자연 하모닉스로 낼 수 있는 음을 보여 준다. 인공 하모닉스를 먼저 제안하지 않는다",
+      "note": "인공 하모닉스를 피하라는 문장(DBS-I-076)은 보류다. 다섯째 배음보다 높은 배음도 보류다(DBS-I-074)",
+      "claims": [
+       "DBS-I-072",
+       "DBS-I-073",
+       "DBS-I-075"
+      ]
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "any"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "sounding",
+    "values": [
+     {
+      "value": 12,
+      "claim": "DBS-I-072",
+      "path": "partials.2"
+     },
+     {
+      "value": 19,
+      "claim": "DBS-I-072",
+      "path": "partials.3"
+     },
+     {
+      "value": 24,
+      "claim": "DBS-I-072",
+      "path": "partials.4"
+     },
+     {
+      "value": 28,
+      "claim": "DBS-I-072",
+      "path": "partials.5"
+     },
+     {
+      "value": 24,
+      "claim": "DBS-I-075",
+      "path": "touch_semitones.5"
+     },
+     {
+      "value": 19,
+      "claim": "DBS-I-075",
+      "path": "touch_semitones.7"
+     }
+    ],
+    "attribution": [
+     {
+      "claim": "DBS-I-072",
+      "group": "philharmonia"
+     },
+     {
+      "claim": "DBS-I-075",
+      "group": "philharmonia"
+     }
+    ],
+    "plain_numbers": [
+     2,
+     4,
+     5
+    ],
+    "review": {
+     "state": "needs_reread",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "cdb6977c8b7b6fd4"
+    },
+    "evidence": {
+     "DBS-I-072": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "76abec48e52a357e"
+     },
+     "DBS-I-075": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "419b0211087ae661"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-14",
+   "topic": "약음기",
+   "rule": "약음기를 달고 떼는 자리에 쉬는 시간이 있는지 살핀다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "DBS-I-078",
+    "DBS-I-077"
+   ],
+   "ai_action": "앞뒤에 쉴 자리가 없으면 표시한다. 몇 초인지는 자료마다 다르다고 알린다",
+   "nature": "notation",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "Hugill은 5초쯤, TOR은 어림으로 달 때 적어도 4초와 뗄 때 2초를 적는다",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: note의 TOR 숫자에서 '적어도'가 빠졌다.",
+     "previous": {
+      "rule": "약음기를 달고 떼는 자리에 쉬는 시간이 있는지 살핀다.",
+      "note": "Hugill은 5초쯤, TOR은 달 때 4초와 뗄 때 2초를 적는다"
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-077",
+      "group": "philharmonia"
+     }
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "20324590e6f94132"
+    },
+    "evidence": {
+     "DBS-I-078": {
+      "verdict": "approved",
+      "wording_rev": 2,
+      "sha": "dd7a70bccd6b6bd0"
+     },
+     "DBS-I-077": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "8a46effb4b64c530"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-15",
+   "topic": "기본 주법",
+   "rule": "관현악에서는 활을, 재즈에서는 피치카토를 기본으로 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "DBS-I-063",
+    "DBS-I-047"
+   ],
+   "ai_action": "양식을 모르면 묻는다. 적어 둔 주법은 바꾸지 않는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [
+     {
+      "claim": "DBS-I-063",
+      "n": 0,
+      "mark": "재즈에서는"
+     }
+    ],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-063",
+      "group": "philharmonia"
+     },
+     {
+      "claim": "DBS-I-047",
+      "group": "philharmonia"
+     }
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "6368a5612fdeb656"
+    },
+    "evidence": {
+     "DBS-I-063": {
+      "verdict": "conditional",
+      "wording_rev": 1,
+      "sha": "85fe66473d403255"
+     },
+     "DBS-I-047": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "2de6a3529936ee9c"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-16",
+   "topic": "글리산도",
+   "rule": "글리산도에서 한 음이 그 조율의 가장 낮은 개방현보다 낮으면 한 줄에서 이어지지 않는다고 표시한다. 가장 낮은 개방현의 음 자체는 이어지지 않는다고 표시하지 않는다. 그 밖에는 한 줄로 갈 수 있는지 단정하지 않고 시작 음, 끝 음, 빠르기를 적자고 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance",
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-068",
+    "DBS-I-001"
+   ],
+   "ai_action": "시작 음, 끝 음, 빠르기를 적자고 제안한다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "calculator": "gliss_strings",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: 줄의 위끝을 정한 근거가 없어 E1 이상인 두 음은 언제나 E줄에 함께 놓인다. 그래서 아주 넓은 간격도 '미끄러질 줄이 있다'고 알리게 된다. '줄이 없다'는 판단은 E1 아래 음에서만 생긴다. 개방현 음만으로는 실제 연주 가능성을 말할 수 없다.",
+     "previous": {
+      "rule": "두 음이 한 줄에 놓일 수 있으면 이어서 미끄러질 줄이 있다고 알린다. 그런 줄이 없으면 이 음들은 한 줄에서 이어지지 않는다고 표시한다.",
+      "note": "줄이 있다는 것만 본다. 손이 그 거리를 갈 수 있는지는 말하지 않는다. 줄이 없다는 판단은 개방현의 음에서 계산한 것이다"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "reason": "재검토: 규칙은 가장 낮은 개방현보다 낮은 음만 표시한다. 그런데 note의 계산기는 개방현 음 자체도 표시하며, 그 부분은 근거 주장이 없는 가정이다.",
+     "previous": {
+      "rule": "글리산도에서 한 음이 그 조율의 가장 낮은 개방현보다 낮으면 한 줄에서 이어지지 않는다고 표시한다. 그 밖에는 한 줄로 갈 수 있는지 단정하지 않고 시작 음, 끝 음, 빠르기를 적자고 제안한다.",
+      "note": "계산기는 가장 낮은 개방현의 음 자체도 표시한다. 손가락으로 누르지 않는 음이라고 본 계산의 가정이고 근거 주장이 아니다"
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "standard",
+     "solo_tuning"
+    ],
+    "exclusions": [
+     "extension"
+    ],
+    "conditions": [],
+    "pitch_domain": "sounding",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-068",
+      "group": "philharmonia"
+     }
+    ],
+    "marks": [
+     "그 조율의 가장 낮은 개방현"
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "a0d1b677b1e20eeb"
+    },
+    "evidence": {
+     "DBS-I-068": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "78dbfd41017f9044"
+     },
+     "DBS-I-001": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "01c1f6ae414e50dc"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-17",
+   "topic": "겹치기",
+   "rule": "첼로와 겹칠 때 한 옥타브 아래를 제안한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "performance"
+   ],
+   "claims": [
+    "DBS-I-040"
+   ],
+   "ai_action": "같은 옥타브로 둘지 묻는다",
+   "nature": "musical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "section",
+   "check": {
+    "structures": [
+     "standard"
+    ],
+    "exclusions": [],
+    "conditions": [],
+    "pitch_domain": "none",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-040",
+      "group": "tor"
+     }
+    ],
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/double_bass/review.json",
+     "rule_sha": "a87bffd68b69a784"
+    },
+    "evidence": {
+     "DBS-I-040": {
+      "verdict": "approved",
+      "wording_rev": 1,
+      "sha": "dda80ef2e068fc0c"
+     }
+    }
+   }
+  },
+  {
+   "id": "DBS-R-18",
+   "topic": "독주 조율",
+   "rule": "독주 조율은 사용자가 고를 때만 쓴다. 독주 조율이면 개방현을 온음 올려 계산한다.",
+   "enforcement": "conditional",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "DBS-I-020"
+   ],
+   "ai_action": "관현악 파트에는 표준 조율을 쓴다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "조건을 보이고 확인을 받는다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "both",
+   "note": "독주 조율에는 보통 가는 줄을 쓴다(DBS-I-021)",
+   "calculator": "variant",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: 참고 의견: 연주 도중에 바꾸지 않는다는 말은 근거 주장에 없다. 높은 줄을 더한 5현도 있다",
+     "previous": {
+      "rule": "독주 조율이나 5현은 사용자가 고를 때만 쓴다. 독주 조율이면 개방현을 온음 올려 계산한다.",
+      "note": "독주 조율에는 보통 가는 줄을 쓴다(DBS-I-021). 연주 도중에 바꾸는 것이 아니다",
+      "ai_action": "관현악 파트에는 표준 조율을 쓴다. 5현의 다섯째 줄 음은 사용자에게 묻는다"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "reason": "재검토: note의 '드물게 높은 줄을 더한 5현도 있다'는 실린 인용문에 근거가 없다.",
+     "previous": {
+      "rule": "독주 조율이나 5현은 사용자가 고를 때만 쓴다. 독주 조율이면 개방현을 온음 올려 계산한다.",
+      "topic": "독주 조율과 5현",
+      "claims": [
+       "DBS-I-020",
+       "DBS-I-018"
+      ],
+      "ai_action": "관현악 파트에는 표준 조율을 쓴다. 5현이면 더한 줄이 위인지 아래인지와 그 음을 사용자에게 묻는다",
+      "note": "독주 조율에는 보통 가는 줄을 쓴다(DBS-I-021). 드물게 높은 줄을 더한 5현도 있다"
+     }
+    }
+   ],
+   "check": {
+    "structures": [
+     "solo_tuning"
+    ],
+    "exclusions": [],
+    "conditions": [
+     {
+      "claim": "DBS-I-020",
+      "n": 0,
+      "mark": "사용자가 고를 때만"
+     }
+    ],
+    "pitch_domain": "sounding",
+    "values": [],
+    "attribution": [
+     {
+      "claim": "DBS-I-020",
+      "group": "tor"
+     }
+    ],
+    "asks_for": "solo_tuning",
+    "review": {
+     "state": "reviewed",
+     "ref": "docs/ike/p2f1/rules_answer.json",
+     "rule_sha": "a2cde27c5df25cc0"
+    },
+    "evidence": {
+     "DBS-I-020": {
+      "verdict": "conditional",
+      "wording_rev": 1,
+      "sha": "a5c604acc8cb57b8"
+     }
+    }
+   }
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "떨어진 줄의 겹음",
+   "enforcement": "none",
+   "why": "이웃한 줄이어야 한다는 말의 근거가 모자란다",
+   "claims": [
+    "DBS-I-025"
+   ],
+   "if_user_asks": "어려울 것이라고 출처를 붙여 알리고 막지 않는다"
+  },
+  {
+   "topic": "옥타브 겹음",
+   "enforcement": "none",
+   "why": "직접 말한 자료가 모자란다",
+   "claims": [
+    "DBS-I-027"
+   ],
+   "if_user_asks": "확인되지 않았다고 답한다"
+  },
+  {
+   "topic": "세 음이 동시에 울리는지",
+   "enforcement": "none",
+   "why": "직접 말한 자료가 모자란다",
+   "claims": [
+    "DBS-I-029"
+   ],
+   "if_user_asks": "확인되지 않았다고 답한다. 합주라면 나누는 안을 낸다"
+  },
+  {
+   "topic": "권하는 위끝",
+   "enforcement": "none",
+   "why": "관현악과 독주에서 권하는 위끝의 근거가 모자란다",
+   "claims": [
+    "DBS-I-006",
+    "DBS-I-007"
+   ],
+   "if_user_asks": "정해 말하지 않고 음역 표의 끝만 알린다"
+  },
+  {
+   "topic": "높은 자리의 도약",
+   "enforcement": "none",
+   "why": "거리와 시간을 적은 자료가 없다",
+   "claims": [
+    "DBS-I-034"
+   ],
+   "if_user_asks": "확인되지 않았다고 답한다"
+  },
+  {
+   "topic": "개방현 비브라토와 개방현 피하기",
+   "enforcement": "none",
+   "why": "자료가 갈리거나 이 악기를 직접 말하지 않는다",
+   "claims": [
+    "DBS-I-066",
+    "DBS-I-067"
+   ],
+   "if_user_asks": "갈린다고 답하고 출처를 댄다"
+  },
+  {
+   "topic": "피치카토와 활 사이의 전환 시간",
+   "enforcement": "none",
+   "why": "이 악기를 직접 말한 자료가 모자란다",
+   "claims": [
+    "DBS-I-062"
+   ],
+   "if_user_asks": "숫자를 말하지 않는다"
+  },
+  {
+   "topic": "재즈의 워킹, 슬랩, 앰프",
+   "enforcement": "none",
+   "why": "백과 말고 다른 자료가 모자란다",
+   "claims": [
+    "DBS-I-064"
+   ],
+   "if_user_asks": "위키백과의 말이라고 알린다"
+  },
+  {
+   "topic": "5현의 가장 낮은 줄",
+   "enforcement": "none",
+   "why": "B0와 C1로 갈린다",
+   "claims": [
+    "DBS-I-019"
+   ],
+   "if_user_asks": "어느 조율인지 묻는다"
+  },
+  {
+   "topic": "다섯째 배음보다 높은 하모닉스",
+   "enforcement": "none",
+   "why": "근거가 한 단체뿐이다",
+   "claims": [
+    "DBS-I-074"
+   ],
+   "if_user_asks": "TOR의 말이라고 알린다"
+  },
+  {
+   "topic": "5현의 음역",
+   "enforcement": "none",
+   "why": "검토 두 번에서 문장이 갈렸다",
+   "claims": [
+    "DBS-I-018"
+   ],
+   "if_user_asks": "더한 줄의 음을 사용자에게 묻는다"
+  },
+  {
+   "topic": "엄지 포지션",
+   "enforcement": "none",
+   "why": "검토 두 번에서 문장이 갈렸다",
+   "claims": [
+    "DBS-I-033"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "인공 하모닉스를 피하는 범위",
+   "enforcement": "none",
+   "why": "더블베이스 전체의 말인지 관현악의 말인지 갈렸다",
+   "claims": [
+    "DBS-I-076"
+   ],
+   "if_user_asks": "TOR과 Stevens가 피하라고 한다고 출처를 붙여 알린다"
+  }
+ ],
+ "patch_rules": {
+  "patch": "VSCO 2 CE Contrabass-KS, Sonatina Basses Pizzicato",
+  "kind": "음원의 이야기. VSCO는 독주 녹음, Sonatina Basses는 합주 녹음이다",
+  "measured_in": "docs/ike/double_bass/patch",
+  "rules": [
+   {
+    "id": "DBP-R-01",
+    "topic": "소리 나는 건반",
+    "rule": "VSCO Contrabass-KS는 24~60번에서만 소리가 나고 84~88번은 주법을 고른다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "DBS-P-001"
+    ],
+    "ai_action": "61번부터는 이 음원에서 소리가 나지 않는다고 알린다. 84~88번을 음으로 쓰지 않게 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "실제 악기의 음역 표는 G4(67)까지 적는다(DBS-I-005)",
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "sounding",
+     "values": [
+      {
+       "value": 24,
+       "claim": "DBS-P-001"
+      },
+      {
+       "value": 60,
+       "claim": "DBS-P-001"
+      },
+      {
+       "value": 84,
+       "claim": "DBS-P-001"
+      },
+      {
+       "value": 88,
+       "claim": "DBS-P-001"
+      }
+     ],
+     "attribution": [],
+     "plain_numbers": [],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "0d0e8f9aaeab6ca5"
+     },
+     "evidence": {
+      "DBS-P-001": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "886e6f5e2fdf3e0a"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-02",
+    "topic": "표준 악기에 없는 음",
+    "rule": "24~27번은 음원에서 소리가 나도 익스텐션이 없는 표준 4현에는 없는 음이라고 표시한다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "DBS-P-002"
+    ],
+    "ai_action": "소리가 난다고 연주할 수 있다고 말하지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "sounding",
+     "values": [
+      {
+       "value": 24,
+       "claim": "DBS-P-002"
+      },
+      {
+       "value": 27,
+       "claim": "DBS-P-002"
+      }
+     ],
+     "attribution": [],
+     "marks": [
+      "익스텐션이 없는"
+     ],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "86f1f2dcd740063b"
+     },
+     "evidence": {
+      "DBS-P-002": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "f07b7c4eaedb2b6b"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-03",
+    "topic": "긴 음",
+    "rule": "VSCO 26·42·57번에서 지속음은 약 7~15초, 트레몰로는 약 6~8초 뒤에 가장 클 때보다 40 dB 작아진다. 이보다 긴 음은 뒤가 거의 들리지 않을 수 있다고 알리고, 다른 건반은 재지 않았다고 함께 적는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "DBS-E-003",
+     "DBS-P-003"
+    ],
+    "ai_action": "음을 다시 시작하거나 루프가 있는 음원을 쓰는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "한 활의 길이가 아니다. 세 건반의 값이다",
+    "history": [
+     {
+      "date": "2026-12-26",
+      "reason": "비교 검토: 길이가 measurements.json과 다르다(DBS-E-003).",
+      "previous": {
+       "rule": "VSCO의 지속음은 8~15초, 트레몰로는 6~9초쯤에서 소리가 끝난다. 더 길면 끝까지 이어지지 않는다고 알린다."
+      }
+     },
+     {
+      "date": "2026-12-26",
+      "reason": "재검토: 측정한 것은 녹음이 가장 큰 때보다 40 dB 작아지는 시점인데 '소리가 끝난다'고 바꿔 말했다. 세 건반의 값을 VSCO 전체의 값처럼 읽을 수도 있다. 함께 적은 DBS-P-003은 packet.md에 없어 확인할 수 없다.",
+      "previous": {
+       "rule": "VSCO의 지속음은 약 7~15초, 트레몰로는 약 6~8초에서 소리가 끝난다(26·42·57번). 더 길면 끝까지 이어지지 않는다고 알린다."
+      }
+     }
+    ],
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [
+      {
+       "value": 26,
+       "claim": "DBS-E-003"
+      },
+      {
+       "value": 42,
+       "claim": "DBS-E-003"
+      },
+      {
+       "value": 57,
+       "claim": "DBS-E-003"
+      },
+      {
+       "value": 7,
+       "claim": "DBS-E-003",
+       "derived": "7.4",
+       "tol": 0.5
+      },
+      {
+       "value": 15,
+       "claim": "DBS-E-003",
+       "derived": "14.7",
+       "tol": 0.5
+      },
+      {
+       "value": 6,
+       "claim": "DBS-E-003",
+       "derived": "5.8",
+       "tol": 0.5
+      },
+      {
+       "value": 8,
+       "claim": "DBS-E-003",
+       "derived": "8.0",
+       "tol": 0.5
+      },
+      {
+       "value": 40,
+       "claim": "DBS-E-003"
+      }
+     ],
+     "attribution": [],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/p2f1/rules_answer.json",
+      "rule_sha": "4564aedaae69632d"
+     },
+     "evidence": {
+      "DBS-E-003": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "05ea48bf1b21bbad"
+      },
+      "DBS-P-003": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "c74262a741cf2700"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-04",
+    "topic": "음높이",
+    "rule": "VSCO 트레몰로 54~57번은 반음쯤, 50~53번은 35~47센트 낮게 나온다고 표시한다. 스피카토 30번과 피치카토 35·36번도 35센트 넘게 낮다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "DBS-E-002"
+    ],
+    "ai_action": "다른 악기와 겹치면 어긋나 들릴 수 있다고 알린다. 음높이를 스스로 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "귀로 확인하지 않았다. 지속음에는 이 문제가 없다(DBS-E-001)",
+    "history": [
+     {
+      "date": "2026-12-26",
+      "reason": "비교 검토: 참고 의견: 35센트 넘게 낮은 자리가 더 있다",
+      "previous": {
+       "rule": "VSCO 트레몰로 54~57번은 반음쯤 낮게 나온다고 표시한다. 스피카토 30번과 피치카토 36번 근처도 35센트 넘게 낮다."
+      }
+     }
+    ],
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [
+      {
+       "value": 54,
+       "claim": "DBS-E-002"
+      },
+      {
+       "value": 57,
+       "claim": "DBS-E-002"
+      },
+      {
+       "value": 50,
+       "claim": "DBS-E-002"
+      },
+      {
+       "value": 53,
+       "claim": "DBS-E-002"
+      },
+      {
+       "value": 35,
+       "claim": "DBS-E-002"
+      },
+      {
+       "value": 47,
+       "claim": "DBS-E-002"
+      },
+      {
+       "value": 30,
+       "claim": "DBS-E-002"
+      },
+      {
+       "value": 36,
+       "claim": "DBS-E-002"
+      }
+     ],
+     "attribution": [],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "2d850dd1db783679"
+     },
+     "evidence": {
+      "DBS-E-002": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "263e4085b921bea1"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-05",
+    "topic": "합주 피치카토의 변주",
+    "rule": "Sonatina 합주 피치카토는 번갈아 나오는 둘째 녹음이 52~147센트 높고 다수가 반음 가까이 높다고 표시한다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "DBS-P-006"
+    ],
+    "ai_action": "같은 음을 되풀이해도 음높이가 바뀔 수 있다고 알린다. 음원 파일은 고치지 않는다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "section",
+    "note": "귀로 확인하지 않았다",
+    "history": [
+     {
+      "date": "2026-12-26",
+      "reason": "비교 검토: 둘째 녹음이 모두 반음 가까이 높은 것처럼 읽힌다. 실제는 52~147센트이고 52, 62, 77센트인 것도 있다.",
+      "previous": {
+       "rule": "Sonatina 합주 피치카토는 번갈아 나오는 둘째 녹음이 반음 가까이 높다고 표시한다."
+      }
+     }
+    ],
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [
+      {
+       "value": 52,
+       "claim": "DBS-P-006"
+      },
+      {
+       "value": 147,
+       "claim": "DBS-P-006"
+      }
+     ],
+     "attribution": [],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "5565d55ce12b0663"
+     },
+     "evidence": {
+      "DBS-P-006": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "32863e4bc074ed6b"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-06",
+    "topic": "고르지 않은 크기",
+    "rule": "VSCO는 이웃한 건반의 크기가 10 dB 넘게 달라지는 자리가 다섯 주법에 모두 있다고 알린다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "DBS-E-005"
+    ],
+    "ai_action": "선율이 그 자리를 지나면 velocity를 고치는 안을 낸다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "가장 큰 자리는 주법마다 다르다",
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [
+      {
+       "value": 10,
+       "claim": "DBS-E-005",
+       "derived": "10.1",
+       "tol": 0.2
+      }
+     ],
+     "attribution": [],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "5979220a7194a401"
+     },
+     "evidence": {
+      "DBS-E-005": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "dc8292c5acb8ef5e"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-07",
+    "topic": "세기의 경계",
+    "rule": "VSCO는 velocity 62에서 63으로 넘어갈 때 오히려 작아지는 건반이 있다고 알린다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "DBS-E-004",
+     "DBS-P-003"
+    ],
+    "ai_action": "크레셴도가 그 경계를 지나면 표시한다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "잰 건반은 셋뿐이다",
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [
+      {
+       "value": 62,
+       "claim": "DBS-P-003"
+      },
+      {
+       "value": 63,
+       "claim": "DBS-P-003"
+      }
+     ],
+     "attribution": [],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "287bbe1da9d3747c"
+     },
+     "evidence": {
+      "DBS-E-004": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "524c5eca7ec01776"
+      },
+      "DBS-P-003": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "c74262a741cf2700"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-08",
+    "topic": "반복음",
+    "rule": "VSCO 지속음과 트레몰로는 되풀이하면 같은 녹음이 나온다. 스피카토와 피치카토는 두 녹음에서 무작위로 고른다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine",
+     "patch"
+    ],
+    "claims": [
+     "DBS-E-008",
+     "DBS-P-003"
+    ],
+    "ai_action": "지속음을 빠르게 되풀이하면 기계처럼 들릴 수 있다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [],
+     "attribution": [],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "daf61e9cbaa28b7f"
+     },
+     "evidence": {
+      "DBS-E-008": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "86e869b9e6f7608f"
+      },
+      "DBS-P-003": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "c74262a741cf2700"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-09",
+    "topic": "비브라토",
+    "rule": "VSCO의 85번은 이름이 비브라토지만 대부분의 녹음에서 비브라토가 계산되지 않았다고 알린다.",
+    "enforcement": "advisory",
+    "layers": [
+     "patch"
+    ],
+    "claims": [
+     "DBS-P-004"
+    ],
+    "ai_action": "비브라토가 꼭 필요하면 들어 보고 고르라고 권한다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "note": "귀로 확인하지 않았다",
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [],
+     "attribution": [],
+     "plain_numbers": [
+      85
+     ],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "509e9f74581d29ff"
+     },
+     "evidence": {
+      "DBS-P-004": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "364fcdba2a7ceb59"
+      }
+     }
+    }
+   },
+   {
+    "id": "DBP-R-10",
+    "topic": "크기 조절과 이음",
+    "rule": "VSCO 지속음에서 한 음 안의 크레셴도는 CC11(또는 CC7)로 크기만 바뀐다. CC1은 듣지 않고 레가토로 이어지지도 않는다.",
+    "enforcement": "advisory",
+    "layers": [
+     "engine"
+    ],
+    "claims": [
+     "DBS-E-006"
+    ],
+    "ai_action": "이음줄은 악보에 남기고 이 음원으로는 이어지지 않는다고 알린다",
+    "nature": "sound",
+    "about": "patch",
+    "modes": {
+     "realistic": "표시만 한다. 실제 악기의 한계라고 말하지 않는다",
+     "free": "막지 않는다. 표시만 한다"
+    },
+    "setting": "solo",
+    "history": [
+     {
+      "date": "2026-12-26",
+      "reason": "비교 검토: VSCO 전체의 말로 적었다. 근거 DBS-E-006은 지속음만 말한다.",
+      "previous": {
+       "rule": "VSCO에서 한 음 안의 크레셴도는 CC11로 크기만 바뀐다. CC1은 듣지 않고 레가토로 이어지지도 않는다."
+      }
+     }
+    ],
+    "check": {
+     "structures": [
+      "any"
+     ],
+     "exclusions": [],
+     "conditions": [],
+     "pitch_domain": "none",
+     "values": [],
+     "attribution": [],
+     "plain_numbers": [
+      1
+     ],
+     "review": {
+      "state": "reviewed",
+      "ref": "docs/ike/double_bass/review.json",
+      "rule_sha": "1a382a8ed0111c9c"
+     },
+     "evidence": {
+      "DBS-E-006": {
+       "verdict": null,
+       "wording_rev": null,
+       "sha": "ad03e9bccb82f1b4"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "adopted_without_reread": [
+  "DBS-R-02",
+  "DBS-R-03",
+  "DBS-R-06",
+  "DBS-R-08",
+  "DBS-R-11",
+  "DBS-R-13"
+ ],
+ "structures": {
+  "own": "standard",
+  "derived": [
+   "extension",
+   "five_string",
+   "solo_tuning",
+   "fifths_tuning"
+  ],
+  "note": "표준 조율, 익스텐션 없는 4현이 이 파일의 구조다"
+ },
+ "reread_p2f1": {
+  "agreed": [
+   "DBS-R-05",
+   "DBS-R-16",
+   "DBS-R-18",
+   "DBP-R-03"
+  ],
+  "restated_not_reread": [
+   "DBS-R-02",
+   "DBS-R-13"
+  ],
+  "note_added_not_reread": [
+   "DBS-R-03",
+   "DBS-R-06",
+   "DBS-R-08",
+   "DBS-R-11"
+  ],
+  "ref": "docs/ike/p2f1/rules_answer.json"
+ }
+}

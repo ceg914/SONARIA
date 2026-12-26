@@ -201,8 +201,8 @@
      "익스텐션"
     ],
     "review": {
-     "state": "needs_reread",
-     "ref": "docs/ike/p2f1/rules_answer.json",
+     "state": "reviewed",
+     "ref": "docs/ike/p2f2/review_answer.json",
      "rule_sha": "a350a8f85b1bd8b4"
     },
     "evidence": {
@@ -231,7 +231,7 @@
     "DBS-I-003",
     "DBS-I-009"
    ],
-   "ai_action": "악보로 내보낼 때 12반음을 더해 적는다. 테너·높은음자리표를 쓰면 어느 쪽인지 묻는다",
+   "ai_action": "낮은음자리표의 관현악 파트는 악보로 내보낼 때 12반음을 더해 적는다. 테너·높은음자리표를 쓰면 한 옥타브 낮게 나는 기보인지 묻고, 답에 맞춰 적은 뒤 악보에 밝힌다",
    "nature": "notation",
    "about": "instrument",
    "modes": {
@@ -239,7 +239,7 @@
     "free": "그대로 둔다. 표시만 단다"
    },
    "setting": "both",
-   "note": "데이터의 음은 나는 음이다. MIDI로 낼 때는 옮기지 않는다 테너·높은음자리표에서 옥타브를 밝히라는 말은 TOR의 것이다.",
+   "note": "데이터의 음은 나는 음이다. MIDI로 낼 때는 옮기지 않는다. 테너·높은음자리표에서 옥타브를 밝히라는 말은 TOR의 것이다.",
    "calculator": "written",
    "history": [
     {
@@ -248,6 +248,15 @@
      "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
      "previous": {
       "note": "데이터의 음은 나는 음이다. MIDI로 낼 때는 옮기지 않는다"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "stage": "P2-F.2",
+     "reason": "P2-F.2 검토: 12반음을 더하는 조건(낮은음자리표의 관현악 파트)이 ai_action에 없었다. 덧붙임의 빠진 마침표도 넣음",
+     "previous": {
+      "ai_action": "악보로 내보낼 때 12반음을 더해 적는다. 테너·높은음자리표를 쓰면 어느 쪽인지 묻는다",
+      "note": "데이터의 음은 나는 음이다. MIDI로 낼 때는 옮기지 않는다 테너·높은음자리표에서 옥타브를 밝히라는 말은 TOR의 것이다."
      }
     }
    ],
@@ -485,8 +494,8 @@
     "values": [],
     "attribution": [],
     "review": {
-     "state": "needs_reread",
-     "ref": "docs/ike/p2f1/rules_answer.json",
+     "state": "reviewed",
+     "ref": "docs/ike/p2f2/review_answer.json",
      "rule_sha": "24ac58b4eaa92fbd"
     },
     "evidence": {
@@ -605,8 +614,8 @@
      }
     ],
     "review": {
-     "state": "needs_reread",
-     "ref": "docs/ike/p2f1/rules_answer.json",
+     "state": "reviewed",
+     "ref": "docs/ike/p2f2/review_answer.json",
      "rule_sha": "2fd80c16974914d2"
     },
     "evidence": {
@@ -786,8 +795,8 @@
     "values": [],
     "attribution": [],
     "review": {
-     "state": "needs_reread",
-     "ref": "docs/ike/p2f1/rules_answer.json",
+     "state": "reviewed",
+     "ref": "docs/ike/p2f2/review_answer.json",
      "rule_sha": "69473d5c3147264f"
     },
     "evidence": {
@@ -973,8 +982,8 @@
      5
     ],
     "review": {
-     "state": "needs_reread",
-     "ref": "docs/ike/p2f1/rules_answer.json",
+     "state": "reviewed",
+     "ref": "docs/ike/p2f2/review_answer.json",
      "rule_sha": "cdb6977c8b7b6fd4"
     },
     "evidence": {
@@ -2081,12 +2090,7 @@
   ]
  },
  "adopted_without_reread": [
-  "DBS-R-02",
-  "DBS-R-03",
-  "DBS-R-06",
-  "DBS-R-08",
-  "DBS-R-11",
-  "DBS-R-13"
+  "DBS-R-03"
  ],
  "structures": {
   "own": "standard",
@@ -2116,5 +2120,18 @@
    "DBS-R-11"
   ],
   "ref": "docs/ike/p2f1/rules_answer.json"
+ },
+ "reread_p2f2": {
+  "agreed": [
+   "DBS-R-02",
+   "DBS-R-06",
+   "DBS-R-08",
+   "DBS-R-11",
+   "DBS-R-13"
+  ],
+  "restated_not_reread": [
+   "DBS-R-03"
+  ],
+  "ref": "docs/ike/p2f2/review_answer.json"
  }
 }

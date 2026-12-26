@@ -2,6 +2,15 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-F.2 미재검토 항목의 후속 검증 (2026-12-26, 부분 완료)
+
+결과는 [IKE_P2F2_REPORT.md](IKE_P2F2_REPORT.md), 사용량은 [IKE_P2F2_USAGE_REPORT.md](IKE_P2F2_USAGE_REPORT.md).
+
+- DBS-R-02, 06, 08, 11, 13의 `check.review`를 `reviewed`로 바꿨다. 문장은 그대로다.
+- DBS-R-03의 `ai_action`에 낮은음자리표 조건을 넣고 덧붙임의 마침표를 고쳤다. 재검토 전이다.
+- VLN-I-051, VLA-I-033, VCL-I-039는 보류 그대로다. 공통 데이터와 프로토콜(4판)도 바꾸지 않았다.
+- 이전 자료는 `archive/p2f2_before/`에 있다.
+
 ## P2-F.1 더블베이스 보완 검증 (2026-12-26)
 
 내용과 결과는 [IKE_P2F1_REPORT.md](IKE_P2F1_REPORT.md), 계획은 [IKE_P2F1_PLAN.md](IKE_P2F1_PLAN.md).
