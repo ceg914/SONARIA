@@ -12,6 +12,7 @@ from pathlib import Path
 import ike_patch_probe as probe
 import numpy as np
 import soundfile as sf
+from ike_notes import to_midi
 
 
 def measure(p: Path, key: int) -> dict:
@@ -36,7 +37,7 @@ def main():
         regions, _ = probe.parse_sfz(patch)
         for r in {r["sample"]: r for r in regions}.values():
             p = patch.parent / (r["_default_path"] + r["sample"]).replace("\\", "/")
-            row = {"patch": patch.name, "sample": r["sample"], "pitch_keycenter": probe.midi(r["pitch_keycenter"]) if hasattr(probe, "midi") else int(r["pitch_keycenter"])}
+            row = {"patch": patch.name, "sample": r["sample"], "pitch_keycenter": to_midi(r.get("pitch_keycenter", r.get("key", "60")))}
             out["rows"].append(row | measure(p, row["pitch_keycenter"]))
     out["double_pitch"] = [r["sample"] for r in out["rows"] if r["odd_vs_even_db"] < -30]
     out["half_pitch"] = [r["sample"] for r in out["rows"] if r["half_vs_whole_db"] > -6]

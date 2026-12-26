@@ -316,7 +316,7 @@ def midi_values(claim):
     return [v] if isinstance(v, int) and not isinstance(v, bool) else []
 
 
-def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, schema=True, manual=None, rules=None):
+def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, schema=True, manual=None, rules=None, patch_claims=None):
     """manual: manual_checks.json의 checks. M 코드는 배포 대상 주장에 확인하지 않은 항목이 있을 때만 나온다."""
     F = []
 
@@ -477,6 +477,10 @@ def validate(data, *, text_dir=None, baseline=None, release=None, repo=REPO, sch
                 n = direct_nonenc(C[i], sources) if i in C else 0
                 if n < 2 or C[i]["verdict"] != "approved":
                     add("J12", r["id"], f"강제 규칙의 근거 {i}: 이 악기를 직접 말하는 비백과 {n}/2, 판정 {C[i]['verdict'] if i in C else '없음'}")
+        if rules and any("check" in r for r in rules["rules"]):  # P2-F.1: check 칸이 있는 규칙 파일만
+            import ike_rule_check
+            for e in ike_rule_check.check_rules(rules, data, patch_claims)["errors"]:
+                add(e["code"], e["rule"], e["msg"])
     for x in manual_items(data):
         if x["code"] == "V01":
             add("V01", x["claim"], x["what"])
@@ -639,6 +643,7 @@ def main():
     ap.add_argument("--release", type=Path)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--rules", type=Path, help="작곡 규칙(v4: 강제 규칙의 근거를 검사)")
+    ap.add_argument("--patch-claims", type=Path, help="음원 주장. check 칸이 있는 규칙의 근거를 찾는 데 쓴다")
     ap.add_argument("--list-review-targets", action="store_true")
     ap.add_argument("--list-manual", action="store_true", help="수동 확인 목록과 지금까지의 판단")
     ap.add_argument("--manual", type=Path, help="기본값은 주장 데이터 옆의 manual_checks.json")
@@ -655,7 +660,7 @@ def main():
         for x in manual_items(data):
             print(x["code"], x["claim"], f"rev {x['wording_rev']}", x["what"], "→", decision(x, manual) or "미확인")
         return 0
-    f = validate(data, text_dir=a.text_dir, baseline=load(a.baseline), release=load(a.release), manual=manual, rules=load(a.rules))
+    f = validate(data, text_dir=a.text_dir, baseline=load(a.baseline), release=load(a.release), manual=manual, rules=load(a.rules), patch_claims=load(a.patch_claims))
     n = {s: sum(x["severity"] == s for x in f) for s in ("error", "warning", "unverifiable")}
     if a.json:
         a.json.write_text(json.dumps({"file": a.claims.name, "sha256": hashlib.sha256(a.claims.read_bytes()).hexdigest(), "counts": n, "findings": f}, ensure_ascii=False, indent=1), encoding="utf-8")

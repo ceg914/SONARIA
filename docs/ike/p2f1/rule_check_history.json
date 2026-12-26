@@ -1,0 +1,300 @@
+[
+ {
+  "rule": "DBS-R-01",
+  "stage": "P2-F",
+  "reason": "비교 검토: '표준 조율의 4현'에는 저음 C 익스텐션을 단 4현도 들어간다. 그 악기는 E1 아래를 낼 수 있어 hard 문장이 규칙 문장만으로는 거짓이 된다.",
+  "changed": [
+   "rule"
+  ],
+  "codes": [
+   "K03"
+  ]
+ },
+ {
+  "rule": "DBS-R-02",
+  "stage": "P2-F",
+  "reason": "비교 검토: 24~27번을 익스텐션 악기의 음이라고만 알리게 했다. 5현(B0나 C1)도 낼 수 있다. note의 '일부'도 근거가 없다. 다섯째 줄이 B0나 C",
+  "changed": [
+   "rule",
+   "note"
+  ],
+  "codes": [
+   "K03"
+  ]
+ },
+ {
+  "rule": "DBS-R-02",
+  "stage": "P2-F",
+  "reason": "재검토: '낮은 다섯째 줄'은 claims에 적은 DBS-I-015·016에 근거가 없다. 5현을 말하는 주장은 DBS-I-018이다.",
+  "changed": [
+   "rule",
+   "note"
+  ],
+  "codes": [
+   "K03"
+  ]
+ },
+ {
+  "rule": "DBS-R-02",
+  "stage": "P2-F.1",
+  "reason": "P2-F.1 검토: 덧붙임이 보류 주장(DBS-I-018, 019)의 내용을 사실로 적었다",
+  "changed": [
+   "note"
+  ],
+  "codes": []
+ },
+ {
+  "rule": "DBS-R-03",
+  "stage": "P2-F.1",
+  "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+  "changed": [
+   "note"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-04",
+  "stage": "P2-F",
+  "reason": "비교 검토: 보류 주장(DBS-I-024)에 기대어 '배치가 없다'고 알린다. 또 E1·A1·D2·G2 문턱은 익스텐션, 5현, 독주 조율, 스코르다투라에서는 틀",
+  "changed": [
+   "rule",
+   "note"
+  ],
+  "codes": [
+   "K03",
+   "K11"
+  ]
+ },
+ {
+  "rule": "DBS-R-05",
+  "stage": "P2-F",
+  "reason": "비교 검토: 개방현 없는 겹음을 모두 까다롭다고 표시한다. 옥타브도 걸리는데 Hugill은 옥타브를 쉽게 낸다고 한다(DBS-I-027은 보류지만 반대 본문이 있",
+  "changed": [
+   "rule"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-05",
+  "stage": "P2-F",
+  "reason": "재검토: '옥타브는 Hugill이 쉽게 낸다'는 연결한 주장 문장(DBS-I-023, 026)에 없고 DBS-I-023의 인용문에만 있다. 그 인용문이 더블베이스",
+  "changed": [
+   "rule"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-06",
+  "stage": "P2-F",
+  "reason": "비교 검토: 참고 의견: 나누지 않는 표기가 빠졌다",
+  "changed": [
+   "rule",
+   "ai_action"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-06",
+  "stage": "P2-F.1",
+  "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+  "changed": [
+   "note"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-08",
+  "stage": "P2-F.1",
+  "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+  "changed": [
+   "note"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-10",
+  "stage": "P2-F",
+  "reason": "비교 검토: '또렷하게 들리기 어렵다'는 Stevens 한 곳의 말인데 독주와 합주 모두에 일반 사실처럼 알린다.",
+  "changed": [
+   "rule"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-11",
+  "stage": "P2-F.1",
+  "reason": "P2-F.1 자동 검사: 한 단체의 말인데 이름이 빠져 있었다",
+  "changed": [
+   "note"
+  ],
+  "codes": [
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-13",
+  "stage": "P2-F",
+  "reason": "비교 검토: 자연 하모닉스가 네 음정뿐인 것처럼 읽힌다. ai_action의 '인공 하모닉스는 독주에서만 제안한다'는 근거보다 넓다. TOR은 독주 문헌에 나와도",
+  "changed": [
+   "rule",
+   "ai_action"
+  ],
+  "codes": [
+   "K02",
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-13",
+  "stage": "P2-F",
+  "reason": "재검토: 근거 주장이 보류가 되어 좁힘",
+  "changed": [
+   "rule",
+   "claims",
+   "note"
+  ],
+  "codes": [
+   "K02",
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-13",
+  "stage": "P2-F.1",
+  "reason": "P2-F.1 검토: 인공 하모닉스를 뒤로 미루는 말이 보류 주장(DBS-I-076)에 기댔고, 어렵다는 자료는 근거 주장에 없다",
+  "changed": [
+   "rule",
+   "ai_action",
+   "note",
+   "claims"
+  ],
+  "codes": []
+ },
+ {
+  "rule": "DBS-R-14",
+  "stage": "P2-F",
+  "reason": "비교 검토: note의 TOR 숫자에서 '적어도'가 빠졌다.",
+  "changed": [
+   "rule",
+   "note"
+  ],
+  "codes": []
+ },
+ {
+  "rule": "DBS-R-16",
+  "stage": "P2-F",
+  "reason": "비교 검토: 줄의 위끝을 정한 근거가 없어 E1 이상인 두 음은 언제나 E줄에 함께 놓인다. 그래서 아주 넓은 간격도 '미끄러질 줄이 있다'고 알리게 된다. '줄",
+  "changed": [
+   "rule",
+   "note"
+  ],
+  "codes": [
+   "K03"
+  ]
+ },
+ {
+  "rule": "DBS-R-16",
+  "stage": "P2-F",
+  "reason": "재검토: 규칙은 가장 낮은 개방현보다 낮은 음만 표시한다. 그런데 note의 계산기는 개방현 음 자체도 표시하며, 그 부분은 근거 주장이 없는 가정이다.",
+  "changed": [
+   "rule",
+   "note"
+  ],
+  "codes": []
+ },
+ {
+  "rule": "DBS-R-18",
+  "stage": "P2-F",
+  "reason": "비교 검토: 참고 의견: 연주 도중에 바꾸지 않는다는 말은 근거 주장에 없다. 높은 줄을 더한 5현도 있다",
+  "changed": [
+   "rule",
+   "note",
+   "ai_action"
+  ],
+  "codes": [
+   "K02",
+   "K04",
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBS-R-18",
+  "stage": "P2-F",
+  "reason": "재검토: note의 '드물게 높은 줄을 더한 5현도 있다'는 실린 인용문에 근거가 없다.",
+  "changed": [
+   "rule",
+   "topic",
+   "claims",
+   "ai_action",
+   "note"
+  ],
+  "codes": [
+   "K02",
+   "K04",
+   "K09"
+  ]
+ },
+ {
+  "rule": "DBP-R-03",
+  "stage": "P2-F",
+  "reason": "비교 검토: 길이가 measurements.json과 다르다(DBS-E-003).",
+  "changed": [
+   "rule"
+  ],
+  "codes": [
+   "K11"
+  ]
+ },
+ {
+  "rule": "DBP-R-03",
+  "stage": "P2-F",
+  "reason": "재검토: 측정한 것은 녹음이 가장 큰 때보다 40 dB 작아지는 시점인데 '소리가 끝난다'고 바꿔 말했다. 세 건반의 값을 VSCO 전체의 값처럼 읽을 수도 있다",
+  "changed": [
+   "rule"
+  ],
+  "codes": []
+ },
+ {
+  "rule": "DBP-R-04",
+  "stage": "P2-F",
+  "reason": "비교 검토: 참고 의견: 35센트 넘게 낮은 자리가 더 있다",
+  "changed": [
+   "rule"
+  ],
+  "codes": []
+ },
+ {
+  "rule": "DBP-R-05",
+  "stage": "P2-F",
+  "reason": "비교 검토: 둘째 녹음이 모두 반음 가까이 높은 것처럼 읽힌다. 실제는 52~147센트이고 52, 62, 77센트인 것도 있다.",
+  "changed": [
+   "rule"
+  ],
+  "codes": []
+ },
+ {
+  "rule": "DBP-R-10",
+  "stage": "P2-F",
+  "reason": "비교 검토: VSCO 전체의 말로 적었다. 근거 DBS-E-006은 지속음만 말한다.",
+  "changed": [
+   "rule"
+  ],
+  "codes": [
+   "K11"
+  ]
+ }
+]
