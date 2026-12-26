@@ -200,31 +200,28 @@
    "statement": "레가토, 데타셰, 마르텔레, 스타카토, 스피카토는 활의 움직임으로 구별한다.",
    "confirmed_on": {
     "violin": "VLN-I-035, VLN-I-039, VLN-I-040, VLN-I-041, VLN-I-042",
-    "viola": "VLA-I-026, VLA-I-034, VLA-I-035, VLA-I-036",
-    "cello": "VCL-I-031, VCL-I-040, VCL-I-041, VCL-I-042",
+    "viola": "VLA-I-026, VLA-I-033, VLA-I-034, VLA-I-035, VLA-I-036",
+    "cello": "VCL-I-031, VCL-I-039, VCL-I-040, VCL-I-041, VCL-I-042",
     "double_bass": "DBS-I-048, DBS-I-049, DBS-I-050, DBS-I-051, DBS-I-052"
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "베이스와 첼로에서 활이 튀는 빠르기와 무게가 다른지",
    "status": {
     "violin": "확인",
-    "viola": "보류",
-    "cello": "보류",
+    "viola": "확인",
+    "cello": "확인",
     "double_bass": "확인"
    },
    "why": "다섯 주법이 모두 승인. 활이 튀는 빠르기는 다루지 않음",
    "held_on": {
-    "viola": [
-     "VLA-I-033"
-    ],
-    "cello": [
-     "VCL-I-039"
-    ],
+    "viola": [],
+    "cello": [],
     "double_bass": []
    },
-   "common": false,
+   "common": true,
    "why_double_bass": "다섯 주법이 모두 승인됐다",
-   "history_p2f1": "2026-12-26 TD-74: 비올라와 첼로의 레가토가 보류로 내려가 공통에서 뺐다. 그 전에는 네 악기 모두 확인, 공통이었다"
+   "history_p2f1": "2026-12-26 TD-74: 비올라와 첼로의 레가토가 보류로 내려가 공통에서 뺐다. 그 전에는 네 악기 모두 확인, 공통이었다",
+   "history_p2f2": "2026-12-26: 비올라와 첼로의 레가토가 좁힌 문장으로 승인돼 네 악기 모두 확인, 공통으로 되돌렸다. 좁힌 문장은 한 활에 켠다는 말을 하지 않는다. 더블베이스(DBS-I-048)도 같은 수준의 문장이다"
   },
   {
    "id": "BOW-08",
@@ -258,7 +255,7 @@
    "id": "BOW-09",
    "statement": "피치카토, 스냅 피치카토, 활 트레몰로, 손가락 트레몰로, 술 폰티첼로, 술 타스토, 콜 레뇨를 쓸 수 있다.",
    "confirmed_on": {
-    "violin": "VLN-I-045, VLN-I-047, VLN-I-050, VLN-I-058, VLN-I-059",
+    "violin": "VLN-I-045, VLN-I-047, VLN-I-050, VLN-I-051, VLN-I-058, VLN-I-059",
     "viola": "VLA-I-037, VLA-I-040, VLA-I-041, VLA-I-042",
     "cello": "VCL-I-043, VCL-I-046, VCL-I-047, VCL-I-048",
     "double_bass": "DBS-I-059, DBS-I-060, DBS-I-055, DBS-I-071, DBS-I-056, DBS-I-057, DBS-I-058"
@@ -266,7 +263,7 @@
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "손가락 트레몰로의 넓이는 손 폭에 달려 악기마다 다르다",
    "status": {
-    "violin": "조건부 적용",
+    "violin": "확인",
     "viola": "조건부 적용",
     "cello": "조건부 적용",
     "double_bass": "확인"
@@ -275,14 +272,12 @@
    "held_on": {
     "viola": [],
     "cello": [],
-    "double_bass": [],
-    "violin": [
-     "VLN-I-051"
-    ]
+    "double_bass": []
    },
    "common": false,
    "why_double_bass": "일곱 주법이 승인됐다. 비올라와 첼로가 조건부라 공통은 아니다",
-   "history_p2f1": "2026-12-26 TD-74: 바이올린의 손가락 트레몰로가 보류로 내려갔다. 그 전에는 확인이었다"
+   "history_p2f1": "2026-12-26 TD-74: 바이올린의 손가락 트레몰로가 보류로 내려갔다. 그 전에는 확인이었다",
+   "history_p2f2": "2026-12-26: 바이올린의 손가락 트레몰로가 좁힌 문장으로 승인돼 확인으로 되돌렸다. 비올라와 첼로가 조건부라 공통은 아니다"
   },
   {
    "id": "BOW-10",
@@ -482,6 +477,7 @@
   "VLN-I-038"
  ],
  "confirmed_common": [
+  "BOW-07",
   "BOW-12",
   "BOW-13",
   "BOW-14"

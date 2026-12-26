@@ -5,7 +5,7 @@
  "criteria_version": "v4",
  "generated_from": {
   "file": "research.json",
-  "sha256": "5293832fb815f899922eb0bd43c72e2312fefdfd0121488541275338171fb8ac",
+  "sha256": "80e233a838fecd556ac65c623f6ce36dd20b0c5c8653fdd51196cd946b24f1ac",
   "revision": 2
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
@@ -282,6 +282,17 @@
      "손을 벌려야 하는 폭은 확인하지 못했다"
     ],
     "nature": "convention"
+   },
+   {
+    "claim_id": "VLA-I-033",
+    "field": "techniques",
+    "tier": "T2",
+    "verdict": "approved",
+    "statement": "레가토는 이음줄 안의 음들을 매끄럽게 잇는 연주법이다.",
+    "value": "가능",
+    "scope": "현대 표준 어쿠스틱 비올라",
+    "conditions": [],
+    "nature": "fact"
    },
    {
     "claim_id": "VLA-I-034",
@@ -807,7 +818,7 @@
    "instrument_claim": "VLA-I-033",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "unknown",
+   "instrument": "yes",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -1001,13 +1012,6 @@
    "needed": "같은 말을 하는 다른 단체의 자료"
   },
   {
-   "claim_id": "VLA-I-033",
-   "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
-   "verdict": "held",
-   "why": "insufficient_sources",
-   "needed": "TOR의 문장을 더하고 좁힌 문장의 재검토(docs/ike/p2f1/rules_answer.json)"
-  },
-  {
    "claim_id": "VLA-I-038",
    "statement": "스냅(바르톡) 피치카토는 줄을 당겼다 놓아 지판에 부딪히게 하는 연주법이다.",
    "verdict": "held",
@@ -1100,31 +1104,31 @@
   "실제 악기로 시험하지 않았다"
  ],
  "source_dependence": {
-  "released_literature_claims": 36,
+  "released_literature_claims": 37,
   "groups": {
    "intmus": {
     "used_by": 1,
-    "used_ratio": 0.028,
+    "used_ratio": 0.027,
     "fails_without": 1,
-    "fails_ratio": 0.028,
+    "fails_ratio": 0.027,
     "claims": [
      "VLA-I-005"
     ]
    },
    "mymusictheory": {
     "used_by": 5,
-    "used_ratio": 0.139,
+    "used_ratio": 0.135,
     "fails_without": 1,
-    "fails_ratio": 0.028,
+    "fails_ratio": 0.027,
     "claims": [
      "VLA-I-040"
     ]
    },
    "philharmonia": {
-    "used_by": 33,
-    "used_ratio": 0.917,
-    "fails_without": 31,
-    "fails_ratio": 0.861,
+    "used_by": 34,
+    "used_ratio": 0.919,
+    "fails_without": 32,
+    "fails_ratio": 0.865,
     "claims": [
      "VLA-I-001",
      "VLA-I-002",
@@ -1143,6 +1147,7 @@
      "VLA-I-029",
      "VLA-I-030",
      "VLA-I-031",
+     "VLA-I-033",
      "VLA-I-034",
      "VLA-I-035",
      "VLA-I-036",
@@ -1161,9 +1166,9 @@
    },
    "stevens": {
     "used_by": 9,
-    "used_ratio": 0.25,
+    "used_ratio": 0.243,
     "fails_without": 7,
-    "fails_ratio": 0.194,
+    "fails_ratio": 0.189,
     "claims": [
      "VLA-I-002",
      "VLA-I-003",
@@ -1175,10 +1180,10 @@
     ]
    },
    "tor": {
-    "used_by": 26,
-    "used_ratio": 0.722,
-    "fails_without": 20,
-    "fails_ratio": 0.556,
+    "used_by": 27,
+    "used_ratio": 0.73,
+    "fails_without": 21,
+    "fails_ratio": 0.568,
     "claims": [
      "VLA-I-001",
      "VLA-I-006",
@@ -1190,6 +1195,7 @@
      "VLA-I-029",
      "VLA-I-030",
      "VLA-I-031",
+     "VLA-I-033",
      "VLA-I-034",
      "VLA-I-035",
      "VLA-I-036",
@@ -1204,9 +1210,9 @@
    },
    "wikipedia": {
     "used_by": 6,
-    "used_ratio": 0.167,
+    "used_ratio": 0.162,
     "fails_without": 1,
-    "fails_ratio": 0.028,
+    "fails_ratio": 0.027,
     "claims": [
      "VLA-I-018"
     ]

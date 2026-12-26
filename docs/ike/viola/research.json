@@ -363,7 +363,7 @@
    "instrument_claim": "VLA-I-033",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "unknown",
+   "instrument": "yes",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -2781,7 +2781,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+   "statement": "레가토는 이음줄 안의 음들을 매끄럽게 잇는 연주법이다.",
    "scope": "현대 표준 어쿠스틱 비올라",
    "basis": "direct",
    "premises": [],
@@ -2819,18 +2819,32 @@
       "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 3문장. 찾은 세 문장은 베이스와 첼로의 활이 짧다는 말, 물결 트레몰로 설명, 술 폰티첼로 설명이었다. 비올라를 뺀 문장은 없음"
      },
      "note": "TD-74: Hugill과 독립된 근거로 세지 않음(docs/ike/IKE_BOWED_SOURCE_AUDIT.md)"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 7679번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Slurred passages without any additional articulations are played as smoothly as possible.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "family_scope": {
+      "family": "활현악기",
+      "includes": "The bowed string family of the modern symphony orchestra consists of only four instruments: violin, viola, cello, and bass.",
+      "exceptions": "찾은 말: except, unlike, cannot, impossible, only on, however, viola, cello, violin / 범위: 이 문서 전체 / 결과: 이 주법에서 비올라를 뺀 문장은 없음"
+     }
     }
    ],
    "conflicts": [],
-   "verdict": "held",
-   "approved_value": null,
+   "verdict": "approved",
+   "approved_value": "가능",
    "conditions": [],
-   "wording_rev": 2,
+   "wording_rev": 3,
    "review": {
     "state": "reviewed",
-    "wording_rev": 2,
+    "wording_rev": 3,
     "verdict": "agree",
-    "ref": "docs/ike/viola/review.json#reread"
+    "ref": "docs/ike/p2f2/reread_answer.json#reread"
    },
    "history": [
     {
@@ -2893,11 +2907,50 @@
      "by": "본 조사 세션(P2-F.1)",
      "criteria_version": "v4",
      "cause": "new_evidence"
+    },
+    {
+     "date": "2026-12-26",
+     "by": "본 조사 세션(P2-F.2)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "type": "evidence_added",
+     "from": "held",
+     "to": "held",
+     "reason": "TOR의 문장을 더함"
+    },
+    {
+     "date": "2026-12-26",
+     "by": "본 조사 세션(P2-F.2)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "P2-F.1 독립 검토가 준 좁은 문장으로 바꿈",
+     "previous_statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다."
+    },
+    {
+     "date": "2026-12-26",
+     "by": "본 조사 세션(P2-F.2)",
+     "criteria_version": "v4",
+     "cause": "new_evidence",
+     "type": "status_change",
+     "from": "held",
+     "to": "approved",
+     "reason": "Hugill과 TOR 두 단체가 좁힌 문장 전체를 직접 말함"
+    },
+    {
+     "date": "2026-12-26",
+     "by": "재검토 세션(P2-F.2)",
+     "criteria_version": "v4",
+     "cause": "none",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(3판 문장)"
     }
    ],
-   "technique": "legato",
-   "hold_reason": "insufficient_sources",
-   "needed": "TOR의 문장을 더하고 좁힌 문장의 재검토(docs/ike/p2f1/rules_answer.json)"
+   "technique": "legato"
   },
   {
    "id": "VLA-I-034",

@@ -53,13 +53,23 @@ def test_only_the_polyphony_field_changed(inst):
 
 @pytest.mark.parametrize("inst,gone", [("violin", "VLN-I-051"), ("viola", "VLA-I-033"), ("cello", "VCL-I-039")])
 def test_p2f1_took_out_only_the_claim_it_held(inst, gone):
-    old, new = load(f"archive/p2f1_before/{inst}_approved.json"), rel(inst)
+    old, new = load(f"archive/p2f1_before/{inst}_approved.json"), load(f"archive/p2f2_before/{inst}_approved.json")
     ids = lambda r: {x["claim_id"] for v in r["layers"].values() for x in v}  # noqa: E731
     assert ids(old) - ids(new) == {gone} and not ids(new) - ids(old)
     texts = lambda r: {x["claim_id"]: x for v in r["layers"].values() for x in v if x["claim_id"] != gone}  # noqa: E731
     assert texts(old) == texts(new)
     out = lambda r: {x["claim_id"] for x in r["not_released"]}  # noqa: E731
     assert out(new) - out(old) == {gone}
+    assert old["application"]["polyphony"] == new["application"]["polyphony"]
+
+
+@pytest.mark.parametrize("inst,back", [("violin", "VLN-I-051"), ("viola", "VLA-I-033"), ("cello", "VCL-I-039")])
+def test_p2f2_put_back_only_the_narrowed_claim(inst, back):
+    old, new = load(f"archive/p2f2_before/{inst}_approved.json"), rel(inst)
+    rows = lambda r: {x["claim_id"]: x for v in r["layers"].values() for x in v}  # noqa: E731
+    a, b = rows(old), rows(new)
+    want = {c["id"]: c["suggested"] for c in load("p2f1/rules_answer.json")["claims"]}[back]
+    assert want in json.dumps(b.pop(back), ensure_ascii=False) and a == b
     assert old["application"]["polyphony"] == new["application"]["polyphony"]
 
 

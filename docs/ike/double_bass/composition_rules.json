@@ -281,9 +281,9 @@
      }
     ],
     "review": {
-     "state": "needs_reread",
-     "ref": "docs/ike/p2f1/rules_answer.json",
-     "rule_sha": "98a3b9a6c226d07f"
+     "state": "reviewed",
+     "ref": "docs/ike/p2f2/reread_answer.json",
+     "rule_sha": "64bb9dea521089bf"
     },
     "evidence": {
      "DBS-I-003": {
@@ -2089,9 +2089,7 @@
    }
   ]
  },
- "adopted_without_reread": [
-  "DBS-R-03"
- ],
+ "adopted_without_reread": [],
  "structures": {
   "own": "standard",
   "derived": [
@@ -2129,9 +2127,11 @@
    "DBS-R-11",
    "DBS-R-13"
   ],
-  "restated_not_reread": [
+  "restated_not_reread": [],
+  "ref": "docs/ike/p2f2/review_answer.json",
+  "reread_agreed": [
    "DBS-R-03"
   ],
-  "ref": "docs/ike/p2f2/review_answer.json"
+  "reread_ref": "docs/ike/p2f2/reread_answer.json"
  }
 }

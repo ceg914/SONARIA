@@ -30,10 +30,11 @@
    "note": "데이터의 음은 나는 음이다. MIDI로 낼 때는 옮기지 않는다. 테너·높은음자리표에서 옥타브를 밝히라는 말은 TOR의 것이다."
   },
   "state_before": "needs_reread",
-  "state_after": "needs_reread",
+  "state_after": "reviewed",
   "basis": "DBS-I-003의 조건과 DBS-I-009의 불일치 설명에 비해 AI가 할 일이 넓다.",
   "review": "수정 필요",
-  "next": "고친 ai_action의 재검토"
+  "next": "없음(제품 통합은 STEP 3)",
+  "reread": "동의"
  },
  {
   "id": "DBS-R-06",
@@ -110,34 +111,40 @@
  {
   "id": "VLN-I-051",
   "before": "손가락 트레몰로는 온음보다 넓은 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이다.",
-  "after": "손가락 트레몰로는 온음보다 넓은 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이다.",
+  "after": "손가락 트레몰로는 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이며, 온음보다 넓은 음정도 쓸 수 있다.",
   "reviewed_wording": "손가락 트레몰로는 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이며, 온음보다 넓은 음정도 쓸 수 있다.",
   "state_before": "held",
-  "state_after": "held",
+  "state_after": "approved",
   "basis": "Hugill 인용문에 손가락 트레몰로라는 이름이나 표제가 없고 앞뒤 글도 없어, 어느 연주법의 절에서 왔는지 확인할 수 없다.",
   "review": "근거 부족",
-  "next": "Hugill 표제를 넣은 묶음(p2f2/reread_packet.md)으로 좁힌 문장 재검토"
+  "next": "없음(제품 통합은 STEP 3)",
+  "reread": "동의",
+  "reread_basis": "Hugill과 TOR 두 단체"
  },
  {
   "id": "VLA-I-033",
   "before": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
-  "after": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+  "after": "레가토는 이음줄 안의 음들을 매끄럽게 잇는 연주법이다.",
   "reviewed_wording": "레가토는 이음줄 안의 음들을 매끄럽게 잇는 연주법이다.",
   "state_before": "held",
-  "state_after": "held",
+  "state_after": "approved",
   "basis": "Hugill 인용문에 '레가토'가 없고 앞뒤 글도 없어, 레가토를 설명한 절인지 확인할 수 없다.",
   "review": "근거 부족",
-  "next": "Hugill 표제를 넣은 묶음(p2f2/reread_packet.md)으로 좁힌 문장 재검토"
+  "next": "없음(제품 통합은 STEP 3)",
+  "reread": "동의",
+  "reread_basis": "Hugill과 TOR 두 단체"
  },
  {
   "id": "VCL-I-039",
   "before": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
-  "after": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+  "after": "레가토는 이음줄 안의 음들을 매끄럽게 잇는 연주법이다.",
   "reviewed_wording": "레가토는 이음줄 안의 음들을 매끄럽게 잇는 연주법이다.",
   "state_before": "held",
-  "state_after": "held",
+  "state_after": "approved",
   "basis": "Hugill 인용문에 '레가토'가 없고 앞뒤 글도 없어, 레가토를 설명한 절인지 확인할 수 없다.",
   "review": "근거 부족",
-  "next": "Hugill 표제를 넣은 묶음(p2f2/reread_packet.md)으로 좁힌 문장 재검토"
+  "next": "없음(제품 통합은 STEP 3)",
+  "reread": "동의",
+  "reread_basis": "Hugill과 TOR 두 단체"
  }
 ]

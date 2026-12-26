@@ -179,6 +179,8 @@ def test_source_audit_and_held_claims_agree():
         text = (IKE / f"{i}/{i}_approved.json").read_text()
         rel = {x["claim_id"] for v in json.loads(text)["layers"].values() for x in v}
         for k in fell & set(c):
-            assert c[k]["verdict"] == "held" and k not in rel and c[k]["history"][-2]["to"] == "approved"
+            h = [(x["from"], x["to"]) for x in c[k]["history"] if x["type"] == "status_change"][-2:]
+            assert h == [("approved", "held"), ("held", "approved")] and k in rel  # P2-F.2가 좁힌 문장으로 승인
+            assert c[k]["verdict"] == "approved" and c[k]["review"]["wording_rev"] == c[k]["wording_rev"]
     B = {c["id"]: c for c in L("common/bowed_strings.json")["candidates"]}
-    assert not B["BOW-07"]["common"] and B["BOW-14"]["common"]
+    assert B["BOW-07"]["common"] and not B["BOW-09"]["common"] and B["BOW-14"]["common"]
