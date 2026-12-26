@@ -108,9 +108,8 @@
   "removed_rules": [
    "TBF-R-04"
   ],
-  "adopted_without_reread": [
-   "TBF-R-01"
-  ]
+  "adopted_without_reread": [],
+  "note": "TBF-R-01의 문장은 2차 비교 검토가 agree로 보았다"
  },
  "reread": [
   {
@@ -164,5 +163,78 @@
     }
    }
   }
- ]
+ ],
+ "correction2": {
+  "claims": 5,
+  "changed_by_verdict": [],
+  "ratio": 0.0,
+  "limit": 0.3,
+  "within_limit": true,
+  "rules": {
+   "total": 3,
+   "changed": [],
+   "ratio": 0.0
+  },
+  "note": "사용자 승인으로 전체를 새 세션이 처음부터 다시 보았다. 돌리기 전에 분모(배포 주장 5개)와 상한을 정했다. 1차의 33.3%는 correction에 그대로 둔다"
+ },
+ "comparison2": {
+  "prompt": "docs/ike/prompts/review_trombone_f.txt",
+  "usage": {
+   "seconds": 41,
+   "new_tokens": 20503,
+   "output_tokens": 6006
+  },
+  "claims": {
+   "TBF-I-001": {
+    "verdict": "agree"
+   },
+   "TBF-I-002": {
+    "verdict": "agree"
+   },
+   "TBF-I-003": {
+    "verdict": "agree",
+    "note": "Yamaha 인용문은 이중 밸브(F·G♭) 악기를 예로 든 설명 안에 있다. 다만 인용한 문장은 F로 둔 경우만 말하고, TOR와 백과도 같은 값을 적는다."
+   },
+   "TBF-I-004": {
+    "verdict": "agree",
+    "note": "TOR는 조율 슬라이드를 다시 맞추는 것 말고 추가 밸브도 방법으로 들지만, 이는 F 밸브만 있는 범위 밖이다. TOR는 그 음의 앞뒤로 다시 맞출 시간이 있어야 한다고 한다. 백과는 조율 슬라이드 길이가 '보통' 충분하다고 하며, 그때 B1은 아주 먼 자리에서 난다."
+   },
+   "TBF-I-005": {
+    "verdict": "agree",
+    "note": "'몸에 가까운 자리'를 직접 받치는 것은 Yamaha와 백과의 6·7번 자리 언급이다. TOR 인용문은 까다로운 패시지가 쉬워진다는 말까지다."
+   },
+   "TBF-I-006": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 밸브 트릴을 직접 말한 것은 TOR뿐이다. 백과는 밸브로 생긴 다른 자리가 트릴에 도움이 될 수 있다고만 한다."
+   },
+   "TBF-I-007": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 한계 주장인데 직접 말한 단체가 TOR 하나다."
+   },
+   "TBF-I-008": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 가운데 도에서 세 옥타브 아래는 C1(24)로 맞고, Yamaha의 '페달 B♭보다 단7도 아래'와도 일치한다."
+   },
+   "TBF-I-009": {
+    "verdict": "agree",
+    "note": "보류가 맞다. TOR 한 곳뿐이며, 문맥상 플런저·하먼 약음기를 왼손으로 조작하는 경우다."
+   }
+  },
+  "rules": {
+   "TBF-R-01": {
+    "verdict": "agree"
+   },
+   "TBF-R-02": {
+    "verdict": "agree"
+   },
+   "TBF-R-03": {
+    "verdict": "agree"
+   }
+  },
+  "missing": [
+   "TOR: 트리거는 배음 사이가 넓은 가장 낮은 음역에서 주로 쓴다(\"Triggers are most often used in the lowest register\"). 사용 음역에 관한 차이인데 주장에 없다. 한 단체의 말이다.",
+   "TOR: F 밸브를 쓰면 음을 고를 수 있는 배음렬이 사실상 두 배가 된다. TBF-I-005는 자리 선택이 넓어진다는 말만 담는다.",
+   "TOR: 오케스트라 트롬본은 거의 모두 밸브 장치가 하나 이상 있다. 백과도 테너, 특히 관이 굵은 교향악용 모델에 흔하다고 한다. 어느 프로필을 기본으로 볼지와 관련된 내용이다."
+  ]
+ }
 }

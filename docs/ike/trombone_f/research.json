@@ -142,7 +142,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#comparison"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -162,6 +162,16 @@
      "to": "approved",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "2차 비교 검토 판정 agree(1번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -228,7 +238,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#comparison"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -248,6 +258,16 @@
      "to": "approved",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "2차 비교 검토 판정 agree(1번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -317,7 +337,7 @@
      "ref": "docs/ike/trombone/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#reread"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -347,6 +367,16 @@
      "to": "approved",
      "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "2차 비교 검토 판정 agree(1번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -403,7 +433,7 @@
      "ref": "docs/ike/trombone/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#reread"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -433,6 +463,16 @@
      "to": "approved",
      "reason": "재검토 판정 agree(1번째 문장)",
      "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "2차 비교 검토 판정 agree(1번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -488,7 +528,7 @@
     "state": "reviewed",
     "wording_rev": 2,
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#reread"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -528,6 +568,16 @@
      "to": "approved",
      "reason": "재검토 판정 agree(2번째 문장)",
      "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "2차 비교 검토 판정 agree(2번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -573,9 +623,9 @@
    "wording_rev": 2,
    "review": {
     "state": "reviewed",
-    "wording_rev": 1,
-    "verdict": "cannot_verify",
-    "ref": "docs/ike/trombone_f/review.json#reread"
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -627,6 +677,16 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "2차 비교 검토 판정 agree(2번째 문장)",
+     "by": "2차 비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "valve_trill",
@@ -664,7 +724,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#comparison"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -684,6 +744,16 @@
      "to": "held",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "2차 비교 검토 판정 agree(1번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -734,7 +804,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#comparison"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -754,6 +824,16 @@
      "to": "held",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "2차 비교 검토 판정 agree(1번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -793,7 +873,7 @@
     "state": "reviewed",
     "wording_rev": 1,
     "verdict": "agree",
-    "ref": "docs/ike/trombone_f/review.json#comparison"
+    "ref": "docs/ike/trombone_f/review.json#comparison2"
    },
    "history": [
     {
@@ -813,6 +893,16 @@
      "to": "held",
      "reason": "비교 검토 판정 agree(1번째 문장)",
      "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "2차 비교 검토 판정 agree(1번째 문장)",
+     "by": "2차 비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }

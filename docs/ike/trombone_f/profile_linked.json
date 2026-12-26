@@ -7,8 +7,8 @@
    "sha256": "a241738cc40bd397bbde45d78ea4cfe3d8c75b6ac70292e972de9cd2b18eb2a2"
   },
   "own": {
-   "file": "trombone_f/trombone_f_draft_held.json",
-   "sha256": "10b4e7c7dfc8a8804232adad44c32e2e654bb64a3876d0c0230693e9d347b740"
+   "file": "trombone_f/trombone_f_approved.json",
+   "sha256": "cf96ec9715172b39233e4463d76f036411706e7b05a42c218a66f2864f66fd78"
   }
  },
  "how_to_read": "entries는 악기의 말(own)이 먼저다. overridden_by가 있는 공통 주장은 그 악기에서는 악기의 주장으로 읽는다. status가 unconfirmed이면 없음이 아니라 모름이다",

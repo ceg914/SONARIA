@@ -5,7 +5,7 @@
  "criteria_version": "v4",
  "generated_from": {
   "file": "research.json",
-  "sha256": "10b4e7c7dfc8a8804232adad44c32e2e654bb64a3876d0c0230693e9d347b740",
+  "sha256": "cf96ec9715172b39233e4463d76f036411706e7b05a42c218a66f2864f66fd78",
   "revision": 2
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",

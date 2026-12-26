@@ -16,14 +16,17 @@ BY = {c["id"]: c for c in D["claims"]}
 OUT = {k for k, c in BY.items() if c["verdict"] != "held"}
 
 
-def test_over_the_limit_means_a_held_name():
-    c = REV["correction"]
-    assert c["ratio"] == round(len(c["changed_by_verdict"]) / c["claims"], 3) and c["limit"] == 0.3
-    assert c["within_limit"] == (c["ratio"] <= 0.3) == (IKE / "trombone_f/trombone_f_approved.json").exists() != (IKE / "trombone_f/trombone_f_draft_held.json").exists()
+def test_name_follows_the_last_full_review():
+    first, last = REV["correction"], REV["correction2"]
+    for c, m in ((first, "comparison"), (last, "comparison2")):
+        assert c["ratio"] == round(len(c["changed_by_verdict"]) / c["claims"], 3) and c["limit"] == 0.3 and c["within_limit"] == (c["ratio"] <= 0.3)
+        assert all(REV[m]["claims"][k]["verdict"] != "agree" for k in c["changed_by_verdict"])
+    assert not first["within_limit"] and last["claims"] == len(OUT)  # 1차의 초과 기록을 지우지 않는다
+    assert last["within_limit"] == (IKE / "trombone_f/trombone_f_approved.json").exists() != (IKE / "trombone_f/trombone_f_draft_held.json").exists()
 
 
-def test_draft_is_current_and_valid():
-    rel = load("trombone_f/trombone_f_draft_held.json")
+def test_release_is_current_and_valid():
+    rel = load("trombone_f/trombone_f_approved.json")
     assert ike_release.build(D, rel["generated_from"]) == rel and {x["claim_id"] for v in rel["layers"].values() for x in v} == OUT
     assert not [f for f in load("trombone_f/validation_result.json")["findings"] if f.get("level") == "error"]
     assert not check_rules(R, D) and {x["enforcement"] for x in R["rules"]} == {"advisory"}

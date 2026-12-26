@@ -154,7 +154,7 @@
     }
    },
    "common": "trombone/trombone_approved.json",
-   "own": "trombone_f/trombone_f_draft_held.json",
+   "own": "trombone_f/trombone_f_approved.json",
    "common_rules": "trombone/composition_rules.json",
    "own_rules": "trombone_f/composition_rules.json",
    "rules_overridden": {
