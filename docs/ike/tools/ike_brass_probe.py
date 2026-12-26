@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ike_pitch  # noqa: E402
 from ike_timpani_probe import POLY, SR, Src as Base, centroid, cents, corr, db, envelope, hz, rms, tick, timbre  # noqa: E402
 
-KEYS = {"trumpet": (58, 63, 68, 73, 79), "horn": (48, 53, 58, 63, 70), "trombone": (43, 48, 53, 58, 62), "tuba": (32, 38, 44, 50, 57)}
-SPAN = {"trumpet": (52, 84), "horn": (41, 77), "trombone": (40, 70), "tuba": (29, 62)}
+KEYS = {"trumpet": (58, 63, 68, 73, 79), "horn": (48, 53, 58, 63, 70), "trombone": (43, 48, 53, 58, 62), "tuba": (32, 38, 44, 50, 57), "double_bass": (29, 35, 41, 48, 55)}
+SPAN = {"trumpet": (52, 84), "horn": (41, 77), "trombone": (40, 70), "tuba": (29, 62), "double_bass": (28, 60)}
 
 
 class Src(Base):

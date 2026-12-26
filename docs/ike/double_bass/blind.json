@@ -1,0 +1,999 @@
+{
+ "schema": "ike.blind.v4",
+ "instrument": "double_bass",
+ "profile_id": "profile.double_bass.orchestral_4_string",
+ "date": "2026-12-26",
+ "questions_sha256": "45e1240e0a86dc9fcc2bf9634c174863ae943ff8371cac2faedc189b6a1f19ad",
+ "files": {
+  "hug_bass_bowing.txt": "f97fec9499eb26c5a6f81c3ea48184fdae835014eb2d83071ffeea166829da68",
+  "hug_bass_chords.txt": "9184a8e1e47763f38616ad575a8f0c14a16b03e9ed3d8512b4430f314a582f35",
+  "hug_bass_extended.txt": "cb7d3097b5f5118486c3b89aa377ac7b4c5566b798cf4866e6b4527c02af353f",
+  "hug_bass_lefthand.txt": "99890d3a0ff8a0950ab0c4b292c5a7fa0390445ca92d229eb740628426e9fd7e",
+  "hug_bass_muteharmonics.txt": "d9d1b3bfb9d91dce741af1825a625f493ec450f5fcc31451bbe9a5f1c084c340",
+  "hug_bass_plucking.txt": "4ee87754373c49f1411c898fcbb72e6359bec6e65b3d5577eefb524bf00dbd77",
+  "hug_basses.txt": "69b9be9872e6a10f9a4a358f46280ff96cc1284f84f5fe9980168ec55ee3bb11",
+  "hugm_bowing.txt": "963cd94b5e5e7fd298d533aed73e074b8d7a51210cba64116fd4879ce3a48ef1",
+  "hugm_mute.txt": "e4a84e1878dbcaa0a33849f760e69c31b00701f012c6c1da1c32170ecbeb9a79",
+  "hugm_range.txt": "d882e0e5b9466cd5c10dd527d77b451e84b37138941f6ea840123534a67c481a",
+  "hyp_bass.txt": "8a0f7dbf39150adbeab3ec111d496a9fb91a4ad9957f1c13f710ee1319ed1366",
+  "mymt_strings.txt": "7a86f3d990308e5c902b2417e548d85f937d96c3b2c8391d9542574c27b081ec",
+  "phil_bass.txt": "dcb453c08a5cc022681a652cd443d35e2c610ae2ed41499c9eff90efde55466b",
+  "st_01a.txt": "ddcab4172e3cc48fc4a04cb3e8a58f82663bbb6ee01ea641c13bc70b9f7ec37c",
+  "st_02a.txt": "d20ba15cb333b9a09af6d61ef76c3eb24cddc74e78fd2ab10f11c1aafa1c8ec4",
+  "st_02b.txt": "17ff9172cc4ddf32dc0c4696bd904b984383272de1268d18478524efd6c04ef9",
+  "st_03a.txt": "0a4641b617550e0bca380d74e49d291e8703f1f14b758b5f7bee88fa25dfdc94",
+  "tor_alternative-timbres.txt": "388e0db6b9cf6e1e20e9b1365c4d64c6e19a742daa2795f05b6f69ead057a12b",
+  "tor_bass.txt": "992b1923e4831ed8eece79a0ef6a38e8b478ad973b2fb723efa23ede53bea2b5",
+  "tor_left-hand-techniques.txt": "dfbb90a304ad697a5d6abb612120bbf92db68a1b57a87146b0103ea8a8b0955d",
+  "tor_right-hand-techniques.txt": "3e014bfb8163200539cf9f60f954c81c0ac8677e61a71d3ce7ee251a39461ef8",
+  "tor_string-basics.txt": "16bec7dbea381b68d8409a04d5dcdaa1f1bc0abc2c28dd550fbb743e3925d5e2",
+  "wiki_Double_bass.txt": "a8c136dfe91eed695150e27cb5fa746c5aae80067f48182b26c1fe273b55bf02"
+ },
+ "independence": {
+  "level": "full",
+  "how": "ike_session.py. 질문, 정해 둔 낱말로 뽑은 발췌, 본문만 든 폴더에서 읽기 도구만으로 답했다",
+  "paths_outside_box": [],
+  "quotes_not_verbatim": 0
+ },
+ "usage": {
+  "label": "p2f_blind",
+  "started": "2026-12-26T03:29:52.734Z",
+  "seconds": 98,
+  "tool_uses": 12,
+  "permission_denials": [],
+  "responses": 3,
+  "start_context": 5092,
+  "last_context": 79755,
+  "new_tokens": 82192,
+  "output_tokens": 17759,
+  "cache_read": 54012
+ },
+ "answers": [
+  {
+   "question": "D01",
+   "status": "answered",
+   "answer": "개방현은 4개다. 나는 음으로 낮은 쪽부터 E1–A1–D2–G2(scientific)이며 현 사이는 완전4도다. 적는 음은 한 옥타브 위다.",
+   "evidence": [
+    {
+     "file": "hug_basses.txt",
+     "excerpt": "It sounds an octave lower than written, and its strings are tuned in fourths, sounding as follows: G2, D2, A1, E1.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "hyp_bass.txt",
+     "excerpt": "The strings are tuned a fourth apart at E1(41.2 Hz), A1, D2, G2(98 Hz).",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "주파수가 있어 옥타브 표기가 scientific임이 확인된다"
+    },
+    {
+     "file": "tor_string-basics.txt",
+     "excerpt": "The open strings of violins, violas, and cellos are tuned a perfect fifth apart, while the strings of the double bass are tuned in perfect fourths.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "D02",
+   "status": "partial",
+   "answer": "나는 음은 적는 음보다 한 옥타브 낮다. 고음역에는 덧줄을 줄이려고 테너·높은음자리표를 쓴다. 그때는 옥타브 아래로 나는지 밝히라는 권고가 있다. 하모닉스도 옥타브 이조 때문에 표기를 일관되게 해야 한다.",
+   "evidence": [
+    {
+     "file": "hugm_range.txt",
+     "excerpt": "N.B. The double bass sounds an octave lower than written. (The range given below is the written range).",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "if you do use treble or tenor clef, make a note about whether those pitches will sound down an octave or not.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "The use of tenor or treble clef avoids excessive ledger lines above the staff when notating the instrument's upper range.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "written",
+     "note": ""
+    },
+    {
+     "file": "hug_bass_muteharmonics.txt",
+     "excerpt": "N.B. because the bass sounds an octave lower than written, you must be consistent in your notation.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "written",
+     "note": "하모닉스 표기에 관한 말"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "음자리표를 바꾸는 경계음, 독주곡에서 이조 표기가 달라지는지는 확인하지 못했다."
+  },
+  {
+   "question": "D03",
+   "status": "answered",
+   "answer": "표준 4현의 최저음은 E1(나는 음)이다. 저음 C 익스텐션은 C1까지 내려간다(백과는 가끔 B0라고도 한다). 5현의 추가 저음현은 C 또는 B이며 요즘은 B0가 더 흔하다.",
+   "evidence": [
+    {
+     "file": "hug_basses.txt",
+     "excerpt": "The addition of a low C extension can take the lowest string down to C1.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "One unique aspect of the bass is that it often has a low C attachment, enabling the instrument to travel yet lower.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Or the player may employ a five-string instrument, with the additional lower string tuned to C, or (more commonly in modern times) B, three octaves and a semitone below middle C.",
+     "about": "five",
+     "nature": "convention",
+     "basis": "sounding",
+     "note": "가운데 도 기준 설명이므로 B0"
+    },
+    {
+     "file": "hyp_bass.txt",
+     "excerpt": "The strings are tuned a fourth apart at E1(41.2 Hz), A1, D2, G2(98 Hz).",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "표준 최저음 E1"
+    }
+   ],
+   "conflicts": "익스텐션 최저음: Philharmonia는 C1, 백과는 C1이며 때로 B0.",
+   "not_directly_stated": "표준 악기에서 E현을 D나 C로 내려 조율하기도 한다는 말이 백과에 있으나 이는 임시 조율이다."
+  },
+  {
+   "question": "D04",
+   "status": "answered",
+   "answer": "고전 관현악 표준 레퍼토리는 보통 G3까지이고 가끔 A3가 나온다. 20~21세기에는 D4·E♭4도 요구된다. Philharmonia의 주파수 범위 상한은 392 Hz(G4)다. 지판 끝은 대략 D5이고 그 너머도 연주할 수 있다. 독주자의 상한은 기량에 따라 달라 정하기 어렵다고 한다.",
+   "evidence": [
+    {
+     "file": "phil_bass.txt",
+     "excerpt": "Frequency Range 41 – 392 Hz",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "392 Hz를 G4로 환산한 것은 검토자의 계산"
+    },
+    {
+     "file": "st_03a.txt",
+     "excerpt": "Clef, Range (C0) E0-G3 (c3=mid) (note adler uses c4=mid)",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": "c3=가운데 도 표기이므로 scientific E1–G4(익스텐션 C1). 적는 음인지 나는 음인지 밝히지 않음"
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Orchestral parts from the standard Classical repertoire rarely demand the double bass exceed a two-octave and a minor third range, from E1 to G3, with occasional A3s appearing in the standard repertoire",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": "E1 기준이므로 나는 음으로 보이나 명시는 없음"
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "The upper range a virtuoso solo player can achieve using natural and artificial harmonics is hard to define, as it depends on the skill of the particular player.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    }
+   ],
+   "conflicts": "상한 G3(백과, 고전 레퍼토리)와 G4(Stevens·Philharmonia의 범위)는 기준이 다르다.",
+   "not_directly_stated": "'권장 상한'이라고 명시한 문장은 확인하지 못했다."
+  },
+  {
+   "question": "D05",
+   "status": "answered",
+   "answer": "겹음(2음)은 동시에 낸다. 3·4음은 동시에 지속하기 어려워 낮은 음부터 나누어 긋는다. 모든 음은 같은 포지션의 인접한 현에 있어야 한다. 관현악 합주에서는 divisi가 보통이고 3·4음은 피하라고 한다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "Triple and quadruple stop should be avoided for ensemble passages, though they are possible for solo playing if a “crunchy” sound is desired.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_bass_chords.txt",
+     "excerpt": "Writing chords for the double bass is relatively rare and, where there is an orchestral section, these will be played divisi.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_left-hand-techniques.txt",
+     "excerpt": "All of the notes in a given multiple stop must be playable on adjacent strings in the same position.",
+     "about": "family",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "mymt_strings.txt",
+     "excerpt": "With 3 notes, they are played quickly from lowest to highest",
+     "about": "family",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "D06",
+   "status": "partial",
+   "answer": "개방현이 낀 겹음이 쉽다. 베이스는 개방현 없이도 가능하지만 대개 한 음이 개방현일 때만 효과적이다. 옥타브는 쉽게 낼 수 있다고 한다. 두 음은 인접한 현에 있어야 한다. 피치카토는 비인접 현의 두 음도 뜯을 수 있다.",
+   "evidence": [
+    {
+     "file": "tor_left-hand-techniques.txt",
+     "excerpt": "Though double stops without an open string are possible on bass, they are usually only effective if one of the notes is played on an open string.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_bass_chords.txt",
+     "excerpt": "The most familiar chords are octaves, which are readily achievable.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_02a.txt",
+     "excerpt": "On Bass must include open string.",
+     "about": "bass",
+     "nature": "limit",
+     "basis": "",
+     "note": "강의 노트가 필수 조건처럼 적음"
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "It is also possible to pluck two pitches on non-adjacent strings.",
+     "about": "family",
+     "nature": "fact",
+     "basis": "",
+     "note": "피치카토"
+    }
+   ],
+   "conflicts": "개방현 포함: Stevens는 '반드시', ACTOR 쪽은 '없어도 가능하나 까다롭다'.",
+   "not_directly_stated": "베이스의 음정별 쉬움·어려움 표(3도·6도·10도 등)는 확인하지 못했다."
+  },
+  {
+   "question": "D07",
+   "status": "partial",
+   "answer": "낮은 포지션에서 1~4번 손가락은 장2도(온음)만 덮는다. 바이올린은 1포지션에서 약 4도다. 베이스는 음 간격이 가장 넓어 손을 더 벌려야 한다. 손가락은 엄지를 뺀 넷을 1~4번으로 부른다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "First to fourth fingers in one position span only a major second.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_03a.txt",
+     "excerpt": "Fingering requires bigger spread of hand than Violin or Viola 1st position = only M2nd",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_left-hand-techniques.txt",
+     "excerpt": "On violin, in first position (the lowest position), a span of about a fourth is possible from first to fourth finger.",
+     "about": "other",
+     "nature": "fact",
+     "basis": "",
+     "note": "비교용"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "베이스에서 어느 손가락 조합(예: 1-2-4)을 쓰는지는 확인하지 못했다. 첼로와의 손가락 간격 비교도 직접 확인하지 못했다."
+  },
+  {
+   "question": "D08",
+   "status": "partial",
+   "answer": "간격이 넓어 포지션 이동이 잦다. 높은 포지션으로의 갑작스러운 도약은 어렵고 위험하다. 최고 음역(G3 위)에서는 엄지 측면으로 줄을 누르는 엄지 포지션을 쓰며 4번 손가락은 드물게 쓴다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "For this reason, it is difficult and risky to leap suddenly into a high position, since it takes a time to orient the left hand.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "When playing in the instrument's upper range (above G3, the G below middle C), the player shifts the hand from behind the neck and flattens it out, using the side of the thumb to press down the string.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "가운데 도 아래 G라고 밝힘"
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "While playing in thumb position, few players use the fourth (little) finger, as it is usually too weak to produce reliable tone",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "이동에 걸리는 시간은 수치로 나오지 않는다."
+  },
+  {
+   "question": "D09",
+   "status": "partial",
+   "answer": "음색은 현악기 가운데 매우 어둡다. G·D현은 첼로의 같은 음보다 더 꽉 차고 강하며 어둡게 들린다. 크기에 비해 또렷하게 뻗지 않아 다른 악기로 겹치지 않으면 선명함이 부족하다. 빠른 악구는 탁해진다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "Despite its hefty size, bass doesn’t project as clearly as other string instruments.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "Non-doubled bass lines are often disappointing because they lack definition and clarity.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_03a.txt",
+     "excerpt": "G String = share the cello’s range, but on the double-bass the same notes sound fuller, more powerful and much darker.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_03a.txt",
+     "excerpt": "Fast passages are very muddy",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "A·E현 각각의 음색과 현별 발음 반응은 확인하지 못했다."
+  },
+  {
+   "question": "D10",
+   "status": "partial",
+   "answer": "개방현은 가장 낮은 음을 낼 때나 지시(0, sul)가 있을 때 반드시 쓴다. 개방현에는 비브라토를 걸 수 없거나 보통 걸지 않는다. 개방현 피치카토는 울림이 큰 편이다. 비인접 현의 음은 슬러로 잇지 말라고 한다.",
+   "evidence": [
+    {
+     "file": "hug_bass_lefthand.txt",
+     "excerpt": "It is possible to execute vibrato on open strings, but this is not normally done unless specifically requested.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "The most resonant pizzes are open strings, natural harmonics, and stopped notes in the lower positions.",
+     "about": "family",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_right-hand-techniques.txt",
+     "excerpt": "Slurs should not connect notes that are on non-adjacent adjacent strings.",
+     "about": "family",
+     "nature": "convention",
+     "basis": "",
+     "note": "원문의 중복 낱말 그대로"
+    }
+   ],
+   "conflicts": "개방현 비브라토: Philharmonia는 '가능하나 보통 안 함', ACTOR는 '걸 수 없음'.",
+   "not_directly_stated": "베이스의 현 이동·건너뛰기 난도는 확인하지 못했다."
+  },
+  {
+   "question": "D11",
+   "status": "partial",
+   "answer": "프렌치(오버핸드) 활은 다른 현악기 활과 모양·잡는 법이 비슷하다. 저먼(버틀러) 활은 악수하듯 언더핸드로 잡는다. 베이스 활은 짧아 활 바꿈이 잦고 대체로 첼로 활보다 짧고 무겁다. 길이는 60~75 cm다.",
+   "evidence": [
+    {
+     "file": "phil_bass.txt",
+     "excerpt": "There are two types of bass bow: the French, and the taller German or Butler bow which is played underhand.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_bass_bowing.txt",
+     "excerpt": "A general feature of bass bowing is that the bow is much shorter than other stringed instrument bows, so there tend to be more changes in bow direction during musical phrases.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "In general, a bass bow is shorter and heavier than a cello bow.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "the \"German\" or \"Butler\" bow is typically broader and shorter, and is held in a \"hand shake\" (or \"hacksaw\") position.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "Philharmonia는 저먼 활을 'taller'라 하고 백과는 'broader and shorter'라 한다. 가리키는 치수가 다를 수 있다. 백과 Bow 문서는 저먼 활이 'broader and longer'라고 해 길이 설명이 엇갈린다.",
+   "not_directly_stated": "베이스의 한 활 지속 시간은 확인하지 못했다. ACTOR의 셈여림별 초 수치는 본 범위에서 베이스 전용 값인지 확인되지 않는다."
+  },
+  {
+   "question": "D12",
+   "status": "partial",
+   "answer": "내림활은 밑동에서 끝으로 가며 강해서 강박에 자주 쓴다. 올림활은 끝에서 밑동으로 가며 약해서 여린박에 자주 쓴다. 내림활은 악센트·디미누엔도·화음에, 올림활은 크레셴도에 알맞다.",
+   "evidence": [
+    {
+     "file": "hug_bass_bowing.txt",
+     "excerpt": "Bow travels from frog to point. Strong, and therefore used often on downbeats.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": "내림활"
+    },
+    {
+     "file": "hug_bass_bowing.txt",
+     "excerpt": "Weaker sound than down bow, and therefore used often on upbeats.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": "올림활"
+    },
+    {
+     "file": "tor_right-hand-techniques.txt",
+     "excerpt": "Down-bows move from a heavier portion of the bow to a lighter part, making them the natural choice for diminuendos and accents.",
+     "about": "family",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_right-hand-techniques.txt",
+     "excerpt": "The terms down-bow and up-bow are slightly misleading.",
+     "about": "family",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "베이스에서 방향 이름이 바이올린과 다른지는 확인하지 못했다."
+  },
+  {
+   "question": "D13",
+   "status": "partial",
+   "answer": "아르코는 기본 주법이다. 레가토는 한 활에 이어서, 데타셰는 활을 나눠 긋는다. 스타카토는 활을 번갈아 짧게 긋는다. 스피카토는 활을 튀긴다. 마르텔레는 한 활 안에서 뚜렷이 끊으며 베이스에서 매우 무거운 소리를 낸다.",
+   "evidence": [
+    {
+     "file": "hugm_bowing.txt",
+     "excerpt": "The accents might have staccato dots too, since this is really an extension of staccato playing, producing a very heavy sound on the bass",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": "martelé"
+    },
+    {
+     "file": "hug_bass_bowing.txt",
+     "excerpt": "Played =\"off-the-string\", i.e. bounced bow.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": "spiccato"
+    },
+    {
+     "file": "st_02b.txt",
+     "excerpt": "The term détaché simply means \"separated\" and it can be applied to any notes not linked by a slur.",
+     "about": "family",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Classical bass students learn all of the different bow articulations used by other string section players (e.g., violin and cello), such as détaché, legato, staccato",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "스피카토의 빠르기 한계나 활 위치 같은 베이스 고유의 단서는 확인하지 못했다."
+  },
+  {
+   "question": "D14",
+   "status": "answered",
+   "answer": "보통 오른손 손가락 살로 뜯는다. 베이스 피치카토는 현악기 중 울림과 지속이 가장 좋다. 스냅, 2~3손가락, 엄지, 스트럼, 왼손 피치카토를 쓴다. 16분음표는 ♩=84보다 빠르게 쓰지 말라는 일반 권고가 있다. 아르코에서 피치카토로 바로 넘어갈 때는 올림활로 끝낸다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "bass pizzicato pitches have more resonance and sustaining power than any other string.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_bass_plucking.txt",
+     "excerpt": "More than any other string instrument, the double bass is associated with pizzicato.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "While some players can play pizzicato faster and more consistently than others, as a rule of thumb, don’t write pizzicato sixteenth notes faster than q=84.",
+     "about": "family",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "When switching immediately from arco to pizzicato, end the arco passage with an up-bow, so that the fingers are close to the strings and ready to begin plucking.",
+     "about": "family",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "화음 피치카토의 베이스 고유 제약은 확인하지 못했다."
+  },
+  {
+   "question": "D15",
+   "status": "answered",
+   "answer": "재즈에서는 뜯는 것이 보통이고 코드 진행을 그리는 즉흥 워킹 베이스를 친다. 1920~30년대에는 음량 때문에 슬랩을 많이 썼다. 대중음악에서는 대개 앰프를 쓴다. 관현악은 아르코와 피치카토를 모두 쓴다. 거트현은 슬랩에 유리하고 현대에는 스틸현이 대부분을 대체했다.",
+   "evidence": [
+    {
+     "file": "hug_bass_plucking.txt",
+     "excerpt": "In jazz, plucking is the normal way to play the instrument.",
+     "about": "jazz",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Bassists played improvised \"walking\" bass lines—scale- and arpeggio-based lines that outlined the chord progression.",
+     "about": "jazz",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Gut strings are nowadays mostly used by bassists who perform in baroque ensembles, rockabilly bands, traditional blues bands, and bluegrass bands.",
+     "about": "jazz",
+     "nature": "convention",
+     "basis": "",
+     "note": "바로크 앙상블도 포함"
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "In popular music genres, the instrument is usually played with amplification",
+     "about": "jazz",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "줄 높이(action)를 관현악과 비교한 문장은 확인하지 못했다."
+  },
+  {
+   "question": "D16",
+   "status": "partial",
+   "answer": "활 트레몰로는 박을 정확히 나누는 것과 매우 빠른 비정량 트레몰로가 있다. 트릴은 반음 또는 온음이다. 손가락 트레몰로는 온음보다 넓은 두 음의 교대다. 두 음이 같은 현에 있을 때 가장 효과적이라고 한다.",
+   "evidence": [
+    {
+     "file": "hug_bass_bowing.txt",
+     "excerpt": "A measured tremolo subdivides the beat accurately according to the number of bars through the note stem.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hug_bass_lefthand.txt",
+     "excerpt": "Trills Fingered Tremolo A trill between two notes more than a tone apart.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "Though tremolos rocking between two adjacent strings are possible, they are most effective when both pitches are played on the same string.",
+     "about": "family",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "베이스 손가락 트레몰로의 최대 음정은 확인하지 못했다."
+  },
+  {
+   "question": "D17",
+   "status": "answered",
+   "answer": "자연 하모닉스는 마디를 가볍게 건드린다. 1/2은 8도, 1/3은 8도+5도, 1/4은 2옥타브, 1/5은 2옥타브+장3도 위 음이며 베이스에서 잘 난다. 지판 너머 마디의 그 밖의 배음도 있으나 상대적으로 불안정하다. 인공 하모닉스는 현을 누르고 4도나 5도 위를 새끼손가락으로 건드린다. 관현악에서는 인공 하모닉스를 피하라는 자료가 있다.",
+   "evidence": [
+    {
+     "file": "hugm_mute.txt",
+     "excerpt": "Natural harmonics are strong on the bass. The extra length and thickness of the strings means that they are more reliable than on violin or viola.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "artificial harmonics should be avoided, though touch-m3s are technically possible.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": "자연 하모닉스는 10번 배음까지 쓰는 문헌이 있다고 함"
+    },
+    {
+     "file": "hug_bass_muteharmonics.txt",
+     "excerpt": "There are more natural harmonics, but these are relatively unreliable.",
+     "about": "bass",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_02b.txt",
+     "excerpt": "Avoid on Contrabass",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": "touch-4 인공 하모닉스 항목"
+    }
+   ],
+   "conflicts": "Philharmonia는 인공 하모닉스 방법과 선율 연주 가능성(주의 필요)을 말하고 ACTOR·Stevens는 피하라고 한다. 하모닉스 난도도 Stevens는 '손 벌림 때문에 어렵다', ACTOR는 '가장 쉽다'고 한다.",
+   "not_directly_stated": ""
+  },
+  {
+   "question": "D18",
+   "status": "partial",
+   "answer": "글리산도는 음높이를 연속으로 미끄러뜨리며 속도와 시작·끝음을 정해야 한다. 포르타멘토는 표현적 미끄러짐으로 지금은 드물게 쓴다. 하모닉 글리산도는 빠를수록 좋다. 기계식 익스텐션이 잠긴 상태에서는 글리산도가 어렵다.",
+   "evidence": [
+    {
+     "file": "hug_bass_lefthand.txt",
+     "excerpt": "A continuous slide in pitch. Consider rate of glide, start and end points.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_02a.txt",
+     "excerpt": "It is essentially an expressive device which was very popular in the 19th and early 20th centuries.",
+     "about": "family",
+     "nature": "convention",
+     "basis": "",
+     "note": "portamento"
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "it is not easy to make microtonal pitch adjustments or glissando effects, as is possible with a hand-fingered extension.",
+     "about": "ext",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "개방현을 거치거나 현을 넘는 글리산도의 제약은 확인하지 못했다."
+  },
+  {
+   "question": "D19",
+   "status": "partial",
+   "answer": "누르는 손가락을 손목과 함께 흔들어 만든다. 양은 연주자마다 다르다. 개방현에는 걸 수 없거나 보통 걸지 않는다. 매우 큰 저음 악구에서는 거의 쓰지 않고 중고음 선율에서 더 쓴다.",
+   "evidence": [
+    {
+     "file": "hug_bass_lefthand.txt",
+     "excerpt": "Pitch undulation created by motion of the wrist and finger.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "Vibrato cannot be applied to open strings, though these notes are so naturally resonant that their vibrations simulate a stopped vibrato pitch.",
+     "about": "family",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "In general, very loud, low-register passages are played with little or no vibrato, as the main goal with low pitches is to provide a clear fundamental bass for the string section.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "개방현: Philharmonia는 가능하다고 하고 ACTOR는 불가능하다고 한다.",
+   "not_directly_stated": "빠르기와 폭의 수치는 확인하지 못했다."
+  },
+  {
+   "question": "D20",
+   "status": "answered",
+   "answer": "약음기는 음색을 바꾸고 소리를 줄인다. 달거나 떼는 데 약 5초를 주라고 하며, 현악기 일반으로는 달 때 4초 이상·뗄 때 2초라는 기준도 있다. 술 폰티첼로는 브리지 가까이, 술 타스토는 지판 위에서 긋는다. 콜 레뇨는 활대로 치거나(battuto) 긋는다(tratto).",
+   "evidence": [
+    {
+     "file": "hug_bass_muteharmonics.txt",
+     "excerpt": "It is usually best to allow about 5 seconds for players to put on or remove a mute.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "as a rule of thumb, leave at least four seconds of silence to enable a player to attach the mute, and two seconds to remove the mute.",
+     "about": "family",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "A wooden mute attached to the bass bridge to make the tone darker",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "hugm_bowing.txt",
+     "excerpt": "When only col legno is indicated, players often use tratto but engaging an amount of the hair of the bow. It is best to specify the method.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "술 폰티첼로·술 타스토의 음색 묘사는 확인하지 못했다."
+  },
+  {
+   "question": "D21",
+   "status": "partial",
+   "answer": "현악기 중 가장 덜 민첩하다. 관현악 파트에는 빠른 악구·겹음·큰 도약이 비교적 적다. 좋은 연주자는 빠른 악구도 가능하다. 빠른 악구는 탁해지기 쉽다. 갑작스러운 고포지션 도약은 위험하다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "bass is the least agile string instrument.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "Good players are capable of performing quick passages, and melodic lines in the upper register are even possible.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_03a.txt",
+     "excerpt": "Slow to articulate. Fast passages are very muddy",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Bass parts have relatively fewer fast passages, double stops, or large jumps in range.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "체력·피로와 셈여림 범위는 확인하지 못했다."
+  },
+  {
+   "question": "D22",
+   "status": "answered",
+   "answer": "화성을 받치고 리듬을 만든다. 현대 관현악 섹션은 보통 6~8명이 유니즌으로 연주하며 작은 악단은 4명, 드물게 10명이다. 첼로를 한 옥타브 아래로 겹치는 일이 흔하다. divisi와 독주도 있다.",
+   "evidence": [
+    {
+     "file": "phil_bass.txt",
+     "excerpt": "mostly it is in the background supporting the harmonies, creating rhythms and adding its rich tone to the overall orchestral mix.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "Comparable to the way string basses commonly double the cellos an octave lower",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "st_01a.txt",
+     "excerpt": "Thus if an orchestra has 16 1st Violins it will likely have 14 2nd violins, 12 Violas, 10 Celli, and 8 Basses",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "A double bass section of a modern orchestra typically uses six to eight double bassists, usually in unison.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "실내악에서의 역할과 인원은 확인하지 못했다."
+  },
+  {
+   "question": "D23",
+   "status": "answered",
+   "answer": "독주 조율은 온음 위인 F♯1–B1–E2–A2다(나는 음). 동유럽 일부의 A1–D2–G2–C3라는 드문 변형과 단3도 위 조율도 있다. 5도 조율은 C–G–D–A(5현은 높은 E 추가)이며 4현으로 G–D–A–E를 쓰기도 한다. 스코르다투라는 지시문과 필요하면 추가 보표로 알리며 관현악에서는 특히 드물다.",
+   "evidence": [
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "In classical solo playing the double bass is usually tuned a whole tone higher (F♯1–B1–E2–A2).",
+     "about": "solo",
+     "nature": "convention",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "tor_alternative-timbres.txt",
+     "excerpt": "Many bassists tune the strings of their bass up a whole step when performing solo literature.",
+     "about": "solo",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "hug_bass_extended.txt",
+     "excerpt": "Retuning the double bass is relatively common, although most music sticks with the standard tuning (albeit with a low C extension).",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Some fifth tuning bassists who only have a four string instrument and who are mainly performing soloistic works use the G–D–A–E tuning, thus omitting the low C string but gaining a high E.",
+     "about": "solo",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": "5도 조율"
+    }
+   ],
+   "conflicts": "조율 변경 빈도: Philharmonia는 비교적 흔하다고 하고, ACTOR는 현악 일반의 관현악 스코르다투라가 특히 드물다고 한다.",
+   "not_directly_stated": "독주 조율 때 적는 음이 실음보다 어떻게 옮겨지는지(이조 관계)는 확인하지 못했다."
+  },
+  {
+   "question": "D24",
+   "status": "partial",
+   "answer": "전체 높이는 보통 약 180 cm다. 4/4는 약 190 cm, 가장 널리 쓰는 3/4는 약 182 cm이며 1/2, 1/4도 있다. 어깨는 대개 경사져 있고 비올 계통에서 왔다고 한다. 현은 과거 거트였고 지금은 스틸이 대부분이며 나일론도 있다. 엔드핀을 두고 서거나 높은 의자에 앉아 연주한다. 콘트라베이스, 베이스 비올, 스트링 베이스, 업라이트 베이스 등으로 부른다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "it is positioned in front of the player, resting on an endpin, as the performer stands or sits on a high stool.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "phil_bass.txt",
+     "excerpt": "The double bass, or contrabass as it is also known, is descended from the viol rather than the violin, although both violin and viol shaped instruments exist today.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "the more common 3⁄4 size bass (which has become the most widely used size in the modern era, even among orchestral players) stands on average 71.6 inches (182 cm) from scroll to endpin.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Prior to the 20th century, double bass strings were usually made of catgut; however, steel has largely replaced it",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "현의 진동 길이 수치와 몸통 목재의 종류는 확인하지 못했다."
+  }
+ ],
+ "extra_searches": [
+  "solo tuning / whole step / fifths / F♯",
+  "highest / upper range / G3 / top note",
+  "French·German bow / bow changes / seconds",
+  "up-bow / down-bow",
+  "pizzicato",
+  "trill / fingered tremolo",
+  "thumb position / fourth finger / Simandl",
+  "muddy / dark / project / G string",
+  "double stop / open string / adjacent strings",
+  "cm / 3/4 / endpin / gut strings / string length"
+ ],
+ "wanted": [
+  "베이스 교본(Simandl 등)의 운지 설명: 손가락 조합과 포지션 체계를 확인하지 못했다.",
+  "베이스 겹음의 음정별 가능 표: ACTOR 본문이 말하는 도표 내용이 텍스트에 없거나 확인하지 못했다.",
+  "베이스의 활 지속 시간과 비브라토 빠르기·폭을 다룬 자료.",
+  "독주 조율 악보의 이조 표기를 설명한 자료."
+ ]
+}
