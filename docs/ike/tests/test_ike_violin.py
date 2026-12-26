@@ -103,7 +103,9 @@ def test_bowed_candidates_never_cover_the_double_bass():
     for x in COMMON["candidates"]:
         ids = x["confirmed_on"]["violin"].split(", ")
         assert "double_bass" not in x["confirmed_on"] and x["status"]["double_bass"] == "unverified", x["id"]
-        assert all(C[i]["verdict"] in ("approved", "conditional") for i in ids), x["id"]
+        fell = [i for i in ids if C[i]["verdict"] == "held"]  # P2-F.1에서 보류로 내린 주장 하나
+        assert fell == (["VLN-I-051"] if x["id"] == "BOW-09" else []), x["id"]
+        assert all(C[i]["verdict"] in ("approved", "conditional") for i in ids if i not in fell), x["id"]
     assert all(C[i]["verdict"] == "held" for i in COMMON["held_on_violin"])
     assert COMMON["status"] == "partially_confirmed"  # P2-B에서 비올라·첼로의 판정이 더해짐(test_ike_bowed.py)
 

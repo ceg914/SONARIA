@@ -40,6 +40,8 @@ def test_voice_state_of_each_instrument(inst):
 @pytest.mark.parametrize("inst", FILES)
 def test_only_the_polyphony_field_changed(inst):
     old, new = load(f"archive/td56_before/{FILES[inst][1]}.json"), rel(inst)
+    if inst in ("violin", "viola", "cello"):  # P2-F.1이 내린 주장은 아래 시험이 본다
+        new = load(f"archive/p2f1_before/{inst}_approved.json")
     if inst in ("piano", "grand_piano", "upright_piano"):
         old.pop("generated_from"), new.pop("generated_from")
     if inst == "piano":  # 3차 검토는 보류 하나(PNO-I-029)의 needed만 바꿨다
@@ -47,6 +49,18 @@ def test_only_the_polyphony_field_changed(inst):
         assert n == ["PNO-I-029"] and len(old.pop("not_released")) == len(new.pop("not_released"))
     a, b = old["application"].pop("polyphony"), new["application"].pop("polyphony")
     assert old == new and all(a[k] == b[k] for k in ("status", "values", "unconfirmed"))
+
+
+@pytest.mark.parametrize("inst,gone", [("violin", "VLN-I-051"), ("viola", "VLA-I-033"), ("cello", "VCL-I-039")])
+def test_p2f1_took_out_only_the_claim_it_held(inst, gone):
+    old, new = load(f"archive/p2f1_before/{inst}_approved.json"), rel(inst)
+    ids = lambda r: {x["claim_id"] for v in r["layers"].values() for x in v}  # noqa: E731
+    assert ids(old) - ids(new) == {gone} and not ids(new) - ids(old)
+    texts = lambda r: {x["claim_id"]: x for v in r["layers"].values() for x in v if x["claim_id"] != gone}  # noqa: E731
+    assert texts(old) == texts(new)
+    out = lambda r: {x["claim_id"] for x in r["not_released"]}  # noqa: E731
+    assert out(new) - out(old) == {gone}
+    assert old["application"]["polyphony"] == new["application"]["polyphony"]
 
 
 def test_unknown_never_becomes_one_note_or_a_number():

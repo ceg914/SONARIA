@@ -78,10 +78,17 @@ def test_common_means_confirmed_on_all_three():
         three = [x["status"][i] for i in ("violin", "viola", "cello")]
         assert x["common"] == (three == ["확인"] * 3) == (x["id"] in before["confirmed_common"]) and x["status"]["double_bass"] == "unverified"
         assert x["id"] == now["id"] and x["statement"] == now["statement"]
-        assert three == [now["status"][i] for i in ("violin", "viola", "cello")] and now["status"]["double_bass"] != "unverified"
+        # P2-F.1에서 BOW-07의 비올라·첼로가 보류로, BOW-09의 바이올린은 남은 주장으로만 확인된다(IKE_BOWED_SOURCE_AUDIT.md)
+        want = ["확인", "보류", "보류"] if x["id"] == "BOW-07" else three
+        got = [now["status"][i] for i in ("violin", "viola", "cello")]
+        assert got == want or x["id"] == "BOW-09" and got[1:] == three[1:] and got[0].startswith("조건부")
+        assert now["status"]["double_bass"] != "unverified" and ("history_p2f1" in now) == (x["id"] in ("BOW-07", "BOW-09"))
         for i in INST:
             by = {c["id"]: c for c in DATA[i]["claims"]}
             ids = [k for k in x["confirmed_on"][i].split(", ") if k]
+            fell = [k for k in ids if k in ("VLA-I-033", "VCL-I-039")]
+            assert bool(fell) == (x["id"] == "BOW-07") and all(by[k]["verdict"] == "held" for k in fell)
+            ids = [k for k in ids if k not in fell]
             assert all(by[k]["verdict"] in ("approved", "conditional") for k in ids)
             assert x["status"][i] != "확인" or ids and all(by[k]["verdict"] == "approved" for k in ids)
 
