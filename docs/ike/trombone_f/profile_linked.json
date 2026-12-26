@@ -1,0 +1,537 @@
+{
+ "schema": "ike.profile_linked.v1",
+ "instrument": "trombone_f",
+ "generated_from": {
+  "common": {
+   "file": "trombone/trombone_approved.json",
+   "sha256": "a241738cc40bd397bbde45d78ea4cfe3d8c75b6ac70292e972de9cd2b18eb2a2"
+  },
+  "own": {
+   "file": "trombone_f/trombone_f_draft_held.json",
+   "sha256": "10b4e7c7dfc8a8804232adad44c32e2e654bb64a3876d0c0230693e9d347b740"
+  }
+ },
+ "how_to_read": "entries는 악기의 말(own)이 먼저다. overridden_by가 있는 공통 주장은 그 악기에서는 악기의 주장으로 읽는다. status가 unconfirmed이면 없음이 아니라 모름이다",
+ "instrument_facts": {
+  "transposition": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-001",
+     "origin": "common",
+     "statement": "트롬본은 이조하지 않는다. 적은 음이 그대로 난다.",
+     "value": 0,
+     "verdict": "conditional",
+     "conditions": [
+      "영국 브라스밴드에서는 높은음자리표의 B♭ 이조 악기로 적는다(Wikipedia)"
+     ]
+    }
+   ]
+  },
+  "range": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBF-I-004",
+     "origin": "own",
+     "statement": "B1(35)은 F 밸브만으로는 바로 나지 않는다. 밸브 관의 조율 슬라이드를 빼 두어야 한다.",
+     "value": [
+      35,
+      35
+     ],
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-003",
+     "origin": "common",
+     "statement": "페달 톤과 falset 음을 빼면, 슬라이드 자리로 내는 가장 낮은 음은 E2(40)이다.",
+     "value": 40,
+     "verdict": "approved",
+     "conditions": [],
+     "overridden_by": "TBF-I-004"
+    },
+    {
+     "claim_id": "TBN-I-005",
+     "origin": "common",
+     "statement": "B♭4(70)까지는 두 단체가 모두 쓸 음역에 넣는다. TOR는 F3~B♭4를 가장 돋보이는 음역으로 꼽고 Stevens는 B♭4를 음역의 끝으로 적는다.",
+     "value": 70,
+     "verdict": "conditional",
+     "conditions": [
+      "낼 수 있는 음의 끝이 아니다. TOR는 전문 주자가 D5 위까지 편할 수도 있으나 조심스럽게 불기 쉽다고 한다"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-006",
+     "origin": "common",
+     "statement": "F 밸브가 없는 테너는 슬라이드 자리로는 7번의 E2와 1번의 페달 B♭1 사이(B1~E♭2)가 빈다. TOR는 C2에서 E♭2까지의 음이 없다고 적는다. 백과는 숙련자가 이 사이를 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다고 한다.",
+     "value": [
+      35,
+      39
+     ],
+     "verdict": "approved",
+     "conditions": [],
+     "overridden_by": "TBF-I-004"
+    },
+    {
+     "claim_id": "TBN-I-012",
+     "origin": "common",
+     "statement": "F 밸브를 쓰면 쓸 수 있는 슬라이드 자리가 여섯으로 준다. 아래로는 C2까지 이어진다.",
+     "value": {
+      "positions": 6,
+      "low_midi": 36
+     },
+     "verdict": "approved",
+     "conditions": []
+    }
+   ],
+   "note": "F 밸브로 C2까지 이어진다(TBN-I-012). 위끝은 보류"
+  },
+  "pedal": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-007",
+     "origin": "common",
+     "statement": "페달 톤을 낸다. B♭1에서 A♭1까지는 두 단체가 모두 든다. TOR는 G1 아래가 테너에서 까다롭다고 한다.",
+     "value": [
+      32,
+      34
+     ],
+     "verdict": "conditional",
+     "conditions": [
+      "Stevens는 불안정하고 느리게 움직이니 전문 주자에게 맡기라고 한다",
+      "Philharmonia는 테너에서 자주 쓰지 않는다고 한다"
+     ]
+    }
+   ],
+   "note": "F 밸브를 쓴 페달 톤은 보류(TBF-I-008)"
+  },
+  "fundamental": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBF-I-001",
+     "origin": "own",
+     "statement": "F 밸브를 쓰면 1번 자리의 기본음이 B♭1에서 F1(29)로 내려간다.",
+     "value": 29,
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-002",
+     "origin": "common",
+     "statement": "슬라이드를 당겨 둔 1번 자리의 기본음은 B♭1(34)이다.",
+     "value": 34,
+     "verdict": "approved",
+     "conditions": [
+      "밸브를 쓰지 않을 때"
+     ]
+    }
+   ]
+  },
+  "slide": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBF-I-003",
+     "origin": "own",
+     "statement": "F 밸브를 쓰면 반음 사이의 자리 간격이 더 멀어져, 쓸 수 있는 자리가 여섯이다.",
+     "value": 6,
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBF-I-005",
+     "origin": "own",
+     "statement": "F 밸브를 쓰면 일부 음은 먼 자리 대신 몸에 가까운 자리에서도 낼 수 있어, 자리를 고를 폭이 넓어진다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-011",
+     "origin": "common",
+     "statement": "슬라이드 자리는 일곱이다. 한 자리 내밀 때마다 반음 낮아져, 1번에서 7번까지 증4도(반음 6개)를 덮는다.",
+     "value": {
+      "positions": 7,
+      "semitones_per_step": -1,
+      "span": 6
+     },
+     "verdict": "approved",
+     "conditions": [
+      "밸브를 쓰지 않을 때"
+     ]
+    }
+   ]
+  },
+  "tube": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBF-I-002",
+     "origin": "own",
+     "statement": "F 밸브를 쓰면 전체 관 길이가 1/3 늘어난다. 밸브는 왼손 엄지로 다룬다.",
+     "value": {
+      "length_ratio": 1.333
+     },
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-014",
+     "origin": "common",
+     "statement": "관 길이는 270 cm로 적는다.",
+     "value": 270,
+     "verdict": "conditional",
+     "conditions": [
+      "슬라이드 위치를 밝히지 않은 값이다",
+      "밸브를 쓰지 않을 때"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-015",
+     "origin": "common",
+     "statement": "원통형 관이 길게 이어지고 벨 쪽에서 넓어진다. 슬라이드로 음을 고른다.",
+     "value": "원통형",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "sound_source": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-009",
+     "origin": "common",
+     "statement": "입술을 마우스피스에 대고 떨어 소리를 낸다.",
+     "value": "입술 떨림",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-010",
+     "origin": "common",
+     "statement": "음높이는 슬라이드로 정한 관 길이와, 입술로 고른 배음 두 가지로 정해진다.",
+     "value": "관 길이 × 배음",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "breath_and_rest": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-016",
+     "origin": "common",
+     "statement": "숨 쉴 자리가 악보에 있어야 한다. TOR는 금관이 센 악구에서 여린 악구보다 두 배 자주 숨을 쉰다고 한다.",
+     "value": "숨 자리 필요",
+     "verdict": "conditional",
+     "conditions": [
+      "금관 전체를 말한 자료다. 트롬본의 숫자가 아니다"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-018",
+     "origin": "common",
+     "statement": "금관은 몸에 부담이 크니 무리하게 이어 쓰지 않는다. TOR는 입술이 지치므로 금관에는 쉬는 시간이 다른 악기보다 훨씬 더 필요하다고 한다.",
+     "value": "무리하게 이어 쓰지 않음",
+     "verdict": "conditional",
+     "conditions": [
+      "금관 전체를 말한 자료다. 쉬는 시간의 숫자는 없다"
+     ]
+    }
+   ]
+  },
+  "articulation": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-020",
+     "origin": "common",
+     "statement": "떼어 부는 음은 하나하나 혀로 시작한다. 스타카토도 모두 혀를 쓴다고 Philharmonia가 적는다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-021",
+     "origin": "common",
+     "statement": "더블·트리플 텅잉으로 빠르게 끊는다. Stevens는 길게 이어지면 매우 어렵다고 한다.",
+     "value": "가능",
+     "verdict": "conditional",
+     "conditions": [
+      "빠르기의 숫자는 없다"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-023",
+     "origin": "common",
+     "statement": "이어 불 음에는 슬러를 적는다. Stevens는 슬러가 없으면 음마다 조금씩 떼어 분다고 한다. TOR는 트롬본의 슬러를 기술이 아니라 음악의 표시로 읽으라고 한다.",
+     "value": "슬러로 적음",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "trill": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-024",
+     "origin": "common",
+     "statement": "트릴은 입술로 낸다. 배음 사이가 좁은 높은 음역에서 더 잘 된다.",
+     "value": "높은 음역에서 가능",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ],
+   "note": "밸브 트릴은 보류(TBF-I-006)"
+  },
+  "glissando": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-025",
+     "origin": "common",
+     "statement": "슬라이드 글리산도는 같은 배음 안에서만 이어진다. 한 번에 가장 넓은 폭은 증4도(반음 6개)다.",
+     "value": 6,
+     "verdict": "approved",
+     "conditions": [
+      "밸브를 쓰지 않을 때"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-026",
+     "origin": "common",
+     "statement": "한 배음에서 안 되는 글리산도는 흉내로 처리할 수 있다. Philharmonia는 보통 가장 가까운 음까지 미끄러진 뒤 바라던 음으로 건너뛴다고 하고, TOR는 립 글리산도와 슬라이드 글리산도를 합칠 수 있다고 한다.",
+     "value": "흉내로 가능",
+     "verdict": "conditional",
+     "conditions": [
+      "TOR는 배음을 넘는 립 글리산도에서 끊기는 자리가 들린다고 한다"
+     ]
+    }
+   ],
+   "note": "밸브를 쓴 채로는 자리가 여섯이라 반음 5개까지다(TBF-R-03). 직접 말한 자료는 보류(TBF-I-007)"
+  },
+  "other_techniques": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-027",
+     "origin": "common",
+     "statement": "비브라토는 입술이나 슬라이드로 낸다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-028",
+     "origin": "common",
+     "statement": "플러터 텅잉을 낸다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-029",
+     "origin": "common",
+     "statement": "슬라이드로 반음보다 좁은 음정을 쉽게 낸다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    },
+    {
+     "claim_id": "TBN-I-030",
+     "origin": "common",
+     "statement": "쇳소리 같은 brassy 음색을 낼 수 있고 말로 적어 지시한다. Stevens는 숨을 아주 세게 밀어 넣으면 이 소리가 난다고 한다.",
+     "value": "가능",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  },
+  "mute": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-032",
+     "origin": "common",
+     "statement": "약음기는 스트레이트, 컵, 하먼, 버킷, 플런저 따위가 있다. 크기만이 아니라 음색을 바꾼다.",
+     "value": "여러 종류",
+     "verdict": "conditional",
+     "conditions": [
+      "Stevens는 컵과 스트레이트만 대개 갖고 있다고 한다",
+      "TOR는 트롬본 약음기를 늘 구할 수 있는 것은 아니며 낮은 음역에서는 덜 효과적이라고 한다"
+     ]
+    },
+    {
+     "claim_id": "TBN-I-033",
+     "origin": "common",
+     "statement": "약음기를 끼우고 빼는 데 시간이 든다. 뺄 자리도 악보에 적는다.",
+     "value": "시간 필요",
+     "verdict": "conditional",
+     "conditions": [
+      "TOR는 금관 약음기를 안정되게 끼우는 데 길게는 10초가 든다고 한다. 이 숫자는 한 단체의 말이다"
+     ]
+    }
+   ],
+   "note": "왼손으로 약음기를 다룰 때의 밸브는 보류(TBF-I-009)"
+  },
+  "section": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-034",
+     "origin": "common",
+     "statement": "관현악의 트롬본은 보통 세 대다. TOR는 큰 관현악에서 테너 둘과 베이스 하나를 표준으로 적는다.",
+     "value": 3,
+     "verdict": "conditional",
+     "conditions": [
+      "시대와 곡에 따라 다르다(Philharmonia)"
+     ]
+    }
+   ]
+  },
+  "family": {
+   "status": "linked",
+   "entries": [
+    {
+     "claim_id": "TBN-I-035",
+     "origin": "common",
+     "statement": "금관악기다. 주된 크기는 알토·테너·베이스이고 테너가 표준이다. Philharmonia는 알토가 비교적 드물다고 한다.",
+     "value": "금관악기, 테너가 표준",
+     "verdict": "approved",
+     "conditions": []
+    }
+   ]
+  }
+ },
+ "voices": {
+  "texture": "unconfirmed",
+  "texture_claims": [],
+  "guide": "여러 음을 함께 낼 수 있는지 확인되지 않음. 단선율 악기라고도 다성 악기라고도 말하지 않는다. 사용자가 적은 화음은 그대로 두고, AI가 새 화음을 넣기 전에는 사용자에게 묻는다",
+  "max_voices": {
+   "status": "unconfirmed",
+   "guide": "최대 동시 발음 수를 모른다. 숫자를 정하지 않고, 음 수를 이유로 음을 지우거나 줄이지 않는다"
+  },
+  "note": "멀티포닉스(TBN-I-008)는 보류다. 한 번에 한 음이라고 직접 말한 자료도 찾지 못했다",
+  "origin": "common"
+ },
+ "rules": [
+  {
+   "id": "TBF-R-01",
+   "origin": "own",
+   "enforcement": "advisory",
+   "rule": "C2~E♭2(36~39)는 보통 연주에서 F 밸브가 있어야 나는 음이라고 알린다. 밸브 없이는 숙련자가 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다는 예외를 함께 알린다."
+  },
+  {
+   "id": "TBF-R-02",
+   "origin": "own",
+   "enforcement": "advisory",
+   "rule": "B1(35)은 F 밸브만으로는 바로 나지 않는다고 알린다."
+  },
+  {
+   "id": "TBF-R-03",
+   "origin": "own",
+   "enforcement": "advisory",
+   "rule": "두 음이 한 배음 안에 있으면 끊기지 않는 글리산도라고 알린다. 밸브를 쓰지 않으면 일곱 자리, 쓴 채로는 여섯 자리 안이어야 한다."
+  },
+  {
+   "id": "TBN-R-01",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "트롬본은 나는 음을 그대로 적는다. 옮겨 적지 않는다."
+  },
+  {
+   "id": "TBN-R-02",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "B1~E♭2(35~39)는 기본 프로필(F 밸브 없는 테너)의 슬라이드 자리로는 낼 수 없는 음이라고 알린다. 숙련자의 약한 falset 음은 예외이며 보통 연주에는 쓰지 않는다.",
+   "overridden_by": "TBF-R-01"
+  },
+  {
+   "id": "TBN-R-03",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "B♭1과 그 아래 음은 페달 톤이라고 표시한다. G1보다 낮으면 테너에서 까다롭다고 알린다."
+  },
+  {
+   "id": "TBN-R-04",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "B♭4(70)보다 높은 음에는 주자에 따라 다르다고 표시한다. 위끝을 정해 막지 않는다."
+  },
+  {
+   "id": "TBN-R-05",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "두 음이 한 배음 안에 있고 증4도(반음 6개)를 넘지 않을 때만 끊기지 않는 글리산도라고 알린다.",
+   "overridden_by": "TBF-R-03"
+  },
+  {
+   "id": "TBN-R-06",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "안 되는 글리산도는 흉내로 처리할 수 있다고 알린다. 가까운 음까지 미끄러진 뒤 건너뛰거나(Philharmonia), 립 글리산도와 슬라이드 글리산도를 합친다(TOR)."
+  },
+  {
+   "id": "TBN-R-07",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "이어 불 음에는 슬러를 적는다. 혀를 쓰는지는 정하지 않는다."
+  },
+  {
+   "id": "TBN-R-08",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "트릴은 입술 트릴이라고 알린다. 낮은 음역에서는 잘 안 된다고 표시한다."
+  },
+  {
+   "id": "TBN-R-09",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "긴 악구에 숨 쉴 자리가 있는지 살핀다. 센 대목일수록 자주 필요하다고 알린다."
+  },
+  {
+   "id": "TBN-R-10",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "금관은 몸에 부담이 크니 쉬지 않고 이어지는 파트에는 쉬는 자리를 제안한다."
+  },
+  {
+   "id": "TBN-R-11",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "빠른 반복음은 더블·트리플 텅잉으로 낼 수 있다고 알린다. 아주 길게 이어지면 어렵다고 표시한다."
+  },
+  {
+   "id": "TBN-R-12",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "약음기는 종류를 적는다. 끼우고 뺄 시간이 악보에 있는지 살피고, 뺄 자리도 적는다."
+  },
+  {
+   "id": "TBN-R-13",
+   "origin": "common",
+   "enforcement": "advisory",
+   "rule": "관현악에서는 세 대를 기본으로 제안한다."
+  }
+ ],
+ "sound_side": {
+  "note": "음원과 엔진의 이야기다. 실제 악기의 기능으로 읽지 않는다",
+  "patch_limit": {
+   "status": "unconfirmed",
+   "note": "음원 자체의 제한은 음원 파일마다 다르다. 악기의 한계가 아니다. 잰 값은 악기마다 patch/ 폴더와 음원 주장에 있다"
+  },
+  "engine_limit": {
+   "status": "configured",
+   "value": 256,
+   "note": "제품이 트랙마다 엔진에 주는 기본 설정값(src/sonaria/audio/compile.py). 엔진의 소리 조각 수이고 음 수가 아니다. 악기의 한계가 아니다"
+  },
+  "patches": []
+ },
+ "not_linked": []
+}

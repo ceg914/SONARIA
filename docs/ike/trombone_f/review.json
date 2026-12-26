@@ -1,0 +1,168 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "trombone_f",
+ "date": "2026-12-26",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "blind": "새 블라인드는 없다. 기본 테너의 블라인드 TB07(F 밸브)을 함께 쓴다",
+  "comparison": "주장을 쓰지 않은 새 세션",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 6,
+  "changed_by_verdict": [
+   "TBF-I-005",
+   "TBF-I-006"
+  ],
+  "ratio": 0.333,
+  "limit": 0.3,
+  "within_limit": false,
+  "rules": {
+   "total": 4,
+   "changed": [
+    "TBF-R-01",
+    "TBF-R-04"
+   ],
+   "ratio": 0.5
+  },
+  "note": "검토 때 배포하려던 주장 6개가 분모다. 상한을 넘어 초안으로 낸다. 분모가 작다는 까닭으로 기준을 바꾸지 않았다"
+ },
+ "comparison": {
+  "prompt": "docs/ike/prompts/review_trombone_f.txt",
+  "usage": {
+   "seconds": 42,
+   "new_tokens": 24942,
+   "output_tokens": 6306
+  },
+  "claims": {
+   "TBF-I-001": {
+    "verdict": "agree",
+    "note": "TOR의 'B♭1 → F1'에서 F1은 MIDI 29로 맞다."
+   },
+   "TBF-I-002": {
+    "verdict": "agree"
+   },
+   "TBF-I-003": {
+    "verdict": "agree",
+    "note": "TOR와 백과가 테너의 여섯 자리를 뒷받침한다. Yamaha 인용은 밸브가 둘인 악기의 예 안에서 F로 설정한 경우다. 값 6은 자리 수이고, TOR의 자리 이름은 I~VII에서 V를 뺀 것이다."
+   },
+   "TBF-I-004": {
+    "verdict": "agree",
+    "note": "TOR가 든 다른 방법인 추가 밸브는 이 범위 밖의 악기다. 백과는 조율 슬라이드가 '보통' 충분히 길다고 하므로 모든 악기에서 된다는 뜻은 아니다."
+   },
+   "TBF-I-005": {
+    "verdict": "restate",
+    "problem": "문장에 '일부 음'이라는 한정이 없어, F 밸브를 쓰면 어느 음이든 가까운 자리에서도 낼 수 있다는 뜻으로 읽힌다.",
+    "evidence": "백과: 'alternate slide positions for some notes', 'for other notes in long (sixth and seventh) positions'. Yamaha: 'without having to use positions far from the body'.",
+    "proposed_statement": "F 밸브를 쓰면 일부 음은 먼 자리 대신 몸에 가까운 자리에서도 낼 수 있어, 자리를 고를 폭이 넓어진다."
+   },
+   "TBF-I-006": {
+    "verdict": "hold",
+    "problem": "밸브로 내는 트릴을 직접 말하는 곳은 TOR 하나다. 백과의 'trills'는 다른 자리를 고를 수 있어 어려운 패시지나 트릴에 도움이 된다는 말이다. 밸브를 눌러 트릴한다는 말이 아니다. '입술 트릴과 다른 방법'이라는 대비는 인용문에 없다. 따라서 T2의 단체 둘을 채우지 못한다.",
+    "evidence": "TOR: 'allowing for trigger trills'. 백과: 'alternate slide positions for some notes, which can be helpful for executing some difficult music passages or trills'.",
+    "note": "직접 말하는 다른 비백과 단체가 하나 더 필요하다."
+   },
+   "TBF-I-007": {
+    "verdict": "agree",
+    "note": "보류가 맞다. 한계를 직접 말하는 단체가 TOR 하나다. 계산값 5반음과는 일치한다."
+   },
+   "TBF-I-008": {
+    "verdict": "agree",
+    "note": "보류가 맞다. C1(24)은 가운데 도 C4에서 세 옥타브 아래이고 B♭1보다 단7도 아래라 맞다. Yamaha는 이론값이라고 하고, TOR의 'Below G1'은 C1까지를 뒷받침하지 않는다."
+   },
+   "TBF-I-009": {
+    "verdict": "agree",
+    "note": "보류가 맞다. TOR 한 단체뿐이다. 앞 문맥은 플런저·하먼 뮤트의 와와 효과이므로, 왼손이 뮤트를 조작하는 동안에 한정된 말이다."
+   }
+  },
+  "rules": {
+   "TBF-R-01": {
+    "verdict": "weaken",
+    "problem": "'F 밸브가 있어야 나는 음'은 너무 넓다. 물려받은 TBN-I-006에는 숙련자가 F 밸브 없이도 B1~E♭2를 약한 falset 음으로 낼 수 있다(보통 연주에는 쓰지 않는다)는 말이 있다. 또 연결한 TBF-I-003은 자리 수만 말하고 C2~E♭2를 말하지 않는다. 근거로는 TBN-I-006과 TBN-I-012를 함께 연결해야 한다.",
+    "proposed_rule": "C2~E♭2(36~39)는 보통 연주에서 F 밸브가 있어야 나는 음이라고 알린다. 밸브 없이는 약한 falset 음으로만 가능하다는 예외를 함께 알린다."
+   },
+   "TBF-R-02": {
+    "verdict": "agree"
+   },
+   "TBF-R-03": {
+    "verdict": "agree"
+   },
+   "TBF-R-04": {
+    "verdict": "weaken",
+    "problem": "밸브 트릴의 존재를 직접 말한 단체는 TOR 하나라서 TBF-I-006은 보류 대상이다. 규칙이 이를 확정된 사실처럼 알린다.",
+    "proposed_rule": "규칙으로 쓰지 않는다. 사용자가 물으면 'TOR 한 곳은 트리거 트릴이 가능하다고 적으며, 어느 음에서 되는지는 확인되지 않았다'고 출처를 붙여 알린다."
+   }
+  },
+  "missing": [
+   "TOR: F 밸브를 쓰는 여섯 자리를 I~VII에서 V를 뺀 이름으로 부른다. 자리를 보여 줄 때 번호가 달라지는데, 지금은 TBF-I-003의 메모에만 있다.",
+   "TOR: 트리거는 배음 사이가 넓은 가장 낮은 음역에서 주로 쓴다('Triggers are most often used in the lowest register').",
+   "Yamaha play003: 밸브를 쓸 때의 자리 위치는 악기의 사양과 설정에 따라 다르므로 튜너 등으로 확인하라고 한다.",
+   "Yamaha play003: F 밸브 관을 반음 낮춰 E 밸브로 만들 수 있는 악기도 있고, 그 경우 가장 낮은 음이 달라진다."
+  ]
+ },
+ "after_limit": {
+  "held": [
+   "TBF-I-006"
+  ],
+  "removed_rules": [
+   "TBF-R-04"
+  ],
+  "adopted_without_reread": [
+   "TBF-R-01"
+  ]
+ },
+ "reread": [
+  {
+   "prompt": "docs/ike/prompts/reread_trombone_f.txt",
+   "usage": {
+    "seconds": 28,
+    "new_tokens": 13890,
+    "output_tokens": 4350
+   },
+   "claims": {
+    "TBF-I-003": {
+     "verdict": "agree",
+     "problem": "",
+     "proposed_statement": "",
+     "note": "TOR, Yamaha, 백과의 인용문이 모두 F 밸브를 쓰면 자리 간격이 길어지고 여섯 자리가 된다는 문장을 받쳐 준다. 비백과 근거는 TOR와 Yamaha다. Yamaha 인용은 테너베이스·베이스를 함께 다루는 쪽이지만, F로 맞췄을 때 여섯 자리라는 말은 범위에 맞는다. 반증 탐색 결과는 묶음에 적힌 요약만 보았고 본문 101개는 확인할 수 없다."
+    },
+    "TBF-I-004": {
+     "verdict": "agree",
+     "problem": "",
+     "proposed_statement": "",
+     "note": "TOR는 추가 밸브가 있거나 F 밸브 조율 슬라이드를 다시 맞출 시간이 있어야 한다고 하고, 백과는 조율 슬라이드를 E로 내리면 아주 긴 자리에서 B1이 난다고 한다. '추가 밸브'라는 다른 길은 'F 밸브만으로는'이라는 한정 밖이라 문장이 틀리지 않는다. 메모의 Yamaha E 밸브 언급은 이 묶음에 해당 인용문이 없어 확인할 수 없다."
+    },
+    "TBF-I-005": {
+     "verdict": "agree",
+     "problem": "",
+     "proposed_statement": "",
+     "note": "Yamaha의 '몸에서 먼 자리를 쓰지 않고 연주할 수 있다'와 백과의 '일부 음에 다른 자리를 고를 수 있다'가 문장을 받쳐 준다. TOR 인용도 배음열 선택이 늘어난다는 앞 문맥과 맞는다."
+    },
+    "TBF-I-006": {
+     "verdict": "hold",
+     "problem": "밸브 트릴을 직접 말한 단체가 TOR 하나뿐이다. 백과 인용은 다른 자리를 고를 수 있어 트릴에 도움이 된다는 말이라 부분 근거에 그친다. 또 '입술 트릴과 다른 방법이다'는 제시된 인용문에 없는 비교다.",
+     "proposed_statement": "F 밸브(트리거)를 써서 내는 트릴이 있다.",
+     "note": "보류를 유지한다. 나중에 승인하더라도 입술 트릴과의 비교는 직접 근거가 없으면 뺀다. 어느 음에서 되는지는 이 묶음으로 확인할 수 없다."
+    }
+   },
+   "rules": {
+    "TBF-R-01": {
+     "verdict": "restate",
+     "problem": "기본 테너 주장 TBN-I-006은 '숙련자가' 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다고 한다. 규칙의 '밸브 없이는 약한 falset 음으로만 가능하다'는 숙련자라는 조건이 빠져, 누구나 falset으로 낼 수 있는 것처럼 주장보다 넓게 읽힌다.",
+     "proposed_rule": "C2~E♭2(36~39)는 보통 연주에서 F 밸브가 있어야 나는 음이라고 알린다. 밸브 없이는 숙련자가 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다는 예외를 함께 알린다."
+    },
+    "TBF-R-02": {
+     "verdict": "agree",
+     "problem": "",
+     "proposed_rule": ""
+    },
+    "TBF-R-03": {
+     "verdict": "agree",
+     "problem": "",
+     "proposed_rule": ""
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-26",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "(attachment|trigger)[^.]{0,60}(to|in) (E|G|D)\\b",
+   "files": 101,
+   "count": 2,
+   "hits": [
+    {
+     "file": "wiki_Trombone",
+     "text": "sible with an F attachment; low B is only possible if the tuning slide of the F attachment is pulled out to E. For other trombones, see § Types. Related instruments Sackbut Buccin Trumpet B"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "s the low B1. The second valve can be dependent, where it serves to lower the F attachment to D and has no effect alone. More commonly the second valve is independent, where i"
+    }
+   ],
+   "conclusion": "다른 조의 밸브와 둘째 밸브의 이야기다. F 밸브의 기본음을 달리 적은 곳은 없다"
+  },
+  {
+   "pattern": "(attachment|valve)[^.]{0,80}(feet|metre|meter|cm\\b)",
+   "files": 101,
+   "count": 2,
+   "hits": [
+    {
+     "file": "tormod_bass_trombone",
+     "text": "A little wider than the tenor trombone, inner diameter 13.8 mm Slide Valves Two valves, lowering the pitch by a fourth (to F) and a minor third (to D) Bell Rim diameter 22.8–26.7 cm” https://www.vsl.co.at/en/Brass/Bass_trombone VSLRecommended Exter"
+    },
+    {
+     "file": "wiki_Trombone",
+     "text": "er bell of a bass trombone that Sattler had earlier invented in 1821. Sattler's valve attachment added about 3 feet (0.9 m) of tubing to lower the fundamental pitch from B♭ to F via the use of a "
+    }
+   ],
+   "conclusion": "백과가 3피트(0.9 m)쯤이라고 적는다. 270 cm의 1/3과 맞는다"
+  },
+  {
+   "pattern": "(seven|7) (slide )?positions[^.]{0,60}(trigger|attachment|valve)",
+   "files": 101,
+   "count": 1,
+   "hits": [
+    {
+     "file": "tor_introduction",
+     "text": "omatic scale in the octave above the fundamental. The fundamental is set by the seven positions of the trombone slide or by three keys of valved instruments, used in various combinations. The trombone slide adds length to t"
+    }
+   ],
+   "conclusion": "일곱 자리가 다 된다는 말은 없다"
+  }
+ ]
+}

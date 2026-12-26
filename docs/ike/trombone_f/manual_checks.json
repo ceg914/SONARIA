@@ -1,0 +1,42 @@
+{
+ "schema": "ike.manual_checks.v1",
+ "note": "도구가 판단하지 못하는 항목의 확인 기록",
+ "checks": [
+  {
+   "code": "M01",
+   "claim": "TBF-I-001",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토나 재검토가 문장을 근거와 견주었다",
+   "by": "검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "TBF-I-002",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토나 재검토가 문장을 근거와 견주었다",
+   "by": "검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "TBF-I-003",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2, 3]",
+   "decision": "ok",
+   "reason": "비교 검토나 재검토가 문장을 근거와 견주었다",
+   "by": "검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "TBF-I-005",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2]",
+   "decision": "ok",
+   "reason": "비교 검토나 재검토가 문장을 근거와 견주었다",
+   "by": "검토 세션(review.json)"
+  }
+ ]
+}

@@ -2,6 +2,14 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## F 밸브 테너 트롬본 추가 (2026-12-26)
+
+내용과 결과는 [IKE_TROMBONE_F_REPORT.md](IKE_TROMBONE_F_REPORT.md). 사용자 요청으로 더했다. 기본값은 F 밸브 없는 테너 그대로다.
+
+- `trombone_f/`에 기본 테너와 다른 점만 담았다. 주장 9개(승인 5, 보류 4), 규칙 3개. 나머지는 `ike_profile.py`로 기본 테너에서 물려받는다.
+- **초안이다.** 비교 검토가 6개 중 2개(33.3%)를 고치라고 해 상한 30%를 넘었다. 파일 이름은 `trombone_f_draft_held.json`이다.
+- `ike_low_brass_rules.py`에 F 밸브 계산을 더했다. 기본 테너의 결과는 바뀌지 않았다. `ike_voice_states.json`에 한 줄 더했다.
+
 ## P2-E2 (2026-12-25)
 
 내용과 결과는 [IKE_P2E2_LOW_BRASS_REPORT.md](IKE_P2E2_LOW_BRASS_REPORT.md), 계획은 [IKE_P2E2_TROMBONE_TUBA_PLAN.md](IKE_P2E2_TROMBONE_TUBA_PLAN.md).

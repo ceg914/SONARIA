@@ -1,0 +1,72 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "trombone_f",
+ "model": {
+  "assumed": {
+   "open_fundamental_hz": 58.27,
+   "valve_tube_ratio": 1.3333,
+   "slide_extra_with_valve": 0.4465,
+   "f_attachment": true
+  },
+  "status": "이상적인 배음으로 셈한 모형이다. 밸브를 쓸 때 슬라이드의 끝은 C2가 난다는 자료에 맞춘 가정이라, C2가 난다는 것을 따로 증명하지 않는다"
+ },
+ "results": {
+  "빈 음": {
+   "question": "F 밸브로도 쉽지 않다고 한 음만 어느 자리·배음에서도 안 나는가",
+   "cases": 47,
+   "judged": 47,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "F 밸브가 있어야 나는 음": {
+   "question": "36~39가 밸브 없이는 안 나고 밸브를 쓰면 나는가",
+   "notes": [
+    36,
+    37,
+    38,
+    39
+   ]
+  },
+  "슬라이드 글리산도": {
+   "question": "밸브를 쓰지 않거나 쓴 채로, 한 배음에서 관 길이만 바꿔 이어지는가",
+   "cases": 1081,
+   "judged": 1081,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   }
+  },
+  "밸브를 쓴 글리산도의 가장 넓은 폭": {
+   "question": "TOR는 완전4도(반음 5개)라고 적는다. 정답 모형에서도 그런가",
+   "semitones": 5
+  },
+  "밸브로 새로 이어지는 쌍": {
+   "question": "밸브가 없으면 안 되고 쓰면 되는 두 음",
+   "pairs": 24
+  },
+  "자료의 예": {
+   "question": "TOR는 D♯3-F♯3이 F 밸브를 써도 안 된다고 적는다",
+   "D♯3-F♯3": false
+  },
+  "7번 자리 길이로 C2": {
+   "question": "슬라이드를 7번 자리(열린 관의 0.414배)까지만 늘이면 C2가 나는가",
+   "answer": false,
+   "extra_tube_ratio": 0.032
+  },
+  "숫자를 모를 때": {
+   "question": "승인된 숫자가 없으면 판단을 미루는가",
+   "answers": [
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

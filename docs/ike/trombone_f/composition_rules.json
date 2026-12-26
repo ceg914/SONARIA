@@ -1,0 +1,173 @@
+{
+ "schema": "ike.composition_rules.v2",
+ "levels": {
+  "hard": "어기면 고치거나 거절",
+  "conditional": "조건을 함께 보이고 경고",
+  "advisory": "제안만. 자동으로 고치지 않음",
+  "none": "규칙으로 쓰지 않음"
+ },
+ "nature": {
+  "impossible": "물리적으로 낼 수 없음",
+  "notation": "악보와 데이터의 약속",
+  "uncommon": "할 수 있지만 어렵거나 조건이 붙음",
+  "musical": "음악적 제안",
+  "unconfirmed": "근거가 보류라 기본 동작만 정함",
+  "sound": "그 음원의 녹음과 설정이 그렇다"
+ },
+ "about": {
+  "instrument": "실제 악기의 이야기. 가상 음원이 그 음을 내는지는 말하지 않음",
+  "patch": "음원의 이야기"
+ },
+ "modes": {
+  "realistic": "실제 연주자가 연주할 악보를 만드는 모드",
+  "free": "가상 음원으로만 재생하는 자유 작곡 모드. 강제 수준과 관계없이 음을 막거나 고치지 않는다"
+ },
+ "settings": {
+  "solo": "혼자 연주할 때",
+  "section": "같은 악기 여럿이 함께일 때",
+  "any": "둘 다"
+ },
+ "status": "제품에 통합하지 않은 설계 자료",
+ "date": "2026-12-26",
+ "instrument": "trombone_f",
+ "profile_id": "profile.trombone.tenor_f_attachment",
+ "patch": null,
+ "defaults": {
+  "application_first": "이 파일은 기본 테너와 다른 규칙만 담는다. profile_linked.json으로 함께 읽는다",
+  "pitch": "음은 모두 나는 음(MIDI 번호)이다. 트롬본은 적는 음과 같다",
+  "hard": "강제 규칙은 없다",
+  "range": "아래로 C2까지 이어지고 B1만 쉽지 않다. 그 아래는 페달 톤이다. 위끝은 기본 테너와 같이 미확인이다"
+ },
+ "rules": [
+  {
+   "id": "TBF-R-01",
+   "topic": "F 밸브로 내는 낮은 음",
+   "rule": "C2~E♭2(36~39)는 보통 연주에서 F 밸브가 있어야 나는 음이라고 알린다. 밸브 없이는 숙련자가 약한 falset 음으로 낼 수 있으나 보통 연주에는 쓰지 않는다는 예외를 함께 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TBF-I-003"
+   ],
+   "ai_action": "밸브를 쓸 때의 자리를 1번부터 차례로 센 번호로 보여 준다. TOR의 이름(I~VII, V 없음)과 다를 수 있고 악기마다 달라 주자가 확인해야 한다고 알린다. 악보에 F 밸브 악기라고 적는 안을 낸다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "아래끝 C2와 falset 예외는 기본 테너의 주장에서 왔다",
+   "calculator": "valve_positions",
+   "history": [
+    {
+     "date": "2026-12-26",
+     "reason": "비교 검토: falset 예외가 빠졌고, 음역의 근거가 이어져 있지 않았다. 자리 번호가 자료마다 다르다",
+     "previous": {
+      "rule": "C2~E♭2(36~39)는 F 밸브가 있어야 나는 음이라고 알린다.",
+      "ai_action": "밸브를 쓸 때의 자리를 보여 준다. 악보에 F 밸브 악기라고 적는 안을 낸다",
+      "base_claims": null,
+      "note": "아래끝 C2는 기본 테너의 TBN-I-012에서 왔다"
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "reason": "재검토: 숙련자라는 조건이 빠졌다. 준 문장을 그대로 옮김",
+     "previous": {
+      "rule": "C2~E♭2(36~39)는 보통 연주에서 F 밸브가 있어야 나는 음이라고 알린다. 밸브 없이는 약한 falset 음으로만 가능하다는 예외를 함께 알린다."
+     }
+    }
+   ],
+   "base_claims": [
+    "TBN-I-006",
+    "TBN-I-012"
+   ]
+  },
+  {
+   "id": "TBF-R-02",
+   "topic": "B1",
+   "rule": "B1(35)은 F 밸브만으로는 바로 나지 않는다고 알린다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TBF-I-004"
+   ],
+   "ai_action": "앞뒤에 조율 슬라이드를 바꿀 시간이 있는지, 베이스 트롬본에 줄지 묻는다. 몇 초라고 말하지 않는다. 스스로 옥타브를 옮기지 않는다",
+   "nature": "uncommon",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "calculator": "zone"
+  },
+  {
+   "id": "TBF-R-03",
+   "topic": "슬라이드 글리산도",
+   "rule": "두 음이 한 배음 안에 있으면 끊기지 않는 글리산도라고 알린다. 밸브를 쓰지 않으면 일곱 자리, 쓴 채로는 여섯 자리 안이어야 한다.",
+   "enforcement": "advisory",
+   "layers": [
+    "physical"
+   ],
+   "claims": [
+    "TBF-I-003"
+   ],
+   "ai_action": "계산기로 이을 수 있는 배음과, 밸브를 쓰는지를 보여 준다. 안 되면 흉내로 처리하는 방법을 알린다",
+   "nature": "physical",
+   "about": "instrument",
+   "modes": {
+    "realistic": "표시만 한다",
+    "free": "그대로 둔다. 표시만 단다"
+   },
+   "setting": "any",
+   "note": "일곱 자리와 증4도는 기본 테너의 TBN-I-011·025다. TOR는 밸브를 쓴 글리산도가 완전4도까지라고 하고, D♯3-F♯3은 밸브를 써도 안 된다고 적는다",
+   "calculator": "slide_gliss_f",
+   "base_claims": [
+    "TBN-I-011",
+    "TBN-I-025"
+   ]
+  }
+ ],
+ "unconfirmed": [
+  {
+   "topic": "밸브 글리산도의 폭을 직접 말한 자료",
+   "enforcement": "none",
+   "why": "한 단체뿐이다. 자리 수에서 같은 값이 나온다",
+   "claims": [
+    "TBF-I-007"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "F 밸브 페달 톤",
+   "enforcement": "none",
+   "why": "Yamaha의 이론 값뿐이다",
+   "claims": [
+    "TBF-I-008"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "약음기와 밸브를 함께",
+   "enforcement": "none",
+   "why": "한 단체뿐이다",
+   "claims": [
+    "TBF-I-009"
+   ],
+   "if_user_asks": "출처를 붙여 알린다"
+  },
+  {
+   "topic": "밸브 트릴",
+   "enforcement": "none",
+   "why": "직접 말한 단체가 TOR 하나다. 어느 음에서 되는지도 모른다",
+   "claims": [
+    "TBF-I-006"
+   ],
+   "if_user_asks": "TOR는 트리거 트릴이 된다고 적는다고 출처를 붙여 알린다. 어느 음에서 되는지는 확인되지 않았다고 답한다"
+  }
+ ]
+}

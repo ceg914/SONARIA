@@ -1,0 +1,167 @@
+{
+ "comment": "기본 테너와 F 밸브 테너를 잇는 표. ike_profile.py의 build에 넘긴다. 악기의 말이 먼저다",
+ "version": 1,
+ "fields": [
+  "transposition",
+  "range",
+  "pedal",
+  "fundamental",
+  "slide",
+  "tube",
+  "sound_source",
+  "breath_and_rest",
+  "articulation",
+  "trill",
+  "glissando",
+  "other_techniques",
+  "mute",
+  "section",
+  "family"
+ ],
+ "patch_support": "trombone_f/patch_support.json",
+ "instruments": {
+  "trombone_f": {
+   "fields": {
+    "transposition": {
+     "common": [
+      "TBN-I-001"
+     ]
+    },
+    "range": {
+     "own": [
+      "TBF-I-004"
+     ],
+     "common": [
+      "TBN-I-003",
+      "TBN-I-005",
+      "TBN-I-006",
+      "TBN-I-012"
+     ],
+     "overridden": {
+      "TBN-I-003": "TBF-I-004",
+      "TBN-I-006": "TBF-I-004"
+     },
+     "note": "F 밸브로 C2까지 이어진다(TBN-I-012). 위끝은 보류"
+    },
+    "pedal": {
+     "common": [
+      "TBN-I-007"
+     ],
+     "note": "F 밸브를 쓴 페달 톤은 보류(TBF-I-008)"
+    },
+    "fundamental": {
+     "own": [
+      "TBF-I-001"
+     ],
+     "common": [
+      "TBN-I-002"
+     ],
+     "limits": {
+      "TBN-I-002": [
+       "밸브를 쓰지 않을 때"
+      ]
+     }
+    },
+    "slide": {
+     "own": [
+      "TBF-I-003",
+      "TBF-I-005"
+     ],
+     "common": [
+      "TBN-I-011"
+     ],
+     "limits": {
+      "TBN-I-011": [
+       "밸브를 쓰지 않을 때"
+      ]
+     }
+    },
+    "tube": {
+     "own": [
+      "TBF-I-002"
+     ],
+     "common": [
+      "TBN-I-014",
+      "TBN-I-015"
+     ],
+     "limits": {
+      "TBN-I-014": [
+       "밸브를 쓰지 않을 때"
+      ]
+     }
+    },
+    "sound_source": {
+     "common": [
+      "TBN-I-009",
+      "TBN-I-010"
+     ]
+    },
+    "breath_and_rest": {
+     "common": [
+      "TBN-I-016",
+      "TBN-I-018"
+     ]
+    },
+    "articulation": {
+     "common": [
+      "TBN-I-020",
+      "TBN-I-021",
+      "TBN-I-023"
+     ]
+    },
+    "trill": {
+     "common": [
+      "TBN-I-024"
+     ],
+     "note": "밸브 트릴은 보류(TBF-I-006)"
+    },
+    "glissando": {
+     "common": [
+      "TBN-I-025",
+      "TBN-I-026"
+     ],
+     "limits": {
+      "TBN-I-025": [
+       "밸브를 쓰지 않을 때"
+      ]
+     },
+     "note": "밸브를 쓴 채로는 자리가 여섯이라 반음 5개까지다(TBF-R-03). 직접 말한 자료는 보류(TBF-I-007)"
+    },
+    "other_techniques": {
+     "common": [
+      "TBN-I-027",
+      "TBN-I-028",
+      "TBN-I-029",
+      "TBN-I-030"
+     ]
+    },
+    "mute": {
+     "common": [
+      "TBN-I-032",
+      "TBN-I-033"
+     ],
+     "note": "왼손으로 약음기를 다룰 때의 밸브는 보류(TBF-I-009)"
+    },
+    "section": {
+     "common": [
+      "TBN-I-034"
+     ]
+    },
+    "family": {
+     "common": [
+      "TBN-I-035"
+     ]
+    }
+   },
+   "common": "trombone/trombone_approved.json",
+   "own": "trombone_f/trombone_f_draft_held.json",
+   "common_rules": "trombone/composition_rules.json",
+   "own_rules": "trombone_f/composition_rules.json",
+   "rules_overridden": {
+    "TBN-R-02": "TBF-R-01",
+    "TBN-R-05": "TBF-R-03"
+   },
+   "patches": []
+  }
+ }
+}

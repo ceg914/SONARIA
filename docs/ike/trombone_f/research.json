@@ -1,0 +1,825 @@
+{
+ "schema": "ike.claims.v2",
+ "criteria_version": "v4",
+ "instrument": "trombone_f",
+ "profile_id": "profile.trombone.tenor_f_attachment",
+ "default_subject": "F 밸브가 있는 테너 트롬본",
+ "revision": 2,
+ "revision_history": [
+  {
+   "revision": 1,
+   "date": "2026-12-26",
+   "what": "사용자 요청으로 추가. 기본 테너와 다른 점만 담음. 독립 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-26",
+   "what": "비교 검토 반영. 문장을 고친 주장 TBF-I-005, 보류로 내린 주장 TBF-I-006"
+  }
+ ],
+ "baseline": {
+  "frozen_files": {
+   "docs/ike/trombone/blind.json": "308aceba93e0ac4ab44d4347b7f4e0b943816ab431ca4ced7cd34e8e64c116e8",
+   "docs/ike/trombone/blind_questions.json": "cb0962bbb31664549b82676b364732ea8d5b0d904a64c2d4354ad8269a15b46c",
+   "docs/ike/common/low_brass_source_pool.json": "431e9bb28b75cd1b60a730706e268cf4cb304e3c85f11bc84055a3ad9511115f"
+  },
+  "git_commit": "05f6f05"
+ },
+ "sources": [
+  {
+   "source_id": "SRC-TOR-TROMBONE",
+   "title": "Brass | trombone — Extreme Orchestration (Don Freund, David Cutler)",
+   "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/brass/trombone",
+   "kind": "secondary",
+   "origin_group": "tor",
+   "accessed": "2026-12-26",
+   "cache_stem": "tor_trombone",
+   "text_sha256": "38a2c57bd6f3bf3a0d9ab9b14e7bdf962c625a79b41d6bb067debc261dbdcae3"
+  },
+  {
+   "source_id": "SRC-WIKI-TROMBONE",
+   "title": "Trombone — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trombone",
+   "kind": "tertiary",
+   "origin_group": "wikipedia",
+   "accessed": "2026-12-26",
+   "permalink": "https://en.wikipedia.org/w/index.php?oldid=1390525913",
+   "cache_stem": "wiki_Trombone",
+   "text_sha256": "4795af9fcf2f27a39865d84bf80a4a887e4e982cb3db4c50d66a946a6a9ff34e"
+  },
+  {
+   "source_id": "SRC-YAM-TR-PLAY003",
+   "title": "Musical Instrument Guide: Trombone — play003 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/play/play003.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-26",
+   "cache_stem": "yam_tr_play003",
+   "text_sha256": "f716c53f433b9d54f4066ddd64b5f681f2e51a37fa2738b138d9ae9cc3a956f1"
+  },
+  {
+   "source_id": "SRC-YAM-TR-STRUCTURE002",
+   "title": "Musical Instrument Guide: Trombone — structure002 (Yamaha)",
+   "url": "https://www.yamaha.com/en/musical_instrument_guide/trombone/structure/structure002.html",
+   "kind": "secondary",
+   "origin_group": "yamaha",
+   "accessed": "2026-12-26",
+   "cache_stem": "yam_tr_structure002",
+   "text_sha256": "5096dd01bcb07f2319bd104f0193bf72b623c618581cdfbe5e27814c86d9f8de"
+  }
+ ],
+ "subject_terms": [
+  "trombone",
+  "trombones",
+  "trombonist",
+  "trombonists",
+  "brass",
+  "f attachment",
+  "f-attachment",
+  "valve attachment",
+  "tenorbass",
+  "trigger"
+ ],
+ "limitations": [
+  "조사·블라인드·비교 검토가 모두 같은 Claude 모델이라 같은 방향의 오류가 남을 수 있다",
+  "네트워크에서 열리는 사이트의 자료만 보았다. 교본과 관현악법 책의 원문은 읽지 못했다",
+  "read: full은 받아 둔 문서 본문에서 인용문을 확인했다는 뜻이다. 문서를 처음부터 끝까지 읽었다는 뜻이 아니다",
+  "실제 악기로 시험하지 않았다"
+ ],
+ "capability_matrix": [
+  {
+   "technique": "valve_trill",
+   "label": "밸브(트리거) 트릴",
+   "instrument_claim": "TBF-I-006",
+   "patch_claim": null,
+   "engine_claim": null,
+   "instrument": "unknown",
+   "patch": "unknown",
+   "engine": "unknown",
+   "usable": "unknown",
+   "note": "음원과 엔진의 확인은 patch/ 폴더의 데이터에서 따로 한다"
+  }
+ ],
+ "claims": [
+  {
+   "id": "TBF-I-001",
+   "layer": "physical",
+   "profile_field": "structure.valve_fundamental",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브를 쓰면 1번 자리의 기본음이 B♭1에서 F1(29)로 내려간다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2324번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the instrument’s fundamental in first position (normally B♭1) is lowered to F1",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 23407번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "to lower the fundamental pitch from B♭ to F via the use of a rotary valve",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 29,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#comparison"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: F 밸브가 F가 아닌 음으로 낮춘다는 말 / 범위: 받아 둔 본문 101개 / 결과: 2곳. 다른 조의 밸브와 둘째 밸브의 이야기다. F 밸브의 기본음을 달리 적은 곳은 없다"
+  },
+  {
+   "id": "TBF-I-002",
+   "layer": "physical",
+   "profile_field": "structure.valve_tube",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브를 쓰면 전체 관 길이가 1/3 늘어난다. 밸브는 왼손 엄지로 다룬다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2268번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "increases the tubing’s total length by a third",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 24613번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "increases the length of the overall instrument by one-third",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2153번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "extra tubing brought into play by a “trigger” operated by the left thumb",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 22691번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "engaged by a valve operated by the left thumb by means of a lever or trigger",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": {
+    "length_ratio": 1.333
+   },
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#comparison"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "counter_search": "찾은 말: 밸브 관의 길이를 달리 적은 말 / 범위: 받아 둔 본문 101개 / 결과: 2곳. 백과가 3피트(0.9 m)쯤이라고 적는다. 270 cm의 1/3과 맞는다"
+  },
+  {
+   "id": "TBF-I-003",
+   "layer": "physical",
+   "profile_field": "structure.valve_positions",
+   "tier": "T3",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브를 쓰면 반음 사이의 자리 간격이 더 멀어져, 쓸 수 있는 자리가 여섯이다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2440번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the slide has to move farther to create a half-step, so only 6 slide positions are possible with the trigger engaged",
+     "excerpt_type": "sentence",
+     "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY003",
+     "locator": "본문 238번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When a valve is used the slide positions are longer (farther) than on an instrument without a valve.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TR-PLAY003",
+     "locator": "본문 560번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "When set to F, the slide is reduced to six positions over the entire length of the slide.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 24674번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the distances between slide positions must also be one-third longer when the valve is engaged, resulting in only six positions available on the F slide",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": 6,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "blind": {
+     "question": "TB07",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#reread"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "TOR는 여섯 자리를 I~VII에서 V를 뺀 이름으로 부른다. Yamaha는 자리가 악기의 사양과 설정에 따라 달라 튜너로 확인하라고 한다",
+   "counter_search": "찾은 말: F 밸브를 쓸 때 일곱 자리 / 범위: 받아 둔 본문 101개 / 결과: 1곳. 일곱 자리가 다 된다는 말은 없다"
+  },
+  {
+   "id": "TBF-I-004",
+   "layer": "physical",
+   "profile_field": "range_gap_midi",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "B1(35)은 F 밸브만으로는 바로 나지 않는다. 밸브 관의 조율 슬라이드를 빼 두어야 한다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 4748번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "The pitch B1 cannot be played simply with the F attachment; it will create problems unless the player has an additional attachment or has time to reset the F attachment’s tuning slide before and after the note.",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 24844번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the F attachment cannot provide the low B♮1, but it usually has a sufficiently long tuning slide to lower it into E as required, which will provide B♮1 in a very long position.",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": [
+    35,
+    35
+   ],
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "blind": {
+     "question": "TB07",
+     "match": "same",
+     "ref": "docs/ike/trombone/blind.json"
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#reread"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(1번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "Yamaha는 밸브 관을 반음 낮춰 E 밸브로 쓸 수 있는 악기도 있고, 그때는 가장 낮은 음이 달라진다고 한다"
+  },
+  {
+   "id": "TBF-I-005",
+   "layer": "performance",
+   "profile_field": "techniques.alternate_positions",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브를 쓰면 일부 음은 먼 자리 대신 몸에 가까운 자리에서도 낼 수 있어, 자리를 고를 폭이 넓어진다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2768번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "making otherwise awkward passages easier and allowing for trigger trills",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-YAM-TR-STRUCTURE002",
+     "locator": "본문 1738번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the instrument can be played without having to use positions far from the body",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 22843번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "also creates the option of using alternate slide positions for some notes, which can be helpful for executing some difficult music passages or trills",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "approved",
+   "approved_value": "가능",
+   "conditions": [],
+   "wording_rev": 2,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#reread"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "approved",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: '일부 음'이라는 한정이 빠졌다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "notes": "어느 음이 어느 자리인지는 계산기가 이상적인 배음으로 센다"
+  },
+  {
+   "id": "TBF-I-006",
+   "layer": "performance",
+   "profile_field": "techniques.valve_trill",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브(트리거)를 써서 내는 트릴이 있다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 2813번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "allowing for trigger trills",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    },
+    {
+     "source_id": "SRC-WIKI-TROMBONE",
+     "locator": "본문 22918번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "which can be helpful for executing some difficult music passages or trills",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "note": "다른 자리를 고를 수 있어 트릴에 도움이 된다는 말이다"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 2,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "cannot_verify",
+    "ref": "docs/ike/trombone_f/review.json#reread"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "conditional",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 hold(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "status_change",
+     "from": "conditional",
+     "to": "held",
+     "reason": "비교 검토: 밸브 트릴을 직접 말하는 단체가 TOR 하나다. 백과의 말은 다른 자리의 이야기다",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "재검토 판정 hold(1번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "held",
+     "to": "held",
+     "reason": "재검토: 입술 트릴과의 비교는 인용문에 없어 뺐다. 보류는 그대로",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "technique": "valve_trill",
+   "hold_reason": "insufficient_sources",
+   "needed": "밸브로 내는 트릴을 직접 말하는 다른 단체 하나"
+  },
+  {
+   "id": "TBF-I-007",
+   "layer": "physical",
+   "profile_field": "techniques.glissando_limit",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "F 밸브를 쓴 슬라이드 글리산도는 완전4도(반음 5개)까지다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 7558번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "glisses using the F attachment can only cover a p4",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#comparison"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "F 밸브 글리산도의 폭을 직접 말하는 다른 비백과 단체 하나",
+   "notes": "여섯 자리(TBF-I-003)와 같은 배음 조건(TBN-I-025)에서 같은 값이 나온다. 직접 말한 단체는 하나다"
+  },
+  {
+   "id": "TBF-I-008",
+   "layer": "physical",
+   "profile_field": "physical_limits.pedal_tone",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "fact",
+   "statement": "F 밸브를 쓴 페달 톤은 이론으로는 C1까지 내려간다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-YAM-TR-PLAY003",
+     "locator": "본문 971번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "Theoretically, a tenorbass trombone should normally be capable of playing as low as C three octaves down from middle C (a minor seventh lower than pedal tone B♭).",
+     "excerpt_type": "sentence",
+     "found_by": "research",
+     "pitch_convention": "가운데 도에서 세 옥타브 아래 = C1(24)"
+    },
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 4643번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "Below G1 pedal tones become problematic for tenor trombones",
+     "excerpt_type": "sentence",
+     "found_by": "blind",
+     "pitch_convention": "scientific(C4 = 가운데 도). 나는 음"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#comparison"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "테너에서 F1 아래 페달 톤을 실제로 쓴다고 말하는 다른 단체",
+   "notes": "Yamaha도 이론이라고 적는다"
+  },
+  {
+   "id": "TBF-I-009",
+   "layer": "performance",
+   "profile_field": "techniques.mute_with_valve",
+   "tier": "T2",
+   "claim_type": "fact",
+   "nature": "limit",
+   "statement": "왼손으로 약음기를 다루는 동안에는 F 밸브를 쓸 수 없다.",
+   "scope": "F 밸브가 있는 테너 트롬본",
+   "basis": "direct",
+   "premises": [],
+   "evidence": [
+    {
+     "source_id": "SRC-TOR-TROMBONE",
+     "locator": "본문 7187번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "the trigger cannot be used when the left hand is occupied in the muting activity",
+     "excerpt_type": "sentence",
+     "found_by": "research"
+    }
+   ],
+   "conflicts": [],
+   "verdict": "held",
+   "approved_value": null,
+   "conditions": [],
+   "wording_rev": 1,
+   "review": {
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/trombone_f/review.json#comparison"
+   },
+   "history": [
+    {
+     "date": "2026-12-26",
+     "type": "created",
+     "from": null,
+     "to": "held",
+     "reason": "본 조사 1판",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "held",
+     "to": "held",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    }
+   ],
+   "hold_reason": "insufficient_sources",
+   "needed": "직접 말하는 다른 비백과 단체 하나",
+   "notes": "밸브를 왼손 엄지로 다룬다는 것(TBF-I-002)과 맞는다"
+  }
+ ]
+}

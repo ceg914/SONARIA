@@ -1,0 +1,10 @@
+packet.md에 F 밸브 테너 트롬본의 고친 주장과 규칙이 있다. 너는 이것을 만들거나 검토한 세션이 아니다. 고친 문장·조건·판정이 인용문과 앞뒤 문맥에 맞는지만 본다.
+
+- packet.md를 한 번 읽고 답한다. 다른 파일은 없다. 도구를 더 쓰지 않는다.
+- 트롬본은 적은 음이 그대로 난다. MIDI 60은 C4다.
+- 기준: T2는 단체 둘(하나 이상 비백과), T3은 비백과 단체 하나와 반대 탐색. 백과는 비백과가 아니다.
+- 규칙이 주장(자기 주장과 base_claims의 기본 테너 주장)보다 넓게 말하지 않는지 본다.
+- 사실을 잘못 전할 때만 restate, 근거가 모자라면 hold. 말투 취향은 agree로 한다.
+
+답은 JSON 하나다. 묶음에 있는 모든 주장 ID(TBF-I)와 규칙 ID(TBF-R)를 넣는다.
+{"claims": {"ID": {"verdict": "agree|restate|hold", "problem": "", "proposed_statement": "", "note": ""}}, "rules": {"ID": {"verdict": "agree|restate|weaken", "problem": "", "proposed_rule": ""}}}
