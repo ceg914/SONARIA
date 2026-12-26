@@ -1,0 +1,163 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "questions_sha256": "4e5f3b010dc8a9ae322e7a29907086e52770e64a473e4381fa62861820e00585",
+ "files_searched": 46,
+ "chars_all": 417793,
+ "chars_given": 60651,
+ "by_question": {
+  "E01": {
+   "found": 141,
+   "given": 7,
+   "files_with_hits": 43,
+   "given_files": [
+    "hug_bass_extended",
+    "hug_basses",
+    "hugm_index",
+    "phil_bass",
+    "st_03a",
+    "wiki_Double_bass",
+    "wiki_Violin_family"
+   ]
+  },
+  "E02": {
+   "found": 111,
+   "given": 7,
+   "files_with_hits": 39,
+   "given_files": [
+    "hug_bass_extended",
+    "hug_bass_range",
+    "hug_basses",
+    "hugm_index",
+    "phil_bass",
+    "tor_bass",
+    "wiki_String_harmonic"
+   ]
+  },
+  "E03": {
+   "found": 204,
+   "given": 7,
+   "files_with_hits": 38,
+   "given_files": [
+    "hug_bass_extended",
+    "hug_basses",
+    "hugm_extended",
+    "phil_bass",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "E04": {
+   "found": 140,
+   "given": 7,
+   "files_with_hits": 36,
+   "given_files": [
+    "st_02a",
+    "tor_string-basics",
+    "wiki_Double_bass",
+    "wiki_Double_stop",
+    "wiki_String_harmonic",
+    "wiki_String_section",
+    "wiki_Violin_family"
+   ]
+  },
+  "E05": {
+   "found": 79,
+   "given": 7,
+   "files_with_hits": 27,
+   "given_files": [
+    "tor_alternative-timbres",
+    "tor_bass",
+    "tor_left-hand-techniques",
+    "tor_right-hand-techniques",
+    "tor_string-basics",
+    "wiki_Double_bass",
+    "wiki_Violin_family"
+   ]
+  },
+  "E06": {
+   "found": 57,
+   "given": 7,
+   "files_with_hits": 25,
+   "given_files": [
+    "hug_basses",
+    "hugm_index",
+    "tor_bass",
+    "tor_left-hand-techniques",
+    "tor_right-hand-techniques",
+    "tor_string-basics",
+    "wiki_Double_bass"
+   ]
+  },
+  "E07": {
+   "found": 44,
+   "given": 7,
+   "files_with_hits": 25,
+   "given_files": [
+    "mymt_ranges",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "tor_left-hand-techniques",
+    "tor_right-hand-techniques",
+    "tor_string-basics",
+    "wiki_Double_bass"
+   ]
+  },
+  "E08": {
+   "found": 135,
+   "given": 7,
+   "files_with_hits": 37,
+   "given_files": [
+    "hug_bass_chords",
+    "hug_bass_extended",
+    "hug_basses",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "tor_left-hand-techniques",
+    "wiki_Thumb_position"
+   ]
+  },
+  "E09": {
+   "found": 107,
+   "given": 7,
+   "files_with_hits": 38,
+   "given_files": [
+    "hug_bass_extended",
+    "hug_bass_range",
+    "hug_basses",
+    "hugm_range",
+    "st_02a",
+    "tor_left-hand-techniques",
+    "wiki_Thumb_position"
+   ]
+  },
+  "E10": {
+   "found": 166,
+   "given": 7,
+   "files_with_hits": 41,
+   "given_files": [
+    "hug_bass_lefthand",
+    "hugm_lefthand",
+    "st_02b",
+    "st_03b",
+    "st_04a",
+    "tor_string-basics",
+    "wiki_String_harmonic"
+   ]
+  },
+  "E11": {
+   "found": 206,
+   "given": 7,
+   "files_with_hits": 39,
+   "given_files": [
+    "hug_basses",
+    "phil_bass",
+    "st_02a",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "tor_left-hand-techniques",
+    "wiki_Double_bass"
+   ]
+  }
+ }
+}

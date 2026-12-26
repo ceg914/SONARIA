@@ -1,0 +1,147 @@
+{
+ "schema": "ike.blind_questions.v3",
+ "instrument": "double_bass_c",
+ "profile_id": "profile.double_bass.orchestral_4_string_c_extension",
+ "date": "2026-12-26",
+ "criteria_version": "v4",
+ "subject": "저음 C 익스텐션을 단 표준 조율의 4현 더블베이스. 익스텐션이 없는 4현, 5현, 5도 조율의 이야기는 종류를 적고 섞지 않는다. 자료가 말하지 않으면 말하지 않는다고 적는다.",
+ "rules": [
+  "읽은 문서의 문장으로만 답한다. 기억은 근거가 아니다",
+  "답을 찾지 못하면 not_found로 둔다",
+  "근거마다 about을 적는다: bass(더블베이스를 이름으로 말하고 종류를 밝히지 않음), ext(저음 C 익스텐션), five(5현), solo(독주 조율), jazz(재즈·대중음악의 더블베이스), family(현악기·활현악기 전체), other(다른 악기). 문서가 더블베이스 문서라도 그 문장이 현악기 전체를 말하면 family",
+  "음높이는 옥타브 표기를 확인하고 scientific(C4=가운데 도=MIDI 60)으로 환산한다. 확인하지 못하면 환산하지 않고 원문대로 적는다",
+  "질문의 전제를 믿지 않는다. 자료가 반대로 말하면 그대로 적는다",
+  "질문마다 서로 다른 단체의 자료로 답한다. 서로 다르게 말하면 둘 다 적는다",
+  "'보통 그렇게 한다'와 '그 이상은 할 수 없다'를 구별해 nature에 convention, limit, fact 가운데 하나로 적는다",
+  "근거마다 about을 적는다. 음높이를 옮길 때 자료가 적는 음(written)을 말하는지 나는 음(sounding)을 말하는지 basis에 적는다. 자료가 밝히지 않으면 unknown"
+ ],
+ "snippets": {
+  "before": 140,
+  "after": 280,
+  "per_question": 7,
+  "per_group": 3,
+  "note": "낱말은 영어 정규식이고 대소문자를 가리지 않는다. 본문을 읽기 전에 정했다"
+ },
+ "questions": [
+  {
+   "id": "E01",
+   "tier": "T1",
+   "ask": "익스텐션을 단 악기에서 낼 수 있는 가장 낮은 음은 무엇인가? 자료의 옥타브 표기는 어느 방식인가?",
+   "words": [
+    "extension",
+    "low(est)? (C|string|note|pitch)",
+    "C1|C0|\\(C0\\)",
+    "Range"
+   ]
+  },
+  {
+   "id": "E02",
+   "tier": "T1",
+   "ask": "개방현은 무엇인가? 익스텐션을 달면 개방현의 조율이 바뀐다고 하는가, 줄이 늘어난다고 하는가?",
+   "words": [
+    "extension",
+    "strings? (are|is) tuned",
+    "open strings?",
+    "extends?"
+   ]
+  },
+  {
+   "id": "E03",
+   "tier": "T2",
+   "ask": "익스텐션 구간(보통 최저음 아래)의 음은 모두 반음마다 낼 수 있는가? 어떤 조건에서인가?",
+   "words": [
+    "chromatic",
+    "extension",
+    "E string",
+    "low C"
+   ]
+  },
+  {
+   "id": "E04",
+   "tier": "T3",
+   "ask": "익스텐션은 어떤 구조이고 어떻게 작동하는가?",
+   "words": [
+    "extension",
+    "finger ?board",
+    "scroll|peg|nut",
+    "capo|clamp|gate|stops?\\b"
+   ]
+  },
+  {
+   "id": "E05",
+   "tier": "T3",
+   "ask": "익스텐션의 종류에는 무엇이 있고 서로 어떻게 다른가?",
+   "words": [
+    "extension",
+    "machine|mechanical|lever|key(s|ed)",
+    "fingered|capo|gate",
+    "pull"
+   ]
+  },
+  {
+   "id": "E06",
+   "tier": "T2",
+   "ask": "익스텐션을 단 악기는 얼마나 흔한가? 모두에게 있다고 보아도 되는가?",
+   "words": [
+    "extension",
+    "professional",
+    "players? have|all players|expected",
+    "five[- ]string"
+   ]
+  },
+  {
+   "id": "E07",
+   "tier": "T2",
+   "ask": "악보에는 익스텐션 음을 어떻게 적는가? 익스텐션이 없는 연주자는 어떻게 하는가?",
+   "words": [
+    "extension",
+    "attachment",
+    "up (one|an) octave|octave (up|higher)",
+    "parenthes|optional|ossia|8va"
+   ]
+  },
+  {
+   "id": "E08",
+   "tier": "T2",
+   "ask": "익스텐션 음을 짚거나 그 구간을 드나들 때의 운지, 전환 시간, 빠르기의 제약은 무엇인가?",
+   "words": [
+    "extension",
+    "awkward|difficult|slow|cumbersome|time to",
+    "left hand|reach|stretch",
+    "shift"
+   ]
+  },
+  {
+   "id": "E09",
+   "tier": "T2",
+   "ask": "익스텐션 음과 다른 줄의 음으로 겹음을 낼 수 있는가?",
+   "words": [
+    "extension",
+    "double stops?",
+    "multiple stops|chords?"
+   ]
+  },
+  {
+   "id": "E10",
+   "tier": "T2",
+   "ask": "익스텐션 구간에서 글리산도, 트릴, 비브라토, 하모닉스를 할 수 있는가?",
+   "words": [
+    "extension",
+    "gliss|slide|portamento",
+    "trill|vibrato",
+    "harmonic"
+   ]
+  },
+  {
+   "id": "E11",
+   "tier": "T3",
+   "ask": "익스텐션을 쓰지 않을 때(닫았을 때) 가장 낮은 줄은 무엇이 되는가?",
+   "words": [
+    "extension",
+    "clos(e|ed)|lock|open position",
+    "E string",
+    "lowest string"
+   ]
+  }
+ ]
+}
