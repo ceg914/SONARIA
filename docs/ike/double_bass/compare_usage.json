@@ -1,0 +1,13 @@
+{
+ "label": "p2f_compare",
+ "started": "2026-12-26T04:30:44.413Z",
+ "seconds": 179,
+ "tool_uses": 13,
+ "permission_denials": [],
+ "responses": 5,
+ "start_context": 6527,
+ "last_context": 104607,
+ "new_tokens": 116275,
+ "output_tokens": 29758,
+ "cache_read": 228819
+}

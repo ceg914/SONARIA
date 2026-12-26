@@ -4,12 +4,17 @@
  "instrument": "double_bass",
  "profile_id": "profile.double_bass.orchestral_4_string",
  "default_subject": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
- "revision": 1,
+ "revision": 2,
  "revision_history": [
   {
    "revision": 1,
    "date": "2026-12-26",
    "what": "본 조사 1판. 비교 검토 전"
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-26",
+   "what": "비교 검토 반영: DBS-I-008, DBS-I-010, DBS-I-018, DBS-I-021, DBS-I-028, DBS-I-033, DBS-I-035, DBS-I-046, DBS-I-050, DBS-I-078, DBS-I-026, DBS-I-073, DBS-I-076"
   }
  ],
  "baseline": {
@@ -627,13 +632,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D01",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -643,6 +650,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -685,13 +702,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D01",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -701,6 +720,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -755,13 +784,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D02",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -771,6 +802,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -835,13 +876,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D03",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -851,6 +894,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -914,13 +967,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D04",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -930,6 +985,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1073,10 +1138,12 @@
    "verdict": "approved",
    "approved_value": "낮은음자리표",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1088,6 +1155,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 문장은 맞지만 근거 [1]의 ST-03A 인용 'C1-A4 … getting smaller … Reads in Bass clef'는 첼로 항목이다. 더블베이스의 근거로 쓸 수 없다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "보통 낮은음자리표로 적고, 높은 음에는 테너나 높은음자리표를 쓰기도 한다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "낮은음자리표",
+      "conditions": []
+     },
+     "previous_statement": "보통 낮은음자리표로 적고, 높은 음에는 테너나 높은음자리표를 쓰기도 한다."
     }
    ],
    "counter_search": "찾은 말: 다른 음자리표 / 범위: 받아 둔 본문 64개 / 결과: 21곳. 테너·높은음자리표는 높은 음역이나 독주에 쓴다. 기본이 다르다는 말은 없다"
@@ -1138,8 +1232,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1149,6 +1245,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1162,7 +1268,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "활로 켜는 현악기 가운데 가장 크고 가장 낮다.",
+   "statement": "관현악의 현악기 가운데 가장 크고 가장 낮다.",
    "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
    "basis": "direct",
    "premises": [],
@@ -1188,12 +1294,14 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "가장 큰 활현악기",
+   "approved_value": "관현악에서 가장 큰 현악기",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1205,6 +1313,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: '활로 켜는 현악기 가운데' 가장 크고 낮다고 했지만, 위키백과는 옥토베이스 같은 드문 예외를 빼고 현대 관현악에서 그렇다고 한정한다. HyperPhysics도 관현악 현악부에 한해 말한다. TOR의 'bowed strings'만으로 넓게 적으면 이 반대 근거와 부딪친다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "활로 켜는 현악기 가운데 가장 크고 가장 낮다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "가장 큰 활현악기",
+      "conditions": []
+     },
+     "previous_statement": "활로 켜는 현악기 가운데 가장 크고 가장 낮다."
     }
    ],
    "counter_search": "찾은 말: 더 크거나 낮은 활현악기 / 범위: 받아 둔 본문 64개 / 결과: 35곳. 관현악 현악기 가운데 다른 것을 드는 말은 없다"
@@ -1241,8 +1376,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1252,6 +1389,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1292,8 +1439,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1303,6 +1452,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1337,8 +1496,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1348,6 +1509,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1394,8 +1565,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1405,6 +1578,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1462,13 +1645,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D03",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1478,6 +1663,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1527,8 +1722,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1538,6 +1735,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1596,7 +1803,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "5현은 줄을 하나 더해 음역을 아래로 넓힌 악기다.",
+   "statement": "5현은 줄을 하나 더한 악기로, 보통 낮은 줄을 더해 음역을 아래로 넓힌다. 드물게 높은 줄을 더하기도 한다.",
    "scope": "5현",
    "basis": "direct",
    "premises": [],
@@ -1626,15 +1833,17 @@
    "conditions": [
     "5현 악기일 때만. 다섯째 줄의 음은 정하지 않는다(DBS-I-019)"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D03",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1646,6 +1855,35 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: 5현은 아래로 넓힌 악기라고 단정했다. 같은 자료의 바로 다음 문장에 드물게 위에 높은 C현을 더한다는 예외가 있다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "5현은 줄을 하나 더해 음역을 아래로 넓힌 악기다.",
+      "scope": "5현",
+      "approved_value": "아래로 넓힘",
+      "conditions": [
+       "5현 악기일 때만. 다섯째 줄의 음은 정하지 않는다(DBS-I-019)"
+      ]
+     },
+     "previous_statement": "5현은 줄을 하나 더해 음역을 아래로 넓힌 악기다."
     }
    ]
   },
@@ -1741,13 +1979,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D23",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1757,6 +1997,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -1769,7 +2019,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "독주 조율에는 더 가는 전용 줄을 쓴다.",
+   "statement": "독주 조율에는 보통 더 가는 전용 줄을 쓴다.",
    "scope": "독주 조율",
    "basis": "direct",
    "premises": [],
@@ -1799,10 +2049,12 @@
    "conditions": [
     "독주 조율을 고를 때만"
    ],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1814,6 +2066,35 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토: '더 가는 전용 줄을 쓴다'는 단정이다. 위키백과는 '대체로 더 가늘다', '자주 다른 줄 세트를 쓴다'고 한다. TOR만 필요하다고 말한다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "독주 조율에는 더 가는 전용 줄을 쓴다.",
+      "scope": "독주 조율",
+      "approved_value": "더 가는 줄",
+      "conditions": [
+       "독주 조율을 고를 때만"
+      ]
+     },
+     "previous_statement": "독주 조율에는 더 가는 전용 줄을 쓴다."
     }
    ]
   },
@@ -1925,13 +2206,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D05",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -1941,6 +2224,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2092,17 +2385,19 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "개방현을 하나 넣는다",
+   "approved_value": "개방현을 하나 넣기를 권함(없어도 되지만 까다롭다는 자료가 있음)",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D06",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2114,6 +2409,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 배포되는 값이 조건 없는 한계처럼 읽힌다(release 의견)",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "개방현이 하나 낀 겹음을 권한다. TOR은 개방현이 없어도 되지만 까다롭다고 하고, Stevens는 개방현이 있어야 한다고 한다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "개방현을 하나 넣는다",
+      "conditions": []
+     },
+     "previous_statement": "개방현이 하나 낀 겹음을 권한다. TOR은 개방현이 없어도 되지만 까다롭다고 하고, Stevens는 개방현이 있어야 한다고 한다."
     }
    ]
   },
@@ -2170,7 +2492,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "합주에서 화음은 나누어(divisi) 맡긴다. TOR은 합주 악구에서 한 사람이 켜는 세 음과 네 음 화음을 피하라고 한다.",
+   "statement": "Hugill은 합주에서 화음을 나누어(divisi) 맡긴다고 한다. TOR은 합주 악구에서 한 사람이 켜는 세 음과 네 음 화음을 피하라고 한다.",
    "scope": "관현악 합주",
    "basis": "direct",
    "premises": [],
@@ -2192,16 +2514,27 @@
      "excerpt": "Triple and quadruple stop should be avoided for ensemble passages, though they are possible for solo playing if a “crunchy” sound is desired.",
      "excerpt_type": "sentence",
      "found_by": "blind"
+    },
+    {
+     "source_id": "SRC-TOR-STRING-BASICS",
+     "locator": "본문 3336번째 글자부터",
+     "read": "full",
+     "supports": "partial",
+     "excerpt": "If string multiple stops should not be divided, write non div",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": "나누어 연주",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0
+    "wording_rev": 1,
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2213,6 +2546,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 첫 문장 '화음은 나누어 맡긴다'는 Hugill의 말인데 이름이 없고 예외 없는 관습처럼 읽힌다. TOR의 활현악 일반 설명에는 나누지 않는 겹음을 non div.로 적는 길이 있다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "합주에서 화음은 나누어(divisi) 맡긴다. TOR은 합주 악구에서 한 사람이 켜는 세 음과 네 음 화음을 피하라고 한다.",
+      "scope": "관현악 합주",
+      "approved_value": "나누어 연주",
+      "conditions": []
+     },
+     "previous_statement": "합주에서 화음은 나누어(divisi) 맡긴다. TOR은 합주 악구에서 한 사람이 켜는 세 음과 네 음 화음을 피하라고 한다."
     }
    ]
   },
@@ -2306,13 +2666,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D07",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2322,6 +2684,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2364,13 +2736,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D07",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2380,6 +2754,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2443,7 +2827,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "아주 높은 음역에서는 엄지로 줄을 누르는 엄지 포지션을 쓴다.",
+   "statement": "아주 높은 음역에서는 엄지로 줄을 누르는 엄지 포지션을 쓸 수 있다.",
    "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
    "basis": "direct",
    "premises": [],
@@ -2481,15 +2865,17 @@
    "verdict": "approved",
    "approved_value": "높은 음역의 엄지 포지션",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D08",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2501,6 +2887,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: TOR은 최고 음역에서 엄지 포지션을 '쓸 수 있다'고만 한다. Hugill은 포지션 이름만 늘어놓고 음역을 말하지 않는다. '쓴다'는 근거보다 강하다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "아주 높은 음역에서는 엄지로 줄을 누르는 엄지 포지션을 쓴다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "높은 음역의 엄지 포지션",
+      "conditions": []
+     },
+     "previous_statement": "아주 높은 음역에서는 엄지로 줄을 누르는 엄지 포지션을 쓴다."
     }
    ],
    "technique": "thumb_position",
@@ -2564,7 +2977,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "빠른 악구는 또렷하게 들리기 어렵다. TOR은 활현악기 가운데 가장 덜 민첩하다고 하면서도 뛰어난 연주자는 빠른 악구를 할 수 있다고 한다.",
+   "statement": "Stevens는 빠른 악구가 흐려진다고 한다. TOR은 활현악기 가운데 가장 덜 민첩하다고 하면서도 뛰어난 연주자는 빠른 악구를 할 수 있다고 한다.",
    "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
    "basis": "direct",
    "premises": [],
@@ -2608,17 +3021,19 @@
    ],
    "conflicts": [],
    "verdict": "approved",
-   "approved_value": "빠르면 흐려지기 쉬움",
+   "approved_value": "Stevens: 빠르면 흐려짐. TOR: 가장 덜 민첩함",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D21",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2630,6 +3045,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: '빠른 악구는 또렷하게 들리기 어렵다'를 직접 말한 곳은 Stevens 하나다. TOR의 '가장 덜 민첩하다'는 또렷함에 대한 말이 아니다. 단체 이름이 필요하다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "빠른 악구는 또렷하게 들리기 어렵다. TOR은 활현악기 가운데 가장 덜 민첩하다고 하면서도 뛰어난 연주자는 빠른 악구를 할 수 있다고 한다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "빠르면 흐려지기 쉬움",
+      "conditions": []
+     },
+     "previous_statement": "빠른 악구는 또렷하게 들리기 어렵다. TOR은 활현악기 가운데 가장 덜 민첩하다고 하면서도 뛰어난 연주자는 빠른 악구를 할 수 있다고 한다."
     }
    ]
   },
@@ -2680,13 +3122,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D09",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2696,6 +3140,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2902,13 +3356,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D22",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2918,6 +3374,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -2960,13 +3426,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D22",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -2976,6 +3444,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3030,13 +3508,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D22",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3046,6 +3526,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3093,8 +3583,10 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0
+    "state": "reviewed",
+    "wording_rev": 1,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3104,6 +3596,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3155,13 +3657,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D11",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3171,6 +3675,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3213,13 +3727,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D11",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3229,6 +3745,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3241,7 +3767,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "긴 이음줄이 한 활에 들어가는지는 빠르기와 셈여림에 달렸다. 활이 짧아 한 활의 시간이 더 짧다.",
+   "statement": "긴 이음줄이 한 활에 들어가는지는 셈여림에 달렸고, Stevens는 현악기 일반에 대해 빠르기도 든다. TOR은 첼로와 베이스가 활이 짧아 같은 셈여림에서 한 활의 시간이 더 짧다고 한다.",
    "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
    "basis": "direct",
    "premises": [],
@@ -3270,15 +3796,17 @@
    "verdict": "approved",
    "approved_value": "빠르기와 셈여림에 달림",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D11",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3290,6 +3818,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: '빠르기'는 Stevens의 현악 일반 설명에만 있다. '활이 짧아 한 활의 시간이 더 짧다'는 TOR(첼로와 베이스)만 말한다. 둘 다 단체 이름이 없다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "긴 이음줄이 한 활에 들어가는지는 빠르기와 셈여림에 달렸다. 활이 짧아 한 활의 시간이 더 짧다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "빠르기와 셈여림에 달림",
+      "conditions": []
+     },
+     "previous_statement": "긴 이음줄이 한 활에 들어가는지는 빠르기와 셈여림에 달렸다. 활이 짧아 한 활의 시간이 더 짧다."
     }
    ]
   },
@@ -3321,13 +3876,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D13",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3337,6 +3894,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3372,13 +3939,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D13",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3388,6 +3957,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3432,13 +4011,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D13",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3448,6 +4029,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3462,7 +4053,7 @@
    "tier": "T3",
    "claim_type": "fact",
    "nature": "fact",
-   "statement": "스타카토는 활을 번갈아 짧게 켜는 것이다.",
+   "statement": "스타카토는 음을 짧게 끊어 켜는 것이다. 이음줄이 없으면 활을 번갈아 켜고, 이음줄 안의 스타카토는 TOR에 따르면 한 활에 끊어 켠다.",
    "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
    "basis": "direct",
    "premises": [],
@@ -3475,21 +4066,32 @@
      "excerpt": "staccato short notes staccato Alternate bows",
      "excerpt_type": "sentence",
      "found_by": "research"
+    },
+    {
+     "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
+     "locator": "본문 8580번째 글자부터",
+     "read": "full",
+     "supports": "yes",
+     "excerpt": "slurred staccatos are performed in the same bow",
+     "excerpt_type": "sentence",
+     "found_by": "research"
     }
    ],
    "conflicts": [],
    "verdict": "approved",
    "approved_value": "짧게 끊음",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D13",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3501,6 +4103,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 스타카토를 '활을 번갈아' 켜는 것으로만 정의했다. TOR은 이음줄 안의 스타카토를 같은 활로 켠다고 한다. 번갈아 켠다는 것은 Hugill 표의 설명이다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "스타카토는 활을 번갈아 짧게 켜는 것이다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "짧게 끊음",
+      "conditions": []
+     },
+     "previous_statement": "스타카토는 활을 번갈아 짧게 켜는 것이다."
     }
    ],
    "technique": "staccato",
@@ -3534,13 +4163,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D13",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3550,6 +4181,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3585,13 +4226,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D13",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3601,6 +4244,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3645,13 +4298,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D12",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3661,6 +4316,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3695,13 +4360,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D12",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3711,6 +4378,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3745,13 +4422,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D16",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3761,6 +4440,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3796,13 +4485,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D20",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3812,6 +4503,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3847,13 +4548,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D20",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3863,6 +4566,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3910,13 +4623,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D20",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -3926,6 +4641,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -3984,13 +4709,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D14",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4000,6 +4727,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4044,13 +4781,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D14",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4060,6 +4799,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4213,13 +4962,15 @@
    ],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D15",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4229,6 +4980,16 @@
      "to": "conditional",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4332,13 +5093,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D19",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4348,6 +5111,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4511,13 +5284,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D18",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4527,6 +5302,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4571,13 +5356,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D18",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4587,6 +5374,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4622,13 +5419,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D16",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4638,6 +5437,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4673,13 +5482,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D16",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4689,6 +5500,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4740,13 +5561,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D17",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4756,6 +5579,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -4812,17 +5645,19 @@
     }
    ],
    "verdict": "approved",
-   "approved_value": "잘 남",
+   "approved_value": "바이올린·비올라보다 잘 남",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D17",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4834,6 +5669,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 배포되는 값에 견주는 대상이 없었다(release 의견)",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "자연 하모닉스는 바이올린이나 비올라보다 잘 난다. 줄이 길고 굵기 때문이다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "잘 남",
+      "conditions": []
+     },
+     "previous_statement": "자연 하모닉스는 바이올린이나 비올라보다 잘 난다. 줄이 길고 굵기 때문이다."
     }
    ]
   },
@@ -4930,13 +5792,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D17",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -4946,6 +5810,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -5002,17 +5876,19 @@
     }
    ],
    "verdict": "approved",
-   "approved_value": "피함",
+   "approved_value": "관현악에서는 피함",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D17",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -5024,6 +5900,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: 배포되는 값에 범위가 없었다(release 의견)",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "관현악에서는 인공 하모닉스를 피한다. TOR은 독주 문헌에는 나온다고 한다.",
+      "scope": "관현악",
+      "approved_value": "피함",
+      "conditions": []
+     },
+     "previous_statement": "관현악에서는 인공 하모닉스를 피한다. TOR은 독주 문헌에는 나온다고 한다."
     }
    ]
   },
@@ -5064,13 +5967,15 @@
    "conditions": [],
    "wording_rev": 1,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 0,
+    "state": "reviewed",
+    "wording_rev": 1,
     "blind": {
      "question": "D20",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -5080,6 +5985,16 @@
      "to": "approved",
      "reason": "본 조사 1판",
      "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 agree(1번째 문장)",
+     "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
     }
@@ -5094,7 +6009,7 @@
    "tier": "T2",
    "claim_type": "fact",
    "nature": "convention",
-   "statement": "약음기를 달고 떼는 데 몇 초가 든다. Hugill은 5초쯤, TOR은 활현악기 전체에 대고 달 때 4초, 뗄 때 2초를 비우라고 한다.",
+   "statement": "약음기를 달고 떼는 데 몇 초가 든다. Hugill은 5초쯤을, TOR은 활현악기 전체에 대고 어림으로 달 때 적어도 4초, 뗄 때 2초를 비우라고 한다.",
    "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
    "basis": "direct",
    "premises": [],
@@ -5127,15 +6042,17 @@
    "verdict": "approved",
    "approved_value": "몇 초",
    "conditions": [],
-   "wording_rev": 1,
+   "wording_rev": 2,
    "review": {
     "state": "unreviewed",
-    "wording_rev": 0,
+    "wording_rev": 1,
     "blind": {
      "question": "D20",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
-    }
+    },
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#comparison"
    },
    "history": [
     {
@@ -5147,6 +6064,33 @@
      "by": "본 조사 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토 판정 restate(1번째 문장)",
+     "by": "비교 검토 세션",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "restated",
+     "from": "approved",
+     "to": "approved",
+     "reason": "비교 검토: TOR의 숫자는 '적어도' 4초, 뗄 때 2초이고 약음기 종류에 따라 다르다는 어림 규칙이다. 하한이라는 말이 빠졌다.",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "statement": "약음기를 달고 떼는 데 몇 초가 든다. Hugill은 5초쯤, TOR은 활현악기 전체에 대고 달 때 4초, 뗄 때 2초를 비우라고 한다.",
+      "scope": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
+      "approved_value": "몇 초",
+      "conditions": []
+     },
+     "previous_statement": "약음기를 달고 떼는 데 몇 초가 든다. Hugill은 5초쯤, TOR은 활현악기 전체에 대고 달 때 4초, 뗄 때 2초를 비우라고 한다."
     }
    ]
   }
