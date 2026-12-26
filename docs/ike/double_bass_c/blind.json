@@ -1,0 +1,333 @@
+{
+ "answers": [
+  {
+   "question": "E01",
+   "status": "answered",
+   "answer": "익스텐션을 달면 최저음은 C1(scientific, 나는 음)이다. Philharmonia는 'sounding as follows'라고 밝히고 G2, D2, A1, E1에 이어 C1을 적는다. 백과는 첼로 최저음보다 한 옥타브 아래라고 하며, 드물게 B0로 조율하는 경우도 적는다. Stevens 자료는 'c3=mid'(가운데 도=C3) 표기로 (C0)를 적는데, 이 표기로 환산하면 C1이다. Philharmonia의 C1이 scientific인지는 문장에 명시돼 있지 않다. 백과가 '가운데 도보다 세 옥타브와 반음 아래'를 B로 설명한 문장과는 맞는다.",
+   "evidence": [
+    {
+     "file": "phil_bass.txt",
+     "excerpt": "The addition of a low C extension can take the lowest string down to C1.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": "바로 앞 문장이 'sounding as follows: G2, D2, A1, E1'이다. hug_basses, hugm_index도 같은 단체의 같은 문장이다."
+    },
+    {
+     "file": "st_03a.txt",
+     "excerpt": "1. Clef, Range (C0) E0-G3 (c3=mid) (note adler uses c4=mid)",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": "괄호의 C0를 익스텐션이라고 이 줄에서 말하지는 않는다. 다음에 'SOUNDS OCTAVE LOWER'가 있지만 음역 표기가 기보음인지 실음인지는 밝히지 않는다."
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "The lowest string is typically tuned down to C1, an octave below the lowest note on the cello",
+     "about": "ext",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": "첼로와의 비교이며 basis를 직접 밝히지는 않는다."
+    }
+   ],
+   "conflicts": "옥타브 표기 방식이 다르다. Stevens는 c3=mid이고 같은 문서가 Adler는 c4=mid라고 적는다. 백과는 보통 C1이지만 드물게 B0라고 한다.",
+   "not_directly_stated": "Philharmonia 페이지는 옥타브 표기 방식의 이름을 밝히지 않는다."
+  },
+  {
+   "question": "E02",
+   "status": "answered",
+   "answer": "기본 개방현은 낮은 쪽부터 E1–A1–D2–G2(실음, 4도 조율)이다. 익스텐션은 줄을 늘리는(추가하는) 장치가 아니다. 가장 낮은 줄의 음역 또는 길이를 아래로 늘린다. 백과는 그 줄을 보통 C1으로 '조율해 내린다'고 하고, Extreme Orchestration은 개방현의 길이가 길어진다고 한다. 나머지 세 줄의 조율이 바뀐다는 말은 없다.",
+   "evidence": [
+    {
+     "file": "phil_bass.txt",
+     "excerpt": "its strings are tuned in fourths, sounding as follows: G2, D2, A1, E1.",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "sounding",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "By flipping a stopping apparatus by the nut, the length of the open string becomes longer, allowing for all chromatic pitches above low C.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "It extends the fingerboard under the lowest string and gives an additional four semitones of downward range.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    }
+   ],
+   "conflicts": "표현의 초점이 다르다(길이가 길어짐, 지판 연장, C1으로 조율). Stevens는 '(C)-E-A-D-G'로 괄호 표기만 한다.",
+   "not_directly_stated": "'줄 수는 그대로 4개'라고 못 박은 문장은 보지 못했다. 다만 백과는 익스텐션이 달린 4현이라고 적는다."
+  },
+  {
+   "question": "E03",
+   "status": "answered",
+   "answer": "Extreme Orchestration은 너트 옆 정지 장치를 젖히면 낮은 C 위의 모든 반음을 낼 수 있다고 한다. 백과는 4반음(C–E♭과 E 사이)이 늘어난다고 하며, 손으로 짚는 방식이나 C♯, D, E♭, E를 막는 기계식 '손가락'으로 낸다. 조건은 익스텐션 장착, 정지 장치를 연 상태, 해당 음을 손 또는 장치로 짚는 것이다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "By flipping a stopping apparatus by the nut, the length of the open string becomes longer, allowing for all chromatic pitches above low C.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "A low-C extension with wooden mechanical \"fingers\" that stop the string at C♯, D, E♭, or E.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": "사진 설명으로 보이는 문장"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "빠른 반음계 진행까지 자유롭다는 말은 없다. 제약은 E08을 볼 것."
+  },
+  {
+   "question": "E04",
+   "status": "answered",
+   "answer": "악기 머리에 덧붙인 지판 조각이 최저현 아래쪽 지판을 연장해 4반음을 더 준다. 너트 쪽 정지 장치(게이트나 '손가락')를 닫으면 E에서 막히고, 열면 줄의 진동 길이가 길어진다. 음은 손으로 직접 짚거나, 나무 게이트 또는 레버로 움직이는 금속 '손가락'으로 낸다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "By flipping a stopping apparatus by the nut, the length of the open string becomes longer, allowing for all chromatic pitches above low C.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "This is an extra section of fingerboard mounted on the head of the bass.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "줄이 페그박스나 스크롤 쪽에서 어떻게 지나가는지(도르래 등)는 확인한 문장이 없다."
+  },
+  {
+   "question": "E05",
+   "status": "answered",
+   "answer": "백과 기준으로 세 가지다. (1) 손가락식: E 음용 잠금 너트(게이트) 말고는 장치가 없고, 스크롤 아래로 손을 뻗어 짚는다. 음정을 조절할 수 있고 금속 소음이 없지만 빠른 교대가 어렵다. (2) 나무 '손가락'·게이트식: C♯, D, E♭, E를 잠가 둘 수 있어 반복되는 페달음에 유용하다. (3) 기계식(machine): 일반 지판 옆 레버가 익스텐션의 금속 '손가락'을 원격으로 누른다. 음을 잠글 수 있지만 금속 딸깍 소리가 날 수 있다.",
+   "evidence": [
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "In the simplest mechanical extensions, there are no mechanical aids attached to the fingerboard extension except a locking nut or \"gate\" for the E note.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "The simplest type of mechanical aid is the use of wooden \"fingers\" or \"gates\" that can be closed to press the string down and fret the C♯, D, E♭, or E notes.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "which remotely activate metal \"fingers\" on the extension fingerboard.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": "machine 레버 방식"
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "백과 외 단체에서는 종류 구분을 찾지 못했다."
+  },
+  {
+   "question": "E06",
+   "status": "answered",
+   "answer": "모두에게 있다고 보면 안 된다. Extreme Orchestration은 대학·전문 오케스트라에는 보통 적어도 몇 대는 있지만 모든 연주자가 가졌다고 기대할 수 없다고 한다. 백과는 전문 오케스트라 연주자 대부분이 C 익스텐션 달린 4현을 쓴다고 한다. 5현을 쓰는 곳도 있으며 이는 익스텐션과 다른 종류다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "It cannot be expected that all players have this, but in a college or professional orchestra, there are usually at least a few basses with this attachment.",
+     "about": "ext",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Most professional orchestral players use four-string double basses with a C extension.",
+     "about": "ext",
+     "nature": "convention",
+     "basis": "",
+     "note": "원문에 각주 [28]이 있다."
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Several major European orchestras use basses with a fifth string.",
+     "about": "five",
+     "nature": "convention",
+     "basis": "",
+     "note": ""
+    }
+   ],
+   "conflicts": "보급 정도가 다르다. Extreme Orchestration은 '적어도 몇 대', 백과는 '전문 연주자 대부분'이다. 지역이나 시점의 차이는 확인할 수 없다.",
+   "not_directly_stated": "비율 수치는 없다."
+  },
+  {
+   "question": "E07",
+   "status": "answered",
+   "answer": "더블베이스는 실음보다 한 옥타브 높게 적는다. Extreme Orchestration은 익스텐션 음역을 쓸 때 낮은 옥타브 음은 괄호로, 높은 옥타브 음은 보통 음표머리로 함께 적으라고 한다. 익스텐션이 없는 연주자는 알아서 한 옥타브 올린다. 백과는 낮은 E 아래 음을 옥타브 올리거나, 어색하면 악구 전체를 올리는 방법, 또는 E현을 D나 C까지 내려 조율하는 방법을 든다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "When performers without the attachment see these extended pitches, they automatically take the pitches up one octave, but to be clear, write the lower octave pitches in parenthesis, and the upper octave tones with normal noteheads.",
+     "about": "ext",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "notes below \"E\" an octave higher or if this sounds awkward, the entire passage may be transposed up an octave.",
+     "about": "bass",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": "문장 앞부분은 옮기지 않았다."
+    },
+    {
+     "file": "phil_bass.txt",
+     "excerpt": "The bass sounds an octave lower than written",
+     "about": "bass",
+     "nature": "fact",
+     "basis": "written",
+     "note": "익스텐션에 한정한 말이 아니다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "익스텐션 사용을 지시하는 별도 기호나 문구는 확인하지 못했다."
+  },
+  {
+   "question": "E08",
+   "status": "partial",
+   "answer": "손가락식 익스텐션은 익스텐션의 저음과 일반 지판 음을 빠르게 번갈아 내기(예: G1과 D1) 어려울 수 있고, 손을 스크롤 아래 쪽으로 뻗어야 한다. 게이트나 machine은 음을 잠가 둘 수 있으나, machine은 금속 소음이 날 수 있다. 전환에 필요한 시간(초)이나 빠르기 수치는 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "The disadvantage of the \"fingered\" extension is that it can be hard to perform rapid alternations between low notes on the extension and notes on the regular fingerboard, such as a bassline that quickly alternates between G1 and D1.",
+     "about": "ext",
+     "nature": "limit",
+     "basis": "unknown",
+     "note": "'hard'이지 불가능하다는 말은 아니다."
+    },
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "To play the extension notes, the player reaches back over the area under the scroll to press the string to the fingerboard.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "",
+     "note": "손가락식에 한한다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "장치를 여닫는 데 필요한 시간, 구체적 운지 번호, 템포 상한은 말하지 않는다. Extreme Orchestration의 '높은 포지션 도약은 위험하다'는 말은 익스텐션 이야기가 아니어서 쓰지 않았다."
+  },
+  {
+   "question": "E09",
+   "status": "partial",
+   "answer": "익스텐션 음이 들어가는 겹음을 직접 다룬 문장은 찾지 못했다. 일반 규칙만 있다. 겹음은 인접한 두 줄에서 내야 하고, 베이스에서는 개방현이 하나도 없는 겹음이 까다롭다(Extreme Orchestration). Stevens는 베이스 겹음에 개방현이 반드시 있어야 한다고 더 강하게 적는다. 이 규칙이 익스텐션 음에 어떻게 적용되는지는 확인할 수 없다.",
+   "evidence": [
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "double stops that don’t incorporate at least one open string are tricky.",
+     "about": "bass",
+     "nature": "limit",
+     "basis": "",
+     "note": ""
+    },
+    {
+     "file": "st_02a.txt",
+     "excerpt": "c. On Bass must include open string.",
+     "about": "bass",
+     "nature": "limit",
+     "basis": "",
+     "note": "강의 개요의 한 항목"
+    },
+    {
+     "file": "tor_left-hand-techniques.txt",
+     "excerpt": "must be played on adjacent strings.",
+     "about": "family",
+     "nature": "limit",
+     "basis": "",
+     "note": "주어는 겹음의 두 음높이"
+    }
+   ],
+   "conflicts": "개방현 없는 겹음을 Extreme Orchestration은 '까다롭다'고 하고, Stevens는 '개방현을 포함해야 한다'고 한다.",
+   "not_directly_stated": "익스텐션을 열거나 게이트를 잠갔을 때 그 음이 개방현처럼 겹음에 쓰일 수 있는지는 말하지 않는다."
+  },
+  {
+   "question": "E10",
+   "status": "partial",
+   "answer": "글리산도만 직접 언급이 있다. 기계식이나 게이트의 '손가락'으로 음을 잠그거나 누른 상태에서는 글리산도와 미분음 조절이 쉽지 않고, 손가락식에서는 가능하다. 익스텐션 구간의 트릴, 비브라토, 하모닉스에 대해서는 찾지 못했다.",
+   "evidence": [
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "Once a mechanical \"finger\" of the wooden \"finger\" extension or the metal \"finger\" machine extension is locked down or depressed, it is not easy to make microtonal pitch adjustments or glissando effects, as is possible with a hand-fingered extension.",
+     "about": "ext",
+     "nature": "limit",
+     "basis": "",
+     "note": "'not easy'이다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "트릴, 비브라토, 하모닉스는 말하지 않는다. '베이스의 자연 하모닉스가 쉽다'는 일반 문장은 익스텐션 구간 근거가 아니다."
+  },
+  {
+   "question": "E11",
+   "status": "partial",
+   "answer": "장치를 닫으면 최저현은 E(E1)로 쓰인다고 읽을 수 있다. 백과는 낮은 E까지만 내려가는 관현악 악구에서는 너트의 '손가락'을 보통 닫는다고 한다. 손가락식에는 E용 게이트가 있다. '닫으면 E1이 된다'고 그대로 말한 문장은 없어 추론이다.",
+   "evidence": [
+    {
+     "file": "wiki_Double_bass.txt",
+     "excerpt": "For orchestral passages which only go down to a low E, the \"finger\" at the nut is usually closed.",
+     "about": "ext",
+     "nature": "convention",
+     "basis": "unknown",
+     "note": ""
+    },
+    {
+     "file": "tor_bass.txt",
+     "excerpt": "By flipping a stopping apparatus by the nut, the length of the open string becomes longer, allowing for all chromatic pitches above low C.",
+     "about": "ext",
+     "nature": "fact",
+     "basis": "unknown",
+     "note": "젖히기 전에는 더 짧다는 뜻이지만 닫힌 음높이는 적지 않는다."
+    }
+   ],
+   "conflicts": "",
+   "not_directly_stated": "닫았을 때의 최저음을 E1이라고 명시한 문장은 확인하지 못했다."
+  }
+ ],
+ "extra_searches": [
+  "백과 더블베이스 문서: extension, gate, locked, closed, lever, machine",
+  "tor·st·hug·mymt·unsw·hyp: C extension, low C, attachment",
+  "E0, C0, c3=mid, middle C",
+  "tor_bass: attachment, harmonic, double stop",
+  "저음·개방현과 trill, vibrato, gliss, harmonic, chord의 조합",
+  "tor_left-hand-techniques: adjacent strings, open string"
+ ],
+ "wanted": [
+  "익스텐션 제작자나 연주자가 쓴 운지·전환 해설: 장치 여닫기 시간과 빠르기 제약(E08)의 근거가 백과뿐이다.",
+  "익스텐션 구간의 트릴·비브라토·하모닉스·겹음을 다룬 관현악법 자료(E09, E10)",
+  "익스텐션 종류를 설명하는 백과 외 자료(E05)",
+  "Philharmonia의 extension 영상(st_02a가 가리키는 extension.mov)의 설명 글: 구조와 작동(E04) 확인용"
+ ]
+}

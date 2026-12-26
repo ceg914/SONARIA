@@ -1,0 +1,13 @@
+{
+ "label": "p2f1_blind",
+ "started": "2026-12-26T05:27:36.786Z",
+ "seconds": 62,
+ "tool_uses": 11,
+ "permission_denials": [],
+ "responses": 7,
+ "start_context": 4981,
+ "last_context": 45182,
+ "new_tokens": 44994,
+ "output_tokens": 10313,
+ "cache_read": 150058
+}

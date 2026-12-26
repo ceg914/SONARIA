@@ -127,3 +127,14 @@ def test_rule_files_without_check_are_left_alone():
     for i in ("violin", "viola", "cello"):
         f = V.validate(L(f"{i}/research.json"), rules=L(f"{i}/composition_rules.json"), manual=L(f"{i}/manual_checks.json")["checks"])
         assert not [x for x in f if x["code"].startswith("K")]
+
+
+def test_octave_judge_never_asserts_a_wrong_octave_on_known_tones():
+    import ike_octave_judge as J
+    t = J.synthetic(seeds=1)
+    assert all(v["wrong"] == 0 for v in t.values())
+    assert t["기본음이 약함"]["right"] == t["기본음이 약함"]["n"] and t["한 옥타브 높게 매핑됨"]["right"] == 7
+    assert t["낮고 짧음"]["right"] == 0  # 짧은 소리는 가르지 않는다
+    full = json.loads((IKE / "p2f1/octave_synthetic.json").read_text())["kinds"]
+    first = json.loads((IKE / "p2f1/octave_synthetic_first_run.json").read_text())["kinds"]
+    assert sum(v["wrong"] for v in full.values()) == 0 and sum(v["wrong"] for v in first.values()) == 2

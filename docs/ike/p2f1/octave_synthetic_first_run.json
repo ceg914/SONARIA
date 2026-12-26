@@ -1,0 +1,102 @@
+{
+ "schema": "ike.octave_synthetic.v1",
+ "kinds": {
+  "기본음이 뚜렷함": {
+   "truth": "기대 옥타브",
+   "n": 42,
+   "right": 42,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "기본음이 약함": {
+   "truth": "기대 옥타브",
+   "n": 42,
+   "right": 42,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "짝수 배음이 강함": {
+   "truth": "기대 옥타브",
+   "n": 42,
+   "right": 42,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "한 옥타브 높게 매핑됨": {
+   "truth": "두 배 높이",
+   "n": 42,
+   "right": 42,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "낮고 짧음": {
+   "truth": "기대 옥타브",
+   "n": 42,
+   "right": 0,
+   "unresolved": 42,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "빠른 감쇠": {
+   "truth": "기대 옥타브",
+   "n": 42,
+   "right": 36,
+   "unresolved": 6,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "잡음 -25 dB": {
+   "truth": "기대 옥타브",
+   "n": 42,
+   "right": 42,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "높게 매핑 + 잡음": {
+   "truth": "두 배 높이",
+   "n": 42,
+   "right": 42,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "높게 매핑 + 빠른 감쇠": {
+   "truth": "두 배 높이",
+   "n": 42,
+   "right": 36,
+   "unresolved": 6,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "음높이 없음(잡음)": {
+   "truth": "미확인",
+   "n": 42,
+   "right": 42,
+   "unresolved": 0,
+   "wrong": 0,
+   "wrong_at": []
+  },
+  "한 옥타브 낮게 매핑됨": {
+   "truth": "절반 높이",
+   "n": 30,
+   "right": 28,
+   "unresolved": 0,
+   "wrong": 2,
+   "wrong_at": [
+    [
+     36,
+     "기대 옥타브"
+    ],
+    [
+     50,
+     "기대 옥타브"
+    ]
+   ]
+  }
+ }
+}
