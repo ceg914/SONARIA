@@ -1,0 +1,1669 @@
+{
+ "schema": "ike.source_audit.v1",
+ "date": "2026-12-26",
+ "criteria": "docs/ike/IKE_P2F1_PLAN.md 2장",
+ "pair": [
+  "stevens",
+  "philharmonia"
+ ],
+ "rows": [
+  {
+   "claim": "VLN-I-005",
+   "statement": "표준 조율에서 가장 낮은 음은 G3(55)다.",
+   "tier": "T1",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLN-R-01"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-PHIL",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 2,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-006",
+   "statement": "바이올린으로 E7(100)까지 낼 수 있다.",
+   "tier": "T1",
+   "verdict_before": "conditional",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLN-R-06"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-HUG-RANGE",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-011",
+   "statement": "두 줄을 함께 그어 두 음을 동시에 이어 낼 수 있다.",
+   "tier": "T1",
+   "verdict_before": "conditional",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "unsw"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "unsw"
+    ],
+    "non_encyclopedic": 3
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [
+    "BOW-02"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-CHORDS",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-HUG-CHORDS",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-012",
+   "statement": "겹음은 서로 다른 줄에 한 음씩 놓아야 한다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLN-R-02"
+   ],
+   "common": [
+    "BOW-01"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-CHORDS",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-031",
+   "statement": "프로그 쪽은 무겁고 센 소리에, 활끝 쪽은 가볍고 섬세한 소리에 맞는다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "Stevens는 활의 무게(무거움·가벼움), Hugill은 소리의 크기와 효과를 말함. 겹치는 문자열 2낱말",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-02A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.29,
+     "near": 1,
+     "page_run": 15
+    },
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 1,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-035",
+   "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "출처 종속 가능성",
+   "why": "\"in a single bow, without breaks\" 6낱말이 같음. Stevens의 뒷부분 11낱말은 위키백과(Violin technique)와 같음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "tor"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [
+    "BOW-07"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 6,
+     "run_text": "in a single bow without breaks",
+     "run_page": "vn_st_02b",
+     "jaccard": 1.0,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 6,
+     "run_text": "in a single bow without breaks",
+     "run_page": "vn_hug_bowing",
+     "jaccard": 0.67,
+     "near": 2,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-039",
+   "statement": "데타셰는 음마다 활의 방향을 바꾸어 따로 켜는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "출처 종속 가능성",
+   "why": "Hugill과는 2낱말만 겹침. Stevens의 바로 이어지는 문장이 위키백과와 6낱말 같음. Stevens를 위키백과 쪽으로 셈",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 1
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [
+    "BOW-07"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 2,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 2,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-041",
+   "statement": "스타카토는 음을 짧게 끊어 다음 음과 떼는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "Stevens는 음 뒤쪽의 침묵을 말하고 Hugill은 짧은 음과 활 바꿈을 말함",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [
+    "BOW-07"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 3,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 4,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-050",
+   "statement": "활 트레몰로는 활을 짧고 빠르게 오가며 같은 음을 되풀이하는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "동일 자료 재인용",
+   "why": "Hugill과는 다름. Stevens의 14낱말이 위키백과와 같음. Stevens를 위키백과로 셈",
+   "independent_before": {
+    "groups": [
+     "mymusictheory",
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "mymusictheory",
+     "philharmonia",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [
+    "BOW-09"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.25,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 2,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-051",
+   "statement": "손가락 트레몰로는 온음보다 넓은 두 음을 트릴처럼 빠르게 번갈아 내는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "판단 불가",
+   "why": "문장은 다르지만 뜻이 같고, 같은 페이지의 바로 옆 항목(트릴, 정량 트레몰로)이 Hugill과 그대로 같음. 따로 쓴 것인지 알 수 없음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia"
+    ],
+    "non_encyclopedic": 1
+   },
+   "still_meets_tier": false,
+   "rules": [],
+   "common": [
+    "BOW-09"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-M-LEFTHAND",
+     "run": 3,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.6,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 1,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-054",
+   "statement": "인공 하모닉스는 한 음을 짚고 같은 줄의 위쪽을 가볍게 건드려 내는 연주법이다. 완전4도 위를 건드리면 짚은 음보다 두 옥타브, 완전5도 위는 옥타브+완전5도 높은 음이 난다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "Stevens는 손가락 번호를 말하고 Hugill은 나는 음을 말함. 다른 Stevens 페이지(03a)는 겹침이 없음. 위키백과와 겹치는 5낱말은 \"with the first finger and\"로 내용이 아님",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLN-R-09"
+   ],
+   "common": [
+    "BOW-11"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-MUTE",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 2,
+     "page_run": 9
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-055",
+   "statement": "장3도 위를 건드리는 인공 하모닉스는 두 옥타브+장3도 위의 음이 난다. 드물게 쓰고, Stevens는 위험하고 덜 맑다고 한다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "Stevens(03a)만 드묾과 위험을 말함. 페이지에 겹침 없음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLN-R-09"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-HUG-MUTE",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 9
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-056",
+   "statement": "글리산도는 손가락을 줄 위에서 미끄러뜨려 음높이를 이어 바꾸는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "Hugill은 음높이, Stevens는 손가락의 움직임을 말함",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-HUG-M-LEFTHAND",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 1,
+     "page_run": 15
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-059",
+   "statement": "콜 레뇨는 활털 대신 활대를 쓴다. 활대로 치는 것이 battuto, 긋는 것이 tratto다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "판단 불가",
+   "why": "battuto와 tratto의 풀이가 같은 내용이고 두 페이지의 다른 곳에 같은 문장이 있음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "unsw"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "unsw"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [
+    "BOW-09"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 6,
+     "run_text": "with the wood of the bow",
+     "run_page": "vn_st_02b",
+     "jaccard": 0.5,
+     "near": 3,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-HUG-BOWING",
+     "run": 4,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 3,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 1.0,
+     "near": 6,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLN-I-061",
+   "statement": "관현악에서는 보통 제1바이올린과 제2바이올린으로 나눈다. 큰 편성의 예로 16명과 14명을 든다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음. 같은 것은 인원수와 악기 이름뿐",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-PHIL",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.2,
+     "near": 3,
+     "page_run": 4
+    },
+    {
+     "source": "SRC-ST-01A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 1,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-PHIL",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 3,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-002",
+   "statement": "표준 조율에서 가장 낮은 음은 C3(48)다.",
+   "tier": "T1",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLA-R-01"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-VA-PHIL",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-003",
+   "statement": "비올라로 A6(93)까지 낼 수 있다.",
+   "tier": "T1",
+   "verdict_before": "conditional",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLA-R-06"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-VA-HUG-RANGE",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-013",
+   "statement": "겹음은 서로 다른 줄에 한 음씩 놓아야 한다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VLA-R-02"
+   ],
+   "common": [
+    "BOW-01"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-VA-HUG-CHORDS",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 2,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-020",
+   "statement": "C현은 개성이 뚜렷하고 어둡다. Philharmonia는 낮은 줄들이 풍부하고 어두워 줄을 지정해 쓰는 일이 흔하다고 하지만, Stevens는 G현을 특징이 적은 줄로 적는다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-VA-PHIL",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 3,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-026",
+   "statement": "스타카토는 음을 짧게 끊어 다음 음과 떼는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "VLN-I-041과 같음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [
+    "BOW-07"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-VA-HUG-BOWING",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 2,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-033",
+   "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "출처 종속 가능성",
+   "why": "VLN-I-035와 같음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia"
+    ],
+    "non_encyclopedic": 1
+   },
+   "still_meets_tier": false,
+   "rules": [],
+   "common": [
+    "BOW-07"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-VA-HUG-BOWING",
+     "run": 6,
+     "run_text": "in a single bow without breaks",
+     "run_page": "vn_st_02b",
+     "jaccard": 1.0,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 3,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 3,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-049",
+   "statement": "글리산도는 손가락을 줄 위에서 미끄러뜨려 음높이를 이어 바꾸는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "VLN-I-056과 같음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-VA-HUG-LEFTHAND",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 1,
+     "page_run": 15
+    }
+   ]
+  },
+  {
+   "claim": "VLA-I-059",
+   "statement": "현악 합주에서 주로 가운데 성부를 맡는다. 큰 편성은 보통 12명이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음. 같은 것은 인원수와 악기 이름뿐",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 3
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-VA-PHIL",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 2,
+     "page_run": 4
+    },
+    {
+     "source": "SRC-ST-01A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VCL-I-002",
+   "statement": "표준 조율에서 가장 낮은 음은 C2(36)다.",
+   "tier": "T1",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VCL-R-01"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-VC-HUG-CONSTRUCTION",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 2,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VCL-I-003",
+   "statement": "첼로로 A5(81)까지 낼 수 있다.",
+   "tier": "T1",
+   "verdict_before": "conditional",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "VCL-R-06"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-VC-HUG-RANGE",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 1,
+     "page_run": 3
+    }
+   ]
+  },
+  {
+   "claim": "VCL-I-024",
+   "statement": "C현은 깊고 풍부하다. Philharmonia는 낮은 줄들이 풍부하고 어두워 줄을 지정해 쓰는 일이 흔하다고 하지만, Stevens는 G현을 특징이 적은 줄로 적는다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-ST-03A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-VC-PHIL",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 3,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "VCL-I-039",
+   "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "판단 불가",
+   "why": "인용한 문장은 이음줄로 적는다는 말이고, 바로 이웃한 문장이 Hugill과 6낱말, 위키백과와 11낱말 같음. 새로 더한 내용이 없음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia"
+    ],
+    "non_encyclopedic": 1
+   },
+   "still_meets_tier": false,
+   "rules": [],
+   "common": [
+    "BOW-07"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-VC-HUG-BOWING",
+     "run": 6,
+     "run_text": "in a single bow without breaks",
+     "run_page": "vn_st_02b",
+     "jaccard": 1.0,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02B",
+     "run": 4,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 1,
+     "page_run": 17
+    }
+   ]
+  },
+  {
+   "claim": "VCL-I-055",
+   "statement": "글리산도는 손가락을 줄 위에서 미끄러뜨려 음높이를 이어 바꾸는 연주법이다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "VLN-I-056과 같음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-VC-HUG-LEFTHAND",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 1,
+     "page_run": 15
+    }
+   ]
+  },
+  {
+   "claim": "DBS-I-004",
+   "statement": "익스텐션이 없는 표준 4현의 가장 낮은 음은 E1(28)이다. 나는 음이다.",
+   "tier": "T1",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "hyperphysics",
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "hyperphysics",
+     "philharmonia",
+     "stevens",
+     "wikipedia"
+    ],
+    "non_encyclopedic": 3
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "DBS-R-01"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-PHIL-BASS",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 5
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "DBS-I-005",
+   "statement": "두 단체의 음역 표가 적은 위끝은 G4(67)다. 나는 음이다.",
+   "tier": "T1",
+   "verdict_before": "conditional",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "DBS-R-07"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-PHIL-BASS",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 5
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "DBS-I-015",
+   "statement": "저음 C 익스텐션을 달면 C1(24)까지 내려간다. 나는 음이다.",
+   "tier": "T2",
+   "verdict_before": "conditional",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "DBS-R-02"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-PHIL-BASS",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 2,
+     "page_run": 5
+    },
+    {
+     "source": "SRC-ST-03A",
+     "run": 1,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.33,
+     "near": 1,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "DBS-I-023",
+   "statement": "활로 두 음을 함께 낼 수 있다(겹음).",
+   "tier": "T1",
+   "verdict_before": "conditional",
+   "status": "독립 근거 확인",
+   "why": "Stevens만 개방현이 있어야 한다고 말함. Hugill에 없는 내용",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "DBS-R-05"
+   ],
+   "common": [
+    "BOW-02"
+   ],
+   "evidence": [
+    {
+     "source": "SRC-HUGM-CHORDS",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.25,
+     "near": 2,
+     "page_run": 3
+    },
+    {
+     "source": "SRC-ST-02A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.4,
+     "near": 2,
+     "page_run": 15
+    }
+   ]
+  },
+  {
+   "claim": "DBS-I-042",
+   "statement": "관현악의 더블베이스는 여섯에서 여덟 명쯤이다. 악단의 크기에 따라 다르다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "독립 근거 확인",
+   "why": "두 페이지에 8낱말 넘는 같은 문자열이 없음. 음역·구성 표의 값이 같은 것은 유사성으로 세지 않음. 같은 것은 인원수와 악기 이름뿐",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "still_meets_tier": true,
+   "rules": [],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-HUG-SECTION-STRINGS",
+     "run": 4,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 3,
+     "page_run": 4
+    },
+    {
+     "source": "SRC-ST-01A",
+     "run": 4,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.67,
+     "near": 2,
+     "page_run": 4
+    }
+   ]
+  },
+  {
+   "claim": "DBS-I-044",
+   "statement": "활이 바이올린과 비올라의 활보다 짧다.",
+   "tier": "T2",
+   "verdict_before": "approved",
+   "status": "출처 종속 가능성",
+   "why": "뜻 있는 낱말의 75%가 겹침(활이 짧다). 도구의 기준대로 하나로 셈",
+   "independent_before": {
+    "groups": [
+     "philharmonia",
+     "stevens",
+     "tor"
+    ],
+    "non_encyclopedic": 3
+   },
+   "independent_after": {
+    "groups": [
+     "philharmonia",
+     "tor"
+    ],
+    "non_encyclopedic": 2
+   },
+   "still_meets_tier": true,
+   "rules": [
+    "DBS-R-11"
+   ],
+   "common": [],
+   "evidence": [
+    {
+     "source": "SRC-HUGM-BOWING",
+     "run": 3,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.75,
+     "near": 2,
+     "page_run": 17
+    },
+    {
+     "source": "SRC-ST-02A",
+     "run": 2,
+     "run_text": "",
+     "run_page": null,
+     "jaccard": 0.5,
+     "near": 2,
+     "page_run": 15
+    }
+   ]
+  }
+ ]
+}

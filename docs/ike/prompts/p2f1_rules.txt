@@ -1,0 +1,17 @@
+packet.md 하나를 읽고 답한다. A는 더블베이스 작곡 규칙 여섯, B는 근거를 바꾼 악기 주장 셋이다.
+
+A. 규칙마다 규칙 문장, AI가 할 일, 덧붙임을 근거 주장과 인용문, 측정값에 대조한다. 일곱 가지를 하나씩 본다.
+1 tuning: 조율 조건이 빠졌는가
+2 structure: 기본 4현과 익스텐션·5현 같은 파생 구조를 섞었는가
+3 held: 보류된 주장에 기대는 말이 남았는가
+4 attribution: 한 단체의 말이나 음원 한 가지의 값을 누구나 그런 것처럼 썼는가
+5 values: 수치가 근거나 측정값과 같은가
+6 pitch: 적는 음과 나는 음을 섞었는가
+7 enforcement: 근거보다 강하게 강제하는가
+B. 주장마다 남은 두 출처(Hugill, TOR)가 문장 전체를 직접 말하는지 본다. 한쪽만 말하는 부분이 있으면 적는다.
+
+판정: agree(그대로 맞음), restate(문장을 고쳐야 함), downgrade(수준을 내리거나 보류), cannot_verify.
+틀린 내용이 있을 때만 restate다. 더 좋은 표현은 remark에 적는다. 고칠 문장에는 묶음에 있는 근거만 쓴다.
+
+{"rules":[{"id":"","verdict":"","checks":{"tuning":"ok|문제: …","structure":"","held":"","attribution":"","values":"","pitch":"","enforcement":""},"problem":"","suggested":"","remark":""}],
+ "claims":[{"id":"","verdict":"","hugill":"말하는 부분","tor":"말하는 부분","problem":"","suggested":"","remark":""}]}
