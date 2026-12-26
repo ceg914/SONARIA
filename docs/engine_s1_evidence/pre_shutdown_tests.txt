@@ -1,0 +1,11 @@
+immediate exit=134       1 terminate called without an active exception|
+before_entry exit=1       1 FAIL test_engine_shutdown.cpp:141  ok|      1 before_entry  FAIL 3.02 s|
+destroy_entry exit=1       1 FAIL test_engine_shutdown.cpp:165  s < 5.0|      1 FAIL test_engine_shutdown.cpp:166  g_ended.load() == 3|      1 destroy_entry FAIL 10.00 s|
+reuse exit=139       1 FAIL test_engine_shutdown.cpp:175  s < 5.0|
+idle exit=0       1 idle          PASS 0.03 s|
+busy exit=0       1 busy          PASS 0.04 s|
+repeat exit=1       1 FAIL test_engine_shutdown.cpp:224  e.shutdown(3000)|      1 repeat        FAIL 3.00 s|
+late_finish exit=134       1 terminate called without an active exception|
+create_fail exit=1       1 FAIL test_engine_shutdown.cpp:276  retried|      1 FAIL test_engine_shutdown.cpp:278  ok|      1 FAIL test_engine_shutdown.cpp:279  since(t0) < 1.0|      1 create_fail   FAIL 6.00 s|
+first_block exit=1       1 FAIL test_engine_shutdown.cpp:306  s < 5.0|      1 FAIL test_engine_shutdown.cpp:307  peak > 0.0f|      1 first_block   FAIL 10.00 s|
+recreate exit=134       1 terminate called after throwing an instance of 'std::runtime_error'|

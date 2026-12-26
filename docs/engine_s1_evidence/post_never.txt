@@ -1,0 +1,2 @@
+SONARIA: 작업 스레드가 멈추지 않은 엔진을 해제하려 했습니다. shutdown()이 false면 엔진을 해제하면 안 됩니다
+terminate called without an active exception

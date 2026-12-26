@@ -20,6 +20,7 @@
 | `docs/COMMAND_SYSTEM.md` | 편집 명령, 실행 취소, 공용 검증 계층 |
 | `docs/THEME_SYSTEM.md` | 테마 토큰, 글꼴, 사용자 테마, 대비 검증 |
 | `docs/TECHNICAL_DEBT.md` | 후속 단계 과제, T19-R2 설계 |
+| `docs/ENGINE_S1_REPORT.md` | 엔진 종료 충돌(TD-71)의 원인, 수정, 시험 결과 |
 | `docs/ARCHITECTURE_DECISIONS.md` | 아키텍처 결정 기록(STEP 0 ~ 2) |
 | `docs/STEP_0_5_REPORT.md`, `docs/STEP_0_REPORT.md` | 이전 단계 보고서(기록 보존) |
 | `prototypes/step0/README.md` | STEP 0/0.5 PoC 시험 절차(네이티브 소스는 STEP 2에서 `native/`로 옮김) |

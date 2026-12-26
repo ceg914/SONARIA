@@ -1,0 +1,43 @@
+
+== tsan test_engine_shutdown
+n 10 동시 1 부하 0 초 188.3
+10 정상 ()
+실행 시간 min/median/max 18.4 18.8 19.6
+비정상 번호 []
+== tsan test_step2_engine
+n 3 동시 1 부하 0 초 22.7
+2 정상 ()
+1 실패 rc=1 ('test_step2_engine.cpp:425',)
+실행 시간 min/median/max 6.5 8.1 8.1
+비정상 번호 []
+== tsan test_effects
+n 2 동시 1 부하 0 초 16.6
+2 정상 ()
+실행 시간 min/median/max 8.3 8.3 8.3
+비정상 번호 []
+== asan test_engine_shutdown
+n 10 동시 1 부하 0 초 69.2
+10 정상 ()
+실행 시간 min/median/max 6.9 6.9 7.0
+비정상 번호 []
+== asan test_step2_engine
+n 3 동시 1 부하 0 초 18.9
+3 정상 ()
+실행 시간 min/median/max 6.3 6.3 6.3
+비정상 번호 []
+== asan test_effects
+n 2 동시 1 부하 0 초 16.0
+2 정상 ()
+실행 시간 min/median/max 8.0 8.0 8.0
+비정상 번호 []
+== 경쟁 부하 TSan
+n 20 동시 4 부하 4 초 207.0
+20 정상 ()
+실행 시간 min/median/max 38.9 41.2 42.8
+비정상 번호 []
+== 새 시험 100회
+n 100 동시 4 부하 4 초 159.9
+100 정상 ()
+실행 시간 min/median/max 5.5 6.4 7.3
+비정상 번호 []
+SAN_DONE

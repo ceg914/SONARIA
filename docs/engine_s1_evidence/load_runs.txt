@@ -1,0 +1,46 @@
+== pre_step2
+n 40 동시 4 부하 4 초 97.9
+39 정상 ()
+1 실패 rc=1 ('test_step2_engine.cpp:425',)
+실행 시간 min/median/max 6.1 6.2 16.2
+비정상 번호 []
+== pre_step2_heavy
+n 60 동시 8 부하 8 초 79.6
+30 정상 ()
+12 실패 rc=1 ('test_step2_engine.cpp:376', 'test_step2_engine.cpp:377')
+12 실패 rc=1 ('test_step2_engine.cpp:425',)
+2 세그폴트 ()
+1 실패 rc=1 ('test_step2_engine.cpp:376', 'test_step2_engine.cpp:377', 'test_step2_engine.cpp:426')
+1 실패 rc=1 ('test_step2_engine.cpp:377', 'test_step2_engine.cpp:425')
+1 실패 rc=1 ('test_step2_engine.cpp:377',)
+1 세그폴트 ('test_step2_engine.cpp:425',)
+실행 시간 min/median/max 5.8 7.4 19.3
+비정상 번호 [24, 37, 40]
+== pre_core
+n 60 동시 8 부하 8 초 88.3
+39 정상 ()
+8 실패 rc=1 ('test_step2_engine.cpp:376', 'test_step2_engine.cpp:377')
+6 실패 rc=1 ('test_step2_engine.cpp:425',)
+3 실패 rc=1 ('test_step2_engine.cpp:376', 'test_step2_engine.cpp:377', 'test_step2_engine.cpp:425')
+3 세그폴트 ()
+1 세그폴트 ('test_step2_engine.cpp:376', 'test_step2_engine.cpp:377')
+실행 시간 min/median/max 5.7 7.3 20.7
+비정상 번호 [0, 2, 49, 53]
+== post_step2
+n 100 동시 4 부하 4 초 156.4
+100 정상 ()
+실행 시간 min/median/max 6.1 6.2 6.9
+비정상 번호 []
+== post_step2_heavy
+n 120 동시 8 부하 8 초 136.4
+35 정상 ()
+34 실패 rc=1 ('test_step2_engine.cpp:376', 'test_step2_engine.cpp:377')
+30 실패 rc=1 ('test_step2_engine.cpp:376', 'test_step2_engine.cpp:377', 'test_step2_engine.cpp:425')
+18 실패 rc=1 ('test_step2_engine.cpp:425',)
+2 실패 rc=1 ('test_step2_engine.cpp:377',)
+1 실패 rc=1 ('test_step2_engine.cpp:377', 'test_step2_engine.cpp:425')
+실행 시간 min/median/max 6.3 8.6 14.4
+비정상 번호 []
+== ab_heavy
+pre 120 정상 56 세그폴트 13 rc {1: 51, 0: 56, -11: 13} 행 {'377': 32, '376': 31, '425': 29} worst 중앙값 4.0 p90 55.9
+post 120 정상 65 세그폴트 0 rc {1: 55, 0: 65} 행 {'377': 32, '376': 29, '425': 33} worst 중앙값 4.0 p90 54.3

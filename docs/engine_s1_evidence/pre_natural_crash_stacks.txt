@@ -1,0 +1,39 @@
+== <scratch>/log/pre_core/cwd053/core
+#0  0x000055a129eb08de in sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) ()
+#0  0x000055a129eb08de in sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned int) ()
+#1  0x000055a129eb0cc4 in sonaria::Engine::runTasks() ()
+#2  0x000055a129eb0e1c in sonaria::Engine::workerLoop(int) ()
+#3  0x00007fb099aecdb4 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#4  0x00007fb09969c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+* 1    Thread 0x7fb095c9d6c0 (LWP 28706) 0x000055a129eb08de in sonaria::Engine::renderTrack(sonaria::Engine::Track&, int, unsigned
+  2    Thread 0x7fb096c9f6c0 (LWP 28704) 0x00007fb09970e54b in __GI_sched_yield () at ../sysdeps/unix/syscall-template.S:120
+  3    Thread 0x7fb09649e6c0 (LWP 28705) syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+  4    Thread 0x7fb0984a8400 (LWP 28640) 0x000055a129eb3c30 in sonaria::Engine::Engine(double, int, int) ()
+== <scratch>/log/pre_core/cwd000/core
+#0  0x0000559e5a176e37 in sonaria::Engine::workerLoop(int) ()
+#0  0x0000559e5a176e37 in sonaria::Engine::workerLoop(int) ()
+#1  0x00007fb90feecdb4 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#2  0x00007fb90fa9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007fb90fb29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+* 1    Thread 0x7fb90c8996c0 (LWP 28133) 0x0000559e5a176e37 in sonaria::Engine::workerLoop(int) ()
+  2    Thread 0x7fb907fff6c0 (LWP 28134) 0x00007fb90fb0e54b in __GI_sched_yield () at ../sysdeps/unix/syscall-template.S:120
+  3    Thread 0x7fb90d09a6c0 (LWP 28132) 0x00007fb90fb0e54b in __GI_sched_yield () at ../sysdeps/unix/syscall-template.S:120
+  4    Thread 0x7fb90e8a3400 (LWP 28024) 0x00007fb90f88d880 in ?? () from /lib/x86_64-linux-gnu/libinstpatch-1.0.so.2
+== <scratch>/log/pre_core/cwd049/core
+#0  0x000055f2d245fe37 in sonaria::Engine::workerLoop(int) ()
+#0  0x000055f2d245fe37 in sonaria::Engine::workerLoop(int) ()
+#1  0x00007f1eca8ecdb4 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#2  0x00007f1eca49c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f1eca529b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+* 1    Thread 0x7f1ec91e96c0 (LWP 28663) 0x000055f2d245fe37 in sonaria::Engine::workerLoop(int) ()
+  2    Thread 0x7f1ec91ef400 (LWP 28593) 0x000055f2d247a913 in sonaria::createBackend(sonaria::BackendConfig const&, double, int) 
+== <scratch>/log/pre_core/cwd002/core
+#0  0x0000558b8997ae37 in sonaria::Engine::workerLoop(int) ()
+#0  0x0000558b8997ae37 in sonaria::Engine::workerLoop(int) ()
+#1  0x00007f0f02aecdb4 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#2  0x00007f0f0269c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f0f02729b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+* 1    Thread 0x7f0f0134f6c0 (LWP 28094) 0x0000558b8997ae37 in sonaria::Engine::workerLoop(int) ()
+  2    Thread 0x7f0f0034d6c0 (LWP 28096) 0x00007f0f0270e54b in __GI_sched_yield () at ../sysdeps/unix/syscall-template.S:120
+  3    Thread 0x7f0f00b4e6c0 (LWP 28095) syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+  4    Thread 0x7f0f01355400 (LWP 28027) _dl_fini () at ./elf/dl-fini.c:77

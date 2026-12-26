@@ -1,0 +1,29 @@
+Thread 4 "test_engine_shu" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7ffff4f556c0 (LWP 25874)]
+0x0000555555588ecb in sonaria::Engine::workerLoop(int) ()
+#0  0x0000555555588ecb in sonaria::Engine::workerLoop(int) ()
+#1  0x00007ffff78ecdb4 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#2  0x00007ffff749c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007ffff7529b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+$1 = {void (void)} 0x7ffff7fec290 <index>
+
+Thread 4 (Thread 0x7ffff4f556c0 (LWP 25874) "test_engine_shu"):
+#0  0x0000555555588ecb in sonaria::Engine::workerLoop(int) ()
+#1  0x00007ffff78ecdb4 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#2  0x00007ffff749c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007ffff7529b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 3 (Thread 0x7ffff57566c0 (LWP 25873) "test_engine_shu"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x0000555555588e6e in sonaria::Engine::workerLoop(int) ()
+#2  0x00007ffff78ecdb4 in ??? () at /lib/x86_64-linux-gnu/libstdc++.so.6
+#3  0x00007ffff749c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#4  0x00007ffff7529b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x7ffff627c940 (LWP 25869) "test_engine_shu"):
+#0  0x00007ffff74ec8df in __GI___clock_nanosleep (clock_id=clock_id@entry=0, flags=flags@entry=0, req=0x7fffffffb730, rem=0x7fffffffb730) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
+#1  0x00007ffff74f9807 in __GI___nanosleep (req=<optimized out>, rem=<optimized out>) at ../sysdeps/unix/sysv/linux/nanosleep.c:25
+#2  0x0000555555585944 in sonaria::Engine::stopWorkers(int) ()
+#3  0x0000555555585ab8 in sonaria::Engine::shutdown(int) ()
+#4  0x000055555557d478 in (anonymous namespace)::reuse() ()
+#5  0x000055555557da82 in auto main::{lambda(char const*, auto:1)#1}::operator()<void (*)()>(char const*, void (*)()) const [clone .isra.0] ()

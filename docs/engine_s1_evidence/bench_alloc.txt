@@ -1,0 +1,16 @@
+pre offline 1 5 mean_us 633~642 p99_us 899~919 max_us 1044~1232 over 0 dropped 0
+pre offline 4 5 mean_us 197~201 p99_us 315~333 max_us 486~1194 over 0 dropped 0
+pre null 4 5 mean_us 250~264 p99_us 352~384 max_us 434~570 over 0 dropped 0
+pre alloc [('testpulse', 1, 0, 0), ('testpulse', 4, 0, 6), ('testpulse', 4, 0, 6), ('fluidsynth', 1, 0, 0), ('fluidsynth', 4, 0, 6), ('fluidsynth', 4, 0, 6), ('sfizz', 1, 0, 0), ('sfizz', 4, 0, 6), ('sfizz', 4, 0, 6)]
+post offline 1 5 mean_us 632~644 p99_us 889~955 max_us 1039~2004 over 0 dropped 0
+post offline 4 5 mean_us 198~202 p99_us 308~320 max_us 460~1321 over 0 dropped 0
+post null 4 5 mean_us 228~264 p99_us 327~390 max_us 376~1056 over 0 dropped 0
+post alloc [('testpulse', 1, 0, 0), ('testpulse', 4, 0, 6), ('testpulse', 4, 0, 6), ('fluidsynth', 1, 0, 0), ('fluidsynth', 4, 0, 6), ('fluidsynth', 4, 0, 6), ('sfizz', 1, 0, 0), ('sfizz', 4, 0, 6), ('sfizz', 4, 0, 6)]
+pre2 offline 1 5 mean_us 629~658 p99_us 896~1175 max_us 1023~1354 over 0 dropped 0
+pre2 offline 4 5 mean_us 196~206 p99_us 311~338 max_us 434~1097 over 0 dropped 0
+pre2 null 4 5 mean_us 247~269 p99_us 344~426 max_us 410~633 over 0 dropped 0
+pre2 alloc [('testpulse', 1, 0, 0), ('testpulse', 4, 0, 6), ('testpulse', 4, 0, 6), ('fluidsynth', 1, 0, 0), ('fluidsynth', 4, 0, 6), ('fluidsynth', 4, 0, 6), ('sfizz', 1, 0, 0), ('sfizz', 4, 0, 6), ('sfizz', 4, 0, 6)]
+post2 offline 1 5 mean_us 636~643 p99_us 893~926 max_us 1011~2184 over 0 dropped 0
+post2 offline 4 5 mean_us 198~200 p99_us 308~326 max_us 416~4007 over 0 dropped 0
+post2 null 4 5 mean_us 237~265 p99_us 342~395 max_us 402~533 over 0 dropped 0
+post2 alloc [('testpulse', 1, 0, 0), ('testpulse', 4, 0, 6), ('testpulse', 4, 0, 6), ('fluidsynth', 1, 0, 0), ('fluidsynth', 4, 0, 6), ('fluidsynth', 4, 0, 6), ('sfizz', 1, 0, 0), ('sfizz', 4, 0, 6), ('sfizz', 4, 0, 6)]

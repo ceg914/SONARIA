@@ -1,0 +1,45 @@
+FAIL: 스레드가 살아 있는데 엔진이 해제됨
+=================================================================
+==25884==ERROR: AddressSanitizer: heap-use-after-free on address 0x525000002000 at pc 0x557932cd7533 bp 0x7f2c2717ac60 sp 0x7f2c2717ac50
+READ of size 4 at 0x525000002000 thread T3
+    #1 0x557932cd7532 in sonaria::Engine::workerLoop(int) /home/user/SONARIA/native/engine/engine.cpp:1034
+    #2 0x557932cd76ee in operator() /home/user/SONARIA/native/engine/engine.cpp:991
+    #8 0x7f2c2baecdb3  (/lib/x86_64-linux-gnu/libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #9 0x7f2c2be5ea41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #10 0x7f2c2b69c873 in start_thread nptl/pthread_create.c:447
+    #11 0x7f2c2b729b0b in clone3 ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x525000002000 is located 7936 bytes inside of 8512-byte region [0x525000000100,0x525000002240)
+freed by thread T0 here:
+    #0 0x7f2c2beffdd5 in operator delete(void*, unsigned long, std::align_val_t) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:182
+    #1 0x557932c9baed in never /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:339
+    #2 0x557932c9ab8f in operator()<void (*)()> /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:356
+    #3 0x557932c9b858 in main /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:371
+    #4 0x7f2c2b62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7f2c2b62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x557932c99464 in _start (<scratch>/pre/test_engine_shutdown_asan+0xb464) (BuildId: b32ddd2b29e969232517e8044995e362414564ae)
+
+previously allocated by thread T0 here:
+    #0 0x7f2c2befeaf8 in operator new(unsigned long, std::align_val_t) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:107
+    #1 0x557932c9ba9f in never /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:336
+    #2 0x557932c9ab8f in operator()<void (*)()> /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:356
+    #3 0x557932c9b858 in main /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:371
+    #4 0x7f2c2b62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7f2c2b62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x557932c99464 in _start (<scratch>/pre/test_engine_shutdown_asan+0xb464) (BuildId: b32ddd2b29e969232517e8044995e362414564ae)
+
+Thread T3 created by T0 here:
+    #0 0x7f2c2bef51f9 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:245
+    #1 0x7f2c2baeceb0 in std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (/lib/x86_64-linux-gnu/libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #7 0x557932cde475 in sonaria::Engine::setWorkerThreads(int) /home/user/SONARIA/native/engine/engine.cpp:991
+    #8 0x557932c9bac9 in never /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:337
+    #9 0x557932c9ab8f in operator()<void (*)()> /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:356
+    #10 0x557932c9b858 in main /home/user/SONARIA/native/tests/test_engine_shutdown.cpp:371
+    #11 0x7f2c2b62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #12 0x7f2c2b62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x557932c99464 in _start (<scratch>/pre/test_engine_shutdown_asan+0xb464) (BuildId: b32ddd2b29e969232517e8044995e362414564ae)
+
+Shadow bytes around the buggy address:
+  0x525000001d80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x525000001e00: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x525000001e80: fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd fd
