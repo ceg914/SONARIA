@@ -4,7 +4,7 @@
  "instrument": "double_bass",
  "profile_id": "profile.double_bass.orchestral_4_string",
  "default_subject": "표준 관현악 4현 더블베이스(표준 조율, 익스텐션 없음)",
- "revision": 2,
+ "revision": 3,
  "revision_history": [
   {
    "revision": 1,
@@ -15,6 +15,11 @@
    "revision": 2,
    "date": "2026-12-26",
    "what": "비교 검토 반영: DBS-I-008, DBS-I-010, DBS-I-018, DBS-I-021, DBS-I-028, DBS-I-033, DBS-I-035, DBS-I-046, DBS-I-050, DBS-I-078, DBS-I-026, DBS-I-073, DBS-I-076"
+  },
+  {
+   "revision": 3,
+   "date": "2026-12-26",
+   "what": "재검토 반영. 보류로 낮춤: DBS-I-018, DBS-I-033, DBS-I-076"
   }
  ],
  "baseline": {
@@ -318,7 +323,7 @@
    "instrument_claim": "DBS-I-033",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "yes",
+   "instrument": "unknown",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -1140,10 +1145,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -1182,6 +1187,16 @@
       "conditions": []
      },
      "previous_statement": "보통 낮은음자리표로 적고, 높은 음에는 테너나 높은음자리표를 쓰기도 한다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: 다른 음자리표 / 범위: 받아 둔 본문 64개 / 결과: 21곳. 테너·높은음자리표는 높은 음역이나 독주에 쓴다. 기본이 다르다는 말은 없다"
@@ -1298,10 +1313,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -1340,6 +1355,16 @@
       "conditions": []
      },
      "previous_statement": "활로 켜는 현악기 가운데 가장 크고 가장 낮다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "counter_search": "찾은 말: 더 크거나 낮은 활현악기 / 범위: 받아 둔 본문 64개 / 결과: 35곳. 관현악 현악기 가운데 다른 것을 드는 말은 없다"
@@ -1828,22 +1853,22 @@
     }
    ],
    "conflicts": [],
-   "verdict": "conditional",
-   "approved_value": "아래로 넓힘",
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [
     "5현 악기일 때만. 다섯째 줄의 음은 정하지 않는다(DBS-I-019)"
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D03",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
     "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -1884,8 +1909,34 @@
       ]
      },
      "previous_statement": "5현은 줄을 하나 더해 음역을 아래로 넓힌 악기다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "status_change",
+     "from": "conditional",
+     "to": "held",
+     "reason": "검토 두 번의 한도에서 갈려 낮은 쪽으로 정함(프로토콜 8장 5번)",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "verdict": "conditional",
+      "approved_value": "아래로 넓힘"
+     }
     }
-   ]
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "두 번의 검토에서 문장이 맞춰지지 않았다. '드물게 높은 줄을 더하기도 한다'를 받치는 인용문이 없다. 재검토의 안: 5현은 줄을 하나 더한 악기로, 보통 낮은 줄을 더해 음역을 아래로 넓힌다."
   },
   {
    "id": "DBS-I-019",
@@ -2051,10 +2102,10 @@
    ],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -2095,6 +2146,16 @@
       ]
      },
      "previous_statement": "독주 조율에는 더 가는 전용 줄을 쓴다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "conditional",
+     "to": "conditional",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2389,15 +2450,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D06",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -2436,6 +2497,16 @@
       "conditions": []
      },
      "previous_statement": "개방현이 하나 낀 겹음을 권한다. TOR은 개방현이 없어도 되지만 까다롭다고 하고, Stevens는 개방현이 있어야 한다고 한다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2531,10 +2602,10 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "state": "reviewed",
+    "wording_rev": 2,
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -2573,6 +2644,16 @@
       "conditions": []
      },
      "previous_statement": "합주에서 화음은 나누어(divisi) 맡긴다. TOR은 합주 악구에서 한 사람이 켜는 세 음과 네 음 화음을 피하라고 한다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -2862,20 +2943,20 @@
     }
    ],
    "conflicts": [],
-   "verdict": "approved",
-   "approved_value": "높은 음역의 엄지 포지션",
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D08",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
     "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -2914,10 +2995,36 @@
       "conditions": []
      },
      "previous_statement": "아주 높은 음역에서는 엄지로 줄을 누르는 엄지 포지션을 쓴다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "status_change",
+     "from": "approved",
+     "to": "held",
+     "reason": "검토 두 번의 한도에서 갈려 낮은 쪽으로 정함(프로토콜 8장 5번)",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "verdict": "approved",
+      "approved_value": "높은 음역의 엄지 포지션"
+     }
     }
    ],
    "technique": "thumb_position",
-   "counter_search": "찾은 말: 엄지를 쓰지 않는다는 말 / 범위: 받아 둔 본문 64개 / 결과: 74곳. 엄지로 누른 자리는 비브라토가 어렵다는 말만 있다"
+   "counter_search": "찾은 말: 엄지를 쓰지 않는다는 말 / 범위: 받아 둔 본문 64개 / 결과: 74곳. 엄지로 누른 자리는 비브라토가 어렵다는 말만 있다",
+   "hold_reason": "unresolved_conflict",
+   "needed": "두 번의 검토에서 문장이 맞춰지지 않았다. '엄지로 줄을 누르는'이라는 설명은 실린 인용문으로 확인할 수 없다. 재검토의 안: 아주 높은 음역에서는 엄지 포지션(thumb position)을 쓸 수 있다."
   },
   {
    "id": "DBS-I-034",
@@ -3025,15 +3132,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D21",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -3072,6 +3179,16 @@
       "conditions": []
      },
      "previous_statement": "빠른 악구는 또렷하게 들리기 어렵다. TOR은 활현악기 가운데 가장 덜 민첩하다고 하면서도 뛰어난 연주자는 빠른 악구를 할 수 있다고 한다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -3798,15 +3915,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D11",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -3845,6 +3962,16 @@
       "conditions": []
      },
      "previous_statement": "긴 이음줄이 한 활에 들어가는지는 빠르기와 셈여림에 달렸다. 활이 짧아 한 활의 시간이 더 짧다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -4083,15 +4210,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D13",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -4130,6 +4257,16 @@
       "conditions": []
      },
      "previous_statement": "스타카토는 활을 번갈아 짧게 켜는 것이다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ],
    "technique": "staccato",
@@ -5649,15 +5786,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D17",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
     "verdict": "agree",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -5696,6 +5833,16 @@
       "conditions": []
      },
      "previous_statement": "자연 하모닉스는 바이올린이나 비올라보다 잘 난다. 줄이 길고 굵기 때문이다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   },
@@ -5875,20 +6022,20 @@
      "resolved": true
     }
    ],
-   "verdict": "approved",
-   "approved_value": "관현악에서는 피함",
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D17",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
-    "verdict": "agree",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "verdict": "restate",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -5927,8 +6074,34 @@
       "conditions": []
      },
      "previous_statement": "관현악에서는 인공 하모닉스를 피한다. TOR은 독주 문헌에는 나온다고 한다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 restate(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "status_change",
+     "from": "approved",
+     "to": "held",
+     "reason": "검토 두 번의 한도에서 갈려 낮은 쪽으로 정함(프로토콜 8장 5번)",
+     "by": "본 조사 세션",
+     "criteria_version": "v4",
+     "cause": "none",
+     "previous": {
+      "verdict": "approved",
+      "approved_value": "관현악에서는 피함"
+     }
     }
-   ]
+   ],
+   "hold_reason": "unresolved_conflict",
+   "needed": "두 번의 검토에서 문장이 맞춰지지 않았다. 근거의 '피하라'는 말에는 관현악이라는 한정이 없고 더블베이스 전반에 대한 말이다. '관현악에서는'으로 좁히면 독주에서는 괜찮다는 뜻으로 읽힌다. TOR이 독주 문헌과 함께 적은 '연주가 어렵다'도 빠졌다. 재검토의 안: TOR과 Stevens는 더블베이스의 인공 하모닉스를 피하라고 한다. TOR은 독주 문헌에 요구하는 곡이 있지만 연주하기 어렵다고 한다."
   },
   {
    "id": "DBS-I-077",
@@ -6044,15 +6217,15 @@
    "conditions": [],
    "wording_rev": 2,
    "review": {
-    "state": "unreviewed",
-    "wording_rev": 1,
+    "state": "reviewed",
+    "wording_rev": 2,
     "blind": {
      "question": "D20",
      "match": "same",
      "ref": "docs/ike/double_bass/blind.json"
     },
-    "verdict": "restate",
-    "ref": "docs/ike/double_bass/review.json#comparison"
+    "verdict": "agree",
+    "ref": "docs/ike/double_bass/review.json#reread"
    },
    "history": [
     {
@@ -6091,6 +6264,16 @@
       "conditions": []
      },
      "previous_statement": "약음기를 달고 떼는 데 몇 초가 든다. Hugill은 5초쯤, TOR은 활현악기 전체에 대고 달 때 4초, 뗄 때 2초를 비우라고 한다."
+    },
+    {
+     "date": "2026-12-26",
+     "type": "reviewed",
+     "from": "approved",
+     "to": "approved",
+     "reason": "재검토 판정 agree(2번째 문장)",
+     "by": "재검토 세션 1",
+     "criteria_version": "v4",
+     "cause": "none"
     }
    ]
   }

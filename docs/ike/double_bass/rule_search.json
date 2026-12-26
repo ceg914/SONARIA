@@ -1,7 +1,7 @@
 {
  "schema": "ike.rule_search.v2",
  "instrument": "double_bass",
- "rules_rev": 2,
+ "rules_rev": 3,
  "model": {
   "length_mm": [
    1000,
@@ -175,7 +175,7 @@
   "DBS-R-16": {
    "question": "한 줄에서 미끄러질 수 없다고 한 두 음이 모형에서도 안 되는가",
    "cases": 1275,
-   "judged": 329,
+   "judged": 285,
    "blocks_possible": 0,
    "passes_impossible": 0,
    "examples": {

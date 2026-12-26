@@ -1,0 +1,125 @@
+{
+ "claims": {
+  "DBS-I-008": {
+   "verdict": "agree"
+  },
+  "DBS-I-010": {
+   "verdict": "agree"
+  },
+  "DBS-I-018": {
+   "verdict": "restate",
+   "problem": "'드물게 높은 줄을 더하기도 한다'를 받치는 인용문이 없다.",
+   "evidence": "HYP-BASS는 'five strings in order to extend the range downward', WIKI는 'typically tuned to a low B below the E string'만 말한다. 높은 줄을 더한다는 말은 packet.md에 없다.",
+   "proposed_statement": "5현은 줄을 하나 더한 악기로, 보통 낮은 줄을 더해 음역을 아래로 넓힌다.",
+   "note": "높은 줄을 더하는 경우를 남기려면 직접 말하는 인용문이 필요하다."
+  },
+  "DBS-I-021": {
+   "verdict": "agree"
+  },
+  "DBS-I-026": {
+   "verdict": "agree"
+  },
+  "DBS-I-028": {
+   "verdict": "agree"
+  },
+  "DBS-I-033": {
+   "verdict": "restate",
+   "problem": "'엄지로 줄을 누르는'이라는 설명은 실린 인용문으로 확인할 수 없다.",
+   "evidence": "TOR-BASS와 HUGM-LEFTHAND는 'thumb position'이라는 이름과 쓰는 음역만 말한다. WIKI 부분 인용도 쓰는 음역만 말한다.",
+   "proposed_statement": "아주 높은 음역에서는 엄지 포지션(thumb position)을 쓸 수 있다.",
+   "note": "설명을 남기려면 엄지의 역할을 말하는 인용문을 덧붙인다."
+  },
+  "DBS-I-035": {
+   "verdict": "agree"
+  },
+  "DBS-I-046": {
+   "verdict": "agree",
+   "note": "TOR 인용문의 'they'가 첼로와 베이스를 가리키는지는 실린 문장만으로 확인할 수 없다. 활이 짧다는 점은 ST-02A가 직접 말한다."
+  },
+  "DBS-I-050": {
+   "verdict": "agree"
+  },
+  "DBS-I-073": {
+   "verdict": "agree"
+  },
+  "DBS-I-076": {
+   "verdict": "restate",
+   "problem": "근거의 '피하라'는 말에는 관현악이라는 한정이 없고 더블베이스 전반에 대한 말이다. '관현악에서는'으로 좁히면 독주에서는 괜찮다는 뜻으로 읽힌다. TOR이 독주 문헌과 함께 적은 '연주가 어렵다'도 빠졌다.",
+   "evidence": "TOR-BASS 'artificial harmonics should be avoided', ST-02B 'Avoid on Contrabass', TOR-ALTERNATIVE-TIMBRES 'some solo literature ... it is difficult to perform these'.",
+   "proposed_statement": "TOR과 Stevens는 더블베이스의 인공 하모닉스를 피하라고 한다. TOR은 독주 문헌에 요구하는 곡이 있지만 연주하기 어렵다고 한다.",
+   "note": "값도 '피함(독주 문헌에는 나오지만 어려움)'처럼 함께 고치고, 범위의 '관현악' 한정도 다시 본다."
+  },
+  "DBS-I-078": {
+   "verdict": "agree",
+   "note": "TOR의 '어림으로'라는 성격은 실린 인용문만으로는 확인할 수 없다. 초 값과 악기군 표시는 근거와 맞다."
+  },
+  "DBS-P-006": {
+   "verdict": "agree",
+   "note": "개수와 범위는 측정값과 맞다. 93센트를 넘는 10개 가운데 121·147센트는 반음을 크게 넘는다(나머지 8개는 94~108센트). '적힌 음'은 악보의 적는 음이 아니라 SFZ 기준 음을 뜻하므로 'SFZ 기준 음'이라고 쓰면 혼동이 없다. 두 계산법의 일치는 packet.md로 확인할 수 없다."
+  },
+  "DBS-E-002": {
+   "verdict": "agree"
+  },
+  "DBS-E-003": {
+   "verdict": "agree"
+  }
+ },
+ "rules": {
+  "DBS-R-01": {
+   "verdict": "agree"
+  },
+  "DBS-R-02": {
+   "verdict": "restate",
+   "problem": "'낮은 다섯째 줄'은 claims에 적은 DBS-I-015·016에 근거가 없다. 5현을 말하는 주장은 DBS-I-018이다.",
+   "proposed_rule": "규칙 문장은 그대로 두고 claims를 [\"DBS-I-015\", \"DBS-I-016\", \"DBS-I-018\"]로 한다."
+  },
+  "DBS-R-04": {
+   "verdict": "agree",
+   "problem": "'낮은 음부터 E1·A1·D2·G2보다 낮은 음'은 낮은 순서의 음을 낮은 줄부터 하나씩 견준다는 뜻으로 읽었다. 표현을 풀어 쓰면 분명해진다."
+  },
+  "DBS-R-05": {
+   "verdict": "weaken",
+   "problem": "'옥타브는 Hugill이 쉽게 낸다'는 연결한 주장 문장(DBS-I-023, 026)에 없고 DBS-I-023의 인용문에만 있다. 그 인용문이 더블베이스만의 말인지도 packet.md로 확인할 수 없다. 개방현 없는 옥타브까지 쉽다고 읽히면 DBS-I-026과 어긋난다.",
+   "proposed_rule": "한 사람이 켤 겹음에는 개방현이 하나 끼는 음을 권한다. 개방현이 없으면 TOR은 까다롭다고 하고 Stevens는 개방현이 있어야 한다고 한다고 알린다."
+  },
+  "DBS-R-06": {
+   "verdict": "agree"
+  },
+  "DBS-R-10": {
+   "verdict": "agree",
+   "problem": "setting이 both인데 ai_action의 '첼로에 맡기고 주요 음만 겹치는 안'은 합주에만 맞는다."
+  },
+  "DBS-R-13": {
+   "verdict": "agree"
+  },
+  "DBS-R-14": {
+   "verdict": "agree",
+   "problem": "note의 TOR 4초·2초는 활현악기 전체에 대한 말이다. note에도 그렇게 적으면 더블베이스만의 값으로 읽히지 않는다."
+  },
+  "DBS-R-16": {
+   "verdict": "weaken",
+   "problem": "규칙은 가장 낮은 개방현보다 낮은 음만 표시한다. 그런데 note의 계산기는 개방현 음 자체도 표시하며, 그 부분은 근거 주장이 없는 가정이다.",
+   "proposed_rule": "글리산도에서 한 음이 그 조율의 가장 낮은 개방현보다 낮으면 한 줄에서 이어지지 않는다고 표시한다. 가장 낮은 개방현의 음 자체는 이어지지 않는다고 표시하지 않는다. 그 밖에는 한 줄로 갈 수 있는지 단정하지 않고 시작 음, 끝 음, 빠르기를 적자고 제안한다."
+  },
+  "DBS-R-18": {
+   "verdict": "restate",
+   "problem": "note의 '드물게 높은 줄을 더한 5현도 있다'는 실린 인용문에 근거가 없다.",
+   "proposed_rule": "규칙 문장은 그대로 두고 note를 '독주 조율에는 보통 가는 줄을 쓴다(DBS-I-021)'로 줄인다. ai_action은 '5현이면 더한 줄의 음을 사용자에게 묻는다'로 한다."
+  },
+  "DBP-R-03": {
+   "verdict": "restate",
+   "problem": "측정한 것은 녹음이 가장 큰 때보다 40 dB 작아지는 시점인데 '소리가 끝난다'고 바꿔 말했다. 세 건반의 값을 VSCO 전체의 값처럼 읽을 수도 있다. 함께 적은 DBS-P-003은 packet.md에 없어 확인할 수 없다.",
+   "proposed_rule": "VSCO 26·42·57번에서 지속음은 약 7~15초, 트레몰로는 약 6~8초 뒤에 가장 클 때보다 40 dB 작아진다. 이보다 긴 음은 뒤가 거의 들리지 않을 수 있다고 알리고, 다른 건반은 재지 않았다고 함께 적는다."
+  },
+  "DBP-R-04": {
+   "verdict": "agree",
+   "problem": "note의 '지속음에는 이 문제가 없다(DBS-E-001)'는 DBS-E-001이 packet.md에 없어 확인할 수 없다."
+  },
+  "DBP-R-05": {
+   "verdict": "agree"
+  },
+  "DBP-R-10": {
+   "verdict": "agree"
+  }
+ }
+}

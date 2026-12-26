@@ -98,6 +98,8 @@ def test_stored_search_has_no_counterexample():
 
 
 def test_bowed_candidates_never_cover_the_double_bass():
+    """더블베이스를 조사하기 전(P2-F 전)의 보관본으로 본다. 지금 파일의 판정은 test_ike_double_bass.py가 본다."""
+    COMMON = json.loads((IKE / "archive/bowed_strings_before_p2f.json").read_text(encoding="utf-8"))
     for x in COMMON["candidates"]:
         ids = x["confirmed_on"]["violin"].split(", ")
         assert "double_bass" not in x["confirmed_on"] and x["status"]["double_bass"] == "unverified", x["id"]

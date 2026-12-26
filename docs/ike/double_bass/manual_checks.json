@@ -1,0 +1,555 @@
+{
+ "schema": "ike.manual_checks.v1",
+ "note": "도구가 판단하지 못하는 항목의 확인 기록. 문장이나 목록이 바뀌면 그 기록은 무효다",
+ "checks": [
+  {
+   "code": "M01",
+   "claim": "DBS-I-003",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 2]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-003",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-004",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1, 2]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-004",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-005",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-007",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-009",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-010",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-012",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-013",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-015",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-016",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['모든']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-017",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-019",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-020",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['모두']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-023",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-027",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-028",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-030",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-031",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-031",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-033",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-034",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-035",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-035",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['가장']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-036",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-036",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-037",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-040",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-041",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-043",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-044",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-045",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-046",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-047",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-048",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-049",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-050",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-053",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-055",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-056",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-057",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-058",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-060",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-061",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-063",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-064",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "보류 주장이라 배포되지 않는다. 문장이 근거의 말을 옮긴 것인지만 확인했다",
+   "by": "본 조사 세션"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-065",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-068",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-069",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-070",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-071",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-071",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-072",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-073",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-073",
+   "wording_rev": 2,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-075",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M03",
+   "claim": "DBS-I-075",
+   "wording_rev": 1,
+   "what": "비교·최상·전칭 표현 ['보다']",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-076",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-077",
+   "wording_rev": 1,
+   "what": "인용문에 악기 이름이 없음: 근거 [0]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  },
+  {
+   "code": "M01",
+   "claim": "DBS-I-078",
+   "wording_rev": 2,
+   "what": "인용문에 악기 이름이 없음: 근거 [0, 1]",
+   "decision": "ok",
+   "reason": "비교 검토가 문장을 근거와 견주어 판정했다. 고친 주장은 재검토를 거쳤다",
+   "by": "비교 검토 세션(review.json)"
+  }
+ ]
+}

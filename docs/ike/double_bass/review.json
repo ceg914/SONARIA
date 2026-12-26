@@ -1,0 +1,791 @@
+{
+ "schema": "ike.review.v2",
+ "instrument": "double_bass",
+ "date": "2026-12-26",
+ "criteria_version": "v4",
+ "independence": {
+  "model": "모든 세션이 같은 Claude 모델",
+  "comparison": "주장을 쓰지 않은 새 세션",
+  "reread": "고친 것과 규칙의 근거를 인용문과 함께 받은 새 세션",
+  "limit": "같은 모델이라 같은 방향의 오류가 남을 수 있다"
+ },
+ "correction": {
+  "claims": 58,
+  "changed_by_verdict": [
+   "DBS-I-008",
+   "DBS-I-010",
+   "DBS-I-018",
+   "DBS-I-021",
+   "DBS-I-028",
+   "DBS-I-033",
+   "DBS-I-035",
+   "DBS-I-046",
+   "DBS-I-050",
+   "DBS-I-078"
+  ],
+  "ratio": 0.172,
+  "limit": 0.3,
+  "within_limit": true,
+  "patch": {
+   "total": 16,
+   "changed": [
+    "DBS-P-006",
+    "DBS-E-003"
+   ],
+   "ratio": 0.125
+  },
+  "rules": {
+   "total": 28,
+   "changed": [
+    "DBS-R-01",
+    "DBS-R-02",
+    "DBS-R-04",
+    "DBS-R-05",
+    "DBS-R-10",
+    "DBS-R-13",
+    "DBS-R-14",
+    "DBS-R-16",
+    "DBP-R-03",
+    "DBP-R-05",
+    "DBP-R-10"
+   ],
+   "ratio": 0.393
+  },
+  "instrument_rules": {
+   "total": 18,
+   "changed": [
+    "DBS-R-01",
+    "DBS-R-02",
+    "DBS-R-04",
+    "DBS-R-05",
+    "DBS-R-10",
+    "DBS-R-13",
+    "DBS-R-14",
+    "DBS-R-16"
+   ],
+   "ratio": 0.444
+  },
+  "patch_rules": {
+   "total": 10,
+   "changed": [
+    "DBP-R-03",
+    "DBP-R-05",
+    "DBP-R-10"
+   ],
+   "ratio": 0.3
+  },
+  "note": "합격 여부는 악기 주장의 비율로 정한다. 비교 검토에 보낸 주장만 분모다"
+ },
+ "rule_analysis": {
+  "over_limit": true,
+  "causes": {
+   "조율이나 악기 형태의 제외 조건이 규칙 문장에 없음": [
+    "DBS-R-01",
+    "DBS-R-02",
+    "DBS-R-04"
+   ],
+   "한 단체의 말에 단체 이름이 빠짐": [
+    "DBS-R-05",
+    "DBS-R-10",
+    "DBS-R-14"
+   ],
+   "근거 주장이 고쳐지거나 값이 틀려 함께 틀림": [
+    "DBP-R-03"
+   ],
+   "근거보다 넓은 범위(주법, 정도)": [
+    "DBS-R-13",
+    "DBS-R-16",
+    "DBP-R-05",
+    "DBP-R-10"
+   ]
+  },
+  "release_fitness": "고친 규칙 가운데 재검토에서 agree를 받은 것과 처음부터 agree인 것만 다음 단계의 후보로 본다. 재검토되지 않은 문장(adopted_without_reread)은 후보에서 뺀다. 규칙은 모두 제품에 통합하지 않은 설계 자료다"
+ },
+ "found_in_reread": {
+  "claims": [
+   "DBS-I-018",
+   "DBS-I-033",
+   "DBS-I-076"
+  ],
+  "rules": [
+   "DBS-R-02",
+   "DBS-R-05",
+   "DBS-R-16",
+   "DBS-R-18",
+   "DBP-R-03"
+  ]
+ },
+ "found_by_test": [
+  "DBS-P-006의 개수(94센트를 넘는 것 9개를 10개로 적음). 비교 검토도 따로 찾았다"
+ ],
+ "comparison": {
+  "prompt": "docs/ike/prompts/compare_review_double_bass.txt",
+  "usage": {
+   "seconds": 179,
+   "new_tokens": 116275,
+   "output_tokens": 29758
+  },
+  "claims": {
+   "DBS-I-001": {
+    "verdict": "agree"
+   },
+   "DBS-I-002": {
+    "verdict": "agree"
+   },
+   "DBS-I-003": {
+    "verdict": "agree"
+   },
+   "DBS-I-004": {
+    "verdict": "agree"
+   },
+   "DBS-I-005": {
+    "verdict": "agree"
+   },
+   "DBS-I-008": {
+    "verdict": "restate",
+    "problem": "문장은 맞지만 근거 [1]의 ST-03A 인용 'C1-A4 … getting smaller … Reads in Bass clef'는 첼로 항목이다. 더블베이스의 근거로 쓸 수 없다.",
+    "evidence": "texts/st_03a.txt: 56행 'Cello', 58~60행 'Range C1-A4 … Fingering getting smaller … Reads in Bass clef'. 67행부터가 'Contrabass (doublebass)'이고 71~72행에 '3. Reads in Bass clef ** SOUNDS OCTAVE LOWER**'가 있다.",
+    "proposed_statement": "보통 낮은음자리표로 적고, 높은 음에는 테너나 높은음자리표를 쓰기도 한다.",
+    "note": "문장은 그대로 두고 근거 [1]만 더블베이스 항목(71~72행)으로 바꾼다."
+   },
+   "DBS-I-009": {
+    "verdict": "agree"
+   },
+   "DBS-I-010": {
+    "verdict": "restate",
+    "problem": "'활로 켜는 현악기 가운데' 가장 크고 낮다고 했지만, 위키백과는 옥토베이스 같은 드문 예외를 빼고 현대 관현악에서 그렇다고 한정한다. HyperPhysics도 관현악 현악부에 한해 말한다. TOR의 'bowed strings'만으로 넓게 적으면 이 반대 근거와 부딪친다.",
+    "evidence": "texts/wiki_Double_bass.txt: 'is the largest and lowest-pitched chordophone in the modern symphony orchestra (excluding rare additions such as the octobass)'. texts/hyp_bass.txt: 'largest and lowest-pitched member of the orchestral string section'.",
+    "proposed_statement": "관현악의 현악기 가운데 가장 크고 가장 낮다.",
+    "note": "값 '가장 큰 활현악기'도 '관현악 현악기 가운데 가장 큼'으로 바꾼다."
+   },
+   "DBS-I-011": {
+    "verdict": "agree"
+   },
+   "DBS-I-012": {
+    "verdict": "agree"
+   },
+   "DBS-I-013": {
+    "verdict": "agree"
+   },
+   "DBS-I-014": {
+    "verdict": "agree"
+   },
+   "DBS-I-015": {
+    "verdict": "agree"
+   },
+   "DBS-I-016": {
+    "verdict": "agree"
+   },
+   "DBS-I-018": {
+    "verdict": "restate",
+    "problem": "5현은 아래로 넓힌 악기라고 단정했다. 같은 자료의 바로 다음 문장에 드물게 위에 높은 C현을 더한다는 예외가 있다.",
+    "evidence": "texts/wiki_Double_bass.txt: 'On rare occasions, a higher string is added instead, tuned to the C above the G string (C3).'",
+    "proposed_statement": "5현은 줄을 하나 더한 악기로, 보통 낮은 줄을 더해 음역을 아래로 넓힌다. 드물게 높은 줄을 더하기도 한다."
+   },
+   "DBS-I-020": {
+    "verdict": "agree"
+   },
+   "DBS-I-021": {
+    "verdict": "restate",
+    "problem": "'더 가는 전용 줄을 쓴다'는 단정이다. 위키백과는 '대체로 더 가늘다', '자주 다른 줄 세트를 쓴다'고 한다. TOR만 필요하다고 말한다.",
+    "evidence": "texts/wiki_Double_bass.txt: 'Modern solo tuning strings are generally thinner than regular strings … a different set of strings is often employed'",
+    "proposed_statement": "독주 조율에는 보통 더 가는 전용 줄을 쓴다."
+   },
+   "DBS-I-023": {
+    "verdict": "agree"
+   },
+   "DBS-I-026": {
+    "verdict": "agree"
+   },
+   "DBS-I-028": {
+    "verdict": "restate",
+    "problem": "첫 문장 '화음은 나누어 맡긴다'는 Hugill의 말인데 이름이 없고 예외 없는 관습처럼 읽힌다. TOR의 활현악 일반 설명에는 나누지 않는 겹음을 non div.로 적는 길이 있다.",
+    "evidence": "texts/hugm_chords.txt: 'where there is an orchestral section, these will be played divisi.' texts/tor_string-basics.txt: 'If string multiple stops should not be divided, write non div'",
+    "proposed_statement": "Hugill은 합주에서 화음을 나누어(divisi) 맡긴다고 한다. TOR은 합주 악구에서 한 사람이 켜는 세 음과 네 음 화음을 피하라고 한다."
+   },
+   "DBS-I-030": {
+    "verdict": "agree"
+   },
+   "DBS-I-031": {
+    "verdict": "agree"
+   },
+   "DBS-I-033": {
+    "verdict": "restate",
+    "problem": "TOR은 최고 음역에서 엄지 포지션을 '쓸 수 있다'고만 한다. Hugill은 포지션 이름만 늘어놓고 음역을 말하지 않는다. '쓴다'는 근거보다 강하다.",
+    "evidence": "texts/tor_bass.txt: 'it is possible to use thumb position on bass when playing in the uppermost range.' texts/hugm_lefthand.txt: '3. Thumb position'",
+    "proposed_statement": "아주 높은 음역에서는 엄지로 줄을 누르는 엄지 포지션을 쓸 수 있다."
+   },
+   "DBS-I-035": {
+    "verdict": "restate",
+    "problem": "'빠른 악구는 또렷하게 들리기 어렵다'를 직접 말한 곳은 Stevens 하나다. TOR의 '가장 덜 민첩하다'는 또렷함에 대한 말이 아니다. 단체 이름이 필요하다.",
+    "evidence": "texts/st_03a.txt: '4. Slow to articulate. Fast passages are very muddy'",
+    "proposed_statement": "Stevens는 빠른 악구가 흐려진다고 한다. TOR은 활현악기 가운데 가장 덜 민첩하다고 하면서도 뛰어난 연주자는 빠른 악구를 할 수 있다고 한다."
+   },
+   "DBS-I-036": {
+    "verdict": "agree"
+   },
+   "DBS-I-040": {
+    "verdict": "agree",
+    "note": "TOR은 같은 음(unison) 겹치기도 함께 말한다."
+   },
+   "DBS-I-041": {
+    "verdict": "agree"
+   },
+   "DBS-I-042": {
+    "verdict": "agree"
+   },
+   "DBS-I-043": {
+    "verdict": "agree"
+   },
+   "DBS-I-044": {
+    "verdict": "agree"
+   },
+   "DBS-I-045": {
+    "verdict": "agree"
+   },
+   "DBS-I-046": {
+    "verdict": "restate",
+    "problem": "'빠르기'는 Stevens의 현악 일반 설명에만 있다. '활이 짧아 한 활의 시간이 더 짧다'는 TOR(첼로와 베이스)만 말한다. 둘 다 단체 이름이 없다.",
+    "evidence": "texts/st_02a.txt: 'Limit to how many notes can be slurred (tempi, dynamic)'. texts/tor_right-hand-techniques.txt: 'their bows are shorter … This means they can play even fewer seconds per bow at a given dynamic level.'",
+    "proposed_statement": "긴 이음줄이 한 활에 들어가는지는 셈여림에 달렸고, Stevens는 현악기 일반에 대해 빠르기도 든다. TOR은 첼로와 베이스가 활이 짧아 같은 셈여림에서 한 활의 시간이 더 짧다고 한다."
+   },
+   "DBS-I-047": {
+    "verdict": "agree"
+   },
+   "DBS-I-048": {
+    "verdict": "agree"
+   },
+   "DBS-I-049": {
+    "verdict": "agree"
+   },
+   "DBS-I-050": {
+    "verdict": "restate",
+    "problem": "스타카토를 '활을 번갈아' 켜는 것으로만 정의했다. TOR은 이음줄 안의 스타카토를 같은 활로 켠다고 한다. 번갈아 켠다는 것은 Hugill 표의 설명이다.",
+    "evidence": "texts/tor_right-hand-techniques.txt: 'Staccatos … can be placed on both non-slurred and slurred pitches … slurred staccatos are performed in the same bow'",
+    "proposed_statement": "스타카토는 음을 짧게 끊어 켜는 것이다. 이음줄이 없으면 활을 번갈아 켜고, 이음줄 안의 스타카토는 TOR에 따르면 한 활에 끊어 켠다."
+   },
+   "DBS-I-051": {
+    "verdict": "agree"
+   },
+   "DBS-I-052": {
+    "verdict": "agree",
+    "note": "인용 부분은 '무거운 소리'만 담는다. 'hammered notes'(hugm_bowing.txt 232~234행)를 인용에 넣는 것이 좋다."
+   },
+   "DBS-I-053": {
+    "verdict": "agree"
+   },
+   "DBS-I-054": {
+    "verdict": "agree"
+   },
+   "DBS-I-055": {
+    "verdict": "agree"
+   },
+   "DBS-I-056": {
+    "verdict": "agree"
+   },
+   "DBS-I-057": {
+    "verdict": "agree"
+   },
+   "DBS-I-058": {
+    "verdict": "agree"
+   },
+   "DBS-I-059": {
+    "verdict": "agree"
+   },
+   "DBS-I-060": {
+    "verdict": "agree"
+   },
+   "DBS-I-063": {
+    "verdict": "agree"
+   },
+   "DBS-I-065": {
+    "verdict": "agree",
+    "note": "'해석에 달렸다'의 근거는 인용 밖의 'variable amounts depending upon interpretative intentions'(hugm_lefthand.txt)이다. 근거로 덧붙인다."
+   },
+   "DBS-I-068": {
+    "verdict": "agree"
+   },
+   "DBS-I-069": {
+    "verdict": "agree"
+   },
+   "DBS-I-070": {
+    "verdict": "agree"
+   },
+   "DBS-I-071": {
+    "verdict": "agree"
+   },
+   "DBS-I-072": {
+    "verdict": "agree"
+   },
+   "DBS-I-073": {
+    "verdict": "agree"
+   },
+   "DBS-I-075": {
+    "verdict": "agree"
+   },
+   "DBS-I-076": {
+    "verdict": "agree"
+   },
+   "DBS-I-077": {
+    "verdict": "agree"
+   },
+   "DBS-I-078": {
+    "verdict": "restate",
+    "problem": "TOR의 숫자는 '적어도' 4초, 뗄 때 2초이고 약음기 종류에 따라 다르다는 어림 규칙이다. 하한이라는 말이 빠졌다.",
+    "evidence": "texts/tor_alternative-timbres.txt: 'as a rule of thumb, leave at least four seconds of silence to enable a player to attach the mute, and two seconds to remove the mute.'",
+    "proposed_statement": "약음기를 달고 떼는 데 몇 초가 든다. Hugill은 5초쯤을, TOR은 활현악기 전체에 대고 어림으로 달 때 적어도 4초, 뗄 때 2초를 비우라고 한다."
+   }
+  },
+  "patch": {
+   "DBS-P-001": {
+    "verdict": "agree"
+   },
+   "DBS-P-002": {
+    "verdict": "agree"
+   },
+   "DBS-P-003": {
+    "verdict": "agree",
+    "note": "루프 없음, 무작위 선택, 빈틈 시험은 measurements.json만으로 확인할 수 없다."
+   },
+   "DBS-P-004": {
+    "verdict": "agree"
+   },
+   "DBS-P-005": {
+    "verdict": "agree",
+    "note": "라이선스와 루프 설정은 측정값 파일에서 확인할 수 없다."
+   },
+   "DBS-P-006": {
+    "verdict": "restate",
+    "problem": "둘째 변주 13개 가운데 94센트를 넘는 것은 9개다(94.1, 121.1, 146.6, 104.5, 102.5, 107.7, 107.9, 103.8, 108.0). 열 번째는 93.6센트다.",
+    "proposed_statement": "Sonatina 합주 피치카토의 둘째 변주(rr2) 녹음 13개는 모두 적힌 음보다 52~147센트 높게 나왔다. 10개는 93센트를 넘어 반음에 가깝다. 첫째 변주에서 35센트를 넘은 것은 1개다."
+   },
+   "DBS-E-001": {
+    "verdict": "agree"
+   },
+   "DBS-E-002": {
+    "verdict": "agree"
+   },
+   "DBS-E-003": {
+    "verdict": "restate",
+    "problem": "숫자가 측정값과 다르다. max_sustain_s는 지속음(84·85) 7.41~14.74초, 트레몰로(86) 5.84~7.97초다.",
+    "proposed_statement": "VSCO 지속음은 계속 눌러도 7.4~14.7초, 트레몰로는 5.8~8.0초 뒤 소리가 끝난다. 26·42·57번에서 쟀고 낮은 건반이 더 길다."
+   },
+   "DBS-E-004": {
+    "verdict": "agree"
+   },
+   "DBS-E-005": {
+    "verdict": "agree",
+    "note": "어느 건반 쌍인지는 measurements.json에 없어 확인할 수 없다."
+   },
+   "DBS-E-006": {
+    "verdict": "agree"
+   },
+   "DBS-E-007": {
+    "verdict": "agree"
+   },
+   "DBS-E-008": {
+    "verdict": "agree",
+    "note": "파형이 같다는 것과 125ms 반복 시험은 measurements.json에서 확인할 수 없다."
+   },
+   "DBS-E-009": {
+    "verdict": "agree"
+   },
+   "DBS-E-010": {
+    "verdict": "agree",
+    "note": "'FluidR3는 58번부터 소리가 없다'는 measurements.json에서 확인할 수 없다."
+   }
+  },
+  "rules": {
+   "DBS-R-01": {
+    "verdict": "restate",
+    "problem": "'표준 조율의 4현'에는 저음 C 익스텐션을 단 4현도 들어간다. 그 악기는 E1 아래를 낼 수 있어 hard 문장이 규칙 문장만으로는 거짓이 된다. 제외는 note에만 있다.",
+    "proposed_rule": "익스텐션이 없는 표준 조율의 4현 더블베이스는 E1(28)보다 낮은 음을 낼 수 없다."
+   },
+   "DBS-R-02": {
+    "verdict": "restate",
+    "problem": "24~27번을 익스텐션 악기의 음이라고만 알리게 했다. 5현(B0나 C1)도 낼 수 있다. note의 '일부'도 근거가 없다. 다섯째 줄이 B0나 C1이면 이 네 음이 모두 아래에 든다.",
+    "proposed_rule": "C1~E♭1(24~27)은 익스텐션 없는 표준 4현에는 없고, 저음 C 익스텐션이나 낮은 다섯째 줄이 있어야 하는 음이라고 알린다. 모든 연주자에게 있다고 여기지 않는다."
+   },
+   "DBS-R-03": {
+    "verdict": "agree"
+   },
+   "DBS-R-04": {
+    "verdict": "weaken",
+    "problem": "보류 주장(DBS-I-024)에 기대어 '배치가 없다'고 알린다. 또 E1·A1·D2·G2 문턱은 익스텐션, 5현, 독주 조율, 스코르다투라에서는 틀리는데 R-01과 달리 제외 조건이 없다.",
+    "proposed_rule": "익스텐션 없는 표준 조율 4현에서, 줄마다 한 음이라고 가정하면 낮은 음부터 E1·A1·D2·G2보다 낮은 음이 있을 때 배치가 어려울 수 있다고 알리고, 이 가정의 근거가 보류 상태라고 함께 적는다."
+   },
+   "DBS-R-05": {
+    "verdict": "weaken",
+    "problem": "개방현 없는 겹음을 모두 까다롭다고 표시한다. 옥타브도 걸리는데 Hugill은 옥타브를 쉽게 낸다고 한다(DBS-I-027은 보류지만 반대 본문이 있다).",
+    "proposed_rule": "한 사람이 켤 겹음에는 개방현이 하나 끼는 음을 권한다. 개방현이 없으면 TOR은 까다롭다고 한다고 알린다. 옥타브는 Hugill이 쉽게 낸다고 한다는 말을 함께 적는다."
+   },
+   "DBS-R-06": {
+    "verdict": "agree",
+    "note": "사용자가 non div.를 적었으면 그대로 둔다는 말을 덧붙이면 좋다."
+   },
+   "DBS-R-07": {
+    "verdict": "agree"
+   },
+   "DBS-R-08": {
+    "verdict": "agree"
+   },
+   "DBS-R-09": {
+    "verdict": "agree"
+   },
+   "DBS-R-10": {
+    "verdict": "restate",
+    "problem": "'또렷하게 들리기 어렵다'는 Stevens 한 곳의 말인데 독주와 합주 모두에 일반 사실처럼 알린다.",
+    "proposed_rule": "Stevens는 빠른 악구가 흐려진다고 하고 TOR은 뛰어난 연주자는 할 수 있다고 한다고 알린다. 빠르기의 한계 숫자는 말하지 않는다."
+   },
+   "DBS-R-11": {
+    "verdict": "agree"
+   },
+   "DBS-R-12": {
+    "verdict": "agree"
+   },
+   "DBS-R-13": {
+    "verdict": "restate",
+    "problem": "자연 하모닉스가 네 음정뿐인 것처럼 읽힌다. ai_action의 '인공 하모닉스는 독주에서만 제안한다'는 근거보다 넓다. TOR은 독주 문헌에 나와도 어렵다고 하고, ST-02B는 예외 없이 피하라고 한다.",
+    "proposed_rule": "2~5번째 배음의 자연 하모닉스는 개방현보다 12, 19, 24, 28반음 높은 음이다. 관현악에서는 인공 하모닉스를 피하자고 알린다. 독주에서도 먼저 제안하지 않고, 사용자가 원하면 어렵다고 알린다."
+   },
+   "DBS-R-14": {
+    "verdict": "restate",
+    "problem": "note의 TOR 숫자에서 '적어도'가 빠졌다.",
+    "proposed_rule": "약음기를 달고 떼는 자리에 쉬는 시간이 있는지 살핀다. (note: Hugill은 5초쯤, TOR은 달 때 적어도 4초와 뗄 때 2초를 적는다)"
+   },
+   "DBS-R-15": {
+    "verdict": "agree"
+   },
+   "DBS-R-16": {
+    "verdict": "weaken",
+    "problem": "줄의 위끝을 정한 근거가 없어 E1 이상인 두 음은 언제나 E줄에 함께 놓인다. 그래서 아주 넓은 간격도 '미끄러질 줄이 있다'고 알리게 된다. '줄이 없다'는 판단은 E1 아래 음에서만 생긴다. 개방현 음만으로는 실제 연주 가능성을 말할 수 없다.",
+    "proposed_rule": "글리산도에서 한 음이 그 조율의 가장 낮은 개방현보다 낮으면 한 줄에서 이어지지 않는다고 표시한다. 그 밖에는 한 줄로 갈 수 있는지 단정하지 않고 시작 음, 끝 음, 빠르기를 적자고 제안한다."
+   },
+   "DBS-R-17": {
+    "verdict": "agree",
+    "note": "옮긴 음이 28보다 낮으면 R-01·R-02를 함께 적용한다."
+   },
+   "DBS-R-18": {
+    "verdict": "agree",
+    "note": "note의 '연주 도중에 바꾸는 것이 아니다'는 근거 주장에 없다."
+   },
+   "DBP-R-01": {
+    "verdict": "agree"
+   },
+   "DBP-R-02": {
+    "verdict": "agree"
+   },
+   "DBP-R-03": {
+    "verdict": "restate",
+    "problem": "길이가 measurements.json과 다르다(DBS-E-003).",
+    "proposed_rule": "VSCO의 지속음은 약 7~15초, 트레몰로는 약 6~8초에서 소리가 끝난다(26·42·57번). 더 길면 끝까지 이어지지 않는다고 알린다."
+   },
+   "DBP-R-04": {
+    "verdict": "agree",
+    "note": "트레몰로 50~53번(-35~-47센트)과 피치카토 35번(-40.9센트)도 35센트 넘게 낮다."
+   },
+   "DBP-R-05": {
+    "verdict": "restate",
+    "problem": "둘째 녹음이 모두 반음 가까이 높은 것처럼 읽힌다. 실제는 52~147센트이고 52, 62, 77센트인 것도 있다.",
+    "proposed_rule": "Sonatina 합주 피치카토는 번갈아 나오는 둘째 녹음이 52~147센트 높고 다수가 반음 가까이 높다고 표시한다."
+   },
+   "DBP-R-06": {
+    "verdict": "agree"
+   },
+   "DBP-R-07": {
+    "verdict": "agree"
+   },
+   "DBP-R-08": {
+    "verdict": "agree"
+   },
+   "DBP-R-09": {
+    "verdict": "agree"
+   },
+   "DBP-R-10": {
+    "verdict": "restate",
+    "problem": "VSCO 전체의 말로 적었다. 근거 DBS-E-006은 지속음만 말한다.",
+    "proposed_rule": "VSCO 지속음에서 한 음 안의 크레셴도는 CC11(또는 CC7)로 크기만 바뀐다. CC1은 듣지 않고 레가토로 이어지지도 않는다."
+   }
+  },
+  "common": {
+   "BOW-01": {
+    "verdict": "agree"
+   },
+   "BOW-02": {
+    "verdict": "agree"
+   },
+   "BOW-03": {
+    "verdict": "agree",
+    "problem": "더블베이스 칸의 '근거 부족'은 맞다. 다만 TOR-LEFT-HAND는 더블베이스가 이런 방식의 세 음 겹음을 못 한다고 하므로, 반대 쪽 말이 있다는 것도 적어 두는 것이 좋다."
+   },
+   "BOW-04": {
+    "verdict": "agree"
+   },
+   "BOW-05": {
+    "verdict": "agree"
+   },
+   "BOW-06": {
+    "verdict": "agree"
+   },
+   "BOW-07": {
+    "verdict": "agree"
+   },
+   "BOW-08": {
+    "verdict": "agree"
+   },
+   "BOW-09": {
+    "verdict": "agree"
+   },
+   "BOW-10": {
+    "verdict": "agree"
+   },
+   "BOW-11": {
+    "verdict": "agree"
+   },
+   "BOW-12": {
+    "verdict": "agree"
+   },
+   "BOW-13": {
+    "verdict": "agree"
+   },
+   "BOW-14": {
+    "verdict": "agree"
+   }
+  },
+  "mixing": [
+   "DBS-I-008의 근거 [1]은 ST-03A의 첼로 항목(C1-A4, 운지 간격이 좁아짐)이다. 더블베이스 근거에 첼로의 말이 섞였다.",
+   "DBS-I-010은 옥토베이스라는 다른 형태의 예외를 두고 '활현악기 가운데'로 넓혔다.",
+   "DBS-I-046의 '빠르기'는 현악기 일반의 말(Stevens)이고, 짧은 활의 시간은 첼로와 베이스를 함께 말한 TOR의 말이다."
+  ],
+  "release": [
+   "rel.json의 techniques.unconfirmed에 approved 주장(DBS-I-023, 047~060, 065, 068~072, 075, 077 등)이 보류 주장(064)과 함께 들어 있다. 검증되지 않은 주장으로 읽힌다. 음원 연결이 없는 것과 주장이 미확인인 것을 나눠야 한다.",
+   "physical_limits.open_string_double_stop '개방현을 하나 넣는다'는 조건 없는 물리 한계처럼 읽힌다. 실제로는 권고이고 개방현 없이도 된다는 자료가 있다.",
+   "physical_limits.artificial_harmonics_avoid '피함'은 '관현악에서'라는 범위가 사라졌고, 물리 한계 칸에 있다.",
+   "physical_limits.natural_harmonics_reliable '잘 남'은 '바이올린·비올라보다'라는 비교가 빠졌다.",
+   "physical_limits.agility '빠르면 흐려지기 쉬움'은 Stevens 한 곳의 말인데 출처 없이 악기의 한계처럼 나간다.",
+   "physical_limits.mute_time, slur_length, bow_changes는 연주 관습이나 시간 여유의 문제인데 물리 한계처럼 읽힐 수 있다.",
+   "family.position '가장 큰 활현악기'는 DBS-I-010의 고침을 따라야 한다."
+  ],
+  "missing": [
+   "DBS-R-04는 보류 주장 DBS-I-024를 근거로 둔다. '규칙으로 쓰지 않는 것'의 처리 방식(출처를 붙여 알리고 막지 않음)과 맞춰야 한다.",
+   "5현에 높은 C현을 더하는 드문 형태(위키백과)가 DBS-I-018, DBS-R-18 어디에도 없다.",
+   "겹음을 나누지 않을 때의 non div. 표기(TOR)가 DBS-I-028, DBS-R-06에 없다.",
+   "DBS-E-003의 길이가 measurements.json과 어긋난다. 어느 측정에서 온 숫자인지 확인할 수 없다."
+  ]
+ },
+ "reread": [
+  {
+   "prompt": "docs/ike/prompts/reread_double_bass.txt",
+   "usage": {
+    "seconds": 83,
+    "new_tokens": 27007,
+    "output_tokens": 13301
+   },
+   "claims": {
+    "DBS-I-008": {
+     "verdict": "agree"
+    },
+    "DBS-I-010": {
+     "verdict": "agree"
+    },
+    "DBS-I-018": {
+     "verdict": "restate",
+     "problem": "'드물게 높은 줄을 더하기도 한다'를 받치는 인용문이 없다.",
+     "evidence": "HYP-BASS는 'five strings in order to extend the range downward', WIKI는 'typically tuned to a low B below the E string'만 말한다. 높은 줄을 더한다는 말은 packet.md에 없다.",
+     "proposed_statement": "5현은 줄을 하나 더한 악기로, 보통 낮은 줄을 더해 음역을 아래로 넓힌다.",
+     "note": "높은 줄을 더하는 경우를 남기려면 직접 말하는 인용문이 필요하다."
+    },
+    "DBS-I-021": {
+     "verdict": "agree"
+    },
+    "DBS-I-026": {
+     "verdict": "agree"
+    },
+    "DBS-I-028": {
+     "verdict": "agree"
+    },
+    "DBS-I-033": {
+     "verdict": "restate",
+     "problem": "'엄지로 줄을 누르는'이라는 설명은 실린 인용문으로 확인할 수 없다.",
+     "evidence": "TOR-BASS와 HUGM-LEFTHAND는 'thumb position'이라는 이름과 쓰는 음역만 말한다. WIKI 부분 인용도 쓰는 음역만 말한다.",
+     "proposed_statement": "아주 높은 음역에서는 엄지 포지션(thumb position)을 쓸 수 있다.",
+     "note": "설명을 남기려면 엄지의 역할을 말하는 인용문을 덧붙인다."
+    },
+    "DBS-I-035": {
+     "verdict": "agree"
+    },
+    "DBS-I-046": {
+     "verdict": "agree",
+     "note": "TOR 인용문의 'they'가 첼로와 베이스를 가리키는지는 실린 문장만으로 확인할 수 없다. 활이 짧다는 점은 ST-02A가 직접 말한다."
+    },
+    "DBS-I-050": {
+     "verdict": "agree"
+    },
+    "DBS-I-073": {
+     "verdict": "agree"
+    },
+    "DBS-I-076": {
+     "verdict": "restate",
+     "problem": "근거의 '피하라'는 말에는 관현악이라는 한정이 없고 더블베이스 전반에 대한 말이다. '관현악에서는'으로 좁히면 독주에서는 괜찮다는 뜻으로 읽힌다. TOR이 독주 문헌과 함께 적은 '연주가 어렵다'도 빠졌다.",
+     "evidence": "TOR-BASS 'artificial harmonics should be avoided', ST-02B 'Avoid on Contrabass', TOR-ALTERNATIVE-TIMBRES 'some solo literature ... it is difficult to perform these'.",
+     "proposed_statement": "TOR과 Stevens는 더블베이스의 인공 하모닉스를 피하라고 한다. TOR은 독주 문헌에 요구하는 곡이 있지만 연주하기 어렵다고 한다.",
+     "note": "값도 '피함(독주 문헌에는 나오지만 어려움)'처럼 함께 고치고, 범위의 '관현악' 한정도 다시 본다."
+    },
+    "DBS-I-078": {
+     "verdict": "agree",
+     "note": "TOR의 '어림으로'라는 성격은 실린 인용문만으로는 확인할 수 없다. 초 값과 악기군 표시는 근거와 맞다."
+    },
+    "DBS-P-006": {
+     "verdict": "agree",
+     "note": "개수와 범위는 측정값과 맞다. 93센트를 넘는 10개 가운데 121·147센트는 반음을 크게 넘는다(나머지 8개는 94~108센트). '적힌 음'은 악보의 적는 음이 아니라 SFZ 기준 음을 뜻하므로 'SFZ 기준 음'이라고 쓰면 혼동이 없다. 두 계산법의 일치는 packet.md로 확인할 수 없다."
+    },
+    "DBS-E-002": {
+     "verdict": "agree"
+    },
+    "DBS-E-003": {
+     "verdict": "agree"
+    }
+   },
+   "rules": {
+    "DBS-R-01": {
+     "verdict": "agree"
+    },
+    "DBS-R-02": {
+     "verdict": "restate",
+     "problem": "'낮은 다섯째 줄'은 claims에 적은 DBS-I-015·016에 근거가 없다. 5현을 말하는 주장은 DBS-I-018이다.",
+     "proposed_rule": "규칙 문장은 그대로 두고 claims를 [\"DBS-I-015\", \"DBS-I-016\", \"DBS-I-018\"]로 한다."
+    },
+    "DBS-R-04": {
+     "verdict": "agree",
+     "problem": "'낮은 음부터 E1·A1·D2·G2보다 낮은 음'은 낮은 순서의 음을 낮은 줄부터 하나씩 견준다는 뜻으로 읽었다. 표현을 풀어 쓰면 분명해진다."
+    },
+    "DBS-R-05": {
+     "verdict": "weaken",
+     "problem": "'옥타브는 Hugill이 쉽게 낸다'는 연결한 주장 문장(DBS-I-023, 026)에 없고 DBS-I-023의 인용문에만 있다. 그 인용문이 더블베이스만의 말인지도 packet.md로 확인할 수 없다. 개방현 없는 옥타브까지 쉽다고 읽히면 DBS-I-026과 어긋난다.",
+     "proposed_rule": "한 사람이 켤 겹음에는 개방현이 하나 끼는 음을 권한다. 개방현이 없으면 TOR은 까다롭다고 하고 Stevens는 개방현이 있어야 한다고 한다고 알린다."
+    },
+    "DBS-R-06": {
+     "verdict": "agree"
+    },
+    "DBS-R-10": {
+     "verdict": "agree",
+     "problem": "setting이 both인데 ai_action의 '첼로에 맡기고 주요 음만 겹치는 안'은 합주에만 맞는다."
+    },
+    "DBS-R-13": {
+     "verdict": "agree"
+    },
+    "DBS-R-14": {
+     "verdict": "agree",
+     "problem": "note의 TOR 4초·2초는 활현악기 전체에 대한 말이다. note에도 그렇게 적으면 더블베이스만의 값으로 읽히지 않는다."
+    },
+    "DBS-R-16": {
+     "verdict": "weaken",
+     "problem": "규칙은 가장 낮은 개방현보다 낮은 음만 표시한다. 그런데 note의 계산기는 개방현 음 자체도 표시하며, 그 부분은 근거 주장이 없는 가정이다.",
+     "proposed_rule": "글리산도에서 한 음이 그 조율의 가장 낮은 개방현보다 낮으면 한 줄에서 이어지지 않는다고 표시한다. 가장 낮은 개방현의 음 자체는 이어지지 않는다고 표시하지 않는다. 그 밖에는 한 줄로 갈 수 있는지 단정하지 않고 시작 음, 끝 음, 빠르기를 적자고 제안한다."
+    },
+    "DBS-R-18": {
+     "verdict": "restate",
+     "problem": "note의 '드물게 높은 줄을 더한 5현도 있다'는 실린 인용문에 근거가 없다.",
+     "proposed_rule": "규칙 문장은 그대로 두고 note를 '독주 조율에는 보통 가는 줄을 쓴다(DBS-I-021)'로 줄인다. ai_action은 '5현이면 더한 줄의 음을 사용자에게 묻는다'로 한다."
+    },
+    "DBP-R-03": {
+     "verdict": "restate",
+     "problem": "측정한 것은 녹음이 가장 큰 때보다 40 dB 작아지는 시점인데 '소리가 끝난다'고 바꿔 말했다. 세 건반의 값을 VSCO 전체의 값처럼 읽을 수도 있다. 함께 적은 DBS-P-003은 packet.md에 없어 확인할 수 없다.",
+     "proposed_rule": "VSCO 26·42·57번에서 지속음은 약 7~15초, 트레몰로는 약 6~8초 뒤에 가장 클 때보다 40 dB 작아진다. 이보다 긴 음은 뒤가 거의 들리지 않을 수 있다고 알리고, 다른 건반은 재지 않았다고 함께 적는다."
+    },
+    "DBP-R-04": {
+     "verdict": "agree",
+     "problem": "note의 '지속음에는 이 문제가 없다(DBS-E-001)'는 DBS-E-001이 packet.md에 없어 확인할 수 없다."
+    },
+    "DBP-R-05": {
+     "verdict": "agree"
+    },
+    "DBP-R-10": {
+     "verdict": "agree"
+    }
+   }
+  }
+ ],
+ "resolution": {
+  "claims": {
+   "DBS-I-008": [
+    "비교 검토: 문장은 맞지만 근거 [1]의 ST-03A 인용 'C1-A4 … getting smaller … Reads in Bass clef'는 첼로 항목이다. 더블베이스의 근거로 쓸 수 없다."
+   ],
+   "DBS-I-010": [
+    "비교 검토: '활로 켜는 현악기 가운데' 가장 크고 낮다고 했지만, 위키백과는 옥토베이스 같은 드문 예외를 빼고 현대 관현악에서 그렇다고 한정한다. HyperPhysics도 관현악 현악부에 한해 말한다. TOR의 'bowed strings'만으로 넓게 적으면 이 반대 근거와 부딪친다."
+   ],
+   "DBS-I-018": [
+    "비교 검토: 5현은 아래로 넓힌 악기라고 단정했다. 같은 자료의 바로 다음 문장에 드물게 위에 높은 C현을 더한다는 예외가 있다.",
+    "검토 두 번의 한도에서 갈려 낮은 쪽으로 정함(프로토콜 8장 5번)"
+   ],
+   "DBS-I-021": [
+    "비교 검토: '더 가는 전용 줄을 쓴다'는 단정이다. 위키백과는 '대체로 더 가늘다', '자주 다른 줄 세트를 쓴다'고 한다. TOR만 필요하다고 말한다."
+   ],
+   "DBS-I-026": [
+    "비교 검토: 배포되는 값이 조건 없는 한계처럼 읽힌다(release 의견)"
+   ],
+   "DBS-I-028": [
+    "비교 검토: 첫 문장 '화음은 나누어 맡긴다'는 Hugill의 말인데 이름이 없고 예외 없는 관습처럼 읽힌다. TOR의 활현악 일반 설명에는 나누지 않는 겹음을 non div.로 적는 길이 있다."
+   ],
+   "DBS-I-033": [
+    "비교 검토: TOR은 최고 음역에서 엄지 포지션을 '쓸 수 있다'고만 한다. Hugill은 포지션 이름만 늘어놓고 음역을 말하지 않는다. '쓴다'는 근거보다 강하다.",
+    "검토 두 번의 한도에서 갈려 낮은 쪽으로 정함(프로토콜 8장 5번)"
+   ],
+   "DBS-I-035": [
+    "비교 검토: '빠른 악구는 또렷하게 들리기 어렵다'를 직접 말한 곳은 Stevens 하나다. TOR의 '가장 덜 민첩하다'는 또렷함에 대한 말이 아니다. 단체 이름이 필요하다."
+   ],
+   "DBS-I-046": [
+    "비교 검토: '빠르기'는 Stevens의 현악 일반 설명에만 있다. '활이 짧아 한 활의 시간이 더 짧다'는 TOR(첼로와 베이스)만 말한다. 둘 다 단체 이름이 없다."
+   ],
+   "DBS-I-050": [
+    "비교 검토: 스타카토를 '활을 번갈아' 켜는 것으로만 정의했다. TOR은 이음줄 안의 스타카토를 같은 활로 켠다고 한다. 번갈아 켠다는 것은 Hugill 표의 설명이다."
+   ],
+   "DBS-I-073": [
+    "비교 검토: 배포되는 값에 견주는 대상이 없었다(release 의견)"
+   ],
+   "DBS-I-076": [
+    "비교 검토: 배포되는 값에 범위가 없었다(release 의견)",
+    "검토 두 번의 한도에서 갈려 낮은 쪽으로 정함(프로토콜 8장 5번)"
+   ],
+   "DBS-I-078": [
+    "비교 검토: TOR의 숫자는 '적어도' 4초, 뗄 때 2초이고 약음기 종류에 따라 다르다는 어림 규칙이다. 하한이라는 말이 빠졌다."
+   ]
+  },
+  "not_accepted": {
+   "techniques.unconfirmed에 승인 주장이 섞여 보임": "배포 도구의 표시 방식이다. 도구는 고치지 않고 규칙 파일의 defaults.reading에 읽는 법을 적었다"
+  }
+ },
+ "after_limit": {
+  "note": "검토 두 번에서 갈린 주장은 보류로 낮췄다. 규칙은 재검토가 준 문장이나 그보다 좁은 문장으로 바꿨고 다시 읽히지 않았다",
+  "held": [
+   "DBS-I-018",
+   "DBS-I-033",
+   "DBS-I-076"
+  ],
+  "adopted_without_reread": [
+   "DBS-R-02",
+   "DBS-R-05",
+   "DBS-R-16",
+   "DBS-R-18",
+   "DBS-R-13",
+   "DBP-R-03"
+  ]
+ },
+ "cumulative": {
+  "claims": [
+   "DBS-I-008",
+   "DBS-I-010",
+   "DBS-I-018",
+   "DBS-I-021",
+   "DBS-I-028",
+   "DBS-I-033",
+   "DBS-I-035",
+   "DBS-I-046",
+   "DBS-I-050",
+   "DBS-I-076",
+   "DBS-I-078"
+  ],
+  "ratio": 0.19,
+  "note": "참고값. 합격 기준에 쓰지 않는다"
+ }
+}

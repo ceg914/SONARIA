@@ -1,0 +1,75 @@
+{
+ "schema": "ike.usage.v2",
+ "since": "2026-12-26T03:20",
+ "agents": {
+  "session:p2f_blind": {
+   "started": "2026-12-26T03:29:52.734Z",
+   "type": "ike_session",
+   "description": "p2f_blind",
+   "tool_uses": 12,
+   "responses": 3,
+   "start_context": 5092,
+   "last_context": 79755,
+   "new_tokens": 82192,
+   "output_tokens": 17759,
+   "cache_read": 54012
+  },
+  "session:p2f_cmp": {
+   "started": "2026-12-26T04:30:44.413Z",
+   "type": "ike_session",
+   "description": "p2f_compare",
+   "tool_uses": 13,
+   "responses": 5,
+   "start_context": 6527,
+   "last_context": 104607,
+   "new_tokens": 116275,
+   "output_tokens": 29758,
+   "cache_read": 228819
+  },
+  "session:p2f_re": {
+   "started": "2026-12-26T04:35:52.061Z",
+   "type": "ike_session",
+   "description": "p2f_reread",
+   "tool_uses": 1,
+   "responses": 2,
+   "start_context": 5159,
+   "last_context": 29885,
+   "new_tokens": 27007,
+   "output_tokens": 13301,
+   "cache_read": 8037
+  }
+ },
+ "agents_total": {
+  "start_context": 16778,
+  "last_context": 214247,
+  "new_tokens": 225474,
+  "output_tokens": 60818,
+  "cache_read": 290868
+ },
+ "main": {
+  "responses": 72,
+  "start_context": 88498,
+  "last_context": 273489,
+  "new_tokens": 672289,
+  "output_tokens": 152515,
+  "cache_read": 14660408
+ },
+ "all_new_tokens": 897763,
+ "all_output_tokens": 213333,
+ "all_cache_read": 14951276,
+ "budget": {
+  "handover": 290000,
+  "measured": 897763,
+  "total_with_handover": 1187763,
+  "left": {
+   "목표": -387763,
+   "중단": -57763,
+   "절대": 62237
+  },
+  "next": 0,
+  "reserve": 0,
+  "stop": "절대",
+  "expected": 1187763,
+  "may_start": true
+ }
+}

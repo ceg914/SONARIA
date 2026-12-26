@@ -64,6 +64,11 @@ def gliss_strings(a, b, variant="standard") -> list[int]:
     return [s for s, o in enumerate(VARIANTS[variant]) if min(a, b) > o]
 
 
+def gliss_impossible(a, b, variant="standard") -> bool:
+    """규칙 DBS-R-16의 표시. 가장 낮은 개방현보다 낮은 음이 있을 때만 참이다. 개방현의 음 자체는 표시하지 않는다."""
+    return min(a, b) < min(VARIANTS[variant])
+
+
 def chord_ok(notes, variant="standard") -> bool:
     return calculator(variant).chord_fits(notes)
 
@@ -141,7 +146,7 @@ def checks() -> dict:
     add("DBS-R-04 다섯 음", "네 줄에 다섯 음", itertools.combinations(range(28, 68, 4), 5), lambda c: false(chord_ok(c)), model_chord)
     add("DBS-R-04 배정됨", "줄에 놓을 수 있다고 한 두 음이 모형에서도 놓이는가", pairs, lambda c: True if chord_ok(c) else None, model_chord)
     add("DBS-R-04 같은 줄", "같은 줄만 요구한다고 한 두 음이 모형에서도 함께 안 되는가", pairs, lambda c: False if same_string(c) else None, model_chord)
-    add("DBS-R-16", "한 줄에서 미끄러질 수 없다고 한 두 음이 모형에서도 안 되는가", pairs, lambda c: false(gliss_strings(*c)), lambda c: model_slide(*c))
+    add("DBS-R-16", "한 줄에서 미끄러질 수 없다고 한 두 음이 모형에서도 안 되는가", pairs, lambda c: false(not gliss_impossible(*c)), lambda c: model_slide(*c))
     m = calculator()
     add("DBS-R-13 자연", "승인 값이 줄을 나눈 비율의 음과 같은가", m.NATURAL.items(), lambda c: True, lambda c: name(A * c[0]) - name(A) == c[1])
     add("DBS-R-13 인공", "건드린 자리에서 나는 음이 승인 값과 같은가", m.TOUCH.items(), lambda c: True, lambda c: name(A * m.model_partial(c[0])) - name(A) == c[1])

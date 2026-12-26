@@ -2,6 +2,17 @@
 
 판정 하나하나의 이력은 `flute/claims.json`의 `history`에 있다. 여기에는 문서·기준·도구의 변경만 적는다.
 
+## P2-F 더블베이스 (2026-12-26)
+
+내용과 결과는 [IKE_P2F_DOUBLE_BASS_REPORT.md](IKE_P2F_DOUBLE_BASS_REPORT.md), 계획은 [IKE_P2F_DOUBLE_BASS_PLAN.md](IKE_P2F_DOUBLE_BASS_PLAN.md).
+
+- 악기 주장 78개(승인 47, 조건부 8, 보류 23)와 규칙 28개(악기 18, 음원 10)를 만들었다. 비교 검토 수정 비율은 악기 주장 17.2%, 규칙 39.3%다. 청취는 미실시다.
+- `common/bowed_strings.json`에 더블베이스의 상태를 정했다. 형식은 `ike.family_candidates.v3`이고 공통은 네 악기가 모두 확인일 때만 참이다. 공통은 전과 같은 넷이다. 이전 파일은 `archive/bowed_strings_before_p2f.json`에 있다.
+- `schema/ike_voice_states.json`에 더블베이스 한 줄을 더했다.
+- `ike_brass_probe.py`에 더블베이스의 측정 건반을 더했다. 다른 악기의 값은 그대로다. `ike_double_bass_rules.py`와 `ike_double_bass_listening.py`를 새로 만들었다.
+- `test_ike_bowed.py`와 `test_ike_violin.py`의 시험 하나씩은 더블베이스가 조사 전이라는 것을 확인하던 것이라 보관본을 보게 고쳤다.
+- 프로토콜과 음원 명세는 4판 그대로다. 기술 부채 TD-72~77을 더했다.
+
 ## F 밸브 테너 트롬본 추가 (2026-12-26)
 
 내용과 결과는 [IKE_TROMBONE_F_REPORT.md](IKE_TROMBONE_F_REPORT.md). 사용자 요청으로 더했다. 관현악에서만 F 밸브 테너가 기본이고 나머지는 F 밸브 없는 테너다(`common/trombone_default.json`, 사용자 결정).

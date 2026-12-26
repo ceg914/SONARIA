@@ -72,9 +72,13 @@ def test_stored_search_has_no_counterexample(inst):
 
 
 def test_common_means_confirmed_on_all_three():
-    for x in COMMON["candidates"]:
+    """P2-B 때의 파일(보관본)로 본다. P2-F가 더블베이스의 상태를 정했고 그 판정은 test_ike_double_bass.py가 본다."""
+    before = load("archive/bowed_strings_before_p2f.json")
+    for x, now in zip(before["candidates"], COMMON["candidates"], strict=True):
         three = [x["status"][i] for i in ("violin", "viola", "cello")]
-        assert x["common"] == (three == ["확인"] * 3) == (x["id"] in COMMON["confirmed_common"]) and x["status"]["double_bass"] == "unverified"
+        assert x["common"] == (three == ["확인"] * 3) == (x["id"] in before["confirmed_common"]) and x["status"]["double_bass"] == "unverified"
+        assert x["id"] == now["id"] and x["statement"] == now["statement"]
+        assert three == [now["status"][i] for i in ("violin", "viola", "cello")] and now["status"]["double_bass"] != "unverified"
         for i in INST:
             by = {c["id"]: c for c in DATA[i]["claims"]}
             ids = [k for k in x["confirmed_on"][i].split(", ") if k]

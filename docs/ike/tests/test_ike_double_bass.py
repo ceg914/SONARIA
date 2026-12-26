@@ -48,9 +48,9 @@ def test_only_the_lowest_note_is_hard():
 
 def test_standard_profile_is_not_mixed_with_other_forms():
     assert BY["DBS-I-001"]["approved_value"] and BY["DBS-I-004"]["verdict"] == "approved"
-    for i in ("DBS-I-015", "DBS-I-018", "DBS-I-020"):
+    for i in ("DBS-I-015", "DBS-I-020"):
         assert BY[i]["verdict"] == "conditional" and BY[i]["scope"] != BY["DBS-I-001"]["scope"]
-    assert BY["DBS-I-019"]["verdict"] == "held"
+    assert BY["DBS-I-018"]["verdict"] == BY["DBS-I-019"]["verdict"] == "held"
 
 
 def test_common_candidates():
@@ -95,6 +95,14 @@ def test_review_state_and_release():
     for c in BY.values():
         if c["verdict"] != "held":
             assert c["review"]["state"] == "reviewed" and c["review"]["wording_rev"] == c["wording_rev"] and c["review"]["verdict"] == "agree", c["id"]
+
+
+def test_split_after_two_reviews_is_held():
+    r = load("double_bass/review.json")
+    split = [i for i, v in r["reread"][0]["claims"].items() if v["verdict"] != "agree"]
+    assert split == r["after_limit"]["held"] and all(BY[i]["verdict"] == "held" and BY[i]["approved_value"] is None for i in split)
+    assert set(r["after_limit"]["adopted_without_reread"]) >= {i for i, v in r["reread"][0]["rules"].items() if v["verdict"] != "agree"}
+    assert r["correction"]["rules"]["ratio"] > 0.3 and r["rule_analysis"]["causes"]
 
 
 def test_nobody_has_listened_yet():
