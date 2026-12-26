@@ -1,0 +1,10 @@
+`blind_questions.json`의 질문에 답한다. 다른 사람이 같은 악기를 조사하지만 너는 그 결과를 볼 수 없다. 둘을 견주려고 따로 묻는 것이다.
+
+- `snippets.md`를 먼저 읽는다. 질문마다 정해 둔 낱말로 뽑은 발췌다. 파일 이름의 앞부분이 단체다: tor·torres(Extreme Orchestration과 Timbre and Orchestration Resource, 같은 단체), phil·hug·hugm(Philharmonia, 같은 단체), st(Stevens), mymt(My Music Theory), unsw, hyp(HyperPhysics), wiki(백과).
+- 발췌만으로 답할 수 없거나 반대되는 말이 있을 것 같을 때만 `texts/`를 Grep으로 찾는다. 줄은 문장 단위다. 한 번에 앞뒤 1줄, 결과 20줄까지만 본다(head_limit 20). 본문을 통째로 열지 않는다. Grep은 모두 10번까지 쓴다. 한 번에 여러 개를 함께 부른다.
+- 규칙은 질문 파일의 rules를 따른다.
+- 인용문은 글자 그대로 한 문장 안팎으로 옮긴다. 줄임표로 잇지 않는다. 질문 하나에 근거 2~4개. 서로 다른 단체를 먼저 고른다. 백과가 아닌 단체를 앞에 둔다.
+- 답은 짧게 쓴다.
+
+답 형식(JSON 하나)
+{"answers": [{"question": "D01", "status": "answered|partial|not_found", "answer": "", "evidence": [{"file": "", "excerpt": "", "about": "bass|ext|five|solo|jazz|family|other", "nature": "fact|convention|limit", "basis": "written|sounding|unknown|", "note": ""}], "conflicts": "", "not_directly_stated": ""}], "extra_searches": ["더 찾아본 낱말"], "wanted": ["더 보고 싶은 자료와 이유"]}

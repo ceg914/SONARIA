@@ -1,0 +1,493 @@
+{
+ "schema": "ike.snippet_log.v1",
+ "files_searched": 64,
+ "chars_given": 104402,
+ "by_question": {
+  "D01": {
+   "found": 75,
+   "given": 8,
+   "groups": {
+    "wikipedia": 34,
+    "philharmonia": 19,
+    "hyperphysics": 1,
+    "tor": 12,
+    "mymusictheory": 5,
+    "stevens": 4
+   },
+   "given_files": [
+    "hug_basses",
+    "hugm_index",
+    "hyp_bass",
+    "mymt_g7",
+    "st_02a",
+    "tor_bass",
+    "tor_string-basics",
+    "wiki_Double_bass"
+   ]
+  },
+  "D02": {
+   "found": 67,
+   "given": 8,
+   "groups": {
+    "wikipedia": 25,
+    "philharmonia": 16,
+    "tor": 14,
+    "mymusictheory": 9,
+    "stevens": 2,
+    "hyperphysics": 1
+   },
+   "given_files": [
+    "hug_bass_muteharmonics",
+    "hugm_range",
+    "hyp_bass",
+    "mymt_ranges",
+    "mymt_std",
+    "st_03a",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D03": {
+   "found": 73,
+   "given": 8,
+   "groups": {
+    "wikipedia": 27,
+    "philharmonia": 25,
+    "hyperphysics": 2,
+    "tor": 15,
+    "mymusictheory": 2,
+    "stevens": 2
+   },
+   "given_files": [
+    "hug_basses",
+    "hugm_index",
+    "hyp_bass",
+    "mymt_g7",
+    "st_02a",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D04": {
+   "found": 101,
+   "given": 8,
+   "groups": {
+    "wikipedia": 35,
+    "philharmonia": 27,
+    "hyperphysics": 2,
+    "tor": 28,
+    "stevens": 4,
+    "mymusictheory": 4,
+    "unsw": 1
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "hugm_bowing",
+    "hyp_bass",
+    "mymt_g7",
+    "st_03a",
+    "tor_bass",
+    "unsw_strings",
+    "wiki_Double_bass"
+   ]
+  },
+  "D05": {
+   "found": 53,
+   "given": 8,
+   "groups": {
+    "philharmonia": 23,
+    "wikipedia": 17,
+    "tor": 9,
+    "stevens": 3,
+    "mymusictheory": 1
+   },
+   "given_files": [
+    "hug_bass_chords",
+    "hugm_chords",
+    "mymt_strings",
+    "st_02a",
+    "tor_bass",
+    "wiki_Double_stop"
+   ]
+  },
+  "D06": {
+   "found": 44,
+   "given": 8,
+   "groups": {
+    "philharmonia": 5,
+    "tor": 9,
+    "wikipedia": 22,
+    "hyperphysics": 1,
+    "stevens": 5,
+    "mymusictheory": 1,
+    "unsw": 1
+   },
+   "given_files": [
+    "hug_bass_chords",
+    "hugm_chords",
+    "hyp_bass",
+    "mymt_ranges",
+    "st_02a",
+    "tor_bass",
+    "unsw_strings",
+    "wiki_Double_bass"
+   ]
+  },
+  "D07": {
+   "found": 69,
+   "given": 8,
+   "groups": {
+    "philharmonia": 19,
+    "tor": 11,
+    "wikipedia": 35,
+    "stevens": 3,
+    "unsw": 1
+   },
+   "given_files": [
+    "hug_bass_extended",
+    "hugm_extended",
+    "st_02a",
+    "st_02b",
+    "tor_bass",
+    "tor_left-hand-techniques",
+    "unsw_strings",
+    "wiki_Double_bass"
+   ]
+  },
+  "D08": {
+   "found": 84,
+   "given": 8,
+   "groups": {
+    "tor": 14,
+    "wikipedia": 47,
+    "philharmonia": 18,
+    "hyperphysics": 1,
+    "stevens": 3,
+    "mymusictheory": 1
+   },
+   "given_files": [
+    "hug_bass_lefthand",
+    "hug_bass_player",
+    "hyp_bass",
+    "mymt_ranges",
+    "st_03a",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D09": {
+   "found": 227,
+   "given": 8,
+   "groups": {
+    "wikipedia": 100,
+    "philharmonia": 35,
+    "hyperphysics": 2,
+    "tor": 66,
+    "stevens": 13,
+    "unsw": 4,
+    "mymusictheory": 7
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "hugm_bowing",
+    "hyp_bass",
+    "mymt_g7",
+    "st_03a",
+    "tor_bass",
+    "unsw_bows",
+    "wiki_Double_bass"
+   ]
+  },
+  "D10": {
+   "found": 21,
+   "given": 8,
+   "groups": {
+    "philharmonia": 3,
+    "tor": 7,
+    "wikipedia": 3,
+    "mymusictheory": 4,
+    "stevens": 4
+   },
+   "given_files": [
+    "hug_bass_lefthand",
+    "hugm_lefthand",
+    "mymt_g7",
+    "st_02a",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D11": {
+   "found": 47,
+   "given": 8,
+   "groups": {
+    "wikipedia": 23,
+    "philharmonia": 5,
+    "tor": 9,
+    "mymusictheory": 6,
+    "stevens": 4
+   },
+   "given_files": [
+    "hugm_bowing",
+    "mymt_std",
+    "phil_bass",
+    "st_01a",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D12": {
+   "found": 13,
+   "given": 8,
+   "groups": {
+    "philharmonia": 4,
+    "wikipedia": 2,
+    "mymusictheory": 1,
+    "stevens": 3,
+    "tor": 2,
+    "unsw": 1
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "mymt_strings",
+    "st_03b",
+    "st_05a",
+    "tor_alternative-timbres",
+    "unsw_bows",
+    "wiki_Double_bass"
+   ]
+  },
+  "D13": {
+   "found": 19,
+   "given": 8,
+   "groups": {
+    "philharmonia": 5,
+    "wikipedia": 7,
+    "stevens": 6,
+    "tor": 1
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "hugm_bowing",
+    "st_02b",
+    "st_05a",
+    "tor_right-hand-techniques",
+    "wiki_Double_bass"
+   ]
+  },
+  "D14": {
+   "found": 311,
+   "given": 8,
+   "groups": {
+    "wikipedia": 145,
+    "philharmonia": 46,
+    "tor": 88,
+    "mymusictheory": 9,
+    "stevens": 16,
+    "hyperphysics": 3,
+    "unsw": 4
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "hug_bass_plucking",
+    "hyp_bass",
+    "mymt_strings",
+    "st_02b",
+    "tor_bass",
+    "unsw_strings",
+    "wiki_Double_bass"
+   ]
+  },
+  "D15": {
+   "found": 87,
+   "given": 8,
+   "groups": {
+    "wikipedia": 79,
+    "philharmonia": 4,
+    "hyperphysics": 1,
+    "tor": 3
+   },
+   "given_files": [
+    "hug_bass_extended",
+    "hug_bass_plucking",
+    "hugm_extended",
+    "hyp_bass",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D16": {
+   "found": 9,
+   "given": 4,
+   "groups": {
+    "philharmonia": 8,
+    "wikipedia": 1
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "hug_bass_lefthand",
+    "hugm_lefthand",
+    "wiki_Double_bass"
+   ]
+  },
+  "D17": {
+   "found": 95,
+   "given": 8,
+   "groups": {
+    "wikipedia": 26,
+    "tor": 25,
+    "philharmonia": 32,
+    "stevens": 5,
+    "hyperphysics": 2,
+    "mymusictheory": 3,
+    "unsw": 2
+   },
+   "given_files": [
+    "hugm_mute",
+    "hyp_bass",
+    "mymt_strings",
+    "st_02b",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "unsw_strings",
+    "wiki_Double_bass"
+   ]
+  },
+  "D18": {
+   "found": 22,
+   "given": 8,
+   "groups": {
+    "philharmonia": 8,
+    "stevens": 1,
+    "tor": 6,
+    "wikipedia": 7
+   },
+   "given_files": [
+    "hug_bass_lefthand",
+    "hugm_lefthand",
+    "st_02a",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D19": {
+   "found": 9,
+   "given": 8,
+   "groups": {
+    "philharmonia": 4,
+    "wikipedia": 3,
+    "tor": 2
+   },
+   "given_files": [
+    "hug_bass_lefthand",
+    "hug_bass_muteharmonics",
+    "hugm_lefthand",
+    "tor_alternative-timbres",
+    "wiki_Double_bass",
+    "wiki_Thumb_position"
+   ]
+  },
+  "D20": {
+   "found": 40,
+   "given": 8,
+   "groups": {
+    "philharmonia": 26,
+    "wikipedia": 6,
+    "tor": 7,
+    "mymusictheory": 1
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "hugm_bowing",
+    "hugm_mute",
+    "mymt_strings",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D21": {
+   "found": 120,
+   "given": 8,
+   "groups": {
+    "wikipedia": 67,
+    "philharmonia": 17,
+    "tor": 25,
+    "mymusictheory": 5,
+    "stevens": 5,
+    "unsw": 1
+   },
+   "given_files": [
+    "hug_bass_bowing",
+    "hug_bass_chords",
+    "mymt_g7",
+    "st_03a",
+    "tor_bass",
+    "unsw_strings",
+    "wiki_Double_bass"
+   ]
+  },
+  "D22": {
+   "found": 193,
+   "given": 8,
+   "groups": {
+    "wikipedia": 95,
+    "philharmonia": 32,
+    "tor": 48,
+    "hyperphysics": 1,
+    "mymusictheory": 9,
+    "stevens": 8
+   },
+   "given_files": [
+    "hug_bass_chords",
+    "hugm_chords",
+    "hyp_bass",
+    "mymt_strings",
+    "st_01a",
+    "st_03b",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D23": {
+   "found": 13,
+   "given": 8,
+   "groups": {
+    "wikipedia": 7,
+    "philharmonia": 3,
+    "tor": 3
+   },
+   "given_files": [
+    "hug_bass_extended",
+    "hug_section_strings",
+    "hugm_extended",
+    "tor_alternative-timbres",
+    "tor_bass",
+    "wiki_Double_bass"
+   ]
+  },
+  "D24": {
+   "found": 180,
+   "given": 8,
+   "groups": {
+    "wikipedia": 112,
+    "tor": 39,
+    "hyperphysics": 2,
+    "philharmonia": 14,
+    "mymusictheory": 8,
+    "stevens": 4,
+    "unsw": 1
+   },
+   "given_files": [
+    "hyp_bass",
+    "mymt_g7",
+    "phil_bass",
+    "st_01a",
+    "tor_bass",
+    "unsw_strings",
+    "wiki_Double_bass"
+   ]
+  }
+ }
+}
