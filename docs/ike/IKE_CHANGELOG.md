@@ -4,7 +4,7 @@
 
 ## F 밸브 테너 트롬본 추가 (2026-12-26)
 
-내용과 결과는 [IKE_TROMBONE_F_REPORT.md](IKE_TROMBONE_F_REPORT.md). 사용자 요청으로 더했다. 기본값은 F 밸브 없는 테너 그대로다.
+내용과 결과는 [IKE_TROMBONE_F_REPORT.md](IKE_TROMBONE_F_REPORT.md). 사용자 요청으로 더했다. 관현악에서만 F 밸브 테너가 기본이고 나머지는 F 밸브 없는 테너다(`common/trombone_default.json`, 사용자 결정).
 
 - `trombone_f/`에 기본 테너와 다른 점만 담았다. 주장 9개(승인 5, 보류 4), 규칙 3개. 나머지는 `ike_profile.py`로 기본 테너에서 물려받는다.
 - 1차 비교 검토는 33.3%로 상한 30%를 넘어 초안으로 냈다. 고친 뒤 사용자 승인으로 전체를 다시 검토해 0/5가 나왔고 `trombone_f_approved.json`으로 확정했다.

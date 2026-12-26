@@ -49,7 +49,15 @@ def test_linked_profile_is_current_and_complete():
     assert not P["sound_side"]["patches"] and P["voices"]["texture"] == "unconfirmed"
 
 
-def test_default_stays_without_the_valve():
+def test_orchestra_alone_defaults_to_the_valve():
+    d = load("common/trombone_default.json")
+    assert [(x["when"], x["use"]) for x in d["order"][1:]] == [("orchestra", "trombone_f"), ("otherwise", "trombone")] and d["order"][0]["when"] == "user_named_variant"
+    assert load(d["order"][1]["profile"])["instrument"] == "trombone_f" and load(d["order"][2]["profile"])["instrument"] == "trombone"
+    text = {k: " ".join(e["excerpt"] for e in c["evidence"]) for k, c in ((c["id"], c) for c in load("trombone/research.json")["claims"])}
+    assert d["reasons"][0].split('"')[1] in text["TBN-I-036"]
+
+
+def test_base_data_stays_without_the_valve():
     assert load("trombone/research.json")["profile_id"] == "profile.trombone.tenor_no_f_attachment"
     assert B.zone(36, "trombone") == "F 밸브 없이는 없는 음" and B.zone(36, "trombone_f") == "F 밸브로 내는 음"
     assert "TBF-" not in (IKE / "trombone/trombone_approved.json").read_text(encoding="utf-8")

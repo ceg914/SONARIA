@@ -1,0 +1,33 @@
+{
+ "schema": "ike.default_variant.v1",
+ "instrument": "trombone",
+ "date": "2026-12-26",
+ "decided_by": "사용자",
+ "how_to_read": "위에서부터 읽고 처음 맞는 줄을 쓴다. 테너 트롬본의 종류만 고른다. 악기의 사실이 아니라 기본값의 약속이다",
+ "order": [
+  {
+   "when": "user_named_variant",
+   "meaning": "사용자나 악보가 F 밸브 유무를 밝혔다",
+   "use": "밝힌 종류"
+  },
+  {
+   "when": "orchestra",
+   "meaning": "편성이 관현악이라고 정해져 있다",
+   "use": "trombone_f",
+   "profile": "trombone_f/profile_linked.json"
+  },
+  {
+   "when": "otherwise",
+   "meaning": "독주, 실내악, 밴드, 재즈, 또는 편성을 모를 때",
+   "use": "trombone",
+   "profile": "trombone/trombone_approved.json"
+  }
+ ],
+ "not_covered": "베이스 트롬본은 데이터가 없다. TOR는 큰 관현악의 표준을 테너 둘과 베이스 하나로 적는다(TBN-I-034). 셋째 파트를 F 밸브 테너로 바꾸어 읽지 않고 어느 악기인지 묻는다",
+ "unknown_ensemble": "편성을 짐작해서 정하지 않는다. 기본 테너로 두고, C2~E♭2가 나오면 TBN-R-02대로 F 밸브 악기인지 묻는다",
+ "reasons": [
+  "TOR: \"While most orchestral tenor trombones have an F attachment, all bass trombones have one\"",
+  "Wikipedia: \"Tenor trombones, especially the larger bore symphonic models, commonly have a valve attachment which lowers the instrument from B♭ to F.\""
+ ],
+ "claim_status": "TBN-I-036은 보류 그대로다. 백과의 근거를 넣어 다시 판정하지 않았다"
+}
