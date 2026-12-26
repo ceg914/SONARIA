@@ -5,7 +5,7 @@
  "criteria_version": "v4",
  "generated_from": {
   "file": "research.json",
-  "sha256": "810d82ee9312b6d2088c2f719ebddb56e8b2230fa594c88e860571e7f1779174",
+  "sha256": "56bc99b8be90e6020b89f1136a233b7cc257eb569a2dd4a0fca8128594e58a1a",
   "revision": 2
  },
  "usage_note": "근거가 확인된 값만 담았다. not_released에 있는 항목은 '없음'이 아니라 '미확인'이다. conditional은 conditions를 함께 써야 한다. AI와 제품은 application의 status를 먼저 본다. restricted인 필드는 다른 곳에 값이 있어도 그 값으로 채우지 않는다. 연주법을 쓸 수 있는지는 capability_matrix의 usable로만 판단한다. 제품 반영은 STEP 3의 별도 작업이다.",
@@ -274,17 +274,6 @@
      "엄지로 줄을 누를 수 있는 자리에서 쓴다. 자리를 옮길 시간을 둔다(TOR)",
      "Hugill의 첼로 쪽은 새끼손가락으로 건드린다고만 적는데, 바이올린 쪽과 같은 문장이다"
     ],
-    "nature": "fact"
-   },
-   {
-    "claim_id": "VCL-I-039",
-    "field": "techniques",
-    "tier": "T2",
-    "verdict": "approved",
-    "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
-    "value": "가능",
-    "scope": "현대 표준 어쿠스틱 첼로",
-    "conditions": [],
     "nature": "fact"
    },
    {
@@ -806,7 +795,7 @@
    "instrument_claim": "VCL-I-039",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "yes",
+   "instrument": "unknown",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -1049,6 +1038,13 @@
    "needed": "같은 말을 하는 다른 단체의 자료"
   },
   {
+   "claim_id": "VCL-I-039",
+   "statement": "레가토는 이음줄 안의 음들을 한 활에 끊지 않고 잇는 연주법이다.",
+   "verdict": "held",
+   "why": "insufficient_sources",
+   "needed": "TOR의 문장을 더하고 좁힌 문장의 재검토(docs/ike/p2f1/rules_answer.json)"
+  },
+  {
    "claim_id": "VCL-I-044",
    "statement": "스냅(바르톡) 피치카토는 줄을 당겼다 놓아 지판에 부딪히게 하는 연주법이다.",
    "verdict": "held",
@@ -1148,32 +1144,32 @@
   "실제 악기로 시험하지 않았다"
  ],
  "source_dependence": {
-  "released_literature_claims": 36,
+  "released_literature_claims": 35,
   "groups": {
    "intmus": {
     "used_by": 1,
-    "used_ratio": 0.028,
+    "used_ratio": 0.029,
     "fails_without": 1,
-    "fails_ratio": 0.028,
+    "fails_ratio": 0.029,
     "claims": [
      "VCL-I-005"
     ]
    },
    "mymusictheory": {
     "used_by": 8,
-    "used_ratio": 0.222,
+    "used_ratio": 0.229,
     "fails_without": 2,
-    "fails_ratio": 0.056,
+    "fails_ratio": 0.057,
     "claims": [
      "VCL-I-005",
      "VCL-I-046"
     ]
    },
    "philharmonia": {
-    "used_by": 30,
-    "used_ratio": 0.833,
-    "fails_without": 22,
-    "fails_ratio": 0.611,
+    "used_by": 29,
+    "used_ratio": 0.829,
+    "fails_without": 21,
+    "fails_ratio": 0.6,
     "claims": [
      "VCL-I-002",
      "VCL-I-003",
@@ -1182,7 +1178,6 @@
      "VCL-I-031",
      "VCL-I-032",
      "VCL-I-035",
-     "VCL-I-039",
      "VCL-I-040",
      "VCL-I-041",
      "VCL-I-042",
@@ -1200,25 +1195,24 @@
     ]
    },
    "stevens": {
-    "used_by": 8,
-    "used_ratio": 0.222,
-    "fails_without": 7,
-    "fails_ratio": 0.194,
+    "used_by": 7,
+    "used_ratio": 0.2,
+    "fails_without": 6,
+    "fails_ratio": 0.171,
     "claims": [
      "VCL-I-002",
      "VCL-I-003",
      "VCL-I-024",
      "VCL-I-025",
-     "VCL-I-039",
      "VCL-I-051",
      "VCL-I-055"
     ]
    },
    "tor": {
     "used_by": 25,
-    "used_ratio": 0.694,
+    "used_ratio": 0.714,
     "fails_without": 16,
-    "fails_ratio": 0.444,
+    "fails_ratio": 0.457,
     "claims": [
      "VCL-I-009",
      "VCL-I-011",
@@ -1240,9 +1234,9 @@
    },
    "wikipedia": {
     "used_by": 11,
-    "used_ratio": 0.306,
+    "used_ratio": 0.314,
     "fails_without": 3,
-    "fails_ratio": 0.083,
+    "fails_ratio": 0.086,
     "claims": [
      "VCL-I-020",
      "VCL-I-031",

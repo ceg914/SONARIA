@@ -353,7 +353,7 @@
    "instrument_claim": "VCL-I-039",
    "patch_claim": null,
    "engine_claim": null,
-   "instrument": "yes",
+   "instrument": "unknown",
    "patch": "unknown",
    "engine": "unknown",
    "usable": "unknown",
@@ -3146,7 +3146,7 @@
      "source_id": "SRC-ST-02B",
      "locator": "본문 1476번째 글자부터",
      "read": "full",
-     "supports": "yes",
+     "supports": "partial",
      "excerpt": "Notated by a slur over all notes to be performed in a single bow.",
      "excerpt_type": "sentence",
      "found_by": "research",
@@ -3154,7 +3154,8 @@
       "family": "활현악기",
       "includes": "d. Bass and Celli bows shorter",
       "exceptions": "찾은 말: except, exception, unlike, cannot, not possible, impossible, not feasible, only on, however, viola, cello / 범위: 이 문서 전체 / 결과: 3문장. 첼로와 베이스의 활이 더 짧다는 예외가 있음"
-     }
+     },
+     "note": "TD-74: Hugill과 독립된 근거로 세지 않음(docs/ike/IKE_BOWED_SOURCE_AUDIT.md)"
     },
     {
      "source_id": "SRC-TOR-RIGHT-HAND-TECHNIQUES",
@@ -3167,8 +3168,8 @@
     }
    ],
    "conflicts": [],
-   "verdict": "approved",
-   "approved_value": "가능",
+   "verdict": "held",
+   "approved_value": null,
    "conditions": [],
    "wording_rev": 1,
    "review": {
@@ -3197,9 +3198,21 @@
      "by": "비교 검토 세션",
      "criteria_version": "v4",
      "cause": "none"
+    },
+    {
+     "date": "2026-12-26",
+     "type": "status_change",
+     "from": "approved",
+     "to": "held",
+     "reason": "TD-74: Stevens의 문장을 Hugill과 독립된 근거로 셀 수 없어 비백과 단체가 하나만 남음. TOR의 문장을 더한 안은 독립 검토가 문장을 좁히라고 했고, 좁힌 문장은 예산 때문에 재검토하지 못함",
+     "by": "본 조사 세션(P2-F.1)",
+     "criteria_version": "v4",
+     "cause": "new_evidence"
     }
    ],
-   "technique": "legato"
+   "technique": "legato",
+   "hold_reason": "insufficient_sources",
+   "needed": "TOR의 문장을 더하고 좁힌 문장의 재검토(docs/ike/p2f1/rules_answer.json)"
   },
   {
    "id": "VCL-I-040",

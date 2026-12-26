@@ -1,0 +1,602 @@
+{
+ "schema": "ike.octave_recheck.v1",
+ "note": "원래 판정은 그대로다. cause는 원인의 설명이고 합격이 아니다",
+ "rows": [
+  {
+   "patch": "ContrabassPizz",
+   "sample": "BKCtbss_Pizz_E0_v1_rr1.wav",
+   "note": 28,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": 1187.8,
+   "yin_cents": -529.9,
+   "cause": "미확인",
+   "seconds": 2.0,
+   "odd": [
+    7
+   ],
+   "even": [
+    2,
+    4
+   ],
+   "half": [
+    0.5
+   ],
+   "odd_noise_db": -14.9,
+   "reference_cents": null
+  },
+  {
+   "patch": "ContrabassPizz",
+   "sample": "BKCtbss_Pizz_G#2_v1_rr1.wav",
+   "note": 56,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -3113.3,
+   "yin_cents": -1980.3,
+   "cause": "기대 옥타브",
+   "seconds": 1.0,
+   "odd": [
+    1,
+    3
+   ],
+   "even": [
+    2
+   ],
+   "half": [],
+   "odd_noise_db": -36.4,
+   "reference_cents": -17.9
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_C1_v3_rr1.wav",
+   "note": 36,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -1191.1,
+   "yin_cents": 4.9,
+   "cause": "미확인",
+   "seconds": 0.85,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [
+    2.5
+   ],
+   "odd_noise_db": -47.2,
+   "reference_cents": null
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_E0_v1_rr1.wav",
+   "note": 28,
+   "verdict_before": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)",
+   "pe02_cents": 1191.1,
+   "yin_cents": 1191.1,
+   "cause": "기대 옥타브",
+   "seconds": 1.33,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -32.0,
+   "reference_cents": -1.3
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_E0_v1_rr2.wav",
+   "note": 28,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": 2.5,
+   "yin_cents": 128.7,
+   "cause": "기대 옥타브",
+   "seconds": 1.97,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6
+   ],
+   "half": [],
+   "odd_noise_db": -34.2,
+   "reference_cents": -2.7
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_E1_v1_rr1.wav",
+   "note": 40,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -1915.1,
+   "yin_cents": -17.9,
+   "cause": "기대 옥타브",
+   "seconds": 0.93,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -22.9,
+   "reference_cents": -4.8
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_F#0_v1_rr2.wav",
+   "note": 30,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -17.4,
+   "yin_cents": 1178.0,
+   "cause": "미확인",
+   "seconds": 1.02,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -37.9,
+   "reference_cents": null
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_G0_v1_rr1.wav",
+   "note": 31,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -23.5,
+   "yin_cents": 1156.5,
+   "cause": "기대 옥타브",
+   "seconds": 0.64,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -35.2,
+   "reference_cents": 6.6
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_G0_v1_rr2.wav",
+   "note": 31,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -12.4,
+   "yin_cents": 1166.3,
+   "cause": "기대 옥타브",
+   "seconds": 0.56,
+   "odd": [
+    1,
+    3,
+    5
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -39.6,
+   "reference_cents": 4.4
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_G0_v3_rr1.wav",
+   "note": 31,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -9.4,
+   "yin_cents": 1257.9,
+   "cause": "기대 옥타브",
+   "seconds": 0.62,
+   "odd": [
+    1,
+    3,
+    5
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -38.5,
+   "reference_cents": 1.7
+  },
+  {
+   "patch": "ContrabassSpic",
+   "sample": "BKCtbss_Spic_G0_v3_rr2.wav",
+   "note": 31,
+   "verdict_before": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)",
+   "pe02_cents": 1191.6,
+   "yin_cents": 1191.6,
+   "cause": "기대 옥타브",
+   "seconds": 0.76,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6
+   ],
+   "half": [],
+   "odd_noise_db": -38.9,
+   "reference_cents": 14.4
+  },
+  {
+   "patch": "ContrabassSusNV",
+   "sample": "BKCtbss_SusNV_E0_v1_rr1.wav",
+   "note": 28,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": 0.8,
+   "yin_cents": 79.3,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -34.9,
+   "reference_cents": 0.3
+  },
+  {
+   "patch": "ContrabassSusVB",
+   "sample": "BKCtbss_SusVib_E1_v1_rr1.wav",
+   "note": 40,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -0.4,
+   "yin_cents": -86.7,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -36.4,
+   "reference_cents": 0.5
+  },
+  {
+   "patch": "ContrabassTrem",
+   "sample": "BKCtbss_Trem_E0_v1_rr1.wav",
+   "note": 28,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -630.6,
+   "yin_cents": -134.3,
+   "cause": "절반 높이",
+   "seconds": 2.0,
+   "odd": [],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [
+    0.5,
+    1.5
+   ],
+   "odd_noise_db": -8.7,
+   "reference_cents": null
+  },
+  {
+   "patch": "ContrabassTrem",
+   "sample": "BKCtbss_Trem_E0_v2_rr1.wav",
+   "note": 28,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -1.0,
+   "yin_cents": 48.2,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6
+   ],
+   "half": [],
+   "odd_noise_db": -22.4,
+   "reference_cents": 47.1
+  },
+  {
+   "patch": "ContrabassTrem",
+   "sample": "BKCtbss_Trem_G#2_v1_rr1.wav",
+   "note": 56,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -2542.9,
+   "yin_cents": -97.6,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -41.9,
+   "reference_cents": -15.5
+  },
+  {
+   "patch": "ContrabassTrem",
+   "sample": "BKCtbss_Trem_G0_v1_rr1.wav",
+   "note": 31,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": -637.4,
+   "yin_cents": 58.2,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -27.2,
+   "reference_cents": 17.6
+  },
+  {
+   "patch": "ContrabassTrem",
+   "sample": "BKCtbss_Trem_G0_v2_rr1.wav",
+   "note": 31,
+   "verdict_before": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)",
+   "pe02_cents": 1272.1,
+   "yin_cents": 1272.1,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -30.1,
+   "reference_cents": 27.2
+  },
+  {
+   "patch": "BassSoloPizzicato",
+   "sample": "Samples_bass-piz-rr1-c1.wav",
+   "note": 24,
+   "verdict_before": "미확인: 추정기 하나가 옥타브쯤 벗어남",
+   "pe02_cents": -0.8,
+   "yin_cents": 1236.8,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -57.7,
+   "reference_cents": -3.7
+  },
+  {
+   "patch": "BassSoloPizzicato",
+   "sample": "Samples_bass-piz-rr2-cs1.wav",
+   "note": 25,
+   "verdict_before": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)",
+   "pe02_cents": 1198.6,
+   "yin_cents": 1198.6,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6
+   ],
+   "half": [],
+   "odd_noise_db": -56.4,
+   "reference_cents": -2.6
+  },
+  {
+   "patch": "BassSoloPizzicato",
+   "sample": "Samples_bass-piz-rr2-g1.wav",
+   "note": 31,
+   "verdict_before": "미확인: 추정기 하나가 옥타브쯤 벗어남",
+   "pe02_cents": 39.6,
+   "yin_cents": 1222.7,
+   "cause": "기대 옥타브",
+   "seconds": 1.26,
+   "odd": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6
+   ],
+   "half": [],
+   "odd_noise_db": -48.1,
+   "reference_cents": 12.1
+  },
+  {
+   "patch": "BassSoloSustain",
+   "sample": "Samples_bass-sus-c1.wav",
+   "note": 24,
+   "verdict_before": "미확인: 추정기 하나가 옥타브쯤 벗어남",
+   "pe02_cents": 0.2,
+   "yin_cents": 1199.7,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -56.4,
+   "reference_cents": -0.4
+  },
+  {
+   "patch": "BassesSustain",
+   "sample": "Samples_basses-sus-ds1.wav",
+   "note": 27,
+   "verdict_before": "미확인: 추정기 하나가 옥타브쯤 벗어남",
+   "pe02_cents": -2.2,
+   "yin_cents": 1200.5,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -56.3,
+   "reference_cents": -4.2
+  },
+  {
+   "patch": "BassesTremolo",
+   "sample": "Samples_basses-trm-c1.wav",
+   "note": 24,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": 17.8,
+   "yin_cents": 1201.0,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    3,
+    5,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "half": [
+    2.5
+   ],
+   "odd_noise_db": -33.0,
+   "reference_cents": 16.0
+  },
+  {
+   "patch": "BassesTremolo",
+   "sample": "Samples_basses-trm-ds1.wav",
+   "note": 27,
+   "verdict_before": "미확인: 두 방법이 어긋남",
+   "pe02_cents": 19.0,
+   "yin_cents": 1220.2,
+   "cause": "기대 옥타브",
+   "seconds": 2.0,
+   "odd": [
+    3,
+    7
+   ],
+   "even": [
+    2,
+    4,
+    8
+   ],
+   "half": [],
+   "odd_noise_db": -40.2,
+   "reference_cents": 18.6
+  }
+ ]
+}

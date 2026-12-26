@@ -32,7 +32,7 @@
  "patch": null,
  "date": "2026-12-26",
  "status": "제품에 통합하지 않은 설계 자료",
- "rev": 3,
+ "rev": 4,
  "defaults": {
   "application_first": "배포 데이터(double_bass_approved.json)의 application이 이 규칙보다 먼저다",
   "pitch": "규칙의 음은 모두 나는 음(MIDI 번호)이다. 적는 음은 12반음 높다",
@@ -2082,11 +2082,11 @@
  },
  "adopted_without_reread": [
   "DBS-R-02",
-  "DBS-R-05",
-  "DBS-R-16",
-  "DBS-R-18",
-  "DBS-R-13",
-  "DBP-R-03"
+  "DBS-R-03",
+  "DBS-R-06",
+  "DBS-R-08",
+  "DBS-R-11",
+  "DBS-R-13"
  ],
  "structures": {
   "own": "standard",
@@ -2097,5 +2097,24 @@
    "fifths_tuning"
   ],
   "note": "표준 조율, 익스텐션 없는 4현이 이 파일의 구조다"
+ },
+ "reread_p2f1": {
+  "agreed": [
+   "DBS-R-05",
+   "DBS-R-16",
+   "DBS-R-18",
+   "DBP-R-03"
+  ],
+  "restated_not_reread": [
+   "DBS-R-02",
+   "DBS-R-13"
+  ],
+  "note_added_not_reread": [
+   "DBS-R-03",
+   "DBS-R-06",
+   "DBS-R-08",
+   "DBS-R-11"
+  ],
+  "ref": "docs/ike/p2f1/rules_answer.json"
  }
 }

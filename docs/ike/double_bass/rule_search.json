@@ -1,7 +1,7 @@
 {
  "schema": "ike.rule_search.v2",
  "instrument": "double_bass",
- "rules_rev": 3,
+ "rules_rev": 4,
  "model": {
   "length_mm": [
    1000,

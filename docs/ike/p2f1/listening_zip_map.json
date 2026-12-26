@@ -1,0 +1,80 @@
+{
+ "schema": "ike.listening_zip.v1",
+ "status": "not_done",
+ "note": "ZIP 안의 이름과 원래 이름. 답을 다 적은 뒤에 연다. 사용자가 P2-F의 측정 요약을 이미 보았을 수 있어 완전한 블라인드가 아니다",
+ "zip_sha256": "1c1038d453d72bf259e6ad0b6a20d65b5738946c226f93eb888f4b42339d2469",
+ "files": [
+  {
+   "zip_name": "S01.wav",
+   "original": "B4_tuning.wav",
+   "seconds": 45.6,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 1.6,
+   "sha256": "2cf26fcea1911678600a8622f64cb746e4f3eae6d77ad3f8135c49b3cca13af6"
+  },
+  {
+   "zip_name": "S02.wav",
+   "original": "B5_alternate.wav",
+   "seconds": 16.5,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 1.16,
+   "sha256": "5d2879957da3d835c311732358a0c6e912e143b4bc0ef42ec0bf58ca1b4f6e00"
+  },
+  {
+   "zip_name": "S03.wav",
+   "original": "B7_vibrato.wav",
+   "seconds": 17.4,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 1.2,
+   "sha256": "b50ed29a46b3f29cd73c5003a14d89d3ecc90b78f9a28988f9f47c8813dc2154"
+  },
+  {
+   "zip_name": "S04.wav",
+   "original": "B2_short.wav",
+   "seconds": 9.1,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 0.72,
+   "sha256": "3b6bd12cbe0f47c88bee702c866af9db2686e4c71ccd79568585a2cdb89c0e3e"
+  },
+  {
+   "zip_name": "S05.wav",
+   "original": "B8_repeat_low.wav",
+   "seconds": 21.7,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 0.69,
+   "sha256": "42f72f9801bff0a9be86a69a065ef9b266d88bca174d7c394bf44b73db924f53"
+  },
+  {
+   "zip_name": "S06.wav",
+   "original": "B1_melody.wav",
+   "seconds": 28.7,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 1.72,
+   "sha256": "a34f554da6e69076d0274ae79dda74e4af035cd172d5294dde74800a21f9afe6"
+  },
+  {
+   "zip_name": "S07.wav",
+   "original": "B6_louder.wav",
+   "seconds": 9.9,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 0.4,
+   "sha256": "59274ea102060f8dc68e48b5a46b01914465db8b94cc7040be041013cee74831"
+  },
+  {
+   "zip_name": "S08.wav",
+   "original": "B3_steps.wav",
+   "seconds": 20.6,
+   "sample_rate": 48000,
+   "peak_dbfs": -3.0,
+   "longest_silence_s": 0.8,
+   "sha256": "9fc4b73b1eb855a427f62d6e9e2230bf60ec643420017feaefc89089f463e363"
+  }
+ ]
+}

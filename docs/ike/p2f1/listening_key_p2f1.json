@@ -1,0 +1,278 @@
+{
+ "schema": "ike.listening_key.v1",
+ "instrument": "double_bass",
+ "status": "not_done",
+ "note": "평가를 마친 뒤에 여는 정답지. 숫자는 측정값이고 들어 본 결과가 아니다",
+ "library": "VSCO 2 CE 6dd651d (CC0 1.0)",
+ "compared": "Sonatina Symphonic Orchestra 825e240 (CC Sampling Plus 1.0)",
+ "seed": 20261226,
+ "files": {
+  "B1_melody.wav": {
+   "item": "BL-01",
+   "seconds": 28.7,
+   "file_gain_db": 0.1,
+   "answer": {
+    "order": [
+     "독주(VSCO 2 CE)",
+     "독주(SSO)",
+     "합주(SSO)"
+    ],
+    "level": "세 구절의 크기를 맞춤"
+   },
+   "file_check": {
+    "sha256": "a34f554da6e69076d0274ae79dda74e4af035cd172d5294dde74800a21f9afe6",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.82,
+    "sample_rate": 48000
+   },
+   "sha256": "a34f554da6e69076d0274ae79dda74e4af035cd172d5294dde74800a21f9afe6"
+  },
+  "B2_short.wav": {
+   "item": "BL-02",
+   "seconds": 9.1,
+   "file_gain_db": 23.9,
+   "answer": {
+    "order": [
+     "스피카토",
+     "피치카토"
+    ],
+    "midi": [
+     28,
+     31,
+     33,
+     35,
+     36,
+     33,
+     31,
+     29
+    ]
+   },
+   "file_check": {
+    "sha256": "3b6bd12cbe0f47c88bee702c866af9db2686e4c71ccd79568585a2cdb89c0e3e",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.49,
+    "sample_rate": 48000
+   },
+   "sha256": "3b6bd12cbe0f47c88bee702c866af9db2686e4c71ccd79568585a2cdb89c0e3e"
+  },
+  "B3_steps.wav": {
+   "item": "BL-03",
+   "seconds": 20.6,
+   "file_gain_db": 13.9,
+   "answer": {
+    "order": [
+     "지속음",
+     "트레몰로",
+     "피치카토"
+    ],
+    "midi": [
+     [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+     ],
+     [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+     ]
+    ],
+    "largest_step": [
+     "42-43",
+     "41-42",
+     "36-37"
+    ]
+   },
+   "file_check": {
+    "sha256": "9fc4b73b1eb855a427f62d6e9e2230bf60ec643420017feaefc89089f463e363",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.4,
+    "sample_rate": 48000
+   },
+   "sha256": "9fc4b73b1eb855a427f62d6e9e2230bf60ec643420017feaefc89089f463e363"
+  },
+  "B4_tuning.wav": {
+   "item": "BL-04",
+   "seconds": 45.6,
+   "file_gain_db": 0.1,
+   "answer": {
+    "items": [
+     {
+      "patch": "SusVB",
+      "midi": 40,
+      "suspect": null
+     },
+     {
+      "patch": "Trem",
+      "midi": 55,
+      "suspect": "반음쯤 낮음"
+     },
+     {
+      "patch": "Pizz",
+      "midi": 45,
+      "suspect": null
+     },
+     {
+      "patch": "SusVB",
+      "midi": 28,
+      "suspect": null
+     },
+     {
+      "patch": "Trem",
+      "midi": 45,
+      "suspect": null
+     },
+     {
+      "patch": "Trem",
+      "midi": 31,
+      "suspect": "계산으로 정하지 못함"
+     },
+     {
+      "patch": "Pizz",
+      "midi": 36,
+      "suspect": "39.5센트 낮음"
+     }
+    ]
+   },
+   "file_check": {
+    "sha256": "2cf26fcea1911678600a8622f64cb746e4f3eae6d77ad3f8135c49b3cca13af6",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.61,
+    "sample_rate": 48000
+   },
+   "sha256": "2cf26fcea1911678600a8622f64cb746e4f3eae6d77ad3f8135c49b3cca13af6"
+  },
+  "B5_alternate.wav": {
+   "item": "BL-05",
+   "seconds": 16.5,
+   "file_gain_db": 17.1,
+   "answer": {
+    "patch": "Sonatina 합주 피치카토",
+    "midi": [
+     36,
+     43,
+     48
+    ],
+    "suspect": "두 녹음이 번갈아 나온다. 하나가 반음 가까이 높게 측정됐다"
+   },
+   "file_check": {
+    "sha256": "5d2879957da3d835c311732358a0c6e912e143b4bc0ef42ec0bf58ca1b4f6e00",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.22,
+    "sample_rate": 48000
+   },
+   "sha256": "5d2879957da3d835c311732358a0c6e912e143b4bc0ef42ec0bf58ca1b4f6e00"
+  },
+  "B6_louder.wav": {
+   "item": "BL-06",
+   "seconds": 9.9,
+   "file_gain_db": 28.4,
+   "answer": {
+    "patch": "지속음",
+    "midi": 42,
+    "velocity": [
+     22,
+     29,
+     36,
+     43,
+     50,
+     57,
+     64,
+     71,
+     78,
+     85,
+     92,
+     99,
+     106
+    ],
+    "layer_boundary": "62와 63 사이"
+   },
+   "file_check": {
+    "sha256": "59274ea102060f8dc68e48b5a46b01914465db8b94cc7040be041013cee74831",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.4,
+    "sample_rate": 48000
+   },
+   "sha256": "59274ea102060f8dc68e48b5a46b01914465db8b94cc7040be041013cee74831"
+  },
+  "B7_vibrato.wav": {
+   "item": "BL-07",
+   "seconds": 17.4,
+   "file_gain_db": 0.1,
+   "answer": {
+    "order": [
+     "비브라토 없음",
+     "비브라토라고 적힘"
+    ]
+   },
+   "file_check": {
+    "sha256": "b50ed29a46b3f29cd73c5003a14d89d3ecc90b78f9a28988f9f47c8813dc2154",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 1.2,
+    "sample_rate": 48000
+   },
+   "sha256": "b50ed29a46b3f29cd73c5003a14d89d3ecc90b78f9a28988f9f47c8813dc2154"
+  },
+  "B8_repeat_low.wav": {
+   "item": "BL-08",
+   "seconds": 21.7,
+   "file_gain_db": 25.3,
+   "answer": {
+    "order": [
+     "지속음 반복",
+     "스피카토 반복",
+     "피치카토 반복",
+     "G1에서 C1까지 내려가는 지속음"
+    ],
+    "midi_low": [
+     31,
+     30,
+     29,
+     28,
+     27,
+     26,
+     25,
+     24
+    ],
+    "note": "마지막 네 음은 익스텐션이 없는 표준 악기에 없는 음"
+   },
+   "file_check": {
+    "sha256": "42f72f9801bff0a9be86a69a065ef9b266d88bca174d7c394bf44b73db924f53",
+    "peak_dbfs": -3.0,
+    "clipped": 0,
+    "tail_silence_s": 0.4,
+    "sample_rate": 48000
+   },
+   "sha256": "42f72f9801bff0a9be86a69a065ef9b266d88bca174d7c394bf44b73db924f53"
+  }
+ }
+}

@@ -103,7 +103,7 @@ def main():
     text, done, wrong, check = expand(a.patch, {}, a.patch.parent), {}, set(), {}
 
     def conv(m):
-        src = (a.patch.parent / m[1].strip()).resolve()
+        src = (a.patch.parent / m[1].strip().replace("\\", "/")).resolve()
         if not src.exists():  # 대소문자만 다른 경로
             near = [q for d in src.parent.parent.iterdir() if d.name.lower() == src.parent.name.lower() for q in d.iterdir() if q.name.lower() == src.name.lower()]
             assert len(near) == 1, src

@@ -138,3 +138,47 @@ def test_octave_judge_never_asserts_a_wrong_octave_on_known_tones():
     full = json.loads((IKE / "p2f1/octave_synthetic.json").read_text())["kinds"]
     first = json.loads((IKE / "p2f1/octave_synthetic_first_run.json").read_text())["kinds"]
     assert sum(v["wrong"] for v in full.values()) == 0 and sum(v["wrong"] for v in first.values()) == 2
+
+
+def test_extension_pairs_counted_again_without_the_calculator():
+    """겹음 140쌍. 계산기와 정답 모형을 쓰지 않고, 줄의 진동수보다 낮지 않은 서로 다른 줄이 있는지만 센다. 위끝은 두지 않는다."""
+    import ike_double_bass_rules as B
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)  # noqa: E731
+    std, ext = [41.2, 55.0, 73.4, 98.0], [32.7, 55.0, 73.4, 98.0]
+    fits = lambda a, b, s: any(hz(a) > s[i] * .98 and hz(b) > s[j] * .98 for i in range(4) for j in range(4) if i != j)  # noqa: E731
+    pairs = [(a, b) for a in range(23, 68) for b in range(a + 1, 68)]
+    one, two = {p for p in pairs if fits(*p, std)}, {p for p in pairs if fits(*p, ext)}
+    assert len(pairs) == 990 and one < two and len(two - one) == 140  # 잃는 쌍은 없다
+    assert {p[0] for p in two - one} == {24, 25, 26, 27} and min(p[1] for p in two - one) == 33
+    assert two == {p for p in pairs if B.chord_ok(p, "c_ext")} and one == {p for p in pairs if B.chord_ok(p)}
+
+
+def test_extension_range_and_limits_of_the_model():
+    import ike_double_bass_rules as B
+    d = B.compare()["c_ext"]
+    assert d["notes_added"] == [24, 25, 26, 27] and d["notes_lost"] == [] and d["pairs_that_change"] == 140
+    assert B.model_line((24,), "c_ext") and B.model_line((24,)) is False and B.model_line((23,), "c_ext") is False
+    assert B.model_chord((24, 28), "c_ext") is False and B.model_chord((24, 33), "c_ext") is True
+    assert not B.gliss_impossible(24, 27, "c_ext") and B.gliss_impossible(24, 27)  # 장치의 종류에 따라 되는지는 모형이 모른다
+
+
+def test_unreread_rules_are_not_candidates_and_profile_was_not_released():
+    R = json.loads((IKE / "double_bass/composition_rules.json").read_text())
+    st = {r["id"]: r["check"]["review"]["state"] for r in R["rules"] + R["patch_rules"]["rules"]}
+    assert {k for k, v in st.items() if v != "reviewed"} == set(R["adopted_without_reread"])
+    assert all(st[i] == "reviewed" for i in R["reread_p2f1"]["agreed"])
+    assert sorted(p.name for p in (IKE / "double_bass_c").glob("*.json")) == ["blind.json", "blind.usage.json", "blind_questions.json", "blind_snippet_log.json", "source_pool.json"]
+
+
+def test_source_audit_and_held_claims_agree():
+    L = lambda p: json.loads((IKE / p).read_text())  # noqa: E731
+    fell = {r["claim"] for r in L("p2f1/bowed_source_audit.json")["rows"] if not r["still_meets_tier"]}
+    assert fell == {"VLN-I-051", "VLA-I-033", "VCL-I-039"}
+    for i in ("violin", "viola", "cello"):
+        c = {c["id"]: c for c in L(f"{i}/research.json")["claims"]}
+        text = (IKE / f"{i}/{i}_approved.json").read_text()
+        rel = {x["claim_id"] for v in json.loads(text)["layers"].values() for x in v}
+        for k in fell & set(c):
+            assert c[k]["verdict"] == "held" and k not in rel and c[k]["history"][-2]["to"] == "approved"
+    B = {c["id"]: c for c in L("common/bowed_strings.json")["candidates"]}
+    assert not B["BOW-07"]["common"] and B["BOW-14"]["common"]

@@ -1,0 +1,677 @@
+{
+ "schema": "ike.rule_impact.v1",
+ "note": "읽기 전용. 규칙 파일을 바꾸지 않았다. 수는 읽어서 볼 후보이고 오류의 수가 아니다. 다른 파일(공통 주장)에 있는 근거는 missing_claim에 잡힌다",
+ "instruments": [
+  {
+   "instrument": "cello",
+   "rules": 12,
+   "hard": 1,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "VCL-R-06",
+     "VCL-I-003"
+    ],
+    [
+     "VCL-R-08",
+     "VCL-I-035"
+    ],
+    [
+     "VCL-R-08",
+     "VCL-I-036"
+    ],
+    [
+     "VCL-R-09",
+     "VCL-I-051"
+    ]
+   ],
+   "single_group": [
+    [
+     "VCL-R-04",
+     "VCL-I-009"
+    ],
+    [
+     "VCL-R-04",
+     "VCL-I-019"
+    ],
+    [
+     "VCL-R-04",
+     "VCL-I-021"
+    ],
+    [
+     "VCL-R-05",
+     "VCL-I-059"
+    ],
+    [
+     "VCL-R-05",
+     "VCL-I-052"
+    ],
+    [
+     "VCL-R-06",
+     "VCL-I-020"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "clarinet",
+   "rules": 15,
+   "hard": 3,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "CLR-R-06",
+     "CLR-I-014"
+    ],
+    [
+     "CLR-R-08",
+     "CLR-I-027"
+    ],
+    [
+     "CLR-R-08",
+     "CLR-I-028"
+    ],
+    [
+     "CLR-R-10",
+     "CLR-I-034"
+    ]
+   ],
+   "single_group": [],
+   "name_missing": []
+  },
+  {
+   "instrument": "grand_piano",
+   "rules": 3,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "GPN-R-02",
+     "GPN-I-008"
+    ]
+   ],
+   "single_group": [],
+   "name_missing": []
+  },
+  {
+   "instrument": "harp",
+   "rules": 21,
+   "hard": 3,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "HRP-R-01",
+     "HRP-I-004"
+    ],
+    [
+     "HRP-R-01",
+     "HRP-I-005"
+    ],
+    [
+     "HRP-R-05",
+     "HRP-I-017"
+    ]
+   ],
+   "single_group": [
+    [
+     "HRP-R-02",
+     "HRP-P-001"
+    ],
+    [
+     "HRP-R-02",
+     "HRP-E-001"
+    ],
+    [
+     "HRP-R-12",
+     "HRP-P-005"
+    ],
+    [
+     "HRP-R-12",
+     "HRP-E-005"
+    ],
+    [
+     "HRP-R-13",
+     "HRP-E-004"
+    ],
+    [
+     "HRP-R-14",
+     "HRP-P-003"
+    ],
+    [
+     "HRP-R-14",
+     "HRP-E-006"
+    ],
+    [
+     "HRP-R-15",
+     "HRP-E-003"
+    ],
+    [
+     "HRP-R-16",
+     "HRP-E-007"
+    ],
+    [
+     "HRP-R-16",
+     "HRP-P-002"
+    ],
+    [
+     "HRP-R-17",
+     "HRP-E-002"
+    ],
+    [
+     "HRP-R-18",
+     "HRP-P-006"
+    ],
+    [
+     "HRP-R-19",
+     "HRP-E-008"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "horn",
+   "rules": 12,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "HRN-R-03",
+     "HRN-I-003"
+    ],
+    [
+     "HRN-R-04",
+     "HRN-I-004"
+    ],
+    [
+     "HRN-R-05",
+     "HRN-I-014"
+    ],
+    [
+     "HRN-R-06",
+     "HRN-I-015"
+    ],
+    [
+     "HRN-R-09",
+     "HRN-I-024"
+    ]
+   ],
+   "single_group": [
+    [
+     "HRN-R-02",
+     "HRN-I-002"
+    ],
+    [
+     "HRN-R-08",
+     "HRN-I-019"
+    ]
+   ],
+   "name_missing": [
+    [
+     "HRN-R-04",
+     "HRN-I-004",
+     "Stevens"
+    ]
+   ]
+  },
+  {
+   "instrument": "piano",
+   "rules": 10,
+   "hard": 1,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [],
+   "single_group": [
+    [
+     "PNO-R-05",
+     "PNO-I-020"
+    ],
+    [
+     "PNO-R-06",
+     "PNO-I-019"
+    ],
+    [
+     "PNO-R-10",
+     "PNO-I-028"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "timpani",
+   "rules": 14,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "TMP-R-07",
+     "TMP-I-029"
+    ]
+   ],
+   "single_group": [
+    [
+     "TMP-R-04",
+     "TMP-I-022"
+    ],
+    [
+     "TMP-R-05",
+     "TMP-I-039"
+    ],
+    [
+     "TMP-R-09",
+     "TMP-I-037"
+    ],
+    [
+     "TMP-R-09",
+     "TMP-I-039"
+    ],
+    [
+     "TMP-R-10",
+     "TMP-I-038"
+    ],
+    [
+     "TMP-R-12",
+     "TMP-I-047"
+    ],
+    [
+     "TMP-R-13",
+     "TMP-I-032"
+    ],
+    [
+     "TMP-R-14",
+     "TMP-I-051"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "trombone",
+   "rules": 13,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "TBN-R-01",
+     "TBN-I-001"
+    ],
+    [
+     "TBN-R-03",
+     "TBN-I-007"
+    ],
+    [
+     "TBN-R-04",
+     "TBN-I-005"
+    ],
+    [
+     "TBN-R-06",
+     "TBN-I-026"
+    ],
+    [
+     "TBN-R-09",
+     "TBN-I-016"
+    ],
+    [
+     "TBN-R-10",
+     "TBN-I-018"
+    ],
+    [
+     "TBN-R-11",
+     "TBN-I-021"
+    ],
+    [
+     "TBN-R-12",
+     "TBN-I-032"
+    ],
+    [
+     "TBN-R-12",
+     "TBN-I-033"
+    ],
+    [
+     "TBN-R-13",
+     "TBN-I-034"
+    ]
+   ],
+   "single_group": [],
+   "name_missing": [
+    [
+     "TBN-R-02",
+     "TBN-I-006",
+     "위키백과"
+    ],
+    [
+     "TBN-R-04",
+     "TBN-I-005",
+     "Stevens"
+    ],
+    [
+     "TBN-R-04",
+     "TBN-I-005",
+     "TOR"
+    ],
+    [
+     "TBN-R-07",
+     "TBN-I-023",
+     "Stevens"
+    ],
+    [
+     "TBN-R-07",
+     "TBN-I-023",
+     "TOR"
+    ],
+    [
+     "TBN-R-09",
+     "TBN-I-016",
+     "TOR"
+    ],
+    [
+     "TBN-R-10",
+     "TBN-I-018",
+     "TOR"
+    ],
+    [
+     "TBN-R-11",
+     "TBN-I-021",
+     "Stevens"
+    ]
+   ]
+  },
+  {
+   "instrument": "trombone_f",
+   "rules": 3,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [],
+   "single_group": [
+    [
+     "TBF-R-02",
+     "TBF-I-004"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "trumpet",
+   "rules": 12,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "TRP-R-03",
+     "TRP-I-003"
+    ],
+    [
+     "TRP-R-03",
+     "TRP-I-005"
+    ],
+    [
+     "TRP-R-05",
+     "TRP-I-015"
+    ],
+    [
+     "TRP-R-10",
+     "TRP-I-024"
+    ]
+   ],
+   "single_group": [
+    [
+     "TRP-R-08",
+     "TRP-I-019"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "tuba",
+   "rules": 13,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "TUB-R-01",
+     "TUB-I-001"
+    ],
+    [
+     "TUB-R-02",
+     "TUB-I-004"
+    ],
+    [
+     "TUB-R-03",
+     "TUB-I-005"
+    ],
+    [
+     "TUB-R-03",
+     "TUB-I-007"
+    ],
+    [
+     "TUB-R-04",
+     "TUB-I-008"
+    ],
+    [
+     "TUB-R-05",
+     "TUB-I-016"
+    ],
+    [
+     "TUB-R-06",
+     "TUB-I-019"
+    ],
+    [
+     "TUB-R-07",
+     "TUB-I-021"
+    ],
+    [
+     "TUB-R-09",
+     "TUB-I-023"
+    ],
+    [
+     "TUB-R-10",
+     "TUB-I-025"
+    ],
+    [
+     "TUB-R-11",
+     "TUB-I-026"
+    ],
+    [
+     "TUB-R-12",
+     "TUB-I-028"
+    ],
+    [
+     "TUB-R-12",
+     "TUB-I-029"
+    ]
+   ],
+   "single_group": [],
+   "name_missing": [
+    [
+     "TUB-R-03",
+     "TUB-I-005",
+     "Hugill"
+    ],
+    [
+     "TUB-R-06",
+     "TUB-I-019",
+     "TOR"
+    ],
+    [
+     "TUB-R-07",
+     "TUB-I-021",
+     "Hugill"
+    ],
+    [
+     "TUB-R-08",
+     "TUB-I-020",
+     "Hugill"
+    ],
+    [
+     "TUB-R-08",
+     "TUB-I-022",
+     "Stevens"
+    ],
+    [
+     "TUB-R-09",
+     "TUB-I-023",
+     "Hugill"
+    ],
+    [
+     "TUB-R-09",
+     "TUB-I-023",
+     "Stevens"
+    ],
+    [
+     "TUB-R-09",
+     "TUB-I-024",
+     "Hugill"
+    ],
+    [
+     "TUB-R-12",
+     "TUB-I-029",
+     "TOR"
+    ]
+   ]
+  },
+  {
+   "instrument": "upright_piano",
+   "rules": 3,
+   "hard": 0,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "UPN-R-01",
+     "UPN-I-004"
+    ],
+    [
+     "UPN-R-02",
+     "UPN-I-009"
+    ]
+   ],
+   "single_group": [
+    [
+     "UPN-R-01",
+     "UPN-I-003"
+    ],
+    [
+     "UPN-R-02",
+     "UPN-I-010"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "viola",
+   "rules": 12,
+   "hard": 2,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "VLA-R-06",
+     "VLA-I-003"
+    ],
+    [
+     "VLA-R-08",
+     "VLA-I-029"
+    ],
+    [
+     "VLA-R-08",
+     "VLA-I-031"
+    ]
+   ],
+   "single_group": [
+    [
+     "VLA-R-04",
+     "VLA-I-018"
+    ],
+    [
+     "VLA-R-05",
+     "VLA-I-053"
+    ],
+    [
+     "VLA-R-05",
+     "VLA-I-046"
+    ],
+    [
+     "VLA-R-07",
+     "VLA-I-006"
+    ],
+    [
+     "VLA-R-09",
+     "VLA-I-045"
+    ]
+   ],
+   "name_missing": []
+  },
+  {
+   "instrument": "violin",
+   "rules": 12,
+   "hard": 2,
+   "missing_claim": [],
+   "held_forced": [],
+   "conditional_cited": [
+    [
+     "VLN-R-06",
+     "VLN-I-006"
+    ],
+    [
+     "VLN-R-08",
+     "VLN-I-036"
+    ]
+   ],
+   "single_group": [
+    [
+     "VLN-R-04",
+     "VLN-I-014"
+    ],
+    [
+     "VLN-R-04",
+     "VLN-I-017"
+    ],
+    [
+     "VLN-R-05",
+     "VLN-I-020"
+    ],
+    [
+     "VLN-R-05",
+     "VLN-I-038"
+    ],
+    [
+     "VLN-R-06",
+     "VLN-I-007"
+    ],
+    [
+     "VLN-R-07",
+     "VLN-I-026"
+    ],
+    [
+     "VLN-R-12",
+     "VLN-I-010"
+    ]
+   ],
+   "name_missing": [
+    [
+     "VLN-R-06",
+     "VLN-I-021",
+     "Stevens"
+    ],
+    [
+     "VLN-R-09",
+     "VLN-I-055",
+     "Stevens"
+    ],
+    [
+     "VLN-R-11",
+     "VLN-I-060",
+     "Hugill"
+    ]
+   ]
+  }
+ ]
+}
