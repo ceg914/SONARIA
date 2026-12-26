@@ -1,0 +1,1642 @@
+{
+ "date": "2026-12-26",
+ "note": "반대 근거를 찾은 검색. 결론은 나온 문장을 읽고 적었다",
+ "counter": [
+  {
+   "pattern": "tuned? (his|her|their|the)?[^.]{0,30}fifths",
+   "files": 64,
+   "count": 6,
+   "hits": [
+    {
+     "file": "tor_bass",
+     "text": "ctave lower than written. bass is tuned in fourths, while the other strings are tuned in fifths. bass is the least agile string instrument. the distance between pitches is sig"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "ourths, in contrast to other members of the orchestral string family, which are tuned in fifths (for example, the violin's four strings are, from lowest-pitched to highest-pit"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": " low G extension. Other tuning variations [edit] A small number of bass players tune their strings in fifths, like a cello but an octave lower (C1–G1–D2–A2 low to high). This tuning was us"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "uning the bass in fifths point out that all of the other orchestral strings are tuned in fifths (violin, viola, and cello), so this puts the bass in the same tuning approach. "
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "t \"A good orchestra should have several four-string double-basses, some of them tuned in fifths and thirds.\" The book then shows a tuning of E1–G1–D2–A2) from bottom to top st"
+    },
+    {
+     "file": "wiki_Violin_family",
+     "text": "ing practice and history. Violin family instruments have four strings each, are tuned in fifths (except the double bass, which is tuned in fourths), are not fretted and have f"
+    }
+   ],
+   "conclusion": "5도 조율을 쓰는 소수가 있다는 위키백과의 말. 표준 조율이 아니다"
+  },
+  {
+   "pattern": "(tenor|treble) clef",
+   "files": 64,
+   "count": 21,
+   "hits": [
+    {
+     "file": "mymt_g7",
+     "text": "bined with a curly brace at the left-hand edge. The top stave is usually in the treble clef and intended for the right hand, whereas the lower stave is in the bass clef an"
+    },
+    {
+     "file": "mymt_g7",
+     "text": "owever, since the range of the piano is so wide, it is quite common to find the treble clef used for the left hand, when it is playing high notes, or for the bass clef to "
+    },
+    {
+     "file": "mymt_std",
+     "text": "you need a separate drum for each note. Clefs The following instruments use the treble clef: Flute, oboe, clarinet Violin Trumpet, French horn These instruments use the ba"
+    },
+    {
+     "file": "mymt_std",
+     "text": "rade 4 (and 5) music theory exams, so it’s worth learning! Flute, oboe, violin (treble clef, non-transposing) Bassoon, cello, trombone, tuba (bass clef, non-transposing) T"
+    },
+    {
+     "file": "mymt_std",
+     "text": " Bassoon, cello, trombone, tuba (bass clef, non-transposing) Trumpet, clarinet (treble clef, transposing Bb) The following instruments cannot play from any other instrumen"
+    },
+    {
+     "file": "mymt_std",
+     "text": "d above use more than one clef. For example, the cello uses the bass, tenor and treble clefs. The clefs named above are the “standard” clefs used by each instrument. Instr"
+    },
+    {
+     "file": "mymt_std",
+     "text": "ame clef. False True 3 / 10 Which clef does the violin use? Alto clef Bass clef Treble clef 4 / 10 True or false: the viola is a non-transposing instrument. False True 5 /"
+    },
+    {
+     "file": "mymt_strings",
+     "text": "st 2023 by Victoria Williams ABRSM6, Orchestration Standard Instruments Violin (treble clef) Viola (alto clef) Cello (bass clef, also tenor/treble clefs for high pitched s"
+    },
+    {
+     "file": "mymt_strings",
+     "text": "Instruments Violin (treble clef) Viola (alto clef) Cello (bass clef, also tenor/treble clefs for high pitched sections) Double bass (bass clef, sounds an octave lower than"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "and staff, similar to piano music. Most of the time, the top staff should be in treble clef, and the bottom staff in bass clef. Read more → Bowed Strings | String Basics T"
+    },
+    {
+     "file": "tor_bass",
+     "text": "led. Bass parts are normally written in bass clef. For higher figures, tenor or treble clef may be used. In some scores, music using these clefs is not transposing, while "
+    },
+    {
+     "file": "tor_bass",
+     "text": "ile bass clef notes are. Because of this inconsistency, if you do use treble or tenor clef, make a note about whether those pitches will sound down an octave or not. Note"
+    }
+   ],
+   "conclusion": "테너·높은음자리표는 높은 음역이나 독주에 쓴다. 기본이 다르다는 말은 없다"
+  },
+  {
+   "pattern": "written at (the )?(sounding )?pitch",
+   "files": 64,
+   "count": 2,
+   "hits": [
+    {
+     "file": "wiki_Double_bass",
+     "text": "s upper range. Other notation traditions exist. Italian solo music is typically written at the sounding pitch, and the \"old\" German method sounded an octave below where notation except in t"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "d an octave below where notation except in the treble clef, where the music was written at pitch. Tuning [edit] Regular tuning [edit] Double bass player Vivien Garry playing a "
+    }
+   ],
+   "conclusion": "이탈리아 독주곡과 옛 독일식은 실음으로 적기도 한다. 악보마다 다르다는 말과 맞는다"
+  },
+  {
+   "pattern": "(largest|lowest)[^.]{0,60}string",
+   "files": 64,
+   "count": 35,
+   "hits": [
+    {
+     "file": "hug_basses",
+     "text": "ords Extended Player's Tips & Tricks Links The double bass or contrabass is the largest string instrument and is descended from the viol rather than the violin, although both"
+    },
+    {
+     "file": "hug_basses",
+     "text": "ding as follows: G2, D2, A1, E1. The addition of a low C extension can take the lowest string down to C1. In these pages, the bass is demonstrated by: Corin Long, Double Bas"
+    },
+    {
+     "file": "hugm_index",
+     "text": "ds Extended Player's Tips and Tricks Links The double bass or contrabass is the largest string instrument and is descended from the viol rather than the violin, although both"
+    },
+    {
+     "file": "hugm_index",
+     "text": "ding as follows: G2, D2, A1, E1. The addition of a low C extension can take the lowest string down to C1. Here is the back row of the Philharmonia Orchestra's bass section, "
+    },
+    {
+     "file": "hyp_bass",
+     "text": "ss The Double Bass The double bass, also called bass Viol or contrabass, is the largest and lowest-pitched member of the orchestral string section. The standard double bass has four strings and a range from E just over"
+    },
+    {
+     "file": "hyp_bass",
+     "text": " the other members of the classical string family for which the tensions in the lowest pitch strings are significantly higher. String instruments characteristically produce a fund"
+    },
+    {
+     "file": "mymt_g7",
+     "text": "ers on the string to make it shorter. This is called “stopping” the string. The lowest possible note that any string can produce is the note that sounds when it is not “stopped” at all – this is t"
+    },
+    {
+     "file": "mymt_g7",
+     "text": "contains the lowest playable note on that instrument (i.e. the open note on the lowest string) OR There is an instruction to use an open string (often marked with an “0” above the note) OR The indication “sul” (see above) m"
+    },
+    {
+     "file": "mymt_g7",
+     "text": "play this as a stopped note on the lower pitched G string). 2. Yes. This is the lowest, and therefore unstopped, note on the indicated D string. 3. Yes. The “o” symbol indicates that an open string (the A string) must be us"
+    },
+    {
+     "file": "mymt_ranges",
+     "text": " instruments will be different. For string instruments, the four notes show the lowest note playable on each open string (i.e. untouched string). The highest playable note for all of these instruments"
+    },
+    {
+     "file": "mymt_std",
+     "text": "the same music so that it sounds at the same pitch. True False 10 / 10 Name the lowest sounding member of the string family. Violin Cello Double bass Viola Your score is Facebook Image credits: Fl"
+    },
+    {
+     "file": "mymt_strings",
+     "text": "d, and the note produced is higher. The note produced by the open string is the lowest note possible on that string, and it is the note which the string is tuned to. You need to know what notes are produced on the open strings for e"
+    }
+   ],
+   "conclusion": "관현악 현악기 가운데 다른 것을 드는 말은 없다"
+  },
+  {
+   "pattern": "also (known|called)[^.]{0,80}bass",
+   "files": 64,
+   "count": 10,
+   "hits": [
+    {
+     "file": "hyp_bass",
+     "text": "Stringed Bass The Double Bass The double bass, also called bass Viol or contrabass, is the largest and lowest-pitched member of the orchestral string section. The"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "| Contrabass The contrabass is the largest and the lowest of the bowed strings. Also known as double bass, bass viol, string bass, or simply bass it is positioned in front of the player, resting on an endpin, as the performer"
+    },
+    {
+     "file": "tor_bass",
+     "text": " CONTRABASS. The contrabass is the largest and the lowest of the bowed strings. Also known as double bass, bass viol, string bass, or simply bass it is positioned in front of the player, resting on an endpin, as the performer"
+    },
+    {
+     "file": "tor_bass",
+     "text": "| Contrabass The contrabass is the largest and the lowest of the bowed strings. Also known as double bass, bass viol, string bass, or simply bass it is positioned in front of the player, resting on an endpin, as the performer"
+    },
+    {
+     "file": "tor_left-hand-techniques",
+     "text": "| Contrabass The contrabass is the largest and the lowest of the bowed strings. Also known as double bass, bass viol, string bass, or simply bass it is positioned in front of the player, resting on an endpin, as the performer"
+    },
+    {
+     "file": "tor_right-hand-techniques",
+     "text": "| Contrabass The contrabass is the largest and the lowest of the bowed strings. Also known as double bass, bass viol, string bass, or simply bass it is positioned in front of the player, resting on an endpin, as the performer"
+    },
+    {
+     "file": "tor_string-basics",
+     "text": "| Contrabass The contrabass is the largest and the lowest of the bowed strings. Also known as double bass, bass viol, string bass, or simply bass it is positioned in front of the player, resting on an endpin, as the performer"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "ssists Sound sample Sample of a double bass playing pizzicato. The double bass, also known as the upright bass, the acoustic bass, the bull fiddle, the bass fiddle, the string bass, the contrabass, or simply the bass, is the largest and"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "ass symphony parts sometimes indicate that the performer should play harmonics (also called flageolet tones), in which the bassist lightly touches the string—without pressing it onto the fingerboard in the u"
+    },
+    {
+     "file": "wiki_Walking_bass",
+     "text": "er uses, see Bassline (disambiguation). Low-pitched instrumental part Bassline (also known as a bass line or bass part) is the term used in many styles of music, such as blues, jazz, funk, dub "
+    }
+   ],
+   "conclusion": "이름의 차이일 뿐 다른 악기를 가리킨다는 말은 없다"
+  },
+  {
+   "pattern": "\\d+ ?cm",
+   "files": 64,
+   "count": 8,
+   "hits": [
+    {
+     "file": "torres_brief",
+     "text": "k Material: maple. Fretless fingerboard made of ebony. Body Length: approx. 100–140 cm, box form. 115 cm usual for orchestral instruments. Belly with F-shaped sound h"
+    },
+    {
+     "file": "torres_brief",
+     "text": " Fretless fingerboard made of ebony. Body Length: approx. 100–140 cm, box form. 115 cm usual for orchestral instruments. Belly with F-shaped sound holes, back, ribs 2"
+    },
+    {
+     "file": "torres_brief",
+     "text": "m usual for orchestral instruments. Belly with F-shaped sound holes, back, ribs 23 cm high (twice as high as the cello’s).” https://www.vsl.co.at/en/Strings/Double_b"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": "ythmic dance music. The Italian sonata bow was longer, from 24 to 28 inches (61–71 cm.), with a straight or slightly convex stick. The head is described as a pike's "
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "a Wang performing at the Oslo Jazz Festival A typical double bass stands around 180 cm (6 feet) from scroll to endpin. Whereas the traditional \"full-size\" (4⁄4 size) "
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "reas the traditional \"full-size\" (4⁄4 size) bass stands on average 74.8 inches (190 cm), the more common 3⁄4 size bass (which has become the most widely used size in "
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "n the modern era, even among orchestral players) stands on average 71.6 inches (182 cm) from scroll to endpin.[9][10] Other sizes are also available, such as a 1⁄2 si"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "uction and materials [edit] Double bass bows vary in length, ranging from 60 to 75 cm (24–30 in). In general, a bass bow is shorter and heavier than a cello bow. Per"
+    }
+   ],
+   "conclusion": "위키백과의 180~190 cm는 머리끝부터 엔드핀까지의 높이라 몸통 길이와 다르다. 현의 진동 길이를 적은 자료는 없다"
+  },
+  {
+   "pattern": "\\bstool|stand(s|ing)?\\b[^.]{0,40}(play|perform)",
+   "files": 64,
+   "count": 11,
+   "hits": [
+    {
+     "file": "tor_alternative-timbres",
+     "text": " of the player, resting on an endpin, as the performer stands or sits on a high stool. Most of the techniques for violin, viola, and cello are possible on bass as we"
+    },
+    {
+     "file": "tor_bass",
+     "text": " of the player, resting on an endpin, as the performer stands or sits on a high stool. Most of the techniques for violin, viola, and cello are possible on bass as we"
+    },
+    {
+     "file": "tor_bass",
+     "text": " of the player, resting on an endpin, as the performer stands or sits on a high stool. Most of the techniques for violin, viola, and cello are possible on bass as we"
+    },
+    {
+     "file": "tor_left-hand-techniques",
+     "text": " of the player, resting on an endpin, as the performer stands or sits on a high stool. Most of the techniques for violin, viola, and cello are possible on bass as we"
+    },
+    {
+     "file": "tor_right-hand-techniques",
+     "text": " of the player, resting on an endpin, as the performer stands or sits on a high stool. Most of the techniques for violin, viola, and cello are possible on bass as we"
+    },
+    {
+     "file": "tor_string-basics",
+     "text": " of the player, resting on an endpin, as the performer stands or sits on a high stool. Most of the techniques for violin, viola, and cello are possible on bass as we"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "nd to add fills to a bassline. The double bass player stands, or sits on a high stool, and leans the instrument against their body, turned slightly inward to put the"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "yer and composer Renaud Garcia-Fons during a performance Double bassists either stand or sit to play the instrument. The instrument height is set by adjusting the endpin such that "
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "there is little standardization in this regard. Players who sit generally use a stool about the height of the player's trousers inseam length. Traditionally, double "
+    },
+    {
+     "file": "wiki_String_section",
+     "text": "mmonly arranged in an arc behind the cellos, either standing or sitting on high stools, usually with two players sharing a stand; though occasionally, due to the lar"
+    },
+    {
+     "file": "wiki_Violin_family",
+     "text": "an octave below the viola's. The double bass is played standing or sitting on a stool, with a range that typically reaches a minor sixth, an octave or a ninth below "
+    }
+   ],
+   "conclusion": "서거나 앉는다는 말뿐이다"
+  },
+  {
+   "pattern": "(French|German|Butler)[^.]{0,30}bow",
+   "files": 64,
+   "count": 27,
+   "hits": [
+    {
+     "file": "phil_bass",
+     "text": "oday. Did you know? There are two types of bass bow: the French, and the taller German or Butler bow which is played underhand. Range The bass sounds an octave lower than written, "
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": " only by the fixed tension of the synthetic hair. Types [edit] French (top) and German (bottom) double bass bows Slightly different bows, varying in weight and length, are used for the violin"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": "c design. However, bassists use two distinct forms of the double bass bow. The \"French\" overhand bow is constructed like the bow used with other bowed orchestral instruments, and t"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": "stral instruments, and the bassist holds the stick from opposite the frog. The \"German\" underhand bow is broader and longer than the French bow, with a larger frog curved to fit the"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": "om opposite the frog. The \"German\" underhand bow is broader and longer than the French bow, with a larger frog curved to fit the palm of the hand. The bassist holds the G"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": "bassist holds the German stick with the hand loosely encompassing the frog. The German bow is the older of the two designs, having superseded the earlier arched bow. The "
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": " is the older of the two designs, having superseded the earlier arched bow. The French bow became popular with its adoption in the 19th century by virtuoso Giovanni Botte"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": "ood, which was imported into France to make textile dye, was found by the early French bow masters to have just the right combination of strength, resiliency, weight, and"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": " the Italian 'sonata' bow. This basic Baroque bow supplanted by 1725 an earlier French dance bow that was short with a little point. The French dance bow was held with the thum"
+    },
+    {
+     "file": "wiki_Bow_music",
+     "text": "ted by 1725 an earlier French dance bow that was short with a little point. The French dance bow was held with the thumb under the hair and played with short, quick strokes for"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "e this message) Double bass Side and front views of a modern double bass with a French-style bow String instrument Other namesBass, upright bass, string bass, acoustic bass, ac"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "Bows [edit] The double bass bow comes in two distinct forms (shown below). The \"French\" or \"overhand\" bow is similar in shape and implementation to the bow used on the other members of "
+    }
+   ],
+   "conclusion": "두 종류뿐이다. 길이가 어떻게 다른지는 위키백과의 두 쪽이 서로 어긋나 적지 않는다"
+  },
+  {
+   "pattern": "thumb",
+   "files": 64,
+   "count": 74,
+   "hits": [
+    {
+     "file": "hug_bass_lefthand",
+     "text": "r's Tips & Tricks Links Hand Positions: Half and 1st position: Octave position: Thumb position: Left hand only Using the left hand only. Notated with verbal instruct"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "ip (hammered), different fingers : Various techniques 2 or 3 fingers. Using the thumb. Strumming. Jazz v. orchestral techniques: Sustained pizzicato Pizzicato sustai"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": " Links Left Hand Hand positions: 1. Half and 1st position 2. Octave position 3. Thumb position NAME DESCRIPTION NOTATION LISTEN/VIEW COMMENTS left hand only using on"
+    },
+    {
+     "file": "hugm_plucking",
+     "text": " techniques: flesh, tip (hammered), different fingers 2 or 3 fingers. Using the thumb. Strumming. Jazz v. orchestral techniques. Sustain with pizzicato Glissando Tre"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "ayers can play pizzicato faster and more consistently than others, as a rule of thumb, don’t write pizzicato sixteenth notes faster than q=84. For extended passages "
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "View fullsize Touch-4 harmonics are common on cello, and they must be played in thumb position (see p. ___). It takes a second to move into this position, so be sure"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "nly be considered on the cello. Bass can play artificial harmonics in the high (thumb) positions, those these are not recommended in orchestral writing. However, qui"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "ugh the amount of time it takes varies depending on the mute type, as a rule of thumb, leave at least four seconds of silence to enable a player to attach the mute, "
+    },
+    {
+     "file": "tor_bass",
+     "text": "e it takes a time to orient the left hand. As with cello, it is possible to use thumb position on bass when playing in the uppermost range. Orchestrators often shy a"
+    },
+    {
+     "file": "tor_left-hand-techniques",
+     "text": "can be stopped with any of the four fingers on the left hand (not including the thumb), which are identified as the first through fourth fingers. The notes that can "
+    },
+    {
+     "file": "tor_left-hand-techniques",
+     "text": "ss are further apart than on violin and viola. In order to compensate for this, thumb position may be used on these instruments, allowing the use of all five fingers"
+    },
+    {
+     "file": "tor_left-hand-techniques",
+     "text": "ing the use of all five fingers on the left hand. By stopping a string with the thumb, wider intervals can be reached. Although shifting is certainly a common practi"
+    }
+   ],
+   "conclusion": "엄지로 누른 자리는 비브라토가 어렵다는 말만 있다"
+  },
+  {
+   "pattern": "\\barco\\b",
+   "files": 64,
+   "count": 60,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "bows, so there tend to be more changes in bow direction during musical phrases. arco arco = bowed (as opposed to plucked). It is assumed that a passage is bowed unl"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": " so there tend to be more changes in bow direction during musical phrases. arco arco = bowed (as opposed to plucked). It is assumed that a passage is bowed unless m"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "wed unless marked otherwise. However, once a 'pizz' indication has been given, 'arco' must be indicated for the next bowed passage. Where unusual bowing techniques "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "talon (Germ. Frosch. It. tallone) = bowed at the frog. Works best loud. punta d'arco punta d'arco (Fr. pointe. Germ. Spitze) = bowed at the point. Good for delicate"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "Frosch. It. tallone) = bowed at the frog. Works best loud. punta d'arco punta d'arco (Fr. pointe. Germ. Spitze) = bowed at the point. Good for delicate effects. col"
+    },
+    {
+     "file": "hug_bass_player",
+     "text": "hestra: Harmonics - notation: Harmonics - consistency: High register: Pizzicato/arco changeover: Shifting positions: Unwieldy writing: Copyright © 2015 Andrew Hugil"
+    },
+    {
+     "file": "hug_section_strings",
+     "text": "un faune (Philharmonia/Cantelli Testament SBT 1011) bb. 94-95: Tremolo, punta d'arco. Claude Debussy: La Mer (Philharmonia/Cantelli Testament SBT 1011) I Fig. 9: Ce"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "irection during musical phrases. NAME DESCRIPTION NOTATION LISTEN/VIEW COMMENTS arco bowed (as opposed to plucked) arco Here is a selection of notes marked with 'ha"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "ME DESCRIPTION NOTATION LISTEN/VIEW COMMENTS arco bowed (as opposed to plucked) arco Here is a selection of notes marked with 'hairpins' to give a sense of the rang"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "wed unless marked otherwise. However, once a 'pizz' indication has been given, 'arco' must be indicated for the next bowed passage. Where unusual bowing techniques "
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "t the frog au talon (Germ. Frosch It. tallone) au talon Works best loud punta d'arco bowed at the point punta d'arco (Fr. pointe Germ. Spitze) Good for delicate eff"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "h It. tallone) au talon Works best loud punta d'arco bowed at the point punta d'arco (Fr. pointe Germ. Spitze) Good for delicate effects col legno with the wood of "
+    }
+   ],
+   "conclusion": "재즈에서는 뜯는 것이 보통이라는 말이 있다. 이 주장은 관현악 기보의 약속이다"
+  },
+  {
+   "pattern": "legato",
+   "files": 64,
+   "count": 29,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "b3 col legno tratto détaché Separated notes, played with separate bows. détaché legato Smoth, slurred notes played in a single bow, without breaks. Legato: legato ten"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ws. détaché legato Smoth, slurred notes played in a single bow, without breaks. Legato: legato tenuto Full note values, played with alternate bows, full length. porta"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ché legato Smoth, slurred notes played in a single bow, without breaks. Legato: legato tenuto Full note values, played with alternate bows, full length. portato \"Carr"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": " and sul tasto are the same clip) détaché separated notes détaché Separate bows legato smooth, slurred notes legato tenuto full note values Alternate bows, full lengt"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "lip) détaché separated notes détaché Separate bows legato smooth, slurred notes legato tenuto full note values Alternate bows, full length portato \"carried\" notes Fr."
+    },
+    {
+     "file": "st_02a",
+     "text": " of gliss over open string Adler Audio: Track 4 d. Fingered Gliss Bowing 1. Non Legato: Up/Down: show marking Middle Bow a. Talk about phrase concepts Adler Movie: dé"
+    },
+    {
+     "file": "st_02a",
+     "text": "ow marking Middle Bow a. Talk about phrase concepts Adler Movie: détaché.mp4 2. Legato: Show Phrase marks Adler Movie: legato.mp4 Adler Audio: Track 7 a. Heavier at F"
+    },
+    {
+     "file": "st_02a",
+     "text": "ase concepts Adler Movie: détaché.mp4 2. Legato: Show Phrase marks Adler Movie: legato.mp4 Adler Audio: Track 7 a. Heavier at Frog (Au Talon), Lighter at Tip (Punto d"
+    },
+    {
+     "file": "st_02b",
+     "text": "ans \"separated\" and it can be applied to any notes not linked by a slur. a. Non legato a. up/down mark b. phrase concepts 1. Non Legato: Up/Down: show marking Middle "
+    },
+    {
+     "file": "st_02b",
+     "text": "s not linked by a slur. a. Non legato a. up/down mark b. phrase concepts 1. Non Legato: Up/Down: show marking Middle Bow Detache bowing Video @ 01:20-02:15 Adler Movi"
+    },
+    {
+     "file": "st_02b",
+     "text": "che bowing Video @ 01:20-02:15 Adler Movie Detache.mov, Adler Audio: CD 1-12 2. Legato In a single bow, without breaks... successive notes in performance, connected w"
+    },
+    {
+     "file": "st_02b",
+     "text": "ghter at tip c. limit on number of slurred notes d. Bass and Celli bows shorter Legato bowing Legato bowing Adler Movie legato.mp4 Portato Portato = Loure where each "
+    }
+   ],
+   "conclusion": "한 활에 이어 켠다는 설명과 맞는다"
+  },
+  {
+   "pattern": "d[ée]tach[ée]",
+   "files": 64,
+   "count": 22,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "tto 'battuto' = hit with the wood of the bow E1 D2 Db3 Gb3 Ab3 col legno tratto détaché Separated notes, played with separate bows. détaché legato Smoth, slurred notes"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "b3 Gb3 Ab3 col legno tratto détaché Separated notes, played with separate bows. détaché legato Smoth, slurred notes played in a single bow, without breaks. Legato: leg"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": " tasto sul tasto (The video clips for sul pont and sul tasto are the same clip) détaché separated notes détaché Separate bows legato smooth, slurred notes legato tenut"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "deo clips for sul pont and sul tasto are the same clip) détaché separated notes détaché Separate bows legato smooth, slurred notes legato tenuto full note values Alter"
+    },
+    {
+     "file": "st_02a",
+     "text": "to: Up/Down: show marking Middle Bow a. Talk about phrase concepts Adler Movie: détaché.mp4 2. Legato: Show Phrase marks Adler Movie: legato.mp4 Adler Audio: Track 7 a"
+    },
+    {
+     "file": "st_02b",
+     "text": "ing Harmonics. We will discuss this in class. It gets a little crazy. Bowing 1. Detache Separate bows change direction for each note The term détaché simply means \"sep"
+    },
+    {
+     "file": "st_02b",
+     "text": " crazy. Bowing 1. Detache Separate bows change direction for each note The term détaché simply means \"separated\" and it can be applied to any notes not linked by a slu"
+    },
+    {
+     "file": "st_02b",
+     "text": "up/down mark b. phrase concepts 1. Non Legato: Up/Down: show marking Middle Bow Detache bowing Video @ 01:20-02:15 Adler Movie Detache.mov, Adler Audio: CD 1-12 2. Leg"
+    },
+    {
+     "file": "st_02b",
+     "text": "Up/Down: show marking Middle Bow Detache bowing Video @ 01:20-02:15 Adler Movie Detache.mov, Adler Audio: CD 1-12 2. Legato In a single bow, without breaks... successi"
+    },
+    {
+     "file": "st_02b",
+     "text": "to = Loure where each note under the slur is emphasized ON THE STRING BOWING 1. Detache change direction for each note The term détaché simply means \"separated\" and it"
+    },
+    {
+     "file": "st_02b",
+     "text": "hasized ON THE STRING BOWING 1. Detache change direction for each note The term détaché simply means \"separated\" and it can be applied to any notes not linked by a slu"
+    },
+    {
+     "file": "st_02b",
+     "text": "mply means \"separated\" and it can be applied to any notes not linked by a slur. Detache a. punta d arco (Adler Audio 1-13) Philharmonia Movie b. au Talone (Adler Audio"
+    }
+   ],
+   "conclusion": "이음줄 없는 음에 쓰는 말이라는 설명뿐이다"
+  },
+  {
+   "pattern": "staccato",
+   "files": 64,
+   "count": 42,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": " louré). Played in a single bow, but with slight breaks between notes. portato: staccato Short notes, alternate bows. staccato spiccato Very short notes, sometimes nota"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ith slight breaks between notes. portato: staccato Short notes, alternate bows. staccato spiccato Very short notes, sometimes notated as staccato with the word 'spicc.'"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "notes, alternate bows. staccato spiccato Very short notes, sometimes notated as staccato with the word 'spicc.' Played =\"off-the-string\", i.e. bounced bow. A spiccato p"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "d by accents. In a single bow, but very separated notes. The accents might have staccato dots too, since this is really an extension of staccato playing, producing a ve"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": " The accents might have staccato dots too, since this is really an extension of staccato playing, producing a very heavy sound on the bass. martelé: sul ponticello Bowe"
+    },
+    {
+     "file": "hug_section_strings",
+     "text": ". Gustav Holst: The Planets - Mercury (Philharmonia/Gardiner DG445 860-24) VII: Staccato strings in rhythmic unison. Gustav Mahler: Symphony 5 (Philharmonia/Zander Tela"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "\" notes Fr. louré portato In a single bow, but with slight breaks between notes staccato short notes staccato Alternate bows spiccato very short notes spiccato \"Off-the"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "tato In a single bow, but with slight breaks between notes staccato short notes staccato Alternate bows spiccato very short notes spiccato \"Off-the-string\", i.e. bounce"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "w or in alternate bows. martelé \"hammered\" notes martelé The accents might have staccato dots too, since this is really an extension of staccato playing, producing a ve"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": " The accents might have staccato dots too, since this is really an extension of staccato playing, producing a very heavy sound on the bass jeté \"thrown\" bow jeté A cont"
+    },
+    {
+     "file": "st_02b",
+     "text": " stopping the bow (Adler Movie: Loure.mp4 Adler Audio: 1-16) a. show marking 3. Staccato Staccato notes are sounded in a detached and distinctly separate manner, with s"
+    },
+    {
+     "file": "st_02b",
+     "text": " the bow (Adler Movie: Loure.mp4 Adler Audio: 1-16) a. show marking 3. Staccato Staccato notes are sounded in a detached and distinctly separate manner, with silence ma"
+    }
+   ],
+   "conclusion": "TOR은 이음줄 안의 스타카토도 있다고 한다"
+  },
+  {
+   "pattern": "spiccato",
+   "files": 64,
+   "count": 26,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "t breaks between notes. portato: staccato Short notes, alternate bows. staccato spiccato Very short notes, sometimes notated as staccato with the word 'spicc.' Played ="
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "s staccato with the word 'spicc.' Played =\"off-the-string\", i.e. bounced bow. A spiccato played in a single down bow is called saltando, and in a single up-bow is calle"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "a single down bow is called saltando, and in a single up-bow is called volante. spiccato marcato Literally, \"measured\" notes. Notated with a verbal instruction. An \"in "
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "t with slight breaks between notes staccato short notes staccato Alternate bows spiccato very short notes spiccato \"Off-the-string\", i.e. bounced bow. A spiccato played"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "en notes staccato short notes staccato Alternate bows spiccato very short notes spiccato \"Off-the-string\", i.e. bounced bow. A spiccato played in a single down bow is c"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "e bows spiccato very short notes spiccato \"Off-the-string\", i.e. bounced bow. A spiccato played in a single down bow is called saltando, and in a single up-bow is calle"
+    },
+    {
+     "file": "st_02b",
+     "text": "the book does not distinguish markings Martele/Marcato OFF THE STRING BOWING 1. Spiccato- Conscious (Adler Movie: Conscious Spiccaato) a. Lifting of bow off the string."
+    },
+    {
+     "file": "st_02b",
+     "text": "ayer is aware of the lift and alternates the direction of the bow on eachstroke Spiccato (conscious) 2. Spiccato- Spontaneous = \"Saltando\" (Adler Movie: Spontaneous Spi"
+    },
+    {
+     "file": "st_02b",
+     "text": "t and alternates the direction of the bow on eachstroke Spiccato (conscious) 2. Spiccato- Spontaneous = \"Saltando\" (Adler Movie: Spontaneous Spiccaato)(Alder Audio 1-24"
+    },
+    {
+     "file": "st_02b",
+     "text": " \"Saltando\" (Adler Movie: Spontaneous Spiccaato)(Alder Audio 1-24) a. Is a fast spiccato where The bow lifts as a spontaneous reaction to the speed. 3. Spiccato- Slurre"
+    },
+    {
+     "file": "st_02b",
+     "text": " a fast spiccato where The bow lifts as a spontaneous reaction to the speed. 3. Spiccato- Slurred (Adler Movie: Slurred Spiccaato) (Alder Audio 1-25) a. Lifting of bow "
+    },
+    {
+     "file": "st_02b",
+     "text": "dler Movie: Jete) (Philharmonia Movie Jete)(Alder Audio 1-27) a. a fast slurred spiccato in which the player Throws the bow for a ricochet on the strings. A controlled "
+    }
+   ],
+   "conclusion": "안 된다는 말은 없다. 튀는 빠르기를 이 악기에 대고 적은 자료도 없다"
+  },
+  {
+   "pattern": "martel",
+   "files": 64,
+   "count": 17,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": " string\" sound, performed either in a single bow or in alternate bows. marcato: martelé Literally, \"hammered\" notes. Indicated by accents. In a single bow, but very s"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "lly an extension of staccato playing, producing a very heavy sound on the bass. martelé: sul ponticello Bowed near the bridge. sul ponticello: sul pont. tremolo sul p"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "n \"in the string\" sound, performed either in a single bow or in alternate bows. martelé \"hammered\" notes martelé The accents might have staccato dots too, since this "
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "performed either in a single bow or in alternate bows. martelé \"hammered\" notes martelé The accents might have staccato dots too, since this is really an extension of"
+    },
+    {
+     "file": "st_02b",
+     "text": "ovie: Slurred Staccato) a. marking is a set of dots (staccatos) under a slur 5. Martele/Marcato Common Martele Common Marcato Two of the most misinterpreted markings,"
+    },
+    {
+     "file": "st_02b",
+     "text": " a. marking is a set of dots (staccatos) under a slur 5. Martele/Marcato Common Martele Common Marcato Two of the most misinterpreted markings, the Martele and Marcat"
+    },
+    {
+     "file": "st_02b",
+     "text": "cato Common Martele Common Marcato Two of the most misinterpreted markings, the Martele and Marcato both imply strong accents. A quick search on the internet will rev"
+    },
+    {
+     "file": "st_02b",
+     "text": " these two. The orchestrator/composer is advised to mark the passage with text \"Martele\" in addition to the graphic symbol. Marcato is a general term that can be appl"
+    },
+    {
+     "file": "st_02b",
+     "text": " more forcefully than surrounding music. It implies an accent of greater force. Martele is a term used to define a string instrument bow stroke. It is a type of Marca"
+    },
+    {
+     "file": "st_02b",
+     "text": "instrument bow stroke. It is a type of Marcato that is specific to strings. The martele literally means \"hammered\" and starts with a bold heavier attack, rapidly dyin"
+    },
+    {
+     "file": "st_02b",
+     "text": "in between notes and therefore is classified as a staccato bowing (Adler Movie: martele) (Alder Audio 1-22) a. Heavier strike. \"Hammered\" b. Often marked with \"wedge\""
+    },
+    {
+     "file": "st_02b",
+     "text": "marked with \"wedge\", \"hat\" & accent Note the book does not distinguish markings Martele/Marcato OFF THE STRING BOWING 1. Spiccato- Conscious (Adler Movie: Conscious S"
+    }
+   ],
+   "conclusion": "줄에서 활을 떼지 않고 강하게 시작한다는 설명과 맞는다"
+  },
+  {
+   "pattern": "(up|down)[- ]?bow",
+   "files": 64,
+   "count": 62,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "e range of bowing pressures available: C2 - B1 G2 - F2 A2 - Bb2 D3 - C3 E3 - F3 Down bow Bow travels from frog to point. Strong, and therefore used often on downbeats. "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "nbeats. There is no need to indicate bowing unless a specific pattern of up and down bows is required. Up bow Bow travels from point to frog. Weaker sound than down bow"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "d to indicate bowing unless a specific pattern of up and down bows is required. Up bow Bow travels from point to frog. Weaker sound than down bow, and therefore used "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "down bows is required. Up bow Bow travels from point to frog. Weaker sound than down bow, and therefore used often on upbeats. There is no need to indicate bowing unles"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "pbeats. There is no need to indicate bowing unless a specific pattern of up and down bows is required. tremolo Rapid up-down bows. A measured tremolo subdivides the bea"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ing unless a specific pattern of up and down bows is required. tremolo Rapid up-down bows. A measured tremolo subdivides the beat accurately according to the number of "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "lo (usually indicated with the word trem) is a very rapid alternation of up and down bows. Tremolo Tremolo sul pont. au talon au talon (Germ. Frosch. It. tallone) = bow"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "icc.' Played =\"off-the-string\", i.e. bounced bow. A spiccato played in a single down bow is called saltando, and in a single up-bow is called volante. spiccato marcato "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "bow. A spiccato played in a single down bow is called saltando, and in a single up-bow is called volante. spiccato marcato Literally, \"measured\" notes. Notated with a"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "sual bowing techniques are used, 'ord' will return the player to normal bowing. down bow bow travels from frog to point Strong, and therefore used often on downbeats. T"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "nbeats. There is no need to indicate bowing unless a specific pattern of up and down bows is required. up bow bow travels from point to frog Weaker sound than down bow,"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "d to indicate bowing unless a specific pattern of up and down bows is required. up bow bow travels from point to frog Weaker sound than down bow, and therefore used o"
+    }
+   ],
+   "conclusion": "없음. 위키백과와 TOR도 두 활의 성격이 다르다고 한다"
+  },
+  {
+   "pattern": "(up|down)[- ]?bow",
+   "files": 64,
+   "count": 62,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "e range of bowing pressures available: C2 - B1 G2 - F2 A2 - Bb2 D3 - C3 E3 - F3 Down bow Bow travels from frog to point. Strong, and therefore used often on downbeats. "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "nbeats. There is no need to indicate bowing unless a specific pattern of up and down bows is required. Up bow Bow travels from point to frog. Weaker sound than down bow"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "d to indicate bowing unless a specific pattern of up and down bows is required. Up bow Bow travels from point to frog. Weaker sound than down bow, and therefore used "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "down bows is required. Up bow Bow travels from point to frog. Weaker sound than down bow, and therefore used often on upbeats. There is no need to indicate bowing unles"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "pbeats. There is no need to indicate bowing unless a specific pattern of up and down bows is required. tremolo Rapid up-down bows. A measured tremolo subdivides the bea"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ing unless a specific pattern of up and down bows is required. tremolo Rapid up-down bows. A measured tremolo subdivides the beat accurately according to the number of "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "lo (usually indicated with the word trem) is a very rapid alternation of up and down bows. Tremolo Tremolo sul pont. au talon au talon (Germ. Frosch. It. tallone) = bow"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "icc.' Played =\"off-the-string\", i.e. bounced bow. A spiccato played in a single down bow is called saltando, and in a single up-bow is called volante. spiccato marcato "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "bow. A spiccato played in a single down bow is called saltando, and in a single up-bow is called volante. spiccato marcato Literally, \"measured\" notes. Notated with a"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "sual bowing techniques are used, 'ord' will return the player to normal bowing. down bow bow travels from frog to point Strong, and therefore used often on downbeats. T"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "nbeats. There is no need to indicate bowing unless a specific pattern of up and down bows is required. up bow bow travels from point to frog Weaker sound than down bow,"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "d to indicate bowing unless a specific pattern of up and down bows is required. up bow bow travels from point to frog Weaker sound than down bow, and therefore used o"
+    }
+   ],
+   "conclusion": "없음"
+  },
+  {
+   "pattern": "tremolo",
+   "files": 64,
+   "count": 64,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "d to indicate bowing unless a specific pattern of up and down bows is required. tremolo Rapid up-down bows. A measured tremolo subdivides the beat accurately according"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "pattern of up and down bows is required. tremolo Rapid up-down bows. A measured tremolo subdivides the beat accurately according to the number of bars through the note"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "accurately according to the number of bars through the note stem. An unmeasured tremolo (usually indicated with the word trem) is a very rapid alternation of up and do"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": " indicated with the word trem) is a very rapid alternation of up and down bows. Tremolo Tremolo sul pont. au talon au talon (Germ. Frosch. It. tallone) = bowed at the "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ed with the word trem) is a very rapid alternation of up and down bows. Tremolo Tremolo sul pont. au talon au talon (Germ. Frosch. It. tallone) = bowed at the frog. Wo"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": " bass. martelé: sul ponticello Bowed near the bridge. sul ponticello: sul pont. tremolo sul pont. sul tasto Bowed over the fingerboard. sul tasto: sul tasto jeté \"Thro"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": " pitch onto which the trill is made in brackets after the note. Trills Fingered Tremolo A trill between two notes more than a tone apart. This is an unmeasured tremolo"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "Tremolo A trill between two notes more than a tone apart. This is an unmeasured tremolo and lasts two beats. A measured tremolo is simply an alteration between the two"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "han a tone apart. This is an unmeasured tremolo and lasts two beats. A measured tremolo is simply an alteration between the two notes in regular note values and is usu"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "estral techniques: Sustained pizzicato Pizzicato sustained: Glissando glissando Tremolo Tremolo: tremolo Copyright © 2015 Andrew Hugill. All rights reserved. top"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "echniques: Sustained pizzicato Pizzicato sustained: Glissando glissando Tremolo Tremolo: tremolo Copyright © 2015 Andrew Hugill. All rights reserved. top"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": ": Sustained pizzicato Pizzicato sustained: Glissando glissando Tremolo Tremolo: tremolo Copyright © 2015 Andrew Hugill. All rights reserved. top"
+    }
+   ],
+   "conclusion": "박을 나누어 세는 트레몰로도 있다"
+  },
+  {
+   "pattern": "ponticello",
+   "files": 64,
+   "count": 15,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "ion of staccato playing, producing a very heavy sound on the bass. martelé: sul ponticello Bowed near the bridge. sul ponticello: sul pont. tremolo sul pont. sul tasto Bo"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ery heavy sound on the bass. martelé: sul ponticello Bowed near the bridge. sul ponticello: sul pont. tremolo sul pont. sul tasto Bowed over the fingerboard. sul tasto: s"
+    },
+    {
+     "file": "hug_bass_extended",
+     "text": " instruction, with x-shaped noteheads if necessary. This is not the same as sul ponticello which plays near the bridge. (See 'behind bridge' clip for more information). B"
+    },
+    {
+     "file": "hug_section_strings",
+     "text": "ranquillo: High solo cello melody, accompanied by flutes and strings marked sul ponticello and sul tasto. Claude Debussy: La Mer (Philharmonia/Cantelli Testament SBT 1011"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "ngaging an amount of the hair of the bow. It is best to specify the method. sul ponticello bow near the bridge sul pont sul pont tremolo sul pont (The video clips for sul"
+    },
+    {
+     "file": "hugm_extended",
+     "text": "d noteheads if necessary (See 'behind bridge' clip) This is not the same as sul ponticello which plays near the bridge. bow tailpiece bowing the tailpiece verbal instruct"
+    },
+    {
+     "file": "st_02b",
+     "text": "cation to bow (or sometimes to pluck) over the fingerboard; the opposite of sul ponticelloNote diff. between solo and ensemb. Sul Tasto 7. Flautando Use Text Marking \"Fla"
+    },
+    {
+     "file": "st_02b",
+     "text": "en. To return to normal use \"Ord\" or \"Normale\" 8. Sul Pont. - (Adler Movie: Sul Ponticello) Philharmonia Movie Sul Pont La Mer Mvt III Rehearsal 45. Approx 01.00 Use Text"
+    },
+    {
+     "file": "st_02b",
+     "text": "0 Use Text Marking \"Sul Pont.\" a. Literally means \"On the Bridge\". HOWEVER: Sul Ponticello is played close to the bridge but not literally on it. If you want the player t"
+    },
+    {
+     "file": "st_02b",
+     "text": "azen-loud as you get closer to the bridge. Note diff. btwn solo and ensemb. Sul Ponticello 9. Col Legno. -(Alder Audio 1-36-37) Philharmonia Movie collegno.mov Use Text M"
+    },
+    {
+     "file": "st_05a",
+     "text": "peggiando, Trills, Tremolos- Bowed-Fingered-Measured-Undulating, Sul Tasto, Sul Ponticello, Col Legno Tratto, Col Legno Battuto, Pizzicato with right hand vs. Left hand. "
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "glassy tone emerges. Although any bowed passage may theoretically be played sul ponticello, it is most effective for 1) fast, moving passages; 2) trills; 3) bowed tremolo"
+    }
+   ],
+   "conclusion": "없음"
+  },
+  {
+   "pattern": "tasto",
+   "files": 64,
+   "count": 25,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "nticello Bowed near the bridge. sul ponticello: sul pont. tremolo sul pont. sul tasto Bowed over the fingerboard. sul tasto: sul tasto jeté \"Thrown\" bow, producing a"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "nticello: sul pont. tremolo sul pont. sul tasto Bowed over the fingerboard. sul tasto: sul tasto jeté \"Thrown\" bow, producing a controlled bouncing on the string. ri"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ul pont. tremolo sul pont. sul tasto Bowed over the fingerboard. sul tasto: sul tasto jeté \"Thrown\" bow, producing a controlled bouncing on the string. ricochet Usua"
+    },
+    {
+     "file": "hug_section_strings",
+     "text": "o cello melody, accompanied by flutes and strings marked sul ponticello and sul tasto. Claude Debussy: La Mer (Philharmonia/Cantelli Testament SBT 1011) II Fig. 26: "
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "bridge sul pont sul pont tremolo sul pont (The video clips for sul pont and sul tasto are the same clip) sul tasto bow over the fingerboard sul tasto sul tasto (The "
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "olo sul pont (The video clips for sul pont and sul tasto are the same clip) sul tasto bow over the fingerboard sul tasto sul tasto (The video clips for sul pont and "
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "ul pont and sul tasto are the same clip) sul tasto bow over the fingerboard sul tasto sul tasto (The video clips for sul pont and sul tasto are the same clip) détach"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "d sul tasto are the same clip) sul tasto bow over the fingerboard sul tasto sul tasto (The video clips for sul pont and sul tasto are the same clip) détaché separate"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": " over the fingerboard sul tasto sul tasto (The video clips for sul pont and sul tasto are the same clip) détaché separated notes détaché Separate bows legato smooth,"
+    },
+    {
+     "file": "st_02b",
+     "text": "tion, the player may decideto execute an undulating or fingered tremolo. 6. Sul Tasto - (Adler Movie: Sul Tasto) Philharmonia Movie Sul tasto.mov (Alder Audio 1-34) "
+    },
+    {
+     "file": "st_02b",
+     "text": "eto execute an undulating or fingered tremolo. 6. Sul Tasto - (Adler Movie: Sul Tasto) Philharmonia Movie Sul tasto.mov (Alder Audio 1-34) La Mer Mvt III Rehearsal 4"
+    },
+    {
+     "file": "st_02b",
+     "text": "ingered tremolo. 6. Sul Tasto - (Adler Movie: Sul Tasto) Philharmonia Movie Sul tasto.mov (Alder Audio 1-34) La Mer Mvt III Rehearsal 44. Approx 00:40 Use Text Marki"
+    }
+   ],
+   "conclusion": "없음"
+  },
+  {
+   "pattern": "col legno",
+   "files": 64,
+   "count": 30,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "rco (Fr. pointe. Germ. Spitze) = bowed at the point. Good for delicate effects. col legno col legno (Fr. bois de l'archet Germ. die Bogenstange) = with the wood (but see"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ointe. Germ. Spitze) = bowed at the point. Good for delicate effects. col legno col legno (Fr. bois de l'archet Germ. die Bogenstange) = with the wood (but see the next "
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "chet Germ. die Bogenstange) = with the wood (but see the next entry). When only col legno is indicated, players often use tratto but engaging an amount of the hair of th"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "ut engaging an amount of the hair of the bow. It is best to specify the method. col legno: col legno battuto/tratto 'battuto' = hit with the wood of the bow E1 D2 Db3 Gb"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": " an amount of the hair of the bow. It is best to specify the method. col legno: col legno battuto/tratto 'battuto' = hit with the wood of the bow E1 D2 Db3 Gb3 Ab3 col l"
+    },
+    {
+     "file": "hug_bass_bowing",
+     "text": "legno battuto/tratto 'battuto' = hit with the wood of the bow E1 D2 Db3 Gb3 Ab3 col legno tratto détaché Separated notes, played with separate bows. détaché legato Smoth"
+    },
+    {
+     "file": "hug_section_strings",
+     "text": "on Gustav Mahler: Symphony 4 (Philharmonia/Zander Telarc 2CD-80555) MI 172-173: col legno accompaniment, with woodwind. Gustav Mahler: Symphony 4 (Philharmonia/Zander Te"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "d at the point punta d'arco (Fr. pointe Germ. Spitze) Good for delicate effects col legno with the wood of the bow col legno battuto (for striking the string) col legno "
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "inte Germ. Spitze) Good for delicate effects col legno with the wood of the bow col legno battuto (for striking the string) col legno tratto (for bowing the string) (Fr."
+    },
+    {
+     "file": "hugm_bowing",
+     "text": " col legno with the wood of the bow col legno battuto (for striking the string) col legno tratto (for bowing the string) (Fr. bois de l'archet Germ. die Bogenstange) col"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": "gno tratto (for bowing the string) (Fr. bois de l'archet Germ. die Bogenstange) col legno col legno tratto: col legno battuto: E1 D2 Db3 Gb3 Ab3 When only col legno is i"
+    },
+    {
+     "file": "hugm_bowing",
+     "text": " (for bowing the string) (Fr. bois de l'archet Germ. die Bogenstange) col legno col legno tratto: col legno battuto: E1 D2 Db3 Gb3 Ab3 When only col legno is indicated, "
+    }
+   ],
+   "conclusion": "없음"
+  },
+  {
+   "pattern": "pizz",
+   "files": 64,
+   "count": 142,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": "It is assumed that a passage is bowed unless marked otherwise. However, once a 'pizz' indication has been given, 'arco' must be indicated for the next bowed passage"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": " the left hand only. Notated with verbal instruction. Left hand only: Left hand pizz Plucking with the left hand. Notated: pizz (left hand). Left hand pizz: Stoppin"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "struction. Left hand only: Left hand pizz Plucking with the left hand. Notated: pizz (left hand). Left hand pizz: Stopping the string vibrating Damps the sound. Not"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "eft hand pizz Plucking with the left hand. Notated: pizz (left hand). Left hand pizz: Stopping the string vibrating Damps the sound. Notated: damped. Can be done di"
+    },
+    {
+     "file": "hug_bass_player",
+     "text": " from a player's perspective: Damaging the instrument: False harmonics: Ferrule pizzicato: Foundation of the orchestra: Harmonics - notation: Harmonics - consistenc"
+    },
+    {
+     "file": "hug_bass_player",
+     "text": "of the orchestra: Harmonics - notation: Harmonics - consistency: High register: Pizzicato/arco changeover: Shifting positions: Unwieldy writing: Copyright © 2015 An"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "Links More than any other string instrument, the double bass is associated with pizzicato. In jazz, plucking is the normal way to play the instrument. This has led "
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "g describes the main sounds then demonstrates others as follows: Normal - piano pizz (piano) Normal - forte pizz (forte) Snap pizzicato snap pizz Finger techniques "
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "then demonstrates others as follows: Normal - piano pizz (piano) Normal - forte pizz (forte) Snap pizzicato snap pizz Finger techniques Flesh, tip (hammered), diffe"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "others as follows: Normal - piano pizz (piano) Normal - forte pizz (forte) Snap pizzicato snap pizz Finger techniques Flesh, tip (hammered), different fingers : Var"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "ws: Normal - piano pizz (piano) Normal - forte pizz (forte) Snap pizzicato snap pizz Finger techniques Flesh, tip (hammered), different fingers : Various techniques"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "3 fingers. Using the thumb. Strumming. Jazz v. orchestral techniques: Sustained pizzicato Pizzicato sustained: Glissando glissando Tremolo Tremolo: tremolo Copyrigh"
+    }
+   ],
+   "conclusion": "없음"
+  },
+  {
+   "pattern": "snap",
+   "files": 64,
+   "count": 12,
+   "hits": [
+    {
+     "file": "hug_bass_plucking",
+     "text": "ates others as follows: Normal - piano pizz (piano) Normal - forte pizz (forte) Snap pizzicato snap pizz Finger techniques Flesh, tip (hammered), different fingers "
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "follows: Normal - piano pizz (piano) Normal - forte pizz (forte) Snap pizzicato snap pizz Finger techniques Flesh, tip (hammered), different fingers : Various techn"
+    },
+    {
+     "file": "hugm_plucking",
+     "text": "Corin Long demonstrates the main ones as follows: Normal - piano Normal - forte Snap pizzicato. Finger techniques: flesh, tip (hammered), different fingers 2 or 3 f"
+    },
+    {
+     "file": "st_02b",
+     "text": "armonia Movie LH Pizz ) a. most successful on open string while RH is bowing 3. Snap (Bartok) & Fingernail Pizz (Adler Movie: snap pizz) (Adler Audio 1-40) a. Show "
+    },
+    {
+     "file": "st_02b",
+     "text": "open string while RH is bowing 3. Snap (Bartok) & Fingernail Pizz (Adler Movie: snap pizz) (Adler Audio 1-40) a. Show marking. 4. Pizz Chords (Adler Movie Pizz Chor"
+    },
+    {
+     "file": "st_05a",
+     "text": ", Col Legno Tratto, Col Legno Battuto, Pizzicato with right hand vs. Left hand. Snap Pizzicato, Sordino, Scordatura, Natural Harmonics, Artificial Harmonics, Contem"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "es special, thinner strings to be placed on the instrument (so the neck doesn’t snap!) The resultant sound is brighter, lighter and clearer than a normally tuned ba"
+    },
+    {
+     "file": "wiki_Pizzicato",
+     "text": "on is a particularly strong pizzicato where the string is plucked vertically by snapping and rebounds off the fingerboard of the instrument. This is known as snap p"
+    },
+    {
+     "file": "wiki_Pizzicato",
+     "text": "y snapping and rebounds off the fingerboard of the instrument. This is known as snap pizzicato or Bartók pizzicato, after one of the first composers to use it exten"
+    },
+    {
+     "file": "wiki_Pizzicato",
+     "text": "rd that the strings hit the wood\" in bar 401. On the double bass, this style of snap pizzicato, or \"slapping\", was used in jazz since the 1920s and later used in ro"
+    },
+    {
+     "file": "wiki_Slapping_music",
+     "text": "rs to pulling the string away from the fretboard and quickly releasing it so it snaps back against the fretboard. On bass guitar, the two techniques are commonly us"
+    },
+    {
+     "file": "wiki_Slapping_music",
+     "text": "he pop, the bassist will use the index or middle finger of the plucking hand to snap the strings (usually the higher D and G strings) away from the body of the bass"
+    }
+   ],
+   "conclusion": "없음"
+  },
+  {
+   "pattern": "vibrato",
+   "files": 64,
+   "count": 42,
+   "hits": [
+    {
+     "file": "hug_bass_lefthand",
+     "text": "ted: damped. Can be done discreetly with a sliding motion. Stopping the string: Vibrato/non vibrato Pitch undulation created by motion of the wrist and finger. Not nor"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": " Can be done discreetly with a sliding motion. Stopping the string: Vibrato/non vibrato Pitch undulation created by motion of the wrist and finger. Not normally notate"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "n created by motion of the wrist and finger. Not normally notated, but if extra vibrato is required, indicate molto vib under note(s). Vibrato is inherent to a player'"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "ly notated, but if extra vibrato is required, indicate molto vib under note(s). Vibrato is inherent to a player's technique and each player executes variable amounts d"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "ble amounts depending upon interpretative intentions. It is possible to execute vibrato on open strings, but this is not normally done unless specifically requested. N"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": " open strings, but this is not normally done unless specifically requested. Non vibrato must be specified. Players will sometimes add tiny amounts of vibrato even to p"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "sted. Non vibrato must be specified. Players will sometimes add tiny amounts of vibrato even to passages marked non vib depending on musical interpretation. molto vib."
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "this instruction can also mean, quite simply, 'harmonic'. It is possible to add vibrato and to play melodic lines in artificial harmonics, but both techniques should b"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "e sound damped stopping the string Can be done discreetly with a sliding motion vibrato pitch undulation created by motion of the wrist and finger not normally notated"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "on created by motion of the wrist and finger not normally notated, but if extra vibrato is required, indicate molto vib under note(s) molto vib Vibrato is inherent to "
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "d, but if extra vibrato is required, indicate molto vib under note(s) molto vib Vibrato is inherent to a player's technique and each player executes variable amounts d"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "ble amounts depending upon interpretative intentions. It is possible to execute vibrato on open strings, but this is not normally done unless specifically requested. n"
+    }
+   ],
+   "conclusion": "크고 낮은 악구에서는 거의 쓰지 않는다는 위키백과의 말이 있다. 정의와 어긋나지 않는다"
+  },
+  {
+   "pattern": "gliss",
+   "files": 64,
+   "count": 71,
+   "hits": [
+    {
+     "file": "hug_bass_lefthand",
+     "text": "assages marked non vib depending on musical interpretation. molto vib. non vib. Glissando A continuous slide in pitch. Consider rate of glide, start and end points. "
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "ando A continuous slide in pitch. Consider rate of glide, start and end points. Glissando Portamento A slide from one pitch to another, usually stopping for moment e"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "y 20th centuries, but has more recently fallen into disuse. Portamento Harmonic glissando A continuous slide while lightly touching string(s). The pitches are distin"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "umming. Jazz v. orchestral techniques: Sustained pizzicato Pizzicato sustained: Glissando glissando Tremolo Tremolo: tremolo Copyright © 2015 Andrew Hugill. All righ"
+    },
+    {
+     "file": "hug_bass_plucking",
+     "text": "zz v. orchestral techniques: Sustained pizzicato Pizzicato sustained: Glissando glissando Tremolo Tremolo: tremolo Copyright © 2015 Andrew Hugill. All rights reserve"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": " of vibrato even to passages marked non vib depending on musical interpretation glissando a continuous slide in pitch glissando Consider rate of glide, start and end"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "n vib depending on musical interpretation glissando a continuous slide in pitch glissando Consider rate of glide, start and end points portamento a slide from one pi"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "9th and early 20th centuries, but has more recently fallen into disuse harmonic glissando a continuous slide while lightly touching string The pitches are distinct a"
+    },
+    {
+     "file": "hugm_plucking",
+     "text": "ing the thumb. Strumming. Jazz v. orchestral techniques. Sustain with pizzicato Glissando Tremolo"
+    },
+    {
+     "file": "mymt_g7",
+     "text": "s in English. C=Do/UtD=ReE=MiF=FaG=SolA=LaB=Si/H Another standard harp term is “glissando” or “gliss.” which is a rapid glide through several notes with a sweeping e"
+    },
+    {
+     "file": "mymt_g7",
+     "text": "=Do/UtD=ReE=MiF=FaG=SolA=LaB=Si/H Another standard harp term is “glissando” or “gliss.” which is a rapid glide through several notes with a sweeping effect. This ext"
+    },
+    {
+     "file": "mymt_g7",
+     "text": "d glide through several notes with a sweeping effect. This extract shows a harp glissando, followed by a bar of silence in which the player retunes the pedals to E n"
+    }
+   ],
+   "conclusion": "기계식 익스텐션에서는 글리산도가 쉽지 않다는 위키백과의 말이 있다. 한 줄에서만 된다고 이 악기에 대고 말한 자료는 없다"
+  },
+  {
+   "pattern": "portament",
+   "files": 64,
+   "count": 10,
+   "hits": [
+    {
+     "file": "hug_bass_lefthand",
+     "text": "tinuous slide in pitch. Consider rate of glide, start and end points. Glissando Portamento A slide from one pitch to another, usually stopping for moment either above or"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "in the 19th and early 20th centuries, but has more recently fallen into disuse. Portamento Harmonic glissando A continuous slide while lightly touching string(s). The pi"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "ontinuous slide in pitch glissando Consider rate of glide, start and end points portamento a slide from one pitch to another, usually stopping for moment either above or"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "nother, usually stopping for moment either above or below the destination pitch portamento Essentially an expressive device which was very popular in the 19th and early "
+    },
+    {
+     "file": "st_02a",
+     "text": "4, by stand Adler Audio: Follow score in book: Track 1 Track 2 4. Glissando and Portamento a. Glissando =glissando.mp4 Slide finger on string b. Portamento.mov = connect"
+    },
+    {
+     "file": "st_02a",
+     "text": " Glissando and Portamento a. Glissando =glissando.mp4 Slide finger on string b. Portamento.mov = connectedness of pitches minimal slide. Its sort of like a glissandi but"
+    },
+    {
+     "file": "st_02a",
+     "text": "n the 19th and early 20th centuries. It has that old movie sound. Glissando Vs. Portamento Adler Movie: glissando.mp4 Adler Audio: Track 3 c. Warning of gliss over open "
+    },
+    {
+     "file": "st_05a",
+     "text": "p Bows, Down Bows, Tip of Bow, Frog of bow, Divisi vs. Non-Divisi Glissandi and Portamento Identification of playing techniques from any video on either the Adler CDs or"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": " Alternatively, just the starting pitch and direction of the slidemaybewritten. PORTAMENTO. Sliding into a pitch for expressive purposes, is similar to a glissando, thou"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "he slide is softer, less emphasized, and rhythmically shorter. Some players add portamento intuitively, but to ensure its use, notate a short, diagonal line leading to t"
+    }
+   ],
+   "conclusion": "Stevens의 문장은 Hugill과 같아 세지 않는다"
+  },
+  {
+   "pattern": "\\btrill",
+   "files": 64,
+   "count": 50,
+   "hits": [
+    {
+     "file": "hug_bass_lefthand",
+     "text": "air extent. Nevertheless, this is an effect that works best done quite quickly. Trill A rapid alteration between two pitches either a tone (major trill) or a semiton"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "uite quickly. Trill A rapid alteration between two pitches either a tone (major trill) or a semitone (minor trill) apart. This shows a minor trill followed by a majo"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "alteration between two pitches either a tone (major trill) or a semitone (minor trill) apart. This shows a minor trill followed by a major trill, indicated by accide"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "ther a tone (major trill) or a semitone (minor trill) apart. This shows a minor trill followed by a major trill, indicated by accidentals over the note. If these are"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "or a semitone (minor trill) apart. This shows a minor trill followed by a major trill, indicated by accidentals over the note. If these are not given, players will c"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "cated by accidentals over the note. If these are not given, players will choose trill type based on musical context. The wavy lines indicating duration of trill are "
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "oose trill type based on musical context. The wavy lines indicating duration of trill are also optional. In highly chromatic music, it is a good idea to specify the "
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "n highly chromatic music, it is a good idea to specify the pitch onto which the trill is made in brackets after the note. Trills Fingered Tremolo A trill between two"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "a to specify the pitch onto which the trill is made in brackets after the note. Trills Fingered Tremolo A trill between two notes more than a tone apart. This is an "
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": "o which the trill is made in brackets after the note. Trills Fingered Tremolo A trill between two notes more than a tone apart. This is an unmeasured tremolo and las"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "air extent. Nevertheless, this is an effect that works best done quite quickly. trill a rapid alteration between two pitches either a tone (major trill) or a semiton"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "uite quickly. trill a rapid alteration between two pitches either a tone (major trill) or a semitone (minor trill) apart this shows a minor trill followed by a major"
+    }
+   ],
+   "conclusion": "Stevens의 문장은 Hugill과 같아 세지 않는다"
+  },
+  {
+   "pattern": "finger(ed)? trem",
+   "files": 64,
+   "count": 13,
+   "hits": [
+    {
+     "file": "hug_bass_lefthand",
+     "text": "ecify the pitch onto which the trill is made in brackets after the note. Trills Fingered Tremolo A trill between two notes more than a tone apart. This is an unmeasured trem"
+    },
+    {
+     "file": "hugm_lefthand",
+     "text": "ea to specify the pitch onto which the trill is made in brackets after the note fingered tremolo a trill between two notes more than a tone apart. This is an unmeasured trem"
+    },
+    {
+     "file": "st_02b",
+     "text": "idly, not in measured rhythm, - notation 3 lines across the stem of the note 3. Fingered Tremolo - (Adler Movie: Fingered Tremolo)(Alder Audio 1-31) Berlioz Symphonie Fantas"
+    },
+    {
+     "file": "st_02b",
+     "text": "otation 3 lines across the stem of the note 3. Fingered Tremolo - (Adler Movie: Fingered Tremolo)(Alder Audio 1-31) Berlioz Symphonie Fantastique II A Ball a. Fingered tremo"
+    },
+    {
+     "file": "st_02b",
+     "text": " Fingered Tremolo)(Alder Audio 1-31) Berlioz Symphonie Fantastique II A Ball a. Fingered tremolo resembles a trill, but with a larger interval between the fingers. 4. Measur"
+    },
+    {
+     "file": "st_02b",
+     "text": "ie: Undulating Tremolo) Berlioz Symphonie Fantastique II A Ball a. Similar to a fingered tremolo, the undulating tremolo is a fast alternation between two notes greater than"
+    },
+    {
+     "file": "st_02b",
+     "text": "y specific string designation, the player may decideto execute an undulating or fingered tremolo. 6. Sul Tasto - (Adler Movie: Sul Tasto) Philharmonia Movie Sul tasto.mov (A"
+    },
+    {
+     "file": "st_15",
+     "text": "h. Timbral Trills or double or triple tongue Best = All = Nothing in the mouth. Fingered Tremolo Tremolos Best = Clarinet = allow most combination of interval. Intervals >P4"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "st effective for 1) fast, moving passages; 2) trills; 3) bowed tremolos; and 4) fingered tremolos (see page. ___). Sincer sul pont. accentuates high partials, it is absurd ("
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "nt instruments. On strings, there are two types of tremolo: fingered and bowed. Fingered tremolos quickly oscillate between two pitches, resembling trills. While trills are "
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "itches, resembling trills. While trills are always a half- or whole-step apart, fingered tremolos may alternate between larger intervals. Though tremolos rocking between two"
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "wer positions by players with an average hand size. Observe the notation below. Fingered tremolos should be marked with a slur, since several notes will be played with the b"
+    }
+   ],
+   "conclusion": "이 악기에서 낼 수 있는 폭을 적은 자료는 없다"
+  },
+  {
+   "pattern": "harmonic[^.]{0,60}(open|node|nodal)",
+   "files": 64,
+   "count": 16,
+   "hits": [
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "enza sord. No need to specify this unless a muted passage has preceded. Natural Harmonics The string is lightly fingered at a nodal point to produce a \"fluted\" sound. The notation of natural harmonics is often i"
+    },
+    {
+     "file": "hugm_mute",
+     "text": " senza sord No need to specify this unless a muted passage has preceded natural harmonics the string is lightly fingered at a nodal point to produce a \"fluted\" sound The notation of natural harmonics is often in"
+    },
+    {
+     "file": "st_02b",
+     "text": "on Violin) d. Most common notation is a little circle above the SOUNDING pitch. Harmonic Series or \"Partial\" Node Placement from Nut or Bridge Sounding 1st \"fundamental\" Open string Unison 2nd "
+    },
+    {
+     "file": "tor_alternative-timbres",
+     "text": "a stopped pitch and a lightly touched one. The difference is that, with natural harmonics, the “stopped” pitch is an open string. Because of this, it is possible to touch larger intervals above the sto"
+    },
+    {
+     "file": "unsw_bows",
+     "text": "e bow in the bowing direction. The sharp corner of the kink produces all of the harmonics, except for those that have a node at the bowing point. However, because a string has a certain stiffness, the kin"
+    },
+    {
+     "file": "unsw_harm",
+     "text": "al string'). An experiment. Take a stringed instrument, and play the different 'harmonics' on one of the open strings - perhaps the lowest. Provided that the strings are reasonably new, the"
+    },
+    {
+     "file": "unsw_strings",
+     "text": "he fundamental frequency, and so is two octaves higher. For string players, the harmonics are called \"natural\"; when they are played on open strings and \"artificial\"; if the player must stop the string. The diagram shows"
+    },
+    {
+     "file": "unsw_strings",
+     "text": "e the harmonics in the format: scale position touched fraction of string length harmonic number interval above open string octave 1/2 2 octave fifth 1/3 3 twelfth fourth 1/4 4 double octave major"
+    },
+    {
+     "file": "wiki_Double_bass",
+     "text": "of the other strings. However, this method is not foolproof, since some basses' harmonics are not perfectly in tune with the open strings. To ensure the bass is in tune, some bassists use an electronic tuner t"
+    },
+    {
+     "file": "wiki_String_harmonic",
+     "text": "of overtones give rise to noticeably different overall tones (see timbre).[3] A harmonic overtone has evenly spaced nodes along the string, where the string does not move from its resting position. No"
+    },
+    {
+     "file": "wiki_String_harmonic",
+     "text": "given mode can be any integer from 1 to m − 1. However, certain nodes of higher harmonics are coincident with nodes of lower harmonics, and the lower sounds overpower the higher ones. For exampl"
+    },
+    {
+     "file": "wiki_String_harmonic",
+     "text": "usicians (1879)[6] Artificial harmonics are more difficult to play than natural harmonics, but they are not limited to the overtone series of the open strings, meaning they have much greater flexibility to play chromatic passages."
+    }
+   ],
+   "conclusion": "없음. 1/2 자리는 UNSW와 위키백과의 설명과도 맞는다"
+  },
+  {
+   "pattern": "artificial|false harmonic",
+   "files": 64,
+   "count": 51,
+   "hits": [
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "ic series: Producing harmonics on the bass: G string D string E string A string Artificial Harmonics The string is stopped normally, and then fingered (with the little fi"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": " a 4th or a 5th above the stopped note. The same notational practices apply for artificial harmonics as for natural harmonics. Note that in the example shown the first wi"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": " simply, 'harmonic'. It is possible to add vibrato and to play melodic lines in artificial harmonics, but both techniques should be used with care. Two rarer artificial h"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "n artificial harmonics, but both techniques should be used with care. Two rarer artificial harmonics are min 3rd above stop (gives 2x8ves+5th); maj 3rd above stop (gives "
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "in 3rd above stop (gives 2x8ves+5th); maj 3rd above stop (gives 2x8ves+maj 3rd) Artificial, or 'false', harmonics: Copyright © 2015 Andrew Hugill. All rights reserved. to"
+    },
+    {
+     "file": "hug_bass_player",
+     "text": "d tricks on bass writing, from a player's perspective: Damaging the instrument: False harmonics: Ferrule pizzicato: Foundation of the orchestra: Harmonics - notation: Harmoni"
+    },
+    {
+     "file": "hug_section_strings",
+     "text": " du printemps (The Rite of Spring) (Philharmonia/Salonen Sony SK45796) Fig. 72: Artificial harmonics in chords. Igor Stravinsky: Le Sacre du printemps (The Rite of Spring"
+    },
+    {
+     "file": "hug_section_strings",
+     "text": " Gustav Mahler: Symphony 5 (Philharmonia/Zander Telarc 2CD-80569) M2 b.557-576: Artificial harmonics in violins, tune in cellos and basses (plus woodwind and brass lightl"
+    },
+    {
+     "file": "hugm_mute",
+     "text": "ve open string. There are intermediate nodes, which produce unstable harmonics. false harmonics the string is stopped normally, and then fingered (with the little finger) at "
+    },
+    {
+     "file": "hugm_mute",
+     "text": "t a 4th or a 5th above the stopped note The same notational practices apply for artificial harmonics. Note that in this case: the first will produce a note 2x8ves above t"
+    },
+    {
+     "file": "hugm_mute",
+     "text": "histling' sound, but this instruction can also mean, quite simply, 'harmonic'.. artificial or 'false' harmonics It is possible to add vibrato and to play melodic lines in"
+    },
+    {
+     "file": "hugm_mute",
+     "text": "or 'false' harmonics It is possible to add vibrato and to play melodic lines in artificial harmonics, but both techniques should be used with care. Two rarer artificial h"
+    }
+   ],
+   "conclusion": "위키백과는 엄지로 짚는다고 한다. 어느 손가락인지는 값에 넣지 않는다. 피하라는 말은 DBS-I-0NN에 따로 둔다"
+  },
+  {
+   "pattern": "\\bmut(e|es)\\b",
+   "files": 64,
+   "count": 236,
+   "hits": [
+    {
+     "file": "hug_bass_bowing",
+     "text": " Double Bass Bowing Basses: Bowing Construction Range Bowing Plucking Left Hand Mute/Harmonics Chords Extended Player's Tips & Tricks Links A discussion of the bow:"
+    },
+    {
+     "file": "hug_bass_chords",
+     "text": " Bass Chords Double Basses: Chords Construction Range Bowing Plucking Left Hand Mute/Harmonics Chords Extended Player's Tips & Tricks Links Writing chords for the d"
+    },
+    {
+     "file": "hug_bass_construction",
+     "text": "uction Double Basses: Construction Construction Range Bowing Plucking Left Hand Mute/Harmonics Chords Extended Player's Tips & Tricks Links Corin Long discusses the"
+    },
+    {
+     "file": "hug_bass_extended",
+     "text": "Double Basses: Extended Techniques Construction Range Bowing Plucking Left Hand Mute/Harmonics Chords Extended Player's Tips & Tricks Links Scordatura tuning Retuni"
+    },
+    {
+     "file": "hug_bass_lefthand",
+     "text": " Left Hand Doube Basses: Left Hand Construction Range Bowing Plucking Left Hand Mute/Harmonics Chords Extended Player's Tips & Tricks Links Hand Positions: Half and"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "The Orchestra: A User's Manual - Double Bass Mute/Harmonics Double Basses: Mute/Harmonics Construction Range Bowing Plucking Left"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "The Orchestra: A User's Manual - Double Bass Mute/Harmonics Double Basses: Mute/Harmonics Construction Range Bowing Plucking Left Hand Mute/Harmonics Chords Ex"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "nics Double Basses: Mute/Harmonics Construction Range Bowing Plucking Left Hand Mute/Harmonics Chords Extended Player's Tips & Tricks Links Mutes on A damper is att"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": " Plucking Left Hand Mute/Harmonics Chords Extended Player's Tips & Tricks Links Mutes on A damper is attached to the bridge to mute the sound. Notated: con sord (Ger"
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "ded Player's Tips & Tricks Links Mutes on A damper is attached to the bridge to mute the sound. Notated: con sord (Germ. mit Dämpfer). There are two types of mute: "
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": "o mute the sound. Notated: con sord (Germ. mit Dämpfer). There are two types of mute: the clamp type (Ma Sihon) which is placed on the bridge, and the sliding type "
+    },
+    {
+     "file": "hug_bass_muteharmonics",
+     "text": ". It is usually best to allow about 5 seconds for players to put on or remove a mute. con sord: marked piano marked forte Mutes off The mute is removed. Notated: se"
+    }
+   ],
+   "conclusion": "없음"
+  }
+ ]
+}

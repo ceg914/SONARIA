@@ -1,9 +1,9 @@
 {
- "schema": "ike.family_candidates.v2",
+ "schema": "ike.family_candidates.v3",
  "family": "bowed_strings",
- "date": "2026-12-24",
- "status": "partially_confirmed",
- "how_to_use": "confirmed_common만 세 악기의 공통 지식이다. 배포 데이터는 여전히 악기마다 그 악기의 주장에서만 만든다. 숫자(줄 길이, 손 폭, 인원, 활 길이)는 공통으로 두지 않는다",
+ "date": "2026-12-26",
+ "status": "common_decided",
+ "how_to_use": "confirmed_common만 네 악기의 공통 지식이다. 배포 데이터는 여전히 악기마다 그 악기의 주장에서만 만든다. 숫자(줄 길이, 손 폭, 인원, 활 길이, 약음기 시간)는 공통으로 두지 않는다",
  "candidates": [
   {
    "id": "BOW-01",
@@ -11,7 +11,8 @@
    "confirmed_on": {
     "violin": "VLN-I-012",
     "viola": "VLA-I-012, VLA-I-013",
-    "cello": ""
+    "cello": "",
+    "double_bass": ""
    },
    "family_wording": "바이올린만 말하는 자료",
    "check_on_new_instrument": "줄의 수와 개방현 음을 그 악기의 승인 값으로 바꾼다. 계산 방법은 그대로 쓸 수 있는지 시험한다",
@@ -19,7 +20,7 @@
     "violin": "확인",
     "viola": "조건부 적용",
     "cello": "보류",
-    "double_bass": "unverified"
+    "double_bass": "근거 부족"
    },
    "why": "비올라는 줄마다 한 음이 승인, 두 음 겹음이 조건부. 첼로는 직접 말한 비백과 단체가 TOR뿐",
    "held_on": {
@@ -27,9 +28,13 @@
     "cello": [
      "VCL-I-013",
      "VCL-I-014"
+    ],
+    "double_bass": [
+     "DBS-I-024"
     ]
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "줄마다 한 음이라는 말을 이 악기에 직접 한 비백과 단체가 모자라다"
   },
   {
    "id": "BOW-02",
@@ -37,7 +42,8 @@
    "confirmed_on": {
     "violin": "VLN-I-011",
     "viola": "",
-    "cello": ""
+    "cello": "",
+    "double_bass": ""
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "첼로의 엄지 포지션, 베이스의 겹음 범위",
@@ -45,7 +51,7 @@
     "violin": "확인",
     "viola": "보류",
     "cello": "보류",
-    "double_bass": "unverified"
+    "double_bass": "근거 부족"
    },
    "note": "이웃해야 한다는 말은 바이올린에서도 보류(VLN-I-013)",
    "why": "이웃한 줄이어야 한다는 말은 TOR 한 단체. 바이올린에서도 보류",
@@ -55,9 +61,13 @@
     ],
     "cello": [
      "VCL-I-015"
+    ],
+    "double_bass": [
+     "DBS-I-025"
     ]
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "이웃한 줄이라는 말이 모자라다. 두 음 겹음은 조건부다(DBS-I-023)"
   },
   {
    "id": "BOW-03",
@@ -65,7 +75,8 @@
    "confirmed_on": {
     "violin": "VLN-I-032",
     "viola": "VLA-I-015",
-    "cello": "VCL-I-016"
+    "cello": "VCL-I-016",
+    "double_bass": ""
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "더블베이스는 이 방법으로 세 음을 내지 못한다고 TOR이 적었다. 첼로와 비올라는 따로 확인",
@@ -73,16 +84,20 @@
     "violin": "확인",
     "viola": "확인",
     "cello": "조건부 적용",
-    "double_bass": "unverified"
+    "double_bass": "근거 부족"
    },
    "why": "비올라는 바이올린과 같다. 첼로는 보통 펼친다는 데까지만 승인. 센 세 음이 잠깐 함께 울리는지는 자료가 갈린다",
    "held_on": {
     "viola": [],
     "cello": [
      "VCL-I-017"
+    ],
+    "double_bass": [
+     "DBS-I-029"
     ]
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "이 악기에서 세 음이 함께 울린다고 직접 말한 자료가 모자라다. TOR은 합주 악구에서 세 음과 네 음 화음을 피하라고 한다(DBS-I-028)"
   },
   {
    "id": "BOW-04",
@@ -90,7 +105,8 @@
    "confirmed_on": {
     "violin": "VLN-I-015",
     "viola": "",
-    "cello": ""
+    "cello": "",
+    "double_bass": ""
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "첼로와 베이스는 간격이 더 넓고 운지 체계가 다르다. 반음 폭의 숫자는 옮기지 않는다",
@@ -98,7 +114,7 @@
     "violin": "확인",
     "viola": "보류",
     "cello": "보류",
-    "double_bass": "unverified"
+    "double_bass": "근거 부족"
    },
    "why": "악기를 직접 말한 자료가 모자람",
    "held_on": {
@@ -107,9 +123,13 @@
     ],
     "cello": [
      "VCL-I-060"
+    ],
+    "double_bass": [
+     "DBS-I-032"
     ]
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "이 악기를 직접 말한 자료가 모자라다"
   },
   {
    "id": "BOW-05",
@@ -117,7 +137,8 @@
    "confirmed_on": {
     "violin": "VLN-I-024",
     "viola": "",
-    "cello": ""
+    "cello": "",
+    "double_bass": ""
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "줄별 음색 이름은 악기마다 따로",
@@ -125,7 +146,7 @@
     "violin": "확인",
     "viola": "보류",
     "cello": "보류",
-    "double_bass": "unverified"
+    "double_bass": "근거 부족"
    },
    "why": "줄별 음색은 승인했으나 같은 높이의 음을 두 줄에서 견준 자료가 모자람",
    "held_on": {
@@ -134,9 +155,13 @@
     ],
     "cello": [
      "VCL-I-027"
+    ],
+    "double_bass": [
+     "DBS-I-038"
     ]
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "이 악기를 직접 말한 자료가 모자라다"
   },
   {
    "id": "BOW-06",
@@ -144,7 +169,8 @@
    "confirmed_on": {
     "violin": "VLN-I-026",
     "viola": "",
-    "cello": ""
+    "cello": "",
+    "double_bass": ""
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "개방현의 음 이름만 바꿔 확인",
@@ -152,7 +178,7 @@
     "violin": "확인",
     "viola": "보류",
     "cello": "보류",
-    "double_bass": "unverified"
+    "double_bass": "근거 부족"
    },
    "why": "바이올린과 관현악 일반의 말뿐",
    "held_on": {
@@ -161,9 +187,13 @@
     ],
     "cello": [
      "VCL-I-053"
+    ],
+    "double_bass": [
+     "DBS-I-067"
     ]
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "이 악기에서 개방현을 피한다는 자료가 모자라다"
   },
   {
    "id": "BOW-07",
@@ -171,7 +201,8 @@
    "confirmed_on": {
     "violin": "VLN-I-035, VLN-I-039, VLN-I-040, VLN-I-041, VLN-I-042",
     "viola": "VLA-I-026, VLA-I-033, VLA-I-034, VLA-I-035, VLA-I-036",
-    "cello": "VCL-I-031, VCL-I-039, VCL-I-040, VCL-I-041, VCL-I-042"
+    "cello": "VCL-I-031, VCL-I-039, VCL-I-040, VCL-I-041, VCL-I-042",
+    "double_bass": "DBS-I-048, DBS-I-049, DBS-I-050, DBS-I-051, DBS-I-052"
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "베이스와 첼로에서 활이 튀는 빠르기와 무게가 다른지",
@@ -179,14 +210,16 @@
     "violin": "확인",
     "viola": "확인",
     "cello": "확인",
-    "double_bass": "unverified"
+    "double_bass": "확인"
    },
    "why": "다섯 주법이 모두 승인. 활이 튀는 빠르기는 다루지 않음",
    "held_on": {
     "viola": [],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": true
+   "common": true,
+   "why_double_bass": "다섯 주법이 모두 승인됐다"
   },
   {
    "id": "BOW-08",
@@ -194,7 +227,8 @@
    "confirmed_on": {
     "violin": "VLN-I-036",
     "viola": "",
-    "cello": "VCL-I-051"
+    "cello": "VCL-I-051",
+    "double_bass": "DBS-I-046"
    },
    "family_wording": "자료가 활현악기 전체를 두고 말함",
    "check_on_new_instrument": "TOR의 한 활 시간표는 바이올린과 비올라의 값이다. 첼로와 베이스는 활이 짧아 더 짧게 간다고 하고 숫자는 적지 않았다. 바이올린에서도 숫자는 보류",
@@ -202,16 +236,18 @@
     "violin": "확인",
     "viola": "보류",
     "cello": "조건부 적용",
-    "double_bass": "unverified"
+    "double_bass": "확인"
    },
    "why": "첼로는 활이 더 짧다는 조건이 붙는다. 비올라는 TOR과 Stevens의 악기군 문장뿐이라 보류로 둠",
    "held_on": {
     "viola": [
      "VLA-I-045"
     ],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "활이 짧아 한 활의 시간이 더 짧다는 말이 함께 붙는다. 비올라가 보류, 첼로가 조건부라 공통은 아니다"
   },
   {
    "id": "BOW-09",
@@ -219,7 +255,8 @@
    "confirmed_on": {
     "violin": "VLN-I-045, VLN-I-047, VLN-I-050, VLN-I-051, VLN-I-058, VLN-I-059",
     "viola": "VLA-I-037, VLA-I-040, VLA-I-041, VLA-I-042",
-    "cello": "VCL-I-043, VCL-I-046, VCL-I-047, VCL-I-048"
+    "cello": "VCL-I-043, VCL-I-046, VCL-I-047, VCL-I-048",
+    "double_bass": "DBS-I-059, DBS-I-060, DBS-I-055, DBS-I-071, DBS-I-056, DBS-I-057, DBS-I-058"
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "손가락 트레몰로의 넓이는 손 폭에 달려 악기마다 다르다",
@@ -227,14 +264,16 @@
     "violin": "확인",
     "viola": "조건부 적용",
     "cello": "조건부 적용",
-    "double_bass": "unverified"
+    "double_bass": "확인"
    },
    "why": "피치카토, 활 트레몰로, 손가락 트레몰로, 폰티첼로, 타스토, 콜 레뇨는 승인. 스냅 피치카토는 보류라 뺀다. 첼로의 손가락 트레몰로는 폭이 좁다는 말이 있다(보류)",
    "held_on": {
     "viola": [],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "일곱 주법이 승인됐다. 비올라와 첼로가 조건부라 공통은 아니다"
   },
   {
    "id": "BOW-10",
@@ -242,7 +281,8 @@
    "confirmed_on": {
     "violin": "VLN-I-052",
     "viola": "VLA-I-028, VLA-I-029",
-    "cello": "VCL-I-034, VCL-I-035"
+    "cello": "VCL-I-034, VCL-I-035",
+    "double_bass": "DBS-I-072"
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "물리 비율은 같다. 쓸 만한 배음의 수는 악기마다 확인",
@@ -250,14 +290,16 @@
     "violin": "확인",
     "viola": "조건부 적용",
     "cello": "조건부 적용",
-    "double_bass": "unverified"
+    "double_bass": "확인"
    },
    "why": "연주법은 승인. 여섯째 배음까지라는 숫자는 조건부. 반음 표는 줄을 나눈 비율의 계산값",
    "held_on": {
     "viola": [],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "네 음정이 승인됐다. 비올라와 첼로가 조건부라 공통은 아니다"
   },
   {
    "id": "BOW-11",
@@ -265,7 +307,8 @@
    "confirmed_on": {
     "violin": "VLN-I-054",
     "viola": "VLA-I-030",
-    "cello": "VCL-I-036"
+    "cello": "VCL-I-036",
+    "double_bass": "DBS-I-075, DBS-I-076"
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "완전5도 건드리기는 첼로에서 불가능하다고 TOR이 적었다. 첼로는 엄지를 쓰는지 확인",
@@ -273,14 +316,16 @@
     "violin": "확인",
     "viola": "확인",
     "cello": "조건부 적용",
-    "double_bass": "unverified"
+    "double_bass": "조건부 적용"
    },
    "why": "첼로는 엄지 포지션으로 한다. 완전5도 건드리기는 첼로에서 자료가 갈린다",
    "held_on": {
     "viola": [],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": false
+   "common": false,
+   "why_double_bass": "음정은 승인됐지만 관현악에서는 인공 하모닉스를 피한다"
   },
   {
    "id": "BOW-12",
@@ -288,7 +333,8 @@
    "confirmed_on": {
     "violin": "VLN-I-044",
     "viola": "VLA-I-044",
-    "cello": "VCL-I-050"
+    "cello": "VCL-I-050",
+    "double_bass": "DBS-I-053"
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "첼로와 베이스는 활이 움직이는 방향의 이름이 몸 기준으로 다르다(TOR)",
@@ -296,14 +342,16 @@
     "violin": "확인",
     "viola": "확인",
     "cello": "확인",
-    "double_bass": "unverified"
+    "double_bass": "확인"
    },
    "why": "활이 움직이는 방향은 첼로에서 다르지만 강박·여린박의 관습은 같다",
    "held_on": {
     "viola": [],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": true
+   "common": true,
+   "why_double_bass": "흔한 쓰임이라는 말까지다"
   },
   {
    "id": "BOW-13",
@@ -311,7 +359,8 @@
    "confirmed_on": {
     "violin": "VLN-I-062",
     "viola": "VLA-I-057",
-    "cello": "VCL-I-063"
+    "cello": "VCL-I-063",
+    "double_bass": "DBS-I-043"
    },
    "family_wording": "자료가 활현악기 전체를 두고 말함",
    "check_on_new_instrument": "인원수는 악기마다 다르다",
@@ -319,14 +368,16 @@
     "violin": "확인",
     "viola": "확인",
     "cello": "확인",
-    "double_bass": "unverified"
+    "double_bass": "확인"
    },
    "why": "인원수는 악기마다 다르다",
    "held_on": {
     "viola": [],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": true
+   "common": true,
+   "why_double_bass": "승인됐다"
   },
   {
    "id": "BOW-14",
@@ -334,7 +385,8 @@
    "confirmed_on": {
     "violin": "VLN-I-060",
     "viola": "VLA-I-043",
-    "cello": "VCL-I-049"
+    "cello": "VCL-I-049",
+    "double_bass": "DBS-I-078"
    },
    "family_wording": "둘 다 있음",
    "check_on_new_instrument": "첼로와 베이스의 약음기 크기와 시간",
@@ -342,14 +394,16 @@
     "violin": "확인",
     "viola": "확인",
     "cello": "확인",
-    "double_bass": "unverified"
+    "double_bass": "확인"
    },
    "why": "비워 두라고 권하는 시간은 Hugill 5초쯤, TOR 2~4초",
    "held_on": {
     "viola": [],
-    "cello": []
+    "cello": [],
+    "double_bass": []
    },
-   "common": true
+   "common": true,
+   "why_double_bass": "몇 초라는 말까지다. 숫자는 자료마다 달라 공통으로 두지 않는다. Stevens의 약음기 문장은 Hugill과 같아 따로 세지 않았다"
   }
  ],
  "violin_only": [
@@ -429,7 +483,11 @@
   "조건부 적용": "조건부이거나 바이올린과 다른 조건이 붙음",
   "예외": "자료가 그 악기에서는 안 된다고 직접 말함",
   "보류": "근거가 모자라거나 갈림",
-  "unverified": "조사하지 않음"
+  "unverified": "조사하지 않음",
+  "근거 부족": "더블베이스를 직접 말한 자료가 4판 기준에 모자람",
+  "악기별 예외": "일반 원칙은 맞지만 더블베이스에서 다름",
+  "공통 적용 불가": "더블베이스에서는 맞지 않음"
  },
- "scope_of_common": "바이올린, 비올라, 첼로. 더블베이스에는 적용하지 않는다"
+ "scope_of_common": "바이올린, 비올라, 첼로, 더블베이스",
+ "decided_in": "P2-F. 기준은 IKE_P2F_DOUBLE_BASS_PLAN.md에 조사 전에 적었다"
 }

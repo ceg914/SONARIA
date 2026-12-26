@@ -1,0 +1,68 @@
+{
+ "note": "빈 엔진보다 늘어난 상주 메모리(MB). 한 번 잰 값. 28~56번 15개 음을 0.5초씩 냈다",
+ "rows": [
+  {
+   "engine": "sfizz",
+   "patch": "Contrabass-KS.sfz",
+   "exit": 0,
+   "load_s": 0.16,
+   "after_load_mb": 29.3,
+   "after_play_mb": 79.7,
+   "peak": 0.053
+  },
+  {
+   "engine": "liquidsfz",
+   "patch": "ContrabassSusVB.sfz",
+   "exit": 0,
+   "load_s": 0.0,
+   "after_load_mb": 10.3,
+   "after_play_mb": 17.6,
+   "peak": 0.124
+  },
+  {
+   "engine": "sfizz",
+   "patch": "ContrabassSusVB.sfz",
+   "exit": 0,
+   "load_s": 0.15,
+   "after_load_mb": 13.4,
+   "after_play_mb": 60.7,
+   "peak": 0.074
+  },
+  {
+   "engine": "sfizz",
+   "patch": "BassSoloSustain.sfz",
+   "exit": 0,
+   "load_s": 0.15,
+   "after_load_mb": 14.8,
+   "after_play_mb": 31.9,
+   "peak": 0.056
+  },
+  {
+   "engine": "sfizz",
+   "patch": "BassesSustain.sfz",
+   "exit": 0,
+   "load_s": 0.15,
+   "after_load_mb": 14.1,
+   "after_play_mb": 31.8,
+   "peak": 0.112
+  },
+  {
+   "engine": "fluidsynth",
+   "patch": "FluidR3_GM.sf2",
+   "exit": 0,
+   "load_s": 0.08,
+   "after_load_mb": 157.6,
+   "after_play_mb": 157.8,
+   "peak": 0.126
+  },
+  {
+   "engine": "fluidsynth",
+   "patch": "TimGM6mb.sf2",
+   "exit": 0,
+   "load_s": 0.01,
+   "after_load_mb": 17.9,
+   "after_play_mb": 18.0,
+   "peak": 0.12
+  }
+ ]
+}

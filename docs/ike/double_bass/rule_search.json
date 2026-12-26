@@ -1,0 +1,460 @@
+{
+ "schema": "ike.rule_search.v2",
+ "instrument": "double_bass",
+ "rules_rev": 1,
+ "model": {
+  "length_mm": [
+   1000,
+   1050,
+   1100
+  ],
+  "stop_end": [
+   0.7,
+   0.85
+  ],
+  "tuning": "A1=55 Hz에서 순정 4도",
+  "status": "가정. 승인된 값이 아니다"
+ },
+ "checks": {
+  "DBS-R-01": {
+   "question": "표준 조율에서 나지 않는다고 한 음이 모형에서도 안 나는가",
+   "cases": 128,
+   "judged": 28,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 12
+  },
+  "DBS-R-02 익스텐션": {
+   "question": "익스텐션이 있어야 한다고 한 음은 표준에서 안 나고 익스텐션에서 나는가",
+   "cases": 128,
+   "judged": 116,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 12
+  },
+  "DBS-R-03": {
+   "question": "적은 음을 옮긴 값의 진동수가 적은 음의 절반인가",
+   "cases": 60,
+   "judged": 60,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 0
+  },
+  "DBS-R-04 standard 두 음": {
+   "question": "줄을 나누어 놓을 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 295,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 334
+  },
+  "DBS-R-04 standard 세 음": {
+   "question": "줄을 나누어 놓을 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 4218,
+   "judged": 1406,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 24
+  },
+  "DBS-R-04 standard 네 음": {
+   "question": "줄을 나누어 놓을 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1938,
+   "judged": 923,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 13
+  },
+  "DBS-R-04 c_ext 두 음": {
+   "question": "줄을 나누어 놓을 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 135,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 366
+  },
+  "DBS-R-04 solo 두 음": {
+   "question": "줄을 나누어 놓을 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 382,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 247
+  },
+  "DBS-R-04 five_b 두 음": {
+   "question": "줄을 나누어 놓을 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 60,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 374
+  },
+  "DBS-R-04 five_c 두 음": {
+   "question": "줄을 나누어 놓을 수 없다고 한 화음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 105,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 366
+  },
+  "DBS-R-04 다섯 음": {
+   "question": "네 줄에 다섯 음",
+   "cases": 252,
+   "judged": 252,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 0
+  },
+  "DBS-R-04 배정됨": {
+   "question": "줄에 놓을 수 있다고 한 두 음이 모형에서도 놓이는가",
+   "cases": 1275,
+   "judged": 646,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 334
+  },
+  "DBS-R-04 같은 줄": {
+   "question": "같은 줄만 요구한다고 한 두 음이 모형에서도 함께 안 되는가",
+   "cases": 1275,
+   "judged": 10,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 334
+  },
+  "DBS-R-16": {
+   "question": "한 줄에서 미끄러질 수 없다고 한 두 음이 모형에서도 안 되는가",
+   "cases": 1275,
+   "judged": 329,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 376
+  },
+  "DBS-R-13 자연": {
+   "question": "승인 값이 줄을 나눈 비율의 음과 같은가",
+   "cases": 4,
+   "judged": 4,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 0
+  },
+  "DBS-R-13 인공": {
+   "question": "건드린 자리에서 나는 음이 승인 값과 같은가",
+   "cases": 2,
+   "judged": 2,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 0
+  },
+  "DBS-R-18 독주 조율": {
+   "question": "온음 높인 줄에서 안 나는 음이 모형에서도 안 나는가",
+   "cases": 128,
+   "judged": 30,
+   "blocks_possible": 0,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 12
+  },
+  "(틀린 규칙) 바이올린처럼 5도 조율": {
+   "question": "잡혀야 한다",
+   "cases": 1275,
+   "judged": 306,
+   "blocks_possible": 11,
+   "passes_impossible": 0,
+   "examples": {
+    "blocks_possible": [
+     [
+      28,
+      33
+     ],
+     [
+      28,
+      34
+     ],
+     [
+      29,
+      33
+     ],
+     [
+      29,
+      34
+     ],
+     [
+      30,
+      33
+     ]
+    ],
+    "passes_impossible": []
+   },
+   "undecided_by_model": 334
+  },
+  "(틀린 규칙) 익스텐션 음을 표준에서도 난다고 함": {
+   "question": "잡혀야 한다",
+   "cases": 128,
+   "judged": 36,
+   "blocks_possible": 0,
+   "passes_impossible": 4,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": [
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   "undecided_by_model": 12
+  },
+  "(틀린 규칙) 가장 낮은 음만 확인": {
+   "question": "잡혀야 한다",
+   "cases": 1275,
+   "judged": 941,
+   "blocks_possible": 0,
+   "passes_impossible": 10,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": [
+     [
+      28,
+      29
+     ],
+     [
+      28,
+      30
+     ],
+     [
+      28,
+      31
+     ],
+     [
+      28,
+      32
+     ],
+     [
+      29,
+      30
+     ]
+    ]
+   },
+   "undecided_by_model": 334
+  },
+  "(틀린 규칙) 적은 음을 그대로 나는 음으로 봄": {
+   "question": "잡혀야 한다",
+   "cases": 60,
+   "judged": 60,
+   "blocks_possible": 0,
+   "passes_impossible": 60,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": [
+     30,
+     31,
+     32,
+     33,
+     34
+    ]
+   },
+   "undecided_by_model": 0
+  },
+  "(틀린 규칙) 글리산도에 개방현도 됨": {
+   "question": "잡혀야 한다",
+   "cases": 1275,
+   "judged": 614,
+   "blocks_possible": 0,
+   "passes_impossible": 134,
+   "examples": {
+    "blocks_possible": [],
+    "passes_impossible": [
+     [
+      28,
+      29
+     ],
+     [
+      28,
+      30
+     ],
+     [
+      28,
+      31
+     ],
+     [
+      28,
+      32
+     ],
+     [
+      28,
+      33
+     ]
+    ]
+   },
+   "undecided_by_model": 376
+  }
+ },
+ "variants": {
+  "standard": {
+   "open": [
+    28,
+    33,
+    38,
+    43
+   ],
+   "lowest": 28,
+   "notes_added": [],
+   "notes_lost": [],
+   "pairs": 990,
+   "pairs_that_change": 0
+  },
+  "c_ext": {
+   "open": [
+    24,
+    33,
+    38,
+    43
+   ],
+   "lowest": 24,
+   "notes_added": [
+    24,
+    25,
+    26,
+    27
+   ],
+   "notes_lost": [],
+   "pairs": 990,
+   "pairs_that_change": 140
+  },
+  "solo": {
+   "open": [
+    30,
+    35,
+    40,
+    45
+   ],
+   "lowest": 30,
+   "notes_added": [],
+   "notes_lost": [
+    28,
+    29
+   ],
+   "pairs": 990,
+   "pairs_that_change": 77
+  },
+  "five_b": {
+   "open": [
+    23,
+    28,
+    33,
+    38,
+    43
+   ],
+   "lowest": 23,
+   "notes_added": [
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "notes_lost": [],
+   "pairs": 990,
+   "pairs_that_change": 210
+  },
+  "five_c": {
+   "open": [
+    24,
+    28,
+    33,
+    38,
+    43
+   ],
+   "lowest": 24,
+   "notes_added": [
+    24,
+    25,
+    26,
+    27
+   ],
+   "notes_lost": [],
+   "pairs": 990,
+   "pairs_that_change": 170
+  }
+ },
+ "not_searchable": [
+  "DBS-R-05",
+  "DBS-R-06",
+  "DBS-R-07",
+  "DBS-R-08",
+  "DBS-R-09",
+  "DBS-R-10",
+  "DBS-R-11",
+  "DBS-R-12",
+  "DBS-R-14",
+  "DBS-R-15",
+  "DBS-R-17"
+ ],
+ "note": "not_searchable은 셀 수 있는 조건이 없는 규칙이다. 반례가 없다는 뜻이 아니다. '틀린 규칙'은 모형이 잘못을 잡는지 보려고 일부러 넣었다"
+}

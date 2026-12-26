@@ -1,0 +1,2598 @@
+{
+ "schema": "ike.pitch_judge.v1",
+ "note": "계획 7장의 표. 녹음과 SFZ의 tune만 본다. 미확인은 조율 불량이라는 뜻이 아니다",
+ "patches": {
+  "ContrabassPizz": {
+   "recordings": 40,
+   "counts": {
+    "PASS": 31,
+    "WARN": 5,
+    "FAIL": 2,
+    "미확인": 2
+   },
+   "rows": [
+    {
+     "sample": "BKCtbss_Pizz_A#0_v1_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -4.9,
+     "yin_cents": -4.9,
+     "odd_vs_even_db": 1.7,
+     "half_vs_whole_db": -29.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_A#0_v1_rr2.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -5.8,
+     "yin_cents": -5.8,
+     "odd_vs_even_db": 2.2,
+     "half_vs_whole_db": -24.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_A#0_v3_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -8.7,
+     "yin_cents": -8.7,
+     "odd_vs_even_db": -1.6,
+     "half_vs_whole_db": -34.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_A#0_v3_rr2.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.3,
+     "yin_cents": 0.3,
+     "odd_vs_even_db": -4.2,
+     "half_vs_whole_db": -28.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_A1_v1_rr1.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 18.4,
+     "yin_cents": 18.4,
+     "odd_vs_even_db": 21.8,
+     "half_vs_whole_db": -30.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_A1_v1_rr2.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 17.3,
+     "yin_cents": 17.3,
+     "odd_vs_even_db": 19.0,
+     "half_vs_whole_db": -32.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_B2_v1_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": -12.8,
+     "yin_cents": -12.8,
+     "odd_vs_even_db": 23.8,
+     "half_vs_whole_db": -31.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_B2_v1_rr2.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.4,
+     "yin_cents": -1.4,
+     "odd_vs_even_db": 21.0,
+     "half_vs_whole_db": -30.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_C#2_v1_rr1.wav",
+     "note": 49,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.7,
+     "yin_cents": 1.7,
+     "odd_vs_even_db": 4.5,
+     "half_vs_whole_db": -13.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_C#2_v1_rr2.wav",
+     "note": 49,
+     "seconds_used": 0.7,
+     "pe02_cents": 9.4,
+     "yin_cents": 9.4,
+     "odd_vs_even_db": 10.3,
+     "half_vs_whole_db": -12.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_C1_v1_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -27.2,
+     "yin_cents": -27.2,
+     "odd_vs_even_db": 4.8,
+     "half_vs_whole_db": -28.8,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Pizz_C1_v1_rr2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -32.0,
+     "yin_cents": -32.0,
+     "odd_vs_even_db": 6.0,
+     "half_vs_whole_db": -28.2,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Pizz_C1_v3_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -43.8,
+     "yin_cents": -43.8,
+     "odd_vs_even_db": 3.9,
+     "half_vs_whole_db": -26.6,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Pizz_C1_v3_rr2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -39.5,
+     "yin_cents": -39.5,
+     "odd_vs_even_db": 4.6,
+     "half_vs_whole_db": -28.3,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Pizz_D1_v1_rr1.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": 7.1,
+     "yin_cents": 7.1,
+     "odd_vs_even_db": 22.9,
+     "half_vs_whole_db": -29.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_D1_v1_rr2.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.4,
+     "yin_cents": 0.4,
+     "odd_vs_even_db": 12.7,
+     "half_vs_whole_db": -30.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E0_v1_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": 1187.8,
+     "yin_cents": -529.9,
+     "odd_vs_even_db": -13.8,
+     "half_vs_whole_db": -1.4,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E0_v1_rr2.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -3.2,
+     "yin_cents": -3.2,
+     "odd_vs_even_db": -6.3,
+     "half_vs_whole_db": -15.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E0_v3_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -10.9,
+     "yin_cents": -10.9,
+     "odd_vs_even_db": -0.0,
+     "half_vs_whole_db": -27.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E0_v3_rr2.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -13.0,
+     "yin_cents": -13.0,
+     "odd_vs_even_db": -0.9,
+     "half_vs_whole_db": -20.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E1_v1_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -12.7,
+     "yin_cents": -12.7,
+     "odd_vs_even_db": 3.2,
+     "half_vs_whole_db": -25.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E1_v1_rr2.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -15.8,
+     "yin_cents": -15.8,
+     "odd_vs_even_db": -8.0,
+     "half_vs_whole_db": -21.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E1_v3_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.9,
+     "yin_cents": -1.9,
+     "odd_vs_even_db": -4.5,
+     "half_vs_whole_db": -27.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E1_v3_rr2.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.5,
+     "yin_cents": 4.5,
+     "odd_vs_even_db": -3.5,
+     "half_vs_whole_db": -25.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E2_v1_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.1,
+     "yin_cents": 2.1,
+     "odd_vs_even_db": 19.1,
+     "half_vs_whole_db": -37.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_E2_v1_rr2.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.0,
+     "yin_cents": 1.0,
+     "odd_vs_even_db": 18.8,
+     "half_vs_whole_db": -36.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_F#0_v1_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.0,
+     "yin_cents": 1.0,
+     "odd_vs_even_db": -5.4,
+     "half_vs_whole_db": -19.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_F#0_v1_rr2.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -5.1,
+     "yin_cents": -5.1,
+     "odd_vs_even_db": -7.7,
+     "half_vs_whole_db": -22.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_F#0_v3_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -3.2,
+     "yin_cents": -3.2,
+     "odd_vs_even_db": -3.4,
+     "half_vs_whole_db": -16.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_F#0_v3_rr2.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 3.3,
+     "yin_cents": 3.3,
+     "odd_vs_even_db": -2.6,
+     "half_vs_whole_db": -17.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_F#1_v1_rr1.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.8,
+     "yin_cents": 1.8,
+     "odd_vs_even_db": 12.5,
+     "half_vs_whole_db": -24.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_F#1_v1_rr2.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.2,
+     "yin_cents": -0.2,
+     "odd_vs_even_db": 11.5,
+     "half_vs_whole_db": -26.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G#1_v1_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": -6.7,
+     "yin_cents": -6.7,
+     "odd_vs_even_db": 12.3,
+     "half_vs_whole_db": -30.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G#1_v1_rr2.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.6,
+     "yin_cents": -2.6,
+     "odd_vs_even_db": -0.4,
+     "half_vs_whole_db": -25.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G#2_v1_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": -3113.3,
+     "yin_cents": -1980.3,
+     "odd_vs_even_db": 18.3,
+     "half_vs_whole_db": -19.8,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G#2_v1_rr2.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": -20.5,
+     "yin_cents": -20.5,
+     "odd_vs_even_db": 17.4,
+     "half_vs_whole_db": -23.7,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G0_v1_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.42,
+     "pe02_cents": -15.9,
+     "yin_cents": -15.9,
+     "odd_vs_even_db": 0.0,
+     "half_vs_whole_db": -9.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G0_v1_rr2.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": -21.9,
+     "yin_cents": -21.9,
+     "odd_vs_even_db": -0.6,
+     "half_vs_whole_db": -12.3,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G0_v3_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": -17.9,
+     "yin_cents": -17.9,
+     "odd_vs_even_db": -7.0,
+     "half_vs_whole_db": -14.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Pizz_G0_v3_rr2.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": -22.5,
+     "yin_cents": -22.5,
+     "odd_vs_even_db": -5.8,
+     "half_vs_whole_db": -18.6,
+     "verdict": "WARN"
+    }
+   ]
+  },
+  "ContrabassSpic": {
+   "recordings": 42,
+   "counts": {
+    "PASS": 26,
+    "WARN": 5,
+    "미확인": 9,
+    "FAIL": 2
+   },
+   "rows": [
+    {
+     "sample": "BKCtbss_Spic_A#0_v1_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.42,
+     "pe02_cents": -1.9,
+     "yin_cents": -1.9,
+     "odd_vs_even_db": -2.5,
+     "half_vs_whole_db": -25.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_A#0_v1_rr2.wav",
+     "note": 34,
+     "seconds_used": 0.64,
+     "pe02_cents": 0.4,
+     "yin_cents": 0.4,
+     "odd_vs_even_db": -0.7,
+     "half_vs_whole_db": -27.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_A#0_v3_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.68,
+     "pe02_cents": -4.7,
+     "yin_cents": -4.7,
+     "odd_vs_even_db": -4.1,
+     "half_vs_whole_db": -40.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_A#0_v3_rr2.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -13.3,
+     "yin_cents": -13.3,
+     "odd_vs_even_db": -3.9,
+     "half_vs_whole_db": -38.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_A1_v1_rr1.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 20.3,
+     "yin_cents": 20.3,
+     "odd_vs_even_db": 13.5,
+     "half_vs_whole_db": -35.9,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Spic_A1_v1_rr2.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 15.8,
+     "yin_cents": 15.8,
+     "odd_vs_even_db": 16.4,
+     "half_vs_whole_db": -33.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_B2_v1_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.46,
+     "pe02_cents": 11.3,
+     "yin_cents": 11.3,
+     "odd_vs_even_db": 26.4,
+     "half_vs_whole_db": -35.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_B2_v1_rr2.wav",
+     "note": 59,
+     "seconds_used": 0.49,
+     "pe02_cents": 5.2,
+     "yin_cents": 5.2,
+     "odd_vs_even_db": 21.4,
+     "half_vs_whole_db": -38.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_C#2_v1_rr1.wav",
+     "note": 49,
+     "seconds_used": 0.31,
+     "pe02_cents": 24.1,
+     "yin_cents": 24.1,
+     "odd_vs_even_db": 6.1,
+     "half_vs_whole_db": -24.6,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Spic_C#2_v1_rr2.wav",
+     "note": 49,
+     "seconds_used": 0.33,
+     "pe02_cents": 24.1,
+     "yin_cents": 24.1,
+     "odd_vs_even_db": 6.9,
+     "half_vs_whole_db": -32.1,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Spic_C1_v1_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -3.6,
+     "yin_cents": -3.6,
+     "odd_vs_even_db": 14.7,
+     "half_vs_whole_db": -24.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_C1_v1_rr2.wav",
+     "note": 36,
+     "seconds_used": 0.58,
+     "pe02_cents": 3.3,
+     "yin_cents": 3.3,
+     "odd_vs_even_db": 11.3,
+     "half_vs_whole_db": -20.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_C1_v3_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.59,
+     "pe02_cents": -1191.1,
+     "yin_cents": 4.9,
+     "odd_vs_even_db": -6.7,
+     "half_vs_whole_db": 5.7,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Spic_C1_v3_rr2.wav",
+     "note": 36,
+     "seconds_used": 0.5,
+     "pe02_cents": -16.1,
+     "yin_cents": -16.1,
+     "odd_vs_even_db": 9.5,
+     "half_vs_whole_db": -35.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_D1_v1_rr1.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.6,
+     "yin_cents": 4.6,
+     "odd_vs_even_db": 24.0,
+     "half_vs_whole_db": -30.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_D1_v1_rr2.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.1,
+     "yin_cents": 4.1,
+     "odd_vs_even_db": 22.1,
+     "half_vs_whole_db": -33.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_D1_v3_rr1.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": -5.8,
+     "yin_cents": -5.8,
+     "odd_vs_even_db": 16.2,
+     "half_vs_whole_db": -37.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_D1_v3_rr2.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": -9.5,
+     "yin_cents": -9.5,
+     "odd_vs_even_db": 16.3,
+     "half_vs_whole_db": -36.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_E0_v1_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": 1191.1,
+     "yin_cents": 1191.1,
+     "odd_vs_even_db": -15.0,
+     "half_vs_whole_db": -17.7,
+     "verdict": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)"
+    },
+    {
+     "sample": "BKCtbss_Spic_E0_v1_rr2.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.5,
+     "yin_cents": 128.7,
+     "odd_vs_even_db": -5.7,
+     "half_vs_whole_db": -21.0,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Spic_E0_v3_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -7.6,
+     "yin_cents": -7.6,
+     "odd_vs_even_db": -0.3,
+     "half_vs_whole_db": -32.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_E0_v3_rr2.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -11.8,
+     "yin_cents": -11.8,
+     "odd_vs_even_db": 1.2,
+     "half_vs_whole_db": -27.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_E1_v1_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.67,
+     "pe02_cents": -1915.1,
+     "yin_cents": -17.9,
+     "odd_vs_even_db": -6.5,
+     "half_vs_whole_db": -23.8,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Spic_E1_v1_rr2.wav",
+     "note": 40,
+     "seconds_used": 0.6,
+     "pe02_cents": -5.6,
+     "yin_cents": -5.6,
+     "odd_vs_even_db": -4.3,
+     "half_vs_whole_db": -25.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_E1_v3_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -8.0,
+     "yin_cents": -8.0,
+     "odd_vs_even_db": -7.0,
+     "half_vs_whole_db": -33.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_E1_v3_rr2.wav",
+     "note": 40,
+     "seconds_used": 0.56,
+     "pe02_cents": -15.4,
+     "yin_cents": -15.4,
+     "odd_vs_even_db": -5.9,
+     "half_vs_whole_db": -36.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_E2_v1_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.57,
+     "pe02_cents": 21.5,
+     "yin_cents": 21.5,
+     "odd_vs_even_db": 16.8,
+     "half_vs_whole_db": -31.7,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Spic_E2_v1_rr2.wav",
+     "note": 52,
+     "seconds_used": 0.65,
+     "pe02_cents": 23.9,
+     "yin_cents": 23.9,
+     "odd_vs_even_db": 20.4,
+     "half_vs_whole_db": -38.0,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Spic_F#0_v1_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -42.4,
+     "yin_cents": -42.4,
+     "odd_vs_even_db": -8.9,
+     "half_vs_whole_db": -17.4,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Spic_F#0_v1_rr2.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -17.4,
+     "yin_cents": 1178.0,
+     "odd_vs_even_db": -10.4,
+     "half_vs_whole_db": -21.4,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Spic_F#0_v3_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 15.7,
+     "yin_cents": 15.7,
+     "odd_vs_even_db": -6.3,
+     "half_vs_whole_db": -23.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_F#0_v3_rr2.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -48.5,
+     "yin_cents": -48.5,
+     "odd_vs_even_db": -7.0,
+     "half_vs_whole_db": -21.5,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Spic_F#1_v1_rr1.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -10.7,
+     "yin_cents": -10.7,
+     "odd_vs_even_db": 21.4,
+     "half_vs_whole_db": -22.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_F#1_v1_rr2.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -14.5,
+     "yin_cents": -14.5,
+     "odd_vs_even_db": 9.8,
+     "half_vs_whole_db": -28.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_G#1_v1_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.2,
+     "yin_cents": 4.2,
+     "odd_vs_even_db": 12.1,
+     "half_vs_whole_db": -40.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_G#1_v1_rr2.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": 9.7,
+     "yin_cents": 9.7,
+     "odd_vs_even_db": 13.5,
+     "half_vs_whole_db": -36.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_G#2_v1_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.67,
+     "pe02_cents": -13.6,
+     "yin_cents": -13.6,
+     "odd_vs_even_db": 31.5,
+     "half_vs_whole_db": -45.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_G#2_v1_rr2.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.2,
+     "yin_cents": 4.2,
+     "odd_vs_even_db": 28.6,
+     "half_vs_whole_db": -38.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Spic_G0_v1_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.46,
+     "pe02_cents": -23.5,
+     "yin_cents": 1156.5,
+     "odd_vs_even_db": -13.9,
+     "half_vs_whole_db": -22.2,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Spic_G0_v1_rr2.wav",
+     "note": 31,
+     "seconds_used": 0.37,
+     "pe02_cents": -12.4,
+     "yin_cents": 1166.3,
+     "odd_vs_even_db": -11.6,
+     "half_vs_whole_db": -19.5,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Spic_G0_v3_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.32,
+     "pe02_cents": -9.4,
+     "yin_cents": 1257.9,
+     "odd_vs_even_db": -11.9,
+     "half_vs_whole_db": -23.1,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Spic_G0_v3_rr2.wav",
+     "note": 31,
+     "seconds_used": 0.59,
+     "pe02_cents": 1191.6,
+     "yin_cents": 1191.6,
+     "odd_vs_even_db": -13.9,
+     "half_vs_whole_db": -21.8,
+     "verdict": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)"
+    }
+   ]
+  },
+  "ContrabassSusNV": {
+   "recordings": 28,
+   "counts": {
+    "PASS": 27,
+    "미확인": 1
+   },
+   "rows": [
+    {
+     "sample": "BKCtbss_SusNV_A#0_v1_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.8,
+     "yin_cents": -0.8,
+     "odd_vs_even_db": -8.2,
+     "half_vs_whole_db": -33.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_A#0_v3_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.8,
+     "yin_cents": 1.8,
+     "odd_vs_even_db": -8.1,
+     "half_vs_whole_db": -49.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_A1_v1_rr1.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.9,
+     "yin_cents": 2.9,
+     "odd_vs_even_db": 12.3,
+     "half_vs_whole_db": -39.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_A1_v3_rr1.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.6,
+     "yin_cents": -2.6,
+     "odd_vs_even_db": 13.4,
+     "half_vs_whole_db": -51.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_B2_v1_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.0,
+     "yin_cents": 1.0,
+     "odd_vs_even_db": 16.2,
+     "half_vs_whole_db": -53.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_B2_v3_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": -5.2,
+     "yin_cents": -5.2,
+     "odd_vs_even_db": 18.9,
+     "half_vs_whole_db": -55.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_C#2_v1_rr1.wav",
+     "note": 49,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.0,
+     "yin_cents": -0.0,
+     "odd_vs_even_db": 0.8,
+     "half_vs_whole_db": -39.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_C#2_v3_rr1.wav",
+     "note": 49,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.5,
+     "yin_cents": -0.5,
+     "odd_vs_even_db": 3.1,
+     "half_vs_whole_db": -40.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_C1_v1_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.4,
+     "yin_cents": -0.4,
+     "odd_vs_even_db": 6.2,
+     "half_vs_whole_db": -23.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_C1_v3_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.3,
+     "yin_cents": -1.3,
+     "odd_vs_even_db": 7.1,
+     "half_vs_whole_db": -38.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_D1_v1_rr1.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.8,
+     "yin_cents": -0.8,
+     "odd_vs_even_db": 18.7,
+     "half_vs_whole_db": -27.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_D1_v3_rr1.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.3,
+     "yin_cents": -0.3,
+     "odd_vs_even_db": 9.4,
+     "half_vs_whole_db": -40.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_E0_v1_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.8,
+     "yin_cents": 79.3,
+     "odd_vs_even_db": 3.7,
+     "half_vs_whole_db": -19.1,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_SusNV_E0_v3_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.2,
+     "yin_cents": -8.9,
+     "odd_vs_even_db": 3.2,
+     "half_vs_whole_db": -26.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_E1_v1_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -7.5,
+     "yin_cents": -7.5,
+     "odd_vs_even_db": -1.7,
+     "half_vs_whole_db": -27.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_E1_v3_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.8,
+     "yin_cents": -0.8,
+     "odd_vs_even_db": -2.2,
+     "half_vs_whole_db": -41.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_E2_v1_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.0,
+     "yin_cents": -0.0,
+     "odd_vs_even_db": 11.4,
+     "half_vs_whole_db": -38.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_E2_v3_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.6,
+     "yin_cents": 0.6,
+     "odd_vs_even_db": 5.3,
+     "half_vs_whole_db": -41.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_F#0_v1_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -16.6,
+     "yin_cents": -16.6,
+     "odd_vs_even_db": -7.4,
+     "half_vs_whole_db": -17.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_F#0_v3_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.3,
+     "yin_cents": -0.3,
+     "odd_vs_even_db": -7.6,
+     "half_vs_whole_db": -31.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_F#1_v1_rr1.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.2,
+     "yin_cents": 0.2,
+     "odd_vs_even_db": 4.1,
+     "half_vs_whole_db": -38.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_F#1_v3_rr1.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.2,
+     "yin_cents": -1.2,
+     "odd_vs_even_db": 8.4,
+     "half_vs_whole_db": -33.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_G#1_v1_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.1,
+     "yin_cents": -1.1,
+     "odd_vs_even_db": 10.5,
+     "half_vs_whole_db": -43.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_G#1_v3_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.3,
+     "yin_cents": -1.3,
+     "odd_vs_even_db": 9.3,
+     "half_vs_whole_db": -48.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_G#2_v1_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.6,
+     "yin_cents": 1.6,
+     "odd_vs_even_db": 5.6,
+     "half_vs_whole_db": -38.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_G#2_v3_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.4,
+     "yin_cents": -2.4,
+     "odd_vs_even_db": 4.2,
+     "half_vs_whole_db": -40.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_G0_v1_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": -7.9,
+     "yin_cents": -7.9,
+     "odd_vs_even_db": -9.8,
+     "half_vs_whole_db": -21.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusNV_G0_v3_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.8,
+     "yin_cents": -0.8,
+     "odd_vs_even_db": -5.7,
+     "half_vs_whole_db": -22.6,
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "ContrabassSusVB": {
+   "recordings": 26,
+   "counts": {
+    "PASS": 25,
+    "미확인": 1
+   },
+   "rows": [
+    {
+     "sample": "BKCtbss_SusVib_A#0_v1_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.8,
+     "yin_cents": 1.8,
+     "odd_vs_even_db": -8.8,
+     "half_vs_whole_db": -39.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_A#0_v3_rr1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.8,
+     "yin_cents": -1.8,
+     "odd_vs_even_db": -9.6,
+     "half_vs_whole_db": -45.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_A1_v1_rr1.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.8,
+     "yin_cents": 2.8,
+     "odd_vs_even_db": 20.5,
+     "half_vs_whole_db": -52.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_A1_v3_rr1.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.2,
+     "yin_cents": 2.2,
+     "odd_vs_even_db": 9.4,
+     "half_vs_whole_db": -45.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_B2_v1_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.4,
+     "yin_cents": -1.4,
+     "odd_vs_even_db": 16.1,
+     "half_vs_whole_db": -42.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_B2_v3_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.1,
+     "yin_cents": 0.1,
+     "odd_vs_even_db": 21.7,
+     "half_vs_whole_db": -62.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_C#2_v1_rr1.wav",
+     "note": 49,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.5,
+     "yin_cents": 2.5,
+     "odd_vs_even_db": 3.6,
+     "half_vs_whole_db": -40.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_C#2_v3_rr1.wav",
+     "note": 49,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.3,
+     "yin_cents": -2.3,
+     "odd_vs_even_db": 5.0,
+     "half_vs_whole_db": -35.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_C1_v1_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.0,
+     "yin_cents": 0.0,
+     "odd_vs_even_db": 4.6,
+     "half_vs_whole_db": -31.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_C1_v3_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.8,
+     "yin_cents": 0.8,
+     "odd_vs_even_db": 5.1,
+     "half_vs_whole_db": -41.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_D1_v1_rr1.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.3,
+     "yin_cents": -0.3,
+     "odd_vs_even_db": 14.0,
+     "half_vs_whole_db": -37.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_D1_v3_rr1.wav",
+     "note": 38,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.4,
+     "yin_cents": -1.4,
+     "odd_vs_even_db": 13.0,
+     "half_vs_whole_db": -39.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_E1_v1_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.4,
+     "yin_cents": -86.7,
+     "odd_vs_even_db": -8.5,
+     "half_vs_whole_db": -27.4,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_SusVib_E1_v3_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -3.6,
+     "yin_cents": -3.6,
+     "odd_vs_even_db": -2.7,
+     "half_vs_whole_db": -32.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_E2_v1_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.9,
+     "yin_cents": 0.9,
+     "odd_vs_even_db": 8.5,
+     "half_vs_whole_db": -45.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_E2_v3_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.7,
+     "yin_cents": 0.7,
+     "odd_vs_even_db": 5.6,
+     "half_vs_whole_db": -44.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_F#0_v1_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -9.7,
+     "yin_cents": -9.7,
+     "odd_vs_even_db": -5.8,
+     "half_vs_whole_db": -26.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_F#0_v3_rr1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": -3.5,
+     "yin_cents": -3.5,
+     "odd_vs_even_db": -5.9,
+     "half_vs_whole_db": -32.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_F#1_v1_rr1.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.7,
+     "yin_cents": -1.7,
+     "odd_vs_even_db": 10.3,
+     "half_vs_whole_db": -30.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_F#1_v3_rr1.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.6,
+     "yin_cents": -1.6,
+     "odd_vs_even_db": 7.8,
+     "half_vs_whole_db": -41.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_G#1_v1_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.3,
+     "yin_cents": 1.3,
+     "odd_vs_even_db": 11.2,
+     "half_vs_whole_db": -29.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_G#1_v3_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.1,
+     "yin_cents": 1.1,
+     "odd_vs_even_db": 7.7,
+     "half_vs_whole_db": -57.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_G#2_v1_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": 3.0,
+     "yin_cents": 3.0,
+     "odd_vs_even_db": 5.1,
+     "half_vs_whole_db": -50.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_G#2_v3_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.9,
+     "yin_cents": 0.9,
+     "odd_vs_even_db": 6.2,
+     "half_vs_whole_db": -49.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_G0_v1_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.7,
+     "yin_cents": -2.7,
+     "odd_vs_even_db": -6.7,
+     "half_vs_whole_db": -17.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_SusVib_G0_v3_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.5,
+     "yin_cents": 0.5,
+     "odd_vs_even_db": -4.3,
+     "half_vs_whole_db": -23.4,
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "ContrabassTrem": {
+   "recordings": 16,
+   "counts": {
+    "PASS": 6,
+    "미확인": 5,
+    "FAIL": 4,
+    "WARN": 1
+   },
+   "rows": [
+    {
+     "sample": "BKCtbss_Trem_B2_v1_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": -19.5,
+     "yin_cents": -19.5,
+     "odd_vs_even_db": 16.2,
+     "half_vs_whole_db": -35.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Trem_B2_v2_rr1.wav",
+     "note": 59,
+     "seconds_used": 0.7,
+     "pe02_cents": 10.8,
+     "yin_cents": 10.8,
+     "odd_vs_even_db": 20.9,
+     "half_vs_whole_db": -38.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Trem_C1_v1_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 12.9,
+     "yin_cents": 12.9,
+     "odd_vs_even_db": 4.0,
+     "half_vs_whole_db": -25.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Trem_C1_v2_rr1.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 14.6,
+     "yin_cents": 14.6,
+     "odd_vs_even_db": 7.2,
+     "half_vs_whole_db": -34.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Trem_E0_v1_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -630.6,
+     "yin_cents": -134.3,
+     "odd_vs_even_db": 2.6,
+     "half_vs_whole_db": -2.4,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Trem_E0_v2_rr1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.0,
+     "yin_cents": 48.2,
+     "odd_vs_even_db": -0.8,
+     "half_vs_whole_db": -5.2,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Trem_E1_v1_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": 46.6,
+     "yin_cents": 46.6,
+     "odd_vs_even_db": -0.6,
+     "half_vs_whole_db": -19.8,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Trem_E1_v2_rr1.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": 23.9,
+     "yin_cents": 23.9,
+     "odd_vs_even_db": -1.1,
+     "half_vs_whole_db": -22.3,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "BKCtbss_Trem_E2_v1_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": -38.0,
+     "yin_cents": -38.0,
+     "odd_vs_even_db": 5.0,
+     "half_vs_whole_db": -17.2,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Trem_E2_v2_rr1.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": -43.1,
+     "yin_cents": -43.1,
+     "odd_vs_even_db": 6.7,
+     "half_vs_whole_db": -20.4,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Trem_G#1_v1_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.2,
+     "yin_cents": 0.2,
+     "odd_vs_even_db": 0.7,
+     "half_vs_whole_db": -22.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Trem_G#1_v2_rr1.wav",
+     "note": 44,
+     "seconds_used": 0.7,
+     "pe02_cents": -10.2,
+     "yin_cents": -10.2,
+     "odd_vs_even_db": 8.0,
+     "half_vs_whole_db": -28.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "BKCtbss_Trem_G#2_v1_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": -2542.9,
+     "yin_cents": -97.6,
+     "odd_vs_even_db": 6.1,
+     "half_vs_whole_db": -20.6,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Trem_G#2_v2_rr1.wav",
+     "note": 56,
+     "seconds_used": 0.7,
+     "pe02_cents": -98.8,
+     "yin_cents": -98.8,
+     "odd_vs_even_db": 7.6,
+     "half_vs_whole_db": -27.2,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "BKCtbss_Trem_G0_v1_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": -637.4,
+     "yin_cents": 58.2,
+     "odd_vs_even_db": -12.4,
+     "half_vs_whole_db": -16.5,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "BKCtbss_Trem_G0_v2_rr1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": 1272.1,
+     "yin_cents": 1272.1,
+     "odd_vs_even_db": -14.6,
+     "half_vs_whole_db": -23.0,
+     "verdict": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)"
+    }
+   ]
+  },
+  "BassSoloPizzicato": {
+   "recordings": 30,
+   "counts": {
+    "PASS": 23,
+    "미확인": 3,
+    "WARN": 3,
+    "FAIL": 1
+   },
+   "rows": [
+    {
+     "sample": "Samples_bass-piz-rr1-a2.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 15.9,
+     "yin_cents": 15.9,
+     "odd_vs_even_db": 4.9,
+     "half_vs_whole_db": -36.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-a3.wav",
+     "note": 57,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.2,
+     "yin_cents": 4.2,
+     "odd_vs_even_db": 10.7,
+     "half_vs_whole_db": -32.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-as1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -17.6,
+     "yin_cents": -17.6,
+     "odd_vs_even_db": -2.6,
+     "half_vs_whole_db": -32.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-b3.wav",
+     "note": 59,
+     "seconds_used": 0.33,
+     "pe02_cents": -10.4,
+     "yin_cents": -10.4,
+     "odd_vs_even_db": 8.3,
+     "half_vs_whole_db": -33.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-c1.wav",
+     "note": 24,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.8,
+     "yin_cents": 1236.8,
+     "odd_vs_even_db": -2.9,
+     "half_vs_whole_db": -41.4,
+     "verdict": "미확인: 추정기 하나가 옥타브쯤 벗어남"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-c2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 14.1,
+     "yin_cents": 14.1,
+     "odd_vs_even_db": 14.7,
+     "half_vs_whole_db": -43.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-c3.wav",
+     "note": 48,
+     "seconds_used": 0.7,
+     "pe02_cents": -10.0,
+     "yin_cents": -10.0,
+     "odd_vs_even_db": 11.2,
+     "half_vs_whole_db": -34.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-ds1.wav",
+     "note": 27,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.5,
+     "yin_cents": -1.5,
+     "odd_vs_even_db": -7.9,
+     "half_vs_whole_db": -20.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-ds2.wav",
+     "note": 39,
+     "seconds_used": 0.7,
+     "pe02_cents": -9.9,
+     "yin_cents": -9.9,
+     "odd_vs_even_db": 12.7,
+     "half_vs_whole_db": -47.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-ds3.wav",
+     "note": 51,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.3,
+     "yin_cents": -1.3,
+     "odd_vs_even_db": -5.3,
+     "half_vs_whole_db": -38.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-ds4.wav",
+     "note": 63,
+     "seconds_used": 0.33,
+     "pe02_cents": -10.8,
+     "yin_cents": -10.8,
+     "odd_vs_even_db": 33.8,
+     "half_vs_whole_db": -47.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-f4.wav",
+     "note": 65,
+     "seconds_used": 0.44,
+     "pe02_cents": -16.3,
+     "yin_cents": -16.3,
+     "odd_vs_even_db": 35.7,
+     "half_vs_whole_db": -35.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-fs1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.3,
+     "yin_cents": 5.9,
+     "odd_vs_even_db": -8.7,
+     "half_vs_whole_db": -30.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-fs2.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -24.4,
+     "yin_cents": -24.4,
+     "odd_vs_even_db": 13.5,
+     "half_vs_whole_db": -39.8,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_bass-piz-rr1-fs3.wav",
+     "note": 54,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.2,
+     "yin_cents": 4.2,
+     "odd_vs_even_db": 5.2,
+     "half_vs_whole_db": -45.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-a3.wav",
+     "note": 57,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.0,
+     "yin_cents": -2.0,
+     "odd_vs_even_db": 8.8,
+     "half_vs_whole_db": -30.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-as1.wav",
+     "note": 34,
+     "seconds_used": 0.7,
+     "pe02_cents": -7.3,
+     "yin_cents": -7.3,
+     "odd_vs_even_db": 0.6,
+     "half_vs_whole_db": -41.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-as2.wav",
+     "note": 46,
+     "seconds_used": 0.7,
+     "pe02_cents": 34.4,
+     "yin_cents": 34.4,
+     "odd_vs_even_db": 14.0,
+     "half_vs_whole_db": -34.8,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-cs1.wav",
+     "note": 25,
+     "seconds_used": 0.7,
+     "pe02_cents": 1198.6,
+     "yin_cents": 1198.6,
+     "odd_vs_even_db": -13.7,
+     "half_vs_whole_db": -44.6,
+     "verdict": "미확인: 두 방법이 함께 600센트 넘게 벗어남(계획의 표에 없던 경우)"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-cs2.wav",
+     "note": 37,
+     "seconds_used": 0.7,
+     "pe02_cents": 6.5,
+     "yin_cents": 6.5,
+     "odd_vs_even_db": 12.0,
+     "half_vs_whole_db": -39.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-cs3.wav",
+     "note": 49,
+     "seconds_used": 0.7,
+     "pe02_cents": -3.2,
+     "yin_cents": -3.2,
+     "odd_vs_even_db": 12.7,
+     "half_vs_whole_db": -49.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-cs4.wav",
+     "note": 61,
+     "seconds_used": 0.42,
+     "pe02_cents": -2.5,
+     "yin_cents": -2.5,
+     "odd_vs_even_db": 23.9,
+     "half_vs_whole_db": -34.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-e1.wav",
+     "note": 28,
+     "seconds_used": 0.7,
+     "pe02_cents": -4.6,
+     "yin_cents": -4.6,
+     "odd_vs_even_db": -7.3,
+     "half_vs_whole_db": -26.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-e2.wav",
+     "note": 40,
+     "seconds_used": 0.7,
+     "pe02_cents": -22.5,
+     "yin_cents": -22.5,
+     "odd_vs_even_db": 9.7,
+     "half_vs_whole_db": -34.1,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-e3.wav",
+     "note": 52,
+     "seconds_used": 0.7,
+     "pe02_cents": 6.3,
+     "yin_cents": 6.3,
+     "odd_vs_even_db": 1.2,
+     "half_vs_whole_db": -23.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-e4.wav",
+     "note": 64,
+     "seconds_used": 0.36,
+     "pe02_cents": -10.6,
+     "yin_cents": -10.6,
+     "odd_vs_even_db": 31.3,
+     "half_vs_whole_db": -34.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-fs4.wav",
+     "note": 66,
+     "seconds_used": 0.35,
+     "pe02_cents": -3.9,
+     "yin_cents": -3.9,
+     "odd_vs_even_db": 31.6,
+     "half_vs_whole_db": -36.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-g1.wav",
+     "note": 31,
+     "seconds_used": 0.7,
+     "pe02_cents": 39.6,
+     "yin_cents": 1222.7,
+     "odd_vs_even_db": -13.5,
+     "half_vs_whole_db": -43.3,
+     "verdict": "미확인: 추정기 하나가 옥타브쯤 벗어남"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-g2.wav",
+     "note": 43,
+     "seconds_used": 0.7,
+     "pe02_cents": 45.9,
+     "yin_cents": 45.9,
+     "odd_vs_even_db": 5.2,
+     "half_vs_whole_db": -54.2,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_bass-piz-rr2-g3.wav",
+     "note": 55,
+     "seconds_used": 0.67,
+     "pe02_cents": 9.2,
+     "yin_cents": 9.2,
+     "odd_vs_even_db": 8.5,
+     "half_vs_whole_db": -32.0,
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "BassSoloSustain": {
+   "recordings": 15,
+   "counts": {
+    "PASS": 13,
+    "미확인": 1,
+    "FAIL": 1
+   },
+   "rows": [
+    {
+     "sample": "Samples_bass-sus-a1.wav",
+     "note": 33,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.3,
+     "yin_cents": -0.3,
+     "odd_vs_even_db": -2.9,
+     "half_vs_whole_db": -49.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-a2.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.4,
+     "yin_cents": -0.4,
+     "odd_vs_even_db": 4.9,
+     "half_vs_whole_db": -54.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-a3.wav",
+     "note": 57,
+     "seconds_used": 0.7,
+     "pe02_cents": -3.2,
+     "yin_cents": -3.2,
+     "odd_vs_even_db": 7.9,
+     "half_vs_whole_db": -41.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-c1.wav",
+     "note": 24,
+     "seconds_used": 0.7,
+     "pe02_cents": 0.2,
+     "yin_cents": 1199.7,
+     "odd_vs_even_db": -1.7,
+     "half_vs_whole_db": -52.6,
+     "verdict": "미확인: 추정기 하나가 옥타브쯤 벗어남"
+    },
+    {
+     "sample": "Samples_bass-sus-c2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.3,
+     "yin_cents": -1.3,
+     "odd_vs_even_db": 4.1,
+     "half_vs_whole_db": -49.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-c3.wav",
+     "note": 48,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.5,
+     "yin_cents": -0.5,
+     "odd_vs_even_db": 14.8,
+     "half_vs_whole_db": -51.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-c4.wav",
+     "note": 60,
+     "seconds_used": 0.7,
+     "pe02_cents": -8.3,
+     "yin_cents": -8.3,
+     "odd_vs_even_db": 14.5,
+     "half_vs_whole_db": -45.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-ds1.wav",
+     "note": 27,
+     "seconds_used": 0.7,
+     "pe02_cents": 35.8,
+     "yin_cents": 35.3,
+     "odd_vs_even_db": 5.8,
+     "half_vs_whole_db": -44.4,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_bass-sus-ds2.wav",
+     "note": 39,
+     "seconds_used": 0.7,
+     "pe02_cents": 7.7,
+     "yin_cents": 7.7,
+     "odd_vs_even_db": 5.7,
+     "half_vs_whole_db": -57.9,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-ds3.wav",
+     "note": 51,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.2,
+     "yin_cents": -2.2,
+     "odd_vs_even_db": 2.6,
+     "half_vs_whole_db": -44.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-ds4.wav",
+     "note": 63,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.0,
+     "yin_cents": -2.0,
+     "odd_vs_even_db": 2.6,
+     "half_vs_whole_db": -45.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-fs1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.9,
+     "yin_cents": 3.4,
+     "odd_vs_even_db": -6.4,
+     "half_vs_whole_db": -52.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-fs2.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": 4.2,
+     "yin_cents": 4.2,
+     "odd_vs_even_db": 0.0,
+     "half_vs_whole_db": -62.5,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-fs3.wav",
+     "note": 54,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.9,
+     "yin_cents": -2.9,
+     "odd_vs_even_db": 13.9,
+     "half_vs_whole_db": -58.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_bass-sus-fs4.wav",
+     "note": 66,
+     "seconds_used": 0.7,
+     "pe02_cents": -7.1,
+     "yin_cents": -7.1,
+     "odd_vs_even_db": 25.9,
+     "half_vs_whole_db": -42.1,
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "BassesPizzicato": {
+   "recordings": 26,
+   "counts": {
+    "FAIL": 14,
+    "PASS": 10,
+    "WARN": 2
+   },
+   "rows": [
+    {
+     "sample": "Samples_basses-piz-rr1-a1.wav",
+     "note": 33,
+     "seconds_used": 0.7,
+     "pe02_cents": -37.8,
+     "yin_cents": -37.8,
+     "odd_vs_even_db": 4.0,
+     "half_vs_whole_db": -29.6,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-a2.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": -5.0,
+     "yin_cents": -5.0,
+     "odd_vs_even_db": 11.6,
+     "half_vs_whole_db": -33.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-a3.wav",
+     "note": 57,
+     "seconds_used": 0.46,
+     "pe02_cents": 13.7,
+     "yin_cents": 13.7,
+     "odd_vs_even_db": 26.1,
+     "half_vs_whole_db": -31.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-c1.wav",
+     "note": 24,
+     "seconds_used": 0.7,
+     "pe02_cents": -11.0,
+     "yin_cents": -11.0,
+     "odd_vs_even_db": -6.1,
+     "half_vs_whole_db": -25.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-c2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 12.9,
+     "yin_cents": 12.9,
+     "odd_vs_even_db": 6.8,
+     "half_vs_whole_db": -29.2,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-c3.wav",
+     "note": 48,
+     "seconds_used": 0.7,
+     "pe02_cents": 10.2,
+     "yin_cents": 10.2,
+     "odd_vs_even_db": 17.8,
+     "half_vs_whole_db": -33.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-c4.wav",
+     "note": 60,
+     "seconds_used": 0.37,
+     "pe02_cents": 4.2,
+     "yin_cents": 4.2,
+     "odd_vs_even_db": 27.5,
+     "half_vs_whole_db": -29.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-ds1.wav",
+     "note": 27,
+     "seconds_used": 0.7,
+     "pe02_cents": -11.7,
+     "yin_cents": -11.7,
+     "odd_vs_even_db": -5.8,
+     "half_vs_whole_db": -23.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-ds2.wav",
+     "note": 39,
+     "seconds_used": 0.55,
+     "pe02_cents": -14.0,
+     "yin_cents": -14.0,
+     "odd_vs_even_db": 11.1,
+     "half_vs_whole_db": -36.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-ds3.wav",
+     "note": 51,
+     "seconds_used": 0.51,
+     "pe02_cents": 2.0,
+     "yin_cents": 2.0,
+     "odd_vs_even_db": 10.4,
+     "half_vs_whole_db": -25.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-fs1.wav",
+     "note": 30,
+     "seconds_used": 0.45,
+     "pe02_cents": -20.5,
+     "yin_cents": -20.5,
+     "odd_vs_even_db": -7.5,
+     "half_vs_whole_db": -23.4,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-fs2.wav",
+     "note": 42,
+     "seconds_used": 0.48,
+     "pe02_cents": -5.0,
+     "yin_cents": -5.0,
+     "odd_vs_even_db": 19.7,
+     "half_vs_whole_db": -44.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-piz-rr1-fs3.wav",
+     "note": 54,
+     "seconds_used": 0.39,
+     "pe02_cents": 28.4,
+     "yin_cents": 28.4,
+     "odd_vs_even_db": 4.5,
+     "half_vs_whole_db": -18.5,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-a1.wav",
+     "note": 33,
+     "seconds_used": 0.7,
+     "pe02_cents": 51.8,
+     "yin_cents": 51.8,
+     "odd_vs_even_db": 15.0,
+     "half_vs_whole_db": -20.1,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-a2.wav",
+     "note": 45,
+     "seconds_used": 0.65,
+     "pe02_cents": 94.1,
+     "yin_cents": 94.1,
+     "odd_vs_even_db": 19.7,
+     "half_vs_whole_db": -15.5,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-a3.wav",
+     "note": 57,
+     "seconds_used": 0.33,
+     "pe02_cents": 121.1,
+     "yin_cents": 121.1,
+     "odd_vs_even_db": 18.3,
+     "half_vs_whole_db": -21.5,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-c1.wav",
+     "note": 24,
+     "seconds_used": 0.7,
+     "pe02_cents": 146.6,
+     "yin_cents": 146.6,
+     "odd_vs_even_db": -11.9,
+     "half_vs_whole_db": -8.6,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-c2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 104.5,
+     "yin_cents": 104.5,
+     "odd_vs_even_db": 6.8,
+     "half_vs_whole_db": -11.3,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-c3.wav",
+     "note": 48,
+     "seconds_used": 0.7,
+     "pe02_cents": 102.5,
+     "yin_cents": 102.5,
+     "odd_vs_even_db": 18.3,
+     "half_vs_whole_db": -24.0,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-c4.wav",
+     "note": 60,
+     "seconds_used": 0.32,
+     "pe02_cents": 107.7,
+     "yin_cents": 107.7,
+     "odd_vs_even_db": 15.3,
+     "half_vs_whole_db": -13.1,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-ds1.wav",
+     "note": 27,
+     "seconds_used": 0.63,
+     "pe02_cents": 62.4,
+     "yin_cents": 62.4,
+     "odd_vs_even_db": -0.3,
+     "half_vs_whole_db": -4.7,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-ds2.wav",
+     "note": 39,
+     "seconds_used": 0.45,
+     "pe02_cents": 77.3,
+     "yin_cents": 77.3,
+     "odd_vs_even_db": 18.3,
+     "half_vs_whole_db": -29.4,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-ds3.wav",
+     "note": 51,
+     "seconds_used": 0.54,
+     "pe02_cents": 107.9,
+     "yin_cents": 107.9,
+     "odd_vs_even_db": 22.1,
+     "half_vs_whole_db": -17.7,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-fs1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 103.8,
+     "yin_cents": 103.8,
+     "odd_vs_even_db": -3.5,
+     "half_vs_whole_db": -22.6,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-fs2.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": 93.6,
+     "yin_cents": 93.6,
+     "odd_vs_even_db": 16.8,
+     "half_vs_whole_db": -25.3,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-piz-rr2-fs3.wav",
+     "note": 54,
+     "seconds_used": 0.41,
+     "pe02_cents": 108.0,
+     "yin_cents": 108.0,
+     "odd_vs_even_db": 17.9,
+     "half_vs_whole_db": -17.3,
+     "verdict": "FAIL"
+    }
+   ]
+  },
+  "BassesSustain": {
+   "recordings": 13,
+   "counts": {
+    "PASS": 12,
+    "미확인": 1
+   },
+   "rows": [
+    {
+     "sample": "Samples_basses-sus-a1.wav",
+     "note": 33,
+     "seconds_used": 0.7,
+     "pe02_cents": -0.7,
+     "yin_cents": -0.7,
+     "odd_vs_even_db": -4.5,
+     "half_vs_whole_db": -48.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-a2.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": -14.4,
+     "yin_cents": -14.4,
+     "odd_vs_even_db": -0.5,
+     "half_vs_whole_db": -46.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-a3.wav",
+     "note": 57,
+     "seconds_used": 0.7,
+     "pe02_cents": 5.6,
+     "yin_cents": 5.6,
+     "odd_vs_even_db": 3.8,
+     "half_vs_whole_db": -44.4,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-c1.wav",
+     "note": 24,
+     "seconds_used": 0.7,
+     "pe02_cents": 7.9,
+     "yin_cents": 7.9,
+     "odd_vs_even_db": -2.8,
+     "half_vs_whole_db": -31.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-c2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": -5.3,
+     "yin_cents": -5.3,
+     "odd_vs_even_db": 3.5,
+     "half_vs_whole_db": -35.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-c3.wav",
+     "note": 48,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.8,
+     "yin_cents": 1.8,
+     "odd_vs_even_db": 7.7,
+     "half_vs_whole_db": -55.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-c4.wav",
+     "note": 60,
+     "seconds_used": 0.7,
+     "pe02_cents": 1.2,
+     "yin_cents": 1.2,
+     "odd_vs_even_db": 9.6,
+     "half_vs_whole_db": -43.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-ds1.wav",
+     "note": 27,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.2,
+     "yin_cents": 1200.5,
+     "odd_vs_even_db": -6.4,
+     "half_vs_whole_db": -37.4,
+     "verdict": "미확인: 추정기 하나가 옥타브쯤 벗어남"
+    },
+    {
+     "sample": "Samples_basses-sus-ds2.wav",
+     "note": 39,
+     "seconds_used": 0.7,
+     "pe02_cents": -10.2,
+     "yin_cents": -10.2,
+     "odd_vs_even_db": 6.0,
+     "half_vs_whole_db": -55.1,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-ds3.wav",
+     "note": 51,
+     "seconds_used": 0.7,
+     "pe02_cents": 10.8,
+     "yin_cents": 10.8,
+     "odd_vs_even_db": -0.8,
+     "half_vs_whole_db": -35.3,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-fs1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 2.9,
+     "yin_cents": 2.9,
+     "odd_vs_even_db": 0.5,
+     "half_vs_whole_db": -41.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-fs2.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -1.2,
+     "yin_cents": -1.2,
+     "odd_vs_even_db": 0.1,
+     "half_vs_whole_db": -43.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-sus-fs3.wav",
+     "note": 54,
+     "seconds_used": 0.7,
+     "pe02_cents": -12.1,
+     "yin_cents": -12.1,
+     "odd_vs_even_db": 0.3,
+     "half_vs_whole_db": -44.8,
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "BassesTremolo": {
+   "recordings": 13,
+   "counts": {
+    "WARN": 4,
+    "PASS": 6,
+    "미확인": 2,
+    "FAIL": 1
+   },
+   "rows": [
+    {
+     "sample": "Samples_basses-trm-a1.wav",
+     "note": 33,
+     "seconds_used": 0.7,
+     "pe02_cents": 25.3,
+     "yin_cents": 25.3,
+     "odd_vs_even_db": -3.0,
+     "half_vs_whole_db": -17.8,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_basses-trm-a2.wav",
+     "note": 45,
+     "seconds_used": 0.7,
+     "pe02_cents": 5.4,
+     "yin_cents": 5.4,
+     "odd_vs_even_db": -4.0,
+     "half_vs_whole_db": -35.6,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-trm-a3.wav",
+     "note": 57,
+     "seconds_used": 0.7,
+     "pe02_cents": 25.0,
+     "yin_cents": 25.0,
+     "odd_vs_even_db": 5.0,
+     "half_vs_whole_db": -27.5,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_basses-trm-c1.wav",
+     "note": 24,
+     "seconds_used": 0.7,
+     "pe02_cents": 17.8,
+     "yin_cents": 1201.0,
+     "odd_vs_even_db": 0.6,
+     "half_vs_whole_db": -16.9,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "Samples_basses-trm-c2.wav",
+     "note": 36,
+     "seconds_used": 0.7,
+     "pe02_cents": 16.3,
+     "yin_cents": 16.3,
+     "odd_vs_even_db": 2.4,
+     "half_vs_whole_db": -19.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-trm-c3.wav",
+     "note": 48,
+     "seconds_used": 0.7,
+     "pe02_cents": 7.2,
+     "yin_cents": 7.2,
+     "odd_vs_even_db": 11.5,
+     "half_vs_whole_db": -29.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-trm-c4.wav",
+     "note": 60,
+     "seconds_used": 0.7,
+     "pe02_cents": -30.0,
+     "yin_cents": -30.0,
+     "odd_vs_even_db": 4.3,
+     "half_vs_whole_db": -28.5,
+     "verdict": "WARN"
+    },
+    {
+     "sample": "Samples_basses-trm-ds1.wav",
+     "note": 27,
+     "seconds_used": 0.7,
+     "pe02_cents": 19.0,
+     "yin_cents": 1220.2,
+     "odd_vs_even_db": -6.8,
+     "half_vs_whole_db": -25.3,
+     "verdict": "미확인: 두 방법이 어긋남"
+    },
+    {
+     "sample": "Samples_basses-trm-ds2.wav",
+     "note": 39,
+     "seconds_used": 0.7,
+     "pe02_cents": -39.3,
+     "yin_cents": -39.3,
+     "odd_vs_even_db": 8.9,
+     "half_vs_whole_db": -24.2,
+     "verdict": "FAIL"
+    },
+    {
+     "sample": "Samples_basses-trm-ds3.wav",
+     "note": 51,
+     "seconds_used": 0.7,
+     "pe02_cents": 6.6,
+     "yin_cents": 6.6,
+     "odd_vs_even_db": 4.8,
+     "half_vs_whole_db": -24.0,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-trm-fs1.wav",
+     "note": 30,
+     "seconds_used": 0.7,
+     "pe02_cents": 12.2,
+     "yin_cents": 27.3,
+     "odd_vs_even_db": -3.7,
+     "half_vs_whole_db": -18.8,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-trm-fs2.wav",
+     "note": 42,
+     "seconds_used": 0.7,
+     "pe02_cents": -2.2,
+     "yin_cents": -2.2,
+     "odd_vs_even_db": 10.8,
+     "half_vs_whole_db": -33.7,
+     "verdict": "PASS"
+    },
+    {
+     "sample": "Samples_basses-trm-fs3.wav",
+     "note": 54,
+     "seconds_used": 0.7,
+     "pe02_cents": 20.3,
+     "yin_cents": 20.3,
+     "odd_vs_even_db": 4.3,
+     "half_vs_whole_db": -16.8,
+     "verdict": "WARN"
+    }
+   ]
+  }
+ }
+}

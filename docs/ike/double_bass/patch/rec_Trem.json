@@ -1,0 +1,256 @@
+{
+ "schema": "ike.pitch_recordings.v1",
+ "patch": "ContrabassTrem.sfz",
+ "patch_sha256": "4afd9d13b74fe60830e9b701825d914c87d4d9dc17f99ef8b502ec89f3147908",
+ "script": "docs/ike/tools/ike_pitch_recordings.py",
+ "script_sha256": "7392a9e07cb6b4b8b1bf54fb1da31815ae774ebaba9bf2926bf2ebbd4f9eb8ea",
+ "pitch_script_sha256": "771504417ff343c6a84b2320e17116bb81a1598176a38de82614eab38343402c",
+ "within_cents": 50,
+ "recordings": 16,
+ "right": {
+  "pe02": 11,
+  "loud": 10
+ },
+ "rows": [
+  {
+   "sample": "BKCtbss_Trem_B2_v1_rr1.wav",
+   "pitch_keycenter": 59,
+   "seconds": 7.21,
+   "pe02": {
+    "cents": -19.5,
+    "score": 0.426,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -19.8,
+    "score": 0.386,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_B2_v2_rr1.wav",
+   "pitch_keycenter": 59,
+   "seconds": 7.34,
+   "pe02": {
+    "cents": 10.8,
+    "score": 0.454,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 10.7,
+    "score": 0.456,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_C1_v1_rr1.wav",
+   "pitch_keycenter": 36,
+   "seconds": 9.29,
+   "pe02": {
+    "cents": 12.9,
+    "score": 0.249,
+    "fundamental_db": -5.1
+   },
+   "loud": {
+    "cents": 19.4,
+    "score": 0.399,
+    "fundamental_db": -7.5
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_C1_v2_rr1.wav",
+   "pitch_keycenter": 36,
+   "seconds": 8.74,
+   "pe02": {
+    "cents": 14.6,
+    "score": 0.529,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 16.3,
+    "score": 0.684,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_E0_v1_rr1.wav",
+   "pitch_keycenter": 28,
+   "seconds": 10.64,
+   "pe02": {
+    "cents": -630.6,
+    "score": 0.105,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -174.5,
+    "score": 0.084,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_E0_v2_rr1.wav",
+   "pitch_keycenter": 28,
+   "seconds": 7.9,
+   "pe02": {
+    "cents": -1.0,
+    "score": 0.028,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -681.0,
+    "score": 0.015,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_E1_v1_rr1.wav",
+   "pitch_keycenter": 40,
+   "seconds": 7.3,
+   "pe02": {
+    "cents": 46.6,
+    "score": 0.152,
+    "fundamental_db": -11.8
+   },
+   "loud": {
+    "cents": 47.4,
+    "score": 0.154,
+    "fundamental_db": -11.8
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_E1_v2_rr1.wav",
+   "pitch_keycenter": 40,
+   "seconds": 7.06,
+   "pe02": {
+    "cents": 23.9,
+    "score": 0.079,
+    "fundamental_db": -11.1
+   },
+   "loud": {
+    "cents": 22.7,
+    "score": 0.074,
+    "fundamental_db": -11.3
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_E2_v1_rr1.wav",
+   "pitch_keycenter": 52,
+   "seconds": 7.09,
+   "pe02": {
+    "cents": -38.0,
+    "score": 0.171,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -37.7,
+    "score": 0.137,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_E2_v2_rr1.wav",
+   "pitch_keycenter": 52,
+   "seconds": 7.54,
+   "pe02": {
+    "cents": -43.1,
+    "score": 0.106,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -43.5,
+    "score": 0.107,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_G#1_v1_rr1.wav",
+   "pitch_keycenter": 44,
+   "seconds": 6.39,
+   "pe02": {
+    "cents": 0.2,
+    "score": 0.09,
+    "fundamental_db": -2.6
+   },
+   "loud": {
+    "cents": -3.2,
+    "score": 0.099,
+    "fundamental_db": -2.4
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_G#1_v2_rr1.wav",
+   "pitch_keycenter": 44,
+   "seconds": 8.02,
+   "pe02": {
+    "cents": -10.2,
+    "score": 0.31,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -11.4,
+    "score": 0.235,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_G#2_v1_rr1.wav",
+   "pitch_keycenter": 56,
+   "seconds": 6.12,
+   "pe02": {
+    "cents": -2542.9,
+    "score": 0.277,
+    "fundamental_db": -9.0
+   },
+   "loud": {
+    "cents": -97.9,
+    "score": 0.314,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_G#2_v2_rr1.wav",
+   "pitch_keycenter": 56,
+   "seconds": 7.22,
+   "pe02": {
+    "cents": -98.8,
+    "score": 0.21,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": -98.8,
+    "score": 0.209,
+    "fundamental_db": 0.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_G0_v1_rr1.wav",
+   "pitch_keycenter": 31,
+   "seconds": 6.11,
+   "pe02": {
+    "cents": -637.4,
+    "score": 0.195,
+    "fundamental_db": -120.0
+   },
+   "loud": {
+    "cents": -637.5,
+    "score": 0.197,
+    "fundamental_db": -120.0
+   }
+  },
+  {
+   "sample": "BKCtbss_Trem_G0_v2_rr1.wav",
+   "pitch_keycenter": 31,
+   "seconds": 6.82,
+   "pe02": {
+    "cents": 1272.1,
+    "score": 0.824,
+    "fundamental_db": 0.0
+   },
+   "loud": {
+    "cents": 1272.0,
+    "score": 0.822,
+    "fundamental_db": 0.0
+   }
+  }
+ ]
+}

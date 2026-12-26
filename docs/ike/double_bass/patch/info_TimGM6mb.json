@@ -1,0 +1,105 @@
+{
+ "file": "/usr/share/sounds/sf2/TimGM6mb.sf2",
+ "sha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+ "bank": 0,
+ "program": 43,
+ "preset": "Contrabass",
+ "font_info": {
+  "INAM": "TimGM6mb1.sf2"
+ },
+ "samples": 4,
+ "sample_names": [
+  "Arco Cello D6",
+  "Contra Bass D2",
+  "Contra Bass F#2",
+  "Contra Bass F#4"
+ ],
+ "keys": [
+  0,
+  108
+ ],
+ "velocity_layers": 1,
+ "looped_regions": 5,
+ "regions": [
+  {
+   "instrument": "Contrabass",
+   "sample": "Contra Bass D2",
+   "keys": [
+    0,
+    40
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 50,
+   "rate": 44100,
+   "seconds": 0.09,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Contra Bass F#2",
+   "keys": [
+    41,
+    73
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 54,
+   "rate": 44100,
+   "seconds": 0.12,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Contra Bass F#4",
+   "keys": [
+    74,
+    88
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Contra Bass F#4",
+   "keys": [
+    89,
+    96
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Arco Cello D6",
+   "keys": [
+    97,
+    108
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.01,
+   "looped": true
+  }
+ ]
+}

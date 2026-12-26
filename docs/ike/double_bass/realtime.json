@@ -1,0 +1,114 @@
+{
+ "schema": "ike.realtime_dropout.v1",
+ "script": "docs/ike/tools/ike_realtime_dropout.py",
+ "note": "측정만. 가상 장치, 리눅스 컨테이너. 실제 오디오 장치는 미검증",
+ "patches": {
+  "ContrabassSusVB": {
+   "patch_sha256": "f99fd524c8558f3da235b240c40ed9854a1bbf4fa299cb0ec44b5b32c967291f",
+   "idle": {
+    "recordings": 6,
+    "with_dropout": 0,
+    "windows_compared": 10,
+    "runs": [
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     }
+    ]
+   },
+   "loaded": {
+    "recordings": 12,
+    "with_dropout": 0,
+    "windows_compared": 10,
+    "runs": [
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     },
+     {
+      "windows_over_3db": 0,
+      "worst_drop_db": 0.0,
+      "deadline_misses": 0
+     }
+    ]
+   }
+  }
+ }
+}

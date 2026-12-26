@@ -1,0 +1,141 @@
+{
+ "schema": "ike.overlap.v1",
+ "words": 9,
+ "note": "같은 문장이 있으면 어느 쪽이 먼저인지와 관계없이 독립 출처 하나로 센다",
+ "rows": [
+  {
+   "a": "hug_bass_bowing",
+   "b": "st_02b",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "a measured tremolo subdivides the beat accurately according to the number of bars through the note stem"
+   ]
+  },
+  {
+   "a": "hugm_bowing",
+   "b": "st_02b",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "a measured tremolo subdivides the beat accurately according to the number of bars through the note stem"
+   ]
+  },
+  {
+   "a": "hug_bass_lefthand",
+   "b": "st_02a",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "essentially an expressive device which was very popular in the 19th and early 20th centuries"
+   ]
+  },
+  {
+   "a": "hugm_lefthand",
+   "b": "st_02a",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "essentially an expressive device which was very popular in the 19th and early 20th centuries"
+   ]
+  },
+  {
+   "a": "hug_bass_lefthand",
+   "b": "st_02b",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "a rapid alteration between two pitches either a tone major trill or a semitone minor trill apart"
+   ]
+  },
+  {
+   "a": "hugm_lefthand",
+   "b": "st_02b",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "a rapid alteration between two pitches either a tone major trill or a semitone minor trill apart"
+   ]
+  },
+  {
+   "a": "hug_bass_muteharmonics",
+   "b": "st_02b",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "which is placed on the bridge and the sliding"
+   ]
+  },
+  {
+   "a": "hugm_mute",
+   "b": "st_02b",
+   "groups": [
+    "philharmonia",
+    "stevens"
+   ],
+   "runs": [
+    "there are two types of mute the wooden mute which is placed on the bridge and the sliding",
+    "mute which is permanently attached to the strings be sure to allow sufficient time for the player tp put on or take off a mute"
+   ]
+  },
+  {
+   "a": "hug_bass_range",
+   "b": "mymt_strings",
+   "groups": [
+    "philharmonia",
+    "mymusictheory"
+   ],
+   "runs": [
+    "the double bass sounds an octave lower than written"
+   ]
+  },
+  {
+   "a": "hugm_range",
+   "b": "mymt_strings",
+   "groups": [
+    "philharmonia",
+    "mymusictheory"
+   ],
+   "runs": [
+    "the double bass sounds an octave lower than written"
+   ]
+  },
+  {
+   "a": "st_02a",
+   "b": "wiki_Double_stop",
+   "groups": [
+    "stevens",
+    "wikipedia"
+   ],
+   "runs": [
+    "the technique of playing two notes simultaneously on a",
+    "in performing a double stop two separate strings are bowed or plucked simultaneously although the term itself suggests these strings are to be fingered stopped in practice one or both strings may be open a triple stop is the same technique applied to three strings a quadruple stop applies to four strings double triple and quadruple stopping are collectively known as multiple stopping"
+   ]
+  },
+  {
+   "a": "unsw_harm",
+   "b": "wiki_Pizzicato",
+   "groups": [
+    "unsw",
+    "wikipedia"
+   ],
+   "runs": [
+    "it drives all of the resonances of the string at exactly harmonic ratios even if it has to drive them slightly off their natural frequency"
+   ]
+  }
+ ]
+}

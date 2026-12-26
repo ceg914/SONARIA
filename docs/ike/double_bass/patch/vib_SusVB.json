@@ -1,0 +1,290 @@
+{
+ "schema": "ike.vibrato.v1",
+ "test": "PE-14",
+ "patch": "ContrabassSusVB.sfz",
+ "patch_sha256": "f99fd524c8558f3da235b240c40ed9854a1bbf4fa299cb0ec44b5b32c967291f",
+ "script": "docs/ike/tools/ike_vibrato.py",
+ "script_sha256": "c0da089d12ec4c13483b39dc5009e2cb58135803c36bc5068793e64e6af54b44",
+ "thresholds": {
+  "present_extent_cents": 8.0,
+  "absent_extent_cents": 4.0,
+  "share": 0.5,
+  "band_hz": [
+   3.0,
+   10.0
+  ]
+ },
+ "summary": {
+  "SusVib": {
+   "recordings": 26,
+   "present": 1,
+   "absent": 16,
+   "unclear": 9,
+   "too_short": 0,
+   "median_rate_hz": 3.0,
+   "median_extent_cents": 12.4
+  }
+ },
+ "rows": [
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_A#0_v1_rr1.wav",
+   "pitch_keycenter": 34,
+   "verdict": "absent",
+   "rate_hz": 3.6,
+   "extent_cents": 1.1,
+   "share": 0.36,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_A#0_v3_rr1.wav",
+   "pitch_keycenter": 34,
+   "verdict": "absent",
+   "rate_hz": 4.4,
+   "extent_cents": 1.3,
+   "share": 0.28,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_A1_v1_rr1.wav",
+   "pitch_keycenter": 45,
+   "verdict": "absent",
+   "rate_hz": 3.5,
+   "extent_cents": 1.8,
+   "share": 0.29,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_A1_v3_rr1.wav",
+   "pitch_keycenter": 45,
+   "verdict": "absent",
+   "rate_hz": 3.8,
+   "extent_cents": 1.9,
+   "share": 0.21,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_B2_v1_rr1.wav",
+   "pitch_keycenter": 59,
+   "verdict": "absent",
+   "rate_hz": 3.2,
+   "extent_cents": 3.3,
+   "share": 0.6,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_B2_v3_rr1.wav",
+   "pitch_keycenter": 59,
+   "verdict": "unclear",
+   "rate_hz": 3.5,
+   "extent_cents": 6.3,
+   "share": 0.17,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_C#2_v1_rr1.wav",
+   "pitch_keycenter": 49,
+   "verdict": "absent",
+   "rate_hz": 3.5,
+   "extent_cents": 1.9,
+   "share": 0.64,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_C#2_v3_rr1.wav",
+   "pitch_keycenter": 49,
+   "verdict": "unclear",
+   "rate_hz": 3.0,
+   "extent_cents": 5.7,
+   "share": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_C1_v1_rr1.wav",
+   "pitch_keycenter": 36,
+   "verdict": "absent",
+   "rate_hz": 3.5,
+   "extent_cents": 3.2,
+   "share": 0.49,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_C1_v3_rr1.wav",
+   "pitch_keycenter": 36,
+   "verdict": "absent",
+   "rate_hz": 4.1,
+   "extent_cents": 3.9,
+   "share": 0.92,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_D1_v1_rr1.wav",
+   "pitch_keycenter": 38,
+   "verdict": "present",
+   "rate_hz": 3.0,
+   "extent_cents": 12.4,
+   "share": 0.64,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_D1_v3_rr1.wav",
+   "pitch_keycenter": 38,
+   "verdict": "unclear",
+   "rate_hz": 5.5,
+   "extent_cents": 7.0,
+   "share": 0.31,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_E1_v1_rr1.wav",
+   "pitch_keycenter": 40,
+   "verdict": "absent",
+   "rate_hz": 9.3,
+   "extent_cents": 1.3,
+   "share": 0.1,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_E1_v3_rr1.wav",
+   "pitch_keycenter": 40,
+   "verdict": "absent",
+   "rate_hz": 4.2,
+   "extent_cents": 3.6,
+   "share": 0.33,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_E2_v1_rr1.wav",
+   "pitch_keycenter": 52,
+   "verdict": "absent",
+   "rate_hz": 3.0,
+   "extent_cents": 2.1,
+   "share": 0.88,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_E2_v3_rr1.wav",
+   "pitch_keycenter": 52,
+   "verdict": "absent",
+   "rate_hz": 3.7,
+   "extent_cents": 3.8,
+   "share": 0.9,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_F#0_v1_rr1.wav",
+   "pitch_keycenter": 30,
+   "verdict": "absent",
+   "rate_hz": 3.1,
+   "extent_cents": 1.1,
+   "share": 0.3,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_F#0_v3_rr1.wav",
+   "pitch_keycenter": 30,
+   "verdict": "absent",
+   "rate_hz": 3.6,
+   "extent_cents": 4.0,
+   "share": 0.34,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_F#1_v1_rr1.wav",
+   "pitch_keycenter": 42,
+   "verdict": "absent",
+   "rate_hz": 6.5,
+   "extent_cents": 1.5,
+   "share": 0.36,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_F#1_v3_rr1.wav",
+   "pitch_keycenter": 42,
+   "verdict": "unclear",
+   "rate_hz": 6.5,
+   "extent_cents": 4.4,
+   "share": 0.31,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_G#1_v1_rr1.wav",
+   "pitch_keycenter": 44,
+   "verdict": "absent",
+   "rate_hz": 6.1,
+   "extent_cents": 1.7,
+   "share": 0.35,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_G#1_v3_rr1.wav",
+   "pitch_keycenter": 44,
+   "verdict": "unclear",
+   "rate_hz": 4.1,
+   "extent_cents": 5.0,
+   "share": 0.43,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_G#2_v1_rr1.wav",
+   "pitch_keycenter": 56,
+   "verdict": "unclear",
+   "rate_hz": 3.4,
+   "extent_cents": 7.1,
+   "share": 0.64,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_G#2_v3_rr1.wav",
+   "pitch_keycenter": 56,
+   "verdict": "unclear",
+   "rate_hz": 3.0,
+   "extent_cents": 9.8,
+   "share": 0.36,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_G0_v1_rr1.wav",
+   "pitch_keycenter": 31,
+   "verdict": "unclear",
+   "rate_hz": 5.3,
+   "extent_cents": 5.6,
+   "share": 0.32,
+   "seconds": 3.0
+  },
+  {
+   "folder": "SusVib",
+   "sample": "BKCtbss_SusVib_G0_v3_rr1.wav",
+   "pitch_keycenter": 31,
+   "verdict": "unclear",
+   "rate_hz": 3.0,
+   "extent_cents": 9.2,
+   "share": 0.36,
+   "seconds": 3.0
+  }
+ ]
+}

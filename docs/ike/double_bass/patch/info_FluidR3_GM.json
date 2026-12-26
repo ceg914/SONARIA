@@ -1,0 +1,2343 @@
+{
+ "file": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+ "sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+ "bank": 0,
+ "program": 43,
+ "preset": "Contrabass",
+ "font_info": {
+  "INAM": "Fluid R3 GM",
+  "IENG": "Frank Wen",
+  "ICOP": "Frank Wen 2000-2002, 2008; Toby Smithe 2008"
+ },
+ "samples": 16,
+ "sample_names": [
+  "Bass B2(L)",
+  "Bass B2(R)",
+  "Bass B3(L)",
+  "Bass B3(R)",
+  "Bass D3(L)",
+  "Bass D3(R)",
+  "Bass D4(L)",
+  "Bass D4(R)",
+  "Bass F2(L)",
+  "Bass F2(R)",
+  "Bass F3(L)",
+  "Bass F3(R)",
+  "Bass G#2(L)",
+  "Bass G#2(R)",
+  "Bass G#3(L)",
+  "Bass G#3(R)"
+ ],
+ "keys": [
+  0,
+  57
+ ],
+ "velocity_layers": 1,
+ "looped_regions": 144,
+ "regions": [
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(L)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F2(R)",
+   "keys": [
+    0,
+    29
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.2,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(L)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#2(R)",
+   "keys": [
+    30,
+    32
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.01,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(L)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B2(R)",
+   "keys": [
+    33,
+    35
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.07,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(L)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D3(R)",
+   "keys": [
+    36,
+    38
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.11,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(L)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass F3(R)",
+   "keys": [
+    39,
+    41
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.97,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(L)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass G#3(R)",
+   "keys": [
+    42,
+    44
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 1.21,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(L)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass B3(R)",
+   "keys": [
+    45,
+    48
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.99,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(L)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  },
+  {
+   "instrument": "Contrabass",
+   "sample": "Bass D4(R)",
+   "keys": [
+    49,
+    57
+   ],
+   "velocities": [
+    0,
+    127
+   ],
+   "root": 60,
+   "rate": 44100,
+   "seconds": 0.86,
+   "looped": true
+  }
+ ]
+}

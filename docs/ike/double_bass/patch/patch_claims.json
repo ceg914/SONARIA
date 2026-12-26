@@ -1,0 +1,212 @@
+{
+ "schema": "ike.patch_claims.v1",
+ "date": "2026-12-26",
+ "status": "측정값. 청취는 아직 하지 않음",
+ "note": "음원의 이야기다. 악기 지식의 근거로 쓰지 않는다",
+ "license": {
+  "vsco": "CC0 1.0",
+  "sonatina": "CC Sampling Plus 1.0",
+  "fluidr3": "MIT",
+  "timgm": "GPL-2"
+ },
+ "sources": {
+  "vsco": "6dd651d (SFZ 브랜치)",
+  "sonatina": "825e240",
+  "gm": "Debian fluid-soundfont-gm, timgm6mb-soundfont"
+ },
+ "results": [
+  "BassSoloPizzicato.json",
+  "BassSoloSustain.json",
+  "BassesPizzicato.json",
+  "BassesSustain.json",
+  "BassesSustain_first_run.json",
+  "BassesTremolo.json",
+  "bp_BassSoloSustain.json",
+  "bp_BassesSustain.json",
+  "bp_BassesSustain_first_run.json",
+  "bp_BassesTremolo.json",
+  "bp_FluidR3_GM.json",
+  "bp_Pizz.json",
+  "bp_Spic.json",
+  "bp_SusNV.json",
+  "bp_SusVB.json",
+  "bp_TimGM6mb.json",
+  "bp_Trem.json",
+  "gap_Pizz.json",
+  "gap_Spic.json",
+  "info_FluidR3_GM.json",
+  "info_TimGM6mb.json",
+  "pitch_judge.json",
+  "rec_Pizz.json",
+  "rec_Spic.json",
+  "rec_SusNV.json",
+  "rec_SusVB.json",
+  "rec_Trem.json",
+  "vib_SusNV.json",
+  "vib_SusVB.json",
+  "vsco_ks.json"
+ ],
+ "claims": [
+  {
+   "id": "DBS-P-001",
+   "layer": "patch",
+   "statement": "Contrabass-KS.sfz의 연주 건반은 24~60번이고 입력한 번호가 나는 음이다. 84~88번은 음이 아니라 주법을 고르는 키스위치다. 84번이 지속음(처음 상태), 85번이 비브라토라고 적힌 지속음, 86번이 트레몰로, 87번이 스피카토, 88번이 피치카토다.",
+   "measured_in": [
+    "vsco_ks.json"
+   ],
+   "limits": "실제 악기의 음역이 아니다"
+  },
+  {
+   "id": "DBS-P-002",
+   "layer": "patch",
+   "statement": "VSCO의 독주 콘트라베이스에는 24~27번(C1~E♭1)의 소리가 들어 있다. 익스텐션이 없는 표준 4현에는 없는 음이다(DBS-I-004). 익스텐션을 단 악기를 녹음했는지, 다른 녹음을 옮긴 것인지는 파일에 적혀 있지 않다.",
+   "measured_in": [
+    "vsco_ks.json",
+    "pitch_judge.json"
+   ],
+   "limits": "소리가 난다고 표준 악기로 연주할 수 있는 것이 아니다"
+  },
+  {
+   "id": "DBS-P-003",
+   "layer": "patch",
+   "statement": "VSCO의 다섯 주법에 루프가 없다. 세기 층은 둘이고 경계는 velocity 62와 63 사이다. 같은 음의 변주는 스피카토와 피치카토에만 둘씩 있고 무작위로 고른다.",
+   "measured_in": [
+    "vsco_ks.json",
+    "gap_Spic.json",
+    "gap_Pizz.json"
+   ],
+   "limits": "변주를 고르는 빈틈에서 무음이 된 일은 시험한 범위에서 0번이다"
+  },
+  {
+   "id": "DBS-P-004",
+   "layer": "patch",
+   "statement": "VSCO에서 비브라토라고 적힌 지속음 녹음 26개 가운데 계산으로 비브라토가 잡힌 것은 1개다. 16개는 없음, 9개는 불명이다.",
+   "measured_in": [
+    "vib_SusVB.json"
+   ],
+   "limits": "계산의 기준이다. 귀로 들은 결과가 아니다"
+  },
+  {
+   "id": "DBS-P-005",
+   "layer": "patch",
+   "statement": "Sonatina의 더블베이스는 독주 지속음·피치카토, 합주 지속음·피치카토·트레몰로다. 지속음과 트레몰로에는 루프가 있고 피치카토는 녹음 둘을 번갈아 쓴다. 라이선스는 CC Sampling Plus 1.0이다.",
+   "measured_in": [
+    "BassSoloSustain.json",
+    "BassSoloPizzicato.json",
+    "BassesSustain.json",
+    "BassesPizzicato.json",
+    "BassesTremolo.json"
+   ],
+   "limits": "VSCO와 라이선스가 다르다. 제품에 넣을지는 정해지지 않았다"
+  },
+  {
+   "id": "DBS-P-006",
+   "layer": "patch",
+   "statement": "Sonatina 합주 피치카토의 둘째 변주(rr2) 녹음 13개는 모두 적힌 음보다 52~147센트 높게 나왔다. 10개는 94센트를 넘어 반음에 가깝다. 첫째 변주에서 35센트를 넘은 것은 1개다.",
+   "measured_in": [
+    "pitch_judge.json"
+   ],
+   "limits": "두 계산법이 서로 맞았다. 원본 SFZ의 기준 음 번호를 그대로 쓴 값이다. 귀로 확인하지 않았다"
+  },
+  {
+   "id": "DBS-E-001",
+   "layer": "engine",
+   "statement": "VSCO의 두 지속음은 velocity 100에서 평균율과 6센트 안이다.",
+   "measured_in": [
+    "vsco_ks.json"
+   ],
+   "limits": "28번과 40번의 녹음 하나씩은 두 계산법이 어긋나 녹음 단위로는 미확인이다"
+  },
+  {
+   "id": "DBS-E-002",
+   "layer": "engine",
+   "statement": "VSCO 트레몰로·스피카토·피치카토에는 20센트 넘게 어긋난 자리가 있다. 트레몰로는 54~57번이 96~99센트 낮다. 피치카토 36번은 39.5센트, 스피카토 30번은 48.5센트 낮다.",
+   "measured_in": [
+    "vsco_ks.json",
+    "pitch_judge.json"
+   ],
+   "limits": "velocity 100의 값이다. 트레몰로의 28·30~32번처럼 계산법이 어긋나거나 함께 옥타브쯤 벗어난 자리는 조율이 틀렸다고 하지 않고 미확인으로 둔다"
+  },
+  {
+   "id": "DBS-E-003",
+   "layer": "engine",
+   "statement": "VSCO 지속음은 계속 눌러도 8.0~15.2초, 트레몰로는 6.3~8.6초 뒤 소리가 끝난다. 26·42·57번에서 쟀고 낮은 건반이 더 길다.",
+   "measured_in": [
+    "vsco_ks.json",
+    "bp_SusNV.json",
+    "bp_SusVB.json",
+    "bp_Trem.json"
+   ],
+   "limits": "녹음의 길이다. 한 활의 길이가 아니다"
+  },
+  {
+   "id": "DBS-E-004",
+   "layer": "engine",
+   "statement": "VSCO에서 세게 칠수록 작아지는 자리가 있다. 비브라토 없는 지속음은 세기 층이 바뀔 때 가장 크게 9.62 dB, 피치카토는 5.88 dB, 스피카토는 3.09 dB 작아진다.",
+   "measured_in": [
+    "vsco_ks.json"
+   ],
+   "limits": "명세가 고른 세 건반의 값이다"
+  },
+  {
+   "id": "DBS-E-005",
+   "layer": "engine",
+   "statement": "VSCO의 이웃한 건반 크기 차는 velocity 100에서 최대 지속음 10.1 dB(42~43번), 비브라토 지속음 11.3 dB(46~47번), 트레몰로 15.1 dB(41~42번), 스피카토 12.7 dB(42~43번), 피치카토 12.5 dB(36~37번)다.",
+   "measured_in": [
+    "vsco_ks.json"
+   ],
+   "limits": "소리의 크기를 계산한 값이다. 거슬리는지는 들어 봐야 안다"
+  },
+  {
+   "id": "DBS-E-006",
+   "layer": "engine",
+   "statement": "VSCO 지속음은 누르는 동안 CC11과 CC7로 크기만 바뀐다(127에서 40으로 20.1 dB). CC1은 반응이 없다. 두 음을 겹쳐도 레가토로 이어지지 않는다.",
+   "measured_in": [
+    "bp_SusNV.json",
+    "bp_SusVB.json"
+   ],
+   "limits": "sfizz에서 쟀다"
+  },
+  {
+   "id": "DBS-E-007",
+   "layer": "engine",
+   "statement": "VSCO의 발음 시작은 velocity 100에서 주법마다 중앙값 5.5~8.8 ms다. 가장 늦은 것은 트레몰로의 88.6 ms다.",
+   "measured_in": [
+    "vsco_ks.json"
+   ],
+   "limits": "가장 큰 값의 -20 dB에 닿는 때다"
+  },
+  {
+   "id": "DBS-E-008",
+   "layer": "engine",
+   "statement": "VSCO 지속음과 트레몰로는 같은 음을 되풀이하면 같은 파형이 나온다. 125 ms 간격의 반복은 모두 소리가 났다.",
+   "measured_in": [
+    "vsco_ks.json"
+   ],
+   "limits": "실제 연주자가 그 빠르기로 켤 수 있다는 뜻이 아니다"
+  },
+  {
+   "id": "DBS-E-009",
+   "layer": "engine",
+   "statement": "Sonatina 독주·합주 지속음은 누르는 동안 소리가 이어진다. 세기와 CC11, CC7, CC1은 크기만 바꾸고 음색은 그대로다. 독주 지속음의 26~28번은 35센트쯤 높다.",
+   "measured_in": [
+    "bp_BassSoloSustain.json",
+    "bp_BassesSustain.json",
+    "BassSoloSustain.json"
+   ],
+   "limits": "26~28번은 27번 녹음 하나를 옮겨 쓴다"
+  },
+  {
+   "id": "DBS-E-010",
+   "layer": "engine",
+   "statement": "GM 음원의 43번(Contrabass)은 FluidR3와 TimGM6mb 모두 누르는 동안 소리가 이어지고 세기를 바꿔도 음색이 그대로다. FluidR3는 58번부터 소리가 없다.",
+   "measured_in": [
+    "bp_FluidR3_GM.json",
+    "bp_TimGM6mb.json",
+    "info_FluidR3_GM.json",
+    "info_TimGM6mb.json"
+   ],
+   "limits": "비교용이다. 측정한 28~60번 안에서 하는 말이다"
+  }
+ ]
+}
