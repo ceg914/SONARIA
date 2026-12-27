@@ -712,6 +712,56 @@
    "verdict": "PASS",
    "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
    "note": "마지막 기록과 보고 전. 목표와 비교하면 92,311 초과"
+  },
+  {
+   "id": "synth_32voices_block_p99",
+   "unit": "ms",
+   "samples": 4000,
+   "baseline": 5.333,
+   "value": 0.373,
+   "verdict": "PASS",
+   "evidence": "docs/STEP_5_REPORT.md",
+   "note": "바람 프리셋, 256프레임, 오프라인. 최대 0.424"
+  },
+  {
+   "id": "synth_alias_worst",
+   "unit": "dB",
+   "samples": 6,
+   "baseline": -60,
+   "value": null,
+   "verdict": "PASS",
+   "evidence": "docs/STEP_5_REPORT.md",
+   "note": "6개 모두 -60 미만으로 판정만 했다. 값은 따로 적지 않았다"
+  },
+  {
+   "id": "render_hash_match_59bf2fd",
+   "unit": "count",
+   "samples": 24,
+   "baseline": 24,
+   "value": 24,
+   "verdict": "PASS",
+   "evidence": "docs/STEP_5_REPORT.md",
+   "note": "S1 기준과 비교"
+  },
+  {
+   "id": "sanitizer_reports_59bf2fd",
+   "unit": "count",
+   "samples": 12,
+   "baseline": 0,
+   "value": 0,
+   "verdict": "PASS",
+   "evidence": "docs/STEP_5_REPORT.md",
+   "note": "TSan 6개, ASan+UBSan 6개, 각 1회"
+  },
+  {
+   "id": "usage_new_tokens_session5",
+   "unit": "tokens",
+   "samples": 1,
+   "baseline": 450000,
+   "value": 340906,
+   "verdict": "PASS",
+   "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
+   "note": "마지막 기록과 보고 전. 목표와 비교하면 90,906 초과"
   }
  ]
 }

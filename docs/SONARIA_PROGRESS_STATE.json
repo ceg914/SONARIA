@@ -3,7 +3,7 @@
  "updated": "2026-12-27",
  "branch": "claude/great-goodall-dmc1fl",
  "start_commit": "4229485",
- "last_verified_commit": "dd04954",
+ "last_verified_commit": "59bf2fd",
  "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
  "items": {
   "E-01": "BLOCKED",
@@ -13,7 +13,7 @@
   "E-05": "PASS",
   "E-06": "PASS",
   "E-07": "PASS",
-  "E-08": "PARTIAL(ASan 재실행, TSan·UBSan은 S1.1 결과)",
+  "E-08": "PASS(TSan·ASan+UBSan, 네이티브 시험)",
   "E-09": "PASS",
   "E-10": "PENDING_APPROVAL",
   "3-01": "PASS",
@@ -53,13 +53,13 @@
   "5-02": "PASS",
   "5-03": "PASS",
   "5-04": "PASS",
-  "5-05": "NOT_RUN",
-  "5-06": "NOT_RUN",
-  "5-07": "NOT_RUN",
-  "5-08": "NOT_RUN",
-  "5-09": "NOT_RUN",
-  "5-10": "NOT_RUN",
-  "5-11": "NOT_RUN"
+  "5-05": "PASS(합성 SFZ)",
+  "5-06": "PASS",
+  "5-07": "PASS(트랙 음량·팬)",
+  "5-08": "PASS(청취 안 함)",
+  "5-09": "PARTIAL",
+  "5-10": "PARTIAL",
+  "5-11": "PASS"
  },
  "new_failures": [],
  "known_failures": {
@@ -76,19 +76,19 @@
   ]
  },
  "next": {
-  "item": "5-05",
-  "what": "새 엔진 코드의 TSan·UBSan과 24개 렌더 비교, 이어서 아티큘레이션(5-05), 휴머나이즈(5-06), 자동화(5-07)",
+  "item": "STEP-6",
+  "what": "59bf2fd의 Windows CI 확인, 이어서 STEP 6. 5-09는 슬랩·팝·하모닉스 음원, 5-10은 STEP 8 리버브가 있어야 마친다",
   "first_command": "gh api \"repos/ceg914/sonaria/actions/runs?branch=claude/great-goodall-dmc1fl&per_page=2\""
  },
  "usage": {
-  "new_tokens_measured": 342311,
+  "new_tokens_measured": 340906,
   "limits": {
    "target": 250000,
    "stop": 350000,
    "cap": 450000
   },
   "cap_exceeded_by": 0,
-  "stop_reason": "목표를 넘었고 다음 항목을 검증까지 마치면 중단선을 넘는다",
+  "stop_reason": "목표를 넘었고 STEP 6 항목을 검증까지 마치면 중단선을 넘는다",
   "previous_sessions": [
    {
     "new_tokens_measured": 575447,
@@ -121,11 +121,21 @@
     },
     "cap_exceeded_by": 0,
     "stop_reason": "목표를 넘었고 4-07을 검증까지 마치면 중단선을 넘는다"
+   },
+   {
+    "new_tokens_measured": 361621,
+    "limits": {
+     "target": 250000,
+     "stop": 350000,
+     "cap": 450000
+    },
+    "cap_exceeded_by": 0,
+    "stop_reason": "목표를 넘었고 다음 항목을 검증까지 마치면 중단선을 넘는다. 인계 직전 실측"
    }
   ]
  },
  "verification": {
-  "linux_local": "dd04954: STEP 0~5 통과. S2-09a만 실패",
-  "ci": "dd04954의 CI는 보지 못했다. 마지막으로 확인한 CI는 d7d7619이고 실패는 이전 목록과 같다"
+  "linux_local": "59bf2fd: STEP 0~5 통과. S2-09a만 실패",
+  "ci": "59bf2fd의 Linux CI는 이전 목록의 실패 3개만. Windows CI는 보지 못했다"
  }
 }
