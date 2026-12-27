@@ -349,12 +349,40 @@ def spans_to_events(spans: list, ti: int) -> EventArrays:
                        np.repeat(a[:, 2], 2).astype(np.uint8), vel)
 
 
+CONTROL_REST = {"bend": 0, "cc1": 0, "cc2": 0, "cc11": 127, "cc64": 0, "cc65": 0, "cc66": 0, "cc67": 0, "cc68": 0}   # 클립이 끝나면 돌아갈 값
+
+
+def control_events(clip, ti: int) -> list[tuple]:
+    """클립의 CC·벤드 → 엔진 이벤트. 페달(CC64)은 64를 경계로 0과 127로 정리한다. sfizz는 1부터, FluidSynth는 64부터 밟은 것으로
+    보기 때문이다(TD-54, AD-45). 클립 끝 직전에 쉬는 값으로 돌려 다음 클립에 남지 않게 한다."""
+    out = []
+    for x in clip.controls:
+        bend, prev = x.target == "bend", None
+        num = 0 if bend else int(x.target[2:])
+        rest = CONTROL_REST.get(x.target)
+
+        def put(tick, v):
+            out.append((tick, ti, "bend", 0, 0, 0, v) if bend else (tick, ti, "cc", 0, num, v, 0))
+
+        for q in x.points:
+            if q.tick >= clip.length_tick:
+                break
+            v = (127 if q.value >= 64 else 0) if x.target == "cc64" else q.value
+            if v != prev:
+                put(clip.start_tick + q.tick, v)
+                prev = v
+        if prev is not None and rest is not None and prev != rest:
+            put(clip.start_tick + clip.length_tick - 1, rest)
+    return out
+
+
 def compile_clip_events(doc, clip, ti: int, ix: Index | None, tm: TempoMap, note_ids=None, cache: dict | None = None,
                         recompute=None) -> EventArrays:
     """클립 하나의 음표 이벤트. 엔진 트랙 번호 ti. note_ids를 주면 색인 대신 그 목록을 쓴다.
     cache·recompute는 clip_spans 참고. 실시간 재생과 내보내기가 같은 함수를 쓴다."""
     ids = note_ids if note_ids is not None else ix.notes_by_clip.get(clip.id, ())
-    return spans_to_events(clip_spans(doc, clip, tm, ids, cache, recompute), ti)
+    ev = spans_to_events(clip_spans(doc, clip, tm, ids, cache, recompute), ti)
+    return ev.concat(EventArrays.from_tuples(control_events(clip, ti))) if clip.controls else ev
 
 
 def concat_all(parts: list[EventArrays], yield_fn: Callable[[], None] | None = None) -> EventArrays:

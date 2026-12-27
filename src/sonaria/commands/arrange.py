@@ -4,8 +4,9 @@
 """
 from __future__ import annotations
 
-from ..model.document import ProjectDocument, check_expression
-from ..model.entities import Clip, NoteExpression, new_id
+from ..audio.compile import CONTROL_REST
+from ..model.document import ProjectDocument, check_controls, check_expression
+from ..model.entities import Clip, ControlLane, ControlPoint, NoteExpression, new_id
 from .base import Command, Problems, Tx
 from .edits import MoveNotes, _protected_note
 
@@ -24,6 +25,33 @@ def _protected_clip(doc: ProjectDocument, clip_id: str, policy, content: bool = 
             if n.protected:
                 return [("error.cmd.note_protected", {"id": n.id})]
     return []
+
+
+def split_controls(lanes, at: int) -> tuple[tuple, tuple]:
+    """at(클립 기준)에서 나눈다. 뒤쪽은 그때의 값에서 시작한다."""
+    left, right = [], []
+    for x in lanes:
+        a, b = [p for p in x.points if p.tick < at], [ControlPoint(tick=p.tick - at, value=p.value) for p in x.points if p.tick >= at]
+        if a and (not b or b[0].tick > 0):
+            b.insert(0, ControlPoint(tick=0, value=a[-1].value))
+        left += [ControlLane(target=x.target, points=tuple(a))] if a else []
+        right += [ControlLane(target=x.target, points=tuple(b))] if b else []
+    return tuple(left), tuple(right)
+
+
+def join_controls(clips) -> tuple:
+    """시간순 클립들의 레인을 첫 클립 기준으로 잇는다. 클립이 끝난 자리에는 쉬는 값을 넣어 나뉘어 있을 때와 같은 소리를 낸다."""
+    first, out = clips[0], {}
+    for c in clips:
+        off = c.start_tick - first.start_tick
+        for x in c.controls:
+            d, ps = out.setdefault(x.target, {}), [p for p in x.points if p.tick < c.length_tick]
+            if ps:
+                end = off + c.length_tick
+                if x.target in CONTROL_REST and c is not clips[-1]:
+                    d[end] = CONTROL_REST[x.target]
+                d.update({off + p.tick: p.value for p in ps})
+    return tuple(ControlLane(target=t, points=tuple(ControlPoint(tick=k, value=v) for k, v in sorted(d.items()))) for t, d in out.items() if d)
 
 
 class MoveClips(Command):
@@ -111,14 +139,15 @@ class SplitClip(Command):
     def run(self, doc, tx: Tx):
         c = doc.clips[self.clip_id]
         at = self.at_tick - c.start_tick
-        change = {"id": self.right_id, "start_tick": self.at_tick, "length_tick": c.length_tick - at}
+        left, right = split_controls(c.controls, at)
+        change = {"id": self.right_id, "controls": right, "start_tick": self.at_tick, "length_tick": c.length_tick - at}
         if c.asset_id is not None:
             tm = doc.tempo_map
             change["source_offset_s"] = c.source_offset_s + tm.tick_to_seconds(self.at_tick) - tm.tick_to_seconds(c.start_tick)
         tx.put_clip(Clip.model_validate({**c.model_dump(), **change}))
         for n in [n for n in doc.notes_in_clip(c.id) if n.start_tick >= at]:
             tx.put_note(n.model_copy(update={"clip_id": self.right_id, "start_tick": n.start_tick - at}))
-        tx.put_clip(c.model_copy(update={"length_tick": at}))
+        tx.put_clip(c.model_copy(update={"length_tick": at, "controls": left}))
 
     def summary(self):
         return {"type": "SplitClip", "at": self.at_tick}
@@ -145,7 +174,7 @@ class JoinClips(Command):
     def run(self, doc, tx: Tx):
         cs = sorted((doc.clips[i] for i in self.clip_ids), key=lambda c: (c.start_tick, c.id))
         first, end = cs[0], max(c.start_tick + c.length_tick for c in cs)
-        tx.put_clip(first.model_copy(update={"length_tick": end - first.start_tick}))
+        tx.put_clip(first.model_copy(update={"length_tick": end - first.start_tick, "controls": join_controls(cs)}))
         for c in cs[1:]:
             for n in doc.notes_in_clip(c.id):
                 tx.put_note(n.model_copy(update={"clip_id": first.id, "start_tick": n.start_tick + c.start_tick - first.start_tick}))
@@ -399,3 +428,32 @@ class SetExpressions(Command):
 
     def summary(self):
         return {"type": "SetExpressions", "count": len(self.note_ids), "fields": sorted(self.values)}
+
+
+class SetControl(Command):
+    """클립의 컨트롤러 레인 하나를 통째로 바꾼다. 지점이 없으면 레인을 지운다."""
+    label_key = "cmd.set_control"
+
+    def __init__(self, clip_id: str, target: str, points: dict[int, int]):
+        self.clip_id, self.target, self.points = clip_id, target, dict(points)
+
+    def label_params(self):
+        return {"target": self.target.upper()}
+
+    def _lanes(self, doc) -> tuple:
+        new = [ControlLane(target=self.target, points=tuple(ControlPoint(tick=t, value=v) for t, v in sorted(self.points.items())))] if self.points else []
+        return tuple(sorted([x for x in doc.clips[self.clip_id].controls if x.target != self.target] + new, key=lambda x: x.target))
+
+    def validate(self, doc, policy):
+        if (P := _protected_clip(doc, self.clip_id, policy)):
+            return P
+        try:
+            return check_controls(self._lanes(doc))
+        except ValueError:
+            return [("error.model.controls", {"target": self.target})]
+
+    def run(self, doc, tx: Tx):
+        tx.put_clip(doc.clips[self.clip_id].model_copy(update={"controls": self._lanes(doc)}))
+
+    def summary(self):
+        return {"type": "SetControl", "target": self.target, "points": len(self.points)}

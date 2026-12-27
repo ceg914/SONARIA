@@ -47,18 +47,33 @@
 | 4-03 | MIDI 가져오기·내보내기와 왕복 손실 | D4 | `interchange/smf.py`, `interchange/midi.py`, `ui/midi_ui.py`, `test_s4_midi` | PASS(다른 음악 프로그램과는 확인 안 함) |
 | 4-04 | 템포·박자 변화 지점 편집 화면 | TD-13 | `ui/dialogs/timing.py`, `test_s4_view` | PASS(계단식 템포. 선형 변화는 TD-13) |
 | 4-05 | 벨로시티 레인, 고스트 노트, 스냅 선택, 확대 | M5 | `ui/panels/velocity_lane.py`, `ui/panels/piano_roll.py`, `test_s4_view` | PASS(가로 확대만) |
-| 4-06 | 코드 트랙·음계 표시·패턴 | M5 | `commands/harmony.py`, `ui/dialogs/harmony.py`, `test_s4_harmony` | PASS(음계 잠금은 새 음에만, TD-85) |
-| 4-07 | 드럼 패턴 편집기, 기타·베이스 프렛보드 | A STEP 4 | 없음 | NOT_RUN |
+| 4-06 | 코드 트랙·음계 표시·패턴 | M5 | `commands/harmony.py`, `ui/dialogs/harmony.py`, `test_s4_harmony`, `test_s4_inspector` | PASS |
+| 4-07 | 드럼 패턴 편집기, 기타·베이스 프렛보드 | A STEP 4 | `commands/drums.py`, `commands/frets.py`, `ui/panels/pattern_views.py`, `test_s4_patterns` | PASS |
 | 4-08 | 이력 메모리 한도, 바뀐 음표만 다시 그리기 | TD-26, 30 | `commands/base.py`, `ui/panels/piano_roll.py`, `test_s4_harmony` | PASS |
-| 4-09 | 인스펙터에서 음표 값 직접 편집 | M5, TD-86 | 없음 | NOT_RUN |
+| 4-09 | 인스펙터에서 음표 값 직접 편집 | M5, TD-86 | `ui/panels/side.py`, `commands/arrange.py`, `test_s4_inspector` | PASS |
 
-## STEP 5~13
+## STEP 5
+
+| ID | 요구 | 출처 | 구현·시험 | 상태 |
+|---|---|---|---|---|
+| 5-01 | CC·피치 벤드 자료형, 저장, 재생, MIDI 왕복 | M5, TD-54, 84 | `model/entities.py`(ControlLane), `audio/compile.py`, `test_s5_controls` | PASS(FluidSynth로 확인. sfizz의 소리는 안 잼) |
+| 5-02 | 위치 이동·반복·재생 중 편집에서 컨트롤러 값 맞추기 | M5 | `native/engine/engine.cpp`, `test_s5_controls` | PASS |
+| 5-03 | CC·벤드 레인 편집 화면 | M5 | `ui/panels/velocity_lane.py`, `test_s5_controls` | PASS |
+| 5-04 | 음표의 시간·길이·세기 표현과 초기화 | M5 | `ui/panels/side.py`, `test_s4_inspector` | PASS |
+| 5-05 | 아티큘레이션 고르기와 음원 연결, 미지원 경고 | M5, A STEP 5 | 자료형만 있음 | NOT_RUN |
+| 5-06 | 휴머나이즈(같은 시드 재현) | M5 | 자료형만 있음 | NOT_RUN |
+| 5-07 | 믹서 자동화의 재생과 화면 | M5 | 자료형만 있음 | NOT_RUN |
+| 5-08 | 감산 신시사이저(발진기, ADSR, 필터, LFO, 프리셋) | A STEP 5 | 없음 | NOT_RUN |
+| 5-09 | 기타·베이스·드럼 주법과 연주 제약 | A STEP 5 | 없음 | NOT_RUN |
+| 5-10 | 초보자·전문가 모드 전환 | M5 | 없음 | NOT_RUN |
+| 5-11 | AIFF 샘플 SFZ 알림 | TD-34 | 없음 | NOT_RUN |
+
+## STEP 6~13
 
 아직 시작하지 않았다. 앞 단계가 끝나면 아래를 이 표처럼 나눈다.
 
 | 단계 | 명세 | 먼저 풀 부채 | 첫 작업 | 상태 |
 |---|---|---|---|---|
-| 5 표현·음색 | M5, A STEP 5 | TD-34, 54 | 표현 레이어의 시간·CC 자료형 | NOT_RUN |
 | 6 분석·SONATLAS | M6, D4 | TD-06(T19-R2) | 합성 신호로 템포·조성 시험. SONATLAS 스키마 접근 확인 | NOT_RUN |
 | 7 AI Studio | M7, D4 | TD-07(유료 호출 승인), 14 | 모의 서버로 응답 검증 계층. `commands/requests.py`를 재사용 | NOT_RUN |
 | 8 믹싱 | M8, A STEP 8 | TD-08, 25 | 버스·센드 그래프와 지연 보정 | NOT_RUN |

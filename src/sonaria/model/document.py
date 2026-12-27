@@ -145,7 +145,7 @@ def _sorted_yielding(items, key, yield_fn: Callable[[], None] | None) -> list:
 
 # STEP 2에서 Clip에 더한 오디오 클립 필드. 기본값이면 파일에 쓰지 않아, 오디오 클립을 쓰지 않는 프로젝트는
 # STEP 1 형식과 바이트 단위로 같다(STEP 1 빌드에서도 열림). 읽을 때는 빠진 필드를 기본값으로 채운다.
-_CLIP_OPTIONAL_DEFAULTS = {"asset_id": None, "source_offset_s": 0.0, "gain_db": 0.0}
+_CLIP_OPTIONAL_DEFAULTS = {"asset_id": None, "source_offset_s": 0.0, "gain_db": 0.0, "controls": []}
 
 
 def _clip_json(c) -> dict:
@@ -510,6 +510,7 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
                 P.append(("error.model.ref_missing", {"what": "asset", "id": c.asset_id}))
             elif c.track_id in doc.tracks and doc.tracks[c.track_id].kind != "audio":
                 P.append(("error.model.audio_clip_track", {"id": c.id}))
+        P += check_controls(c.controls)
     for n in doc.notes.values():
         c = doc.clips.get(n.clip_id)
         if c is None:
@@ -549,6 +550,17 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
     if g.loop_start_tick is not None and g.loop_end_tick is not None and g.loop_end_tick <= g.loop_start_tick:
         P.append(("error.model.loop_range", {}))
     return P
+
+
+def check_controls(lanes) -> list[tuple[str, dict]]:
+    """레인이 겹치지 않고, 지점이 시간순이며, 값이 범위 안인지."""
+    if len({x.target for x in lanes}) != len(lanes):
+        return [("error.model.controls", {"target": "-"})]
+    for x in lanes:
+        ts = [p.tick for p in x.points]
+        if ts != sorted(set(ts)) or (x.target != "bend" and any(not 0 <= p.value <= 127 for p in x.points)):
+            return [("error.model.controls", {"target": x.target})]
+    return []
 
 
 def check_expression(doc: ProjectDocument, n: Note, e: NoteExpression, tm: TempoMap | None = None) -> list[tuple[str, dict]]:

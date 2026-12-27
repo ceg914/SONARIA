@@ -2,6 +2,7 @@
 #include "dsp_util.hpp"
 
 #include <algorithm>
+#include <map>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -47,6 +48,21 @@ inline bool eventLess(const SeqEvent& a, const SeqEvent& b) {
     if (a.ev.type != b.ev.type) return static_cast<int>(a.ev.type) < static_cast<int>(b.ev.type);
     return a.order < b.order;
 }
+inline int32_t controllerDefault(int key) { return key == 11 ? 127 : key == 7 ? 100 : key == 10 ? 64 : 0; }
+
+inline BlockEvent controllerEvent(int key, int32_t value) {
+    BlockEvent e;
+    if (key == 128) {
+        e.type = EventType::PitchBend;
+        e.bend = value;
+    } else {
+        e.type = EventType::Controller;
+        e.data1 = static_cast<uint8_t>(key);
+        e.data2 = static_cast<uint8_t>(value);
+    }
+    return e;
+}
+
 template <typename P>
 inline bool pendingLater(const P& a, const P& b) {
     if (a.d != b.d) return a.d > b.d;
@@ -172,6 +188,7 @@ void Engine::adoptPending() noexcept {
         applyLoopSamples();
         if (playing_) {
             rescheduleAfterSwap(old);
+            chaseAfterSwap_ = true; // 블록 이벤트를 비운 뒤에 보낸다(process)
         } else {
             evIndex_ = 0;
             if (!(old->tempo.points() == t->tempo.points()) && transportSong_ > 0)
@@ -221,6 +238,10 @@ void Engine::publishTrackSet() {
 }
 
 void Engine::publishTimeline(std::unique_ptr<Timeline> tl) {
+    // 지금까지 쓴 컨트롤러가 새 타임라인에 없으면 기본값 항목으로 남긴다. 레인을 지워도 마지막 값이 악기에 남지 않는다
+    for (const auto& c : ownedTimeline_->ctrl)
+        if (std::none_of(tl->ctrl.begin(), tl->ctrl.end(), [&](const auto& n) { return n.track == c.track && n.key == c.key; }))
+            tl->ctrl.push_back({c.track, c.key, c.def, 0, c.def});
     tl->generation = nextGeneration_++;
     const uint64_t gen = tl->generation;
     Timeline* raw = tl.get();
@@ -646,6 +667,7 @@ std::unique_ptr<Timeline> Engine::compile(const std::vector<TickEvent>& events) 
         tl->events.push_back(s);
     }
     std::stable_sort(tl->events.begin(), tl->events.end(), eventLess);
+    tl->collectControllers();
 
     // 보정량 배정: note on = 표[음높이][velocity 대역], note off = 짝 note on과 같은 값(길이 보존),
     // CC·벤드 = controllerShift. 같은 음 note off는 다음 note on보다 늦게 디스패치되지 않게 맞춘다.
@@ -1171,6 +1193,11 @@ void Engine::applyLoopSamples() noexcept {
     }
     loopStart_ = activeTimeline_->tempo.tickToSampleClamped(loopStartTick_);
     loopEnd_ = activeTimeline_->tempo.tickToSampleClamped(loopEndTick_);
+    const auto& evs = activeTimeline_->events;
+    if (activeTimeline_->ctrl.empty()) return;
+    const auto it = std::lower_bound(evs.begin(), evs.end(), loopStart_, [](const SeqEvent& e, int64_t s) { return e.sample < s; });
+    activeTimeline_->controllersAt(static_cast<size_t>(it - evs.begin()));
+    for (auto& c : activeTimeline_->ctrl) c.atLoop = c.last;
 }
 
 void Engine::startTransport(int64_t songPos, const Command* ci) noexcept {
@@ -1305,6 +1332,11 @@ void Engine::advanceLookahead(int64_t target) noexcept {
                     pb.bend = 0;
                     pushPending(uWrap, t->id, pb);
                 }
+                // 그다음 루프 시작 위치의 값으로 맞춘다. 첫 바퀴에서 시작 위치로 들어올 때와 같은 상태가 된다(STEP 5)
+                for (const auto& c : activeTimeline_->ctrl) {
+                    if (!activeSet_->slots[c.track] || (c.key == 64 && c.atLoop < 64) || (c.key == 128 && c.atLoop == 0)) continue;
+                    pushPending(uWrap, c.track, controllerEvent(c.key, c.atLoop));
+                }
                 if (wrapCount_ < static_cast<int>(wraps_.size())) {
                     wraps_[(wrapHead_ + wrapCount_) % wraps_.size()] = {uWrap, loopEnd_ - loopStart_};
                     ++wrapCount_;
@@ -1378,24 +1410,37 @@ void Engine::dispatchLive(int frames) noexcept {
     }
 }
 
-void Engine::chaseControllers() noexcept {
-    // 시작 위치 이전의 마지막 CC64(채널 0)를 트랙마다 한 번의 훑기로 추적한다(음표 chase는 하지 않음)
-    const auto& evs = activeTimeline_->events;
-    std::array<int, kMaxTracks> last{};
-    last.fill(-1);
-    const size_t n = std::min(evIndex_, evs.size());
-    for (size_t i = 0; i < n; ++i) {
-        const auto& e = evs[i];
-        if (e.ev.type == EventType::Controller && e.ev.data1 == 64 && e.ev.channel == 0) last[e.track] = e.ev.data2;
+void Timeline::collectControllers() {
+    std::map<std::pair<int, int>, uint32_t> at;
+    for (size_t i = 0; i < events.size(); ++i) {
+        const auto& e = events[i];
+        if (e.ev.channel != 0 || (e.ev.type != EventType::Controller && e.ev.type != EventType::PitchBend)) continue;
+        const int key = e.ev.type == EventType::PitchBend ? 128 : e.ev.data1;
+        const auto [it, made] = at.try_emplace({e.track, key}, static_cast<uint32_t>(ctrl.size()));
+        if (made) ctrl.push_back({e.track, key, controllerDefault(key), 0, controllerDefault(key)});
+        ctrlEvents.emplace_back(static_cast<uint32_t>(i), it->second);
     }
-    for (Track* t : activeSet_->slots) {
-        if (!t || last[t->id] < 64) continue;
-        BlockEvent ped;
-        ped.offset = 0;
-        ped.type = EventType::Controller;
-        ped.data1 = 64;
-        ped.data2 = static_cast<uint8_t>(last[t->id]);
-        pushEvent(*t, ped);
+}
+
+void Timeline::controllersAt(size_t eventIndex) noexcept {
+    for (auto& c : ctrl) c.last = c.def;
+    for (const auto& [i, k] : ctrlEvents) {
+        if (i >= eventIndex) break;
+        ctrl[k].last = ctrl[k].key == 128 ? events[i].ev.bend : events[i].ev.data2;
+    }
+}
+
+void Engine::pushController(Track& t, int key, int32_t value) noexcept { pushEvent(t, controllerEvent(key, value)); }
+
+void Engine::chaseControllers() noexcept {
+    // 시작 위치 이전의 마지막 컨트롤러 값을 보낸다. 앞에 값이 없으면 기본값이다(음표 chase는 하지 않음).
+    // 뒤쪽에서 앞으로 옮겨도 나중 값이 남지 않는다. 페달과 벤드의 0은 releaseAll이 이미 보냈다.
+    Timeline& tl = *activeTimeline_;
+    tl.controllersAt(evIndex_);
+    for (const auto& c : tl.ctrl) {
+        Track* t = activeSet_->slots[c.track];
+        if (!t || (c.key == 64 && c.last < 64) || (c.key == 128 && c.last == 0)) continue;
+        pushController(*t, c.key, c.last);
     }
 }
 
@@ -1626,6 +1671,12 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
             for (int i = 0; i < t->numDeferred; ++i) t->blockEvents[t->numBlockEvents++] = t->deferred[i];
             t->numDeferred = 0;
         }
+    }
+    if (chaseAfterSwap_) {
+        chaseAfterSwap_ = false;
+        activeTimeline_->controllersAt(evIndex_);
+        for (const auto& c : activeTimeline_->ctrl)
+            if (Track* t = activeSet_->slots[c.track]) pushController(*t, c.key, c.last);
     }
     drainCommands();
 

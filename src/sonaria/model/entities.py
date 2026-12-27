@@ -86,6 +86,21 @@ class Track(Frozen):
     protected: bool = False
 
 
+class ControlPoint(Frozen):
+    tick: int = Field(ge=0)               # 클립 시작 기준
+    value: int = Field(ge=-8192, le=8191)  # CC는 0~127, 피치 벤드는 -8192~8191
+
+
+# 음색·음량·팬·은행과 RPN 번호는 악기와 믹서가 정하므로 레인으로 두지 않는다
+CONTROL_TARGETS = ("bend", *(f"cc{n}" for n in range(1, 120) if n not in (6, 7, 10, 32, 38, *range(96, 102))))
+
+
+class ControlLane(Frozen):
+    """클립의 연주 컨트롤러(STEP 5). 다음 지점까지 값을 지킨다(계단). 음표에는 손대지 않는다."""
+    target: Literal[CONTROL_TARGETS]  # type: ignore[valid-type]
+    points: Annotated[tuple[ControlPoint, ...], Field(min_length=1, max_length=20000)]
+
+
 class Clip(Frozen):
     id: Id
     track_id: Id
@@ -97,6 +112,8 @@ class Clip(Frozen):
     asset_id: Id | None = None
     source_offset_s: float = Field(default=0.0, ge=0.0, le=86400.0)
     gain_db: float = Field(default=0.0, ge=-96.0, le=24.0)
+    # STEP 5: CC·피치 벤드. 클립에 붙어 있어 옮기기·복제·지우기를 함께 한다. 없으면 파일에 쓰지 않는다
+    controls: tuple[ControlLane, ...] = ()
 
 
 class Marker(Frozen):

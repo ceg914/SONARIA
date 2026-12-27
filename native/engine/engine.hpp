@@ -86,6 +86,19 @@ struct AudioRegion {
 
 struct Timeline {
     std::vector<SeqEvent> events; // (명목 sample, 타입, order) 정렬
+    // 타임라인에 나오는 컨트롤러(채널 0). 위치를 옮길 때 그 자리의 값을 보낸다(STEP 5). 목록은 제어 스레드가 만들고
+    // last·atLoop는 오디오 스레드만 쓴다(할당 없음)
+    struct Ctrl {
+        int track = 0;
+        int key = 0;          // 0~127 CC, 128 피치 벤드
+        int32_t def = 0;      // 앞에 값이 없을 때
+        int32_t last = 0;
+        int32_t atLoop = 0;   // 루프 시작 위치에서의 값
+    };
+    std::vector<Ctrl> ctrl;
+    std::vector<std::pair<uint32_t, uint32_t>> ctrlEvents; // (events 번호, ctrl 번호). 시간순
+    void collectControllers();
+    void controllersAt(size_t eventIndex) noexcept;        // eventIndex 앞까지의 값을 last에 채운다
     std::vector<AudioRegion> regions; // (track, startSample) 정렬
     std::array<std::pair<uint32_t, uint32_t>, kMaxTracks> regionRange{}; // 트랙별 [begin, end)
     std::vector<std::shared_ptr<const AudioBuffer>> keepAlive;
@@ -339,6 +352,8 @@ private:
     void dispatchPending(int64_t blockStart, int frames) noexcept;
     void dispatchLive(int frames) noexcept;
     void chaseControllers() noexcept;
+    bool chaseAfterSwap_ = false; // 오디오 스레드 전용
+    void pushController(Track& t, int key, int32_t value) noexcept;
     void applyLoopSamples() noexcept;
     void renderTrack(Track& t, int frames, uint32_t gen) noexcept;
     void mixRegions(Track& t, int frames) noexcept;

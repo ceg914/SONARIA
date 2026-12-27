@@ -19,11 +19,11 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
-from ..audio.compile import Index, clip_spans
+from ..audio.compile import Index, clip_spans, control_events
 from ..commands.base import Command, Problems
 from ..commands.edits import SetTiming
 from ..core.strings import tr
-from ..model.entities import ChannelStrip, Clip, Instrument, Marker, Note, Track, new_id
+from ..model.entities import CONTROL_TARGETS, ChannelStrip, Clip, ControlLane, ControlPoint, Instrument, Marker, Note, Track, new_id
 from ..model.timebase import BPM_MAX, BPM_MIN, DENOMINATORS, PPQ, KeyPoint, MeterMap, MeterPoint, TempoPoint
 from .smf import SmfError, meta, read_smf, write_smf
 
@@ -49,6 +49,7 @@ class ImportedTrack:
     program: int | None = None
     gain_db: float = 0.0
     pan: float = 0.0
+    controls: dict[str, dict[int, int]] = field(default_factory=dict)   # 레인 → {절대 tick: 값}
 
     @property
     def drum(self) -> bool:
@@ -222,10 +223,12 @@ def read_midi(data: bytes) -> MidiImport:
                         it.gain_db = max(-96.0, 40 * math.log10(b / 127)) if b else -96.0
                     else:
                         it.pan = (b - 64) / (63 if b > 64 else 64)
+                elif op == 0xB and f"cc{a}" in CONTROL_TARGETS:
+                    it.controls.setdefault(f"cc{a}", {})[sc(t)] = b
                 elif op == 0xB and not (a in (0, 32) and not b):
                     lost["cc"] += 1
                 elif op == 0xE:
-                    lost["bend"] += 1
+                    it.controls.setdefault("bend", {})[sc(t)] = (b << 7 | a) - 8192
                 elif op in (0xA, 0xD):
                     lost["pressure"] += 1
             total += len(notes)
@@ -288,7 +291,7 @@ class ImportSong(Command):
             s -= mm.tick_to_bbt(s)[2] + (mm.tick_to_bbt(s)[1] - 1) * mm.ticks_per_beat(mm.at(s))
             bar, *rest = mm.tick_to_bbt(e)
             e = mm.bar_start_tick(bar + (rest != [1, 0]))
-            c = Clip(id=new_id(), track_id=t.id, name=it.name, start_tick=s, length_tick=e - s)
+            c = Clip(id=new_id(), track_id=t.id, name=it.name, start_tick=s, length_tick=e - s, controls=_lanes(it.controls, s, e))
             self.tracks.append(t)
             self.strips.append(ChannelStrip(track_id=t.id, gain_db=round(it.gain_db, 3), pan=it.pan))
             self.clips.append(c)
@@ -320,6 +323,19 @@ class ImportSong(Command):
 
     def summary(self):
         return {"type": "ImportSong", "tracks": len(self.tracks), "notes": len(self.notes)}
+
+
+def _lanes(controls: dict[str, dict[int, int]], start: int, end: int) -> tuple[ControlLane, ...]:
+    """절대 tick의 컨트롤러를 클립 레인으로. 클립보다 앞선 값은 클립 처음에 둔다."""
+    out = []
+    for target, d in sorted(controls.items()):
+        ps: dict[int, int] = {}
+        for t, v in sorted(d.items()):
+            if t < end:
+                ps[max(0, t - start)] = v
+        if ps:
+            out.append(ControlLane(target=target, points=tuple(ControlPoint(tick=t, value=v) for t, v in list(ps.items())[:20000])))
+    return tuple(out)
 
 
 # ---------------------------------------------------------------- 내보내기
@@ -376,12 +392,13 @@ def export_midi(src, *, expressive: bool = True) -> tuple[bytes, Losses]:
             lost["effects"] += len(m.insert_effects) + len(m.sends)
             vol = min(127, max(0 if m.gain_db <= -84 else 1, round(127 * 10 ** (m.gain_db / 40))))
             evs += [(0, bytes((0xB0 | ch, 7, vol))), (0, bytes((0xB0 | ch, 10, round(64 + m.pan * (63 if m.pan > 0 else 64)))))]
-        spans, clips = [], ix.clips_by_track.get(tid, [])
+        spans, controls, clips = [], [], ix.clips_by_track.get(tid, [])
         lost["clips"] += max(0, len(clips) - 1)
         for c in sorted(clips, key=lambda c: (c.start_tick, c.id)):
             ids = ix.notes_by_clip.get(c.id, ())
             view = src if expressive else _Plain(src.notes, empty)
             got = clip_spans(view, c, tm, ids)
+            controls += control_events(c, 0)
             lost["silent"] += sum(s is None for s in got)
             spans += [s for s in got if s]
             for i in ids:
@@ -395,6 +412,9 @@ def export_midi(src, *, expressive: bool = True) -> tuple[bytes, Losses]:
         spans.sort()                                     # 함께 시작한 같은 음은 짧은 것부터 적어야 다시 읽을 때 짝이 맞는다
         lost["overlap"] += _overlap_swaps(spans)
         ev2 = []
+        for t, _ti, kind, _c, num, v, bend in controls:      # 같은 시각이면 음 끄기 다음, 음 켜기 앞
+            b = bend + 8192
+            ev2.append((t, 0.5, num, bytes((0xE0 | ch, b & 127, b >> 7)) if kind == "bend" else bytes((0xB0 | ch, num, v))))
         for s, e, p, v in spans:
             ev2.append((s, 1, p, bytes((0x90 | ch, p, v))))
             ev2.append((e, 0, p, bytes((0x80 | ch, p, 64))))

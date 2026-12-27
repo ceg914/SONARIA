@@ -778,7 +778,6 @@
   "midi.loss.rounded": "음 {count}개의 위치나 길이를 1/960박에 맞춰 반올림했습니다",
   "midi.loss.program": "곡 중간의 음색 바꾸기 {count}개를 뺐습니다",
   "midi.loss.cc": "컨트롤 값 {count}개를 뺐습니다",
-  "midi.loss.bend": "피치 벤드 {count}개를 뺐습니다",
   "midi.loss.pressure": "건반 압력 {count}개를 뺐습니다",
   "midi.loss.lyrics": "가사 {count}개를 뺐습니다",
   "midi.loss.sysex": "시스템 전용 메시지 {count}개를 뺐습니다",
@@ -957,6 +956,14 @@
   "cmd.set_expressions": "음표 {count}개 연주 표현 변경",
   "error.cmd.pitch": "음높이는 0~127입니다",
   "error.cmd.length": "길이는 1 tick 이상입니다",
-  "error.cmd.expression": "연주 표현의 값이 범위를 벗어났습니다"
+  "error.cmd.expression": "연주 표현의 값이 범위를 벗어났습니다",
+  "lane.choose": "아래 레인에 보일 값",
+  "lane.cc1": "CC1 모듈레이션",
+  "lane.cc11": "CC11 익스프레션",
+  "lane.cc64": "CC64 페달",
+  "lane.bend": "피치 벤드",
+  "lane.tip": "왼쪽 단추로 끌어 그리고 오른쪽 단추로 끌어 지웁니다. 음원에 따라 반응하지 않는 값도 있습니다.",
+  "cmd.set_control": "{target} 편집",
+  "error.model.controls": "컨트롤러 값({target})이 범위를 벗어났거나 순서가 잘못됐습니다"
  }
 }
