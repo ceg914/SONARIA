@@ -1,0 +1,53 @@
+# 수정 후 반복(계측 없는 Release 빌드)
+mid_render: 완료 0, 종료로 중단 1000, 거절 0, 기타 0
+mid_render: 종료 최대 7.1 ms
+mid_render      PASS 8.30 s
+test_engine_concurrency: PASS (0 failures)
+rc=0
+last_block: 완료 1000, 종료로 중단 0, 거절 0, 기타 0
+last_block      PASS 7.74 s
+test_engine_concurrency: PASS (0 failures)
+rc=0
+double_shutdown PASS 2.15 s
+test_engine_concurrency: PASS (0 failures)
+rc=0
+start_stop: 완료 6656, 종료로 중단 3276, 거절 68, 기타 0
+start_stop      PASS 60.10 s
+test_engine_concurrency: PASS (0 failures)
+rc=0
+device_controls PASS 1.80 s
+test_engine_concurrency: PASS (0 failures)
+rc=0
+== test_engine_shutdown 10회
+n 10 동시 1 부하 0 초 37.1
+10 정상 ()
+실행 시간 min/median/max 3.6 3.7 3.8
+비정상 번호 []
+
+# render_hash.py: 수정 전 모듈과 비교
+24개 해시 같음
+
+# CTest
+ 1/11 Test  #1: tempo_map ........................   Passed    0.00 sec
+ 2/11 Test  #2: engine_core ......................   Passed    0.03 sec
+ 3/11 Test  #3: compensation .....................   Passed    0.05 sec
+ 4/11 Test  #4: step2_engine .....................   Passed    6.10 sec
+ 5/11 Test  #5: effects ..........................   Passed    7.88 sec
+ 6/11 Test  #6: engine_shutdown ..................   Passed    3.60 sec
+ 7/11 Test  #7: engine_concurrency ...............   Passed    9.95 sec
+ 8/11 Test  #8: effects_asan .....................   Passed    7.92 sec
+ 9/11 Test  #9: engine_shutdown_asan .............   Passed    4.91 sec
+10/11 Test #10: engine_concurrency_asan ..........   Passed   17.97 sec
+11/11 Test #11: cxx_standard_isolation ...........   Passed    0.02 sec
+100% tests passed, 0 tests failed out of 11
+# pytest step0
+18 passed, 6 skipped in 267.22s (0:04:27)
+# pytest step1
+        used |= {f"tasks.state.{s}" for s in ("queued", "running", "done", "cancelled", "failed")}
+FAILED tests/step1/test_gui.py::test_s1_10b_strings_central - AssertionError:...
+1 failed, 38 passed in 58.43s
+# pytest step2
+FAILED tests/step2/test_s2_memory.py::test_s2_09a_shared_samples - AssertionE...
+FAILED tests/step2/test_s2a_effects.py::test_s2a_01_empty_chain_regression - ...
+2 failed, 96 passed, 1 skipped, 1 deselected in 721.56s (0:12:01)
+(step1의 S1-10b는 ui/의 한글 로그 문구 탓. 3d8eb7e에서 고친 뒤 단독 실행 통과, CI 전체 실행 통과)
