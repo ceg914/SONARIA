@@ -3,7 +3,7 @@
  "updated": "2026-12-27",
  "branch": "claude/great-goodall-dmc1fl",
  "start_commit": "4229485",
- "last_verified_commit": "585b7c0",
+ "last_verified_commit": "aeb57b8",
  "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
  "items": {
   "E-01": "BLOCKED",
@@ -104,19 +104,19 @@
   ]
  },
  "next": {
-  "item": "STEP-7",
-  "what": "585b7c0의 CI 확인, 이어서 STEP 7(모의 서버로 응답 검증 계층부터. 유료 호출은 승인 대기). 6-13은 SONATLAS 자료, 6-14는 기준과 청취를 사용자가 정해야 마친다",
+  "item": "STEP-8",
+  "what": "aeb57b8의 CI 확인, 이어서 STEP 8(버스·센드 그래프와 지연 보정). SetSend와 순환 검사는 commands/edits.py에 있다. 소리에 연결하면 음악 감독 역할에 set_send를 허용한다",
   "first_command": "gh api \"repos/ceg914/sonaria/actions/runs?branch=claude/great-goodall-dmc1fl&per_page=2\""
  },
  "usage": {
-  "new_tokens_measured": 321139,
+  "new_tokens_measured": 346438,
   "limits": {
    "target": 250000,
    "stop": 350000,
    "cap": 450000
   },
   "cap_exceeded_by": 0,
-  "stop_reason": "목표를 넘었고 STEP 7 항목을 검증까지 마치면 중단선을 넘는다",
+  "stop_reason": "목표를 넘었고 STEP 8 항목을 검증까지 마치면 중단선을 넘는다",
   "previous_sessions": [
    {
     "new_tokens_measured": 575447,
@@ -170,11 +170,22 @@
     "cap_exceeded_by": 0,
     "stop_reason": "목표를 넘었고 STEP 6 항목을 검증까지 마치면 중단선을 넘는다",
     "estimate_note": "인계 직전 실측 359572. 중단선을 9572 넘었다"
+   },
+   {
+    "new_tokens_measured": 321139,
+    "limits": {
+     "target": 250000,
+     "stop": 350000,
+     "cap": 450000
+    },
+    "cap_exceeded_by": 0,
+    "stop_reason": "목표를 넘었고 STEP 7 항목을 검증까지 마치면 중단선을 넘는다",
+    "estimate_note": "인계 직전 실측 340122"
    }
   ]
  },
  "verification": {
-  "linux_local": "585b7c0: STEP 0~6 통과. S2-09a만 실패",
-  "ci": "585b7c0의 CI는 기록할 때 도는 중이었다. 59bf2fd의 Windows CI는 이전 목록의 실패 4개만"
+  "linux_local": "bc401e0 전체 회귀, aeb57b8에서 고친 곳만 재시험: S2-09a만 실패",
+  "ci": "585b7c0은 Linux·Windows 모두 이전 목록의 실패만(앞 세션이 확인). bc401e0 뒤는 결과를 보지 못함"
  }
 }
