@@ -2,6 +2,7 @@
 // Python 예외로 C++ 오류를 전파하고, 긴 작업은 GIL을 놓는다.
 #include "../engine/device.hpp"
 #include "../engine/engine.hpp"
+#include "../engine/engine_handle.hpp"
 
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
@@ -38,53 +39,22 @@ py::dict infoToDict(const BackendInfo& i) {
     return d;
 }
 
-std::atomic<int> g_leakedEngines{0};
-
-// 엔진과 장치를 묶어 종료 순서를 보장하는 래퍼. shutdown()은 여러 번 불러도 안전하다.
-// 작업 스레드가 제한 시간 안에 멈추지 않으면(응답 없는 백엔드) 엔진을 해제하지 않고 남겨 둔다(충돌 대신 누수).
-class PyEngine {
+// 소유권과 종료 순서는 EngineHandle이 맡는다. 여기서는 종료하는 동안 GIL을 놓는 일만 더한다.
+// 엔진·백엔드 해제(악기 수십 개면 100 ms 이상)도 GIL 밖에서 한다. 엔진은 파이썬 객체를 갖지 않는다.
+// STEP 2 S2-11h 첫 실행: 렌더가 끝날 때 GIL을 잡은 채 117 ms 동안 해제해 GUI 타이머 간격이 116.8 ms까지 벌어졌다.
+class PyEngine : public EngineHandle {
 public:
-    PyEngine(double sr, int maxBlock, int ppq) : engine_(std::make_unique<Engine>(sr, maxBlock, ppq)) {
-        out_ = std::make_unique<AudioOutput>(*engine_);
-    }
+    using EngineHandle::EngineHandle;
     ~PyEngine() {
         try {
             shutdown(5000);
         } catch (...) {
         }
     }
-
-    Engine& e() {
-        if (!engine_) throw std::runtime_error("엔진이 이미 종료되었습니다");
-        return *engine_;
-    }
-    AudioOutput& o() {
-        if (!out_) throw std::runtime_error("엔진이 이미 종료되었습니다");
-        return *out_;
-    }
-    // 반환: 깨끗하게 종료했으면 True, 작업 스레드가 응답하지 않아 엔진을 남겼으면 False
-    // 엔진·백엔드 해제(악기 수십 개면 100 ms 이상)도 GIL 밖에서 한다. 엔진은 파이썬 객체를 갖지 않는다.
-    // STEP 2 S2-11h 첫 실행: 렌더가 끝날 때 GIL을 잡은 채 117 ms 동안 해제해 GUI 타이머 간격이 116.8 ms까지 벌어졌다.
     bool shutdown(int timeoutMs) {
-        bool clean = true;
         py::gil_scoped_release r;
-        if (out_) out_->close();
-        out_.reset();
-        if (engine_) {
-            clean = engine_->shutdown(timeoutMs);
-            if (clean) engine_.reset();
-            else {
-                (void)engine_.release(); // 의도적 누수: 렌더 중인 작업 스레드가 엔진 메모리를 쓰고 있다
-                g_leakedEngines.fetch_add(1);
-            }
-        }
-        return clean;
+        return EngineHandle::shutdown(timeoutMs);
     }
-    bool alive() const { return static_cast<bool>(engine_); }
-
-private:
-    std::unique_ptr<Engine> engine_;
-    std::unique_ptr<AudioOutput> out_;
 };
 
 std::vector<TickEvent> parseEvents(const py::list& events) {
@@ -190,7 +160,7 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
 #elif defined(__GNUC__)
         d["compiler"] = std::string("gcc ") + __VERSION__;
 #endif
-        d["leaked_engines"] = g_leakedEngines.load();
+        d["leaked_engines"] = EngineHandle::leaked().load();
         return d;
     });
     m.def("available_backends", &availableBackends);
@@ -286,7 +256,7 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
         .def(py::init<double, int, int>(), py::arg("sample_rate") = 48000.0, py::arg("max_block") = 4096,
              py::arg("ppq") = 960)
         .def_property_readonly("alive", &PyEngine::alive)
-        .def_property_readonly("sample_rate", [](PyEngine& p) { return p.e().sampleRate(); })
+        .def_property_readonly("sample_rate", [](PyEngine& p) { return p.e()->sampleRate(); })
         .def("add_track",
              [](PyEngine& p, const std::string& name, const std::string& kind, const std::string& path, int bank,
                 int program, int polyphony, bool offline, const std::string& quality) {
@@ -301,15 +271,15 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  c.offline = offline;
                  c.highQualityOffline = quality == "high";
                  py::gil_scoped_release r;
-                 return p.e().addTrack(name, c);
+                 return p.e()->addTrack(name, c);
              },
              py::arg("name"), py::arg("kind"), py::arg("path") = "", py::arg("bank") = 0, py::arg("program") = 0,
              py::arg("polyphony") = 256, py::arg("offline") = false, py::arg("quality") = "standard")
-        .def("remove_track", [](PyEngine& p, int id) { py::gil_scoped_release r; p.e().removeTrack(id); })
+        .def("remove_track", [](PyEngine& p, int id) { py::gil_scoped_release r; p.e()->removeTrack(id); })
         .def("tracks",
              [](PyEngine& p) {
                  py::list out;
-                 for (const auto& t : p.e().tracks()) {
+                 for (const auto& t : p.e()->tracks()) {
                      py::dict d;
                      d["id"] = t.id;
                      d["name"] = t.name;
@@ -331,14 +301,14 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  }
                  return out;
              })
-        .def("set_track_gain_db", [](PyEngine& p, int id, float db) { p.e().setTrackGainDb(id, db); })
-        .def("set_track_pan", [](PyEngine& p, int id, float pan) { p.e().setTrackPan(id, pan); })
-        .def("set_track_mute", [](PyEngine& p, int id, bool m) { p.e().setTrackMute(id, m); })
-        .def("set_master_gain_db", [](PyEngine& p, float db) { p.e().setMasterGainDb(db); })
+        .def("set_track_gain_db", [](PyEngine& p, int id, float db) { p.e()->setTrackGainDb(id, db); })
+        .def("set_track_pan", [](PyEngine& p, int id, float pan) { p.e()->setTrackPan(id, pan); })
+        .def("set_track_mute", [](PyEngine& p, int id, bool m) { p.e()->setTrackMute(id, m); })
+        .def("set_master_gain_db", [](PyEngine& p, float db) { p.e()->setMasterGainDb(db); })
         .def("set_track_compensation",
              [](PyEngine& p, int id, const std::vector<int32_t>& table, bool enabled, int32_t controllerShift) {
                  py::gil_scoped_release r;
-                 p.e().setTrackCompensation(id, table, enabled, controllerShift);
+                 p.e()->setTrackCompensation(id, table, enabled, controllerShift);
              },
              py::arg("track"), py::arg("table"), py::arg("enabled") = true, py::arg("controller_shift") = -1)
         // ---- 인서트 이펙터 체인(STEP 2 ADDENDUM). spec: [(type_id, instance_id), ...] 순서가 처리 순서.
@@ -348,7 +318,7 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  v.reserve(spec.size());
                  for (const auto& s : spec) v.push_back(EffectSpec{s.first, s.second});
                  py::gil_scoped_release r;
-                 p.e().setTrackEffectChain(id, v);
+                 p.e()->setTrackEffectChain(id, v);
              })
         .def("set_master_effect_chain",
              [](PyEngine& p, const std::vector<std::pair<std::string, std::string>>& spec) {
@@ -356,69 +326,69 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  v.reserve(spec.size());
                  for (const auto& s : spec) v.push_back(EffectSpec{s.first, s.second});
                  py::gil_scoped_release r;
-                 p.e().setMasterEffectChain(v);
+                 p.e()->setMasterEffectChain(v);
              })
         .def("set_track_effect_param",
              [](PyEngine& p, int id, const std::string& inst, const std::string& param, float value) {
                  py::gil_scoped_release r;
-                 return p.e().setTrackEffectParam(id, inst, param, value);
+                 return p.e()->setTrackEffectParam(id, inst, param, value);
              })
         .def("set_master_effect_param",
              [](PyEngine& p, const std::string& inst, const std::string& param, float value) {
                  py::gil_scoped_release r;
-                 return p.e().setMasterEffectParam(inst, param, value);
+                 return p.e()->setMasterEffectParam(inst, param, value);
              })
         .def("set_track_effect_enabled",
              [](PyEngine& p, int id, const std::string& inst, bool on) {
                  py::gil_scoped_release r;
-                 return p.e().setTrackEffectEnabled(id, inst, on);
+                 return p.e()->setTrackEffectEnabled(id, inst, on);
              })
         .def("set_master_effect_enabled",
              [](PyEngine& p, const std::string& inst, bool on) {
                  py::gil_scoped_release r;
-                 return p.e().setMasterEffectEnabled(inst, on);
+                 return p.e()->setMasterEffectEnabled(inst, on);
              })
         .def("track_effect_chain",
              [](PyEngine& p, int id) {
                  py::list out;
-                 for (const auto& s : p.e().trackEffectChain(id)) out.append(py::make_tuple(s.typeId, s.instanceId));
+                 for (const auto& s : p.e()->trackEffectChain(id)) out.append(py::make_tuple(s.typeId, s.instanceId));
                  return out;
              })
         .def("master_effect_chain",
              [](PyEngine& p) {
                  py::list out;
-                 for (const auto& s : p.e().masterEffectChain()) out.append(py::make_tuple(s.typeId, s.instanceId));
+                 for (const auto& s : p.e()->masterEffectChain()) out.append(py::make_tuple(s.typeId, s.instanceId));
                  return out;
              })
         .def("track_effect_param",
              [](PyEngine& p, int id, const std::string& inst, const std::string& param) {
-                 return p.e().trackEffectParam(id, inst, param);
+                 return p.e()->trackEffectParam(id, inst, param);
              })
         .def("master_effect_param",
              [](PyEngine& p, const std::string& inst, const std::string& param) {
-                 return p.e().masterEffectParam(inst, param);
+                 return p.e()->masterEffectParam(inst, param);
              })
-        .def("track_effect_enabled", [](PyEngine& p, int id, const std::string& inst) { return p.e().trackEffectEnabled(id, inst); })
-        .def("master_effect_enabled", [](PyEngine& p, const std::string& inst) { return p.e().masterEffectEnabled(inst); })
-        .def_property_readonly("preroll_samples", [](PyEngine& p) { return p.e().prerollSamples(); })
+        .def("track_effect_enabled", [](PyEngine& p, int id, const std::string& inst) { return p.e()->trackEffectEnabled(id, inst); })
+        .def("master_effect_enabled", [](PyEngine& p, const std::string& inst) { return p.e()->masterEffectEnabled(inst); })
+        .def_property_readonly("preroll_samples", [](PyEngine& p) { return p.e()->prerollSamples(); })
         .def("events",
              [](PyEngine& p) {
                  py::list out;
-                 for (const auto& e : p.e().events()) {
+                 for (const auto& e : p.e()->events()) {
                      const char* t = e.type == EventType::NoteOn ? "on" : e.type == EventType::NoteOff ? "off"
                                      : e.type == EventType::Controller ? "cc" : "bend";
                      out.append(py::make_tuple(e.tick, e.track, t, e.channel, e.data1, e.data2, e.bend));
                  }
                  return out;
              })
-        .def("set_worker_threads", [](PyEngine& p, int n) { py::gil_scoped_release r; p.e().setWorkerThreads(n); })
-        .def_property_readonly("worker_threads", [](PyEngine& p) { return p.e().workerThreads(); })
+        .def("set_worker_threads", [](PyEngine& p, int n) { py::gil_scoped_release r; p.e()->setWorkerThreads(n); })
+        .def_property_readonly("worker_threads", [](PyEngine& p) { return p.e()->workerThreads(); })
         .def("render_from",
              [](PyEngine& p, int64_t start, int64_t frames, int block) {
                  std::vector<float> v;
                  {
                      py::gil_scoped_release r;
-                     v = p.e().renderFrom(start, frames, block);
+                     v = p.e()->renderFrom(start, frames, block);
                  }
                  py::array_t<float> a({static_cast<py::ssize_t>(v.size() / 2), py::ssize_t(2)});
                  std::memcpy(a.mutable_data(), v.data(), v.size() * sizeof(float));
@@ -430,16 +400,16 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  std::vector<TempoPoint> v;
                  for (auto& x : pts) v.push_back({x.first, x.second});
                  py::gil_scoped_release r;
-                 p.e().setTempoMap(v);
+                 p.e()->setTempoMap(v);
              })
-        .def("tick_to_sample", [](PyEngine& p, int64_t t) { return p.e().tempoMap().tickToSample(t); })
-        .def("tick_to_sample_exact", [](PyEngine& p, int64_t t) { return p.e().tempoMap().tickToSampleExact(t); })
-        .def("sample_to_tick", [](PyEngine& p, int64_t s) { return p.e().tempoMap().sampleToTick(s); })
+        .def("tick_to_sample", [](PyEngine& p, int64_t t) { return p.e()->tempoMap().tickToSample(t); })
+        .def("tick_to_sample_exact", [](PyEngine& p, int64_t t) { return p.e()->tempoMap().tickToSampleExact(t); })
+        .def("sample_to_tick", [](PyEngine& p, int64_t s) { return p.e()->tempoMap().sampleToTick(s); })
         .def("set_events",
              [](PyEngine& p, const py::list& events) {
                  auto v = parseEvents(events);
                  py::gil_scoped_release r;
-                 p.e().setEvents(v);
+                 p.e()->setEvents(v);
              })
         // 큰 이벤트 목록용(STEP 2): 열 배열(int64 tick, int32 track, int8 type 0=off 1=cc 2=bend 3=on, uint8 ch·d1·d2,
         // int32 bend). 파이썬 객체를 하나씩 읽지 않으므로 GIL을 짧게만 잡는다(GUI 응답성, S1-08).
@@ -467,12 +437,12 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                      if (c[i] > 15 || a[i] > 127 || b[i] > 127) throw std::invalid_argument("MIDI 값 범위를 벗어났습니다");
                      v[i] = TickEvent{t[i], tr[i], static_cast<EventType>(ty[i]), c[i], a[i], b[i], be[i]};
                  }
-                 p.e().setEvents(v);
+                 p.e()->setEvents(v);
              })
         .def("play",
              [](PyEngine& p, int beats, double beatSamples, int beatsPerBar, int clickTrack) {
                  if (beats <= 0) {
-                     p.e().play();
+                     p.e()->play();
                      return;
                  }
                  Engine::CountIn ci;
@@ -480,24 +450,24 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  ci.beatSamples = beatSamples;
                  ci.beatsPerBar = beatsPerBar;
                  ci.clickTrack = clickTrack;
-                 p.e().play(ci);
+                 p.e()->play(ci);
              },
              py::arg("count_in_beats") = 0, py::arg("beat_samples") = 0.0, py::arg("beats_per_bar") = 4,
              py::arg("click_track") = -1)
-        .def("stop", [](PyEngine& p) { p.e().stop(); })
-        .def("seek_tick", [](PyEngine& p, int64_t t) { p.e().seekTick(t); })
-        .def("seek_sample", [](PyEngine& p, int64_t s) { p.e().seekSample(s); })
-        .def("set_loop_ticks", [](PyEngine& p, int64_t a, int64_t b, bool on) { p.e().setLoopTicks(a, b, on); })
+        .def("stop", [](PyEngine& p) { p.e()->stop(); })
+        .def("seek_tick", [](PyEngine& p, int64_t t) { p.e()->seekTick(t); })
+        .def("seek_sample", [](PyEngine& p, int64_t s) { p.e()->seekSample(s); })
+        .def("set_loop_ticks", [](PyEngine& p, int64_t a, int64_t b, bool on) { p.e()->setLoopTicks(a, b, on); })
         .def("live_note",
              [](PyEngine& p, int track, int key, int vel, bool on, int64_t duration) {
-                 p.e().liveNote(track, key, vel, on, duration);
+                 p.e()->liveNote(track, key, vel, on, duration);
              },
              py::arg("track"), py::arg("key"), py::arg("velocity"), py::arg("on"), py::arg("duration_samples") = 0)
-        .def("set_metronome", [](PyEngine& p, int track, bool on) { p.e().setMetronome(track, on); })
-        .def("clear_all", [](PyEngine& p) { py::gil_scoped_release r; p.e().clearAll(); })
+        .def("set_metronome", [](PyEngine& p, int track, bool on) { p.e()->setMetronome(track, on); })
+        .def("clear_all", [](PyEngine& p) { py::gil_scoped_release r; p.e()->clearAll(); })
         .def("meters",
              [](PyEngine& p) {
-                 auto m = p.e().meters();
+                 auto m = p.e()->meters();
                  py::dict tracks;
                  for (int i = 0; i < kMaxTracks; ++i)
                      if (m.present[i]) tracks[py::int_(i)] = py::make_tuple(m.trackPeak[i * 2], m.trackPeak[i * 2 + 1]);
@@ -511,17 +481,17 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  if (data.ndim() == 1) {
                      std::vector<float> v(data.data(), data.data() + data.size());
                      py::gil_scoped_release r;
-                     p.e().loadAudioBuffer(id, std::move(v), 1);
+                     p.e()->loadAudioBuffer(id, std::move(v), 1);
                  } else if (data.ndim() == 2 && (data.shape(1) == 1 || data.shape(1) == 2)) {
                      std::vector<float> v(data.data(), data.data() + data.size());
                      const int ch = static_cast<int>(data.shape(1));
                      py::gil_scoped_release r;
-                     p.e().loadAudioBuffer(id, std::move(v), ch);
+                     p.e()->loadAudioBuffer(id, std::move(v), ch);
                  } else {
                      throw std::invalid_argument("오디오 데이터는 (frames,) 또는 (frames, 1|2) float32 배열이어야 합니다");
                  }
              })
-        .def("unload_audio_buffer", [](PyEngine& p, int id) { p.e().unloadAudioBuffer(id); })
+        .def("unload_audio_buffer", [](PyEngine& p, int id) { p.e()->unloadAudioBuffer(id); })
         .def("set_audio_regions",
              [](PyEngine& p, const py::list& regions) {
                  std::vector<Engine::RegionSpec> v;
@@ -539,51 +509,51 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                      v.push_back(r);
                  }
                  py::gil_scoped_release r;
-                 p.e().setAudioRegions(v);
+                 p.e()->setAudioRegions(v);
              })
-        .def("set_deadline_policy", [](PyEngine& p, bool force, double fraction) { p.e().setDeadlinePolicy(force, fraction); },
+        .def("set_deadline_policy", [](PyEngine& p, bool force, double fraction) { p.e()->setDeadlinePolicy(force, fraction); },
              py::arg("force"), py::arg("fraction") = 0.75)
-        .def("set_worker_realtime", [](PyEngine& p, bool on) { p.e().setWorkerRealtime(on); })
-        .def_property_readonly("worker_realtime_applied", [](PyEngine& p) { return p.e().workerRealtimeApplied(); })
-        .def_property_readonly("ppq", [](PyEngine& p) { return p.e().ppq(); })
-        .def_property_readonly("max_block", [](PyEngine& p) { return p.e().maxBlock(); })
+        .def("set_worker_realtime", [](PyEngine& p, bool on) { p.e()->setWorkerRealtime(on); })
+        .def_property_readonly("worker_realtime_applied", [](PyEngine& p) { return p.e()->workerRealtimeApplied(); })
+        .def_property_readonly("ppq", [](PyEngine& p) { return p.e()->ppq(); })
+        .def_property_readonly("max_block", [](PyEngine& p) { return p.e()->maxBlock(); })
         .def("render_chunk",
              [](PyEngine& p, int64_t frames, int block, const std::vector<int>& stemTracks) {
                  std::vector<float> master(static_cast<size_t>(frames) * 2);
                  std::vector<std::vector<float>> stems;
                  {
                      py::gil_scoped_release r;
-                     p.e().renderChunk(master.data(), frames, block, stemTracks, stemTracks.empty() ? nullptr : &stems);
+                     p.e()->renderChunk(master.data(), frames, block, stemTracks, stemTracks.empty() ? nullptr : &stems);
                  }
                  py::list st;
                  for (const auto& x : stems) st.append(toArray2(x));
                  return py::make_tuple(toArray2(master), st);
              },
              py::arg("frames"), py::arg("block") = 512, py::arg("stem_tracks") = std::vector<int>{})
-        .def("inject_device_fault", [](PyEngine& p, const std::string& kind, int us, int count) { p.o().injectFault(kind, us, count); },
+        .def("inject_device_fault", [](PyEngine& p, const std::string& kind, int us, int count) { p.o()->injectFault(kind, us, count); },
              py::arg("kind"), py::arg("us") = 0, py::arg("count") = 0)
-        .def_property_readonly("device_open", [](PyEngine& p) { return p.o().isOpen(); })
-        .def("panic", [](PyEngine& p) { p.e().panic(); })
-        .def_property_readonly("position", [](PyEngine& p) { return p.e().positionSamples(); })
-        .def_property_readonly("playing", [](PyEngine& p) { return p.e().isPlaying(); })
-        .def("stats", [](PyEngine& p) { return statsToDict(p.e().stats()); })
-        .def("reset_stats", [](PyEngine& p) { p.e().resetStats(); })
+        .def_property_readonly("device_open", [](PyEngine& p) { return p.o()->isOpen(); })
+        .def("panic", [](PyEngine& p) { p.e()->panic(); })
+        .def_property_readonly("position", [](PyEngine& p) { return p.e()->positionSamples(); })
+        .def_property_readonly("playing", [](PyEngine& p) { return p.e()->isPlaying(); })
+        .def("stats", [](PyEngine& p) { return statsToDict(p.e()->stats()); })
+        .def("reset_stats", [](PyEngine& p) { p.e()->resetStats(); })
         .def("render",
              [](PyEngine& p, int64_t frames, int block) {
                  std::vector<float> v;
                  {
                      py::gil_scoped_release r;
-                     v = p.e().renderOffline(frames, block);
+                     v = p.e()->renderOffline(frames, block);
                  }
                  py::array_t<float> a({static_cast<py::ssize_t>(frames), py::ssize_t(2)});
                  std::memcpy(a.mutable_data(), v.data(), v.size() * sizeof(float));
                  return a;
              },
              py::arg("frames"), py::arg("block") = 512)
-        .def("enable_capture", [](PyEngine& p, int64_t frames) { p.e().enableCapture(frames); })
+        .def("enable_capture", [](PyEngine& p, int64_t frames) { p.e()->enableCapture(frames); })
         .def("take_capture",
              [](PyEngine& p) {
-                 std::vector<float> v = p.e().takeCapture();
+                 std::vector<float> v = p.e()->takeCapture();
                  py::array_t<float> a({static_cast<py::ssize_t>(v.size() / 2), py::ssize_t(2)});
                  std::memcpy(a.mutable_data(), v.data(), v.size() * sizeof(float));
                  return a;
@@ -599,26 +569,26 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  c.null = null;
                  c.suggestedLatency = latency;
                  py::gil_scoped_release r;
-                 p.o().open(c);
+                 p.o()->open(c);
              },
              py::arg("index") = -1, py::arg("sample_rate") = 48000.0, py::arg("frames_per_buffer") = 256,
              py::arg("null") = false, py::arg("suggested_latency") = 0.0, py::arg("realtime_priority") = false,
              py::arg("wasapi_autoconvert") = true)
-        .def("start_device", [](PyEngine& p) { py::gil_scoped_release r; p.o().start(); })
-        .def("stop_device", [](PyEngine& p) { py::gil_scoped_release r; p.o().stop(); })
-        .def("close_device", [](PyEngine& p) { py::gil_scoped_release r; p.o().close(); })
-        .def("device_stats", [](PyEngine& p, bool percentiles) { return deviceStatsToDict(p.o().stats(percentiles)); },
+        .def("start_device", [](PyEngine& p) { py::gil_scoped_release r; p.o()->start(); })
+        .def("stop_device", [](PyEngine& p) { py::gil_scoped_release r; p.o()->stop(); })
+        .def("close_device", [](PyEngine& p) { py::gil_scoped_release r; p.o()->close(); })
+        .def("device_stats", [](PyEngine& p, bool percentiles) { return deviceStatsToDict(p.o()->stats(percentiles)); },
              py::arg("percentiles") = true)
         .def("device_durations",
              [](PyEngine& p) {
-                 auto v = p.o().durations();
+                 auto v = p.o()->durations();
                  py::array_t<float> a(static_cast<py::ssize_t>(v.size()));
                  std::memcpy(a.mutable_data(), v.data(), v.size() * sizeof(float));
                  return a;
              })
         .def("device_cpu_durations",
              [](PyEngine& p) {
-                 auto v = p.o().cpuDurations();
+                 auto v = p.o()->cpuDurations();
                  py::array_t<float> a(static_cast<py::ssize_t>(v.size()));
                  std::memcpy(a.mutable_data(), v.data(), v.size() * sizeof(float));
                  return a;

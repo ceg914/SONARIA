@@ -1,0 +1,73 @@
+== pre_conc mid_render 5
+rc=139
+== pre_conc start_stop 300
+rc=139
+== pre_conc last_block 20
+      1 last_block      PASS 0.12 s
+      1 last_block: 완료 20, 종료로 중단 0, 거절 0, 기타 0
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc double_shutdown 20
+      1 double_shutdown PASS 0.05 s
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc after_shutdown
+      1 after_shutdown  PASS 0.01 s
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc slow_backend
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:185  !first
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:188  since(t0) > 0.5
+rc=139
+== pre_conc stuck_worker
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:205  since(t0) > 0.5
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:206  EngineHandle::leaked().load() == 0
+      1 stuck_worker    FAIL 0.06 s
+      1 test_engine_concurrency: FAIL (2 failures)
+rc=1
+== pre_conc after_error
+      1 after_error     PASS 0.01 s
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc device_controls 5
+rc=124
+== pre_conc_asan mid_render 5
+      1 ==15846==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x55f025546364 bp 0x7f041a178140 sp 0x7f041a177f20 T1)
+      1 SUMMARY: AddressSanitizer: SEGV /home/user/SONARIA/native/engine/engine.cpp:1252 in sonaria::Engine::advanceLookahead(long)
+rc=1
+== pre_conc_asan start_stop 300
+      1 start_stop      PASS 3.39 s
+      1 start_stop: 완료 300, 종료로 중단 0, 거절 0, 기타 0
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc_asan last_block 20
+      1 last_block      PASS 0.26 s
+      1 last_block: 완료 20, 종료로 중단 0, 거절 0, 기타 0
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc_asan double_shutdown 20
+      1   what():  Invalid argument
+      1 terminate called after throwing an instance of 'std::system_error'
+rc=134
+== pre_conc_asan after_shutdown
+      1 after_shutdown  PASS 0.01 s
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc_asan slow_backend
+      1 ==16314==ERROR: AddressSanitizer: heap-use-after-free on address 0x50b000000120 at pc 0x5644499f1ed5 bp 0x7f1e71f77b80 sp 0x7f1e71f77b70
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:185  !first
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:188  since(t0) > 0.5
+      1 SUMMARY: AddressSanitizer: heap-use-after-free /home/user/SONARIA/native/engine/backends.cpp:86 in process
+rc=1
+== pre_conc_asan stuck_worker
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:205  since(t0) > 0.5
+      1 FAIL /home/user/SONARIA/native/tests/test_engine_concurrency.cpp:206  EngineHandle::leaked().load() == 0
+      1 stuck_worker    FAIL 0.06 s
+      1 test_engine_concurrency: FAIL (2 failures)
+rc=1
+== pre_conc_asan after_error
+      1 after_error     PASS 0.01 s
+      1 test_engine_concurrency: PASS (0 failures)
+rc=0
+== pre_conc_asan device_controls 5
+rc=124

@@ -169,8 +169,14 @@ if(SONARIA_BUILD_TESTS)
   add_test(NAME engine_shutdown COMMAND test_engine_shutdown)
   set_tests_properties(engine_shutdown PROPERTIES TIMEOUT 120)
 
+  # ENGINE-S1.1(TD-81): 진행 중인 호출과 종료의 순서
+  add_executable(test_engine_concurrency native/tests/test_engine_concurrency.cpp)
+  target_link_libraries(test_engine_concurrency PRIVATE sonaria_engine)
+  add_test(NAME engine_concurrency COMMAND test_engine_concurrency)
+  set_tests_properties(engine_concurrency PROPERTIES TIMEOUT 120)
+
   set_target_properties(test_tempo_map test_engine_core test_compensation test_step2_engine test_effects
-                        test_engine_shutdown PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+                        test_engine_shutdown test_engine_concurrency PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
 
   # ASan 스트레스(S2A-10): 같은 체인 교체 시나리오를 AddressSanitizer로 빌드해 UAF·이중 해제를 잡는다.
   # Linux + GCC/Clang 전용(MSVC ASan은 CI 환경이 달라 범위 밖). 느릴 수 있어 다른 타깃과 분리한다.
@@ -220,6 +226,16 @@ if(SONARIA_BUILD_TESTS)
     set_target_properties(test_engine_shutdown_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
     add_test(NAME engine_shutdown_asan COMMAND test_engine_shutdown_asan)
     set_tests_properties(engine_shutdown_asan PROPERTIES TIMEOUT 300
+                         ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1")
+
+    # ENGINE-S1.1(TD-81): 같은 동시성 시험의 ASan판
+    add_executable(test_engine_concurrency_asan native/tests/test_engine_concurrency.cpp)
+    target_link_libraries(test_engine_concurrency_asan PRIVATE sonaria_engine_asan)
+    target_compile_options(test_engine_concurrency_asan PRIVATE -fsanitize=address -fno-omit-frame-pointer -g -O1)
+    target_link_options(test_engine_concurrency_asan PRIVATE -fsanitize=address)
+    set_target_properties(test_engine_concurrency_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+    add_test(NAME engine_concurrency_asan COMMAND test_engine_concurrency_asan)
+    set_tests_properties(engine_concurrency_asan PROPERTIES TIMEOUT 300
                          ENVIRONMENT "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1")
   endif()
 
