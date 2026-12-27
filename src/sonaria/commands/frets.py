@@ -121,6 +121,35 @@ def layout(doc, clip_id: str) -> dict[str, tuple[int, int]]:
     return assign(ns, tuning_of(doc, doc.clips[clip_id].track_id), chosen)
 
 
+REACH = 5   # 한 손 모양으로 닿는 프렛 폭
+
+
+def technique_issues(doc, clip_id: str) -> dict[str, list[str]]:
+    """주법과 운지가 맞지 않는 음. 문제 이름 → 음표 ID. 소리는 그대로 나고 알리기만 한다.
+    해머온은 같은 현에서 바로 앞의 낮은 프렛, 풀오프는 높은 프렛이 있어야 하고 닿는 거리여야 한다. 개방현은 벤드할 수 없다."""
+    ns = sorted(doc.notes_in_clip(clip_id), key=lambda n: (n.start_tick, n.pitch))
+    names = {n.id: e.articulation for n in ns if (e := doc.expressions.get(n.id)) is not None and e.articulation in ("hammer_on", "pull_off", "bend")}
+    out: dict[str, list[str]] = {}
+    if not names:
+        return out
+    where, last = layout(doc, clip_id), {}
+    for n in ns:
+        at = where.get(n.id)
+        if at is None:
+            continue
+        kind, (string, fret), prev = names.get(n.id), at, last.get(at[0])
+        if kind == "bend" and fret == 0:
+            out.setdefault("open_bend", []).append(n.id)
+        elif kind in ("hammer_on", "pull_off"):
+            step = None if prev is None or n.start_tick - prev[1] > 240 else fret - prev[0]      # 앞 음이 32분음표 넘게 끊겼으면 이어지지 않는다
+            if step is None or (step <= 0 if kind == "hammer_on" else step >= 0):
+                out.setdefault(kind, []).append(n.id)
+            elif abs(step) > REACH and min(fret, prev[0]) > 0:
+                out.setdefault("reach", []).append(n.id)
+        last[string] = (fret, n.start_tick + n.length_tick)
+    return out
+
+
 def _with_string(doc, note_id: str, string: int | None) -> NoteExpression | None:
     e = (doc.expressions.get(note_id) or NoteExpression(note_id=note_id)).model_copy(update={"string": string})
     return None if e == NoteExpression(note_id=note_id) else e

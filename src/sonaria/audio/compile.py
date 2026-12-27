@@ -15,13 +15,16 @@ notes, expressions, instruments, mix, timing, assets)을 가진다. 백그라운
 from __future__ import annotations
 
 import json
+import math
 import os
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from ..model.articulation import find_switch, shape_of
 from ..model.entities import Clip, Instrument, Track
+from ..model.synth import SynthPatch
 from ..model.timebase import MeterMap, TempoMap
 
 PPQ = 960
@@ -214,12 +217,18 @@ def plan_tracks(doc, project_root: Path | None = None, *, search_dirs: list[Path
             else:
                 plan.tracks.append(TrackPlan(tid, t.name, None, "audio.problem.engine_unsupported", kind, has_notes=has_notes))
                 continue
+        if kind == "synth":
+            plan.tracks.append(TrackPlan(tid, t.name, BackendSpec("synth", (inst.synth or SynthPatch()).spec()), has_notes=has_notes))
+            continue
         path = resolve_instrument_path(inst, project_root, dirs)
         if path is None:
             plan.tracks.append(TrackPlan(tid, t.name, None, "audio.problem.instrument_missing", inst.source,
                                          has_notes=has_notes))
             continue
         comp = _latency_table(inst, profile_dirs or [], sr)
+        if comp and inst.keyswitches:      # 키스위치는 함께 나가는 음보다 늦지 않아야 한다
+            for x in inst.keyswitches:
+                comp[x.key * 8:x.key * 8 + 8] = [max(comp)] * 8
         plan.tracks.append(TrackPlan(tid, t.name, BackendSpec(kind, str(path), inst.bank, inst.program),
                                      compensation=comp, has_notes=has_notes))
     return plan
@@ -286,8 +295,15 @@ class EventArrays:
 
 
 
-def note_span(n, e, c_start: int, c_end: int, tm: TempoMap) -> tuple[int, int, int, int] | None:
-    """음표 하나의 (시작, 끝, 음높이, velocity) 절대 tick. 연주 표현을 적용하고 클립 끝에서 자른다. 소리 없으면 None."""
+def switches_of(doc, track_id: str) -> tuple[tuple[int, str], ...]:
+    """트랙의 음원이 이름을 붙인 키스위치."""
+    inst = doc.instruments.get(doc.tracks[track_id].instrument_id or "")
+    return tuple((x.key, x.name) for x in inst.keyswitches) if inst is not None else ()
+
+
+def note_span(n, e, c_start: int, c_end: int, tm: TempoMap, switches=()) -> tuple[int, int, int, int] | None:
+    """음표 하나의 (시작, 끝, 음높이, velocity) 절대 tick. 연주 표현을 적용하고 클립 끝에서 자른다. 소리 없으면 None.
+    switches는 음원의 키스위치다. 음원이 내지 못하는 주법은 길이와 세기로 만든다."""
     start = c_start + n.start_tick
     length = n.length_tick
     vel = n.velocity
@@ -297,6 +313,11 @@ def note_span(n, e, c_start: int, c_end: int, tm: TempoMap) -> tuple[int, int, i
         if e.length_scale != 1.0:
             length = max(1, int(round(length * e.length_scale)))
         start = max(0, start + _expr_offset_ticks(tm, start, e.timing_offset_ms))
+        if (sh := shape_of(e.articulation, switches)) is not None:
+            length = max(1, int(round(length * sh.length)))
+            if sh.overlap_ms:
+                length += _expr_offset_ticks(tm, start + length, sh.overlap_ms)
+            vel = max(1, min(127, round(vel * sh.velocity)))
     end = min(start + length, c_end)
     if start >= c_end or end <= start:
         return None
@@ -308,6 +329,7 @@ def clip_spans(doc, clip, tm: TempoMap, ids, cache: dict | None = None, recomput
     새로 계산한 값은 캐시에 넣는다(재생 중 편집 때 바뀐 음표만 다시 계산, STEP 2 S2-11h)."""
     exprs = doc.expressions
     notes = doc.notes
+    sw = switches_of(doc, clip.track_id) if exprs else ()
     c_start, c_end = clip.start_tick, clip.start_tick + clip.length_tick
     out = []
     for k, nid in enumerate(ids):
@@ -316,7 +338,7 @@ def clip_spans(doc, clip, tm: TempoMap, ids, cache: dict | None = None, recomput
             if s is not _MISSING:
                 out.append(s)
                 continue
-        s = note_span(notes[nid], exprs.get(nid), c_start, c_end, tm)
+        s = note_span(notes[nid], exprs.get(nid), c_start, c_end, tm, sw)
         out.append(s)
         if cache is not None:
             cache[nid] = s
@@ -376,12 +398,94 @@ def control_events(clip, ti: int) -> list[tuple]:
     return out
 
 
+GESTURE_MS = 10.0      # 피치 벤드 움직임의 지점 간격
+SEMITONE = 4096        # 벤드 폭 ±2반음(엔진의 모든 음원이 같은 기본값)
+
+
+def gesture_curve(kind: str, length_s: float) -> list[tuple[float, int]]:
+    """주법의 피치 움직임. (음 시작부터의 초, 벤드 값). 마지막은 언제나 0이다."""
+    step = GESTURE_MS / 1000.0
+    n = max(1, int(length_s / step))
+    if kind == "vibrato":              # 1/4 지점부터 깊어지는 ±35센트, 5.5 Hz
+        a = length_s * 0.25
+        pts = [(k * step, 0.35 * min(1.0, (k * step - a) / 0.3) * math.sin(2 * math.pi * 5.5 * (k * step - a))) for k in range(n) if k * step >= a]
+    else:                              # bend는 2반음 아래에서 끌어 올리고, slide는 짧게 미끄러진다
+        d = min(length_s * 0.5, 0.25 if kind == "bend" else 0.09)
+        m = max(1, int(d / step))
+        pts = [(k * step, -2.0 * (1 - k / m)) for k in range(m)]
+    out, prev = [], None
+    for t, semi in [*pts, ((pts[-1][0] + step) if pts and kind != "vibrato" else length_s, 0.0)]:
+        v = max(-8192, min(8191, round(semi * SEMITONE)))
+        if v != prev:
+            out.append((min(t, length_s), v))
+            prev = v
+    return out
+
+
+def articulation_events(doc, clip, ti: int, tm: TempoMap, ids, spans) -> tuple[list[int], list[tuple]]:
+    """(소리 나는 음마다 누를 키스위치, 피치 움직임 이벤트). 키스위치가 없는 음원이면 첫 목록은 비어 있다. 클립에 벤드 레인이 있으면 레인이 이기고 움직임은 만들지 않는다.
+    키스위치는 음마다 다시 누른다. 중간부터 재생해도 앞 음의 주법이 남지 않는다."""
+    exprs = doc.expressions
+    inst = doc.instruments.get(doc.tracks[clip.track_id].instrument_id or "")
+    sw = tuple((x.key, x.name) for x in inst.keyswitches) if inst is not None else ()
+    if not sw and not exprs:
+        return [], []
+    base = next((x.key for x in inst.keyswitches if x.default), sw[0][0]) if sw else None
+    lane = any(x.target == "bend" for x in clip.controls)
+    keys, moves = [], []
+    for nid, s in zip(ids, spans):
+        e = exprs.get(nid)
+        name = e.articulation if e is not None else None
+        if s is None or (name is None and base is None):
+            continue
+        if sw:
+            key = find_switch(name, sw)
+            keys.append(base if key is None else key)
+        sh = shape_of(name, sw)
+        if sh is not None and sh.gesture and not lane:
+            moves.append((s[0], s[1], sh.gesture))
+    ev = []
+    for a, b, kind in sorted(moves):
+        t0 = tm.tick_to_seconds(a)
+        ev += [(min(b, max(a, tm.seconds_to_tick(t0 + t))), ti, "bend", 0, 0, 0, v) for t, v in gesture_curve(kind, tm.tick_to_seconds(b) - t0)]
+    return keys, ev
+
+
+def with_switches(ev: EventArrays, spans, keys: list[int], ti: int) -> EventArrays:
+    """음마다 키스위치를 자기 음 바로 앞에 둔다. 같은 시각의 화음에서도 음마다 다른 주법을 쓸 수 있다."""
+    import numpy as np
+
+    n = len(keys)
+    k = np.array(keys, dtype=np.uint8)
+    t = np.array([s[0] for s in spans if s is not None], dtype=np.int64)
+    cols = [np.empty(4 * n, dtype=a.dtype) for a in ev.cols()]
+    rows = (t, np.full(n, ti), np.full(n, 3), np.zeros(n), k, np.ones(n), np.zeros(n))
+    for dst, src, sw in zip(cols, ev.cols(), rows):
+        dst[0::4], dst[1::4], dst[2::4], dst[3::4] = sw, src[0::2], src[1::2], sw
+    cols[0][3::4] = t + 1
+    cols[2][3::4] = 0
+    cols[5][3::4] = 0
+    return EventArrays(*cols)
+
+
+def automation_specs(doc, track_index: dict[str, int]) -> list[tuple]:
+    """믹서 자동화 → 엔진 형식. 실시간 재생과 내보내기가 함께 쓴다."""
+    return [(track_index[a.track_id], a.parameter, a.interpolation == "linear", [(p.tick, float(p.value)) for p in a.points])
+            for a in sorted(doc.automation.values(), key=lambda a: a.id) if a.points and a.track_id in track_index]
+
+
 def compile_clip_events(doc, clip, ti: int, ix: Index | None, tm: TempoMap, note_ids=None, cache: dict | None = None,
                         recompute=None) -> EventArrays:
     """클립 하나의 음표 이벤트. 엔진 트랙 번호 ti. note_ids를 주면 색인 대신 그 목록을 쓴다.
     cache·recompute는 clip_spans 참고. 실시간 재생과 내보내기가 같은 함수를 쓴다."""
     ids = note_ids if note_ids is not None else ix.notes_by_clip.get(clip.id, ())
-    ev = spans_to_events(clip_spans(doc, clip, tm, ids, cache, recompute), ti)
+    spans = clip_spans(doc, clip, tm, ids, cache, recompute)
+    ev = spans_to_events(spans, ti)
+    keys, moves = articulation_events(doc, clip, ti, tm, ids, spans)
+    if keys:
+        ev = with_switches(ev, spans, keys, ti)
+    if moves:
+        ev = ev.concat(EventArrays.from_tuples(moves))
     return ev.concat(EventArrays.from_tuples(control_events(clip, ti))) if clip.controls else ev
 
 

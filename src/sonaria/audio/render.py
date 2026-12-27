@@ -237,6 +237,7 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
         ids[c.asset_id] = nxt
         nxt += 1
     e.set_audio_regions(C.audio_regions(src, track_index, ids, s.sample_rate))
+    e.set_automation(C.automation_specs(src, track_index))
     for tid, m in C.mix_states(src).items():
         if tid in track_index:
             eid = track_index[tid]

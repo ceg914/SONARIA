@@ -11,6 +11,8 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ..model.articulation import shape_of, support
+
 
 @dataclass(frozen=True)
 class NoteIssue:
@@ -35,14 +37,38 @@ def _pick(rows: list[dict], low: bool) -> dict | None:
 
 
 def check_articulations(names: dict[str, str], caps: dict | None) -> list[NoteIssue]:
-    """names: 음표 ID → 음표에 적은 연주법. 음원이 이름을 붙인 키스위치에 없으면 알린다. 음원을 읽지 못했으면 미확인이다."""
+    """names: 음표 ID → 음표에 적은 연주법. 음원의 키스위치도 없고 SONARIA가 만들 수도 없으면 알린다. 흉내만 내는 주법도 알린다.
+    음원을 읽지 못했으면 미확인이다."""
     by: dict[str, list[str]] = {}
     for nid, a in names.items():
         by.setdefault(a, []).append(nid)
-    have = {n.casefold() for _, n in (caps or {}).get("keyswitches", ()) if n}
+    sw = [(k, n) for k, n in (caps or {}).get("keyswitches", ()) if n]
     unnamed = caps is None or any(not n for _, n in caps.get("keyswitches", ())) or caps.get("key_low") is None
-    return [NoteIssue("articulation_unknown" if unnamed else "articulation", "info" if unnamed else "warning", tuple(ids),
-                      {"count": len(ids), "name": a}) for a, ids in sorted(by.items()) if a.casefold() not in have]
+    out = []
+    for a, ids in sorted(by.items()):
+        how = support(a, sw)
+        if how in ("none", "approx"):
+            code = "articulation_approx" if how == "approx" else "articulation_unknown" if unnamed else "articulation"
+            out.append(NoteIssue(code, "warning" if code == "articulation" else "info", tuple(ids), {"count": len(ids), "name": a}))
+    return out
+
+
+def check_gestures(notes, names: dict[str, str], caps: dict | None, bend_lane: set[str]) -> list[NoteIssue]:
+    """피치 벤드로 만드는 주법의 한계. 벤드는 트랙 전체에 걸리므로 겹친 음이 함께 휜다. 벤드 레인이 있는 클립의 음(bend_lane)은 레인이 이긴다."""
+    sw = [(k, n) for k, n in (caps or {}).get("keyswitches", ()) if n]
+    moving = {nid for nid, a in names.items() if (s := shape_of(a, sw)) is not None and s.gesture}
+    lane = tuple(n[0] for n in notes if n[0] in moving and n[0] in bend_lane)
+    out = [NoteIssue("gesture_lane", "warning", lane, {"count": len(lane)})] if lane else []
+    moving -= bend_lane
+    hit: dict[str, None] = {}
+    live: list = []
+    for n in sorted(notes, key=lambda n: (n[2], n[3])) if moving else ():
+        live = [x for x in live if x[3] > n[2]]
+        for x in live:
+            if x[0] in moving or n[0] in moving:
+                hit.update({x[0]: None} if x[0] in moving else {}, **({n[0]: None} if n[0] in moving else {}))
+        live.append(n)
+    return out + ([NoteIssue("gesture_overlap", "warning", tuple(hit), {"count": len(hit)})] if hit else [])
 
 
 def check_notes(notes, caps: dict | None, profile: dict | None, mode: str) -> list[NoteIssue]:

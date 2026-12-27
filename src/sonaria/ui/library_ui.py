@@ -12,7 +12,8 @@ from ..commands.edits import AssignInstrument, RelinkInstrument, SetComposeMode
 from ..core.errors import SonariaError
 from ..core.strings import tr
 from ..library.index import LibraryIndex
-from ..library.knowledge import KnowledgeBase, check_articulations, check_notes
+from ..commands.frets import technique_issues
+from ..library.knowledge import KnowledgeBase, NoteIssue, check_articulations, check_gestures, check_notes
 from ..library.preview import play_preview
 from ..library.scan import SFZ_EXT, SUPPORTED, scan_file
 from ..library.targets import load_targets, progress, totals
@@ -191,7 +192,9 @@ class LibraryController:
             self._say(tr("library.no_track"))
             return False
         inst = Instrument(id=new_id(), name=row["name"][:128], engine=row["engine"], source_kind="file", source=row["path"],
-                          bank=row["bank"], program=row["program"], sha256=row["sha256"])
+                          bank=row["bank"], program=row["program"], sha256=row["sha256"],
+                          keyswitches=[{"key": k, "name": n[:64], "default": k == row["caps"].get("keyswitch_default")}
+                                       for k, n in row["caps"].get("keyswitches", ()) if n and 0 <= k <= 127])
         if not self.w.run_command(AssignInstrument(tid, inst, row["profile_id"])):
             return False
         self._say("\n".join([tr("library.assigned", track=s.doc.tracks[tid].name, name=row["name"]), *self.issue_texts(tid)]))
@@ -208,11 +211,27 @@ class LibraryController:
         lib = doc.extensions.library
         caps = next((r["caps"] for r in self.index.search(engine=inst.engine)
                      if r["sha256"] == inst.sha256 and (r["bank"], r["program"]) == (inst.bank, inst.program)), None)
+        if inst.engine == "synth":
+            caps = {"key_low": 0, "key_high": 127, "keyswitches": ()}
         clips = {c.id: c for c in doc.clips.values() if c.track_id == track_id}
         notes = [(n.id, n.pitch, clips[n.clip_id].start_tick + n.start_tick, clips[n.clip_id].start_tick + n.start_tick + n.length_tick)
                  for n in doc.notes.values() if n.clip_id in clips]
         art = {n[0]: e.articulation for n in notes if (e := doc.expressions.get(n[0])) is not None and e.articulation}
-        return check_notes(notes, caps, self.kb.profiles.get(lib.profiles.get(inst.id, "")), lib.compose_mode) + check_articulations(art, caps)
+        return check_notes(notes, caps, self.kb.profiles.get(lib.profiles.get(inst.id, "")), lib.compose_mode) + check_articulations(art, caps) + \
+            check_gestures(notes, art, caps, {n.id for n in doc.notes.values() if n.clip_id in clips and any(x.target == "bend" for x in clips[n.clip_id].controls)}
+                           if any(clips[c].controls for c in clips) else set()) + \
+            (self._techniques(doc, track_id, inst, clips) if art and lib.compose_mode == "realistic" else [])
+
+    @staticmethod
+    def _techniques(doc, track_id: str, inst, clips) -> list:
+        """기타·베이스 트랙에서 운지와 맞지 않는 주법. 튜닝을 정했거나 GM 기타·베이스 음색이면 현악기로 본다."""
+        if track_id not in doc.extensions.composition.tunings and not (inst.engine == "fluidsynth" and inst.bank == 0 and 24 <= inst.program <= 39):
+            return []
+        by: dict[str, list[str]] = {}
+        for c in clips:
+            for k, ids in technique_issues(doc, c).items():
+                by.setdefault(k, []).extend(ids)
+        return [NoteIssue(f"technique_{k}", "warning", tuple(v), {"count": len(v)}) for k, v in sorted(by.items())]
 
     def issue_texts(self, track_id: str) -> list[str]:
         return [self._issue_text(i) for i in self.issues(track_id)]
@@ -276,7 +295,9 @@ class LibraryController:
             for p, names in todo.items():
                 tok.check()
                 r = scan_file(p)
-                if r.missing_samples:
+                if "library.warn.aiff" in r.warnings:      # TD-34: 파일은 있어도 sfizz가 소리를 내지 못한다
+                    bad.append((", ".join(names), 0, ""))
+                elif r.missing_samples:
                     bad.append((", ".join(names), len(r.missing_samples), r.missing_samples[0]))
                 else:
                     self._sfz_ok[p] = p.stat().st_mtime
@@ -285,7 +306,8 @@ class LibraryController:
         def done(h):
             if h.state == "done" and h.result:
                 name, n, first = h.result[0]
-                self.w.statusBar().showMessage(tr("library.playback_missing", track=name, count=n, first=first, more=len(h.result) - 1), 12000)
+                self.w.statusBar().showMessage(tr("library.playback_missing", track=name, count=n, first=first, more=len(h.result) - 1) if n
+                                               else tr("library.playback_aiff", track=name), 12000)
         self.ctx.tasks.submit("task.library_scan", scan, on_done=done)
 
     def relink_project(self) -> int:

@@ -113,6 +113,8 @@ class AudioEngineService:
         self._events_cache = None
         self._events_end: int | None = None
         self._regions_cache = None
+        self._automation_cache: list = []
+        self._compiled_switches: dict = {}
         # STEP 2 ADDENDUM: 트랙 인서트 체인 중 마지막으로 엔진에 밀어넣은 상태(엔진 트랙 id로 키를 둔다 —
         # 모델 track_id가 아니라, 트랙이 다시 만들어지면(악기 변경 등) eid가 바뀌어 캐시가 저절로 무효화됨).
         self._effect_cache: dict[int, tuple] = {}
@@ -297,6 +299,8 @@ class AudioEngineService:
         self._loaded.clear()
         self._click = None
         self._tempo_cache = self._events_cache = self._regions_cache = None
+        self._automation_cache = []
+        self._compiled_switches = {}
         self._events_end = None
         self._buffers.clear()
         self.track_index = {}
@@ -311,7 +315,9 @@ class AudioEngineService:
     def _compile_events(self, src, ix, changes, end: int):
         """클립별 캐시로 이벤트를 만든다. 템포·트랙 배치가 바뀌었거나 바뀐 범위를 모르면 전체를 다시 만든다."""
         tm = ix.tempo_map()
-        full = (changes is None or changes.timing or self._clip_cache is None or self.track_index != self._compiled_index)
+        # 악기가 바뀌면 키스위치와 주법의 소리 모양이 달라진다
+        switches = {t: C.switches_of(src, t) for t in self.track_index}
+        full = (changes is None or changes.timing or switches != self._compiled_switches or self._clip_cache is None or self.track_index != self._compiled_index)
         if full:
             self._clip_cache, self._clip_track, self._note_clip = {}, {}, {}
             self._span_cache = {}  # 템포가 바뀌면 연주 표현의 tick 환산이 달라진다
@@ -335,6 +341,7 @@ class AudioEngineService:
             for nid in ix.notes_by_clip.get(cid, ()):
                 self._note_clip[nid] = cid
         self._compiled_index = dict(self.track_index)
+        self._compiled_switches = switches
         parts = [self._clip_cache[c] for c in sorted(self._clip_cache)]
         parts.append(C.metronome_events(src, self._click, end))
         return C.concat_all(parts, C._yield)
@@ -410,6 +417,10 @@ class AudioEngineService:
         if regions != self._regions_cache:
             e.set_audio_regions(regions)
             self._regions_cache = regions
+        lanes = C.automation_specs(src, self.track_index)
+        if lanes != self._automation_cache:
+            e.set_automation(lanes)
+            self._automation_cache = lanes
         self._apply_mix(src)
         if src.loop is not None:
             e.set_loop_ticks(src.loop.start_tick, src.loop.end_tick, self._loop_enabled)

@@ -51,6 +51,7 @@ class AppSettings(BaseModel):
     audio_sample_rate: Literal[44100, 48000, 96000] = 48000
     audio_buffer: Literal[64, 128, 256, 512, 1024, 2048] = 256
     metronome: bool = False
+    simple_mode: bool = False        # 초보자 모드(STEP 5). 화면에 보이는 조절만 다르다
     count_in_bars: int = Field(default=0, ge=0, le=4)
     last_render_dir: str = ""
     instrument_dirs: list[str] = []  # 악기 파일 검색 경로(STEP 3 라이브러리 관리자 전까지)

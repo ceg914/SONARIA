@@ -48,6 +48,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("track.up", "action.track.up", "Alt+Up"),
     ActionSpec("track.down", "action.track.down", "Alt+Down"),
     ActionSpec("track.add_clip", "action.track.add_clip", "Ctrl+Shift+N"),
+    ActionSpec("track.synth", "action.track.synth"),
     # 재생(STEP 2)
     ActionSpec("transport.play", "action.transport.play", "Space"),
     ActionSpec("transport.stop", "action.transport.stop", "Ctrl+Space"),
@@ -57,6 +58,8 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("transport.panic", "action.transport.panic", "Ctrl+Shift+P"),
     # 보기
     ActionSpec("view.reset_layout", "action.view.reset_layout"),
+    ActionSpec("view.automation", "action.view.automation"),
+    ActionSpec("view.simple", "action.view.simple"),
     ActionSpec("view.score", "action.view.score", planned_step=11),
     # 도구
     ActionSpec("tools.settings", "action.tools.settings", "Ctrl+,"),

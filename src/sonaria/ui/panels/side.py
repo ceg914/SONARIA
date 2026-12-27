@@ -13,6 +13,7 @@ from ...commands.frets import parse_pitch
 from ...core.strings import tr
 from ...model.document import ProjectDocument
 from ...model.timebase import PPQ, TimeMapError, format_bbt, parse_position
+from .express import ExpressionTools, SimpleTools
 from .piano_roll import pitch_name
 
 
@@ -132,9 +133,29 @@ class InspectorPanel(QWidget):
         self.reset.clicked.connect(lambda _=False: self.edit_requested.emit(SetExpressions(
             [i for i in self._ids if i in self._doc.expressions], SetExpressions.RESET)))
         nf.addRow(self.reset)
+        self.tools, self.simple = ExpressionTools(), SimpleTools()
+        nf.addRow(self.tools)
+        for x in (self.tools, self.simple):
+            x.edit_requested.connect(self._send)
+        self.simple.hide()
         self.note_host.hide()
         lay.addWidget(self.note_host)
+        lay.addWidget(self.simple)
+        self._simple = False
         lay.addStretch(1)
+
+    def set_simple(self, on: bool) -> None:
+        self._simple = on
+        self._swap()
+
+    def _swap(self) -> None:
+        self.note_host.setVisible(bool(self._ids) and not self._simple)
+        self.simple.setVisible(bool(self._ids) and self._simple)
+
+    def _send(self, cmd) -> None:
+        self.edit_requested.emit(cmd)
+        if self._ids:
+            self._show_notes()
 
     # ---- 음표
     def _values(self, key: str) -> set:
@@ -172,6 +193,8 @@ class InspectorPanel(QWidget):
         self.fields["position"].setEnabled(len(self._ids) == 1)
         prot = sum(self._doc.notes[i].protected for i in self._ids)
         self.info.setText(tr("inspector.protected_count", count=prot) if prot else "")
+        self.tools.show_notes(self._doc, self._ids)
+        self.simple.show_notes(self._doc, self._ids)
         self.reset.setEnabled(any(i in self._doc.expressions for i in self._ids))
 
     def _apply(self, key: str) -> None:
@@ -221,7 +244,7 @@ class InspectorPanel(QWidget):
         self._doc, self._ids = doc, []
         self._clear()
         if doc is None or not note_ids:
-            self.note_host.hide()
+            self._swap()
             self.form_host.show()
         if doc is None:
             self.title.setText(tr("inspector.empty"))
@@ -233,7 +256,7 @@ class InspectorPanel(QWidget):
                 self.title.setText(tr("inspector.note") if len(self._ids) == 1 else tr("inspector.notes", count=len(self._ids)))
                 self._show_notes()
                 self.form_host.hide()
-                self.note_host.show()
+                self._swap()
             return
         if clip_id and clip_id in doc.clips:
             c = doc.clips[clip_id]

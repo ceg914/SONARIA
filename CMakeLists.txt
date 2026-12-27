@@ -56,6 +56,7 @@ endif()
 add_library(sonaria_engine STATIC
   native/engine/tempo_map.cpp
   native/engine/backends.cpp
+  native/engine/synth.cpp
   native/engine/engine.cpp
   native/engine/effects.cpp
   native/engine/device.cpp)
@@ -149,6 +150,12 @@ if(SONARIA_BUILD_TESTS)
   target_link_libraries(test_engine_core PRIVATE sonaria_engine)
   add_test(NAME engine_core COMMAND test_engine_core)
 
+  # STEP 5: 자동화와 자체 신시사이저가 블록 크기·스레드 수와 상관없이 같은 결과를 내는지
+  add_executable(test_automation_synth native/tests/test_automation_synth.cpp)
+  target_link_libraries(test_automation_synth PRIVATE sonaria_engine)
+  set_target_properties(test_automation_synth PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
+  add_test(NAME automation_synth COMMAND test_automation_synth)
+
   add_executable(test_compensation native/tests/test_compensation.cpp)
   target_link_libraries(test_compensation PRIVATE sonaria_engine)
   add_test(NAME compensation COMMAND test_compensation)
@@ -192,6 +199,7 @@ if(SONARIA_BUILD_TESTS)
     add_library(sonaria_engine_asan STATIC
       native/engine/tempo_map.cpp
       native/engine/backends.cpp
+      native/engine/synth.cpp
       native/engine/engine.cpp
       native/engine/effects.cpp
       native/engine/device.cpp)

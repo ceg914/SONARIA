@@ -640,11 +640,14 @@ class AssignInstrument(Command):
         return []
 
     def run(self, doc, tx: Tx):
-        key = ("engine", "source_kind", "source", "bank", "program", "sha256")
+        key = ("engine", "source_kind", "source", "bank", "program", "sha256", "synth")
         same = next((i for i in sorted(doc.instruments.values(), key=lambda i: i.id)
                      if all(getattr(i, k) == getattr(self.instrument, k) for k in key)), None)
         inst = same or self.instrument
         if same is None:
+            tx.put_in("instruments", inst.id, inst)
+        elif self.instrument.keyswitches and same.keyswitches != self.instrument.keyswitches:   # STEP 5 전에 넣은 악기에 주법 스위치를 채운다
+            inst = same.model_copy(update={"keyswitches": self.instrument.keyswitches})
             tx.put_in("instruments", inst.id, inst)
         tx.replace_track(doc.tracks[self.track_id].model_copy(update={"instrument_id": inst.id}))
         if self.profile_id != doc.extensions.library.profiles.get(inst.id, ""):

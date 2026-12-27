@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from pathlib import Path
 
-from ..audio.compile import Index, clip_spans, control_events
+from ..audio.compile import Index, articulation_events, clip_spans, control_events
 from ..commands.base import Command, Problems
 from ..commands.edits import SetTiming
 from ..core.strings import tr
@@ -399,6 +399,8 @@ def export_midi(src, *, expressive: bool = True) -> tuple[bytes, Losses]:
             view = src if expressive else _Plain(src.notes, empty)
             got = clip_spans(view, c, tm, ids)
             controls += control_events(c, 0)
+            if expressive:                       # 주법의 피치 움직임은 벤드로 담긴다. 키스위치는 음원마다 달라 담지 않는다
+                controls += articulation_events(src, c, 0, tm, ids, got)[1]
             lost["silent"] += sum(s is None for s in got)
             spans += [s for s in got if s]
             for i in ids:

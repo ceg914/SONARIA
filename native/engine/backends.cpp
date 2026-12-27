@@ -1,5 +1,6 @@
 // 백엔드 구현: FluidSynth(SF2/SF3), sfizz(SFZ), liquidsfz(SFZ, Linux), testpulse(타이밍 시험),
 // click(메트로놈·카운트인), audio(오디오 클립 트랙: 백엔드 출력은 무음, 엔진이 클립을 섞음).
+#include "synth.hpp"
 #include "backend.hpp"
 
 #include <algorithm>
@@ -371,7 +372,7 @@ private:
 } // namespace
 
 std::vector<std::string> availableBackends() {
-    std::vector<std::string> v{"testpulse", "click", "audio"};
+    std::vector<std::string> v{"testpulse", "click", "audio", "synth"};
 #if SONARIA_WITH_FLUIDSYNTH
     v.push_back("fluidsynth");
 #endif
@@ -388,6 +389,7 @@ std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, doubl
     std::unique_ptr<InstrumentBackend> b;
     if (cfg.kind == "testpulse") b = std::make_unique<TestPulseBackend>(cfg.path);
     else if (cfg.kind == "click") b = std::make_unique<ClickBackend>();
+    else if (cfg.kind == "synth") b = createSynthBackend(cfg);
     else if (cfg.kind == "audio") b = std::make_unique<SilentBackend>();
 #if SONARIA_WITH_FLUIDSYNTH
     else if (cfg.kind == "fluidsynth") b = std::make_unique<FluidSynthBackend>(cfg);

@@ -511,6 +511,24 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  py::gil_scoped_release r;
                  p.e()->setAudioRegions(v);
              })
+        .def("set_automation",
+             [](PyEngine& p, const py::list& lanes) { // (track, "gain_db"/"pan", 직선인가, [(tick, 값)])
+                 std::vector<Engine::AutomationSpec> v;
+                 for (auto item : lanes) {
+                     auto t = item.cast<py::tuple>();
+                     if (t.size() != 4) throw std::invalid_argument("자동화는 (track, parameter, linear, points) 형식이어야 합니다");
+                     const auto what = t[1].cast<std::string>();
+                     if (what != "gain_db" && what != "pan") throw std::invalid_argument("지원하지 않는 자동화 대상: " + what);
+                     Engine::AutomationSpec a;
+                     a.track = t[0].cast<int>();
+                     a.pan = what == "pan";
+                     a.linear = t[2].cast<bool>();
+                     a.points = t[3].cast<std::vector<std::pair<int64_t, float>>>();
+                     v.push_back(std::move(a));
+                 }
+                 py::gil_scoped_release r;
+                 p.e()->setAutomation(v);
+             })
         .def("set_deadline_policy", [](PyEngine& p, bool force, double fraction) { p.e()->setDeadlinePolicy(force, fraction); },
              py::arg("force"), py::arg("fraction") = 0.75)
         .def("set_worker_realtime", [](PyEngine& p, bool on) { p.e()->setWorkerRealtime(on); })

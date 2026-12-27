@@ -12,6 +12,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
+from .synth import SynthPatch
 from .timebase import PPQ, TONICS, KeyPoint, MeterPoint, TempoPoint
 
 SCHEMA_VERSION = 1
@@ -137,10 +138,16 @@ class LatencySettings(Frozen):
     per_articulation: dict[str, str] = Field(default_factory=dict)  # 연주법 → 표 위치
 
 
+class KeySwitch(Frozen):
+    key: int = Field(ge=0, le=127)
+    name: str = Field(min_length=1, max_length=64)
+    default: bool = False      # 주법을 적지 않은 음이 쓰는 스위치
+
+
 class Instrument(Frozen):
     id: Id
     name: Name
-    engine: Literal["fluidsynth", "sfizz", "liquidsfz", "wav", "testpulse"]
+    engine: Literal["fluidsynth", "sfizz", "liquidsfz", "wav", "testpulse", "synth"]
     source_kind: Literal["file", "library"] = "file"
     source: str = Field(default="", max_length=1024)  # 파일 경로(프로젝트 기준 상대 또는 절대) 또는 라이브러리 ID
     bank: int = Field(default=0, ge=0, le=16383)
@@ -148,6 +155,9 @@ class Instrument(Frozen):
     version: str = Field(default="", max_length=64)
     sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     latency: LatencySettings = LatencySettings()
+    # STEP 5. 쓰지 않으면 파일에 적지 않는다
+    keyswitches: tuple[KeySwitch, ...] = Field(default=(), max_length=128, exclude_if=lambda v: not v)  # 음원이 이름을 붙인 주법 스위치
+    synth: SynthPatch | None = Field(default=None, exclude_if=lambda v: v is None)                       # engine이 synth일 때의 음색
 
 
 # ---------------------------------------------------------------- 자동화·믹스·마스터

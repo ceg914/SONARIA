@@ -12,7 +12,7 @@ from pathlib import Path
 from PySide6.QtCore import QByteArray, QEvent, Qt, QTimer
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence
 from PySide6.QtWidgets import (QComboBox, QDockWidget, QTabBar, QDoubleSpinBox, QFileDialog, QLabel, QMainWindow, QMessageBox,
-                               QSplitter, QStackedWidget, QToolBar, QWidget)
+                               QSplitter, QStackedWidget, QToolBar, QVBoxLayout, QWidget)
 
 from ..commands.base import CompositeCommand
 from ..commands.harmony import MoveInScale
@@ -40,6 +40,8 @@ from .panels.keyboard import KeyboardPanel
 from .panels.mixer import MixerPanel
 from .panels.piano_roll import PianoRollPanel
 from .panels.side import AIPanel, InspectorPanel, LibraryPanel
+from .dialogs.synth import SynthDialog
+from .panels.express import AutomationStrip
 from .panels.timeline import TimelinePanel
 from .start_page import StartPage
 from .theme_apply import apply_theme
@@ -105,7 +107,16 @@ class MainWindow(QMainWindow):
         self.piano = PianoRollPanel(self.ctx.palette)
         self.split = QSplitter(Qt.Vertical)
         self.split.setObjectName("workspace_splitter")
-        self.split.addWidget(self.timeline)
+        top = QWidget()
+        tv = QVBoxLayout(top)
+        tv.setContentsMargins(0, 0, 0, 0)
+        tv.setSpacing(0)
+        self.automation = AutomationStrip(self.timeline)
+        self.automation.edit_requested.connect(self.run_command)
+        self.automation.hide()
+        tv.addWidget(self.timeline)
+        tv.addWidget(self.automation)
+        self.split.addWidget(top)
         self.split.addWidget(self.piano.box)
         self.split.setSizes([320, 520])
         self.stack.addWidget(self.start)
@@ -231,6 +242,13 @@ class MainWindow(QMainWindow):
         A("edit.chord_notes", lambda: self.editor.insert_chords())
         A("edit.patterns", lambda: self.editor.patterns_dialog())
         A("edit.fit_scale", lambda: self.editor.fit_to_scale())
+        A("track.synth", self.show_synth)
+        A("view.automation", lambda: self.automation.setVisible(self.actions_["view.automation"].isChecked()))
+        self.actions_["view.automation"].setCheckable(True)
+        A("view.simple", lambda: self.set_simple(self.actions_["view.simple"].isChecked()))
+        self.actions_["view.simple"].setCheckable(True)
+        self.actions_["view.simple"].setChecked(self.ctx.settings.data.simple_mode)
+        self.inspector.set_simple(self.ctx.settings.data.simple_mode)
         A("edit.timing", lambda: self.editor.timing_dialog())
         A("track.add", self.add_track)
         A("track.delete", self.delete_track)
@@ -288,7 +306,7 @@ class MainWindow(QMainWindow):
                     "edit.history"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.track"))
-        for aid in ("track.add", "track.add_clip", "track.delete", "track.up", "track.down"):
+        for aid in ("track.add", "track.add_clip", "track.synth", "track.delete", "track.up", "track.down"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.transport"))
         for aid in ("transport.play", "transport.stop", "transport.rewind", "transport.loop", "transport.metronome"):
@@ -305,6 +323,8 @@ class MainWindow(QMainWindow):
         self.theme_group = QActionGroup(self)
         self._fill_theme_menu()
         m.addAction(a["view.reset_layout"])
+        m.addAction(a["view.automation"])
+        m.addAction(a["view.simple"])
         m.addAction(a["view.score"])
         m = mb.addMenu(tr("menu.tools"))
         for aid in ("tools.settings", "tools.audio_settings", "tools.shortcuts", "tools.theme_editor", "tools.tasks",
@@ -566,6 +586,9 @@ class MainWindow(QMainWindow):
         self.timeline.canvas.updateGeometry()
         self.timeline.canvas.update()
         self.piano.canvas.refresh(cs)
+        self.automation.refresh()
+        if self._synth is not None:
+            self._synth.refresh()
         self.library_ui.schedule_check()
         self.sel_notes = sorted(self.piano.canvas.selected)
         if self.sel_track and self.sel_track not in self.session.doc.tracks:
@@ -621,7 +644,25 @@ class MainWindow(QMainWindow):
             self.keyboard.keys.release_all()
             self.keyboard.set_target(self.session.doc.tracks[tid].name)
         self.inspector.show_selection(self.session.doc if self.session else None, tid, None, [])
+        self.automation.refresh()
         self._update_edit_actions()
+
+    _synth = None
+
+    def show_synth(self) -> None:
+        """고른 트랙의 신시사이저 음색 창. 창을 열기만 해서는 트랙의 악기가 바뀌지 않는다."""
+        if self.session is None or self.sel_track not in self.session.doc.tracks or self.session.doc.tracks[self.sel_track].kind != "instrument":
+            self.statusBar().showMessage(tr("synth.no_track"), 6000)
+            return
+        if self._synth is not None:
+            self._synth.close()
+        self._synth = SynthDialog(self, self.sel_track)
+        self._synth.show()
+
+    def set_simple(self, on: bool) -> None:
+        """초보자·전문가 모드. 보이는 조절만 바뀌고 프로젝트는 바뀌지 않는다."""
+        self.ctx.settings.update(simple_mode=on)
+        self.inspector.set_simple(on)
 
     def _on_clip_selected(self, cid: str):
         self.sel_clip = cid

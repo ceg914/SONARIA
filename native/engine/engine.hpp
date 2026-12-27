@@ -100,6 +100,17 @@ struct Timeline {
     void collectControllers();
     void controllersAt(size_t eventIndex) noexcept;        // eventIndex 앞까지의 값을 last에 채운다
     std::vector<AudioRegion> regions; // (track, startSample) 정렬
+    // 음량·팬 자동화(STEP 5). 곡 위치 기준이고 값은 dB와 -1~1. 만든 뒤에는 바꾸지 않는다
+    struct AutoPoint {
+        int64_t sample = 0;
+        float value = 0.0f;
+    };
+    struct AutoLane {
+        bool linear = true;
+        std::vector<AutoPoint> points; // 시간순. 비어 있으면 자동화 없음
+        float at(int64_t song) const noexcept;
+    };
+    std::array<AutoLane, kMaxTracks> autoGain, autoPan;
     std::array<std::pair<uint32_t, uint32_t>, kMaxTracks> regionRange{}; // 트랙별 [begin, end)
     std::vector<std::shared_ptr<const AudioBuffer>> keepAlive;
     TempoMap tempo;               // 이 타임라인을 컴파일한 템포 맵(오디오 스레드가 위치를 옮길 때 사용)
@@ -210,6 +221,14 @@ public:
         int bufferId = 0;
     };
     void setAudioRegions(const std::vector<RegionSpec>& regions);
+    // 트랙 음량·팬 자동화. 레인이 있는 값은 재생 중 믹서 값 대신 쓴다. 목록 전체를 바꾼다.
+    struct AutomationSpec {
+        int track = 0;
+        bool pan = false;    // 거짓이면 음량(dB)
+        bool linear = true;  // 거짓이면 다음 지점까지 그대로
+        std::vector<std::pair<int64_t, float>> points; // (tick, 값)
+    };
+    void setAutomation(const std::vector<AutomationSpec>& lanes);
 
     // ---- 명령(잠금 대기 없음, 오디오 스레드가 다음 블록 시작에 적용)
     struct CountIn {
@@ -286,6 +305,8 @@ private:
         std::atomic<bool> mute{false};
         std::atomic<float> peak{0.0f};
         float curL = 1.0f, curR = 1.0f;
+        bool automated = false; // 이번 블록에 자동화를 쓰는가. 오디오 스레드가 작업을 나누기 전에 정한다
+        bool autoSnap = false;  // 오디오 스레드 전용. 재생을 시작한 첫 블록: 자동화 값으로 바로 맞춘다
         std::vector<float> bufL, bufR;
         std::vector<BlockEvent> blockEvents;
         int numBlockEvents = 0;
@@ -357,6 +378,7 @@ private:
     void applyLoopSamples() noexcept;
     void renderTrack(Track& t, int frames, uint32_t gen) noexcept;
     void mixRegions(Track& t, int frames) noexcept;
+    void applyAutomation(Track& t, int frames) noexcept;
     void runTasks() noexcept;
     void workerLoop(int index, uint32_t seen); // seen: 스레드를 만들기 전의 workGen_
     bool stopWorkers(int timeoutMs);
@@ -388,6 +410,7 @@ private:
     TempoMap tempo_;
     std::vector<TickEvent> tickEvents_;
     std::vector<RegionSpec> regionSpecs_;
+    std::vector<AutomationSpec> automationSpecs_;
     std::map<int, std::shared_ptr<const AudioBuffer>> audioBuffers_;
     std::array<std::shared_ptr<const CompensationTable>, kMaxTracks> comp_{};
 

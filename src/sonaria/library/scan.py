@@ -30,6 +30,7 @@ class PatchInfo:
     velocity_layers: int | None = None              # 한 건반에 겹치는 세기 구간 수의 최댓값
     ccs: tuple[int, ...] | None = None              # 파일이 이름을 적은 CC
     looped: bool | None = None
+    keyswitch_default: int | None = None            # sw_default. 적히지 않았으면 None
 
     def caps(self) -> dict:
         d = asdict(self)
@@ -210,10 +211,11 @@ def _scan_sfz(path: Path, inside: Path | None = None) -> ScanResult:
             labels[k] = r.get("sw_label") or labels.get(k) or scope["control"].get(f"label_key{k}", "")
             sw = True
     loops = {r.get("loop_mode") for r in regions}
+    base = next((k for r in regions if "sw_default" in r and (k := key_number(r["sw_default"])) is not None), None)
     if missing:
         warnings.add("library.warn.missing_samples")
     info = PatchInfo(path.stem, "sfizz", key_low=lo if hi >= 0 else None, key_high=hi if hi >= 0 else None,
                      keyswitches=tuple(sorted(labels.items())) if sw else (),
                      velocity_layers=max((len(v) for v in vel.values()), default=None), ccs=tuple(sorted(ccs)) or None,
-                     looped=True if loops & {"loop_continuous", "loop_sustain"} else None)
+                     looped=True if loops & {"loop_continuous", "loop_sustain"} else None, keyswitch_default=base if sw else None)
     return ScanResult((info,), tuple(sorted(samples)), tuple(sorted(missing)), tuple(sorted(warnings)))
