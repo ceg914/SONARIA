@@ -27,24 +27,36 @@
 | 3-02 | 색인, 검색·필터, 중복, 취소, 색인 손상 복구 | M4.2 | 3-01 | `library/index.py`, `test_index_*`, `test_folder_*` | 원본 파일을 지우지 않음 | PASS |
 | 3-03 | 누락 음원 다시 연결 | TD-18 | 3-02 | `RelinkInstrument`, `test_ui_workflow` | 내용이 다르면 거절, undo | PASS |
 | 3-04 | 지식·음원·음색의 ID 분리, 승인본만 사용 | M4.3, D4 | IKE 승인본 | `tools/build_instrument_knowledge.py`, `library/knowledge.py` | 승인본과 일치, 제한 값은 미확인 | PARTIAL(음역과 동시 발음만) |
-| 3-05 | 현실·자유 작곡 모드 | M4.3, D4 | 3-04 | `SetComposeMode`, `test_modes_and_limits` | 자유 모드는 음원 문제만 알림 | PARTIAL(배정할 때만 알림) |
+| 3-05 | 현실·자유 작곡 모드 | M4.3, D4 | 3-04 | `SetComposeMode`, `check_live`, `test_modes_and_limits`, `test_s3_live` | 자유 모드는 음원 문제만 알림, 편집 중 음표에 표시 | PASS(트랙 음표 5,000개까지) |
 | 3-06 | 미리 듣기 | M4.2 | 3-01 | `library/preview.py` | 녹음에 소리가 있음 | PASS(null 장치) |
-| 3-07 | 팩 설치·제거·이동, 원자적 설치, 경로 탈출 방지 | M4.2 | 3-02 | 없음 | 손상 팩이 흔적을 남기지 않음 | NOT_RUN |
-| 3-08 | HTTPS 내려받기와 재개 | M4.2 | 3-07 | 없음 | 끊긴 뒤 이어받기, SHA-256 | NOT_RUN |
-| 3-09 | WAV 악기 등록 | M4.2 | 엔진 샘플러 | 엔진에 WAV 악기 없음 | 재생 | NOT_RUN |
-| 3-10 | 재생 때 누락 샘플·키스위치 지원 표시 | A2, TD-22·53·54 | 3-04 | 키스위치 이름만 표시 | 지원하지 않는 주법 경고 | PARTIAL |
-| 3-11 | 엔진별 음량 차이 | TD-05 | 3-01 | 없음 | 허용치 확정 뒤 시험 | NOT_RUN |
-| 3-12 | 14팩·200종 집계 | D4 | 3-07 | `LibraryIndex.counts` | 이름만 있는 항목을 세지 않음 | PARTIAL |
+| 3-07 | 팩 설치·제거·이동, 원자적 설치, 경로 탈출 방지 | M4.2 | 3-02 | `library/packs.py`, `ui/packs_ui.py`, `test_s3_packs` | 손상 팩 26가지가 흔적을 남기지 않음, 강제 종료 6지점 복구 | PASS(합성 팩) |
+| 3-08 | HTTPS 내려받기와 재개 | M4.2 | 3-07 | `library/download.py`, `test_download_*` | 끊긴 뒤 이어받기, SHA-256 | PASS(로컬 시험 서버). 실제 팩 주소는 없다 |
+| 3-09 | WAV 악기 등록 | M4.2 | 3-01 | `library/wavinst.py`, `test_wav_*` | 고른 음높이로 재생, 원본 불변 | PASS |
+| 3-10 | 재생 때 누락 샘플·키스위치 지원 표시 | A2, TD-22·53·54 | 3-04 | `check_playback`, `check_articulations`, `test_s3_live` | 지원하지 않는 주법 경고 | PARTIAL(알림만. 주법을 적는 화면은 STEP 5, TD-22·54 열림) |
+| 3-11 | 엔진별 음량 차이 | TD-05 | 3-01 | `test_engine_levels` | FluidSynth·sfizz 1 dB 안 | PARTIAL(0.4~0.6 dB로 통과. Linux 전용 liquidsfz는 4.2~4.6 dB 큼) |
+| 3-12 | 14팩·200종 집계 | D4 | 3-07 | `library/targets.py`, `resources/instrument_targets.json` | 이름만 있는 항목을 세지 않음 | PARTIAL(MASTER_SPEC의 7팩 38종만. 200종 목록은 사용자가 정한다) |
 | 3-13 | 음원 청취 | IKE 각 청취 안내서 | 사용자 | 없음 | 사용자 청취 | BLOCKED |
 | 3-14 | CC Sampling Plus 음원 | TD-49 | 사용자 | 없음 | 채택 결정 | PENDING_APPROVAL |
 
-## STEP 4~13
+## STEP 4
+
+| ID | 요구 | 출처 | 구현·시험 | 상태 |
+|---|---|---|---|---|
+| 4-01 | 클립 이동·길이·나누기·합치기·복제, 여러 개 고르기 | M5, TD-12 | `commands/arrange.py`, `ui/panels/timeline.py`, `test_s4_edit` | PASS |
+| 4-02 | 음표 범위 선택·복제·퀀타이즈·스윙·세기 | M5, TD-12 | `commands/arrange.py`, `ui/editor_ui.py`, `test_s4_edit` | PASS |
+| 4-03 | MIDI 가져오기·내보내기와 왕복 손실 | D4 | 메뉴 `file.import_midi`는 비활성 | NOT_RUN |
+| 4-04 | 템포·박자 변화 지점 편집 화면 | TD-13 | 모델은 여러 지점을 지원 | NOT_RUN |
+| 4-05 | 벨로시티 레인, 고스트 노트, 스냅 선택, 확대 | M5 | 없음 | NOT_RUN |
+| 4-06 | 코드 트랙·음계 표시·패턴 | M5 | 없음 | NOT_RUN |
+| 4-07 | 드럼 패턴 편집기, 기타·베이스 프렛보드 | A STEP 4 | 없음 | NOT_RUN |
+| 4-08 | 이력 메모리 한도, 바뀐 음표만 다시 그리기 | TD-26, 30 | 없음 | NOT_RUN |
+
+## STEP 5~13
 
 아직 시작하지 않았다. 앞 단계가 끝나면 아래를 이 표처럼 나눈다.
 
 | 단계 | 명세 | 먼저 풀 부채 | 첫 작업 | 상태 |
 |---|---|---|---|---|
-| 4 작곡 편집기 | M5, A STEP 4, D4 | TD-12, 13, 26, 30 | 클립 이동·분할·복제와 퀀타이즈 명령, 이어서 MIDI 입출력 | NOT_RUN |
 | 5 표현·음색 | M5, A STEP 5 | TD-34, 54 | 표현 레이어의 시간·CC 자료형 | NOT_RUN |
 | 6 분석·SONATLAS | M6, D4 | TD-06(T19-R2) | 합성 신호로 템포·조성 시험. SONATLAS 스키마 접근 확인 | NOT_RUN |
 | 7 AI Studio | M7, D4 | TD-07(유료 호출 승인), 14 | 모의 서버로 응답 검증 계층. `commands/requests.py`를 재사용 | NOT_RUN |
