@@ -1,0 +1,4 @@
+{"case":"clock_only","n":1000000,"p50_ns":26,"p95_ns":27,"p99_ns":34,"max_ns":108333}
+{"case":"contenders_0","n":1000000,"p50_ns":36,"p95_ns":37,"p99_ns":37,"max_ns":45062}
+{"case":"contenders_1","n":1000000,"p50_ns":53,"p95_ns":1677,"p99_ns":13136,"max_ns":221438}
+{"case":"contenders_3","n":1000000,"p50_ns":57,"p95_ns":8315,"p99_ns":20478,"max_ns":398109}

@@ -1,0 +1,6 @@
+FAILED tests/step2/test_s2_bridge_shutdown.py::test_td83_timeout_is_reported_and_retry_finishes
+FAILED tests/step2/test_s2_bridge_shutdown.py::test_td83_dropping_bridge_after_timeout_does_not_abort
+FAILED tests/step2/test_s2_bridge_shutdown.py::test_td83_long_diagnostic_render_is_stopped
+FAILED tests/step2/test_s2_bridge_shutdown.py::test_td83_app_exit_path[0.5]
+FAILED tests/step2/test_s2_bridge_shutdown.py::test_td83_app_exit_path[None]
+5 failed in 2.10s

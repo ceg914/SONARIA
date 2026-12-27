@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import logging
+import os
 import sys
 import threading
+import time
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox
@@ -76,5 +78,16 @@ def run(argv: list[str], paths: AppPaths, project: str | None = None) -> int:
     if project:
         QTimer.singleShot(0, lambda: win.open_project(project))
     code = app.exec()
-    ctx.shutdown()
+    return finish(ctx, code)
+
+
+def finish(ctx: AppContext, code: int, limit_s: float = 30.0) -> int:
+    """앱 정리. 엔진 스레드가 limit_s 안에 끝나지 않으면 아무것도 해제하지 않고 실패 코드로 프로세스를 끝낸다.
+    이때 프로젝트는 창을 닫을 때 이미 저장·정리된 상태다. 평범하게 돌아가면 도는 스레드의 객체가 해제되어 abort로 끝난다(TD-83)."""
+    end = time.monotonic() + limit_s
+    while not ctx.shutdown():
+        if time.monotonic() >= end:
+            log.critical(tr("log.engine_thread_stuck", seconds=int(limit_s)))
+            logging.shutdown()
+            os._exit(code or 1)
     return code

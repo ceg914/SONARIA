@@ -49,7 +49,7 @@ def _wait(app, cond, timeout: float) -> bool:
 
 
 def smoke_test(paths) -> int:
-    from .ui.app import build
+    from .ui.app import build, finish
 
     t0 = time.monotonic()
     work = Path(tempfile.mkdtemp(prefix="sonaria-smoke-"))
@@ -69,13 +69,12 @@ def smoke_test(paths) -> int:
     result = {"save": ok_save, "open": ok_open, "same_state": same, "engine_available": bool(engine_ok and ctx.engine.status.available),
               "elapsed_s": round(time.monotonic() - t0, 2), "project": str(root)}
     win.close()
-    ctx.shutdown()
-    print(json.dumps(result, ensure_ascii=False))
-    return 0 if (ok_save and ok_open and same) else 1
+    print(json.dumps(result, ensure_ascii=False), flush=True)
+    return finish(ctx, 0 if (ok_save and ok_open and same) else 1)
 
 
 def screenshots(paths, out_dir: str) -> int:
-    from .ui.app import build
+    from .ui.app import build, finish
 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -109,9 +108,8 @@ def screenshots(paths, out_dir: str) -> int:
     win.set_theme("eclipse_cathedral")
     win.session.history.mark_saved()
     win.close()
-    ctx.shutdown()
-    print(json.dumps({"saved": saved, "fonts": {"ui": ctx.fonts.ui_family, "missing": ctx.fonts.missing}}, ensure_ascii=False))
-    return 0
+    print(json.dumps({"saved": saved, "fonts": {"ui": ctx.fonts.ui_family, "missing": ctx.fonts.missing}}, ensure_ascii=False), flush=True)
+    return finish(ctx, 0)
 
 
 def main(argv: list[str] | None = None) -> int:

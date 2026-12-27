@@ -157,6 +157,8 @@ if(SONARIA_BUILD_TESTS)
   add_executable(test_step2_engine native/tests/test_step2_engine.cpp)
   target_link_libraries(test_step2_engine PRIVATE sonaria_engine)
   add_test(NAME step2_engine COMMAND test_step2_engine)
+  # 벽시계로 콜백 시간을 재는 시험이라 다른 시험과 겹치지 않게 돌린다(TD-82). 기준은 그대로다.
+  set_tests_properties(step2_engine PROPERTIES RUN_SERIAL TRUE)
 
   # STEP 2 ADDENDUM: 인서트 이펙터 체인(DSP 정확성, 바이패스, 독립성, 용량·지연 거부, 구조 변경 스트레스)
   add_executable(test_effects native/tests/test_effects.cpp)

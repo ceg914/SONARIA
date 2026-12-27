@@ -55,25 +55,44 @@ class _EngineWorker(QObject):
         self.configured = configured
         self.module = None
         self.call_threads: list[int] = []  # 시험 S1-11b: 엔진 호출이 일어난 스레드
+        self.stopping = threading.Event()  # 켜지면 대기 중인 진단을 시작하지 않는다
+        self._active = None  # 진단이 쓰는 엔진. 종료 요청이 다음 블록 앞에서 렌더를 멈춘다
 
     def _mark(self):
         self.call_threads.append(threading.get_ident())
 
+    def _engine(self, *args):
+        self._active = e = self.module.Engine(*args)
+        if self.stopping.is_set():  # 만드는 사이에 온 종료 요청
+            e.shutdown(0)
+        return e
+
+    def request_stop(self) -> None:
+        """다른 스레드에서 부른다. 엔진은 진행 중인 호출이 돌아온 뒤에만 해제된다(ENGINE_CONCURRENCY_CONTRACT)."""
+        self.stopping.set()
+        e = self._active
+        if e is not None:
+            e.shutdown(0)
+
     @Slot()
     def start(self):
+        if self.stopping.is_set():
+            return
         self._mark()
         self.module, st = native.load(self.configured)
         self.status.emit(st)
 
     @Slot(float)
     def render_test(self, seconds: float):
+        if self.stopping.is_set():
+            return
         if self.module is None:
             self.result.emit("render_test", {"ok": False, "error_key": "engine.error.not_found"})
             return
         self._mark()
         t0 = time.perf_counter()
         try:
-            e = self.module.Engine(48000.0, 4096, 960)
+            e = self._engine(48000.0, 4096, 960)
             t = e.add_track("probe", "testpulse", "", 0, 0, 16, True)
             evs = []
             beats = max(1, int(seconds * 2))
@@ -87,23 +106,33 @@ class _EngineWorker(QObject):
                                              "elapsed": time.perf_counter() - t0, "thread": threading.get_ident()})
         except Exception as ex:  # noqa: BLE001
             self.result.emit("render_test", {"ok": False, "error_key": "engine.error.call", "detail": type(ex).__name__})
+        finally:
+            self._active = None
 
     @Slot(object)
     def time_check(self, payload):
         """(템포 지점 목록, 샘플레이트, tick 목록) → 엔진의 tick→sample 결과."""
+        if self.stopping.is_set():
+            return
         if self.module is None:
             self.result.emit("time_check", {"ok": False, "error_key": "engine.error.not_found"})
             return
         self._mark()
         tempo, sr, ticks = payload
         try:
-            e = self.module.Engine(float(sr), 4096, 960)
+            e = self._engine(float(sr), 4096, 960)
             e.set_tempo_map([(p.tick, p.bpm) for p in tempo])
             vals = [int(e.tick_to_sample(int(t))) for t in ticks]
             e.shutdown()
             self.result.emit("time_check", {"ok": True, "samples": vals, "ticks": list(ticks)})
         except Exception as ex:  # noqa: BLE001
             self.result.emit("time_check", {"ok": False, "error_key": "engine.error.call", "detail": type(ex).__name__})
+        finally:
+            self._active = None
+
+
+# 제한 시간 안에 끝나지 않은 브리지. 도는 QThread를 해제하면 프로세스가 abort로 끝나므로 끝날 때까지 참조를 쥔다(TD-83).
+_unfinished: set = set()
 
 
 class EngineBridge(QObject):
@@ -143,6 +172,13 @@ class EngineBridge(QObject):
     def bridge_thread_id(self) -> int | None:
         return self.worker.call_threads[0] if self.worker.call_threads else None
 
-    def shutdown(self) -> None:
+    def shutdown(self, timeout_ms: int = 5000) -> bool:
+        """스레드가 끝났으면 True. 제한 시간을 넘기면 False이고 아무것도 해제하지 않는다. 다시 불러 이어서 끝낼 수 있다."""
+        self.worker.request_stop()
         self.thread.quit()
-        self.thread.wait(5000)
+        done = bool(self.thread.wait(max(0, int(timeout_ms))))
+        if done:
+            _unfinished.discard(self)
+        else:
+            _unfinished.add(self)
+        return done

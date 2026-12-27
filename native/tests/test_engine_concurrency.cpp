@@ -203,18 +203,29 @@ void slowBackend() {
 }
 
 // K: 작업 스레드가 백엔드에 붙잡혀 렌더는 돌아왔지만 종료는 못 하는 경우(마감 정책). 실패 뒤 재호출.
+// 부하가 크면 작업 스레드가 느린 블록에 들어가기 전에 렌더가 끝나 붙잡힌 스레드가 없다. 이때 첫 종료의 true는 맞는 결과라
+// 나누어 세고, 붙잡힌 경우가 나올 때까지 새 엔진으로 되풀이한다. 끝까지 안 나오면 실패다.
 void stuckWorker() {
-    auto h = make(2, "render_delay_us=1000000;delay_start=1;delay_count=1", 1);
-    h->e()->setAudioThreadRenders(false);
-    h->e()->setDeadlinePolicy(true, 0.5);
-    CHECK(renderOnce(*h, 64 * 4, 64) == kDone);
-    const auto t0 = Clock::now();
-    CHECK(!h->shutdown(50));
-    CHECK(since(t0) < 0.8);
-    const bool second = h->shutdown(20000);
-    CHECK(second);
-    CHECK(since(t0) > 0.5);
-    CHECK(EngineHandle::leaked().load() == 0);
+    int before = 0, inside = 0;
+    for (int i = 0; i < 100 && inside == 0; ++i) {
+        auto h = make(2, "render_delay_us=1000000;delay_start=1;delay_count=1", 1);
+        h->e()->setAudioThreadRenders(false);
+        h->e()->setDeadlinePolicy(true, 0.5);
+        CHECK(renderOnce(*h, 64 * 64, 64) == kDone);
+        const auto t0 = Clock::now();
+        const bool first = h->shutdown(50);
+        CHECK(since(t0) < 0.8);
+        if (first) {
+            ++before;
+            continue;
+        }
+        ++inside;
+        CHECK(h->shutdown(20000));
+        CHECK(since(t0) > 0.5);
+        CHECK(EngineHandle::leaked().load() == 0);
+    }
+    std::printf("stuck_worker: 붙잡히기 전에 끝남 %d, 붙잡힘 %d\n", before, inside);
+    CHECK(inside == 1);
 }
 
 // L: 렌더가 예외로 끝난 뒤의 종료.

@@ -48,7 +48,7 @@ class AppContext:
         log.info(strings.tr("log.started", data=str(paths.data), dev=paths.dev_mode))
         return AppContext(app, paths, settings, themes, fonts, shortcuts, tasks, engine, palette, str(log_file))
 
-    def shutdown(self) -> None:
+    def shutdown(self, timeout_ms: int = 5000) -> bool:
+        """모두 끝났으면 True. False이면 진단용 엔진 스레드가 아직 돌고 있다. 다시 부를 수 있다."""
         self.tasks.shutdown()
-        if self.engine is not None:
-            self.engine.shutdown()
+        return self.engine is None or self.engine.shutdown(timeout_ms)
