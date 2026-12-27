@@ -44,12 +44,13 @@
 |---|---|---|---|---|
 | 4-01 | 클립 이동·길이·나누기·합치기·복제, 여러 개 고르기 | M5, TD-12 | `commands/arrange.py`, `ui/panels/timeline.py`, `test_s4_edit` | PASS |
 | 4-02 | 음표 범위 선택·복제·퀀타이즈·스윙·세기 | M5, TD-12 | `commands/arrange.py`, `ui/editor_ui.py`, `test_s4_edit` | PASS |
-| 4-03 | MIDI 가져오기·내보내기와 왕복 손실 | D4 | 메뉴 `file.import_midi`는 비활성 | NOT_RUN |
-| 4-04 | 템포·박자 변화 지점 편집 화면 | TD-13 | 모델은 여러 지점을 지원 | NOT_RUN |
-| 4-05 | 벨로시티 레인, 고스트 노트, 스냅 선택, 확대 | M5 | 없음 | NOT_RUN |
-| 4-06 | 코드 트랙·음계 표시·패턴 | M5 | 없음 | NOT_RUN |
+| 4-03 | MIDI 가져오기·내보내기와 왕복 손실 | D4 | `interchange/smf.py`, `interchange/midi.py`, `ui/midi_ui.py`, `test_s4_midi` | PASS(다른 음악 프로그램과는 확인 안 함) |
+| 4-04 | 템포·박자 변화 지점 편집 화면 | TD-13 | `ui/dialogs/timing.py`, `test_s4_view` | PASS(계단식 템포. 선형 변화는 TD-13) |
+| 4-05 | 벨로시티 레인, 고스트 노트, 스냅 선택, 확대 | M5 | `ui/panels/velocity_lane.py`, `ui/panels/piano_roll.py`, `test_s4_view` | PASS(가로 확대만) |
+| 4-06 | 코드 트랙·음계 표시·패턴 | M5 | `commands/harmony.py`, `ui/dialogs/harmony.py`, `test_s4_harmony` | PASS(음계 잠금은 새 음에만, TD-85) |
 | 4-07 | 드럼 패턴 편집기, 기타·베이스 프렛보드 | A STEP 4 | 없음 | NOT_RUN |
-| 4-08 | 이력 메모리 한도, 바뀐 음표만 다시 그리기 | TD-26, 30 | 없음 | NOT_RUN |
+| 4-08 | 이력 메모리 한도, 바뀐 음표만 다시 그리기 | TD-26, 30 | `commands/base.py`, `ui/panels/piano_roll.py`, `test_s4_harmony` | PASS |
+| 4-09 | 인스펙터에서 음표 값 직접 편집 | M5, TD-86 | 없음 | NOT_RUN |
 
 ## STEP 5~13
 

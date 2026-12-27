@@ -13,6 +13,7 @@ from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
+from ...commands.harmony import key_at, scale_pcs
 from ...core.strings import tr
 from ...model.document import ProjectDocument
 from ..theme_apply import Palette
@@ -23,23 +24,19 @@ KEY_H = 12
 PX_PER_TICK = 0.06
 SNAP = 240  # 16분음표
 PX_MIN, PX_MAX = 0.0075, 0.48
-SCALES = {"major": (0, 2, 4, 5, 7, 9, 11), "minor": (0, 2, 3, 5, 7, 8, 10), "aeolian": (0, 2, 3, 5, 7, 8, 10), "dorian": (0, 2, 3, 5, 7, 9, 10),
-          "phrygian": (0, 1, 3, 5, 7, 8, 10), "lydian": (0, 2, 4, 6, 7, 9, 11), "mixolydian": (0, 2, 4, 5, 7, 9, 10), "locrian": (0, 1, 3, 5, 6, 8, 10)}
-_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 EDGE = 6
 SNAPS = (("1/1", 3840), ("1/2", 1920), ("1/4", 960), ("1/8", 480), ("1/8T", 320), ("1/16", 240), ("1/16T", 160), ("1/32", 120), ("1/64", 60))
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 BLACK = {1, 3, 6, 8, 10}
+PARTIAL_MAX = 200   # 이보다 많은 음이 바뀌면 전체를 다시 그린다
 
 
 def pitch_name(p: int) -> str:
     return f"{NAMES[p % 12]}{p // 12 - 1}"
 
 
-def scale_pcs(tonic: str, mode: str) -> set[int]:
-    """조성의 음이름 번호(0~11)."""
-    root = _PC[tonic[0]] + (1 if tonic.endswith("#") else -1 if tonic.endswith("b") else 0)
-    return {(root + d) % 12 for d in SCALES[mode]}
+def _order_key(n):
+    return n.start_tick, n.pitch, n.id
 
 
 class PianoRollCanvas(QWidget):
@@ -65,6 +62,7 @@ class PianoRollCanvas(QWidget):
         self.playhead: int | None = None  # 절대 tick
         self.issues: dict[str, tuple[str, str]] = {}  # 음표 ID → (warning/info, 설명). 라이브러리 검사가 넣는다
         self._order: tuple | None = None  # (키, 시작 tick 목록, 음표 목록, 최대 길이): 그리기 범위 찾기용
+        self._clip_drawn = None   # _order를 만들 때의 클립 객체. 바뀌면 전체를 다시 그린다
         self._rev = 0  # 보이는 클립에 영향이 있는 변경마다 늘린다(_order 무효화)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setMouseTracking(True)
@@ -110,10 +108,34 @@ class PianoRollCanvas(QWidget):
                 self.selection_changed.emit(sorted(self.selected))
         if cs is not None and self.clip_id is not None and not self.show_ghost and not self._touches(cs):
             return
+        if cs is not None and self._refresh_notes(cs):
+            self.view_changed.emit()
+            return
         self._rev += 1
         self.updateGeometry()
         self.update()
         self.view_changed.emit()
+
+    def _refresh_notes(self, cs) -> bool:
+        """보이는 클립의 음표 몇 개만 바뀌었으면 정렬 목록을 고치고 그 자리만 다시 그린다(TD-30)."""
+        o = self._order
+        if (o is None or self.clip_id is None or self.show_ghost or len(cs.notes) > PARTIAL_MAX or cs.timing or cs.tracks or cs.other
+                or o[0] != (id(self.doc), self._rev, self.clip_id) or self._clip_drawn is not self.doc.clips[self.clip_id]):
+            return False
+        _k, starts, ordered, longest = o
+        for i in [i for i, n in enumerate(ordered) if n.id in cs.notes][::-1]:
+            self.update(self._note_rect(ordered[i]).adjusted(-2, -2, 2, 2))
+            del starts[i], ordered[i]
+        for i in cs.notes:
+            n = self.doc.notes.get(i)
+            if n is not None and n.clip_id == self.clip_id:
+                at = bisect_left(ordered, _order_key(n), key=_order_key)
+                ordered.insert(at, n)
+                starts.insert(at, n.start_tick)
+                longest = max(longest, n.length_tick)
+                self.update(self._note_rect(n).adjusted(-2, -2, 2, 2))
+        self._order = (o[0], starts, ordered, longest)
+        return True
 
     def _touches(self, cs) -> bool:
         if cs.timing or cs.tracks or cs.other or self.clip_id in cs.clips:
@@ -160,7 +182,8 @@ class PianoRollCanvas(QWidget):
         """클립 음표를 시작 tick 순으로(문서가 바뀔 때만 다시 만든다). 그리기 영역에 걸리는 음표만 이진 탐색으로 고른다."""
         key = (id(self.doc), self._rev, c.id)
         if self._order is None or self._order[0] != key:
-            notes = sorted(self.doc.notes_in_clip(c.id), key=lambda n: (n.start_tick, n.pitch, n.id))
+            notes = sorted(self.doc.notes_in_clip(c.id), key=_order_key)
+            self._clip_drawn = c
             self._order = (key, [n.start_tick for n in notes], notes, max((n.length_tick for n in notes), default=0))
         return self._order[1], self._order[2], self._order[3]
 
@@ -235,7 +258,7 @@ class PianoRollCanvas(QWidget):
                     p.setPen(pal.text)
                     p.drawText(QRect(2, y, KEY_W - 6, KEY_H), Qt.AlignVCenter | Qt.AlignRight, pitch_name(pitch))
         if self.show_scale and c is not None and row_w > 0:   # 조성의 음이 아닌 줄에 빗금을 넣는다(색만으로 구별하지 않음)
-            k = [k for k in self.doc.timing.key if k.tick <= c.start_tick][-1]
+            k = key_at(self.doc, c.start_tick)
             pcs = scale_pcs(k.tonic, k.mode)
             br = QBrush(pal.border, Qt.BDiagPattern)
             for pitch in range(127 - min(127, vis.bottom() // KEY_H), 128 - max(0, vis.top() // KEY_H)):
@@ -272,14 +295,15 @@ class PianoRollCanvas(QWidget):
         if self.show_ghost:
             p.setPen(QPen(pal.text, 1, Qt.DotLine))
             gs, ghosts, glen = self._ghost_notes(c)
-            for s, e, pitch in ghosts[bisect_left(gs, int((vx0 - KEY_W) / self.px) - glen - 1):bisect_right(gs, int((vx1 - KEY_W) / self.px) + 1)]:
+            for s, e, pitch in ghosts[bisect_left(gs, int((vx0 - KEY_W) / self.px) - glen - 1):bisect_right(gs, int((vx1 + 1 - KEY_W) / self.px) + 1)]:
                 y0, x0 = (127 - pitch) * KEY_H, max(KEY_W, self._x(s))
                 x1 = self._x(e)
                 if y0 <= vy1 and y0 + KEY_H >= vy0 and x1 > x0:
                     p.drawRect(x0, y0 + 2, x1 - x0, KEY_H - 5)
         starts, ordered, max_len = self._notes_by_start(c)
-        t_lo = int((vx0 - KEY_W) / self.px) - max_len - 1
-        t_hi = int((vx1 - KEY_W) / self.px) + 1
+        # 오른쪽 끝 픽셀에서 시작하는 음과, 최소 너비(3픽셀) 때문에 실제 길이보다 넓게 그린 음까지 넣는다
+        t_lo = int((vx0 - KEY_W) / self.px) - max(max_len, int(4 / self.px)) - 1
+        t_hi = int((vx1 + 1 - KEY_W) / self.px) + 1
         for n in ordered[bisect_left(starts, t_lo):bisect_right(starts, t_hi)]:
             x0 = KEY_W + int(n.start_tick * self.px)
             y0 = (127 - n.pitch) * KEY_H
@@ -450,10 +474,11 @@ class PianoRollPanel(QScrollArea):
         self.bar.addWidget(self.snap)
         self.toggles = {}
         for key, on, slot in (("ghost", False, lambda b: self.canvas.set_view(ghost=b)), ("scale", False, lambda b: self.canvas.set_view(scale=b)),
-                              ("velocity", True, self.lane.setVisible)):
+                              ("lock", False, None), ("velocity", True, self.lane.setVisible)):
             t = self.toggles[key] = QCheckBox(tr(f"editor.{key}"))
             t.setChecked(on)
-            t.toggled.connect(slot)
+            if slot is not None:
+                t.toggled.connect(slot)
             self.bar.addWidget(t)
         self.zoom_buttons = []
         for key, f in (("zoom_out", 0.8), ("zoom_in", 1.25)):

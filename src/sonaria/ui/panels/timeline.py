@@ -8,13 +8,14 @@ from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QScrollArea, QSizePolicy, QWidget
 
+from ...commands.harmony import chord_name
 from ...core.strings import tr
 from ...model.document import ProjectDocument
 from ..theme_apply import Palette
 
 HEADER_W = 170
 ROW_H = 40
-RULER_H = 38   # 위에서부터 반복 구간 띠, 템포·박자·마커 줄, 마디 번호
+RULER_H = 52   # 위에서부터 반복 구간 띠, 템포·박자·마커 줄, 코드 줄, 마디 번호
 PX_PER_TICK = 0.02  # 1박(960 tick) = 19.2 px
 
 
@@ -124,13 +125,21 @@ class TimelineCanvas(QWidget):
             tick = meter.bar_start_tick(bar)
         # 템포·박자·조성이 바뀌는 자리와 마커. 첫 지점은 재생 컨트롤 영역에 있다
         if vy0 <= RULER_H:
-            for t, text in self._ruler_marks():
-                x = self._x(t)
-                if x <= vx1 and x + 200 >= vx0:
+            fm = p.fontMetrics()
+            for y, marks in ((20, self._ruler_marks()), (34, [(c.tick, chord_name(c)) for c in self.doc.extensions.composition.chords])):
+                free = 0
+                for t, text in marks:
+                    x = self._x(t)
+                    if x > vx1:
+                        break
+                    if x + 200 < vx0 and x >= free:
+                        continue
                     p.setPen(QPen(pal.accent, 1))
-                    p.drawLine(x, 10, x, RULER_H)
-                    p.setPen(pal.text)
-                    p.drawText(x + 3, 20, text)
+                    p.drawLine(x, y - 9, x, y + 2)
+                    if x >= free:                       # 앞 글자와 겹치면 선만 긋는다
+                        p.setPen(pal.text)
+                        p.drawText(x + 3, y, text)
+                        free = x + 6 + fm.horizontalAdvance(text)
         # 트랙
         for row, tid in enumerate(self.doc.track_order):
             t = self.doc.tracks[tid]

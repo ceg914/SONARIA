@@ -1,0 +1,39 @@
+{
+ "id": "S2-11h",
+ "status": "PASS",
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "ci": false,
+  "time": "2026-12-27T11:29:25+0000"
+ },
+ "results": {
+  "edit_100k": {
+   "samples": 111,
+   "p95_ms": 25.5,
+   "max_ms": 35.2,
+   "median_ms": 11.5,
+   "duration_s": 1.5
+  },
+  "background_render": {
+   "samples": 315,
+   "p95_ms": 15.6,
+   "max_ms": 32.1,
+   "median_ms": 10.8,
+   "duration_s": 3.3
+  },
+  "open_100k": {
+   "samples": 85,
+   "p95_ms": 18.7,
+   "max_ms": 44.5,
+   "median_ms": 9.7,
+   "duration_s": 1.0
+  }
+ },
+ "real_default_instrument": true,
+ "dialogs": [],
+ "tracks_loaded": 32,
+ "criterion": "실제 음원 다중 트랙 재생 중 (1) 100,000음표 편집 반영 (2) 백그라운드 렌더 (3) 100,000음표 열기: 10 ms 타이머 간격 p95 ≤ 30 ms, 최대 ≤ 250 ms"
+}

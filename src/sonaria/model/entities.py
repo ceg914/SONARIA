@@ -12,7 +12,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
-from .timebase import PPQ, KeyPoint, MeterPoint, TempoPoint
+from .timebase import PPQ, TONICS, KeyPoint, MeterPoint, TempoPoint
 
 SCHEMA_VERSION = 1
 
@@ -245,12 +245,46 @@ class LibraryState(Frozen):
     profiles: dict[Id, str] = Field(default_factory=dict)  # 악기 ID → 지식 프로필 ID(사용자가 고른 것만)
 
 
+CHORDS = {"": (0, 4, 7), "m": (0, 3, 7), "dim": (0, 3, 6), "aug": (0, 4, 8), "sus2": (0, 2, 7), "sus4": (0, 5, 7), "6": (0, 4, 7, 9), "m6": (0, 3, 7, 9),
+          "7": (0, 4, 7, 10), "maj7": (0, 4, 7, 11), "m7": (0, 3, 7, 10), "mM7": (0, 3, 7, 11), "m7b5": (0, 3, 6, 10), "dim7": (0, 3, 6, 9),
+          "7sus4": (0, 5, 7, 10), "add9": (0, 4, 7, 14), "9": (0, 4, 7, 10, 14), "maj9": (0, 4, 7, 11, 14), "m9": (0, 3, 7, 10, 14)}
+
+
+class ChordPoint(Frozen):
+    """코드 트랙의 한 지점. 다음 지점까지 이어진다. root가 없으면 코드 없음(N.C.)."""
+    tick: int = Field(ge=0)
+    root: Literal[TONICS] | None = None  # type: ignore[valid-type]
+    quality: Literal[tuple(CHORDS)] = ""  # type: ignore[valid-type]
+    bass: Literal[TONICS] | None = None  # type: ignore[valid-type]
+
+
+class PatternNote(Frozen):
+    pitch: int = Field(ge=0, le=127)
+    start_tick: int = Field(ge=0)
+    length_tick: int = Field(gt=0)
+    velocity: int = Field(ge=1, le=127)
+
+
+class Pattern(Frozen):
+    id: Id
+    name: Name
+    length_tick: int = Field(gt=0)
+    notes: tuple[PatternNote, ...] = ()
+
+
+class CompositionState(Frozen):
+    """작곡 도구(STEP 4): 코드 트랙과 다시 쓰는 음형."""
+    chords: tuple[ChordPoint, ...] = ()
+    patterns: tuple[Pattern, ...] = ()
+
+
 class Extensions(Frozen):
     branches: tuple[Branch, ...] = ()
     active_branch_id: Id | None = None
     analysis: tuple[AnalysisItem, ...] = ()
     game: GameMetadata = GameMetadata()
     library: LibraryState = LibraryState()
+    composition: CompositionState = CompositionState()
 
 
 # ---------------------------------------------------------------- 작업 공간(STEP 9 확장)

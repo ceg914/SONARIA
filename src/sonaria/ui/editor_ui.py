@@ -5,8 +5,11 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QDialogButtonBox, Q
 
 from ..commands.arrange import DuplicateClips, DuplicateNotes, JoinClips, MoveClips, QuantizeNotes, ResizeClip, SetVelocities, SetVelocity, SplitClip
 from ..commands.base import CompositeCommand
-from ..commands.edits import DeleteClip, SetTiming
+from ..commands.edits import AddNotes, DeleteClip, SetTiming
+from ..commands.harmony import (DeletePattern, FitToScale, SavePattern, SetChords, chord_notes, key_at, make_pattern, pattern_notes, scale_pcs,
+                                to_scale)
 from ..core.strings import tr
+from .dialogs.harmony import ChordsDialog, PatternsDialog
 from .dialogs.timing import TimingDialog
 
 GRIDS = (("1/4", 960), ("1/8", 480), ("1/8T", 320), ("1/16", 240), ("1/16T", 160), ("1/32", 120))
@@ -73,6 +76,68 @@ class EditorController:
         d = TimingDialog(self.doc.timing, self._playhead(), self.w)
         if d.exec() == QDialog.Accepted and self.doc is not None and d.result_timing != self.doc.timing:
             self.w.run_command(SetTiming(d.result_timing))
+
+    # ------------------------------------------------------------ 코드·음계·패턴
+    def chords_dialog(self) -> None:
+        if self.doc is None:
+            return
+        old = self.doc.extensions.composition.chords
+        d = ChordsDialog(old, self.doc.meter_map, self.w)
+        if d.exec() == QDialog.Accepted and self.doc is not None and tuple(d.chords) != old:
+            self.w.run_command(SetChords(d.chords))
+
+    def _add(self, notes) -> bool:
+        """음표를 더하고 고른다."""
+        if not notes or not self.w.run_command(AddNotes(notes)):
+            return False
+        self.w.piano.canvas.selected = {n.id for n in notes}
+        self.w._on_notes_selected(sorted(n.id for n in notes))
+        self.w.piano.canvas.update()
+        return True
+
+    def insert_chords(self) -> None:
+        """고른 클립에 코드 트랙의 화음을 음표로 넣는다."""
+        c = self.doc.clips.get(self.w.sel_clip) if self.doc else None
+        if c is not None:
+            ns = chord_notes(self.doc, c)
+            if not ns:
+                self.w.statusBar().showMessage(tr("status.no_chords"), 6000)
+            self._add(ns)
+
+    def fit_to_scale(self) -> None:
+        if self.w.sel_notes:
+            self.w.run_command(FitToScale(self.w.sel_notes))
+
+    def locked_pitch(self, pitch: int, start: int) -> int:
+        """음계 잠금이 켜져 있으면 새 음을 조성의 음으로 옮긴다."""
+        if not self.w.piano.toggles["lock"].isChecked():
+            return pitch
+        k = key_at(self.doc, self.doc.clips[self.w.sel_clip].start_tick + start)
+        return to_scale(pitch, scale_pcs(k.tonic, k.mode))
+
+    def patterns_dialog(self) -> None:
+        if self.doc is not None:
+            PatternsDialog(self, self.w).exec()
+
+    def save_pattern(self) -> None:
+        if self.w.sel_notes:
+            n = len(self.doc.extensions.composition.patterns) + 1
+            self.w.run_command(SavePattern(make_pattern(self.doc, self.w.sel_notes, tr("patterns.default_name", n=n))))
+
+    def insert_pattern(self, pattern_id: str, repeats: int = 1, transpose: int = 0) -> None:
+        """재생 위치가 클립 안이면 거기에, 아니면 클립 처음에 넣는다."""
+        c = self.doc.clips.get(self.w.sel_clip)
+        p = next((p for p in self.doc.extensions.composition.patterns if p.id == pattern_id), None)
+        if c is None or p is None:
+            return
+        at = self._playhead() - c.start_tick
+        ns, lost = pattern_notes(p, c, at if 0 <= at < c.length_tick else 0, repeats, transpose)
+        self._add(ns)
+        if lost:
+            self.w.statusBar().showMessage(tr("status.pattern_lost", count=lost), 8000)
+
+    def delete_pattern(self, pattern_id: str) -> None:
+        self.w.run_command(DeletePattern(pattern_id))
 
     def _playhead(self) -> int:
         sv, at = self.w.audio.service, self.w.timeline.canvas.playhead

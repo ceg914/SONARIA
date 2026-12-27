@@ -239,13 +239,20 @@ class _Done:
     token: int
     command: Command
     tx: Tx
+    size: int = 0
+
+
+ENTRY_BYTES = 1000   # 바뀐 개체 하나의 이전·새 객체와 기록. 음표 10만 개 이동 한 번이 97 MB였다(S2-09f)
 
 
 class CommandHistory:
     """실행·실행 취소·다시 실행과 변경 내역."""
 
-    def __init__(self, doc: ProjectDocument, limit: int = 1000, log_limit: int = 5000):
+    def __init__(self, doc: ProjectDocument, limit: int = 1000, log_limit: int = 5000, byte_limit: int = 256 * 1024 * 1024):
         self.doc = doc
+        self.byte_limit = byte_limit   # 되돌리기에 쓰는 메모리의 어림 한도. 가장 최근 단계는 한도를 넘어도 남긴다
+        self.bytes = 0
+        self.dropped = 0
         self.limit = limit
         self.log_limit = log_limit
         self.undo_stack: list[_Done] = []
@@ -253,12 +260,13 @@ class CommandHistory:
         self.entries: list[HistoryEntry] = []
         self._seq = itertools.count(1)
         self._tokens = itertools.count(1)
+        self._base_token = 0  # 기록 맨 아래의 상태
         self._saved_token: int | None = 0  # 0 = 처음 상태가 저장된 상태
         self.listeners: list = []
 
     # ---- 저장 상태
     def _top_token(self) -> int:
-        return self.undo_stack[-1].token if self.undo_stack else 0
+        return self.undo_stack[-1].token if self.undo_stack else self._base_token
 
     def mark_saved(self) -> None:
         self._saved_token = self._top_token()
@@ -284,13 +292,21 @@ class CommandHistory:
             raise
         return tx
 
+    def _push(self, cmd: Command, tx: Tx) -> None:
+        size = ENTRY_BYTES * (len(tx.log) + 2)
+        self.undo_stack.append(_Done(next(self._tokens), cmd, tx, size))
+        self.bytes += size
+        while len(self.undo_stack) > max(1, self.limit) or (self.bytes > self.byte_limit and len(self.undo_stack) > 1):
+            old = self.undo_stack.pop(0)
+            self.bytes -= old.size
+            self.dropped += 1
+            if self._saved_token == self._base_token:
+                self._saved_token = None  # 저장 시점이 기록 밖으로 밀려남
+            self._base_token = old.token  # 이제 여기까지만 되돌릴 수 있다. 처음 상태(0)와 같다고 보면 저장 안 한 변경을 놓친다
+
     def execute(self, cmd: Command, policy: EditPolicy | None = None) -> None:
         tx = self._apply(cmd, policy or EditPolicy())
-        self.undo_stack.append(_Done(next(self._tokens), cmd, tx))
-        if len(self.undo_stack) > self.limit:
-            dropped = self.undo_stack.pop(0)
-            if self._saved_token == dropped.token:
-                self._saved_token = None  # 저장 시점이 기록 밖으로 밀려남
+        self._push(cmd, tx)
         self.redo_stack.clear()
         self._record("do", cmd)
         self.doc.touch(tx.cs)
@@ -306,6 +322,7 @@ class CommandHistory:
         if not self.undo_stack:
             return None
         done = self.undo_stack.pop()
+        self.bytes -= done.size
         cs = done.tx.rollback()
         self.redo_stack.append(done.command)
         self._record("undo", done.command)
@@ -322,7 +339,7 @@ class CommandHistory:
         except Exception:
             self.redo_stack.append(cmd)
             raise
-        self.undo_stack.append(_Done(next(self._tokens), cmd, tx))
+        self._push(cmd, tx)
         self._record("redo", cmd)
         self.doc.touch(tx.cs)
         self._notify()
@@ -330,8 +347,9 @@ class CommandHistory:
 
     def clear(self) -> None:
         self.undo_stack.clear()
+        self.bytes = 0
         self.redo_stack.clear()
-        self._saved_token = 0
+        self._base_token = self._saved_token = 0
         self._notify()
 
     def next_undo_label(self) -> tuple[str, dict] | None:

@@ -224,6 +224,10 @@ class MainWindow(QMainWindow):
         A("edit.split", lambda: self.editor.split())
         A("edit.join", lambda: self.editor.join())
         A("edit.history", self.show_history)
+        A("edit.chords", lambda: self.editor.chords_dialog())
+        A("edit.chord_notes", lambda: self.editor.insert_chords())
+        A("edit.patterns", lambda: self.editor.patterns_dialog())
+        A("edit.fit_scale", lambda: self.editor.fit_to_scale())
         A("edit.timing", lambda: self.editor.timing_dialog())
         A("track.add", self.add_track)
         A("track.delete", self.delete_track)
@@ -277,7 +281,8 @@ class MainWindow(QMainWindow):
         for aid in ("edit.undo", "edit.redo"):
             m.addAction(a[aid])
         m.addSeparator()
-        for aid in ("edit.delete", "edit.select_all", "edit.duplicate", "edit.quantize", "edit.split", "edit.join", "edit.timing", "edit.history"):
+        for aid in ("edit.delete", "edit.select_all", "edit.duplicate", "edit.quantize", "edit.split", "edit.join", "edit.fit_scale", "edit.timing", "edit.chords", "edit.chord_notes", "edit.patterns",
+                    "edit.history"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.track"))
         for aid in ("track.add", "track.add_clip", "track.delete", "track.up", "track.down"):
@@ -472,7 +477,7 @@ class MainWindow(QMainWindow):
         has = s is not None
         busy = self._saving or self._loading
         a = self.actions_
-        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "file.import_midi", "file.export_midi"):
+        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.export_midi"):
             a[aid].setEnabled(has and not busy)
         for aid in ("file.new", "file.open", "file.sample"):
             a[aid].setEnabled(not busy)
@@ -482,6 +487,8 @@ class MainWindow(QMainWindow):
         a["track.add_clip"].setEnabled(has and self.sel_track is not None)
         a["edit.delete"].setEnabled(has and bool(self.sel_notes))
         a["edit.quantize"].setEnabled(has and bool(self.sel_notes))
+        a["edit.fit_scale"].setEnabled(has and bool(self.sel_notes))
+        a["edit.chord_notes"].setEnabled(has and self.sel_clip is not None)
         a["edit.duplicate"].setEnabled(has and (bool(self.sel_notes) or self.sel_clip is not None))
         for aid in ("edit.split", "edit.join"):
             a[aid].setEnabled(has and self.sel_clip is not None)
@@ -646,6 +653,7 @@ class MainWindow(QMainWindow):
             self.run_command(DeleteNotes(value))
         elif kind == "add" and self.sel_clip:
             pitch, start, length = value
+            pitch = self.editor.locked_pitch(pitch, start)
             nid = new_id()
             if self.run_command(AddNotes([Note(id=nid, clip_id=self.sel_clip, pitch=pitch, start_tick=start,
                                                length_tick=length, velocity=96)])):

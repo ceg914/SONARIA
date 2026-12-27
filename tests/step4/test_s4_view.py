@@ -8,11 +8,11 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QDialog
 
 from sonaria.commands.arrange import SetVelocities
+from sonaria.commands.harmony import SCALES, scale_pcs
 from sonaria.commands.edits import AddClip, AddNotes, AddTrack
 from sonaria.model.entities import ChannelStrip, Clip, MeterPoint, Note, TempoPoint, Timing, Track, new_id
 from sonaria.model.timebase import TONICS, KeyPoint, MeterMap, TimeMapError
 from sonaria.ui.dialogs.timing import TimingDialog, meter_points, parse_position
-from sonaria.ui.panels.piano_roll import SCALES, scale_pcs
 from tests.step4.test_s4_edit import _code, _doc
 
 pytestmark = pytest.mark.usefixtures("qapp")

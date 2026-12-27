@@ -16,7 +16,7 @@ from typing import Callable, Iterable
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
 
 from ..core.errors import ValidationFailed
-from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, LibraryState, LoopRange,
+from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, CompositionState, LibraryState, LoopRange,
                        Marker, Master, Note, NoteExpression, ProjectInfo, Timing, Track)
 from .effects_registry import clamp_range
 from .timebase import MeterMap, TempoMap, TimeMapError
@@ -95,6 +95,8 @@ def _extensions_json(ext: Extensions) -> dict:
     d = ext.model_dump(mode="json")
     if ext.library == LibraryState():
         d.pop("library")  # 쓰지 않은 프로젝트의 파일은 STEP 2와 바이트까지 같다
+    if ext.composition == CompositionState():
+        d.pop("composition")
     return d
 
 
@@ -540,6 +542,9 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
             P.append(("error.model.automation_range", {"id": a.id}))
     if doc.loop is not None and doc.loop.end_tick <= doc.loop.start_tick:
         P.append(("error.model.loop_range", {}))
+    ch = [c.tick for c in doc.extensions.composition.chords]
+    if ch != sorted(set(ch)):
+        P.append(("error.cmd.chords", {}))
     g = doc.extensions.game
     if g.loop_start_tick is not None and g.loop_end_tick is not None and g.loop_end_tick <= g.loop_start_tick:
         P.append(("error.model.loop_range", {}))

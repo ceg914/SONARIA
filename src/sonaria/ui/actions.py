@@ -37,6 +37,10 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("edit.split", "action.edit.split", "Ctrl+K"),
     ActionSpec("edit.join", "action.edit.join", "Ctrl+J"),
     ActionSpec("edit.timing", "action.edit.timing", "Ctrl+Shift+T"),
+    ActionSpec("edit.chords", "action.edit.chords", "Ctrl+Shift+H"),
+    ActionSpec("edit.chord_notes", "action.edit.chord_notes"),
+    ActionSpec("edit.patterns", "action.edit.patterns", "Ctrl+Shift+B"),
+    ActionSpec("edit.fit_scale", "action.edit.fit_scale"),
     ActionSpec("edit.history", "action.edit.history", "Ctrl+H"),
     # 트랙
     ActionSpec("track.add", "action.track.add", "Ctrl+T"),
