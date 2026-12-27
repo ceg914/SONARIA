@@ -42,6 +42,16 @@ def render_message(r, sample_rate: int) -> tuple[str, bool]:
     return "\n".join(lines), True
 
 
+class _EitherCancel:
+    """내보내기 취소: 대화 상자의 취소 또는 작업 관리자의 취소(앱 종료)."""
+
+    def __init__(self, event: threading.Event, token):
+        self._event, self._token = event, token
+
+    def is_set(self) -> bool:
+        return self._event.is_set() or self._token.cancelled
+
+
 class AudioController(QObject):
     service_event = Signal(object)
     render_progress = Signal(float)
@@ -243,15 +253,17 @@ class AudioController(QObject):
 
                 self.w.run_command(SetMaster(gain_db=float(value)))
             elif self.service is not None:
-                self.service.engine.set_master_gain_db(float(value))
+                with self.service.using_engine() as e:
+                    e.set_master_gain_db(float(value))
             return
         if not commit:
             eid = self.service.track_index.get(tid) if self.service else None
             if eid is not None:
-                if field == "gain_db":
-                    self.service.engine.set_track_gain_db(eid, float(value))
-                elif field == "pan":
-                    self.service.engine.set_track_pan(eid, float(value))
+                with self.service.using_engine() as e:
+                    if field == "gain_db":
+                        e.set_track_gain_db(eid, float(value))
+                    elif field == "pan":
+                        e.set_track_pan(eid, float(value))
             return
         cur = s.doc.mix.get(tid)
         if cur is not None and getattr(cur, field) == value:
@@ -463,7 +475,7 @@ class AudioController(QObject):
 
             def work(token, progress):
                 return render_project(self.module, snap, s.root, rs, progress=self.render_progress.emit,
-                                      cancel=dlg.cancel_event, search_dirs=search, profile_dirs=prof)
+                                      cancel=_EitherCancel(dlg.cancel_event, token), search_dirs=search, profile_dirs=prof)
             self.ctx.tasks.submit("task.render", work, on_done=lambda h: self._render_done(dlg, h))
         dlg.start_requested.connect(start)
         dlg.finished.connect(lambda _r: dlg.cancel_event.set())
@@ -482,5 +494,6 @@ class AudioController(QObject):
         self.status_timer.stop()
         self.sync_timer.stop()
         if self.service is not None:
-            self.service.shutdown()
+            if not self.service.shutdown():
+                log.warning("재생 엔진을 제한 시간 안에 종료하지 못했습니다")
             self.service = None

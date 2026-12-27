@@ -12,6 +12,8 @@
 from __future__ import annotations
 
 import concurrent.futures as cf
+import contextlib
+import functools
 import logging
 import os
 import shutil
@@ -70,6 +72,16 @@ def default_worker_threads() -> int:
     return max(1, min(4, os.cpu_count() or 1))
 
 
+def _uses_engine(fn):
+    """GUI 스레드에서 바로 부르는 짧은 메서드. 도는 동안 엔진 교체(_rebuild_engine)를 막아, 얻은 엔진이 중간에 종료되지
+    않게 한다(TD-81). 제어 스레드의 완료를 기다리는 코드는 이 안에 두지 않는다."""
+    @functools.wraps(fn)
+    def run(self, *args, **kwargs):
+        with self._lock:
+            return fn(self, *args, **kwargs)
+    return run
+
+
 class AudioEngineService:
     def __init__(self, module, *, sample_rate: int = D.DEFAULT_RATE, worker_threads: int | None = None,
                  search_dirs: list[Path] | None = None, profile_dirs: list[Path] | None = None,
@@ -86,7 +98,7 @@ class AudioEngineService:
         self.idle_unload_s = idle_unload_s
         self.available = list(module.available_backends())
         self.heavy_calls: list[tuple[str, int]] = []   # (동작, 스레드 ID): S2-04e 검사용
-        self._lock = threading.RLock()                  # 엔진 참조 교체 보호(짧게만 잡는다)
+        self._lock = threading.RLock()                  # 엔진 교체와 GUI 호출의 순서(짧게만 잡는다)
         self._engine = self._new_engine(self.sample_rate)
         self._ctl = cf.ThreadPoolExecutor(max_workers=1, thread_name_prefix="sonaria-audio")
         self._ctl_thread_id: int | None = None
@@ -129,7 +141,8 @@ class AudioEngineService:
         self._compiled_index: dict[str, int] = {}
         self._pending_lock = threading.Lock()
         self._sync_queued = False
-        self._closed = False
+        self._closed_ok = False
+        self._close_lock = threading.Lock()
         self._watch_stop = threading.Event()
         self._watch = threading.Thread(target=self._watch_loop, args=(watchdog_interval,), name="sonaria-audio-watch",
                                        daemon=True)
@@ -147,6 +160,12 @@ class AudioEngineService:
     def engine(self):
         with self._lock:
             return self._engine
+
+    @contextlib.contextmanager
+    def using_engine(self):
+        """블록 안에서는 엔진이 교체·종료되지 않는다. 서비스 밖에서 엔진을 직접 부를 때 쓴다. 짧게만 잡는다."""
+        with self._lock:
+            yield self._engine
 
     def _mark(self, what: str) -> None:
         self.heavy_calls.append((what, threading.get_ident()))
@@ -476,6 +495,7 @@ class AudioEngineService:
                                e.set_master_effect_chain, e.set_master_effect_param, e.set_master_effect_enabled)
         self._master_effect_cache = src.master.insert_effects
 
+    @_uses_engine
     def apply_mix(self, snapshot) -> None:
         """믹서 값만 바뀐 경우(GUI 스레드에서 바로). 이벤트를 다시 컴파일하지 않는다."""
         self._apply_mix(snapshot)
@@ -488,9 +508,11 @@ class AudioEngineService:
             return None
         return C.TempoMap(list(self._src.timing.tempo), self.sample_rate, C.PPQ)
 
+    @_uses_engine
     def position_samples(self) -> int:
         return int(self.engine.position)
 
+    @_uses_engine
     def position_tick(self) -> int:
         """곡 위치(tick). 카운트인·pre-roll 중에는 음수."""
         tm = self.tempo_map()
@@ -501,9 +523,11 @@ class AudioEngineService:
             return tm.sample_to_tick(pos)
         return -tm.sample_to_tick(-pos)
 
+    @_uses_engine
     def is_playing(self) -> bool:
         return bool(self.engine.playing)
 
+    @_uses_engine
     def play(self) -> None:
         e = self.engine
         if e.playing:
@@ -518,21 +542,25 @@ class AudioEngineService:
         else:
             e.play()
 
+    @_uses_engine
     def pause(self) -> None:
         self.engine.stop()
 
+    @_uses_engine
     def stop(self) -> None:
         """정지: 보유 음을 해제하고 재생을 시작한 위치로 돌아간다."""
         e = self.engine
         e.stop()
         e.seek_tick(int(self.play_start_tick))
 
+    @_uses_engine
     def seek_tick(self, tick: int) -> None:
         tick = max(0, int(tick))
         self.engine.seek_tick(tick)
         if not self.is_playing():
             self.play_start_tick = tick
 
+    @_uses_engine
     def set_loop(self, start_tick: int, end_tick: int, enabled: bool) -> None:
         self._loop_enabled = bool(enabled)
         if enabled:
@@ -540,14 +568,17 @@ class AudioEngineService:
         else:
             self.engine.set_loop_ticks(0, 0, False)
 
+    @_uses_engine
     def set_metronome(self, on: bool) -> None:
         self.metronome = bool(on)
         if self._click is not None:
             self.engine.set_metronome(self._click, self.metronome)
 
+    @_uses_engine
     def panic(self) -> None:
         self.engine.panic()
 
+    @_uses_engine
     def live_note(self, track_id: str, key: int, velocity: int, on: bool, duration_ms: float = 0.0) -> bool:
         """실시간 연주·미리 듣기. 트랙 악기가 아직 올라가 있지 않으면 올리기를 요청하고 False."""
         eid = self.track_index.get(track_id)
@@ -560,11 +591,13 @@ class AudioEngineService:
         self.engine.live_note(eid, int(key), int(velocity), bool(on), dur)
         return True
 
+    @_uses_engine
     def meters(self) -> dict:
         m = self.engine.meters()
         back = {eid: tid for tid, eid in self.track_index.items()}
         return {"tracks": {back[eid]: v for eid, v in m["tracks"].items() if eid in back}, "master": m["master"]}
 
+    @_uses_engine
     def stats(self) -> dict:
         e = self.engine
         out = {"engine": e.stats(), "device": None, "sample_rate": self.sample_rate,
@@ -645,7 +678,8 @@ class AudioEngineService:
             new.set_loop_ticks(self._src.loop.start_tick, self._src.loop.end_tick, True)
         if was_playing:
             new.play()
-        old.shutdown()
+        if not old.shutdown():
+            log.warning("이전 엔진을 제한 시간 안에 종료하지 못했습니다")
 
     # ------------------------------------------------------------------ 장치 감시·복구
     def _idle_tracks(self) -> list[str]:
@@ -718,20 +752,22 @@ class AudioEngineService:
 
     # ------------------------------------------------------------------ 종료
     def shutdown(self, timeout_ms: int = 5000) -> bool:
-        if self._closed:
-            return True
-        self._closed = True
-        self._watch_stop.set()
-        self._watch.join(timeout=2.0)
-        self._ctl.shutdown(wait=True, cancel_futures=True)
-        e = self.engine
-        try:
-            if self._device_open:
-                e.stop_device()
-                e.close_device()
-        except Exception:  # noqa: BLE001
-            pass
-        return bool(e.shutdown(timeout_ms))
+        """엔진까지 해제했으면 True. 겹쳐 부르면 앞의 종료를 기다리고, False 뒤에 다시 부르면 이어서 끝낸다."""
+        with self._close_lock:
+            if self._closed_ok:
+                return True
+            self._watch_stop.set()
+            self._watch.join(timeout=2.0)
+            self._ctl.shutdown(wait=True, cancel_futures=True)
+            e = self.engine
+            try:
+                if self._device_open:
+                    e.stop_device()
+                    e.close_device()
+            except Exception:  # noqa: BLE001
+                pass
+            self._closed_ok = bool(e.shutdown(timeout_ms))
+            return self._closed_ok
 
 
 # ---------------------------------------------------------------- 오디오 파일 읽기(오디오 클립)

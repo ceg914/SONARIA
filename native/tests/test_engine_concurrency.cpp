@@ -75,15 +75,15 @@ Outcome renderOnce(EngineHandle& h, int64_t frames, int block) {
     }
 }
 
-// A, B: 블록을 처리하는 중에 종료. 위치가 0을 넘은 뒤 종료하고, 남은 렌더는 10분치라 종료보다 먼저 끝날 수 없다.
+// A, B: 블록을 처리하는 중에 종료. 위치가 0을 넘은 뒤 종료하고, 블록마다 0.2 ms를 쉬어 남은 렌더가 3초 넘게 걸린다.
 void midRender(int n) {
     Tally t;
     double worst = 0;
     for (int i = 0; i < n; ++i) {
-        auto h = make(i % 2 ? 4 : 1);
+        auto h = make(i % 2 ? 4 : 1, "render_delay_us=200;delay_count=100000000", 1);
         Engine* raw = &*h->e();
         std::atomic<int> got{-1};
-        std::thread r([&] { got = renderOnce(*h, 48000 * 600, 64); });
+        std::thread r([&] { got = renderOnce(*h, 48000 * 20, 64); });
         while (raw->positionSamples() <= 0) std::this_thread::yield();
         const auto t0 = Clock::now();
         CHECK(h->shutdown(20000));
@@ -100,6 +100,7 @@ void midRender(int n) {
 // A, C, D, J: 짧은 렌더와 종료를 장벽에서 함께 출발시킨다. 끝까지 했거나, 멈췄거나, 거절됐거나 셋 중 하나다.
 void startStop(int n) {
     Tally t;
+    std::atomic<int> spin{0};
     for (int i = 0; i < n; ++i) {
         auto h = make(i % 4 == 0 ? 2 : 1, "", 1);
         std::barrier<> go(2);
@@ -109,7 +110,7 @@ void startStop(int n) {
             got = renderOnce(*h, 64 * (1 + i % 32), 64);
         });
         go.arrive_and_wait();
-        for (volatile int k = 0; k < (i * 37) % 4000; k = k + 1) {}
+        for (int k = 0; k < (i * 37) % 4000; ++k) spin.fetch_add(1, std::memory_order_relaxed); // 종료 시점을 조금씩 옮긴다
         CHECK(h->shutdown(20000));
         r.join();
         ++t.n[got];

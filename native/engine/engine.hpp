@@ -232,7 +232,10 @@ public:
     static void setWorkerThreadHook(void (*hook)(bool started)) noexcept;
     // 종료: 작업 스레드를 timeoutMs 안에 멈추지 못하면 false(응답 없는 백엔드). 그 경우 엔진 객체를 해제하면 안 된다.
     // 다시 불러도 안전하다. 스레드가 돌아온 뒤 다시 불러 true를 받으면 해제할 수 있다.
+    // 다른 스레드의 호출(렌더 포함)이 진행 중일 때 부르면 안 된다. 그 순서는 EngineHandle이 지킨다.
     bool shutdown(int timeoutMs = 1000);
+    // 종료 요청만 한다(기다리지 않음, 어느 스레드에서나). 이후 새 호출은 예외, 진행 중인 오프라인 렌더는 다음 블록 앞에서 예외.
+    void requestStop() noexcept { shutdown_.store(true); }
 
     int64_t positionSamples() const { return posPublished_.load(std::memory_order_acquire); }
     bool isPlaying() const { return playingPublished_.load(std::memory_order_acquire); }
@@ -352,6 +355,7 @@ private:
     void collectGarbage();
     void sendCommand(const Command& c);
     void ensureAlive() const;
+    void checkRenderStop() const;
     void requireTrack(int id) const;
     Track& trackRef(int id); // requireTrack 통과 뒤 owned_에서 찾는다. 없으면 논리 오류(호출자가 미리 확인)
     const Track& trackRef(int id) const;

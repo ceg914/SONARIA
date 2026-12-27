@@ -1,0 +1,20 @@
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E           AssertionError: ["RuntimeError('엔진이 이미 종료되었습니다')"]
+E       AssertionError: assert ['done_with_warnings'] == ['cancelled']
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[meters-meters]
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[position_samples-position]
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[is_playing-playing]
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[stats-stats]
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[play-playing]
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[stop-seek_tick]
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[panic-panic]
+FAILED tests/step2/test_s2_shutdown_race.py::test_rebuild_waits_for_gui_call[pause-stop]
+FAILED tests/step2/test_s2_shutdown_race.py::test_service_shutdown_reports_real_result
+FAILED tests/step2/test_s2_shutdown_race.py::test_app_exit_cancels_export - A...
+10 failed, 7 passed in 4.68s

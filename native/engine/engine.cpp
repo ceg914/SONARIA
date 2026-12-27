@@ -138,6 +138,11 @@ void Engine::ensureAlive() const {
     if (shutdown_.load()) throw std::runtime_error("엔진이 이미 종료되었습니다");
 }
 
+// 오프라인 렌더의 블록 사이에서만 부른다. 덜 된 결과를 성공으로 돌려주지 않도록 예외로 멈춘다(TD-81).
+void Engine::checkRenderStop() const {
+    if (shutdown_.load(std::memory_order_relaxed)) throw std::runtime_error("엔진이 종료되어 렌더를 멈췄습니다");
+}
+
 void Engine::requireTrack(int id) const {
     if (id < 0 || id >= kMaxTracks || !((trackMask_.load(std::memory_order_acquire) >> id) & 1u))
         throw std::out_of_range("없는 트랙 ID: " + std::to_string(id));
@@ -919,6 +924,7 @@ std::vector<float> Engine::renderOffline(int64_t frames, int block) {
     std::vector<float> l(block), r(block);
     int64_t done = 0;
     while (done < frames) {
+        checkRenderStop();
         const int n = static_cast<int>(std::min<int64_t>(block, frames - done));
         process(l.data(), r.data(), n);
         for (int i = 0; i < n; ++i) {
@@ -945,6 +951,7 @@ void Engine::renderChunk(float* master, int64_t frames, int block, const std::ve
     std::vector<float> l(block), r(block);
     int64_t done = 0;
     while (done < frames) {
+        checkRenderStop();
         const int n = static_cast<int>(std::min<int64_t>(block, frames - done));
         process(l.data(), r.data(), n);
         for (int i = 0; i < n; ++i) {
