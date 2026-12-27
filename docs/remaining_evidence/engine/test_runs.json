@@ -1,0 +1,141 @@
+[
+ {
+  "mid": "pytest_step0",
+  "unit": "개",
+  "value": {
+   "passed": 24,
+   "failed": 0
+  },
+  "base": null,
+  "verdict": "PASS",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": 24,
+  "note": "STEP 3 코드가 들어가기 전에 실행. 이 시험들은 라이브러리 코드를 쓰지 않는다"
+ },
+ {
+  "mid": "pytest_step1",
+  "unit": "개",
+  "value": {
+   "passed": 39,
+   "failed": 0
+  },
+  "base": null,
+  "verdict": "PASS",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": 39,
+  "note": ""
+ },
+ {
+  "mid": "pytest_step2_not_bench",
+  "unit": "개",
+  "value": {
+   "passed": 97,
+   "failed": 1,
+   "skipped": 1
+  },
+  "base": {
+   "failed": "S2-09a"
+  },
+  "verdict": "FAIL",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": 99,
+  "note": "실패는 S2-09a 하나이고 이전부터 있던 FAIL이다"
+ },
+ {
+  "mid": "pytest_step3",
+  "unit": "개",
+  "value": {
+   "passed": 11,
+   "failed": 0
+  },
+  "base": null,
+  "verdict": "PASS",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": 11,
+  "note": "합성 음원, null 장치"
+ },
+ {
+  "mid": "ctest",
+  "unit": "개",
+  "value": {
+   "passed": 11,
+   "failed": 0
+  },
+  "base": null,
+  "verdict": "PASS",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": 11,
+  "note": "첫 실행은 stuck_worker로 10/11"
+ },
+ {
+  "mid": "pytest_step2_bench",
+  "unit": "개",
+  "value": {
+   "passed": 6,
+   "failed": 0
+  },
+  "base": null,
+  "verdict": "PASS",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": 6,
+  "note": "S2-07g, 07h, 07i, 09e, 10k, 11h"
+ },
+ {
+  "mid": "S2-09a.sf3_per_track",
+  "unit": "% of sample size",
+  "value": 30.6,
+  "base": 10,
+  "verdict": "FAIL",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": 5,
+  "note": "12.23 MB / 40.0 MB. SF2는 8.7%, sfizz 하프는 5.0%"
+ },
+ {
+  "mid": "ci_windows",
+  "unit": "개",
+  "value": {
+   "run": 52074502775,
+   "commit": "f94d2c5",
+   "ctest": "8/8",
+   "step1": "39/39",
+   "step2": "93 통과, 3 실패, 3 건너뜀",
+   "step3": "11/11"
+  },
+  "base": {
+   "failed": [
+    "S2-09a",
+    "S2-09d",
+    "S2A-01",
+    "S2A-13"
+   ]
+  },
+  "verdict": "FAIL",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": null,
+  "note": "실패: S2-09a, S2A-01, S2A-13. null 장치"
+ },
+ {
+  "mid": "ci_linux",
+  "unit": "개",
+  "value": {
+   "run": 52074502800,
+   "commit": "f94d2c5",
+   "ctest": "11/11",
+   "step1": "39/39",
+   "step0": "17 통과, 1 실패, 6 건너뜀",
+   "step2": "96 통과, 2 실패, 1 건너뜀",
+   "step3": "11/11"
+  },
+  "base": {
+   "failed": [
+    "T17-R1",
+    "S2-09a",
+    "S2A-01"
+   ]
+  },
+  "verdict": "FAIL",
+  "src": "docs/remaining_evidence/engine/test_runs.json",
+  "n": null,
+  "note": "실패: T17-R1, S2-09a, S2A-01"
+ }
+]

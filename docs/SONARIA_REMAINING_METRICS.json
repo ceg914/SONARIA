@@ -1,0 +1,574 @@
+{
+ "schema": 1,
+ "metrics": [
+  {
+   "id": "calls_ns_idle.tick_to_sample",
+   "unit": "ns",
+   "samples": 4000,
+   "baseline": {
+    "b298069": {
+     "p50": 110.9,
+     "p95": 118.5,
+     "p99": 245.6,
+     "max": 1050.6
+    },
+    "3d8eb7e": {
+     "p50": 125.7,
+     "p95": 134.3,
+     "p99": 261.4,
+     "max": 1929.1
+    }
+   },
+   "value": {
+    "p50": 128.8,
+    "p95": 139.1,
+    "p99": 270.8,
+    "max": 773.8
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/calls_HEAD.json",
+   "note": "표본 하나는 100번 호출의 평균"
+  },
+  {
+   "id": "calls_ns_idle.stats",
+   "unit": "ns",
+   "samples": 4000,
+   "baseline": {
+    "b298069": {
+     "p50": 1063.5,
+     "p95": 1249.6,
+     "p99": 1488.7,
+     "max": 3699.3
+    },
+    "3d8eb7e": {
+     "p50": 1136.4,
+     "p95": 1326.4,
+     "p99": 1506.8,
+     "max": 4843.3
+    }
+   },
+   "value": {
+    "p50": 1174.1,
+    "p95": 1373.5,
+    "p99": 1566.0,
+    "max": 3570.3
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/calls_HEAD.json",
+   "note": "표본 하나는 100번 호출의 평균"
+  },
+  {
+   "id": "calls_ns_while_rendering.tick_to_sample",
+   "unit": "ns",
+   "samples": 1000,
+   "baseline": {
+    "b298069": {
+     "p50": 113.3,
+     "p95": 121.6,
+     "p99": 254.4,
+     "max": 1116.0
+    },
+    "3d8eb7e": {
+     "p50": 135.3,
+     "p95": 144.2,
+     "p99": 292.8,
+     "max": 1349.7
+    }
+   },
+   "value": {
+    "p50": 134.3,
+    "p95": 145.0,
+    "p99": 284.5,
+    "max": 7120.2
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/calls_HEAD.json",
+   "note": "표본 하나는 100번 호출의 평균"
+  },
+  {
+   "id": "calls_ns_while_rendering.stats",
+   "unit": "ns",
+   "samples": 1000,
+   "baseline": {
+    "b298069": {
+     "p50": 1124.0,
+     "p95": 1625.5,
+     "p99": 2489.4,
+     "max": 4700.9
+    },
+    "3d8eb7e": {
+     "p50": 1151.7,
+     "p95": 1496.4,
+     "p99": 2214.4,
+     "max": 3334.1
+    }
+   },
+   "value": {
+    "p50": 1159.4,
+    "p95": 1419.9,
+    "p99": 2096.7,
+    "max": 2728.4
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/calls_HEAD.json",
+   "note": "표본 하나는 100번 호출의 평균"
+  },
+  {
+   "id": "callback_8tr_1th",
+   "unit": "us",
+   "samples": 1875,
+   "baseline": {
+    "b298069": {
+     "p50": 286.4,
+     "p95": 392.9,
+     "p99": 492.9,
+     "max": 730.5,
+     "over_budget": 0,
+     "underrun": 0,
+     "deadline_miss": 0
+    },
+    "3d8eb7e": {
+     "p50": 270.4,
+     "p95": 401.0,
+     "p99": 501.6,
+     "max": 863.4,
+     "over_budget": 0,
+     "underrun": 0,
+     "deadline_miss": 0
+    }
+   },
+   "value": {
+    "p50": 283.8,
+    "p95": 382.6,
+    "p99": 496.7,
+    "max": 803.1,
+    "over_budget": 0,
+    "underrun": 0,
+    "deadline_miss": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/calls_HEAD.json",
+   "note": "블록 마감 5333.3 us, null 장치 10초"
+  },
+  {
+   "id": "callback_16tr_4th",
+   "unit": "us",
+   "samples": 1875,
+   "baseline": {
+    "b298069": {
+     "p50": 276.9,
+     "p95": 344.2,
+     "p99": 413.6,
+     "max": 613.3,
+     "over_budget": 0,
+     "underrun": 0,
+     "deadline_miss": 0
+    },
+    "3d8eb7e": {
+     "p50": 264.1,
+     "p95": 326.5,
+     "p99": 398.2,
+     "max": 2017.7,
+     "over_budget": 0,
+     "underrun": 0,
+     "deadline_miss": 0
+    }
+   },
+   "value": {
+    "p50": 238.6,
+    "p95": 304.9,
+    "p99": 357.4,
+    "max": 451.7,
+    "over_budget": 0,
+    "underrun": 0,
+    "deadline_miss": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/calls_HEAD.json",
+   "note": "블록 마감 5333.3 us, null 장치 10초"
+  },
+  {
+   "id": "callback_16tr_4th_poll",
+   "unit": "us",
+   "samples": 1875,
+   "baseline": {
+    "b298069": {
+     "p50": 279.6,
+     "p95": 345.1,
+     "p99": 457.0,
+     "max": 2411.9,
+     "over_budget": 0,
+     "underrun": 0,
+     "deadline_miss": 0
+    },
+    "3d8eb7e": {
+     "p50": 242.1,
+     "p95": 334.6,
+     "p99": 388.9,
+     "max": 531.2,
+     "over_budget": 0,
+     "underrun": 0,
+     "deadline_miss": 0
+    }
+   },
+   "value": {
+    "p50": 236.0,
+    "p95": 305.5,
+    "p99": 351.6,
+    "max": 482.6,
+    "over_budget": 0,
+    "underrun": 0,
+    "deadline_miss": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/calls_HEAD.json",
+   "note": "블록 마감 5333.3 us, null 장치 10초"
+  },
+  {
+   "id": "handle_lock.clock_only",
+   "unit": "ns",
+   "samples": 1000000,
+   "baseline": null,
+   "value": {
+    "p50": 26,
+    "p95": 27,
+    "p99": 34,
+    "max": 108333
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/handle_lock.jsonl",
+   "note": "시계 읽기 포함(clock_only가 그 값). b298069에는 이 잠금이 없다"
+  },
+  {
+   "id": "handle_lock.contenders_0",
+   "unit": "ns",
+   "samples": 1000000,
+   "baseline": null,
+   "value": {
+    "p50": 36,
+    "p95": 37,
+    "p99": 37,
+    "max": 45062
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/handle_lock.jsonl",
+   "note": "시계 읽기 포함(clock_only가 그 값). b298069에는 이 잠금이 없다"
+  },
+  {
+   "id": "handle_lock.contenders_1",
+   "unit": "ns",
+   "samples": 1000000,
+   "baseline": null,
+   "value": {
+    "p50": 53,
+    "p95": 1677,
+    "p99": 13136,
+    "max": 221438
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/handle_lock.jsonl",
+   "note": "시계 읽기 포함(clock_only가 그 값). b298069에는 이 잠금이 없다"
+  },
+  {
+   "id": "handle_lock.contenders_3",
+   "unit": "ns",
+   "samples": 1000000,
+   "baseline": null,
+   "value": {
+    "p50": 57,
+    "p95": 8315,
+    "p99": 20478,
+    "max": 398109
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/handle_lock.jsonl",
+   "note": "시계 읽기 포함(clock_only가 그 값). b298069에는 이 잠금이 없다"
+  },
+  {
+   "id": "lifecycle.normal",
+   "unit": "MB, ms",
+   "samples": 50,
+   "baseline": null,
+   "value": {
+    "rss_delta_mb": 0.3,
+    "threads_start": 1,
+    "threads_end": 1,
+    "shutdown_ms": {
+     "p50": 23.4,
+     "p95": 28.78,
+     "max": 32.68
+    }
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/lifecycle_head.json",
+   "note": ""
+  },
+  {
+   "id": "lifecycle.retry",
+   "unit": "MB, ms",
+   "samples": 50,
+   "baseline": null,
+   "value": {
+    "rss_delta_mb": 0.3,
+    "threads_start": 1,
+    "threads_end": 1,
+    "shutdown_ms": {
+     "p50": 108.38,
+     "p95": 122.45,
+     "max": 145.01
+    }
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/lifecycle_head.json",
+   "note": ""
+  },
+  {
+   "id": "lifecycle.slow_load",
+   "unit": "MB, ms",
+   "samples": 50,
+   "baseline": null,
+   "value": {
+    "rss_delta_mb": 23.1,
+    "threads_start": 1,
+    "threads_end": 1,
+    "shutdown_ms": {
+     "p50": 195.57,
+     "p95": 225.36,
+     "max": 240.05
+    }
+   },
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/lifecycle_head.json",
+   "note": "slow_load의 증가는 할당자 아레나로 본다(notes.txt)"
+  },
+  {
+   "id": "heap_per_iteration.device",
+   "unit": "bytes",
+   "samples": 200,
+   "baseline": null,
+   "value": 0.0,
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/heap_in_use.jsonl",
+   "note": "기준값은 FluidSynth만 쓴 프로그램(fluid_leak.c)"
+  },
+  {
+   "id": "heap_per_iteration.bare",
+   "unit": "bytes",
+   "samples": 400,
+   "baseline": null,
+   "value": 0.0,
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/heap_in_use.jsonl",
+   "note": "기준값은 FluidSynth만 쓴 프로그램(fluid_leak.c)"
+  },
+  {
+   "id": "heap_per_iteration.pulse",
+   "unit": "bytes",
+   "samples": 400,
+   "baseline": null,
+   "value": 0.0,
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/heap_in_use.jsonl",
+   "note": "기준값은 FluidSynth만 쓴 프로그램(fluid_leak.c)"
+  },
+  {
+   "id": "heap_per_iteration.workers",
+   "unit": "bytes",
+   "samples": 400,
+   "baseline": null,
+   "value": 5.6,
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/heap_in_use.jsonl",
+   "note": "기준값은 FluidSynth만 쓴 프로그램(fluid_leak.c)"
+  },
+  {
+   "id": "heap_per_iteration.slow",
+   "unit": "bytes",
+   "samples": 80,
+   "baseline": 2701.3,
+   "value": 1848.2,
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/heap_in_use.jsonl",
+   "note": "기준값은 FluidSynth만 쓴 프로그램(fluid_leak.c)"
+  },
+  {
+   "id": "heap_per_iteration.fs",
+   "unit": "bytes",
+   "samples": 100,
+   "baseline": 2701.3,
+   "value": 2287.0,
+   "verdict": "측정",
+   "evidence": "docs/remaining_evidence/engine/heap_in_use.jsonl",
+   "note": "기준값은 FluidSynth만 쓴 프로그램(fluid_leak.c)"
+  },
+  {
+   "id": "render_hash",
+   "unit": "개",
+   "samples": 24,
+   "baseline": 24,
+   "value": 24,
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/render_hash_head.json",
+   "note": ""
+  },
+  {
+   "id": "pytest_step0",
+   "unit": "개",
+   "samples": 24,
+   "baseline": null,
+   "value": {
+    "passed": 24,
+    "failed": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "STEP 3 코드가 들어가기 전에 실행. 이 시험들은 라이브러리 코드를 쓰지 않는다"
+  },
+  {
+   "id": "pytest_step1",
+   "unit": "개",
+   "samples": 39,
+   "baseline": null,
+   "value": {
+    "passed": 39,
+    "failed": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": ""
+  },
+  {
+   "id": "pytest_step2_not_bench",
+   "unit": "개",
+   "samples": 99,
+   "baseline": {
+    "failed": "S2-09a"
+   },
+   "value": {
+    "passed": 97,
+    "failed": 1,
+    "skipped": 1
+   },
+   "verdict": "FAIL",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "실패는 S2-09a 하나이고 이전부터 있던 FAIL이다"
+  },
+  {
+   "id": "pytest_step3",
+   "unit": "개",
+   "samples": 11,
+   "baseline": null,
+   "value": {
+    "passed": 11,
+    "failed": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "합성 음원, null 장치"
+  },
+  {
+   "id": "ctest",
+   "unit": "개",
+   "samples": 11,
+   "baseline": null,
+   "value": {
+    "passed": 11,
+    "failed": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "첫 실행은 stuck_worker로 10/11"
+  },
+  {
+   "id": "pytest_step2_bench",
+   "unit": "개",
+   "samples": 6,
+   "baseline": null,
+   "value": {
+    "passed": 6,
+    "failed": 0
+   },
+   "verdict": "PASS",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "S2-07g, 07h, 07i, 09e, 10k, 11h"
+  },
+  {
+   "id": "S2-09a.sf3_per_track",
+   "unit": "% of sample size",
+   "samples": 5,
+   "baseline": 10,
+   "value": 30.6,
+   "verdict": "FAIL",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "12.23 MB / 40.0 MB. SF2는 8.7%, sfizz 하프는 5.0%"
+  },
+  {
+   "id": "ci_windows",
+   "unit": "개",
+   "samples": null,
+   "baseline": {
+    "failed": [
+     "S2-09a",
+     "S2-09d",
+     "S2A-01",
+     "S2A-13"
+    ]
+   },
+   "value": {
+    "run": 52074502775,
+    "commit": "f94d2c5",
+    "ctest": "8/8",
+    "step1": "39/39",
+    "step2": "93 통과, 3 실패, 3 건너뜀",
+    "step3": "11/11"
+   },
+   "verdict": "FAIL",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "실패: S2-09a, S2A-01, S2A-13. null 장치"
+  },
+  {
+   "id": "ci_linux",
+   "unit": "개",
+   "samples": null,
+   "baseline": {
+    "failed": [
+     "T17-R1",
+     "S2-09a",
+     "S2A-01"
+    ]
+   },
+   "value": {
+    "run": 52074502800,
+    "commit": "f94d2c5",
+    "ctest": "11/11",
+    "step1": "39/39",
+    "step0": "17 통과, 1 실패, 6 건너뜀",
+    "step2": "96 통과, 2 실패, 1 건너뜀",
+    "step3": "11/11"
+   },
+   "verdict": "FAIL",
+   "evidence": "docs/remaining_evidence/engine/test_runs.json",
+   "note": "실패: T17-R1, S2-09a, S2A-01"
+  },
+  {
+   "id": "physical_device",
+   "unit": "",
+   "samples": null,
+   "baseline": null,
+   "value": null,
+   "verdict": "BLOCKED",
+   "evidence": "docs/TECHNICAL_DEBT.md",
+   "note": "TD-01. 사용자 PC에 연결하지 못했다"
+  },
+  {
+   "id": "listening",
+   "unit": "",
+   "samples": null,
+   "baseline": null,
+   "value": null,
+   "verdict": "BLOCKED",
+   "evidence": "docs/ike",
+   "note": "사용자 청취가 없다"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+# SONARIA 잔여 작업 계획표
+
+2026-12-27. 상태의 원본은 `SONARIA_PROGRESS_STATE.json`이다. 저장소에 `ENGINE-S2` 명세는 없다. 사용자 지시서 3절을 엔진 잔여 범위로 쓰고 새 단계 번호는 만들지 않았다. 출처의 M은 `MASTER_SPEC.md`, A는 `STEP_2_ADDENDUM.md`, D는 지시서다.
+
+상태: PASS, PARTIAL, BLOCKED, FAIL, PENDING_APPROVAL, NOT_RUN.
+
+## 엔진 잔여와 STEP 2
+
+| ID | 요구 | 출처 | 의존 | 구현·시험 | 통과 조건 | 상태 |
+|---|---|---|---|---|---|---|
+| E-01 | 실제 Windows 장치(재생 중 샘플레이트 변경, 종료, 분리·복구, 내보내기 취소) | D3, TD-01 | 사용자 PC | `tools/windows/verify_windows.ps1`, `verify_engine_shutdown.ps1`, `step2_device_test.py` | 물리 장치 결과 기록 | BLOCKED |
+| E-02 | 호출 비용, 잠금 대기, 콜백 시간 | D3 | 없음 | `remaining_evidence/engine/bench_calls.py`, `bench_handle.cpp` | b298069·3d8eb7e·HEAD 같은 조건 수치 | PASS(Linux null 장치) |
+| E-03 | 반복 생성·종료의 메모리·스레드 | D3, TD-25 | 없음 | `lifecycle.py`, `heap_in_use.py`, `fluid_leak.c` | 캐시와 누수 구분 | PASS |
+| E-04 | 트랙 수별 메모리(S2-09a) | D3, TD-25 | 신스 공유 설계 | `tests/step2/test_s2_memory.py` | 추가 트랙 < 샘플 크기의 10% | FAIL(SF3 30.6%, SF2 8.7%) |
+| E-05 | 진단 스레드의 늦은 종료 | TD-83 | 없음 | `ui/bridges.py`, `test_s2_bridge_shutdown.py` | 5개 시험 | PASS |
+| E-06 | 시간 기준의 부하 영향 | TD-82 | 없음 | `CMakeLists.txt` RUN_SERIAL, `test_engine_concurrency.cpp` | 기준 유지, 단독 실행 규칙 | PASS |
+| E-07 | 24개 렌더 비교 | D3 | 없음 | `engine_s1_evidence/render_hash.py` | 세 빌드의 해시 같음 | PASS |
+| E-08 | TSan, ASan+UBSan 분리 실행 | D3 | 네이티브 수명 변경 때 | `engine_s1_1_evidence/sanitizer_runs.txt` | 이번에 엔진 소스 변경 없음 | S1.1 결과 사용. ASan은 CTest로 재실행 |
+| E-09 | 확장 인터페이스, 체인, Gain·Soft Clip, 진단 UI | A 전체 | 없음 | `STEP_2_REPORT.md` 12장, S2A-01~16 | 원래 판정 유지 | PASS |
+| E-10 | S2-05i 남은 음 판정 규칙 | TD-28 | 사용자 | 없음 | 규칙 승인 | PENDING_APPROVAL |
+
+## STEP 3
+
+| ID | 요구 | 출처 | 의존 | 구현·시험 | 통과 조건 | 상태 |
+|---|---|---|---|---|---|---|
+| 3-01 | SF2·SF3·SFZ 검사, 손상 탐지 | M4.2, D4 | 없음 | `library/scan.py`, `test_scan_*` | 잘린 파일·없는 샘플 구분 | PASS |
+| 3-02 | 색인, 검색·필터, 중복, 취소, 색인 손상 복구 | M4.2 | 3-01 | `library/index.py`, `test_index_*`, `test_folder_*` | 원본 파일을 지우지 않음 | PASS |
+| 3-03 | 누락 음원 다시 연결 | TD-18 | 3-02 | `RelinkInstrument`, `test_ui_workflow` | 내용이 다르면 거절, undo | PASS |
+| 3-04 | 지식·음원·음색의 ID 분리, 승인본만 사용 | M4.3, D4 | IKE 승인본 | `tools/build_instrument_knowledge.py`, `library/knowledge.py` | 승인본과 일치, 제한 값은 미확인 | PARTIAL(음역과 동시 발음만) |
+| 3-05 | 현실·자유 작곡 모드 | M4.3, D4 | 3-04 | `SetComposeMode`, `test_modes_and_limits` | 자유 모드는 음원 문제만 알림 | PARTIAL(배정할 때만 알림) |
+| 3-06 | 미리 듣기 | M4.2 | 3-01 | `library/preview.py` | 녹음에 소리가 있음 | PASS(null 장치) |
+| 3-07 | 팩 설치·제거·이동, 원자적 설치, 경로 탈출 방지 | M4.2 | 3-02 | 없음 | 손상 팩이 흔적을 남기지 않음 | NOT_RUN |
+| 3-08 | HTTPS 내려받기와 재개 | M4.2 | 3-07 | 없음 | 끊긴 뒤 이어받기, SHA-256 | NOT_RUN |
+| 3-09 | WAV 악기 등록 | M4.2 | 엔진 샘플러 | 엔진에 WAV 악기 없음 | 재생 | NOT_RUN |
+| 3-10 | 재생 때 누락 샘플·키스위치 지원 표시 | A2, TD-22·53·54 | 3-04 | 키스위치 이름만 표시 | 지원하지 않는 주법 경고 | PARTIAL |
+| 3-11 | 엔진별 음량 차이 | TD-05 | 3-01 | 없음 | 허용치 확정 뒤 시험 | NOT_RUN |
+| 3-12 | 14팩·200종 집계 | D4 | 3-07 | `LibraryIndex.counts` | 이름만 있는 항목을 세지 않음 | PARTIAL |
+| 3-13 | 음원 청취 | IKE 각 청취 안내서 | 사용자 | 없음 | 사용자 청취 | BLOCKED |
+| 3-14 | CC Sampling Plus 음원 | TD-49 | 사용자 | 없음 | 채택 결정 | PENDING_APPROVAL |
+
+## STEP 4~13
+
+아직 시작하지 않았다. 앞 단계가 끝나면 아래를 이 표처럼 나눈다.
+
+| 단계 | 명세 | 먼저 풀 부채 | 첫 작업 | 상태 |
+|---|---|---|---|---|
+| 4 작곡 편집기 | M5, A STEP 4, D4 | TD-12, 13, 26, 30 | 클립 이동·분할·복제와 퀀타이즈 명령, 이어서 MIDI 입출력 | NOT_RUN |
+| 5 표현·음색 | M5, A STEP 5 | TD-34, 54 | 표현 레이어의 시간·CC 자료형 | NOT_RUN |
+| 6 분석·SONATLAS | M6, D4 | TD-06(T19-R2) | 합성 신호로 템포·조성 시험. SONATLAS 스키마 접근 확인 | NOT_RUN |
+| 7 AI Studio | M7, D4 | TD-07(유료 호출 승인), 14 | 모의 서버로 응답 검증 계층. `commands/requests.py`를 재사용 | NOT_RUN |
+| 8 믹싱 | M8, A STEP 8 | TD-08, 25 | 버스·센드 그래프와 지연 보정 | NOT_RUN |
+| 9 OST 작업 공간 | M9 | TD-15 | 작업 공간 파일과 프로젝트 ID 중복 처리 | NOT_RUN |
+| 10 게임 음악 | M9 | STEP 8 | 루프 길이와 접합 시험 | NOT_RUN |
+| 11 악보 | M12 단계표, D4 | STEP 4 | 기보용 양자화 자료형 | NOT_RUN |
+| 12 안정화 | M13, D4 | TD-01, 16, 19, 20, 24, 27, 29, 31 | 통합 경로 시험, Windows 패키지 | NOT_RUN |
+| 13 VST3 | M 254행 | 별도 승인 | 조사와 설계 문서부터 | PENDING_APPROVAL. 설계 문서도 아직 없음 |
