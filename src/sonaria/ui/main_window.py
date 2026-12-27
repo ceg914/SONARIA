@@ -631,7 +631,7 @@ class MainWindow(QMainWindow):
 
     def _open_clip(self, cid: str):
         self._on_clip_selected(cid)
-        self.piano.canvas.setFocus()
+        self.piano.focus_editor()
 
     def _on_notes_selected(self, ids: list):
         self.sel_notes = list(ids)
@@ -644,6 +644,8 @@ class MainWindow(QMainWindow):
         if kind == "move":
             ids, dt, dp = value
             self.run_command(MoveNotes(ids, dt, dp))
+        elif kind == "command":           # 드럼·프렛보드 화면이 만든 명령
+            self.run_command(value)
         elif kind in ("velocity", "velocities"):
             self.editor.notes_edit(kind, value)
         elif kind == "resize":

@@ -311,6 +311,10 @@ class DeleteTrack(Command):
                 tx.put_in("mix", other_id, s.model_copy(update={"sends": tuple(x for x in s.sends if x.target_track_id != tid)}))
         if tid in doc.mix:
             tx.put_in("mix", tid, None)
+        st = doc.extensions.composition
+        if tid in st.tunings:
+            left = st.model_copy(update={"tunings": {k: v for k, v in st.tunings.items() if k != tid}})
+            tx.set_attr("extensions", doc.extensions.model_copy(update={"composition": left}))
         tx.remove_track(tid)
 
 

@@ -11,12 +11,13 @@ from bisect import bisect_left, bisect_right
 
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QFont, QPainter, QPen
-from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QScrollArea, QToolButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QScrollArea, QStackedWidget, QToolButton, QVBoxLayout, QWidget
 
 from ...commands.harmony import key_at, scale_pcs
 from ...core.strings import tr
 from ...model.document import ProjectDocument
 from ..theme_apply import Palette
+from .pattern_views import DrumView, FretView
 from .velocity_lane import VelocityLane
 
 KEY_W = 52
@@ -78,6 +79,7 @@ class PianoRollCanvas(QWidget):
         self.selected.clear()
         self.updateGeometry()
         self.update()
+        self.view_changed.emit()
 
     def set_clip(self, clip_id: str | None) -> None:
         self.clip_id = clip_id if (self.doc and clip_id in self.doc.clips) else None
@@ -464,17 +466,24 @@ class PianoRollPanel(QScrollArea):
         self.bar = QHBoxLayout()
         self.bar.setContentsMargins(6, 2, 6, 2)
         self.bar.setSpacing(10)
+        self.view = QComboBox()                   # 같은 클립을 보는 세 가지 화면
+        for key in ("piano", "drums", "frets"):
+            self.view.addItem(tr(f"editor.view.{key}"), key)
+        self.view.setAccessibleName(tr("editor.view"))
+        self.drums, self.frets, self.pages = DrumView(self), FretView(self), QStackedWidget()
+        self.view.currentIndexChanged.connect(self._show_view)
+        self.bar.addWidget(self.view)
         self.snap = QComboBox()
         for name, t in SNAPS:
             self.snap.addItem(tr("quantize.triplet", name=name[:-1]) if name.endswith("T") else name, t)
         self.snap.setCurrentIndex(self.snap.findData(SNAP))
         self.snap.setAccessibleName(tr("editor.snap"))
-        self.snap.currentIndexChanged.connect(lambda _i: setattr(self.canvas, "snap", self.snap.currentData()))
+        self.snap.currentIndexChanged.connect(lambda _i: self._set_snap(self.snap.currentData()))
         self.bar.addWidget(QLabel(tr("editor.snap")))
         self.bar.addWidget(self.snap)
         self.toggles = {}
         for key, on, slot in (("ghost", False, lambda b: self.canvas.set_view(ghost=b)), ("scale", False, lambda b: self.canvas.set_view(scale=b)),
-                              ("lock", False, None), ("velocity", True, self.lane.setVisible)):
+                              ("lock", False, None), ("velocity", True, lambda b: self.lane.setVisible(b and self.view.currentIndex() == 0))):
             t = self.toggles[key] = QCheckBox(tr(f"editor.{key}"))
             t.setChecked(on)
             if slot is not None:
@@ -491,11 +500,29 @@ class PianoRollPanel(QScrollArea):
             self.bar.addWidget(b)
         self.bar.addStretch(1)
         v.addLayout(self.bar)
-        v.addWidget(self, 1)
+        for w in (self, self.drums, self.frets):
+            self.pages.addWidget(w)
+        v.addWidget(self.pages, 1)
         v.addWidget(self.lane)
+
+    def _set_snap(self, ticks: int) -> None:
+        self.canvas.snap = ticks
+        self.drums.grid.invalidate()
+        self.frets.tab.viewport().update()
+
+    def _show_view(self, i: int) -> None:
+        self.pages.setCurrentIndex(i)
+        self.lane.setVisible(i == 0 and self.toggles["velocity"].isChecked())
+        for t in self.toggles.values():
+            t.setEnabled(i == 0)
+
+    def focus_editor(self) -> None:
+        (self.canvas, self.drums.grid, self.frets.tab)[self.view.currentIndex()].setFocus()
 
     def zoom(self, factor: float, x: int | None = None) -> None:
         """x(캔버스 좌표. 없으면 화면 가운데)의 시각이 제자리에 있게 가로 배율을 바꾼다."""
+        if self.view.currentIndex():
+            return self.pages.currentWidget().zoom(factor)
         sb = self.horizontalScrollBar()
         x = sb.value() + self.viewport().width() // 2 if x is None else x
         tick, at = self.canvas._tick_at(x), x - sb.value()

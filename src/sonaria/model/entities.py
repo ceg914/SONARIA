@@ -66,6 +66,8 @@ class NoteExpression(Frozen):
     velocity: int | None = Field(default=None, ge=1, le=127)
     articulation: str | None = Field(default=None, max_length=64)
     humanize_seed: int | None = Field(default=None, ge=0, le=2**31 - 1)
+    # STEP 4: 연주자가 고른 현(1이 가장 높은 현). 고르지 않았으면 파일에 쓰지 않아 이전 파일과 바이트까지 같다
+    string: int | None = Field(default=None, ge=1, le=12, exclude_if=lambda v: v is None)
 
 
 # ---------------------------------------------------------------- 배치
@@ -273,9 +275,12 @@ class Pattern(Frozen):
 
 
 class CompositionState(Frozen):
-    """작곡 도구(STEP 4): 코드 트랙과 다시 쓰는 음형."""
+    """작곡 도구(STEP 4): 코드 트랙, 다시 쓰는 음형, 현악기 튜닝."""
     chords: tuple[ChordPoint, ...] = ()
     patterns: tuple[Pattern, ...] = ()
+    # 트랙 ID → 현의 개방음(굵은 현부터). 사용자가 정한 트랙만 있다
+    tunings: dict[Id, Annotated[tuple[Annotated[int, Field(ge=0, le=127)], ...], Field(min_length=1, max_length=12)]] = Field(
+        default_factory=dict, exclude_if=lambda v: not v)
 
 
 class Extensions(Frozen):
