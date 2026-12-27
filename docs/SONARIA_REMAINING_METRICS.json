@@ -932,6 +932,36 @@
    "verdict": "PASS",
    "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
    "note": "목표와 비교하면 96,438 초과"
+  },
+  {
+   "id": "usage_new_tokens_session8",
+   "unit": "tokens",
+   "samples": 1,
+   "baseline": 450000,
+   "value": 350445,
+   "verdict": "PASS",
+   "evidence": "docs/STEP_8_REPORT.md",
+   "note": "목표 250,000 초과"
+  },
+  {
+   "id": "step8_render_hash_equal",
+   "unit": "count",
+   "samples": 24,
+   "baseline": 24,
+   "value": 24,
+   "verdict": "PASS",
+   "evidence": "docs/STEP_8_REPORT.md",
+   "note": "ca7aa82와 비교"
+  },
+  {
+   "id": "step8_callback_new",
+   "unit": "count",
+   "samples": 400,
+   "baseline": 0,
+   "value": 0,
+   "verdict": "PASS",
+   "evidence": "docs/STEP_8_REPORT.md",
+   "note": "재생 중 편집 400회, C++ new만"
   }
  ]
 }

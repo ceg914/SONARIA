@@ -1,8 +1,16 @@
 # SONARIA 잔여 작업 보고서
 
-2026-12-27, 여섯째 세션까지. STEP 4는 9개 항목이 모두 PASS다. STEP 5는 11개 가운데 9개, STEP 6은 14개 가운데 11개가 PASS다. STEP 7~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다.
+2026-12-27, 여덟째 세션까지. STEP 4는 9개 항목이 모두 PASS다. STEP 5는 11개 가운데 9개, STEP 6은 14개 가운데 11개가 PASS다. STEP 7은 14개 가운데 11개, STEP 8은 12개 가운데 5개가 PASS다. STEP 9~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다.
 
 요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`, `STEP_6_REPORT.md`에 있다.
+
+## 여덟째 세션의 결과
+
+- 더한 것: STEP 8의 엔진과 문서 연결. 12개 항목 중 5개 PASS, 2개 PARTIAL, 4개 NOT_RUN, 1개 BLOCKED. 시험 표와 한계는 `STEP_8_REPORT.md`에 있다.
+- 믹서 화면, 프리즈, 마스터링이 없어 STEP 8은 끝나지 않았다. STEP 9~12는 시작하지 않았고 STEP 13은 설계 문서도 없다.
+- Windows CI에서 STEP 7 실패 3개를 찾아 고쳤다. Windows 확인 전이다.
+- 더한 부채: TD-93. 사용자가 정할 것은 아래 일곱째 세션의 목록과 같다.
+- 다음 시작점은 8-08이다.
 
 ## 일곱째 세션의 결과
 

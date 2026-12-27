@@ -220,7 +220,9 @@ def test_scope_permission_revision_and_protection():
     refused(doc, ctx, suggestion(data, ok, base_revision="r0"), "error.ai.revision_mismatch")
     refused(doc, ctx, suggestion(data, ok, scope={**data["scope"], "end_tick": 99999}), "error.ai.scope_mismatch")
     refused(doc, ctx, suggestion(data, ok, scope={**data["scope"], "tracks": ["t1"]}), "error.ai.scope_mismatch")
-    refused(doc, ctx, suggestion(data, {"op": "set_send", "track": "t1", "target": "t2", "level_db": -6.0}), "error.ai.not_allowed")
+    refused(doc, ctx, suggestion(data, {"op": "set_send", "track": "t1", "target": "t2", "level_db": -6.0}), "error.ai.op")      # STEP 8부터 음악 감독은 보낼 수 있지만 리턴 트랙으로만
+    from sonaria.ai.schema import PERMISSIONS
+    assert [m for m, ops in PERMISSIONS.items() if "set_send" in ops] == ["director"]
     for op, word in ((expr(al["a1"], velocity=90), "보호"), (expr(al["b0"], velocity=90), "보호"), ({"op": "delete_note", "note": al["a1"]}, "보호"),
                      (note(clip="c2"), "보호"), ({"op": "move_clip", "clip": "c1", "start_tick": 0}, "보호"), ({"op": "set_mix", "track": "t2", "gain_db": -3.0, "pan": None}, "보호"),
                      ({"op": "set_program", "track": "t2", "program": 3}, "보호"),

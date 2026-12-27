@@ -3,7 +3,7 @@
  "updated": "2026-12-27",
  "branch": "claude/great-goodall-dmc1fl",
  "start_commit": "4229485",
- "last_verified_commit": "aeb57b8",
+ "last_verified_commit": "이 문서를 담은 커밋(전체 회귀는 b6570e2)",
  "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
  "items": {
   "E-01": "BLOCKED",
@@ -34,7 +34,7 @@
   "STEP-5": "PARTIAL",
   "STEP-6": "PARTIAL",
   "STEP-7": "PARTIAL",
-  "STEP-8": "NOT_RUN",
+  "STEP-8": "PARTIAL",
   "STEP-9": "NOT_RUN",
   "STEP-10": "NOT_RUN",
   "STEP-11": "NOT_RUN",
@@ -87,7 +87,19 @@
   "7-11": "PARTIAL(Windows 자격 증명 관리자 미확인)",
   "7-12": "PASS",
   "7-13": "PARTIAL",
-  "7-14": "PENDING_APPROVAL"
+  "7-14": "PENDING_APPROVAL",
+  "8-01": "PASS",
+  "8-02": "PASS",
+  "8-03": "PASS(수치 시험, 청취 안 함)",
+  "8-04": "PASS",
+  "8-05": "PASS(test_mix·test_effects)",
+  "8-06": "PARTIAL(엔진만, 문서·화면 없음)",
+  "8-07": "PARTIAL(엔진만, 화면 없음)",
+  "8-08": "NOT_RUN",
+  "8-09": "NOT_RUN",
+  "8-10": "NOT_RUN",
+  "8-11": "NOT_RUN",
+  "8-12": "BLOCKED"
  },
  "new_failures": [],
  "known_failures": {
@@ -104,19 +116,19 @@
   ]
  },
  "next": {
-  "item": "STEP-8",
-  "what": "aeb57b8의 CI 확인, 이어서 STEP 8(버스·센드 그래프와 지연 보정). SetSend와 순환 검사는 commands/edits.py에 있다. 소리에 연결하면 음악 감독 역할에 set_send를 허용한다",
+  "item": "8-08",
+  "what": "믹서 화면(버스, 센드, 이펙터 랙), 이어서 8-06·07의 문서와 화면, 프리즈, 마스터링. 먼저 CI에서 STEP 7 Windows 실패 3개가 풀렸는지 본다",
   "first_command": "gh api \"repos/ceg914/sonaria/actions/runs?branch=claude/great-goodall-dmc1fl&per_page=2\""
  },
  "usage": {
-  "new_tokens_measured": 346438,
+  "new_tokens_measured": 350445,
   "limits": {
    "target": 250000,
    "stop": 350000,
    "cap": 450000
   },
   "cap_exceeded_by": 0,
-  "stop_reason": "목표를 넘었고 STEP 8 항목을 검증까지 마치면 중단선을 넘는다",
+  "stop_reason": "목표를 넘었고 8-08을 검증까지 마치면 중단선을 넘는다",
   "previous_sessions": [
    {
     "new_tokens_measured": 575447,
@@ -181,11 +193,20 @@
     "cap_exceeded_by": 0,
     "stop_reason": "목표를 넘었고 STEP 7 항목을 검증까지 마치면 중단선을 넘는다",
     "estimate_note": "인계 직전 실측 340122"
+   },
+   {
+    "new_tokens_measured": 346438,
+    "limits": {
+     "target": 250000,
+     "stop": 350000,
+     "cap": 450000
+    },
+    "stop_reason": "목표를 넘었고 STEP 8 항목을 검증까지 마치면 중단선을 넘는다"
    }
   ]
  },
  "verification": {
-  "linux_local": "bc401e0 전체 회귀, aeb57b8에서 고친 곳만 재시험: S2-09a만 실패",
-  "ci": "585b7c0은 Linux·Windows 모두 이전 목록의 실패만(앞 세션이 확인). bc401e0 뒤는 결과를 보지 못함"
+  "linux_local": "b6570e2 전체 회귀: S2-09a와 STEP 7 기대값 1개 실패. 기대값을 고친 뒤 STEP 7·8 재시험 통과",
+  "ci": "ca7aa82: Linux는 이전 목록만, Windows는 STEP 7 시험 3개가 새로 실패. 고쳤으나 결과를 보지 못함"
  }
 }
