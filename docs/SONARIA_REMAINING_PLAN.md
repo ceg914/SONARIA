@@ -68,13 +68,33 @@
 | 5-10 | 초보자·전문가 모드 전환 | M5 | `ui/panels/express.py`(SimpleTools), `test_s5_express_ui` | PARTIAL(울림·공간감은 STEP 8 뒤) |
 | 5-11 | AIFF 샘플 SFZ 알림 | TD-34 | `library_ui.check_playback`, `test_s5_express_ui` | PASS |
 
-## STEP 6~13
+## STEP 6
+
+한계와 수치는 `STEP_6_REPORT.md`에 있다. 분석 시험은 `test_s6_analysis`(A), 화면 시험은 `test_s6_ui`(U)다.
+
+| ID | 요구 | 출처 | 구현·시험 | 상태 |
+|---|---|---|---|---|
+| 6-01 | 음원 불러오기, 원본 유지 | M6, 지시서 4절 | `ui/analysis_ui.py`(copy_source), `ImportAudio`, U | PASS |
+| 6-02 | 구간 선택 | M6 | `RangeView`, A·U | PASS |
+| 6-03 | 템포 후보, 박 위치, 박자 | M 144행 | `dsp.tempo`, `dsp.meter`, A | PASS(3박·4박만) |
+| 6-04 | 조성 | M 144행 | `dsp.key`, A | PASS(조바꿈 제외) |
+| 6-05 | 화성 | M 144행 | `dsp.chords`, A | PASS(7가지 종류) |
+| 6-06 | 단선율 채보 | M 143행 | `dsp.melody`, A | PASS(합성 신호) |
+| 6-07 | 다성 채보(별도 환경) | M 143행, AD-11 | `analysis/poly.py`, A, `run_t19_r2` | PASS(Linux에서 실제 실행. Windows는 안 함) |
+| 6-08 | 악기 종류, 음압, 스펙트럼 | M 144행 | `dsp.sound`, `dsp.loudness`, A | PARTIAL(소리 성격만. 악기 이름 없음) |
+| 6-09 | 반복 구조 | M 144행 | `dsp.sections`, A | PASS(마디 묶음 단위) |
+| 6-10 | 불확실·모름 표시와 사용자 수정 | M 144행 | `effective`, `PutAnalysis`, A·U | PASS |
+| 6-11 | 프로젝트에 적용, 손실 표시, 한 번에 되돌리기, 재열기 | M 68행 | `build_apply`, A·U | PASS |
+| 6-12 | 캐시, 취소, 무효화 | M 145행 | `analysis/engine.py`, A·U | PASS |
+| 6-13 | SONATLAS 교환 | M 141행 | `interchange/analysis_json.py`, A·U | BLOCKED(실제 스키마 없음. 자체 형식의 왕복만 확인) |
+| 6-14 | T19-R2 | TD-06 | `tools/run_t19_r2.py` | PENDING_APPROVAL(a~c 측정, d는 청취 전) |
+
+## STEP 7~13
 
 아직 시작하지 않았다. 앞 단계가 끝나면 아래를 이 표처럼 나눈다.
 
 | 단계 | 명세 | 먼저 풀 부채 | 첫 작업 | 상태 |
 |---|---|---|---|---|
-| 6 분석·SONATLAS | M6, D4 | TD-06(T19-R2) | 합성 신호로 템포·조성 시험. SONATLAS 스키마 접근 확인 | NOT_RUN |
 | 7 AI Studio | M7, D4 | TD-07(유료 호출 승인), 14 | 모의 서버로 응답 검증 계층. `commands/requests.py`를 재사용 | NOT_RUN |
 | 8 믹싱 | M8, A STEP 8 | TD-08, 25 | 버스·센드 그래프와 지연 보정 | NOT_RUN |
 | 9 OST 작업 공간 | M9 | TD-15 | 작업 공간 파일과 프로젝트 ID 중복 처리 | NOT_RUN |
