@@ -28,6 +28,7 @@ from ..storage.session import OpenResult, ProjectSession
 from ..storage.store import MANIFEST
 from .actions import ACTIONS, spec
 from .audio_ui import AudioController
+from .editor_ui import EditorController
 from .library_ui import LibraryController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
@@ -65,6 +66,7 @@ class MainWindow(QMainWindow):
         self.actions_: dict[str, QAction] = {}
         self.audio = AudioController(self)
         self.library_ui = LibraryController(self)
+        self.editor = EditorController(self)
         self._build_central()
         self._build_docks()
         self._build_actions()
@@ -112,6 +114,7 @@ class MainWindow(QMainWindow):
         tl.clip_opened.connect(self._open_clip)
         pr.selection_changed.connect(self._on_notes_selected)
         pr.edit_requested.connect(self._on_piano_edit)
+        tl.clip_edit_requested.connect(lambda k, v: self.editor.clip_edit(k, v))
         tl.seek_requested.connect(lambda t: self.audio.seek(t))
         pr.preview_requested.connect(self._preview_note)
 
@@ -213,6 +216,10 @@ class MainWindow(QMainWindow):
         A("edit.redo", self.redo)
         A("edit.delete", self.delete_selection)
         A("edit.select_all", lambda: self.piano.canvas.select_all())
+        A("edit.duplicate", lambda: self.editor.duplicate())
+        A("edit.quantize", lambda: self.editor.quantize())
+        A("edit.split", lambda: self.editor.split())
+        A("edit.join", lambda: self.editor.join())
         A("edit.history", self.show_history)
         A("track.add", self.add_track)
         A("track.delete", self.delete_track)
@@ -265,7 +272,7 @@ class MainWindow(QMainWindow):
         for aid in ("edit.undo", "edit.redo"):
             m.addAction(a[aid])
         m.addSeparator()
-        for aid in ("edit.delete", "edit.select_all", "edit.history"):
+        for aid in ("edit.delete", "edit.select_all", "edit.duplicate", "edit.quantize", "edit.split", "edit.join", "edit.history"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.track"))
         for aid in ("track.add", "track.add_clip", "track.delete", "track.up", "track.down"):
@@ -469,6 +476,10 @@ class MainWindow(QMainWindow):
         a["track.down"].setEnabled(has and self.sel_track is not None)
         a["track.add_clip"].setEnabled(has and self.sel_track is not None)
         a["edit.delete"].setEnabled(has and bool(self.sel_notes))
+        a["edit.quantize"].setEnabled(has and bool(self.sel_notes))
+        a["edit.duplicate"].setEnabled(has and (bool(self.sel_notes) or self.sel_clip is not None))
+        for aid in ("edit.split", "edit.join"):
+            a[aid].setEnabled(has and self.sel_clip is not None)
         a["edit.select_all"].setEnabled(has and self.sel_clip is not None)
         un = s.history.next_undo_label() if s else None
         re = s.history.next_redo_label() if s else None
@@ -621,6 +632,8 @@ class MainWindow(QMainWindow):
         if kind == "move":
             ids, dt, dp = value
             self.run_command(MoveNotes(ids, dt, dp))
+        elif kind == "velocity":
+            self.editor.notes_edit(kind, value)
         elif kind == "resize":
             ids, dl = value
             self.run_command(ResizeNotes(ids, delta_tick=dl))

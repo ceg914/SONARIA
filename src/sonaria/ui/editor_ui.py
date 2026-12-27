@@ -1,0 +1,127 @@
+"""STEP 4 편집 동작: 클립 분할·병합·복제·이동, 음표 복제·퀀타이즈. 화면의 선택을 명령으로 바꾼다."""
+from __future__ import annotations
+
+from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QSpinBox
+
+from ..commands.arrange import DuplicateClips, DuplicateNotes, JoinClips, MoveClips, QuantizeNotes, ResizeClip, SetVelocity, SplitClip
+from ..commands.base import CompositeCommand
+from ..commands.edits import DeleteClip
+from ..core.strings import tr
+
+GRIDS = (("1/4", 960), ("1/8", 480), ("1/8T", 320), ("1/16", 240), ("1/16T", 160), ("1/32", 120))
+
+
+class QuantizeDialog(QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle(tr("quantize.title"))
+        f = QFormLayout(self)
+        self.grid = QComboBox()
+        for name, t in GRIDS:
+            self.grid.addItem(tr("quantize.triplet", name=name[:-1]) if name.endswith("T") else name, t)
+        self.grid.setCurrentIndex(3)
+        self.strength, self.swing = QSpinBox(), QSpinBox()
+        for w, v in ((self.strength, 100), (self.swing, 0)):
+            w.setRange(0, 100)
+            w.setValue(v)
+            w.setSuffix(" %")
+        self.ends = QCheckBox(tr("quantize.ends"))
+        for key, w in (("grid", self.grid), ("strength", self.strength), ("swing", self.swing)):
+            w.setAccessibleName(tr(f"quantize.{key}"))
+            f.addRow(tr(f"quantize.{key}"), w)
+        f.addRow(self.ends)
+        bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        f.addRow(bb)
+
+    def values(self) -> dict:
+        return {"grid": self.grid.currentData(), "strength": self.strength.value() / 100, "swing": self.swing.value() / 100, "ends": self.ends.isChecked()}
+
+
+class EditorController:
+    def __init__(self, window):
+        self.w = window
+
+    @property
+    def doc(self):
+        return self.w.session.doc if self.w.session else None
+
+    def _clips(self) -> list[str]:
+        tl = self.w.timeline.canvas
+        return [i for i in tl.selection() if self.doc and i in self.doc.clips]
+
+    def _select_clips(self, ids: list[str]) -> None:
+        tl = self.w.timeline.canvas
+        tl.sel_clips, tl.sel_clip = set(ids), ids[0] if ids else None
+        self.w._on_clip_selected(tl.sel_clip)
+        tl.update()
+
+    # ------------------------------------------------------------ 음표
+    def notes_edit(self, kind: str, value) -> bool:
+        if kind == "velocity":
+            return self.w.run_command(SetVelocity(value[0], delta=value[1]))
+        return False
+
+    def quantize(self) -> None:
+        if self.w.sel_notes:
+            d = QuantizeDialog(self.w)
+            if d.exec() == QDialog.Accepted:
+                self.w.run_command(QuantizeNotes(self.w.sel_notes, **d.values()))
+
+    def duplicate(self) -> None:
+        """음표를 골랐으면 음표를, 아니면 클립을 바로 뒤에 복제하고 사본을 고른다."""
+        if self.doc is None:
+            return
+        if self.w.sel_notes:
+            ns = [self.doc.notes[i] for i in self.w.sel_notes]
+            first, end = min(n.start_tick for n in ns), max(n.start_tick + n.length_tick for n in ns)
+            snap = self.w.piano.canvas.snap
+            cmd = DuplicateNotes(self.w.sel_notes, max(snap, -(-(end - first) // snap) * snap))
+            if self.w.run_command(cmd):
+                self.w.piano.canvas.selected = set(cmd.ids.values())
+                self.w._on_notes_selected(sorted(cmd.ids.values()))
+        elif ids := self._clips():
+            cs = [self.doc.clips[i] for i in ids]
+            cmd = DuplicateClips(ids, max(c.start_tick + c.length_tick for c in cs) - min(c.start_tick for c in cs))
+            if self.w.run_command(cmd):
+                self._select_clips([cmd.ids[i] for i in ids])
+
+    # ------------------------------------------------------------ 클립
+    def split(self) -> None:
+        """재생 위치에서 고른 클립을 나눈다."""
+        sv = self.w.audio.service
+        at = self.w.timeline.canvas.playhead
+        at = sv.position_tick() if at is None and hasattr(sv, "position_tick") else at
+        self.split_at(at or 0)
+
+    def split_at(self, tick: int) -> bool:
+        ids = [i for i in self._clips() if (c := self.doc.clips[i]).start_tick < tick < c.start_tick + c.length_tick]
+        if not ids:
+            self.w.statusBar().showMessage(tr("error.cmd.split_outside"), 6000)
+            return False
+        cmds = [SplitClip(i, tick) for i in ids]
+        cut = sum(c.crossing(self.doc) for c in cmds)
+        if not self.w.run_command(cmds[0] if len(cmds) == 1 else CompositeCommand(cmds, "cmd.split_clip")):
+            return False
+        if cut:
+            self.w.statusBar().showMessage(tr("status.split_crossing", count=cut), 8000)
+        return True
+
+    def join(self) -> None:
+        ids = self._clips()
+        if len(ids) >= 2 and self.w.run_command(JoinClips(ids)):
+            self._select_clips([i for i in ids if i in self.doc.clips])
+
+    def delete_clips(self) -> None:
+        if ids := self._clips():
+            if self.w.run_command(DeleteClip(ids[0]) if len(ids) == 1 else CompositeCommand([DeleteClip(i) for i in ids], "cmd.delete_clip")):
+                self._select_clips([])
+
+    def clip_edit(self, kind: str, value) -> None:
+        if kind == "move":
+            self.w.run_command(MoveClips(*value))
+        elif kind == "resize":
+            self.w.run_command(ResizeClip(*value))
+        elif kind == "delete":
+            self.delete_clips()

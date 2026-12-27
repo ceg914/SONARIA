@@ -31,6 +31,10 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("edit.redo", "action.edit.redo", "Ctrl+Y"),
     ActionSpec("edit.delete", "action.edit.delete", "Delete", context="editor"),
     ActionSpec("edit.select_all", "action.edit.select_all", "Ctrl+A", context="editor"),
+    ActionSpec("edit.duplicate", "action.edit.duplicate", "Ctrl+D"),
+    ActionSpec("edit.quantize", "action.edit.quantize", "Ctrl+U"),
+    ActionSpec("edit.split", "action.edit.split", "Ctrl+K"),
+    ActionSpec("edit.join", "action.edit.join", "Ctrl+J"),
     ActionSpec("edit.history", "action.edit.history", "Ctrl+H"),
     # 트랙
     ActionSpec("track.add", "action.track.add", "Ctrl+T"),

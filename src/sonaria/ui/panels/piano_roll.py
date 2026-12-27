@@ -2,7 +2,7 @@
 
 STEP 1 범위: 선택(클릭, Shift+클릭), 이동(끌기, 화살표), 길이 변경(오른쪽 끝 끌기), 추가(빈 곳 두 번 클릭),
 삭제(Delete). 모든 변경은 편집 명령을 거치므로 실행 취소가 된다.
-퀀타이즈·스윙·벨로시티 레인·고스트 노트 등은 STEP 4 범위다.
+STEP 4: 빈 곳을 끌어 범위 선택, Ctrl+위/아래로 세기. 벨로시티 레인과 고스트 노트는 아직 없다.
 """
 from __future__ import annotations
 
@@ -42,6 +42,8 @@ class PianoRollCanvas(QWidget):
         self.clip_id: str | None = None
         self.selected: set[str] = set()
         self._drag: dict | None = None
+        self._band: tuple[QPoint, QPoint] | None = None   # 범위 선택 사각형
+        self.snap = SNAP
         self.playhead: int | None = None  # 절대 tick
         self.issues: dict[str, tuple[str, str]] = {}  # 음표 ID → (warning/info, 설명). 라이브러리 검사가 넣는다
         self._order: tuple | None = None  # (키, 시작 tick 목록, 음표 목록, 최대 길이): 그리기 범위 찾기용
@@ -235,6 +237,9 @@ class PianoRollCanvas(QWidget):
             p.setPen(QPen(pal.accent, 2))
             x = self._x(self.playhead - c.start_tick)
             p.drawLine(x, vis.top(), x, vis.bottom())
+        if self._band is not None:
+            p.setPen(QPen(pal.selection_border, 1, Qt.DashLine))
+            p.drawRect(QRect(*self._band).normalized())
         self._paint_focus(p)
 
     def _paint_focus(self, p: QPainter) -> None:
@@ -252,6 +257,7 @@ class PianoRollCanvas(QWidget):
             if not (ev.modifiers() & Qt.ShiftModifier):
                 self.selected.clear()
                 self.selection_changed.emit([])
+            self._band = (pos, pos) if self.clip() is not None and pos.x() >= KEY_W else None
             self.update()
             return
         if part != "edge":
@@ -266,6 +272,10 @@ class PianoRollCanvas(QWidget):
 
     def mouseMoveEvent(self, ev):
         pos = ev.position().toPoint()
+        if self._band is not None:
+            self._band = (self._band[0], pos)
+            self.update()
+            return
         if self._drag is None:
             n, part = self._hit(pos)
             self.setCursor(Qt.SizeHorCursor if part == "edge" else (Qt.OpenHandCursor if n else Qt.ArrowCursor))
@@ -273,7 +283,7 @@ class PianoRollCanvas(QWidget):
             return
         dx = pos.x() - self._drag["origin"].x()
         dy = pos.y() - self._drag["origin"].y()
-        dtick = int(round(dx / PX_PER_TICK / SNAP)) * SNAP
+        dtick = int(round(dx / PX_PER_TICK / self.snap)) * self.snap
         if self._drag["mode"] == "move":
             self._drag["dt"] = dtick
             self._drag["dp"] = -int(round(dy / KEY_H))
@@ -281,6 +291,14 @@ class PianoRollCanvas(QWidget):
             self._drag["dl"] = dtick
 
     def mouseReleaseEvent(self, ev):
+        band, self._band = self._band, None
+        if band is not None:
+            r = QRect(*band).normalized()
+            if r.width() > 3 or r.height() > 3:
+                self.selected |= {n.id for n in self.doc.notes_in_clip(self.clip_id) if self._note_rect(n).intersects(r)}
+                self.selection_changed.emit(sorted(self.selected))
+            self.update()
+            return
         d, self._drag = self._drag, None
         if not d or not self.selected:
             return
@@ -299,7 +317,7 @@ class PianoRollCanvas(QWidget):
         if n is not None or pos.x() < KEY_W:
             return
         pitch = 127 - pos.y() // KEY_H
-        start = self._tick_at(pos.x()) // SNAP * SNAP
+        start = self._tick_at(pos.x()) // self.snap * self.snap
         if 0 <= pitch <= 127 and start < c.length_tick:
             self.edit_requested.emit("add", (int(pitch), int(start), 960))
             self.preview_requested.emit(int(pitch), 100)
@@ -310,7 +328,9 @@ class PianoRollCanvas(QWidget):
         if k in (Qt.Key_Delete, Qt.Key_Backspace) and ids:
             self.edit_requested.emit("delete", ids)
         elif k in (Qt.Key_Left, Qt.Key_Right) and ids:
-            self.edit_requested.emit("move", (ids, SNAP * (1 if k == Qt.Key_Right else -1), 0))
+            self.edit_requested.emit("move", (ids, self.snap * (1 if k == Qt.Key_Right else -1), 0))
+        elif k in (Qt.Key_Up, Qt.Key_Down) and ids and ev.modifiers() & Qt.ControlModifier:
+            self.edit_requested.emit("velocity", (ids, 5 if k == Qt.Key_Up else -5))
         elif k in (Qt.Key_Up, Qt.Key_Down) and ids:
             step = 12 if ev.modifiers() & Qt.ShiftModifier else 1
             self.edit_requested.emit("move", (ids, 0, step if k == Qt.Key_Up else -step))

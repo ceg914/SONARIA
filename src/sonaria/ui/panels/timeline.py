@@ -19,6 +19,7 @@ PX_PER_TICK = 0.02  # 1박(960 tick) = 19.2 px
 
 
 class TimelineCanvas(QWidget):
+    clip_edit_requested = Signal(str, object)   # ("move", (ids, dt, 트랙)), ("resize", (id, 길이)), ("delete", None)
     track_selected = Signal(str)
     clip_selected = Signal(str)
     clip_opened = Signal(str)
@@ -30,6 +31,8 @@ class TimelineCanvas(QWidget):
         self.doc: ProjectDocument | None = None
         self.sel_track: str | None = None
         self.sel_clip: str | None = None
+        self.sel_clips: set[str] = set()      # Shift+클릭으로 함께 고른 클립
+        self._drag: tuple | None = None
         self.playhead: int | None = None
         self.loop = None
         self.loop_on = False
@@ -59,6 +62,17 @@ class TimelineCanvas(QWidget):
     def set_loop(self, loop, on: bool) -> None:
         self.loop, self.loop_on = loop, on
         self.update(QRect(0, 0, self.width(), RULER_H + 1))
+
+    def selection(self) -> list[str]:
+        """고른 클립. 시작 위치 순서."""
+        ids = {i for i in self.sel_clips | {self.sel_clip} if self.doc and i in self.doc.clips}
+        return sorted(ids, key=lambda i: (self.doc.clips[i].start_tick, i))
+
+    def _drag_delta(self, c, dx: int) -> int:
+        """끈 거리를 그 자리의 박 단위로 맞춘다."""
+        m = self.doc.meter_map
+        beat = m.ticks_per_beat(m.at(c.start_tick))
+        return int(round(dx / PX_PER_TICK / beat)) * beat
 
     def length_ticks(self) -> int:
         if not self.doc or not self.doc.clips:
@@ -136,9 +150,10 @@ class TimelineCanvas(QWidget):
                     continue
                 r = QRect(cx, y + 3, cw, ROW_H - 7)
                 fill = QColor(color)
-                fill.setAlpha(110 if c.id != self.sel_clip else 170)
+                picked = c.id == self.sel_clip or c.id in self.sel_clips
+                fill.setAlpha(170 if picked else 110)
                 p.fillRect(r, fill)
-                p.setPen(QPen(pal.selection_border if c.id == self.sel_clip else color, 2 if c.id == self.sel_clip else 1))
+                p.setPen(QPen(pal.selection_border if picked else color, 2 if picked else 1))
                 p.drawRect(r.adjusted(0, 0, -1, -1))
                 p.setPen(pal.text)
                 label = c.name or tr("label.clip")
@@ -182,9 +197,38 @@ class TimelineCanvas(QWidget):
             self.sel_track = tid
             self.track_selected.emit(tid)
         if cid:
+            if ev.modifiers() & Qt.ShiftModifier:
+                self.sel_clips = {*self.selection(), cid}
+            elif cid not in self.selection():
+                self.sel_clips = {cid}
             self.sel_clip = cid
             self.clip_selected.emit(cid)
+            c = self.doc.clips[cid]
+            right = self._x(c.start_tick + c.length_tick)
+            self._drag = ("resize" if right - pos.x() <= 6 else "move", cid, pos)
+        elif pos.x() >= HEADER_W:
+            self.sel_clips = set()
+        self.setFocus()
         self.update()
+
+    def mouseReleaseEvent(self, ev):
+        d, self._drag = self._drag, None
+        if d is None or self.doc is None or d[1] not in self.doc.clips:
+            return
+        kind, cid, at = d
+        pos, c = ev.position().toPoint(), self.doc.clips[cid]
+        dt = self._drag_delta(c, pos.x() - at.x())
+        if kind == "resize":
+            if dt:
+                self.clip_edit_requested.emit("resize", (cid, c.length_tick + dt))
+            return
+        row = (pos.y() - RULER_H) // ROW_H
+        order = self.doc.track_order
+        tid = order[row] if 0 <= row < len(order) and order[row] != c.track_id else None
+        if len({self.doc.clips[i].track_id for i in self.selection()}) != 1:
+            tid = None                              # 여러 트랙의 클립을 한 트랙에 겹쳐 넣지 않는다
+        if dt or tid:
+            self.clip_edit_requested.emit("move", (self.selection(), dt, tid))
 
     def mouseDoubleClickEvent(self, ev):
         _, cid = self._hit(ev.position().toPoint())
@@ -203,6 +247,12 @@ class TimelineCanvas(QWidget):
                 self.sel_clip = clips[0].id
                 self.clip_selected.emit(self.sel_clip)
             self.update()
+        elif ev.key() in (Qt.Key_Left, Qt.Key_Right) and self.selection():
+            c = self.doc.clips[self.selection()[0]]
+            beat = self.doc.meter_map.ticks_per_beat(self.doc.meter_map.at(c.start_tick))
+            self.clip_edit_requested.emit("move", (self.selection(), beat if ev.key() == Qt.Key_Right else -beat, None))
+        elif ev.key() in (Qt.Key_Delete, Qt.Key_Backspace) and self.selection():
+            self.clip_edit_requested.emit("delete", None)
         elif ev.key() in (Qt.Key_Return, Qt.Key_Enter) and self.sel_clip:
             self.clip_opened.emit(self.sel_clip)
         else:
