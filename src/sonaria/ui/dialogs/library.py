@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QHBoxLayou
                                QTableWidget, QTableWidgetItem, QVBoxLayout)
 
 from ...core.strings import tr
+from ...library.targets import STAGES
 from ..panels.piano_roll import pitch_name
 
 
@@ -20,6 +21,30 @@ def caps_text(caps: dict) -> str:
         tr("library.caps.cc", value=", ".join(map(str, caps.get("ccs") or ())) or unknown), tr("library.caps.pedal")])
 
 
+class TargetDialog(QDialog):
+    """목표 악기마다 어디까지 됐는지 나눠 보인다. 이름만 있는 항목은 모든 칸이 비어 있다."""
+
+    def __init__(self, rows: list[dict], total: dict, parent=None):
+        super().__init__(parent)
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.setWindowTitle(tr("library.targets.title"))
+        self.resize(820, 560)
+        lay = QVBoxLayout(self)
+        self.summary = QLabel(tr("library.targets.summary", **total))
+        self.summary.setWordWrap(True)
+        lay.addWidget(self.summary)
+        self.table = QTableWidget(len(rows), 2 + len(STAGES))
+        self.table.setAccessibleName(tr("library.targets.title"))
+        self.table.setHorizontalHeaderLabels([tr("library.targets.pack"), tr("library.targets.name"), *(tr(f"library.targets.{s}") for s in STAGES)])
+        self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.table.verticalHeader().hide()
+        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
+        for i, r in enumerate(rows):
+            for c, v in enumerate((r["pack"], r["name"], *(tr("library.targets.yes" if r[s] else "library.targets.no") for s in STAGES))):
+                self.table.setItem(i, c, QTableWidgetItem(v))
+        lay.addWidget(self.table, 1)
+
+
 class LibraryDialog(QDialog):
     filter_changed = Signal(str, str, str)     # 검색어, 엔진, 상태
     add_file = Signal()
@@ -32,6 +57,7 @@ class LibraryDialog(QDialog):
     mode_changed = Signal(str)
     project_relink_requested = Signal()
     packs_requested = Signal()
+    targets_requested = Signal()
 
     def __init__(self, profiles: list[tuple[str, str]], parent=None):
         super().__init__(parent)
@@ -66,6 +92,8 @@ class LibraryDialog(QDialog):
         top.addWidget(self.btn_folder)
         self.btn_packs = self._button("library.pack.open", self.packs_requested.emit)
         top.addWidget(self.btn_packs)
+        self.btn_targets = self._button("library.targets.open", self.targets_requested.emit)
+        top.addWidget(self.btn_targets)
         lay.addLayout(top)
 
         self.table = QTableWidget(0, 4)

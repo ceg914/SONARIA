@@ -31,6 +31,7 @@ _DDL2 = """
 CREATE TABLE packs(key TEXT PRIMARY KEY, id TEXT NOT NULL, version TEXT NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL, manifest_sha256 TEXT NOT NULL,
   size INTEGER NOT NULL, license TEXT NOT NULL, source_url TEXT NOT NULL, redistribution TEXT NOT NULL, installed REAL NOT NULL, op TEXT NOT NULL DEFAULT '');
 ALTER TABLE files ADD COLUMN target TEXT NOT NULL DEFAULT '';
+ALTER TABLE patches ADD COLUMN played INTEGER NOT NULL DEFAULT 0;
 """
 
 
@@ -155,6 +156,11 @@ class LibraryIndex:
         """이 음색이 어떤 악기인지는 사용자가 정한다. 이름만 보고 잇지 않는다."""
         with self._lock, closing(self._connect()) as c, c:
             c.execute("UPDATE patches SET profile_id=? WHERE id=?", (profile_id, patch_id))
+
+    def set_played(self, patch_id: str) -> None:
+        """미리 듣기에서 소리가 난 음색. 사람이 듣고 판정한 것(listening)과 다르다."""
+        with self._lock, closing(self._connect()) as c, c:
+            c.execute("UPDATE patches SET played=1 WHERE id=?", (patch_id,))
 
     # ------------------------------------------------------------ 조회
     def file(self, file_id: str) -> dict | None:

@@ -5,7 +5,7 @@ import logging
 from pathlib import Path
 
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QFileDialog
+from PySide6.QtWidgets import QFileDialog, QInputDialog
 
 from ..audio.compile import resolve_instrument_path
 from ..commands.edits import AssignInstrument, RelinkInstrument, SetComposeMode
@@ -15,9 +15,11 @@ from ..library.index import LibraryIndex
 from ..library.knowledge import KnowledgeBase, check_articulations, check_notes
 from ..library.preview import play_preview
 from ..library.scan import SFZ_EXT, SUPPORTED, scan_file
+from ..library.targets import load_targets, progress, totals
+from ..library.wavinst import make_instrument, read_wav
 from ..model.entities import Instrument, new_id
 from ..storage.resources import check_resources
-from .dialogs.library import LibraryDialog
+from .dialogs.library import LibraryDialog, TargetDialog
 from .packs_ui import PackController
 
 log = logging.getLogger("sonaria.ui.library")
@@ -80,6 +82,7 @@ class LibraryController:
             d.profile_changed.connect(self.set_profile)
             d.mode_changed.connect(lambda m: self.w.run_command(SetComposeMode(m)))
             d.project_relink_requested.connect(self.relink_project)
+            d.targets_requested.connect(self.show_targets)
             d.packs_requested.connect(lambda: self.packs.show())
             d.finished.connect(lambda _r: self.stop_preview())
         self.refresh()
@@ -112,12 +115,40 @@ class LibraryController:
 
     # ------------------------------------------------------------ 등록·연결
     def _filter(self) -> str:
-        return tr("library.file_filter", ext=" ".join(f"*{e}" for e in SUPPORTED))
+        return tr("library.file_filter", ext=" ".join(f"*{e}" for e in (*SUPPORTED, ".wav")))
 
     def _pick_file(self) -> None:
         path, _ = QFileDialog.getOpenFileName(self.dlg, tr("library.add_file"), "", self._filter())
-        if path:
+        if path and path.lower().endswith(".wav"):
+            self._ask_wav(path)
+        elif path:
             self.register(path)
+
+    def _ask_wav(self, path: str) -> None:
+        """WAV에는 음높이가 적혀 있지 않은 일이 많다. 추측하지 않고 사용자에게 묻는다."""
+        from .panels.piano_roll import pitch_name
+
+        try:
+            root = read_wav(Path(path)).root
+        except (SonariaError, OSError) as e:
+            self._say(getattr(e, "message", str(e)))
+            return
+        names = [pitch_name(k) for k in range(128)]
+        name, ok = QInputDialog.getItem(self.dlg, tr("library.wav.title"), tr("library.wav.root_known" if root is not None else "library.wav.root"),
+                                        names, 60 if root is None else root, False)
+        if ok:
+            self.register_wav(path, names.index(name))
+
+    def register_wav(self, path: str, root: int):
+        folder = self.ctx.paths.data / "library" / "wav"
+        return self._submit("task.library_scan", lambda tok, prog: self.index.register(make_instrument(Path(path), folder, root, tok), tok),
+                            lambda r: self._say(tr("library.wav.added" if r[1] else "library.already")))
+
+    def show_targets(self) -> TargetDialog:
+        rows = progress(load_targets(self.ctx.paths.resources), self.index.search(), self.kb.profiles)
+        d = TargetDialog(rows, totals(rows), self.dlg)
+        d.show()
+        return d
 
     def _pick_folder(self) -> None:
         path = QFileDialog.getExistingDirectory(self.dlg, tr("library.add_folder"))
@@ -287,6 +318,10 @@ class LibraryController:
         self.stop_preview()
         c = getattr(svc, "device_choice", None)
         dev = {"device_index": c.index, "null": c.null, "sample_rate": svc.device.sample_rate, "buffer": svc.device.buffer_frames} if c else {}
+        def ok(r):
+            if not r["silent"]:
+                self.index.set_played(row["id"])
+            self._say(tr("library.preview_silent" if r["silent"] else "library.preview_done"))
         self._preview = self._submit("library.previewing", lambda tok, prog: play_preview(self.w.audio.module, row, token=tok, **dev),
-                                     lambda r: self._say(tr("library.preview_silent" if r["silent"] else "library.preview_done")))
+                                     ok)
         return self._preview

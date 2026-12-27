@@ -688,6 +688,27 @@
   "library.live.summary": "확인할 음 {count}개",
   "library.live.too_many": "음표가 {limit}개를 넘어 편집 중 검사를 쉽니다",
   "library.playback_missing": "{track} 트랙의 SFZ에 샘플 {count}개가 없어 일부 음이 나지 않습니다: {first} (그 밖의 파일 {more}개)",
-  "library.caps.pedal": "소프트 페달(CC67): 잰 피아노 음원 8개에서 소리가 달라지지 않았음"
+  "library.caps.pedal": "소프트 페달(CC67): 잰 피아노 음원 8개에서 소리가 달라지지 않았음",
+  "library.error.not_wav": "WAV 파일이 아니거나 소리 자료가 없습니다",
+  "library.error.wav_too_big": "WAV가 {limit} MB보다 큽니다",
+  "library.error.wav_empty": "WAV에 소리가 들어 있지 않습니다",
+  "library.error.wav_format": "지원하지 않는 WAV입니다(채널 {channels}, {rate} Hz, {bits}비트). PCM 8~32비트나 실수형의 모노·스테레오만 됩니다",
+  "library.wav.title": "WAV로 악기 만들기",
+  "library.wav.root": "이 소리의 음높이를 고르세요. 파일에 적혀 있지 않습니다",
+  "library.wav.root_known": "파일에 적힌 음높이입니다. 다르면 바꾸세요",
+  "library.wav.added": "WAV를 라이브러리에 복사해 악기로 등록했습니다. 원본은 그대로 있습니다",
+  "library.targets.open": "목표 현황…",
+  "library.targets.title": "목표 악기 현황",
+  "library.targets.pack": "팩",
+  "library.targets.name": "악기",
+  "library.targets.yes": "예",
+  "library.targets.no": "–",
+  "library.targets.knowledge": "지식 승인",
+  "library.targets.acquired": "음원 있음",
+  "library.targets.redistributable": "재배포 허용",
+  "library.targets.mapped": "건반 범위 확인",
+  "library.targets.played": "소리 확인",
+  "library.targets.listened": "청취 통과",
+  "library.targets.summary": "목표 {targets}종 가운데 지식 승인 {knowledge}, 음원 있음 {acquired}, 재배포 허용 {redistributable}, 건반 범위 확인 {mapped}, 소리 확인 {played}, 청취 통과 {listened}. 같은 악기의 음원이 여럿이어도 한 번만 셉니다"
  }
 }

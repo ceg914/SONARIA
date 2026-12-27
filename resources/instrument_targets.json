@@ -1,0 +1,265 @@
+{
+ "schema": "sonaria.instrument_targets.v1",
+ "source": "MASTER_SPEC.md 4.1",
+ "packs": [
+  {
+   "id": "cathedral_keys",
+   "name": "Cathedral Keys",
+   "instruments": [
+    {
+     "id": "grand_piano",
+     "name": "그랜드 피아노",
+     "profiles": [
+      "profile.grand_piano.modern_acoustic"
+     ]
+    },
+    {
+     "id": "upright_piano",
+     "name": "업라이트 피아노",
+     "profiles": [
+      "profile.upright_piano.modern_acoustic"
+     ]
+    },
+    {
+     "id": "pipe_organ",
+     "name": "파이프 오르간",
+     "profiles": []
+    },
+    {
+     "id": "harpsichord",
+     "name": "하프시코드",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "celestial_chimes",
+   "name": "Celestial Chimes",
+   "instruments": [
+    {
+     "id": "music_box",
+     "name": "오르골",
+     "profiles": []
+    },
+    {
+     "id": "kalimba",
+     "name": "칼림바",
+     "profiles": []
+    },
+    {
+     "id": "celesta",
+     "name": "첼레스타",
+     "profiles": []
+    },
+    {
+     "id": "glockenspiel",
+     "name": "글로켄슈필",
+     "profiles": []
+    },
+    {
+     "id": "vibraphone",
+     "name": "비브라폰",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "silken_strings",
+   "name": "Silken Strings",
+   "instruments": [
+    {
+     "id": "concert_harp",
+     "name": "콘서트 하프",
+     "profiles": [
+      "profile.harp.concert_pedal"
+     ]
+    },
+    {
+     "id": "folk_harp",
+     "name": "포크 하프",
+     "profiles": []
+    },
+    {
+     "id": "acoustic_guitar",
+     "name": "어쿠스틱 기타",
+     "profiles": []
+    },
+    {
+     "id": "classical_guitar",
+     "name": "클래식 기타",
+     "profiles": []
+    },
+    {
+     "id": "violin",
+     "name": "바이올린",
+     "profiles": [
+      "profile.violin.modern_acoustic"
+     ]
+    },
+    {
+     "id": "viola",
+     "name": "비올라",
+     "profiles": [
+      "profile.viola.modern_acoustic"
+     ]
+    },
+    {
+     "id": "cello",
+     "name": "첼로",
+     "profiles": [
+      "profile.cello.modern_acoustic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sylvan_winds",
+   "name": "Sylvan Winds",
+   "instruments": [
+    {
+     "id": "flute",
+     "name": "플루트",
+     "profiles": [
+      "profile.flute.concert"
+     ]
+    },
+    {
+     "id": "ocarina",
+     "name": "오카리나",
+     "profiles": []
+    },
+    {
+     "id": "recorder",
+     "name": "리코더",
+     "profiles": []
+    },
+    {
+     "id": "pan_flute",
+     "name": "팬플루트",
+     "profiles": []
+    },
+    {
+     "id": "clarinet",
+     "name": "클라리넷",
+     "profiles": [
+      "profile.clarinet.bb_soprano"
+     ]
+    },
+    {
+     "id": "oboe",
+     "name": "오보에",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "ancient_kingdom",
+   "name": "Ancient Kingdom",
+   "instruments": [
+    {
+     "id": "lute",
+     "name": "류트",
+     "profiles": []
+    },
+    {
+     "id": "lyre",
+     "name": "리라",
+     "profiles": []
+    },
+    {
+     "id": "mandolin",
+     "name": "만돌린",
+     "profiles": []
+    },
+    {
+     "id": "dulcimer",
+     "name": "덜시머",
+     "profiles": []
+    },
+    {
+     "id": "bagpipe",
+     "name": "백파이프",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "royal_orchestra",
+   "name": "Royal Orchestra",
+   "instruments": [
+    {
+     "id": "horn",
+     "name": "호른",
+     "profiles": [
+      "profile.horn.modern_double_f_bflat"
+     ]
+    },
+    {
+     "id": "trumpet",
+     "name": "트럼펫",
+     "profiles": [
+      "profile.trumpet.b_flat_valved"
+     ]
+    },
+    {
+     "id": "trombone",
+     "name": "트롬본",
+     "profiles": [
+      "profile.trombone.tenor_no_f_attachment",
+      "profile.trombone.tenor_f_attachment"
+     ]
+    },
+    {
+     "id": "tuba",
+     "name": "튜바",
+     "profiles": [
+      "profile.tuba.orchestral_key_undecided"
+     ]
+    },
+    {
+     "id": "timpani",
+     "name": "팀파니",
+     "profiles": [
+      "profile.timpani.modern_pedal"
+     ]
+    },
+    {
+     "id": "tubular_bells",
+     "name": "튜블러 벨",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "ethereal_voices",
+   "name": "Ethereal Voices",
+   "instruments": [
+    {
+     "id": "mixed_choir",
+     "name": "혼성 합창",
+     "profiles": []
+    },
+    {
+     "id": "female_choir",
+     "name": "여성 합창",
+     "profiles": []
+    },
+    {
+     "id": "male_choir",
+     "name": "남성 합창",
+     "profiles": []
+    },
+    {
+     "id": "ambient_pad",
+     "name": "앰비언트 패드",
+     "profiles": []
+    },
+    {
+     "id": "drone",
+     "name": "드론",
+     "profiles": []
+    }
+   ]
+  }
+ ]
+}
