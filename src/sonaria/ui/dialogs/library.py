@@ -31,6 +31,7 @@ class LibraryDialog(QDialog):
     profile_changed = Signal(dict, str)
     mode_changed = Signal(str)
     project_relink_requested = Signal()
+    packs_requested = Signal()
 
     def __init__(self, profiles: list[tuple[str, str]], parent=None):
         super().__init__(parent)
@@ -63,6 +64,8 @@ class LibraryDialog(QDialog):
         self.btn_file, self.btn_folder = self._button("library.add_file", self.add_file.emit), self._button("library.add_folder", self.add_folder.emit)
         top.addWidget(self.btn_file)
         top.addWidget(self.btn_folder)
+        self.btn_packs = self._button("library.pack.open", self.packs_requested.emit)
+        top.addWidget(self.btn_packs)
         lay.addLayout(top)
 
         self.table = QTableWidget(0, 4)
@@ -156,7 +159,7 @@ class LibraryDialog(QDialog):
         self.btn_preview.setEnabled(r is not None and r["state"] != "missing_file")
         self.btn_assign.setEnabled(r is not None and r["state"] != "missing_file" and self.track_ok)
         self.btn_relink.setEnabled(r is not None and r["state"] == "missing_file")
-        self.btn_remove.setEnabled(r is not None)
+        self.btn_remove.setEnabled(r is not None and not r["pack_id"])   # 팩의 음원은 팩 관리에서 지운다
         self.profile.setEnabled(r is not None)
         self.profile.setCurrentIndex(max(0, self.profile.findData(r["profile_id"])) if r else 0)
         if r is None:

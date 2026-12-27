@@ -46,14 +46,15 @@ class ScanResult:
     warnings: tuple[str, ...] = field(default=())   # 문자열 키
 
 
-def scan_file(path: Path) -> ScanResult:
+def scan_file(path: Path, inside: Path | None = None) -> ScanResult:
+    """inside를 주면 SFZ가 그 폴더 밖의 파일을 가리킬 때 거절한다(팩 설치)."""
     path = Path(path)
     ext = path.suffix.lower()
     if ext not in SUPPORTED:
         raise ScanError("library.error.unsupported", ext=ext or "-")
     if not path.is_file():
         raise ScanError("library.error.not_found", path=str(path))
-    return _scan_sf(path) if ext in SF_EXT else _scan_sfz(path)
+    return _scan_sf(path) if ext in SF_EXT else _scan_sfz(path, inside)
 
 
 # ---------------------------------------------------------------- SF2·SF3
@@ -117,7 +118,12 @@ def key_number(v: str) -> int | None:
         return None
 
 
-def _sfz_text(path: Path, root: Path, defines: dict[str, str], depth: int = 0) -> str:
+def _within(p: Path, inside: Path | None) -> None:
+    if inside is not None and not p.resolve().is_relative_to(Path(inside).resolve()):
+        raise ScanError("library.error.outside")
+
+
+def _sfz_text(path: Path, root: Path, defines: dict[str, str], depth: int = 0, inside: Path | None = None) -> str:
     if depth > 16:
         raise ScanError("library.error.sfz_include")
     if path.stat().st_size > MAX_SFZ_BYTES:
@@ -133,9 +139,10 @@ def _sfz_text(path: Path, root: Path, defines: dict[str, str], depth: int = 0) -
         m = re.match(r'\s*#include\s+"([^"]+)"', ln)
         if m:
             inc = root / m[1].replace("\\", "/")
+            _within(inc, inside)
             if not inc.is_file():
                 raise ScanError("library.error.sfz_include")
-            out.append(_sfz_text(inc, root, defines, depth + 1))
+            out.append(_sfz_text(inc, root, defines, depth + 1, inside))
             continue
         for k in sorted(defines, key=len, reverse=True):
             ln = ln.replace(k, defines[k])
@@ -143,9 +150,9 @@ def _sfz_text(path: Path, root: Path, defines: dict[str, str], depth: int = 0) -
     return "\n".join(out)
 
 
-def _scan_sfz(path: Path) -> ScanResult:
+def _scan_sfz(path: Path, inside: Path | None = None) -> ScanResult:
     root = path.parent
-    text = _sfz_text(path, root, {})
+    text = _sfz_text(path, root, {}, 0, inside)
     levels = ("global", "master", "group", "region")
     scope: dict[str, dict[str, str]] = {k: {} for k in (*levels, "control")}
     regions: list[dict[str, str]] = []
@@ -187,6 +194,7 @@ def _scan_sfz(path: Path) -> ScanResult:
         if not s.startswith("*"):  # *sine 같은 내장 파형은 파일이 아니다
             rel = r["_path"].replace("\\", "/") + s
             if rel not in samples and rel not in missing:
+                _within(root / rel, inside)
                 (samples if (root / rel).is_file() else missing)[rel] = True
             if s.lower().endswith((".aif", ".aiff")):
                 warnings.add("library.warn.aiff")  # TD-34

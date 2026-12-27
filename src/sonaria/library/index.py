@@ -16,7 +16,7 @@ from pathlib import Path
 from ..core.errors import SonariaError
 from .scan import SUPPORTED, ScanResult, scan_file
 
-SCHEMA = 1
+SCHEMA = 2
 _DDL = """
 CREATE TABLE files(id TEXT PRIMARY KEY, path TEXT NOT NULL UNIQUE, size INTEGER NOT NULL, mtime REAL NOT NULL, sha256 TEXT NOT NULL,
   samples_digest TEXT NOT NULL, sample_count INTEGER NOT NULL, missing_samples TEXT NOT NULL, warnings TEXT NOT NULL,
@@ -26,6 +26,11 @@ CREATE TABLE patches(id TEXT PRIMARY KEY, file_id TEXT NOT NULL REFERENCES files
   engine TEXT NOT NULL, bank INTEGER NOT NULL, program INTEGER NOT NULL, caps TEXT NOT NULL, profile_id TEXT NOT NULL DEFAULT '',
   listening TEXT NOT NULL DEFAULT 'not_done');
 CREATE INDEX files_sha ON files(sha256);
+"""
+_DDL2 = """
+CREATE TABLE packs(key TEXT PRIMARY KEY, id TEXT NOT NULL, version TEXT NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL, manifest_sha256 TEXT NOT NULL,
+  size INTEGER NOT NULL, license TEXT NOT NULL, source_url TEXT NOT NULL, redistribution TEXT NOT NULL, installed REAL NOT NULL, op TEXT NOT NULL DEFAULT '');
+ALTER TABLE files ADD COLUMN target TEXT NOT NULL DEFAULT '';
 """
 
 
@@ -75,9 +80,8 @@ class LibraryIndex:
             v = c.execute("PRAGMA user_version").fetchone()[0]
             if v > SCHEMA:
                 raise LibraryError("library.error.newer_index")
-            if v == 0:
-                with c:
-                    c.executescript("BEGIN;" + _DDL + f"PRAGMA user_version={SCHEMA};COMMIT;")
+            if v < SCHEMA:
+                c.executescript("BEGIN;" + (_DDL if v == 0 else "") + _DDL2 + f"PRAGMA user_version={SCHEMA};COMMIT;")
 
     # ------------------------------------------------------------ 등록
     def register(self, path: Path, token=None, **meta) -> tuple[str, bool]:
@@ -85,7 +89,7 @@ class LibraryIndex:
         path = Path(path).resolve()
         scan = scan_file(path)
         sha, digest, st = _sha256(path, token), _samples_digest(path, scan), path.stat()
-        bad = set(meta) - {"license", "source_url", "redistribution", "pack_id"}
+        bad = set(meta) - {"license", "source_url", "redistribution", "pack_id", "target"}
         if bad:
             raise TypeError(bad)
         with self._lock, closing(self._connect()) as c, c:
@@ -99,13 +103,13 @@ class LibraryIndex:
             # SFZ는 글이 같아도 샘플이 다를 수 있어 샘플 목록까지 같아야 같은 음원으로 본다
             for dup in c.execute("SELECT * FROM files WHERE sha256=? AND samples_digest=?", (sha, digest)).fetchall():
                 if not Path(dup["path"]).is_file():
-                    c.execute("UPDATE files SET path=?, mtime=? WHERE id=?", (str(path), st.st_mtime, dup["id"]))
+                    c.execute("UPDATE files SET path=?, mtime=?, pack_id=? WHERE id=?", (str(path), st.st_mtime, meta.get("pack_id", ""), dup["id"]))
                 return dup["id"], False
             fid = hashlib.sha256(f"{sha}{digest}".encode()).hexdigest()[:24]
-            c.execute("INSERT INTO files VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            c.execute("INSERT INTO files VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       (fid, str(path), st.st_size, st.st_mtime, sha, digest, len(scan.samples), json.dumps(scan.missing_samples),
                        json.dumps(scan.warnings), meta.get("pack_id", ""), meta.get("license", ""), meta.get("source_url", ""),
-                       meta.get("redistribution", "unknown"), time.time()))
+                       meta.get("redistribution", "unknown"), time.time(), meta.get("target", "")))
             c.executemany("INSERT OR IGNORE INTO patches(id,file_id,name,engine,bank,program,caps) VALUES(?,?,?,?,?,?,?)",
                           [(f"{fid}:{p.bank}:{p.program}", fid, p.name, p.engine, p.bank, p.program, json.dumps(p.caps()))
                            for p in scan.patches])
@@ -166,7 +170,7 @@ class LibraryIndex:
 
     def search(self, text: str = "", engine: str = "", state: str = "") -> list[dict]:
         """state: '' 전체, 'ready' 바로 쓸 수 있음, 'problem' 파일이나 샘플이 없음. 낱말은 모두 들어 있어야 한다."""
-        q = "SELECT p.*, f.path, f.sha256, f.missing_samples, f.warnings, f.license, f.redistribution, f.source_url FROM patches p JOIN files f ON f.id=p.file_id"
+        q = "SELECT p.*, f.path, f.sha256, f.missing_samples, f.warnings, f.license, f.redistribution, f.source_url, f.pack_id, f.target FROM patches p JOIN files f ON f.id=p.file_id"
         cond, args = [], []
         for w in text.split():
             w = w.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")

@@ -16,6 +16,7 @@ from ..library.scan import SUPPORTED
 from ..model.entities import Instrument, new_id
 from ..storage.resources import check_resources
 from .dialogs.library import LibraryDialog
+from .packs_ui import PackController
 
 log = logging.getLogger("sonaria.ui.library")
 
@@ -28,6 +29,7 @@ class LibraryController:
         self._kb: KnowledgeBase | None = None
         self.dlg: LibraryDialog | None = None
         self._preview = None
+        self.packs = PackController(self)
 
     @property
     def index(self) -> LibraryIndex:
@@ -68,6 +70,7 @@ class LibraryController:
             d.profile_changed.connect(self.set_profile)
             d.mode_changed.connect(lambda m: self.w.run_command(SetComposeMode(m)))
             d.project_relink_requested.connect(self.relink_project)
+            d.packs_requested.connect(lambda: self.packs.show())
             d.finished.connect(lambda _r: self.stop_preview())
         self.refresh()
         self.dlg.show()
