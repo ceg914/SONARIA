@@ -1,8 +1,28 @@
 # SONARIA 잔여 작업 보고서
 
-2026-12-27, 다섯째 세션까지. STEP 4는 9개 항목이 모두 PASS다. STEP 5는 11개 가운데 9개가 PASS, 2개(5-09, 5-10)가 PARTIAL이다. STEP 6~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다.
+2026-12-27, 여섯째 세션까지. STEP 4는 9개 항목이 모두 PASS다. STEP 5는 11개 가운데 9개, STEP 6은 14개 가운데 11개가 PASS다. STEP 7~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다.
 
-요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`에 있다.
+요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`, `STEP_6_REPORT.md`에 있다.
+
+## 여섯째 세션의 결과
+
+- 더한 것: 오디오 불러오기, 참고 음원 분석, 구간 선택, 추정 고치기와 적용, 캐시·취소, 분석 결과 교환 파일, T19-R2 측정 도구. 기능, 측정, 한계는 `STEP_6_REPORT.md`에 있다.
+- 마치지 못한 것: 악기 이름 추정(6-08), SONATLAS 실제 교환(6-13, 스키마 없음), T19-R2 판정(6-14, 기준과 청취는 사용자 몫).
+- 더한 부채: TD-89(악기 이름·스템), TD-90(실제 녹음으로 재기, Windows 다성 채보).
+- 마지막으로 검증한 코드 커밋은 585b7c0이다. **이 커밋의 CI는 기록할 때 도는 중이었다.** STEP 6은 Windows에서 확인하지 못했다.
+
+| 묶음 | Linux 로컬(585b7c0) | Windows CI(59bf2fd, 앞 세션이 전한 값) |
+|---|---|---|
+| CTest | 12/12 | 9/9 |
+| STEP 0 | 24 통과 | 9 통과(일부 파일만) |
+| STEP 1 | 39 통과 | 39 통과 |
+| STEP 2(벤치 제외) | 97 통과, 1 실패, 1 건너뜀 | 92 통과, 4 실패, 3 건너뜀 |
+| STEP 3~5 | 147 통과 | 144 통과, 3 건너뜀 |
+| STEP 6 | 35 통과 | 없음 |
+
+- 로컬 실패는 S2-09a다. Windows 실패는 S2-09a, S2-09d(간헐), S2A-01, S2A-13으로 모두 이전 목록에 있다. 건너뛴 3개가 무엇인지는 확인하지 않았다.
+- 사용자가 정할 것: T19-R2의 기준과 a의 재는 방법, 청취, SONATLAS 자료, TD-28, TD-49, AI 유료 호출(TD-07), STEP 13.
+- 다음 시작점은 STEP 7이다. 목표 250,000을 넘어 시작하지 않았다.
 
 ## 다섯째 세션의 결과
 

@@ -3,7 +3,7 @@
  "updated": "2026-12-27",
  "branch": "claude/great-goodall-dmc1fl",
  "start_commit": "4229485",
- "last_verified_commit": "59bf2fd",
+ "last_verified_commit": "585b7c0",
  "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
  "items": {
   "E-01": "BLOCKED",
@@ -32,7 +32,7 @@
   "3-14": "PENDING_APPROVAL",
   "STEP-4": "PASS(계획표 4-01~4-09)",
   "STEP-5": "PARTIAL",
-  "STEP-6": "NOT_RUN",
+  "STEP-6": "PARTIAL",
   "STEP-7": "NOT_RUN",
   "STEP-8": "NOT_RUN",
   "STEP-9": "NOT_RUN",
@@ -59,7 +59,21 @@
   "5-08": "PASS(청취 안 함)",
   "5-09": "PARTIAL",
   "5-10": "PARTIAL",
-  "5-11": "PASS"
+  "5-11": "PASS",
+  "6-01": "PASS",
+  "6-02": "PASS",
+  "6-03": "PASS(3박·4박만)",
+  "6-04": "PASS(조바꿈 제외)",
+  "6-05": "PASS",
+  "6-06": "PASS(합성 신호)",
+  "6-07": "PASS(Linux에서만 실행)",
+  "6-08": "PARTIAL(소리 성격만)",
+  "6-09": "PASS",
+  "6-10": "PASS",
+  "6-11": "PASS",
+  "6-12": "PASS",
+  "6-13": "BLOCKED(SONATLAS 스키마 없음)",
+  "6-14": "PENDING_APPROVAL(a~c 측정, d 청취 전)"
  },
  "new_failures": [],
  "known_failures": {
@@ -76,19 +90,19 @@
   ]
  },
  "next": {
-  "item": "STEP-6",
-  "what": "59bf2fd의 Windows CI 확인, 이어서 STEP 6. 5-09는 슬랩·팝·하모닉스 음원, 5-10은 STEP 8 리버브가 있어야 마친다",
+  "item": "STEP-7",
+  "what": "585b7c0의 CI 확인, 이어서 STEP 7(모의 서버로 응답 검증 계층부터. 유료 호출은 승인 대기). 6-13은 SONATLAS 자료, 6-14는 기준과 청취를 사용자가 정해야 마친다",
   "first_command": "gh api \"repos/ceg914/sonaria/actions/runs?branch=claude/great-goodall-dmc1fl&per_page=2\""
  },
  "usage": {
-  "new_tokens_measured": 340906,
+  "new_tokens_measured": 321139,
   "limits": {
    "target": 250000,
    "stop": 350000,
    "cap": 450000
   },
   "cap_exceeded_by": 0,
-  "stop_reason": "목표를 넘었고 STEP 6 항목을 검증까지 마치면 중단선을 넘는다",
+  "stop_reason": "목표를 넘었고 STEP 7 항목을 검증까지 마치면 중단선을 넘는다",
   "previous_sessions": [
    {
     "new_tokens_measured": 575447,
@@ -131,11 +145,22 @@
     },
     "cap_exceeded_by": 0,
     "stop_reason": "목표를 넘었고 다음 항목을 검증까지 마치면 중단선을 넘는다. 인계 직전 실측"
+   },
+   {
+    "new_tokens_measured": 340906,
+    "limits": {
+     "target": 250000,
+     "stop": 350000,
+     "cap": 450000
+    },
+    "cap_exceeded_by": 0,
+    "stop_reason": "목표를 넘었고 STEP 6 항목을 검증까지 마치면 중단선을 넘는다",
+    "estimate_note": "인계 직전 실측 359572. 중단선을 9572 넘었다"
    }
   ]
  },
  "verification": {
-  "linux_local": "59bf2fd: STEP 0~5 통과. S2-09a만 실패",
-  "ci": "59bf2fd의 Linux CI는 이전 목록의 실패 3개만. Windows CI는 보지 못했다"
+  "linux_local": "585b7c0: STEP 0~6 통과. S2-09a만 실패",
+  "ci": "585b7c0의 CI는 기록할 때 도는 중이었다. 59bf2fd의 Windows CI는 이전 목록의 실패 4개만"
  }
 }
