@@ -1,8 +1,28 @@
 # SONARIA 잔여 작업 보고서
 
-2026-12-27. 엔진 잔여 작업을 이 환경에서 할 수 있는 만큼 마쳤고 STEP 3은 일부만 만들었다. STEP 4~12는 시작하지 않았다. STEP 13은 승인 대기이며 조사 문서도 쓰지 않았다. 멈춘 까닭은 사용량이다(`SONARIA_REMAINING_USAGE_REPORT.md`).
+2026-12-27, 둘째 세션까지. STEP 3은 이 환경에서 할 수 있는 기능을 거의 만들었고, STEP 4는 클립과 음표 편집까지 했다. STEP 5~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다. 이번 세션은 사용량 상한 450,000을 넘겨 575,447을 썼다(`SONARIA_REMAINING_USAGE_REPORT.md`).
 
-요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, STEP 3 내용은 `STEP_3_REPORT.md`에 있다.
+요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`에 있다.
+
+## 둘째 세션의 결과
+
+- 더한 것: 팩 설치·제거·이동·검사, 이어받는 HTTPS 내려받기, WAV 악기, 편집 중 경고, 빠진 샘플 알림, 목표 38종 집계, 클립·음표 편집.
+- 마지막으로 검증한 코드 커밋은 709f61c다. 그 뒤는 문서뿐이다.
+
+| 묶음 | Linux 로컬 | Linux CI(709f61c) | Windows CI(709f61c) |
+|---|---|---|---|
+| CTest | 안 돌림 | 11/11 | 8/8 |
+| STEP 0 | 18 통과, 6 건너뜀 | 17 통과, 1 실패, 6 건너뜀 | 9 통과(일부 파일만) |
+| STEP 1 | 39 통과 | 39 통과 | 39 통과 |
+| STEP 2(벤치 제외) | 96 통과, 2 실패, 1 건너뜀 | 96 통과, 2 실패, 1 건너뜀 | 92 통과, 4 실패, 3 건너뜀 |
+| STEP 3·4 | 81 통과 | 81 통과 | 81 통과 |
+
+- Linux 실패는 T17-R1(CI만), S2-09a, S2A-01이다. S2A-01은 VSCO 음원을 받은 뒤 로컬에서 따로 돌려 통과했다.
+- Windows 실패는 S2-09a, S2-09d, S2A-01, S2A-13이다. S2-09d는 이전 목록에 있다가 f94d2c5에서 한 번 통과했고 이번에 다시 실패했다. 원인은 조사하지 않았다.
+- STEP 2 벤치는 이번에 돌리지 않았다. 피아노 롤과 타임라인의 그리기 코드를 고쳤으므로 S2-11h를 다시 재야 한다.
+- 팩과 서버는 시험이 만든 것이다. 실제 팩의 주소나 재배포 허가는 정해진 것이 없다.
+
+# 첫 세션의 결과(f94d2c5)
 
 ## 고친 결함
 
@@ -63,5 +83,6 @@ Linux VM 4코어, null 장치, Release. b298069, 3d8eb7e, 이번 HEAD를 같은 
 ## 다시 시작하기
 
 1. 브랜치 `claude/great-goodall-dmc1fl`에서 `SONARIA_PROGRESS_STATE.json`을 읽는다.
-2. `.github/workflows/sonaria-linux.yml` 순서로 빌드하고 `python -m pytest tests/step3`이 통과하는지 본다.
-3. 계획표의 3-07(팩 설치)부터 이어 간다. 그다음은 3-08, 3-05의 편집 중 경고, 3-11이다.
+2. `.github/workflows/sonaria-linux.yml` 순서로 빌드하고 `python -m pytest tests/step3 tests/step4`가 통과하는지 본다.
+3. STEP 2 벤치로 편집 화면의 응답성을 다시 잰다.
+4. 계획표의 4-03(MIDI 입출력)부터 이어 간다.

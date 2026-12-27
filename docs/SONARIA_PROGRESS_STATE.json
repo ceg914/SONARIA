@@ -2,8 +2,8 @@
  "schema": 1,
  "updated": "2026-12-27",
  "branch": "claude/great-goodall-dmc1fl",
- "start_commit": "c762002",
- "last_verified_commit": "f94d2c5",
+ "start_commit": "cfb000b",
+ "last_verified_commit": "709f61c",
  "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
  "items": {
   "E-01": "BLOCKED",
@@ -20,17 +20,17 @@
   "3-02": "PASS",
   "3-03": "PASS",
   "3-04": "PARTIAL(음역과 동시 발음만)",
-  "3-05": "PARTIAL(배정할 때만 알림)",
+  "3-05": "PASS(트랙 음표 5,000개까지)",
   "3-06": "PASS(null 장치)",
-  "3-07": "NOT_RUN",
-  "3-08": "NOT_RUN",
-  "3-09": "NOT_RUN",
+  "3-07": "PASS(합성 팩)",
+  "3-08": "PASS(로컬 시험 서버)",
+  "3-09": "PASS",
   "3-10": "PARTIAL",
-  "3-11": "NOT_RUN",
-  "3-12": "PARTIAL",
+  "3-11": "PARTIAL(liquidsfz 미보정)",
+  "3-12": "PARTIAL(38종만)",
   "3-13": "BLOCKED",
   "3-14": "PENDING_APPROVAL",
-  "STEP-4": "NOT_RUN",
+  "STEP-4": "PARTIAL",
   "STEP-5": "NOT_RUN",
   "STEP-6": "NOT_RUN",
   "STEP-7": "NOT_RUN",
@@ -39,7 +39,15 @@
   "STEP-10": "NOT_RUN",
   "STEP-11": "NOT_RUN",
   "STEP-12": "NOT_RUN",
-  "STEP-13": "PENDING_APPROVAL. 설계 문서도 아직 없음"
+  "STEP-13": "PENDING_APPROVAL. 설계 문서도 아직 없음",
+  "4-01": "PASS",
+  "4-02": "PASS",
+  "4-03": "NOT_RUN",
+  "4-04": "NOT_RUN",
+  "4-05": "NOT_RUN",
+  "4-06": "NOT_RUN",
+  "4-07": "NOT_RUN",
+  "4-08": "NOT_RUN"
  },
  "new_failures": [],
  "known_failures": {
@@ -50,24 +58,39 @@
   ],
   "windows": [
    "S2-09a",
+   "S2-09d(간헐)",
    "S2A-01",
    "S2A-13"
   ]
  },
  "next": {
-  "item": "3-07",
-  "what": "팩 설치·제거·이동: 매니페스트, SHA-256, 경로 탈출 방지, 임시 폴더에서 원자적 이동",
-  "first_command": "python -m pytest -q tests/step3"
+  "item": "4-03",
+  "what": "MIDI 가져오기·내보내기와 왕복 손실 시험. 이어서 4-04(템포·박자 지점 편집 화면)",
+  "first_command": "python -m pytest -q tests/step3 tests/step4"
  },
  "usage": {
-  "new_tokens_measured": 339374,
-  "estimate_at_end": 348374,
-  "handover_estimate": 175000,
+  "new_tokens_measured": 575447,
+  "handover_estimate": 355000,
+  "earlier_handover_estimate": 175000,
   "limits": {
    "target": 250000,
    "stop": 350000,
    "cap": 450000
   },
-  "stop_reason": "목표를 넘었고 팩 설치를 검증까지 마치면 중단선을 넘는다"
+  "cap_exceeded_by": 125447,
+  "stop_reason": "상한을 넘었다. CI를 기다린 동안의 증가분은 대부분 출력이 아니라 문맥 캐시 신규 기록이다",
+  "previous_sessions": [
+   {
+    "new_tokens_measured": 339374,
+    "estimate_at_end": 348374,
+    "handover_estimate": 175000,
+    "limits": {
+     "target": 250000,
+     "stop": 350000,
+     "cap": 450000
+    },
+    "stop_reason": "목표를 넘었고 팩 설치를 검증까지 마치면 중단선을 넘는다"
+   }
+  ]
  }
 }

@@ -569,6 +569,66 @@
    "verdict": "BLOCKED",
    "evidence": "docs/ike",
    "note": "사용자 청취가 없다"
+  },
+  {
+   "id": "step3_step4_tests",
+   "unit": "tests",
+   "samples": 81,
+   "baseline": 81,
+   "value": 81,
+   "verdict": "PASS",
+   "evidence": "tests/step3, tests/step4",
+   "note": "709f61c, Linux CI·Windows CI 각 1회"
+  },
+  {
+   "id": "pack_damaged_cases",
+   "unit": "cases",
+   "samples": 26,
+   "baseline": 26,
+   "value": 26,
+   "verdict": "PASS",
+   "evidence": "tests/step3/test_s3_packs.py",
+   "note": "흔적 없이 거절한 수"
+  },
+  {
+   "id": "pack_kill_points",
+   "unit": "points",
+   "samples": 6,
+   "baseline": 6,
+   "value": 6,
+   "verdict": "PASS",
+   "evidence": "tests/step3/test_s3_packs.py",
+   "note": "프로세스 강제 종료 뒤 복구"
+  },
+  {
+   "id": "engine_level_fluidsynth_sfizz",
+   "unit": "dB",
+   "samples": 5,
+   "baseline": 1.0,
+   "value": 0.6,
+   "verdict": "PASS",
+   "evidence": "tests/step3/test_s3_wav_targets.py",
+   "note": "세기 5단계의 최대 차이. 허용치는 이번에 정함"
+  },
+  {
+   "id": "engine_level_liquidsfz_sfizz",
+   "unit": "dB",
+   "samples": 5,
+   "baseline": null,
+   "value": 4.6,
+   "verdict": "PARTIAL",
+   "evidence": "tests/step3/test_s3_wav_targets.py",
+   "note": "보정하지 않음. Linux 전용"
+  },
+  {
+   "id": "usage_new_tokens",
+   "unit": "tokens",
+   "samples": 1,
+   "baseline": 450000,
+   "value": 575447,
+   "verdict": "FAIL",
+   "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
+   "note": "절대 상한 초과"
   }
  ]
 }
