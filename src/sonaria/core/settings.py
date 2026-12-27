@@ -55,6 +55,7 @@ class AppSettings(BaseModel):
     count_in_bars: int = Field(default=0, ge=0, le=4)
     last_render_dir: str = ""
     instrument_dirs: list[str] = []  # 악기 파일 검색 경로(STEP 3 라이브러리 관리자 전까지)
+    analysis_python: str = ""        # 다성 채보(Basic Pitch)가 깔린 별도 Python 실행 파일(STEP 6). 비우면 쓰지 않는다
     library_dir: str = ""            # 음원 팩을 설치할 폴더. 비우면 데이터 폴더의 library/packs
 
 

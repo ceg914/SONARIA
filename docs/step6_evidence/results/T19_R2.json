@@ -1,0 +1,309 @@
+{
+ "id": "T19_R2",
+ "status": "MEASURED(판정 없음. 기준은 사용자 결정 대기)",
+ "poly": "basic-pitch-0.4.0-ort-1.32.0-2c3c1d144bfa61ad",
+ "algorithm": "builtin-1",
+ "cases": {
+  "sine": {
+   "a_timing": {
+    "notes": 22,
+    "within_20ms": 0.864,
+    "median_ms": 1.5,
+    "max_abs_ms": 30.17,
+    "at_window_start": 3,
+    "errors_ms": [
+     2.0,
+     2.0,
+     1.75,
+     1.5,
+     1.25,
+     1.5,
+     1.5,
+     1.75,
+     1.75,
+     1.75,
+     2.0,
+     2.0,
+     1.5,
+     1.25,
+     -30.08,
+     -30.17,
+     -30.0,
+     1.25,
+     1.25,
+     1.25,
+     1.25,
+     2.0
+    ]
+   },
+   "b_builtin": {
+    "f1": 1.0,
+    "matched": 22,
+    "detected": 22,
+    "reference": 22
+   },
+   "c_builtin": {
+    "notes_with_repeats": 0.0,
+    "extra_onsets": 0,
+    "notes": 22
+   },
+   "b_basic_pitch": {
+    "f1": 1.0,
+    "matched": 22,
+    "detected": 22,
+    "reference": 22
+   },
+   "c_basic_pitch": {
+    "notes_with_repeats": 0.0,
+    "extra_onsets": 0,
+    "notes": 22
+   },
+   "c_librosa": {
+    "notes_with_repeats": 0.364,
+    "extra_onsets": 8,
+    "notes": 22
+   }
+  },
+  "harp_before": {
+   "a_timing": {
+    "notes": 22,
+    "within_20ms": 0.0,
+    "median_ms": -30.0,
+    "max_abs_ms": 30.17,
+    "at_window_start": 15,
+    "errors_ms": [
+     26.25,
+     -30.0,
+     -30.0,
+     -30.0,
+     -23.0,
+     -24.0,
+     -30.0,
+     -23.75,
+     -28.75,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     26.25,
+     -30.08,
+     -30.17,
+     -30.0,
+     -27.25,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0
+    ]
+   },
+   "b_builtin": {
+    "f1": 0.571,
+    "matched": 14,
+    "detected": 27,
+    "reference": 22
+   },
+   "c_builtin": {
+    "notes_with_repeats": 0.182,
+    "extra_onsets": 4,
+    "notes": 22
+   },
+   "b_basic_pitch": {
+    "f1": 0.898,
+    "matched": 22,
+    "detected": 27,
+    "reference": 22
+   },
+   "c_basic_pitch": {
+    "notes_with_repeats": 0.182,
+    "extra_onsets": 4,
+    "notes": 22
+   },
+   "c_librosa": {
+    "notes_with_repeats": 0.0,
+    "extra_onsets": 0,
+    "notes": 22
+   }
+  },
+  "harp_after": {
+   "a_timing": {
+    "notes": 22,
+    "within_20ms": 0.182,
+    "median_ms": -30.0,
+    "max_abs_ms": 30.17,
+    "at_window_start": 15,
+    "errors_ms": [
+     0.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     0.0,
+     0.0,
+     -30.0,
+     -27.0,
+     -29.75,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     0.25,
+     -30.08,
+     -30.17,
+     -30.0,
+     -27.5,
+     -30.0,
+     -30.0,
+     -29.0,
+     -30.0
+    ]
+   },
+   "b_builtin": {
+    "f1": 0.571,
+    "matched": 14,
+    "detected": 27,
+    "reference": 22
+   },
+   "c_builtin": {
+    "notes_with_repeats": 0.136,
+    "extra_onsets": 3,
+    "notes": 22
+   },
+   "b_basic_pitch": {
+    "f1": 0.88,
+    "matched": 22,
+    "detected": 28,
+    "reference": 22
+   },
+   "c_basic_pitch": {
+    "notes_with_repeats": 0.227,
+    "extra_onsets": 5,
+    "notes": 22
+   },
+   "c_librosa": {
+    "notes_with_repeats": 0.0,
+    "extra_onsets": 0,
+    "notes": 22
+   }
+  },
+  "flute_before": {
+   "a_timing": {
+    "notes": 22,
+    "within_20ms": 0.045,
+    "median_ms": -30.0,
+    "max_abs_ms": 30.17,
+    "at_window_start": 21,
+    "errors_ms": [
+     0.75,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.08,
+     -30.17,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0
+    ]
+   },
+   "b_builtin": {
+    "f1": 0.222,
+    "matched": 5,
+    "detected": 23,
+    "reference": 22
+   },
+   "c_builtin": {
+    "notes_with_repeats": 0.045,
+    "extra_onsets": 1,
+    "notes": 22
+   },
+   "b_basic_pitch": {
+    "f1": 0.444,
+    "matched": 10,
+    "detected": 23,
+    "reference": 22
+   },
+   "c_basic_pitch": {
+    "notes_with_repeats": 0.045,
+    "extra_onsets": 1,
+    "notes": 22
+   },
+   "c_librosa": {
+    "notes_with_repeats": 0.818,
+    "extra_onsets": 21,
+    "notes": 22
+   }
+  },
+  "flute_after": {
+   "a_timing": {
+    "notes": 22,
+    "within_20ms": 0.045,
+    "median_ms": -30.0,
+    "max_abs_ms": 30.17,
+    "at_window_start": 21,
+    "errors_ms": [
+     0.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.08,
+     -30.17,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0,
+     -30.0
+    ]
+   },
+   "b_builtin": {
+    "f1": 0.909,
+    "matched": 20,
+    "detected": 22,
+    "reference": 22
+   },
+   "c_builtin": {
+    "notes_with_repeats": 0.0,
+    "extra_onsets": 0,
+    "notes": 22
+   },
+   "b_basic_pitch": {
+    "f1": 0.933,
+    "matched": 21,
+    "detected": 23,
+    "reference": 22
+   },
+   "c_basic_pitch": {
+    "notes_with_repeats": 0.045,
+    "extra_onsets": 1,
+    "notes": 22
+   },
+   "c_librosa": {
+    "notes_with_repeats": 0.636,
+    "extra_onsets": 16,
+    "notes": 22
+   }
+  }
+ },
+ "d_listening": "NOT_RUN(사용자 청취 필요). 파일과 양식은 artifacts/step0/t19_r2/listening에 만든다"
+}

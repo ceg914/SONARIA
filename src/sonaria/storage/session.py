@@ -178,9 +178,10 @@ class ProjectSession:
         doc = ProjectDocument.from_parts(parts)
         store = ProjectStore(target, self.store.revisions_keep)
         store.init_dirs()
-        src_assets = self.root / "assets"
-        if src_assets.is_dir() and any(src_assets.iterdir()):
-            shutil.copytree(src_assets, target / "assets", dirs_exist_ok=True)
+        for sub in ("assets", "analysis"):
+            src = self.root / sub
+            if src.is_dir() and any(src.iterdir()):
+                shutil.copytree(src, target / sub, dirs_exist_ok=True)
         lock = ProjectLock(target)
         lock.acquire()
         s = ProjectSession(target, doc, store, lock, self.history.limit)

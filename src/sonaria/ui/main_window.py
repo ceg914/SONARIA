@@ -31,6 +31,7 @@ from .actions import ACTIONS, spec
 from .audio_ui import AudioController
 from .editor_ui import EditorController
 from .library_ui import LibraryController
+from .analysis_ui import AnalysisController
 from .midi_ui import MidiController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
@@ -72,6 +73,7 @@ class MainWindow(QMainWindow):
         self.library_ui = LibraryController(self)
         self.editor = EditorController(self)
         self.midi = MidiController(self)
+        self.analysis = AnalysisController(self)
         self._build_central()
         self._build_docks()
         self._build_actions()
@@ -226,6 +228,8 @@ class MainWindow(QMainWindow):
         A("file.close", self.close_project)
         A("file.sample", self.sample_dialog)
         A("file.import_midi", lambda: self.midi.import_dialog())
+        A("file.import_audio", lambda: self.analysis.import_dialog())
+        A("tools.analysis", lambda: self.analysis.show())
         A("file.export_midi", lambda: self.midi.export_dialog())
         A("file.export_audio", lambda: self.audio.export_audio())
         A("file.quit", self.close)
@@ -294,6 +298,7 @@ class MainWindow(QMainWindow):
         m.addSeparator()
         m.addAction(a["file.sample"])
         m.addAction(a["file.import_midi"])
+        m.addAction(a["file.import_audio"])
         m.addAction(a["file.export_audio"])
         m.addAction(a["file.export_midi"])
         m.addSeparator()
@@ -331,7 +336,7 @@ class MainWindow(QMainWindow):
                     "tools.diagnostics"):
             m.addAction(a[aid])
         m.addSeparator()
-        for aid in ("tools.engine_test", "tools.engine_timecheck", "tools.effect_chain", "tools.library_manager",
+        for aid in ("tools.analysis", "tools.engine_test", "tools.engine_timecheck", "tools.effect_chain", "tools.library_manager",
                     "tools.ai"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.help"))
@@ -463,6 +468,7 @@ class MainWindow(QMainWindow):
         self.library.set_document(doc)
         self.mixer.set_document(doc)
         self.audio.on_session(s)
+        self.analysis.on_session()
         self.inspector.show_selection(doc, None, None, [])
         self.stack.setCurrentWidget(self.split if s else self.start)
         self.start.set_recent(self.ctx.settings.data.recent_projects)
@@ -500,7 +506,7 @@ class MainWindow(QMainWindow):
         has = s is not None
         busy = self._saving or self._loading
         a = self.actions_
-        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.export_midi"):
+        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.import_audio", "file.export_midi", "tools.analysis"):
             a[aid].setEnabled(has and not busy)
         for aid in ("file.new", "file.open", "file.sample"):
             a[aid].setEnabled(not busy)
@@ -605,6 +611,7 @@ class MainWindow(QMainWindow):
         if self.session.doc.loop is not None or cs.other:
             self.timeline.canvas.set_loop(self.session.doc.loop, self.audio.loop_enabled)
         self.audio.doc_changed(cs)
+        self.analysis.on_doc_changed()
         self._update_position()
         self._update_edit_actions()
 
