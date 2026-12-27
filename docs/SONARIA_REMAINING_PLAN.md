@@ -60,13 +60,13 @@
 | 5-02 | 위치 이동·반복·재생 중 편집에서 컨트롤러 값 맞추기 | M5 | `native/engine/engine.cpp`, `test_s5_controls` | PASS |
 | 5-03 | CC·벤드 레인 편집 화면 | M5 | `ui/panels/velocity_lane.py`, `test_s5_controls` | PASS |
 | 5-04 | 음표의 시간·길이·세기 표현과 초기화 | M5 | `ui/panels/side.py`, `test_s4_inspector` | PASS |
-| 5-05 | 아티큘레이션 고르기와 음원 연결, 미지원 경고 | M5, A STEP 5 | 자료형만 있음 | NOT_RUN |
-| 5-06 | 휴머나이즈(같은 시드 재현) | M5 | 자료형만 있음 | NOT_RUN |
-| 5-07 | 믹서 자동화의 재생과 화면 | M5 | 자료형만 있음 | NOT_RUN |
-| 5-08 | 감산 신시사이저(발진기, ADSR, 필터, LFO, 프리셋) | A STEP 5 | 없음 | NOT_RUN |
-| 5-09 | 기타·베이스·드럼 주법과 연주 제약 | A STEP 5 | 없음 | NOT_RUN |
-| 5-10 | 초보자·전문가 모드 전환 | M5 | 없음 | NOT_RUN |
-| 5-11 | AIFF 샘플 SFZ 알림 | TD-34 | 없음 | NOT_RUN |
+| 5-05 | 아티큘레이션 고르기와 음원 연결, 미지원 경고 | M5, A STEP 5 | `model/articulation.py`, `audio/compile.py`, `ui/panels/express.py`, `test_s5_express`, `test_s5_express_ui` | PASS(키스위치는 합성 SFZ로 확인) |
+| 5-06 | 휴머나이즈(같은 시드 재현) | M5 | `commands/express.py`(HumanizeNotes), `test_s5_express` | PASS |
+| 5-07 | 믹서 자동화의 재생과 화면 | M5 | `native/engine/engine.cpp`(applyAutomation), `ui/panels/express.py`(AutomationStrip), `test_automation_synth`, `test_s5_express` | PASS(트랙 음량·팬) |
+| 5-08 | 감산 신시사이저(발진기, ADSR, 필터, LFO, 프리셋) | A STEP 5 | `native/engine/synth.cpp`, `model/synth.py`, `ui/dialogs/synth.py`, `test_s5_express` | PARTIAL(처리 시간을 아직 재지 않음) |
+| 5-09 | 기타·베이스·드럼 주법과 연주 제약 | A STEP 5 | `commands/frets.py`(technique_issues), `StrumNotes`, `test_s5_express` | PARTIAL(슬랩·팝·하모닉스는 실제 음원으로 못 봄) |
+| 5-10 | 초보자·전문가 모드 전환 | M5 | `ui/panels/express.py`(SimpleTools), `test_s5_express_ui` | PARTIAL(울림·공간감은 STEP 8 뒤) |
+| 5-11 | AIFF 샘플 SFZ 알림 | TD-34 | `library_ui.check_playback`, `test_s5_express_ui` | PASS |
 
 ## STEP 6~13
 
