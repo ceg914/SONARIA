@@ -446,6 +446,20 @@ S2A-11(오프라인 렌더=실시간 캡처, 체인이 있을 때도 비트 동�
 
 근거: [ENGINE_S1_REPORT.md](ENGINE_S1_REPORT.md), 시험 `engine_shutdown`, `engine_shutdown_asan`.
 
+## AD-44 진행 중인 호출과 엔진 종료(TD-81) — 채택: 호출을 세고, 모두 돌아온 뒤에 해제
+
+문제: `PyEngine.shutdown`은 다른 스레드가 렌더 중이어도 엔진을 해제했다. 렌더 중 종료는 세그폴트, 겹친 종료는 이중 join으로 프로세스가 끝났다. 서비스는 샘플레이트를 바꿀 때 GUI가 막 얻은 엔진을 종료할 수 있었다.
+
+- 소유와 종료를 `native/engine/engine_handle.hpp`의 `EngineHandle`로 옮겼다. 호출마다 수를 세고, 종료는 새 호출을 거절한 뒤 수가 0이 되기를 제한 시간 안에서 기다린다.
+- 오프라인 렌더는 블록 사이에서 종료 요청을 보고 예외로 멈춘다. `process()`와 콜백은 그대로다.
+- 종료에 실패한 엔진을 바로 버리지 않고 갖고 있는다. 다시 부르면 이어서 끝낸다. 전에는 두 번째 호출이 해제하지 못했는데도 True를 줬다.
+- 서비스의 GUI용 메서드는 `_lock`을 잡고 돈다. 엔진 교체는 그 메서드가 끝난 뒤에 일어난다.
+- 앱을 닫으면 작업 관리자의 취소가 내보내기에도 전달된다.
+
+버린 대안: ① `shared_ptr`로 공유. 해제는 막지만 장치와 작업 스레드를 멈추는 시점을 정하지 못하고, 마지막 참조를 놓은 스레드가 해제를 떠안는다. ② 모든 메서드에 mutex 하나. 긴 렌더 동안 GUI의 위치·미터 읽기가 GIL을 쥔 채 멈춘다. ③ 문서로만 금지. 제품 코드가 이미 어기고 있었다.
+
+근거: [ENGINE_S1_1_REPORT.md](ENGINE_S1_1_REPORT.md), [ENGINE_CONCURRENCY_CONTRACT.md](ENGINE_CONCURRENCY_CONTRACT.md).
+
 ## 미확정 항목
 
 - Windows 실기기: WASAPI 장치 시험(T07·T09, S2-05h), 실제 음원 재생, FluidSynth 2.6.3 타이밍, 기본 스레드 수, MMCSS 효과, WASAPI 자동 샘플레이트 변환

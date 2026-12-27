@@ -84,6 +84,15 @@ jobs:
         shell: pwsh
         run: ctest --test-dir build/win --output-on-failure 2>&1 | Tee-Object -FilePath ctest.log
 
+      - name: 엔진 종료·동시성 스크립트(TD-81, 실제 PC용 스크립트를 PowerShell 5.1로 확인)
+        if: always()
+        shell: powershell
+        run: |
+          $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
+          $env:PYTHONPATH = "$env:GITHUB_WORKSPACE\src"
+          powershell -ExecutionPolicy Bypass -File tools\windows\verify_engine_shutdown.ps1 -Repeat 20
+          exit $LASTEXITCODE
+
       - name: pytest(음원이 필요 없는 시험)
         shell: pwsh
         env:

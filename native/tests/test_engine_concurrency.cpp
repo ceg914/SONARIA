@@ -170,27 +170,36 @@ void afterShutdown() {
 }
 
 // K: 백엔드가 블록 하나를 1초 동안 붙잡는다. 짧은 제한 시간의 종료는 false이고, 다시 부르면 실제로 끝낸 뒤 true다.
-// 첫 false 뒤에 바로 true가 나오면 틀린 성공 보고다.
+// 첫 false 뒤에 바로 true가 나오면 틀린 성공 보고다. 종료 요청이 느린 블록에 들어가기 전에 오면 렌더가 그 앞에서 멈춰
+// 첫 종료가 true다. 이것도 맞는 결과라 나누어 세고, 느린 블록에 걸린 경우가 나올 때까지 새 엔진으로 되풀이한다.
 void slowBackend() {
-    auto h = make(1, "render_delay_us=1000000;delay_start=1;delay_count=1", 1);
-    Engine* raw = &*h->e();
-    Outcome got = kOther;
-    std::atomic<bool> finished{false};
-    std::thread r([&] {
-        got = renderOnce(*h, 48000 * 600, 64);
-        finished = true;
-    });
-    while (raw->positionSamples() <= 0) std::this_thread::yield();
-    const auto t0 = Clock::now();
-    const bool first = h->shutdown(50);
-    CHECK(since(t0) < 0.8);
-    CHECK(!first);
-    const bool second = h->shutdown(20000);
-    CHECK(second);
-    CHECK(since(t0) > 0.5); // 렌더가 돌아오기 전에 성공을 알리면 안 된다
-    r.join();
-    CHECK(finished.load());
-    CHECK(got == kStopped);
+    int before = 0, inside = 0;
+    for (int i = 0; i < 50 && inside == 0; ++i) {
+        auto h = make(1, "render_delay_us=1000000;delay_start=1;delay_count=1", 1);
+        Engine* raw = &*h->e();
+        Outcome got = kOther;
+        std::atomic<bool> finished{false};
+        std::thread r([&] {
+            got = renderOnce(*h, 48000 * 20, 64);
+            finished = true;
+        });
+        while (raw->positionSamples() <= 0) std::this_thread::yield();
+        const auto t0 = Clock::now();
+        const bool first = h->shutdown(50);
+        CHECK(since(t0) < 0.8);
+        if (first) {
+            ++before;
+        } else {
+            ++inside;
+            CHECK(h->shutdown(20000));
+            CHECK(since(t0) > 0.5); // 렌더가 돌아오기 전에 성공을 알리면 안 된다
+        }
+        r.join();
+        CHECK(finished.load());
+        CHECK(got == kStopped);
+    }
+    std::printf("slow_backend: 느린 블록 앞에서 멈춤 %d, 느린 블록 안 %d\n", before, inside);
+    CHECK(inside == 1);
 }
 
 // K: 작업 스레드가 백엔드에 붙잡혀 렌더는 돌아왔지만 종료는 못 하는 경우(마감 정책). 실패 뒤 재호출.

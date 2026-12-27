@@ -97,18 +97,24 @@ def test_drop_reference_while_rendering(native):
 
 
 def test_failed_shutdown_is_not_success(native):
-    """K: 백엔드가 1초 붙잡는 동안의 짧은 종료는 False. 다시 부르면 실제로 끝난 뒤 True."""
+    """K: 백엔드가 1초 붙잡는 동안의 짧은 종료는 False. 다시 부르면 실제로 끝난 뒤 True.
+    종료 요청이 느린 블록 앞에 오면 첫 종료가 True인 것이 맞다. 느린 블록에 걸릴 때까지 새 엔진으로 되풀이한다."""
     isolated("""
-    e = engine(1, "render_delay_us=1000000;delay_start=1;delay_count=1")
-    th, got = start(lambda: e.render(48000 * 600, 64))
-    while e.position <= 0: time.sleep(0)
-    t0 = time.perf_counter()
-    assert e.shutdown(50) is False
-    assert time.perf_counter() - t0 < 0.8
-    assert e.shutdown(20000) is True
-    assert time.perf_counter() - t0 > 0.5
-    th.join(20)
-    assert got[0][0] == "error", got
+    for i in range(50):
+        e = engine(1, "render_delay_us=1000000;delay_start=1;delay_count=1")
+        th, got = start(lambda: e.render(48000 * 20, 64))
+        while e.position <= 0: time.sleep(0)
+        t0 = time.perf_counter()
+        first = e.shutdown(50)
+        assert time.perf_counter() - t0 < 0.8
+        if not first:
+            assert e.shutdown(20000) is True
+            assert time.perf_counter() - t0 > 0.5
+        th.join(20)
+        assert got[0][0] == "error", got
+        if not first: break
+    else:
+        raise SystemExit("느린 블록에 걸리지 않음")
     assert m.build_info()["leaked_engines"] == 0
     """)
 
