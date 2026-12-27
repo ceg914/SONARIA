@@ -6,7 +6,7 @@ import re
 from ..model.entities import CHORDS, ChordPoint, Clip, Note, Pattern, PatternNote, new_id
 from ..model.timebase import TONICS, KeyPoint, MeterMap
 from .base import Command, Problems
-from .edits import _protected_note
+from .edits import MoveNotes, _protected_note
 
 _PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 SCALES = {"major": (0, 2, 4, 5, 7, 9, 11), "minor": (0, 2, 3, 5, 7, 8, 10), "aeolian": (0, 2, 3, 5, 7, 8, 10), "dorian": (0, 2, 3, 5, 7, 9, 10),
@@ -24,9 +24,9 @@ def scale_pcs(tonic: str, mode: str) -> set[int]:
     return {(pitch_class(tonic) + d) % 12 for d in SCALES[mode]}
 
 
-def to_scale(pitch: int, pcs: set[int]) -> int:
-    """가장 가까운 조성 음. 같은 거리면 아래."""
-    return min((p for p in range(max(0, pitch - 6), min(127, pitch + 6) + 1) if p % 12 in pcs), key=lambda p: (abs(p - pitch), p))
+def to_scale(pitch: int, pcs: set[int], up: bool = False) -> int:
+    """가장 가까운 조성 음. 같은 거리면 아래(up이면 위)."""
+    return min((p for p in range(max(0, pitch - 6), min(127, pitch + 6) + 1) if p % 12 in pcs), key=lambda p: (abs(p - pitch), -p if up else p))
 
 
 def key_at(doc, tick: int) -> KeyPoint:
@@ -188,3 +188,22 @@ class FitToScale(Command):
             p = to_scale(n.pitch, scale_pcs(k.tonic, k.mode))
             if p != n.pitch:
                 tx.put_note(n.model_copy(update={"pitch": p}))
+
+
+class MoveInScale(MoveNotes):
+    """음계 잠금을 켠 채 높이를 옮긴다. 조성 밖에 떨어지면 옮기던 방향의 조성 음으로 간다. 시작 위치만 옮길 때는 높이를 바꾸지 않는다."""
+
+    def validate(self, doc, policy):
+        self._doc = doc
+        return super().validate(doc, policy)
+
+    def run(self, doc, tx):
+        self._doc = doc
+        super().run(doc, tx)
+
+    def _moved(self, n):
+        m = super()._moved(n)
+        if self.delta_pitch == 0 or not 0 <= m.pitch <= 127:
+            return m
+        k = key_at(self._doc, max(0, self._doc.clips[n.clip_id].start_tick + m.start_tick))
+        return m.model_copy(update={"pitch": to_scale(m.pitch, scale_pcs(k.tonic, k.mode), up=self.delta_pitch > 0)})

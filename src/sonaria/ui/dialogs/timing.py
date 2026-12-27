@@ -11,7 +11,8 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QDoubleSpin
 
 from ...core.strings import tr
 from ...model.entities import Timing
-from ...model.timebase import (BPM_MAX, BPM_MIN, DENOMINATORS, MODES, TONICS, KeyPoint, MeterMap, MeterPoint, TempoPoint, TimeMapError, format_bbt)
+from ...model.timebase import (BPM_MAX, BPM_MIN, DENOMINATORS, MODES, TONICS, KeyPoint, MeterMap, MeterPoint, TempoPoint, TimeMapError, format_bbt,
+                               parse_position)
 from .simple import mode_label
 
 KINDS = ("tempo", "meter", "key")
@@ -34,17 +35,6 @@ def meter_points(rows: list[tuple[int, int, int]]) -> tuple[MeterPoint, ...]:
     if not out:
         raise TimeMapError("error.time.empty_map", map="meter")
     return tuple(out)
-
-
-def parse_position(text: str, meter: MeterMap) -> int:
-    """'마디', '마디:박', '마디:박:tick'."""
-    try:
-        parts = [int(x) for x in text.strip().split(":")]
-    except ValueError:
-        parts = []
-    if not 1 <= len(parts) <= 3:
-        raise TimeMapError("error.timing.position", position=text.strip())
-    return meter.bbt_to_tick(*(parts + [1, 0][len(parts) - 1:]))
 
 
 class TimingDialog(QDialog):

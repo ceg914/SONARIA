@@ -194,3 +194,14 @@ class MeterMap:
 def format_bbt(meter: MeterMap, tick: int) -> str:
     b, beat, t = meter.tick_to_bbt(tick)
     return f"{b}:{beat}:{t:03d}"
+
+
+def parse_position(text: str, meter: MeterMap) -> int:
+    """'마디', '마디:박', '마디:박:tick'."""
+    try:
+        parts = [int(x) for x in text.strip().split(":")]
+    except ValueError:
+        parts = []
+    if not 1 <= len(parts) <= 3:
+        raise TimeMapError("error.timing.position", position=text.strip())
+    return meter.bbt_to_tick(*(parts + [1, 0][len(parts) - 1:]))

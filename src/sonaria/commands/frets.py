@@ -29,15 +29,23 @@ def tuning_of(doc, track_id: str) -> tuple[int, ...]:
     return TUNINGS["bass" if i is not None and i.engine == "fluidsynth" and i.bank == 0 and 32 <= i.program <= 39 else "guitar"]
 
 
+def parse_pitch(text: str) -> int | None:
+    """'C#4'나 '61'. 읽을 수 없거나 0~127 밖이면 None."""
+    t = text.strip()
+    m = re.fullmatch(r"([A-Ga-g])([#b]?)(-?\d)", t)
+    if m is not None:
+        p = _NAMES[m[1].upper()] + {"#": 1, "b": -1, "": 0}[m[2]] + 12 * (int(m[3]) + 1)
+    elif re.fullmatch(r"[0-9]{1,3}", t):
+        p = int(t)
+    else:
+        return None
+    return p if 0 <= p <= 127 else None
+
+
 def parse_tuning(text: str) -> tuple[int, ...] | None:
     """'E2 A2 D3 G3 B3 E4'(굵은 현부터). 읽을 수 없으면 None."""
-    out = []
-    for w in text.replace(",", " ").split():
-        m = re.fullmatch(r"([A-Ga-g])([#b]?)(-?\d)", w)
-        if m is None:
-            return None
-        out.append(_NAMES[m[1].upper()] + {"#": 1, "b": -1, "": 0}[m[2]] + 12 * (int(m[3]) + 1))
-    return tuple(out) if 1 <= len(out) <= MAX_STRINGS and all(0 <= p <= 127 for p in out) else None
+    out = [None if w.isdigit() else parse_pitch(w) for w in text.replace(",", " ").split()]
+    return tuple(out) if 1 <= len(out) <= MAX_STRINGS and None not in out else None
 
 
 def fret_on(pitch: int, string: int, tuning) -> int | None:

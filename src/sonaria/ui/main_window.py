@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (QComboBox, QDockWidget, QTabBar, QDoubleSpinBox, 
                                QSplitter, QStackedWidget, QToolBar, QWidget)
 
 from ..commands.base import CompositeCommand
+from ..commands.harmony import MoveInScale
 from ..commands.edits import AddClip, AddNotes, AddTrack, DeleteNotes, DeleteTrack, MoveNotes, MoveTrack, ResizeNotes, SetTiming
 from ..core.diagnostics import as_text, collect
 from ..core.errors import ProjectLocked, SchemaTooNew, SonariaError, ValidationFailed
@@ -124,6 +125,8 @@ class MainWindow(QMainWindow):
         self.library = LibraryPanel()
         self.library.open_manager.connect(lambda: self.library_ui.show())
         self.inspector = InspectorPanel()
+        self.inspector.edit_requested.connect(self.run_command)
+        self.inspector.message.connect(lambda m: self.statusBar().showMessage(m, 6000))
         self.ai = AIPanel()
         self.mixer = MixerPanel(self.ctx.palette)
         self.mixer.changed.connect(lambda tid, f, v, c: self.audio.mixer_changed(tid, f, v, c))
@@ -643,7 +646,7 @@ class MainWindow(QMainWindow):
     def _on_piano_edit(self, kind: str, value):
         if kind == "move":
             ids, dt, dp = value
-            self.run_command(MoveNotes(ids, dt, dp))
+            self.run_command((MoveInScale if self.piano.toggles["lock"].isChecked() else MoveNotes)(ids, dt, dp))
         elif kind == "command":           # 드럼·프렛보드 화면이 만든 명령
             self.run_command(value)
         elif kind in ("velocity", "velocities"):

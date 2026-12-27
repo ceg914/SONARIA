@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from ..model.document import ProjectDocument, check_expression
-from ..model.entities import Clip, new_id
+from ..model.entities import Clip, NoteExpression, new_id
 from .base import Command, Problems, Tx
 from .edits import MoveNotes, _protected_note
 
@@ -334,3 +334,68 @@ class SetVelocities(Command):
 
     def summary(self):
         return {"type": "SetVelocities", "count": len(self.values)}
+
+
+class SetNotes(Command):
+    """음표 값을 직접 정한다(인스펙터). pitch·length_tick·velocity 가운데 준 것만 바꾼다."""
+    label_key = "cmd.set_notes"
+    LIMITS = {"pitch": (0, 127, "error.cmd.pitch"), "velocity": (1, 127, "error.cmd.velocity"), "length_tick": (1, 2**31, "error.cmd.length")}
+
+    def __init__(self, note_ids: list[str], **values: int):
+        self.note_ids, self.values = list(dict.fromkeys(note_ids)), {k: int(v) for k, v in values.items()}
+        if not self.values or set(self.values) - set(self.LIMITS):
+            raise ValueError(f"바꿀 수 없는 값: {values}")
+
+    def label_params(self):
+        return {"count": len(self.note_ids)}
+
+    def validate(self, doc, policy):
+        P = [p for i in self.note_ids for p in _protected_note(doc, i, policy)][:20]
+        P += [(code, {}) for k, (lo, hi, code) in self.LIMITS.items() if k in self.values and not lo <= self.values[k] <= hi]
+        if P:
+            return P
+        return [p for i in self.note_ids if (e := doc.expressions.get(i)) is not None
+                for p in check_expression(doc, doc.notes[i].model_copy(update=self.values), e)][:20]
+
+    def run(self, doc, tx: Tx):
+        for i in self.note_ids:
+            if (n := doc.notes[i].model_copy(update=self.values)) != doc.notes[i]:
+                tx.put_note(n)
+
+    def summary(self):
+        return {"type": "SetNotes", "count": len(self.note_ids), "fields": sorted(self.values)}
+
+
+class SetExpressions(Command):
+    """여러 음표의 연주 표현 값을 함께 바꾼다. 원본 음표는 그대로다. 모두 기본값이 되면 표현을 지운다."""
+    label_key = "cmd.set_expressions"
+    RESET = {k: f.default for k, f in NoteExpression.model_fields.items() if k not in ("note_id", "string")}   # 고른 현은 자리 정보라 남긴다
+
+    def __init__(self, note_ids: list[str], values: dict):
+        self.note_ids, self.values = list(dict.fromkeys(note_ids)), dict(values)
+
+    def label_params(self):
+        return {"count": len(self.note_ids)}
+
+    def _new(self, doc, i: str) -> NoteExpression | None:
+        e = doc.expressions.get(i) or NoteExpression(note_id=i)
+        e = NoteExpression.model_validate({**e.model_dump(), **self.values})
+        return None if e == NoteExpression(note_id=i) else e
+
+    def validate(self, doc, policy):
+        P = [p for i in self.note_ids for p in _protected_note(doc, i, policy)][:20]
+        if P:
+            return P
+        try:
+            es = [(i, self._new(doc, i)) for i in self.note_ids]
+        except ValueError:
+            return [("error.cmd.expression", {})]
+        return [p for i, e in es if e is not None for p in check_expression(doc, doc.notes[i], e)][:20]
+
+    def run(self, doc, tx: Tx):
+        for i in self.note_ids:
+            if (e := self._new(doc, i)) != doc.expressions.get(i):
+                tx.set_expression(i, e)
+
+    def summary(self):
+        return {"type": "SetExpressions", "count": len(self.note_ids), "fields": sorted(self.values)}
