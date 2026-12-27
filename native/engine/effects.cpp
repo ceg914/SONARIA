@@ -16,7 +16,7 @@ public:
     void prepare(const ProcessSpec&) override {}
 
     void process(ProcessBlock& blk) noexcept override {
-        const float target = targetLin_.load(std::memory_order_relaxed);
+        const float target = autoMask_ ? auto_ : targetLin_.load(std::memory_order_relaxed);
         // 생성 뒤 이 인스턴스가 처음 맞는 process(): 1.0(항등)에서 목표값으로 램프하지 않고 바로 스냅한다.
         // 그렇게 하지 않으면, 재생 전 idle 콜백이 process()를 먼저 불러 램프를 소비시키는 경우(실시간)와
         // 바로 실제 오디오 블록에서 처음 불리는 경우(오프라인 렌더)의 첫 블록이 서로 달라져 S2A-11(오프라인=
@@ -35,6 +35,10 @@ public:
             blk.r[i] *= c;
         }
         curL_ = target;
+    }
+
+    void setAuto(uint32_t h, float v) noexcept override {
+        if (h == effectHash("gain_db")) { auto_ = dbToLin(v); autoMask_ = 1; }
     }
 
     void reset() noexcept override { curL_ = targetLin_.load(std::memory_order_relaxed); }
@@ -67,6 +71,7 @@ public:
 private:
     std::atomic<float> gainDb_{0.0f};
     std::atomic<float> targetLin_{1.0f};
+    float auto_ = 1.0f;
     float curL_ = 1.0f;      // 오디오/작업 스레드(이 트랙을 맡은 스레드) 전용, 블록 사이에 이어짐
     bool primed_ = false;    // 위와 같음: 첫 process() 여부
 };
@@ -83,7 +88,7 @@ public:
         // 건드리지 않는" 빠른 경로는 없다. 이 효과가 "건드리지 않음"을 보장하는 유일한 길은
         // 바이패스(enabled=false)뿐이다(STEP_2_TEST_PLAN 12.1). ADDENDUM도 Soft Clip의 원신호 동일성은
         // 요구하지 않는다고 명시한다.
-        const float target = targetLin_.load(std::memory_order_relaxed);
+        const float target = autoMask_ ? auto_ : targetLin_.load(std::memory_order_relaxed);
         if (!primed_) { // GainEffect::process 쪽 주석 참고(S2A-11 결정성: 생성 뒤 첫 호출은 램프 없이 스냅)
             curDrive_ = target;
             primed_ = true;
@@ -96,6 +101,10 @@ public:
             blk.r[i] = clip(blk.r[i] * c);
         }
         curDrive_ = target;
+    }
+
+    void setAuto(uint32_t h, float v) noexcept override {
+        if (h == effectHash("drive_db")) { auto_ = dbToLin(v); autoMask_ = 1; }
     }
 
     void reset() noexcept override { curDrive_ = targetLin_.load(std::memory_order_relaxed); }
@@ -134,6 +143,7 @@ public:
 private:
     std::atomic<float> driveDb_{0.0f};
     std::atomic<float> targetLin_{1.0f};
+    float auto_ = 1.0f;
     float curDrive_ = 1.0f;
     bool primed_ = false;
 };
@@ -195,6 +205,7 @@ void registerBuiltinEffects() {
     registerEffectType(
         "builtin.soft_clip", [] { return std::make_unique<SoftClipEffect>(); },
         [] { return SoftClipEffect{}.capabilities(); }, [] { return SoftClipEffect{}.paramDecls(); });
+    registerMixEffects();
 }
 
 std::unique_ptr<EffectChain> buildEffectChain(const std::vector<EffectSpec>& spec, const EffectChain* prev,
@@ -205,8 +216,8 @@ std::unique_ptr<EffectChain> buildEffectChain(const std::vector<EffectSpec>& spe
     // 뿐이라 거부하지 않는다(12.2: 미지원·누락 효과는 상태를 보존하고 안전하게 바이패스).
     for (const auto& s : spec) {
         if (!hasEffectType(s.typeId)) continue;
-        if (!isRealtimeSafeCapability(effectCapabilities(s.typeId)))
-            throw std::invalid_argument("실시간 체인에 추가할 수 없는 이펙터입니다(지연 있음): " + s.typeId);
+        if (!isChainCapability(effectCapabilities(s.typeId)))
+            throw std::invalid_argument("실시간 체인에 추가할 수 없는 이펙터입니다: " + s.typeId);
     }
     // prev는 읽기만 한다(그 항목의 shared_ptr을 "복사"할 뿐 prev 자체는 바꾸지 않는다). prev는 다른 스레드가
     // 지금 이 순간 process() 중일 수 있는 살아있는 체인이라, 여기서 prev의 내용을 바꾸면(이전에는 move로
@@ -217,6 +228,7 @@ std::unique_ptr<EffectChain> buildEffectChain(const std::vector<EffectSpec>& spe
         EffectInstance inst;
         inst.typeId = s.typeId;
         inst.instanceId = s.instanceId;
+        inst.idHash = effectHash(s.instanceId.c_str());
         const EffectInstance* found = nullptr;
         if (prev) {
             for (const auto& old : prev->items) {

@@ -115,7 +115,7 @@ class SetMix(_M):
 
 
 class SetSend(_M):
-    """리턴 트랙으로 보내기. 소리에 연결되는 STEP 8 전까지 어느 역할에도 허용하지 않는다. 순환 검증만 먼저 둔다."""
+    """리턴 트랙으로 보내기. 음악 감독만 쓴다."""
     op: Literal["set_send"]
     track: Ref
     target: Ref
@@ -133,7 +133,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     "performer": frozenset({"update_expression"}),             # 표현 레이어만. 원본 음높이·리듬은 그대로
     "arranger": frozenset(_ARRANGE),
     "composer": frozenset(_NOTES | {"add_clip", "add_track", "set_program"}),
-    "director": frozenset(_ARRANGE | {"set_mix"}),
+    "director": frozenset(_ARRANGE | {"set_mix", "set_send"}),
 }
 
 

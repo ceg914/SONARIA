@@ -390,7 +390,7 @@ std::unique_ptr<InstrumentBackend> createBackend(const BackendConfig& cfg, doubl
     if (cfg.kind == "testpulse") b = std::make_unique<TestPulseBackend>(cfg.path);
     else if (cfg.kind == "click") b = std::make_unique<ClickBackend>();
     else if (cfg.kind == "synth") b = createSynthBackend(cfg);
-    else if (cfg.kind == "audio") b = std::make_unique<SilentBackend>();
+    else if (cfg.kind == "audio" || cfg.kind == "bus") b = std::make_unique<SilentBackend>();
 #if SONARIA_WITH_FLUIDSYNTH
     else if (cfg.kind == "fluidsynth") b = std::make_unique<FluidSynthBackend>(cfg);
 #endif

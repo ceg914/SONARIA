@@ -111,6 +111,15 @@ struct Timeline {
         float at(int64_t song) const noexcept;
     };
     std::array<AutoLane, kMaxTracks> autoGain, autoPan;
+    AutoLane autoMaster;
+    // 이펙터 파라미터 자동화(STEP 8). 64샘플마다 값을 넣는다. track -1은 마스터
+    struct FxLane {
+        int track = 0;
+        uint32_t inst = 0, param = 0;
+        AutoLane lane;
+    };
+    std::vector<FxLane> fx; // track 순
+    std::array<std::pair<uint32_t, uint32_t>, kMaxTracks + 1> fxRange{}; // [track + 1] = [begin, end)
     std::array<std::pair<uint32_t, uint32_t>, kMaxTracks> regionRange{}; // 트랙별 [begin, end)
     std::vector<std::shared_ptr<const AudioBuffer>> keepAlive;
     TempoMap tempo;               // 이 타임라인을 컴파일한 템포 맵(오디오 스레드가 위치를 옮길 때 사용)
@@ -158,6 +167,10 @@ struct TrackState {
 
 // 레벨 미터(읽으면 0으로 돌아가는 피크). 오디오 스레드가 원자 변수에 쓰고 GUI가 잠금 없이 읽는다.
 struct MeterReading {
+    std::array<float, kMaxTracks> trackRms{}; // 마지막으로 읽은 뒤의 RMS(두 채널 평균)
+    float masterRms = 0.0f;
+    float masterTruePeak = 0.0f;              // 4배 보간 최댓값
+    std::vector<float> loudness;              // K 가중 평균 제곱, 100 ms마다 하나(두 채널 합)
     std::array<float, kMaxTracks * 2> trackPeak{}; // [id*2 + 0/1] = 왼쪽/오른쪽
     std::array<bool, kMaxTracks> present{};
     float masterL = 0.0f, masterR = 0.0f;
@@ -183,6 +196,26 @@ public:
     void setMasterGainDb(float db);
     // 보정 표 설정 후 현재 원본 이벤트로 타임라인을 다시 컴파일한다. controllerShift < 0이면 표의 중앙값.
     void setTrackCompensation(int id, const std::vector<int32_t>& noteShift, bool enabled, int32_t controllerShift);
+
+    // ---- 버스·센드(STEP 8). 종류가 "bus"인 트랙이 그룹과 리턴이다. 소리는 output 버스(없으면 마스터)로 가고
+    // 센드는 따로 더해진다. 경로마다 지연을 맞춘다(지연이 있는 이펙터를 거친 길과 거치지 않은 길이 같이 도착한다).
+    struct SendSpec {
+        int target = -1;
+        float levelDb = 0.0f;
+        bool pre = false; // 참이면 페이더 앞(인서트 뒤)
+    };
+    struct RouteSpec {
+        int track = -1;
+        int output = -1; // -1이면 마스터
+        std::vector<SendSpec> sends;
+    };
+    // 전체를 바꾼다. 여기 없는 트랙은 마스터로 바로 간다. 없는 트랙, 버스가 아닌 대상, 되돌아오는 경로는 예외(이전 상태 유지)
+    void setRouting(const std::vector<RouteSpec>& routes);
+    bool setSendLevel(int track, int target, float db); // 구조를 바꾸지 않는다. 그런 센드가 없으면 거짓
+    int outputLatency() const;                          // 가장 긴 경로와 마스터 체인의 지연(샘플)
+    int trackLatency(int id) const;                     // renderChunk의 stem이 늦은 샘플 수
+    float takeReduction(int id, const std::string& instanceId); // id -1이면 마스터. 컴프레서·리미터가 줄인 최댓값(dB)
+    bool setEffectResource(int id, const std::string& instanceId, const std::vector<float>& interleaved); // 캐비닛 응답
 
     // ---- 인서트 이펙터 체인(STEP 2 ADDENDUM). 구조 변경(추가·삭제·순서바꿈)은 이 메서드로.
     // 파라미터·바이패스만 바꿀 때는 setTrackEffectParam/setTrackEffectEnabled를 써서 체인을 다시 만들지 않는다
@@ -227,6 +260,7 @@ public:
         bool pan = false;    // 거짓이면 음량(dB)
         bool linear = true;  // 거짓이면 다음 지점까지 그대로
         std::vector<std::pair<int64_t, float>> points; // (tick, 값)
+        std::string inst, param; // 이펙터 자동화: 비어 있지 않으면 이펙터 파라미터. track -1은 마스터(음량이나 이펙터)
     };
     void setAutomation(const std::vector<AutomationSpec>& lanes);
 
@@ -300,6 +334,9 @@ private:
         std::unique_ptr<InstrumentBackend> backend;
         BackendInfo info;
         bool isAudio = false;
+        bool isBus = false;
+        bool wantPre = false;            // 이번 블록에 페이더 앞 신호를 남기는가(오디오 스레드가 정한다)
+        std::vector<float> preL, preR;
         std::atomic<float> gainLin{1.0f};
         std::atomic<float> pan{0.0f};
         std::atomic<bool> mute{false};
@@ -332,6 +369,28 @@ private:
     };
     struct TrackSet {
         std::array<Track*, kMaxTracks> slots{};
+        uint64_t generation = 0;
+    };
+    // 한 경로(트랙 → 버스/마스터). 지연선과 이득 상태를 갖고, 경로표를 다시 만들 때 같은 경로면 이어 쓴다
+    struct Edge {
+        int src = 0, dst = -1;
+        bool send = false, pre = false;
+        std::atomic<float> lin{1.0f};
+        int delay = 0;
+        float cur = 0.0f;                // 아래는 오디오 스레드 전용
+        std::vector<float> dl, dr;
+        int w = 0;
+        void run(const float* l, const float* r, float* ol, float* orr, int frames) noexcept; // ol/orr에 더한다. l이 없으면 무음
+        void shift(float* l, float* r, int frames) noexcept;                                  // 제자리 지연
+    };
+    struct Routing {
+        std::vector<std::shared_ptr<Edge>> edges;   // 소스 순. 소스마다 센드가 먼저, 출력이 마지막
+        std::array<std::pair<uint32_t, uint32_t>, kMaxTracks> range{};
+        std::array<bool, kMaxTracks> pre{};
+        std::vector<int> order;                     // 버스를 처리할 순서
+        std::array<int, kMaxTracks> arrive{};       // 출력 경로의 지연까지 거친 뒤의 지연(샘플)
+        std::array<int, kMaxTracks> own{};          // 페이더 위치에서의 지연
+        int latency = 0;                            // 마스터 체인 앞까지
         uint64_t generation = 0;
     };
     struct PendingEvent {
@@ -379,6 +438,11 @@ private:
     void renderTrack(Track& t, int frames, uint32_t gen) noexcept;
     void mixRegions(Track& t, int frames) noexcept;
     void applyAutomation(Track& t, int frames) noexcept;
+    void applyFx(Track* t, EffectChain& c, float* l, float* r, int frames) noexcept; // t가 없으면 마스터
+    void sumRouted(float* outL, float* outR, int frames) noexcept;
+    void addRms(int id, const float* l, const float* r, int frames) noexcept;
+    void applyMasterAutomation(float* l, float* r, int frames) noexcept;
+    void measureMaster(const float* l, const float* r, int frames) noexcept;
     void runTasks() noexcept;
     void workerLoop(int index, uint32_t seen); // seen: 스레드를 만들기 전의 workGen_
     bool stopWorkers(int timeoutMs);
@@ -400,6 +464,12 @@ private:
     // ---- 인서트 이펙터 체인(제어 스레드 전용 헬퍼)
     void waitForTrackChainAck(Track& t, uint64_t gen);
     void collectTrackChainGarbage(Track& t);
+    std::unique_ptr<Routing> buildRouting(const std::vector<RouteSpec>& routes) const; // 필요 없으면 nullptr
+    void publishRouting(std::unique_ptr<Routing> r);
+    void adoptRouting() noexcept;       // 오디오 스레드
+    void initMeters();
+    void refreshRouting();              // 트랙·체인이 바뀌어 지연이나 경로가 달라졌으면 다시 만든다
+    EffectProcessor* findEffect(int id, const std::string& instanceId) const;
     void waitForMasterChainAck(uint64_t gen);
     void collectMasterChainGarbage();
     static std::vector<EffectSpec> chainToSpec(const EffectChain* c);
@@ -458,6 +528,27 @@ private:
     int64_t loopStartTick_ = 0, loopEndTick_ = 0;
     int64_t loopStart_ = 0, loopEnd_ = 0;
     float masterCur_ = 1.0f;
+
+    // 경로표(STEP 8). 버스도 지연도 없으면 nullptr이고 예전처럼 바로 더한다
+    std::vector<RouteSpec> routeSpecs_;                // 제어 스레드 전용
+    std::unique_ptr<Routing> ownedRouting_;            // 제어 스레드 전용
+    std::vector<std::pair<uint64_t, std::unique_ptr<Routing>>> routingGraveyard_;
+    std::atomic<Routing*> pendingRouting_{nullptr};
+    std::atomic<bool> routingChanged_{false};
+    std::atomic<uint64_t> routingGen_{0}, routingAck_{0};
+    bool masterSnap_ = false;                          // 오디오 스레드 전용
+    Routing* activeRouting_ = nullptr;                 // 오디오 스레드 전용
+
+    // 마스터 음량 측정(오디오 스레드 전용 상태 + 넘겨주는 큐)
+    struct KState { double z[4][2] = {}; } kState_{};
+    double kCoef_[10] = {};
+    double kSum_ = 0;
+    int kFrames_ = 0, kBlock_ = 4800;
+    std::array<std::array<float, 32>, 2> tpHist_{};
+    int tpPos_ = 0;
+    SpscQueue<float> loudQ_{1024};
+    std::atomic<float> meterTruePeak_{0.0f}, masterSumSq_{0.0f};
+    std::atomic<uint32_t> masterSumN_{0};
     std::atomic<float> masterGain_{1.0f};
 
     // 마스터 인서트 체인(STEP 2 ADDENDUM). 트랙 합산 뒤·마스터 게인 램프 앞에서 적용한다(processChunk).
@@ -494,6 +585,8 @@ private:
         stSwaps_{0}, stDeadline_{0}, stDropBlocks_{0}, stTimeouts_{0}, stHeld_{0};
     std::atomic<float> stMasterPeak_{0.0f};
     std::array<std::atomic<float>, kMaxTracks * 2> meterTrack_{};
+    std::array<std::atomic<float>, kMaxTracks> rmsSq_{}; // RMS 미터: 제곱합과 프레임 수
+    std::array<std::atomic<uint32_t>, kMaxTracks> rmsN_{};
     std::atomic<float> meterMasterL_{0.0f}, meterMasterR_{0.0f};
 
     std::vector<float> capture_;

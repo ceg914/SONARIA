@@ -124,6 +124,7 @@ bool applyThreadRealtime() {
 Engine::Engine(double sampleRate, int maxBlock, int ppq)
     : sampleRate_(sampleRate), maxBlock_(maxBlock), ppq_(ppq), tempo_(ppq, sampleRate) {
     if (maxBlock < 16 || maxBlock > 16384) throw std::invalid_argument("maxBlock은 16~16384 범위여야 합니다");
+    initMeters();
     registerBuiltinEffects(); // 프로세스 전역 레지스트리, 여러 번 불러도 안전(같은 내용으로 덮어씀)
     ownedSet_ = std::make_unique<TrackSet>();
     ownedTimeline_ = std::make_unique<Timeline>(ppq, sampleRate);
@@ -200,6 +201,7 @@ void Engine::adoptPending() noexcept {
         activeMasterChain_ = mc;
         masterChainAck_.store(mc->generation, std::memory_order_release);
     }
+    adoptRouting();
 }
 
 void Engine::collectGarbage() {
@@ -282,6 +284,9 @@ int Engine::addTrack(const std::string& name, const BackendConfig& cfg) {
     t->name = name;
     t->info = backend->info();
     t->isAudio = cfg.kind == "audio";
+    t->isBus = cfg.kind == "bus";
+    t->preL.assign(maxBlock_, 0.0f);
+    t->preR.assign(maxBlock_, 0.0f);
     t->backend = std::move(backend);
     t->bufL.assign(maxBlock_, 0.0f);
     t->bufR.assign(maxBlock_, 0.0f);
@@ -295,6 +300,7 @@ int Engine::addTrack(const std::string& name, const BackendConfig& cfg) {
     meterTrack_[id * 2].store(0.0f);
     meterTrack_[id * 2 + 1].store(0.0f);
     publishTrackSet();
+    refreshRouting();
     trackMask_.fetch_or(uint64_t(1) << id, std::memory_order_acq_rel);
     return id;
 }
@@ -311,6 +317,7 @@ void Engine::removeTrack(int id) {
     std::erase_if(automationSpecs_, [&](const auto& a) { return a.track == id; });
     graveyard_.emplace_back(nextGeneration_, std::move(victim));
     publishTrackSet();
+    refreshRouting();
 }
 
 void Engine::clearAll() {
@@ -345,6 +352,7 @@ void Engine::clearAll() {
         pendingMasterChain_.exchange(raw, std::memory_order_acq_rel);
     }
     publishTrackSet();
+    refreshRouting();
     publishTimeline(compile({}));
 }
 
@@ -520,6 +528,7 @@ void Engine::setTrackEffectChain(int id, const std::vector<EffectSpec>& spec) {
     t.pendingChain.exchange(raw, std::memory_order_acq_rel);
     waitForTrackChainAck(t, gen);
     collectTrackChainGarbage(t);
+    refreshRouting(); // 지연이 달라졌으면 경로의 지연 보정도 다시
 }
 
 void Engine::setMasterEffectChain(const std::vector<EffectSpec>& spec) {
@@ -758,10 +767,23 @@ std::unique_ptr<Timeline> Engine::compile(const std::vector<TickEvent>& events) 
         i = j;
     }
     for (const auto& a : automationSpecs_) {
-        auto& lane = (a.pan ? tl->autoPan : tl->autoGain)[a.track];
+        if (!a.inst.empty()) {
+            Timeline::FxLane f{a.track, effectHash(a.inst.c_str()), effectHash(a.param.c_str()), {}};
+            f.lane.linear = a.linear;
+            for (const auto& [tick, v] : a.points) f.lane.points.push_back({tempo_.tickToSample(tick), v});
+            if (!f.lane.points.empty()) tl->fx.push_back(std::move(f));
+            continue;
+        }
+        auto& lane = a.track < 0 ? tl->autoMaster : (a.pan ? tl->autoPan : tl->autoGain)[a.track];
         lane.linear = a.linear;
         lane.points.clear();
         for (const auto& [tick, v] : a.points) lane.points.push_back({tempo_.tickToSample(tick), v});
+    }
+    std::stable_sort(tl->fx.begin(), tl->fx.end(), [](const auto& a, const auto& b) { return a.track < b.track; });
+    for (uint32_t i = 0; i < tl->fx.size(); ++i) {
+        auto& g = tl->fxRange[tl->fx[i].track + 1];
+        if (g.first == g.second) g = {i, i};
+        g.second = i + 1;
     }
     return tl;
 }
@@ -777,11 +799,11 @@ float Timeline::AutoLane::at(int64_t song) const noexcept {
 void Engine::setAutomation(const std::vector<AutomationSpec>& lanes) {
     ensureAlive();
     for (const auto& a : lanes) {
-        if (a.track < 0 || a.track >= kMaxTracks) throw std::invalid_argument("자동화 트랙 번호 범위 밖");
+        if (a.track < -1 || a.track >= kMaxTracks || (a.track < 0 && a.pan)) throw std::invalid_argument("자동화 트랙 번호 범위 밖");
         int64_t prev = -1;
         for (const auto& [tick, v] : a.points) {
             if (tick <= prev) throw std::invalid_argument("자동화 지점은 0 이상이고 시간순이어야 합니다");
-            if (!std::isfinite(v) || (a.pan ? std::fabs(v) > 1.0f : v > 24.0f)) throw std::invalid_argument("자동화 값이 올바르지 않습니다");
+            if (!std::isfinite(v) || (!a.inst.empty() ? false : a.pan ? std::fabs(v) > 1.0f : v > 24.0f)) throw std::invalid_argument("자동화 값이 올바르지 않습니다");
             prev = tick;
         }
     }
@@ -952,6 +974,15 @@ MeterReading Engine::meters() {
     }
     m.masterL = meterMasterL_.exchange(0.0f, std::memory_order_relaxed);
     m.masterR = meterMasterR_.exchange(0.0f, std::memory_order_relaxed);
+    auto rms = [](std::atomic<float>& sq, std::atomic<uint32_t>& n) {
+        const float s = sq.exchange(0.0f, std::memory_order_relaxed);
+        const uint32_t k = n.exchange(0, std::memory_order_relaxed);
+        return k ? std::sqrt(s / (2.0f * static_cast<float>(k))) : 0.0f;
+    };
+    for (int i = 0; i < kMaxTracks; ++i) m.trackRms[i] = rms(rmsSq_[i], rmsN_[i]);
+    m.masterRms = rms(masterSumSq_, masterSumN_);
+    m.masterTruePeak = meterTruePeak_.exchange(0.0f, std::memory_order_relaxed);
+    for (float v; loudQ_.pop(v);) m.loudness.push_back(v);
     return m;
 }
 
@@ -1252,6 +1283,7 @@ void Engine::startTransport(int64_t songPos, const Command* ci) noexcept {
     releasesSize_ = 0;
     for (Track* t : activeSet_->slots)
         if (t) t->autoSnap = true;
+    masterSnap_ = true;
     if (countLen > 0 && ci->track >= 0 && ci->track < kMaxTracks && activeSet_->slots[ci->track]) {
         for (int k = 0; k < ci->a; ++k) {
             BlockEvent ev;
@@ -1668,8 +1700,10 @@ void Engine::applyAutomation(Track& t, int frames) noexcept {
             i += m;
         }
     };
+    const int lag = activeRouting_ ? activeRouting_->own[t.id] : 0; // 이펙터 지연만큼 늦게 온 소리에 맞춘다
     if (numSegs_ == 0) run(0, frames, transportSong_, false);
-    for (int i = 0; i < numSegs_; ++i) run(segs_[i].offset, segs_[i].length, segs_[i].song, true);
+    for (int i = 0; i < numSegs_; ++i) run(segs_[i].offset, segs_[i].length, segs_[i].song - lag, true);
+    addRms(t.id, L, R, frames);
     t.curL = cl;
     t.curR = cr;
     const float pk = std::max(pkL, pkR);
@@ -1691,7 +1725,7 @@ void Engine::renderTrack(Track& t, int frames, uint32_t gen) noexcept {
         t.blockEvents[j + 1] = x;
     }
     float* bufs[2] = {t.bufL.data(), t.bufR.data()};
-    t.backend->process(t.blockEvents.data(), t.numBlockEvents, bufs, frames);
+    if (!t.isBus) t.backend->process(t.blockEvents.data(), t.numBlockEvents, bufs, frames); // 버스는 받은 소리가 이미 버퍼에 있다
     if (t.isAudio) mixRegions(t, frames);
     // STEP 2 ADDENDUM: 트랙 인서트 체인. mixRegions 뒤·게인/팬 램프 앞(프리페이더)에서 적용한다.
     // 이 트랙을 렌더하는 스레드(오디오 스레드 또는 이 트랙을 claim한 작업 스레드)만 이 블록을 실행하므로
@@ -1701,8 +1735,11 @@ void Engine::renderTrack(Track& t, int frames, uint32_t gen) noexcept {
         t.chainAck.store(nc->generation, std::memory_order_release);
     }
     if (t.activeChain && !t.activeChain->items.empty()) {
-        ProcessBlock pb{bufs[0], bufs[1], frames};
-        t.activeChain->process(pb);
+        applyFx(&t, *t.activeChain, bufs[0], bufs[1], frames);
+    }
+    if (t.wantPre) {
+        std::memcpy(t.preL.data(), bufs[0], sizeof(float) * frames);
+        std::memcpy(t.preR.data(), bufs[1], sizeof(float) * frames);
     }
     if (t.automated) { // 음량·팬은 오디오 스레드가 합산할 때 한다(applyAutomation)
         t.doneGen.store(gen, std::memory_order_release);
@@ -1726,6 +1763,7 @@ void Engine::renderTrack(Track& t, int frames, uint32_t gen) noexcept {
     }
     t.curL = tl;
     t.curR = tr;
+    addRms(t.id, bufs[0], bufs[1], frames);
     const float pk = std::max(pkL, pkR);
     if (pk > t.peak.load(std::memory_order_relaxed)) t.peak.store(pk, std::memory_order_relaxed);
     storeMax(meterTrack_[t.id * 2], pkL);
@@ -1807,10 +1845,12 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
     // 트랙 렌더(병렬 가능) → 고정 순서로 합산. 오디오 클립 트랙은 오디오 스레드에서 직접 렌더한다.
     int nTasks = 0;
     for (Track* t : activeSet_->slots)
-        if (t && !t->late.load(std::memory_order_relaxed))
+        if (t && !t->late.load(std::memory_order_relaxed)) {
+            t->wantPre = activeRouting_ && activeRouting_->pre[t->id];
             t->automated = !activeTimeline_->autoGain[t->id].points.empty() || !activeTimeline_->autoPan[t->id].points.empty();
+        }
     for (Track* t : activeSet_->slots)
-        if (t && !t->late.load(std::memory_order_relaxed) && !t->isAudio) tasks_[nTasks++].store(t, std::memory_order_relaxed);
+        if (t && !t->late.load(std::memory_order_relaxed) && !t->isAudio && !t->isBus) tasks_[nTasks++].store(t, std::memory_order_relaxed);
     if (++blockGen_ > 0x0FFFFFFFu) blockGen_ = 1;
     const uint32_t gen = blockGen_;
     const bool helps = audioHelps_.load(std::memory_order_relaxed);
@@ -1871,8 +1911,9 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
     }
     std::memset(outL, 0, sizeof(float) * frames);
     std::memset(outR, 0, sizeof(float) * frames);
-    for (Track* t : activeSet_->slots) { // 슬롯 순서로 합산(스레드 수와 관계없이 같은 결과)
-        if (!t) continue;
+    if (activeRouting_) sumRouted(outL, outR, frames);
+    else for (Track* t : activeSet_->slots) { // 슬롯 순서로 합산(스레드 수와 관계없이 같은 결과)
+        if (!t || t->isBus) continue;
         if (t->abandonedThisBlock || t->late.load(std::memory_order_relaxed)) {
             stDropBlocks_.fetch_add(1, std::memory_order_relaxed);
             continue;
@@ -1890,17 +1931,19 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
     // 언제나 이 오디오 스레드 안에서만 일어나(작업 스레드에 나누지 않음) activeMasterChain_에 추가 동기화가
     // 필요 없다. adoptPending()이 pendingMasterChain_ 교체를 이미 맡는다(이 함수 맨 위에서 호출됨).
     if (activeMasterChain_ && !activeMasterChain_->items.empty()) {
-        ProcessBlock pb{outL, outR, frames};
-        activeMasterChain_->process(pb);
+        applyFx(nullptr, *activeMasterChain_, outL, outR, frames);
     }
+    const bool autoMaster = !activeTimeline_->autoMaster.points.empty();
+    if (autoMaster) applyMasterAutomation(outL, outR, frames);
 
-    const float mg = masterGain_.load(std::memory_order_relaxed);
+    const float mg = autoMaster ? masterCur_ : masterGain_.load(std::memory_order_relaxed);
     const float dm = (mg - masterCur_) / static_cast<float>(frames);
     float pkL = 0.0f, pkR = 0.0f;
     uint64_t nonFinite = 0, clipped = 0;
     for (int i = 0; i < frames; ++i) {
         masterCur_ += dm;
-        float l = outL[i] * masterCur_, r = outR[i] * masterCur_;
+        float l = outL[i], r = outR[i];
+        if (!autoMaster) { l *= masterCur_; r *= masterCur_; }
         if (!std::isfinite(l)) { l = 0.0f; ++nonFinite; }
         if (!std::isfinite(r)) { r = 0.0f; ++nonFinite; }
         if (std::fabs(l) > 1.0f) ++clipped;
@@ -1911,6 +1954,7 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
         pkR = std::max(pkR, std::fabs(r));
     }
     masterCur_ = mg;
+    measureMaster(outL, outR, frames);
     if (nonFinite) stNonFinite_.fetch_add(nonFinite, std::memory_order_relaxed);
     if (clipped) stClipped_.fetch_add(clipped, std::memory_order_relaxed);
     storeMax(stMasterPeak_, std::max(pkL, pkR));

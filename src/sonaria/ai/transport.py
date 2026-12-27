@@ -9,6 +9,7 @@ from __future__ import annotations
 import http.client
 import json
 import logging
+import os
 import socket
 import ssl
 import threading
@@ -52,6 +53,8 @@ class _Guard:
                 self.why = "cancel" if token.cancelled else "timeout"
                 try:
                     sock.shutdown(socket.SHUT_RDWR)
+                    if os.name == "nt":                      # Windows에서는 shutdown만으로 기다리던 select가 깨지 않는다(CI에서 약 5초)
+                        socket.close(sock.detach())
                 except OSError:
                     pass
                 return

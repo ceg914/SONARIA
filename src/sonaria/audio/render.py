@@ -244,6 +244,7 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
             e.set_track_gain_db(eid, float(m.gain_db))
             e.set_track_pan(eid, float(m.pan))
             e.set_track_mute(eid, bool(m.mute))
+    e.set_routing(C.routes(src, track_index))
     e.set_master_gain_db(float(src.master.gain_db))
     # STEP 2 ADDENDUM: 렌더 전용 엔진은 매번 새로 만들어지므로(캐시·diff 없음) 체인을 그대로 한 번에 민다.
     # 트랙 인서트가 비어 있지 않으면 실시간과 같은 결과가 나와야 하고(S2A-11), 마스터 인서트가 있으면
@@ -313,6 +314,9 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
                 writers.append(_Writer(p, s))
         e.seek_sample(int(s0))
         e.play()
+        # 이펙터 지연: 마스터는 전체 지연만큼, stem은 각자의 지연만큼 늦게 나온다. 앞을 버려 모두 곡 위치에 맞춘다
+        late = [int(e.output_latency)] + [int(e.track_latency(i)) for i in stem_ids]
+        skip = list(late)
         pre = int(e.preroll_samples)
         if pre > 0:
             e.render_chunk(pre, s.block, [])  # pre-roll(보정된 음이 시작 위치 전에 시작)은 버린다
@@ -322,6 +326,7 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
         chunk = int(CHUNK_S * s.sample_rate)
         done = 0
         k = 0
+        written, budget = [0] * len(writers), 1 << 62
         est_total = total + int(s.tail_hold_s * s.sample_rate)
 
         def emit(master, stems):
@@ -329,9 +334,12 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
             pk = float(np.abs(master).max()) if master.size else 0.0
             peak = max(peak, pk)
             clipped += int(np.count_nonzero(np.abs(master) > 1.0))
-            writers[0].write(master)
-            for w, st in zip(writers[1:], stems):
-                w.write(st)
+            for i, (w, x) in enumerate(zip(writers, [master, *stems])):
+                cut = min(skip[i], len(x))
+                skip[i] -= cut
+                x = x[cut:][:max(0, budget - written[i])]
+                written[i] += len(x)
+                w.write(x)
             if fault is not None:
                 fault(k)
             k += 1
@@ -363,6 +371,9 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
             quiet = (quiet + n) if loud.size == 0 else (n - 1 - int(loud[-1]))
             tail += n
             progress(min(0.99, (total + tail) / max(1, total + tail + max(0, hold - quiet))))
+        budget = total + tail
+        while late[0] and written[0] < budget:             # 지연만큼 더 돌려 끝을 채운다
+            emit(*e.render_chunk(min(step, budget - written[0] + skip[0]), s.block, stem_ids))
         _check_samples_read(e)
         st = e.stats()
         nonfinite = int(st["non_finite_samples"])

@@ -22,6 +22,13 @@
 namespace sonaria {
 
 constexpr int kMaxChainEffects = 8;
+constexpr int kMaxEffectLatency = 8192;
+
+constexpr uint32_t effectHash(const char* s) noexcept { // FNV-1a
+    uint32_t h = 2166136261u;
+    for (; *s; ++s) h = (h ^ static_cast<uint8_t>(*s)) * 16777619u;
+    return h;
+}
 
 struct ProcessSpec {
     double sampleRate = 48000.0;
@@ -55,6 +62,11 @@ inline bool isRealtimeSafeCapability(const EffectCapabilities& caps) noexcept {
     return caps.latencySamples == 0 && caps.rtSafe && caps.deterministic;
 }
 
+// 지연 보정이 있는 체인(STEP 8)에 넣어도 되는가.
+inline bool isChainCapability(const EffectCapabilities& caps) noexcept {
+    return caps.latencySamples >= 0 && caps.latencySamples <= kMaxEffectLatency && caps.rtSafe && caps.deterministic;
+}
+
 // 파라미터 하나의 선언(범위·기본값·단위는 Python 쪽 레지스트리가 UI·검증에 쓴다. 엔진은 값만 저장한다).
 struct ParamDecl {
     std::string name;
@@ -78,8 +90,21 @@ public:
     virtual bool setParam(const std::string& name, float value) noexcept = 0;
     virtual float getParam(const std::string& name) const noexcept = 0;
 
+    // ---- STEP 8. 지연은 prepare 뒤 바뀌지 않는다(제어 스레드가 지연 보정을 계산한다).
+    virtual int latencySamples() const noexcept { return 0; }
+    // 참이면 꺼져 있어도 process()를 부르고, 켜고 끄는 처리(섞기, 원음 지연)를 이펙터가 맡는다.
+    virtual bool handlesBypass() const noexcept { return false; }
+    // 자동화 값(실시간). 블록마다 clearAuto 뒤 다시 넣는다. 넣지 않은 파라미터는 setParam 값을 쓴다.
+    void clearAuto() noexcept { autoMask_ = 0; }
+    virtual void setAuto(uint32_t paramHash, float value) noexcept = 0;
+    virtual float takeReduction() noexcept { return 0.0f; } // 줄인 양의 최댓값(dB). 읽으면 0으로
+    virtual bool setResource(const std::vector<float>&) { return false; } // 비실시간. 임펄스 응답 등
+
     void setEnabled(bool on) noexcept { enabled_.store(on, std::memory_order_release); }
     bool enabled() const noexcept { return enabled_.load(std::memory_order_acquire); }
+
+protected:
+    uint32_t autoMask_ = 0; // 이 이펙터를 처리하는 스레드 전용
 
 private:
     std::atomic<bool> enabled_{true};
@@ -101,6 +126,7 @@ std::unique_ptr<EffectProcessor> createEffect(const std::string& typeId); // 없
 EffectCapabilities effectCapabilities(const std::string& typeId);        // 없으면 typeId만 채워진 기본값
 std::vector<ParamDecl> effectParamDecls(const std::string& typeId);
 std::vector<std::string> knownEffectTypes();
+void registerMixEffects();     // STEP 8(effects_dsp.cpp). registerBuiltinEffects가 부른다
 void registerBuiltinEffects(); // Gain, SoftClip. 가짜 지연 타입은 등록하지 않는다(isRealtimeSafeCapability 참고)
 
 struct EffectInstance {
@@ -112,6 +138,7 @@ struct EffectInstance {
     // (TSan으로 재현: EffectChain::process의 enabled() 읽기 vs 이 쪽의 소멸자 실행). shared_ptr 복사는
     // 원본을 전혀 건드리지 않는 const 연산이라 이 경쟁이 없다. 알 수 없는 type_id면 nullptr(조용히 바이패스)
     std::shared_ptr<EffectProcessor> proc;
+    uint32_t idHash = 0;
 };
 
 // 체인 하나(트랙 하나 또는 마스터). 불변 스냅샷으로 다루고 세대로 교체한다(기존 TrackSet·Timeline과 같은 방식).
@@ -119,9 +146,14 @@ struct EffectChain {
     std::vector<EffectInstance> items; // 처리 순서
     uint64_t generation = 0;
 
+    int latencySamples() const noexcept {
+        int n = 0;
+        for (const auto& it : items) n += it.proc ? it.proc->latencySamples() : 0;
+        return n;
+    }
     void process(ProcessBlock& blk) const noexcept {
         for (const auto& it : items) {
-            if (!it.proc || !it.proc->enabled()) continue;
+            if (!it.proc || (!it.proc->enabled() && !it.proc->handlesBypass())) continue;
             it.proc->process(blk);
         }
     }

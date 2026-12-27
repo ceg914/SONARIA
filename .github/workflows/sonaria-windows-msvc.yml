@@ -129,14 +129,14 @@ jobs:
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
           python -m pytest -q -p no:cacheprovider tests/step2 -m "not bench" 2>&1 | Tee-Object -FilePath pytest-step2.log
 
-      - name: "STEP 3~7 pytest(null 장치, 합성 음원)"
+      - name: "STEP 3~8 pytest(null 장치, 합성 음원)"
         if: always()
         shell: pwsh
         env:
           SONARIA_BUILD: ${{ github.workspace }}\build\win
         run: |
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
-          python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 2>&1 | Tee-Object -FilePath pytest-step3.log
+          python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 tests/step8 2>&1 | Tee-Object -FilePath pytest-step3.log
 
       - name: 실행 진입점
         if: always()

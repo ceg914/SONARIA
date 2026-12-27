@@ -81,9 +81,9 @@ jobs:
       - name: STEP 1 pytest
         run: python -m pytest -q -p no:cacheprovider tests/step1 2>&1 | tee pytest-step1.log
 
-      - name: STEP 3~7 pytest
+      - name: STEP 3~8 pytest
         if: always()
-        run: python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 2>&1 | tee pytest-step3.log
+        run: python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 tests/step8 2>&1 | tee pytest-step3.log
 
       - name: STEP 0·0.5 회귀 pytest
         if: always()

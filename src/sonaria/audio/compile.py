@@ -195,6 +195,9 @@ def plan_tracks(doc, project_root: Path | None = None, *, search_dirs: list[Path
             plan.tracks.append(TrackPlan(tid, t.name, BackendSpec("audio"),
                                          has_notes=any(c.asset_id is not None for c in clips), is_audio=True))
             continue
+        if t.kind in ("group", "return"):
+            plan.tracks.append(TrackPlan(tid, t.name, BackendSpec("bus"), has_notes=True))  # 받는 소리가 없어도 늘 올려 둔다
+            continue
         if t.kind != "instrument":
             plan.tracks.append(TrackPlan(tid, t.name, None, "audio.problem.track_kind", t.kind, has_notes=has_notes))
             continue
@@ -468,6 +471,17 @@ def with_switches(ev: EventArrays, spans, keys: list[int], ti: int) -> EventArra
     return EventArrays(*cols)
 
 
+def routes(doc, track_index: dict[str, int]) -> list[tuple]:
+    """그룹·센드 → 엔진 경로. 엔진에 올라가지 않은 트랙과 받는 곳은 뺀다."""
+    out = []
+    for tid, m in sorted(doc.mix.items()):
+        sends = [(track_index[s.target_track_id], float(s.level_db), s.pre_fader) for s in m.sends if s.target_track_id in track_index]
+        to = track_index.get(m.output, -1) if m.output else -1
+        if tid in track_index and (sends or to >= 0):
+            out.append((track_index[tid], to, sends))
+    return out
+
+
 def automation_specs(doc, track_index: dict[str, int]) -> list[tuple]:
     """믹서 자동화 → 엔진 형식. 실시간 재생과 내보내기가 함께 쓴다."""
     return [(track_index[a.track_id], a.parameter, a.interpolation == "linear", [(p.tick, float(p.value)) for p in a.points])
@@ -562,12 +576,19 @@ def count_in_params(doc, start_tick: int, bars: int, sample_rate: int) -> tuple[
 
 def mix_states(doc) -> dict[str, MixState]:
     """솔로 규칙: 솔로 트랙이 하나라도 있으면 솔로가 아닌 트랙은 뮤트. 뮤트이면서 솔로인 트랙은 뮤트(뮤트가 우선)."""
-    any_solo = any(s.solo for s in doc.mix.values() if s.track_id in doc.tracks)
+    # 솔로한 트랙이 지나는 버스와, 솔로한 버스로 소리를 보내는 트랙은 함께 들려야 한다
+    keep = {s.track_id for s in doc.mix.values() if s.solo and s.track_id in doc.tracks}
+    any_solo = bool(keep)
+    to = {t: {x.target_track_id for x in m.sends} | ({m.output} if m.output else set()) for t, m in doc.mix.items()} if keep else {}
+    for step in (lambda k: {x for t in k for x in to.get(t, ())}, lambda k: {t for t, v in to.items() if v & k}):
+        new = set(keep)
+        while new := step(new) - keep:
+            keep |= new
     out = {}
     for tid in doc.track_order:
         s = doc.mix.get(tid)
         gain, pan, mute, solo = (s.gain_db, s.pan, s.mute, s.solo) if s else (0.0, 0.0, False, False)
-        eff = mute or (any_solo and not solo)
+        eff = mute or (any_solo and tid not in keep)
         out[tid] = MixState(gain, pan, eff, mute, solo)
     return out
 

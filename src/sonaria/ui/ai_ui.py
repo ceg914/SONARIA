@@ -285,6 +285,9 @@ class AIController(QObject):
                     render_project(module, snap, root, RenderSettings(path=f, sample_rate=int(snap.timing.sample_rate), range="selection", start_tick=t.start_tick, end_tick=t.end_tick),
                                    cancel=_EitherCancel(threading.Event(), tok), **dirs)
                     tok.check()
+                    if not f.exists():                       # 음원이 없는 컴퓨터 등에서 렌더가 실패하면 음량을 맞추지 않고 들려준다
+                        out.append(None)
+                        continue
                     x, sr = sf.read(str(f), dtype="float32", always_2d=True)
                     out.append(loudness(x, sr, tok.check))
             return out

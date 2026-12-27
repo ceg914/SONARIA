@@ -58,7 +58,9 @@ add_library(sonaria_engine STATIC
   native/engine/backends.cpp
   native/engine/synth.cpp
   native/engine/engine.cpp
+  native/engine/engine_mix.cpp
   native/engine/effects.cpp
+  native/engine/effects_dsp.cpp
   native/engine/device.cpp)
 target_include_directories(sonaria_engine PUBLIC native/engine)
 set_target_properties(sonaria_engine PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD} CXX_STANDARD_REQUIRED ON)
@@ -172,6 +174,11 @@ if(SONARIA_BUILD_TESTS)
   target_link_libraries(test_effects PRIVATE sonaria_engine)
   add_test(NAME effects COMMAND test_effects)
 
+  # STEP 8: 버스·센드, 지연 보정, 믹싱 이펙터, 음량 측정
+  add_executable(test_mix native/tests/test_mix.cpp)
+  target_link_libraries(test_mix PRIVATE sonaria_engine)
+  add_test(NAME mix COMMAND test_mix)
+
   # ENGINE-S1(TD-71): 작업 스레드 진입·정지·해제의 순서
   add_executable(test_engine_shutdown native/tests/test_engine_shutdown.cpp)
   target_link_libraries(test_engine_shutdown PRIVATE sonaria_engine ${CMAKE_DL_LIBS})
@@ -184,7 +191,7 @@ if(SONARIA_BUILD_TESTS)
   add_test(NAME engine_concurrency COMMAND test_engine_concurrency)
   set_tests_properties(engine_concurrency PROPERTIES TIMEOUT 120)
 
-  set_target_properties(test_tempo_map test_engine_core test_compensation test_step2_engine test_effects
+  set_target_properties(test_tempo_map test_engine_core test_compensation test_step2_engine test_effects test_mix
                         test_engine_shutdown test_engine_concurrency PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD})
 
   # ASan 스트레스(S2A-10): 같은 체인 교체 시나리오를 AddressSanitizer로 빌드해 UAF·이중 해제를 잡는다.
@@ -201,7 +208,9 @@ if(SONARIA_BUILD_TESTS)
       native/engine/backends.cpp
       native/engine/synth.cpp
       native/engine/engine.cpp
+      native/engine/engine_mix.cpp
       native/engine/effects.cpp
+      native/engine/effects_dsp.cpp
       native/engine/device.cpp)
     target_include_directories(sonaria_engine_asan PUBLIC native/engine)
     set_target_properties(sonaria_engine_asan PROPERTIES CXX_STANDARD ${SONARIA_CXX_STANDARD} CXX_STANDARD_REQUIRED ON)

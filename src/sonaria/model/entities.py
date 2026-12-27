@@ -177,6 +177,7 @@ class AutomationLane(Frozen):
 class Send(Frozen):
     target_track_id: Id
     level_db: float = Field(default=-6.0, ge=-96.0, le=12.0)
+    pre_fader: bool = Field(default=False, exclude_if=lambda v: not v)  # 참이면 음량·팬·뮤트를 거치기 전 소리를 보낸다
 
 
 class EffectInstance(Frozen):
@@ -197,6 +198,7 @@ class ChannelStrip(Frozen):
     pan: float = Field(default=0.0, ge=-1.0, le=1.0)
     mute: bool = False
     solo: bool = False
+    output: Id | None = Field(default=None, exclude_if=lambda v: v is None)  # 소리를 모을 그룹 트랙. None이면 마스터
     sends: tuple[Send, ...] = ()
     insert_effects: tuple[EffectInstance, ...] = Field(default_factory=tuple, max_length=8)  # kMaxChainEffects
 

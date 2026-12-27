@@ -300,6 +300,7 @@ class AudioEngineService:
         self._click = None
         self._tempo_cache = self._events_cache = self._regions_cache = None
         self._automation_cache = []
+        self._routes_cache = []
         self._compiled_switches = {}
         self._events_end = None
         self._buffers.clear()
@@ -376,6 +377,7 @@ class AudioEngineService:
         for tid, (eid, key) in list(self._loaded.items()):
             tp = desired.get(tid)
             if tp is None or tp.spec.key() != key:
+                self._routes_cache = None  # 엔진이 그 트랙의 경로를 지웠으니 다시 보낸다
                 e.remove_track(eid)   # 비활성·삭제·악기 변경: 백엔드를 내린다(제어 스레드, 실시간 경로 밖)
                 del self._loaded[tid]
                 self._effect_cache.pop(eid, None)  # eid가 나중에 재사용되면 새 트랙 몫이라 체인을 다시 밀어야 함
@@ -501,6 +503,16 @@ class AudioEngineService:
                 lambda inst, name, val, eid=eid: e.set_track_effect_param(eid, inst, name, val),
                 lambda inst, on, eid=eid: e.set_track_effect_enabled(eid, inst, on))
             self._effect_cache[eid] = new_effects
+        routes = C.routes(src, self.track_index)
+        if routes != self._routes_cache:
+            struct = [(t, o, [(x[0], x[2]) for x in s]) for t, o, s in routes]
+            if self._routes_cache is not None and struct == [(t, o, [(x[0], x[2]) for x in s]) for t, o, s in self._routes_cache]:
+                for t, _o, sends in routes:                       # 양만 바뀌었으면 경로를 다시 만들지 않는다
+                    for to, db, _pre in sends:
+                        e.set_send_level(t, to, db)
+            else:
+                e.set_routing(routes)
+            self._routes_cache = routes
         e.set_master_gain_db(float(src.master.gain_db))
         self._sync_effect_chain(self._master_effect_cache, src.master.insert_effects,
                                e.set_master_effect_chain, e.set_master_effect_param, e.set_master_effect_enabled)
@@ -606,7 +618,8 @@ class AudioEngineService:
     def meters(self) -> dict:
         m = self.engine.meters()
         back = {eid: tid for tid, eid in self.track_index.items()}
-        return {"tracks": {back[eid]: v for eid, v in m["tracks"].items() if eid in back}, "master": m["master"]}
+        return {**m, "tracks": {back[eid]: v for eid, v in m["tracks"].items() if eid in back},
+                "rms": {back[eid]: v for eid, v in m["rms"].items() if eid in back}}
 
     @_uses_engine
     def stats(self) -> dict:

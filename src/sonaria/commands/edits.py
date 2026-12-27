@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from ..model.document import ProjectDocument, check_expression
+from ..model.document import ProjectDocument, check_expression, route_cycle
 from ..model.effects_registry import EFFECT_REGISTRY, MAX_CHAIN_EFFECTS, clamp_range
 from ..model.entities import ChannelStrip, Clip, EffectInstance, Instrument, Note, NoteExpression, ProjectMemory, Send, Timing, Track
 from ..model.timebase import MeterMap, TempoMap, TimeMapError
@@ -307,8 +307,9 @@ class DeleteTrack(Command):
         for lane_id in sorted(k for k, a in doc.automation.items() if a.track_id == tid):
             tx.put_in("automation", lane_id, None)
         for other_id, s in sorted(doc.mix.items()):
-            if other_id != tid and any(snd.target_track_id == tid for snd in s.sends):
-                tx.put_in("mix", other_id, s.model_copy(update={"sends": tuple(x for x in s.sends if x.target_track_id != tid)}))
+            if other_id != tid and (s.output == tid or any(snd.target_track_id == tid for snd in s.sends)):
+                tx.put_in("mix", other_id, s.model_copy(update={"sends": tuple(x for x in s.sends if x.target_track_id != tid),
+                                                                "output": None if s.output == tid else s.output}))
         if tid in doc.mix:
             tx.put_in("mix", tid, None)
         st = doc.extensions.composition
@@ -410,36 +411,21 @@ class SetChannelStrip(Command):
         tx.put_in("mix", self.track_id, self._new(doc))
 
 
-def send_cycle(doc: ProjectDocument, extra: tuple[str, str] | None = None) -> bool:
-    """보내기 경로가 자기에게 돌아오는가. extra는 (보내는 트랙, 받는 트랙) 하나를 더해 본다."""
-    out = {t: {s.target_track_id for s in m.sends} for t, m in doc.mix.items()}
-    if extra:
-        out.setdefault(extra[0], set()).add(extra[1])
-    left = {t: len([1 for v in out.values() if t in v]) for t in set(out) | {x for v in out.values() for x in v}}
-    ready = [t for t, n in left.items() if n == 0]
-    seen = 0
-    while ready:
-        t = ready.pop()
-        seen += 1
-        for x in out.get(t, ()):
-            left[x] -= 1
-            if left[x] == 0:
-                ready.append(x)
-    return seen < len(left)
+send_cycle = route_cycle
 
 
 class SetSend(Command):
-    """리턴 트랙으로 보내는 양. 소리에 연결하는 일은 STEP 8이다. 되돌아오는 경로는 만들지 못하게 막는다."""
+    """리턴 트랙으로 보내는 양. None이면 보내기를 없앤다. 되돌아오는 경로는 만들지 못하게 막는다."""
     label_key = "cmd.set_send"
 
-    def __init__(self, track_id: str, target_id: str, level_db: float | None):
-        self.track_id, self.target_id, self.level_db = track_id, target_id, level_db
+    def __init__(self, track_id: str, target_id: str, level_db: float | None, pre_fader: bool = False):
+        self.track_id, self.target_id, self.level_db, self.pre_fader = track_id, target_id, level_db, pre_fader
 
     def _new(self, doc) -> ChannelStrip:
         cur = doc.mix.get(self.track_id) or ChannelStrip(track_id=self.track_id)
         rest = [s for s in cur.sends if s.target_track_id != self.target_id]
         if self.level_db is not None:
-            rest.append(Send(target_track_id=self.target_id, level_db=self.level_db))
+            rest.append(Send(target_track_id=self.target_id, level_db=self.level_db, pre_fader=self.pre_fader))
         return ChannelStrip.model_validate({**cur.model_dump(), "sends": [s.model_dump() for s in rest]})
 
     def validate(self, doc, policy):
@@ -458,6 +444,28 @@ class SetSend(Command):
 
     def run(self, doc, tx: Tx):
         tx.put_in("mix", self.track_id, self._new(doc))
+
+
+class SetOutput(Command):
+    """트랙의 소리를 그룹 트랙에 모은다. None이면 마스터로 바로 보낸다."""
+    label_key = "cmd.set_output"
+
+    def __init__(self, track_id: str, group_id: str | None):
+        self.track_id, self.group_id = track_id, group_id
+
+    def validate(self, doc, policy):
+        for i in (self.track_id, self.group_id):
+            if i is not None and i not in doc.tracks:
+                return [("error.cmd.track_missing", {"id": i})]
+        if self.group_id is not None and doc.tracks[self.group_id].kind != "group":
+            return [("error.cmd.output_target", {})]
+        if self.group_id is not None and send_cycle(doc, (self.track_id, self.group_id)):
+            return [("error.cmd.send_cycle", {})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        cur = doc.mix.get(self.track_id) or ChannelStrip(track_id=self.track_id)
+        tx.put_in("mix", self.track_id, cur.model_copy(update={"output": self.group_id}))
 
 
 class SetMemory(Command):

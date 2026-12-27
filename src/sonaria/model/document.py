@@ -484,6 +484,23 @@ def _check_insert_effects(effects) -> list[tuple[str, dict]]:
     return P
 
 
+def route_cycle(doc, extra: tuple[str, str] | None = None) -> bool:
+    """보내기와 그룹 출력이 자기에게 돌아오는가. extra는 (보내는 트랙, 받는 트랙) 하나를 더해 본다."""
+    out = {t: {s.target_track_id for s in m.sends} | ({m.output} if m.output else set()) for t, m in doc.mix.items()}
+    if extra:
+        out.setdefault(extra[0], set()).add(extra[1])
+    left = {t: len([1 for v in out.values() if t in v]) for t in set(out) | {x for v in out.values() for x in v}}
+    ready, seen = [t for t, n in left.items() if n == 0], 0
+    while ready:
+        t = ready.pop()
+        seen += 1
+        for x in out.get(t, ()):
+            left[x] -= 1
+            if left[x] == 0:
+                ready.append(x)
+    return seen < len(left)
+
+
 def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
     """문서 전체 교차 검증. 문제 목록(문자열 키, 매개변수)을 돌려준다."""
     P: list[tuple[str, dict]] = []
@@ -532,7 +549,11 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
             tgt = doc.tracks.get(snd.target_track_id)
             if tgt is None or tgt.kind != "return":
                 P.append(("error.model.ref_missing", {"what": "return", "id": snd.target_track_id}))
+        if s.output is not None and (s.output not in doc.tracks or doc.tracks[s.output].kind != "group"):
+            P.append(("error.model.ref_missing", {"what": "group", "id": s.output}))
         P += _check_insert_effects(s.insert_effects)
+    if route_cycle(doc):
+        P.append(("error.cmd.send_cycle", {}))
     P += _check_insert_effects(doc.master.insert_effects)
     for a in doc.automation.values():
         if a.track_id not in doc.tracks:

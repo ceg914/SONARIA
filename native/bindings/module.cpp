@@ -312,6 +312,29 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
              },
              py::arg("track"), py::arg("table"), py::arg("enabled") = true, py::arg("controller_shift") = -1)
         // ---- 인서트 이펙터 체인(STEP 2 ADDENDUM). spec: [(type_id, instance_id), ...] 순서가 처리 순서.
+        // ---- 버스·센드(STEP 8). routes: [(track, output 또는 -1, [(target, dB, 페이더 앞인가), ...]), ...]
+        .def("set_routing",
+             [](PyEngine& p, const std::vector<std::tuple<int, int, std::vector<std::tuple<int, float, bool>>>>& routes) {
+                 std::vector<Engine::RouteSpec> v;
+                 for (const auto& [track, output, sends] : routes) {
+                     Engine::RouteSpec s{track, output, {}};
+                     for (const auto& [target, db, pre] : sends) s.sends.push_back({target, db, pre});
+                     v.push_back(std::move(s));
+                 }
+                 py::gil_scoped_release r;
+                 p.e()->setRouting(v);
+             })
+        .def("set_send_level", [](PyEngine& p, int track, int target, float db) { py::gil_scoped_release r; return p.e()->setSendLevel(track, target, db); })
+        .def_property_readonly("output_latency", [](PyEngine& p) { py::gil_scoped_release r; return p.e()->outputLatency(); })
+        .def("track_latency", [](PyEngine& p, int id) { py::gil_scoped_release r; return p.e()->trackLatency(id); })
+        .def("take_reduction", [](PyEngine& p, int id, const std::string& inst) { py::gil_scoped_release r; return p.e()->takeReduction(id, inst); })
+        .def("set_effect_resource",
+             [](PyEngine& p, int id, const std::string& inst, py::array_t<float, py::array::c_style | py::array::forcecast> data) {
+                 if (data.ndim() != 2 || data.shape(1) != 2) throw std::invalid_argument("응답은 (프레임, 2) 모양이어야 합니다");
+                 std::vector<float> v(data.data(), data.data() + data.size());
+                 py::gil_scoped_release r;
+                 return p.e()->setEffectResource(id, inst, v);
+             })
         .def("set_track_effect_chain",
              [](PyEngine& p, int id, const std::vector<std::pair<std::string, std::string>>& spec) {
                  std::vector<EffectSpec> v;
@@ -474,6 +497,13 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                  py::dict d;
                  d["tracks"] = tracks;
                  d["master"] = py::make_tuple(m.masterL, m.masterR);
+                 py::dict rms;
+                 for (int i = 0; i < kMaxTracks; ++i)
+                     if (m.present[i]) rms[py::int_(i)] = m.trackRms[i];
+                 d["rms"] = rms;
+                 d["master_rms"] = m.masterRms;
+                 d["true_peak"] = m.masterTruePeak;
+                 d["loudness_blocks"] = m.loudness;
                  return d;
              })
         .def("load_audio_buffer",
@@ -518,8 +548,15 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                      auto t = item.cast<py::tuple>();
                      if (t.size() != 4) throw std::invalid_argument("자동화는 (track, parameter, linear, points) 형식이어야 합니다");
                      const auto what = t[1].cast<std::string>();
-                     if (what != "gain_db" && what != "pan") throw std::invalid_argument("지원하지 않는 자동화 대상: " + what);
                      Engine::AutomationSpec a;
+                     if (what.starts_with("fx:")) { // "fx:<인스턴스>:<파라미터>"
+                         const auto k = what.rfind(':');
+                         if (k <= 3) throw std::invalid_argument("이펙터 자동화 대상이 올바르지 않습니다: " + what);
+                         a.inst = what.substr(3, k - 3);
+                         a.param = what.substr(k + 1);
+                     } else if (what != "gain_db" && what != "pan") {
+                         throw std::invalid_argument("지원하지 않는 자동화 대상: " + what);
+                     }
                      a.track = t[0].cast<int>();
                      a.pan = what == "pan";
                      a.linear = t[2].cast<bool>();
