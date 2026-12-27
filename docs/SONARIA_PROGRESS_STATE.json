@@ -3,7 +3,7 @@
  "updated": "2026-12-27",
  "branch": "claude/great-goodall-dmc1fl",
  "start_commit": "4229485",
- "last_verified_commit": "abf8dd5",
+ "last_verified_commit": "dd04954",
  "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
  "items": {
   "E-01": "BLOCKED",
@@ -30,8 +30,8 @@
   "3-12": "PARTIAL(38종만)",
   "3-13": "BLOCKED",
   "3-14": "PENDING_APPROVAL",
-  "STEP-4": "PARTIAL",
-  "STEP-5": "NOT_RUN",
+  "STEP-4": "PASS(계획표 4-01~4-09)",
+  "STEP-5": "PARTIAL",
   "STEP-6": "NOT_RUN",
   "STEP-7": "NOT_RUN",
   "STEP-8": "NOT_RUN",
@@ -45,10 +45,21 @@
   "4-03": "PASS",
   "4-04": "PASS(계단식 템포)",
   "4-05": "PASS(가로 확대만)",
-  "4-06": "PASS(음계 잠금은 새 음에만)",
-  "4-07": "NOT_RUN",
+  "4-06": "PASS",
+  "4-07": "PASS",
   "4-08": "PASS",
-  "4-09": "NOT_RUN"
+  "4-09": "PASS",
+  "5-01": "PASS(FluidSynth로 확인)",
+  "5-02": "PASS",
+  "5-03": "PASS",
+  "5-04": "PASS",
+  "5-05": "NOT_RUN",
+  "5-06": "NOT_RUN",
+  "5-07": "NOT_RUN",
+  "5-08": "NOT_RUN",
+  "5-09": "NOT_RUN",
+  "5-10": "NOT_RUN",
+  "5-11": "NOT_RUN"
  },
  "new_failures": [],
  "known_failures": {
@@ -65,19 +76,19 @@
   ]
  },
  "next": {
-  "item": "4-07",
-  "what": "드럼 패턴 편집기와 기타·베이스 프렛보드. 이어서 4-09(인스펙터 편집), STEP 5",
+  "item": "5-05",
+  "what": "새 엔진 코드의 TSan·UBSan과 24개 렌더 비교, 이어서 아티큘레이션(5-05), 휴머나이즈(5-06), 자동화(5-07)",
   "first_command": "gh api \"repos/ceg914/sonaria/actions/runs?branch=claude/great-goodall-dmc1fl&per_page=2\""
  },
  "usage": {
-  "new_tokens_measured": 347208,
+  "new_tokens_measured": 342311,
   "limits": {
    "target": 250000,
    "stop": 350000,
    "cap": 450000
   },
   "cap_exceeded_by": 0,
-  "stop_reason": "목표를 넘었고 4-07을 검증까지 마치면 중단선을 넘는다",
+  "stop_reason": "목표를 넘었고 다음 항목을 검증까지 마치면 중단선을 넘는다",
   "previous_sessions": [
    {
     "new_tokens_measured": 575447,
@@ -100,11 +111,21 @@
      "cap": 450000
     },
     "stop_reason": "목표를 넘었고 팩 설치를 검증까지 마치면 중단선을 넘는다"
+   },
+   {
+    "new_tokens_measured": 347208,
+    "limits": {
+     "target": 250000,
+     "stop": 350000,
+     "cap": 450000
+    },
+    "cap_exceeded_by": 0,
+    "stop_reason": "목표를 넘었고 4-07을 검증까지 마치면 중단선을 넘는다"
    }
   ]
  },
  "verification": {
-  "linux_local": "STEP 0~4 통과. S2-09a만 실패",
-  "ci": "이 커밋의 CI 결과는 보지 못했다. 마지막으로 확인한 CI는 709f61c"
+  "linux_local": "dd04954: STEP 0~5 통과. S2-09a만 실패",
+  "ci": "dd04954의 CI는 보지 못했다. 마지막으로 확인한 CI는 d7d7619이고 실패는 이전 목록과 같다"
  }
 }

@@ -1,8 +1,28 @@
 # SONARIA 잔여 작업 보고서
 
-2026-12-27, 셋째 세션까지. STEP 4는 드럼 편집기와 프렛보드(4-07), 인스펙터 편집(4-09)만 남았다. STEP 5~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다.
+2026-12-27, 넷째 세션까지. STEP 4는 계획표의 9개 항목이 모두 PASS다. STEP 5는 11개 가운데 4개가 PASS다. STEP 6~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다.
 
-요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`에 있다.
+요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`에 있다.
+
+## 넷째 세션의 결과
+
+- 더한 것: 드럼 스텝 편집기, 타브·프렛보드와 튜닝, 인스펙터 편집, 옮길 때의 음계 잠금, 클립의 CC·피치 벤드 레인, 엔진의 컨트롤러 값 맞추기, CC·벤드 MIDI 왕복.
+- 새 기능의 결함 두 개를 시험이 찾아 고쳤다. 재생 중 벤드 레인을 지우면 음이 올라간 채로 남았고, 인스펙터가 피아노 롤의 크기를 흔들었다.
+- 닫은 부채: TD-54, 85, 86. 더한 부채: TD-87(벤드 폭), TD-88(드럼 행 이름).
+- 마지막으로 검증한 코드 커밋은 dd04954다(Linux 로컬). **이 커밋의 CI 결과는 보지 못했다.** 새 기능은 Windows에서 아직 확인하지 못했다.
+
+| 묶음 | Linux 로컬(dd04954) | Linux CI(d7d7619) | Windows CI(d7d7619) |
+|---|---|---|---|
+| CTest | 11/11 | 11/11 | 8/8 |
+| STEP 0 | 24 통과 | 17 통과, 1 실패, 6 건너뜀 | 9 통과(일부 파일만) |
+| STEP 1 | 39 통과 | 39 통과 | 39 통과 |
+| STEP 2(벤치 제외) | 97 통과, 1 실패, 1 건너뜀 | 96 통과, 2 실패, 1 건너뜀 | 92 통과, 4 실패, 3 건너뜀 |
+| STEP 3~5 | 123 통과 | 106 통과(STEP 3·4) | 106 통과(STEP 3·4) |
+
+- d7d7619는 앞 세션의 코드(abf8dd5)다. CI 실패는 Linux가 T17-R1, S2-09a, S2A-01, Windows가 S2-09a, S2-09d, S2A-01, S2A-13으로 이전 목록과 같다. 로컬 실패는 S2-09a(TD-25)뿐이다.
+- S2-11h는 편집 p95 12.9 ms, 최대 15.9 ms로 통과했다(기준 30, 250 ms). 앞 세션의 28.0, 23.3 ms와 컨테이너가 달라 빨라졌다고 읽지 않는다. 나머지 STEP 2 벤치 5개는 이번에 돌리지 않았다.
+- 엔진 소스를 고쳤다. ASan 시험은 CTest로 통과했고 TSan과 UBSan은 돌리지 않았다. 24개 렌더 비교도 다시 하지 않았다.
+- CC와 벤드의 소리는 FluidSynth로만 쟀다.
 
 ## 셋째 세션의 결과
 
@@ -102,6 +122,7 @@ Linux VM 4코어, null 장치, Release. b298069, 3d8eb7e, 이번 HEAD를 같은 
 ## 다시 시작하기
 
 1. 브랜치 `claude/great-goodall-dmc1fl`에서 `SONARIA_PROGRESS_STATE.json`을 읽는다.
-2. `.github/workflows/sonaria-linux.yml` 순서로 빌드하고 `python -m pytest tests/step3 tests/step4`가 통과하는지 본다.
-3. 마지막 커밋의 Linux·Windows CI 결과를 확인하고, 새 실패가 있으면 먼저 고친다.
-4. 계획표의 4-07(드럼 편집기, 프렛보드)부터 이어 간다.
+2. dd04954의 Linux·Windows CI 결과를 확인하고, 새 실패가 있으면 먼저 고친다.
+3. `.github/workflows/sonaria-linux.yml` 순서로 빌드하고 `python -m pytest tests/step3 tests/step4 tests/step5`가 통과하는지 본다.
+4. TSan·UBSan과 24개 렌더 비교를 돌린다. 이번 엔진 수정을 확인하지 못한 부분이다.
+5. 계획표의 5-05(아티큘레이션)부터 이어 간다.

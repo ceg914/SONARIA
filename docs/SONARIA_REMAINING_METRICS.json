@@ -682,6 +682,36 @@
    "verdict": "PASS",
    "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
    "note": "마지막 커밋과 보고 전"
+  },
+  {
+   "id": "s2_11h_edit_p95_session4",
+   "unit": "ms",
+   "samples": 148,
+   "baseline": 30,
+   "value": 12.9,
+   "verdict": "PASS",
+   "evidence": "docs/step4_evidence/S2-11h_session4.json",
+   "note": "최대 15.9. 앞 세션과 컨테이너가 다르다"
+  },
+  {
+   "id": "pytest_step3_5",
+   "unit": "tests",
+   "samples": 123,
+   "baseline": null,
+   "value": 123,
+   "verdict": "PASS",
+   "evidence": "tests/step3, tests/step4, tests/step5",
+   "note": "dd04954, Linux 로컬"
+  },
+  {
+   "id": "usage_new_tokens_session4",
+   "unit": "tokens",
+   "samples": 1,
+   "baseline": 450000,
+   "value": 342311,
+   "verdict": "PASS",
+   "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
+   "note": "마지막 기록과 보고 전. 목표와 비교하면 92,311 초과"
   }
  ]
 }
