@@ -20,6 +20,12 @@ set(ENABLE_LTO OFF CACHE BOOL "" FORCE)
 # 소스를 고치지 않고, sfizz에 들어 있는 cxxopts를 "시스템 cxxopts"로 지정해 ALIAS가 한 번만 생기게 한다.
 set(SFIZZ_USE_SYSTEM_CXXOPTS ON CACHE BOOL "" FORCE)
 set(CXXOPTS_INCLUDE_DIR "${SONARIA_SFIZZ_SOURCE_DIR}/external/cxxopts" CACHE PATH "" FORCE)
+# Windows의 std::filesystem은 좁은 문자열 경로를 ANSI 코드 페이지로 읽어 한글 경로의 SFZ와 샘플을 열지 못한다(Windows CI,
+# STEP 3에서 확인). sfizz에 들어 있는 ghc::filesystem은 UTF-8로 읽는다. ghc/fs_std.hpp가 std 대신 ghc를 고르는 조건은 이
+# 매크로뿐이고, sfizz의 모든 대상과 아래 대상이 같은 구현을 쓰도록 디렉터리 전체에 건다. 소스는 고치지 않는다.
+if(WIN32)
+  add_compile_definitions(__MAC_OS_X_VERSION_MIN_REQUIRED=101400)
+endif()
 add_subdirectory(${SONARIA_SFIZZ_SOURCE_DIR} ${CMAKE_BINARY_DIR}/sfizz EXCLUDE_FROM_ALL)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../../cmake/SonariaSfizzPatch.cmake)
 sonaria_patch_sfizz_filepool()

@@ -25,7 +25,7 @@ def build() -> dict:
     for d, name in NAMES.items():
         base = ROOT / "docs" / "ike" / d
         src = base / (f"{d}_approved.json" if d != "flute" else "flute_release.json")
-        raw = src.read_bytes()
+        raw = src.read_bytes().replace(b"\r\n", b"\n")  # Windows에서 받은 사본도 같은 해시가 되게 한다
         j = json.loads(raw)
         app = j["application"]
 
@@ -54,7 +54,7 @@ def main() -> int:
     text = json.dumps(build(), ensure_ascii=False, indent=1) + "\n"
     if "--check" in sys.argv:
         same = OUT.is_file() and OUT.read_text(encoding="utf-8") == text
-        print("일치" if same else "다시 만들어야 함")
+        print("ok" if same else "stale")
         return 0 if same else 1
     OUT.write_text(text, encoding="utf-8", newline="\n")
     return 0

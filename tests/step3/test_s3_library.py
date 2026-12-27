@@ -136,6 +136,23 @@ def test_folder_cancel_and_damaged_index(tmp_path):
     assert again.recovered is not None and again.recovered.is_file() and again.search() == []
 
 
+@pytest.mark.parametrize("kind", ["fluidsynth", "sfizz"])
+def test_korean_path_makes_sound(tmp_path, native, kind):
+    """한글·공백이 든 폴더, 파일, 샘플 이름. Windows CI에서 sfizz가 열지 못한 것을 고쳤다."""
+    import numpy as np
+
+    p = _sfz(tmp_path / "한글 음원")
+    if kind == "fluidsynth":
+        p = p.with_name("시험 음색.sf2")
+        shutil.copy(synth_instruments()["sf2"], p)
+    prog = scan_file(p).patches[0]
+    e = native.Engine(48000.0, 4096, 960)
+    t = e.add_track("t", kind, str(p), prog.bank, prog.program, 16, True, "standard")
+    e.set_events([(0, t, "on", 0, 60, 100), (960, t, "off", 0, 60, 0)])
+    x = e.render_from(0, 24000, 256)
+    assert e.shutdown() and np.abs(x).max() > 1e-3
+
+
 # ---------------------------------------------------------------- 지식과 모드
 def test_knowledge_matches_approved_release():
     p = subprocess.run([sys.executable, str(ROOT / "tools" / "build_instrument_knowledge.py"), "--check"], capture_output=True)
