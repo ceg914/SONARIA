@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
 
 from ..core.errors import ValidationFailed
 from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, CompositionState, LibraryState, LoopRange,
-                       Marker, Master, Note, NoteExpression, ProjectInfo, Timing, Track)
+                       Marker, Master, Note, NoteExpression, ProjectInfo, ProjectMemory, Timing, Track)
 from .effects_registry import clamp_range
 from .timebase import MeterMap, TempoMap, TimeMapError
 
@@ -97,6 +97,8 @@ def _extensions_json(ext: Extensions) -> dict:
         d.pop("library")  # 쓰지 않은 프로젝트의 파일은 STEP 2와 바이트까지 같다
     if ext.composition == CompositionState():
         d.pop("composition")
+    if ext.memory == ProjectMemory():
+        d.pop("memory")
     return d
 
 

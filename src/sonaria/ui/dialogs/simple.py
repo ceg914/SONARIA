@@ -144,7 +144,8 @@ class TextDialog(QDialog):
 
 
 class HistoryDialog(QDialog):
-    def __init__(self, entries, parent=None):
+    def __init__(self, entries, parent=None, saved=()):
+        """entries: 아직 저장하지 않은 편집. saved: 파일에 남은 내역(storage/edit_log.py)."""
         super().__init__(parent)
         self.setWindowTitle(tr("dialog.history"))
         self.resize(560, 420)
@@ -154,8 +155,15 @@ class HistoryDialog(QDialog):
             when = time.strftime("%H:%M:%S", time.localtime(e.at))
             self.list.addItem(tr("history.item", seq=e.seq, time=when, action=tr(f"history.action.{e.action}"),
                                  label=tr(e.label_key, **e.label_params)))
+        for n, d in reversed(list(enumerate(saved, 1))):
+            try:
+                label = tr(d["label"], **d["params"])
+            except (KeyError, IndexError, ValueError):
+                label = d["label"]
+            self.list.addItem(tr("history.saved_item", seq=n, time=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(d["at"])),
+                                 action=tr(f"history.action.{d['action']}"), label=label))
         lay.addWidget(self.list, 1)
-        if not entries:
+        if not entries and not saved:
             lay.addWidget(QLabel(tr("history.empty")))
         close = QPushButton(tr("button.close"))
         close.clicked.connect(self.accept)

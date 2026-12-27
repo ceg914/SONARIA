@@ -310,6 +310,14 @@ class CompositionState(Frozen):
         default_factory=dict, exclude_if=lambda v: not v)
 
 
+class ProjectMemory(Frozen):
+    """프로젝트 기억(STEP 7). 사용자가 적고 고치는 글이다. AI 요청에 넣을지는 요청할 때 고른다."""
+    summary: str = Field(default="", max_length=4000)     # 곡 요약
+    purpose: str = Field(default="", max_length=4000)     # 세계관·작곡 목적
+    constraints: tuple[Annotated[str, Field(min_length=1, max_length=500)], ...] = Field(default=(), max_length=50)
+    themes: tuple[Annotated[str, Field(min_length=1, max_length=500)], ...] = Field(default=(), max_length=50)
+
+
 class Extensions(Frozen):
     branches: tuple[Branch, ...] = ()
     active_branch_id: Id | None = None
@@ -317,6 +325,7 @@ class Extensions(Frozen):
     game: GameMetadata = GameMetadata()
     library: LibraryState = LibraryState()
     composition: CompositionState = CompositionState()
+    memory: ProjectMemory = ProjectMemory()
 
 
 # ---------------------------------------------------------------- 작업 공간(STEP 9 확장)

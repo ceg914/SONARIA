@@ -10,12 +10,21 @@ _KEY_PATTERNS = [
     re.compile(r"sk-ant-[A-Za-z0-9_\-]{8,}"),
     re.compile(r"sk-[A-Za-z0-9_\-]{16,}"),
     re.compile(r"AIza[0-9A-Za-z_\-]{20,}"),
-    re.compile(r"(?i)(api[_-]?key|authorization|x-goog-api-key)(\s*[:=]\s*)(\"?)[^\s\"',]+"),
+    re.compile(r"(?i)(api[_-]?key|authorization|x-goog-api-key)(\s*[:=]\s*)(\"?)(?:(?:Bearer|Basic|Token)\s+)?[^\s\"',]+"),
 ]
+_secrets: set[str] = set()
+
+
+def register_secret(value: str) -> None:
+    """이 실행에서 쓴 키. 형태를 모르는 키도 로그에서 가린다. 값은 메모리에만 있다."""
+    if len(value) >= 6:
+        _secrets.add(value)
 
 
 def mask(text: str) -> str:
     out = text
+    for v in _secrets:
+        out = out.replace(v, "[가린 키]")
     for p in _KEY_PATTERNS[:3]:
         out = p.sub("[가린 키]", out)
     out = _KEY_PATTERNS[3].sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}[가린 값]", out)

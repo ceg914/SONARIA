@@ -4,3 +4,5 @@ pydantic==2.13.5
 # STEP 2: 렌더·오디오 클립(배열 처리, WAV/FLAC 읽기·쓰기). MP3·OGG는 외부 FFmpeg 실행 파일을 쓴다
 numpy==2.5.3
 soundfile==0.14.0
+# STEP 7: API 키를 운영체제 자격 증명 저장소(Windows 자격 증명 관리자)에 둔다. MIT
+keyring==25.7.0

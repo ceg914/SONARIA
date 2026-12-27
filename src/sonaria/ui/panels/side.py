@@ -283,6 +283,8 @@ class InspectorPanel(QWidget):
 
 
 class AIPanel(QWidget):
+    open_requested = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         lay = QVBoxLayout(self)
@@ -290,11 +292,12 @@ class AIPanel(QWidget):
         title = QLabel(tr("ai.title"))
         title.setObjectName("title")
         lay.addWidget(title)
-        lay.addWidget(planned_label(7, "ai.feature"))
         info = QLabel(tr("ai.policy"))
         info.setWordWrap(True)
         info.setObjectName("muted")
         lay.addWidget(info)
-        for key in ("ai.mode.teacher", "ai.mode.performer", "ai.mode.arranger", "ai.mode.composer", "ai.mode.director"):
-            lay.addWidget(planned_button(7, key))
+        self.button = QPushButton(tr("ai.button.open"))
+        self.button.setEnabled(False)
+        self.button.clicked.connect(lambda _=False: self.open_requested.emit())
+        lay.addWidget(self.button)
         lay.addStretch(1)

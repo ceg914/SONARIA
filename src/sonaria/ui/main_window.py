@@ -31,6 +31,7 @@ from .actions import ACTIONS, spec
 from .audio_ui import AudioController
 from .editor_ui import EditorController
 from .library_ui import LibraryController
+from .ai_ui import AIController
 from .analysis_ui import AnalysisController
 from .midi_ui import MidiController
 from .context import AppContext
@@ -74,6 +75,7 @@ class MainWindow(QMainWindow):
         self.editor = EditorController(self)
         self.midi = MidiController(self)
         self.analysis = AnalysisController(self)
+        self.ai_ui = AIController(self)
         self._build_central()
         self._build_docks()
         self._build_actions()
@@ -141,6 +143,7 @@ class MainWindow(QMainWindow):
         self.inspector.edit_requested.connect(self.run_command)
         self.inspector.message.connect(lambda m: self.statusBar().showMessage(m, 6000))
         self.ai = AIPanel()
+        self.ai.open_requested.connect(lambda: self.ai_ui.show())
         self.mixer = MixerPanel(self.ctx.palette)
         self.mixer.changed.connect(lambda tid, f, v, c: self.audio.mixer_changed(tid, f, v, c))
         self.keyboard = KeyboardPanel(self.ctx.palette)
@@ -279,7 +282,7 @@ class MainWindow(QMainWindow):
         A("tools.engine_test", self.engine_test)
         A("tools.engine_timecheck", self.engine_timecheck)
         A("tools.library_manager", lambda: self.library_ui.show())
-        A("tools.ai")
+        A("tools.ai", lambda: self.ai_ui.show())
         A("help.about", self.show_about)
         for aid in ("edit.delete", "edit.select_all"):  # 피아노 롤에 초점이 있을 때만 동작
             a = self.actions_[aid]
@@ -469,6 +472,8 @@ class MainWindow(QMainWindow):
         self.mixer.set_document(doc)
         self.audio.on_session(s)
         self.analysis.on_session()
+        self.ai_ui.on_session()
+        self.ai.button.setEnabled(s is not None)
         self.inspector.show_selection(doc, None, None, [])
         self.stack.setCurrentWidget(self.split if s else self.start)
         self.start.set_recent(self.ctx.settings.data.recent_projects)
@@ -506,7 +511,7 @@ class MainWindow(QMainWindow):
         has = s is not None
         busy = self._saving or self._loading
         a = self.actions_
-        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.import_audio", "file.export_midi", "tools.analysis"):
+        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.import_audio", "file.export_midi", "tools.analysis", "tools.ai"):
             a[aid].setEnabled(has and not busy)
         for aid in ("file.new", "file.open", "file.sample"):
             a[aid].setEnabled(not busy)
@@ -612,6 +617,7 @@ class MainWindow(QMainWindow):
             self.timeline.canvas.set_loop(self.session.doc.loop, self.audio.loop_enabled)
         self.audio.doc_changed(cs)
         self.analysis.on_doc_changed()
+        self.ai_ui.on_doc_changed()
         self._update_position()
         self._update_edit_actions()
 
@@ -1121,7 +1127,9 @@ class MainWindow(QMainWindow):
 
     def show_history(self):
         if self.session:
-            HistoryDialog(self.session.history.entries, self).exec()
+            saved = self.session.edit_log.read()
+            fresh = [e for e in self.session.history.entries if e.seq > self.session.history.logged_seq]
+            HistoryDialog(fresh, self, saved).exec()
 
     def diagnostics_text(self) -> str:
         extra = {"log_file": self.ctx.log_file}

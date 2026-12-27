@@ -7,7 +7,7 @@
     revisions/<세대>/        파일 조각 11개 + meta.json(조각별 SHA-256)
     autosave/<세대>/, autosave/latest.json   자동 저장(본 세대와 분리)
     recovery/                손상 세대 사본(원본은 지우지 않음)
-    assets/ analysis/ exports/ ai_history/ branches/   (해당 STEP에서 사용)
+    assets/ analysis/ exports/ ai_history/(edits.jsonl 변경 내역, p-<ID>.json 제안) branches/(아직 안 씀)
 
 저장 순서(어디서 멈춰도 마지막 유효 세대가 남는다):
   1) revisions/.tmp-<세대>/에 조각·meta.json 쓰기(fsync)  2) 디렉터리 이름 바꾸기

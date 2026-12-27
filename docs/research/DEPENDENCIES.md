@@ -32,7 +32,7 @@
 | soundfile | 0.14.0 | BSD-3-Clause | WAV 읽기 검증 |
 | mido | 1.3.3 | MIT | MIDI fixture |
 | pyloudnorm | 0.2.0 | MIT(메타데이터 미표시) | 음압 교차 확인 |
-| keyring | 25.7.0 | MIT(메타데이터 미표시) | Windows 자격 증명 저장소 접근(미검증) |
+| keyring | 25.7.0 | MIT(메타데이터 미표시) | 앱 의존성(STEP 7). Windows 자격 증명 저장소 접근(실기기 미검증) |
 | sf2utils | 1.0.0 | **GPLv3+** | SF2 zone 분석(시험 도구 전용, 배포물에 넣지 않음) |
 | pytest | 9.1.1 | MIT | 시험 |
 

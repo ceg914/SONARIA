@@ -62,6 +62,7 @@ class AudioController(QObject):
         self.ctx = window.ctx
         self.service: AudioEngineService | None = None
         self.module = None
+        self.branch = None
         self.loop_enabled = False
         self.service_event.connect(self._on_event)
         self.ui_timer = QTimer(self)
@@ -141,6 +142,7 @@ class AudioController(QObject):
             self.loop_enabled = False
             return
         self.loop_enabled = False
+        self.branch = None
         self._shown_tick = None
         self.service.set_loop(0, 0, False)
         self.service.load_project(session.doc.snapshot(), session.root)
@@ -158,8 +160,18 @@ class AudioController(QObject):
                 self._cs.merge(cs)
             self.sync_timer.start()
 
+    def set_branch(self, snap) -> None:
+        """AI 제안을 적용한 스냅샷을 원본 대신 들려준다. None이면 원본. 내보내기는 늘 원본을 쓴다."""
+        self.branch = snap
+        self._cs_full = True
+        self._push_update()
+
     @Slot()
     def _push_update(self) -> None:
+        if self.branch is not None and self.service is not None and self.w.session is not None:
+            self._cs, self._cs_full = None, True          # 원본으로 돌아올 때 전체를 다시 넘긴다
+            self.service.update(self.branch, None, None)
+            return
         cs, self._cs = (None if self._cs_full else self._cs), None
         self._cs_full = False
         if self.service is None or self.w.session is None:

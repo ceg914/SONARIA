@@ -15,6 +15,7 @@ from ..commands.base import CommandHistory
 from ..core.errors import StorageError
 from ..model.document import ProjectDocument, Snapshot, new_document
 from ..model.entities import new_id
+from .edit_log import EditLog
 from .lock import ProjectLock
 from .migrations import is_legacy_v0, migrate_v0
 from .resources import MissingResource, check_resources
@@ -51,6 +52,7 @@ class ProjectSession:
         self.last_saved_at: float | None = None
         self.last_autosave_at: float | None = None
         self.last_autosave_version: int = -1
+        self.edit_log = EditLog(self.root / "ai_history" / "edits.jsonl")
 
     # ---- 만들기·열기
     @classmethod
@@ -124,6 +126,7 @@ class ProjectSession:
         self.doc = doc
         self.history = CommandHistory(doc, limit=self.history.limit)
         self.history.mark_unsaved()
+        self.history.note("restore", "history.autosave")   # 자동 저장본까지의 편집 내역은 남아 있지 않다
         return ptr
 
     # ---- 저장
@@ -140,6 +143,7 @@ class ProjectSession:
         self.current_revision = rev
         self.last_saved_at = time.time()
         self.history._saved_token = token
+        self.edit_log.flush(self.history, snap.version, rev)
         try:
             self.store.clear_autosave()
         except OSError:
@@ -178,7 +182,7 @@ class ProjectSession:
         doc = ProjectDocument.from_parts(parts)
         store = ProjectStore(target, self.store.revisions_keep)
         store.init_dirs()
-        for sub in ("assets", "analysis"):
+        for sub in ("assets", "analysis", "ai_history"):
             src = self.root / sub
             if src.is_dir() and any(src.iterdir()):
                 shutil.copytree(src, target / sub, dirs_exist_ok=True)

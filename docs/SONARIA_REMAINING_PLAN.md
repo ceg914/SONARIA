@@ -89,13 +89,33 @@
 | 6-13 | SONATLAS 교환 | M 141행 | `interchange/analysis_json.py`, A·U | BLOCKED(실제 스키마 없음. 자체 형식의 왕복만 확인) |
 | 6-14 | T19-R2 | TD-06 | `tools/run_t19_r2.py` | PENDING_APPROVAL(a~c 측정, d는 청취 전) |
 
-## STEP 7~13
+## STEP 7
+
+요구의 출처는 M 148~164행과 지시서 4절이다. 한계는 `STEP_7_REPORT.md`에 있다. 핵심 시험은 `test_s7_core`(C), 화면 시험은 `test_s7_ui`(U)다.
+
+| ID | 요구 | 구현·시험 | 상태 |
+|---|---|---|---|
+| 7-01 | 세 공급자 어댑터, 모델 목록 | `ai/providers.py`, C | PASS(모의 서버) |
+| 7-02 | 다섯 역할과 권한 | `ai/schema.py`, C·U | PASS(모의 서버) |
+| 7-03 | 응답의 로컬 검증(버전·리비전·권한·범위·보호·수치·순환·작업량) | `ai/check.py`, C·U | PASS |
+| 7-04 | 취소, 시간 초과, 제한된 재시도 | `ai/transport.py`, C·U | PASS(모의 서버) |
+| 7-05 | 요청 내용과 외부 전송 표시 | `ai/context.py`, C·U | PASS |
+| 7-06 | 제안의 임시 분기와 차이 보기 | `ai/check.py`, `DiffView`, C·U | PASS |
+| 7-07 | A/B와 음량 맞추기 | `AIController.listen`, U | PASS(null 장치, 청취 안 함) |
+| 7-08 | 부분 승인, 되돌리기, 오래된 제안, 재열기 | `ApplySuggestion`, C·U | PASS |
+| 7-09 | 프로젝트 기억 편집 | `SetMemory`, C·U | PASS |
+| 7-10 | 변경 내역 저장(TD-14) | `storage/edit_log.py`, C·U | PASS |
+| 7-11 | 키 보관, 로그·파일에 남지 않음 | `ai/keys.py`, C·U | PARTIAL(Windows 자격 증명 관리자 미확인) |
+| 7-12 | AI 없이 편집 | U | PASS |
+| 7-13 | 변주 관계 기록, 비평, 참조 분석 연결, 이름 붙은 분기 | 요청 글만 | PARTIAL |
+| 7-14 | 실제 공급자 호출(TD-07) | - | PENDING_APPROVAL |
+
+## STEP 8~13
 
 아직 시작하지 않았다. 앞 단계가 끝나면 아래를 이 표처럼 나눈다.
 
 | 단계 | 명세 | 먼저 풀 부채 | 첫 작업 | 상태 |
 |---|---|---|---|---|
-| 7 AI Studio | M7, D4 | TD-07(유료 호출 승인), 14 | 모의 서버로 응답 검증 계층. `commands/requests.py`를 재사용 | NOT_RUN |
 | 8 믹싱 | M8, A STEP 8 | TD-08, 25 | 버스·센드 그래프와 지연 보정 | NOT_RUN |
 | 9 OST 작업 공간 | M9 | TD-15 | 작업 공간 파일과 프로젝트 ID 중복 처리 | NOT_RUN |
 | 10 게임 음악 | M9 | STEP 8 | 루프 길이와 접합 시험 | NOT_RUN |

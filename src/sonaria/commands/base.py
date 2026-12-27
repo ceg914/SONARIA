@@ -263,6 +263,7 @@ class CommandHistory:
         self._base_token = 0  # 기록 맨 아래의 상태
         self._saved_token: int | None = 0  # 0 = 처음 상태가 저장된 상태
         self.listeners: list = []
+        self.logged_seq = 0   # 파일에 적은 마지막 번호(storage/edit_log.py)
 
     # ---- 저장 상태
     def _top_token(self) -> int:
@@ -370,6 +371,10 @@ class CommandHistory:
         if len(self.entries) > self.log_limit:
             del self.entries[: len(self.entries) - self.log_limit]
         log.debug("편집 %s: %s", action, cmd.label_key)
+
+    def note(self, action: str, label_key: str) -> None:
+        """명령이 아닌 일(자동 저장본 복구)을 내역에 적는다."""
+        self.entries.append(HistoryEntry(next(self._seq), time.time(), action, label_key, {}, {}, self.doc.version))
 
     def _notify(self) -> None:
         for fn in list(self.listeners):

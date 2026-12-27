@@ -1,0 +1,14 @@
+# 2026-12-27에 받은 공급자 문서(본문은 저장소에 두지 않는다)
+9a1bf786933f7f59466da3ccc5ad7d05f30baf347a5a7a3f145f041d9425b991  https://developers.openai.com/api/docs/guides/structured-outputs.md
+cc1cef7036e933636a29fa91d8493125277053db4ff4dc7b4bf40a5a6535b4a5  https://developers.openai.com/api/reference/resources/responses/methods/create.md
+2cccbd11d4989f17f95f6be35152abcc9882c198e9691af2edd4c659be5f460b  https://developers.openai.com/api/reference/resources/models/methods/list.md
+5d5b5bbeebc798f80599f0d04bc329fd13d6edf9399ea7801877b2b2b1b0ded7  https://developers.openai.com/api/docs/guides/error-codes.md
+ad415fb4f5b846ff14706ff609037a2e4f29fca4af071799c53343416a829120  https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md
+163d548d708a63edb0374b31de8ea2b38839965225026107c0cefcbd3e1a138f  https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules.md
+48b345504a6e555fd81e18dc5e8e61c1ff22a32b0352771106c38f2f5ff1b06a  https://platform.claude.com/docs/en/build-with-claude/streaming.md
+97b092fc32bc340bf577c094baa5088eb97c2243f60649eb99a82b745505b449  https://platform.claude.com/docs/en/api/errors.md
+7d123ff2743a933aed44e1ddc026f5be4064f01021cfd3b7f1bde8a3f326cdd7  https://platform.claude.com/docs/en/api/versioning.md
+9ac1ca972f109144348d2f8f487c0fdffa78ffb6f6de013c4753452360a068fb  https://platform.claude.com/docs/en/api/models/list.md
+efa1f1a3613d4309e088b4a82a6395c903dfe36a4cd2606a59853749d39fcf7e  https://aistudio.google.com/api-reference/interactions-api/create-interaction.md
+eec91f06fa6de01bb006d81b2e32f946efa8d1e2b224f846013800e657febeb2  https://aistudio.google.com/docs/structured-output.md
+8c55cc1a77f77cce947b43cdfd4ed7d3d7bfb84951bfe98f8f3f7250cd91c1d7  https://ai.google.dev/api/models.md.txt
