@@ -239,11 +239,18 @@ class GameMetadata(Frozen):
     tags: tuple[str, ...] = ()
 
 
+class LibraryState(Frozen):
+    """악기 라이브러리(STEP 3)의 프로젝트별 설정. realistic은 악기 지식으로 경고하고, free는 음원이 낼 수 없는 것만 알린다."""
+    compose_mode: Literal["realistic", "free"] = "realistic"
+    profiles: dict[Id, str] = Field(default_factory=dict)  # 악기 ID → 지식 프로필 ID(사용자가 고른 것만)
+
+
 class Extensions(Frozen):
     branches: tuple[Branch, ...] = ()
     active_branch_id: Id | None = None
     analysis: tuple[AnalysisItem, ...] = ()
     game: GameMetadata = GameMetadata()
+    library: LibraryState = LibraryState()
 
 
 # ---------------------------------------------------------------- 작업 공간(STEP 9 확장)

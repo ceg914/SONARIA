@@ -1,0 +1,529 @@
+{
+ "schema": "sonaria.instrument_knowledge.v1",
+ "profiles": [
+  {
+   "id": "profile.harp.concert_pedal",
+   "name": "하프",
+   "schema": "ike.release.v3",
+   "source": "docs/ike/harp/harp_approved.json",
+   "source_sha256": "d43f432bc661722af4731d048287a9fe891a435f1964d92408a91ff875d2f031",
+   "range_low": [
+    {
+     "midi": 24,
+     "claim": "HRP-I-004",
+     "conditions": [
+      "가장 낮은 줄을 제자리(C♮)로 맞춘 경우. C♭으로 맞추면 23, C♯으로 맞추면 25이고 연주 중에는 바꿀 수 없다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 103,
+     "claim": "HRP-I-005",
+     "conditions": [
+      "가장 높은 줄을 제자리(G♮)로 맞춘 경우. G♭으로 맞추면 102, G♯으로 맞추면 104이고 연주 중에는 바꿀 수 없다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "polyphony": [
+    {
+     "value": 8,
+     "claim": "HRP-I-007",
+     "conditions": [],
+     "is_limit": true
+    }
+   ],
+   "unconfirmed_fields": [
+    "breath",
+    "name",
+    "notation",
+    "range_recommended_midi",
+    "transposition_semitones"
+   ],
+   "not_released": 3
+  },
+  {
+   "id": "profile.violin.modern_acoustic",
+   "name": "바이올린",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/violin/violin_approved.json",
+   "source_sha256": "daed75be9d29d88280338245aa39fb6ea5cf77d87e481e4cb129442b698fc006",
+   "range_low": [
+    {
+     "midi": 55,
+     "claim": "VLN-I-005",
+     "conditions": [],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 100,
+     "claim": "VLN-I-006",
+     "conditions": [
+      "가장 높은 한계로 쓰지 않는다. 위쪽 끝은 연주자에 달렸다",
+      "제7포지션 위의 어려움을 함께 알린다"
+     ],
+     "is_limit": false
+    }
+   ],
+   "polyphony": [
+    {
+     "value": 2,
+     "claim": "VLN-I-011",
+     "conditions": [
+      "두 음이 서로 다른 줄에 놓이고 한 손 자리에서 짚일 때",
+      "값 2는 이어 낼 수 있는 음의 수다. 최대 음 수가 아니다. 세 음은 VLN-I-032, 네 음은 VLN-I-033을 따른다"
+     ],
+     "is_limit": false
+    }
+   ],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "name",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 14
+  },
+  {
+   "id": "profile.viola.modern_acoustic",
+   "name": "비올라",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/viola/viola_approved.json",
+   "source_sha256": "714f8b50b2e5a114e7a82db7bce8c3a707b5276b35c65aff8964595de4098e97",
+   "range_low": [
+    {
+     "midi": 48,
+     "claim": "VLA-I-002",
+     "conditions": [
+      "표준 조율일 때의 값이다. 줄을 낮춰 매는 스코르다투라에는 쓰지 않는다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 93,
+     "claim": "VLA-I-003",
+     "conditions": [
+      "가장 높은 한계가 아니다. C7까지 소리를 싣는 자료가 있다",
+      "관현악에서 권하는 윗끝은 확인하지 못했다"
+     ],
+     "is_limit": false
+    }
+   ],
+   "polyphony": [
+    {
+     "value": 2,
+     "claim": "VLA-I-012",
+     "conditions": [
+      "두 음이 서로 다른 줄에 놓이고 한 손 자리에서 짚일 때",
+      "세 음 이상은 따로 다룬다"
+     ],
+     "is_limit": false
+    }
+   ],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "name",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 23
+  },
+  {
+   "id": "profile.cello.modern_acoustic",
+   "name": "첼로",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/cello/cello_approved.json",
+   "source_sha256": "090ecdc517085db400c9405036a7ea9975acb3faecf087434393a96d71f0c92a",
+   "range_low": [
+    {
+     "midi": 36,
+     "claim": "VCL-I-002",
+     "conditions": [
+      "표준 조율일 때의 값이다. 줄을 낮춰 매는 스코르다투라에는 쓰지 않는다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 81,
+     "claim": "VCL-I-003",
+     "conditions": [
+      "가장 높은 한계가 아니다. C6까지 소리를 싣는 자료가 있다",
+      "관현악에서 권하는 윗끝은 확인하지 못했다"
+     ],
+     "is_limit": false
+    }
+   ],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "name",
+    "polyphony",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 31
+  },
+  {
+   "id": "profile.double_bass.orchestral_4_string",
+   "name": "더블베이스",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/double_bass/double_bass_approved.json",
+   "source_sha256": "2245d619fa1d723966f122a8788e2c9b05d670cfc84ecea1e639cc3ce951b56f",
+   "range_low": [
+    {
+     "midi": 28,
+     "claim": "DBS-I-004",
+     "conditions": [],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 67,
+     "claim": "DBS-I-005",
+     "conditions": [
+      "음역 표의 끝이다. 물리적 한계도, 관현악에서 권하는 위끝도 아니다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "polyphony",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 23
+  },
+  {
+   "id": "profile.flute.concert",
+   "name": "플루트",
+   "schema": "ike.release.v3",
+   "source": "docs/ike/flute/flute_release.json",
+   "source_sha256": "e6597720caece83a296db663faca9eb9c5b2272b97d8dfede6db467eba3f905c",
+   "range_low": [
+    {
+     "midi": 60,
+     "claim": "FLT-I-004",
+     "conditions": [],
+     "is_limit": true
+    },
+    {
+     "midi": 59,
+     "claim": "FLT-I-005",
+     "conditions": [
+      "B 풋 조인트가 달린 악기"
+     ],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 96,
+     "claim": "FLT-I-006",
+     "conditions": [],
+     "is_limit": true
+    },
+    {
+     "midi": 98,
+     "claim": "FLT-I-007",
+     "conditions": [
+      "숙련 연주자",
+      "운지·음정·셈여림 조절이 어려움(FLT-I-022)"
+     ],
+     "is_limit": true
+    },
+    {
+     "midi": 100,
+     "claim": "FLT-I-008",
+     "conditions": [
+      "숙련 연주자",
+      "'가능할 때'라는 단서가 붙는 극단 음",
+      "음역 상한으로 쓰지 않음"
+     ],
+     "is_limit": true
+    }
+   ],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "name",
+    "polyphony",
+    "techniques",
+    "transposition_semitones"
+   ],
+   "not_released": 17
+  },
+  {
+   "id": "profile.clarinet.bb_soprano",
+   "name": "클라리넷",
+   "schema": "ike.release.v3",
+   "source": "docs/ike/clarinet/clarinet_approved.json",
+   "source_sha256": "ed4d114b42f5b2a2d975cea10ea85dcc256dba9bd40e97419ccaf78332fcc5f5",
+   "range_low": [
+    {
+     "midi": 50,
+     "claim": "CLR-I-004",
+     "conditions": [],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 94,
+     "claim": "CLR-I-006",
+     "conditions": [
+      "보통 쓰는 윗끝으로 쓰지 않음(보통 윗끝은 CLR-I-005, 보류)",
+      "나는 음 B5(83)부터는 다루기 어려움(CLR-I-019)"
+     ],
+     "is_limit": true
+    }
+   ],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "envelope",
+    "name",
+    "physical_limits",
+    "polyphony",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 15
+  },
+  {
+   "id": "profile.grand_piano.modern_acoustic",
+   "name": "그랜드 피아노",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/grand_piano/grand_piano_approved.json",
+   "source_sha256": "d52e1fe885e4085d17612c994a67a6fea58e98ce1e2e82f81012ddcb141d2d8b",
+   "range_low": [],
+   "range_high": [],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "family",
+    "notation",
+    "polyphony",
+    "range_general_midi",
+    "range_recommended_midi",
+    "techniques",
+    "transposition_semitones"
+   ],
+   "not_released": 2
+  },
+  {
+   "id": "profile.upright_piano.modern_acoustic",
+   "name": "업라이트 피아노",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/upright_piano/upright_piano_approved.json",
+   "source_sha256": "7db823978b6757eb3e60a17769949138398984af70e12a70108b2aee4ec33c2d",
+   "range_low": [],
+   "range_high": [],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "family",
+    "notation",
+    "physical_limits",
+    "polyphony",
+    "range_general_midi",
+    "range_recommended_midi",
+    "techniques",
+    "transposition_semitones"
+   ],
+   "not_released": 5
+  },
+  {
+   "id": "profile.timpani.modern_pedal",
+   "name": "팀파니",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/timpani/timpani_approved.json",
+   "source_sha256": "3445f49450f25042cfd637d60d2d8953ac6ba310c03a51efdf0f640d5c0b5c03",
+   "range_low": [],
+   "range_high": [],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "polyphony",
+    "range_general_midi",
+    "range_recommended_midi",
+    "techniques",
+    "transposition_semitones"
+   ],
+   "not_released": 16
+  },
+  {
+   "id": "profile.horn.modern_double_f_bflat",
+   "name": "호른",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/horn/horn_approved.json",
+   "source_sha256": "313eecdbc0b13adff1ce9f43e70ccd5b826d1a48d173d6fafeece28aa2df7990",
+   "range_low": [
+    {
+     "midi": 35,
+     "claim": "HRN-I-003",
+     "conditions": [
+      "이 아래의 페달 톤은 따로 다룬다(HRN-I-005)",
+      "아래로 갈수록 어둡고 흐려지며 반응이 느리다(TOR)",
+      "값 35는 두 경계 가운데 높은 쪽이다. 34(나는 음 B♭1)까지 보통 음역으로 세는 자료가 둘 있다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 77,
+     "claim": "HRN-I-004",
+     "conditions": [
+      "물리적 위끝이 아니다. TOR는 그 위도 낼 수 있다고 한다",
+      "적는 음 A5(나는 음 D5) 위로 갈수록 힘과 안정이 줄어든다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "envelope",
+    "name",
+    "polyphony",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 9
+  },
+  {
+   "id": "profile.trumpet.b_flat_valved",
+   "name": "트럼펫",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/trumpet/trumpet_approved.json",
+   "source_sha256": "b009695dd87c4924b00e2565035e2ff91a80ace8d839bee5f4913323085107fa",
+   "range_low": [
+    {
+     "midi": 52,
+     "claim": "TRP-I-002",
+     "conditions": [
+      "페달 톤과 조율관을 늘여 내는 음은 넣지 않은 값이다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 86,
+     "claim": "TRP-I-003",
+     "conditions": [
+      "정해진 물리적 위끝이 아니다. 연주자에 따라 달라진다(TOR)",
+      "적는 음 C6 위에서는 둥근 소리가 줄고, 대부분의 관현악 주자는 적는 음 D6 위를 편하게 여기지 않는다"
+     ],
+     "is_limit": true
+    }
+   ],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "envelope",
+    "name",
+    "notation",
+    "polyphony",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 8
+  },
+  {
+   "id": "profile.trombone.tenor_no_f_attachment",
+   "name": "트롬본",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/trombone/trombone_approved.json",
+   "source_sha256": "d239f865347de8e88e1e783e866e882e75e83869c67373154862f1ea260b4900",
+   "range_low": [],
+   "range_high": [],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "name",
+    "polyphony",
+    "range_general_midi",
+    "techniques"
+   ],
+   "not_released": 8
+  },
+  {
+   "id": "profile.trombone.tenor_f_attachment",
+   "name": "트롬본(F 밸브)",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/trombone_f/trombone_f_approved.json",
+   "source_sha256": "c343624701afc3cb2d42c852d3cf3fbabbb487e1fcfdebc7f96289e2a1aa15f8",
+   "range_low": [],
+   "range_high": [],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "family",
+    "name",
+    "notation",
+    "physical_limits",
+    "polyphony",
+    "range_general_midi",
+    "range_recommended_midi",
+    "techniques",
+    "transposition_semitones"
+   ],
+   "not_released": 4
+  },
+  {
+   "id": "profile.tuba.orchestral_key_undecided",
+   "name": "튜바",
+   "schema": "ike.release.v4",
+   "source": "docs/ike/tuba/tuba_approved.json",
+   "source_sha256": "b8558b5020343c065f1a7adab7b376952f78a7ec1183811d757d83a22c030081",
+   "range_low": [
+    {
+     "midi": 26,
+     "claim": "TUB-I-004",
+     "conditions": [
+      "낼 수 있는 음의 끝이 아니다. B♭0까지 내기도 한다(Philharmonia, TOR)"
+     ],
+     "is_limit": true
+    }
+   ],
+   "range_high": [
+    {
+     "midi": 65,
+     "claim": "TUB-I-005",
+     "conditions": [
+      "낼 수 있는 음의 끝이 아니다. 독주곡에는 더 높은 음도 있다(Wikipedia)"
+     ],
+     "is_limit": true
+    }
+   ],
+   "polyphony": [],
+   "unconfirmed_fields": [
+    "breath",
+    "envelope",
+    "name",
+    "notation",
+    "polyphony",
+    "range_recommended_midi",
+    "techniques"
+   ],
+   "not_released": 7
+  }
+ ]
+}

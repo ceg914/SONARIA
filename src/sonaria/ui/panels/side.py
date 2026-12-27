@@ -1,7 +1,7 @@
 """보조 패널: 악기 라이브러리, 인스펙터, AI. 아직 없는 기능은 '개발 예정(STEP n)'으로 표시하고 비활성으로 둔다."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFormLayout, QLabel, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget
 
 from ...core.strings import tr
@@ -25,6 +25,8 @@ def planned_button(step: int, label_key: str) -> QPushButton:
 
 
 class LibraryPanel(QWidget):
+    open_manager = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         lay = QVBoxLayout(self)
@@ -35,8 +37,9 @@ class LibraryPanel(QWidget):
         self.list = QListWidget()
         self.list.setAccessibleName(tr("library.project_instruments"))
         lay.addWidget(self.list, 1)
-        lay.addWidget(planned_label(3, "library.manager"))
-        lay.addWidget(planned_button(3, "library.open_manager"))
+        self.btn_manager = QPushButton(tr("library.open_manager"))
+        self.btn_manager.clicked.connect(lambda _c=False: self.open_manager.emit())
+        lay.addWidget(self.btn_manager)
 
     def set_document(self, doc: ProjectDocument | None) -> None:
         self.list.clear()

@@ -58,7 +58,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("tools.effect_chain", "action.tools.effect_chain"),
     ActionSpec("tools.engine_test", "action.tools.engine_test"),
     ActionSpec("tools.engine_timecheck", "action.tools.engine_timecheck"),
-    ActionSpec("tools.library_manager", "action.tools.library_manager", planned_step=3),
+    ActionSpec("tools.library_manager", "action.tools.library_manager"),
     ActionSpec("tools.ai", "action.tools.ai", planned_step=7),
     # 도움말
     ActionSpec("help.about", "action.help.about", "F1"),

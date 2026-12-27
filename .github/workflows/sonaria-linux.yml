@@ -81,6 +81,10 @@ jobs:
       - name: STEP 1 pytest
         run: python -m pytest -q -p no:cacheprovider tests/step1 2>&1 | tee pytest-step1.log
 
+      - name: STEP 3 pytest
+        if: always()
+        run: python -m pytest -q -p no:cacheprovider tests/step3 2>&1 | tee pytest-step3.log
+
       - name: STEP 0·0.5 회귀 pytest
         if: always()
         run: python -m pytest -q -p no:cacheprovider tests/step0 2>&1 | tee pytest-step0.log
@@ -107,7 +111,7 @@ jobs:
         run: |
           echo "## SONARIA Linux" >> $GITHUB_STEP_SUMMARY
           grep -h "SONARIA: sfizz" configure.log >> $GITHUB_STEP_SUMMARY || true
-          for f in ctest.log pytest-step1.log pytest-step0.log pytest-step2.log entry.log; do
+          for f in ctest.log pytest-step1.log pytest-step0.log pytest-step2.log pytest-step3.log entry.log; do
             [ -f $f ] && { echo "### $f" >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; tail -25 $f >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; }
           done
 

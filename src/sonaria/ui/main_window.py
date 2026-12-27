@@ -28,6 +28,7 @@ from ..storage.session import OpenResult, ProjectSession
 from ..storage.store import MANIFEST
 from .actions import ACTIONS, spec
 from .audio_ui import AudioController
+from .library_ui import LibraryController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
 from .dialogs.simple import (METERS, HistoryDialog, NewProjectDialog, SettingsDialog, TasksDialog, TextDialog,
@@ -63,6 +64,7 @@ class MainWindow(QMainWindow):
         self.resize(1440, 900)
         self.actions_: dict[str, QAction] = {}
         self.audio = AudioController(self)
+        self.library_ui = LibraryController(self)
         self._build_central()
         self._build_docks()
         self._build_actions()
@@ -115,6 +117,7 @@ class MainWindow(QMainWindow):
 
     def _build_docks(self):
         self.library = LibraryPanel()
+        self.library.open_manager.connect(lambda: self.library_ui.show())
         self.inspector = InspectorPanel()
         self.ai = AIPanel()
         self.mixer = MixerPanel(self.ctx.palette)
@@ -235,7 +238,7 @@ class MainWindow(QMainWindow):
         A("tools.effect_chain", lambda: self.audio.show_effect_chain())
         A("tools.engine_test", self.engine_test)
         A("tools.engine_timecheck", self.engine_timecheck)
-        A("tools.library_manager")
+        A("tools.library_manager", lambda: self.library_ui.show())
         A("tools.ai")
         A("help.about", self.show_about)
         for aid in ("edit.delete", "edit.select_all"):  # 피아노 롤에 초점이 있을 때만 동작
@@ -585,6 +588,7 @@ class MainWindow(QMainWindow):
 
     def _on_track_selected(self, tid: str):
         self.sel_track = tid
+        self.library_ui.refresh()
         if self.session is not None and tid in self.session.doc.tracks:
             self.keyboard.keys.release_all()
             self.keyboard.set_target(self.session.doc.tracks[tid].name)

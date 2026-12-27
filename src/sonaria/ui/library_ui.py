@@ -1,0 +1,213 @@
+"""라이브러리 관리자 화면과 색인·명령·오디오 서비스를 잇는다. 파일을 읽는 일은 작업 스레드에서 한다."""
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+from PySide6.QtWidgets import QFileDialog
+
+from ..commands.edits import AssignInstrument, RelinkInstrument, SetComposeMode
+from ..core.errors import SonariaError
+from ..core.strings import tr
+from ..library.index import LibraryIndex
+from ..library.knowledge import KnowledgeBase, check_notes
+from ..library.preview import play_preview
+from ..library.scan import SUPPORTED
+from ..model.entities import Instrument, new_id
+from ..storage.resources import check_resources
+from .dialogs.library import LibraryDialog
+
+log = logging.getLogger("sonaria.ui.library")
+
+
+class LibraryController:
+    def __init__(self, window):
+        self.w = window
+        self.ctx = window.ctx
+        self._index: LibraryIndex | None = None
+        self._kb: KnowledgeBase | None = None
+        self.dlg: LibraryDialog | None = None
+        self._preview = None
+
+    @property
+    def index(self) -> LibraryIndex:
+        if self._index is None:
+            self._index = LibraryIndex(self.ctx.paths.data / "library" / "index.sqlite")
+            if self._index.recovered is not None:
+                self._say(tr("library.index_recovered", path=self._index.recovered.name))
+        return self._index
+
+    @property
+    def kb(self) -> KnowledgeBase:
+        if self._kb is None:
+            self._kb = KnowledgeBase(self.ctx.paths.resources)
+        return self._kb
+
+    def _say(self, text: str) -> None:
+        if self.dlg is not None:
+            self.dlg.status.setText(text)
+        else:
+            self.w.statusBar().showMessage(text, 8000)
+
+    # ------------------------------------------------------------ 화면
+    def show(self) -> LibraryDialog | None:
+        if self.dlg is None:
+            try:
+                self.index
+            except (SonariaError, OSError) as e:
+                self._say(getattr(e, "message", str(e)))
+                return None
+            d = self.dlg = LibraryDialog([(p["id"], p["name"]) for p in self.kb.profiles.values()], self.w)
+            d.filter_changed.connect(lambda *_: self.refresh())
+            d.add_file.connect(self._pick_file)
+            d.add_folder.connect(self._pick_folder)
+            d.preview_requested.connect(self.preview)
+            d.assign_requested.connect(self.assign)
+            d.relink_requested.connect(self._pick_relink)
+            d.remove_requested.connect(self.remove)
+            d.profile_changed.connect(self.set_profile)
+            d.mode_changed.connect(lambda m: self.w.run_command(SetComposeMode(m)))
+            d.project_relink_requested.connect(self.relink_project)
+            d.finished.connect(lambda _r: self.stop_preview())
+        self.refresh()
+        self.dlg.show()
+        self.dlg.raise_()
+        return self.dlg
+
+    def refresh(self) -> None:
+        d = self.dlg
+        if d is None:
+            return
+        s = self.w.session
+        t = s.doc.tracks.get(self.w.sel_track or "") if s else None
+        d.set_rows(self.index.search(d.search.text(), d.engine.currentData(), d.state.currentData()))
+        d.set_project(s.doc.extensions.library.compose_mode if s else None, t is not None and t.kind == "instrument")
+
+    def _submit(self, key: str, fn, ok) -> None:
+        def done(h):
+            if h.state == "done":
+                ok(h.result)
+            elif h.state == "cancelled":
+                self._say(tr("library.cancelled"))
+            else:
+                e = h.exception
+                self._say(e.message if isinstance(e, SonariaError) else tr("error.os", detail=type(e).__name__))
+            self.refresh()
+
+        self._say(tr(key))
+        return self.ctx.tasks.submit(key, fn, on_done=done)
+
+    # ------------------------------------------------------------ 등록·연결
+    def _filter(self) -> str:
+        return tr("library.file_filter", ext=" ".join(f"*{e}" for e in SUPPORTED))
+
+    def _pick_file(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self.dlg, tr("library.add_file"), "", self._filter())
+        if path:
+            self.register(path)
+
+    def _pick_folder(self) -> None:
+        path = QFileDialog.getExistingDirectory(self.dlg, tr("library.add_folder"))
+        if path:
+            self.register(path)
+
+    def register(self, path: str):
+        p = Path(path)
+        if p.is_dir():
+            def ok(r):
+                text = tr("library.folder_done", added=len(r["added"]), known=len(r["known"]), failed=len(r["failed"]))
+                self._say("\n".join([text, *(f"{Path(f).name}: {why}" for f, why in r["failed"][:5])]))
+            return self._submit("task.library_scan", lambda tok, prog: self.index.register_folder(p, tok, prog), ok)
+        return self._submit("task.library_scan", lambda tok, prog: self.index.register(p, tok),
+                            lambda r: self._say(tr("library.added" if r[1] else "library.already")))
+
+    def _pick_relink(self, row: dict) -> None:
+        path, _ = QFileDialog.getOpenFileName(self.dlg, tr("library.relink"), Path(row["path"]).name, self._filter())
+        if path:
+            self.relink(row, path)
+
+    def relink(self, row: dict, path: str):
+        return self._submit("task.library_scan", lambda tok, prog: self.index.relink(row["file_id"], Path(path), tok),
+                            lambda _r: self._say(tr("library.relinked")))
+
+    def remove(self, row: dict) -> None:
+        self.index.remove(row["file_id"])
+        self._say(tr("library.removed"))
+        self.refresh()
+
+    def set_profile(self, row: dict, profile_id: str) -> None:
+        self.index.set_profile(row["id"], profile_id)
+        self.refresh()
+
+    # ------------------------------------------------------------ 프로젝트
+    def assign(self, row: dict) -> bool:
+        s = self.w.session
+        tid = self.w.sel_track
+        if s is None or tid is None:
+            self._say(tr("library.no_track"))
+            return False
+        inst = Instrument(id=new_id(), name=row["name"][:128], engine=row["engine"], source_kind="file", source=row["path"],
+                          bank=row["bank"], program=row["program"], sha256=row["sha256"])
+        if not self.w.run_command(AssignInstrument(tid, inst, row["profile_id"])):
+            return False
+        self._say("\n".join([tr("library.assigned", track=s.doc.tracks[tid].name, name=row["name"]), *self.issue_texts(tid)]))
+        self.refresh()
+        return True
+
+    def issues(self, track_id: str) -> list:
+        """이 트랙의 음표를 배정한 음원과 악기 지식으로 검사한다."""
+        doc = self.w.session.doc
+        t = doc.tracks[track_id]
+        inst = doc.instruments.get(t.instrument_id or "")
+        if inst is None:
+            return []
+        lib = doc.extensions.library
+        caps = next((r["caps"] for r in self.index.search(engine=inst.engine)
+                     if r["sha256"] == inst.sha256 and (r["bank"], r["program"]) == (inst.bank, inst.program)), None)
+        clips = {c.id: c for c in doc.clips.values() if c.track_id == track_id}
+        notes = [(n.id, n.pitch, clips[n.clip_id].start_tick + n.start_tick, clips[n.clip_id].start_tick + n.start_tick + n.length_tick)
+                 for n in doc.notes.values() if n.clip_id in clips]
+        return check_notes(notes, caps, self.kb.profiles.get(lib.profiles.get(inst.id, "")), lib.compose_mode)
+
+    def issue_texts(self, track_id: str) -> list[str]:
+        from .panels.piano_roll import pitch_name
+
+        out = []
+        for i in self.issues(track_id):
+            p = {k: pitch_name(v) if k in ("low", "high", "midi") else v for k, v in i.params.items()}
+            out.append(" ".join([tr(f"library.issue.{i.code}", **p), *(f"({c})" for c in i.conditions)]))
+        return out
+
+    def relink_project(self) -> int:
+        """프로젝트에서 사라진 음원을 색인에 있는 같은 내용(SHA-256)의 파일로 잇는다. 내용이 다른 파일로는 바꾸지 않는다."""
+        s = self.w.session
+        if s is None:
+            return 0
+        fixed, left = 0, []
+        for m in check_resources(s.doc, s.root, verify_hash=False):
+            inst = s.doc.instruments.get(m.id) if m.kind == "instrument" else None
+            found = self.index.find_by_hash(inst.sha256) if inst is not None and inst.sha256 else []
+            if found and self.w.run_command(RelinkInstrument(inst.id, found[0], inst.sha256)):
+                fixed += 1
+            else:
+                left.append(m.path)
+        self._say("\n".join([tr("library.project_relinked", fixed=fixed, left=len(left)), *left[:5]]))
+        return fixed
+
+    # ------------------------------------------------------------ 미리 듣기
+    def stop_preview(self) -> None:
+        if self._preview is not None:
+            self._preview.token.cancel()
+            self._preview = None
+
+    def preview(self, row: dict):
+        svc = self.w.audio.service
+        if svc is None:
+            self._say(tr("library.preview_no_engine"))
+            return None
+        self.stop_preview()
+        c = getattr(svc, "device_choice", None)
+        dev = {"device_index": c.index, "null": c.null, "sample_rate": svc.device.sample_rate, "buffer": svc.device.buffer_frames} if c else {}
+        self._preview = self._submit("library.previewing", lambda tok, prog: play_preview(self.w.audio.module, row, token=tok, **dev),
+                                     lambda r: self._say(tr("library.preview_silent" if r["silent"] else "library.preview_done")))
+        return self._preview

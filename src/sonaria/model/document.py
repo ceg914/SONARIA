@@ -16,7 +16,7 @@ from typing import Callable, Iterable
 from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
 
 from ..core.errors import ValidationFailed
-from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, LoopRange,
+from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, LibraryState, LoopRange,
                        Marker, Master, Note, NoteExpression, ProjectInfo, Timing, Track)
 from .effects_registry import clamp_range
 from .timebase import MeterMap, TempoMap, TimeMapError
@@ -89,6 +89,13 @@ _PART_ADAPTERS = {k: TypeAdapter(v) for k, v in PART_MODELS.items()}
 _NOTES = TypeAdapter(list[Note])
 _EXPR = TypeAdapter(list[NoteExpression])
 NOTE_CHUNK = 1000  # 한 줄(덩어리)에 담는 음표 수. 읽고 쓸 때 GIL을 한 번에 몇 ms 이상 잡지 않도록(S1-08)
+
+
+def _extensions_json(ext: Extensions) -> dict:
+    d = ext.model_dump(mode="json")
+    if ext.library == LibraryState():
+        d.pop("library")  # 쓰지 않은 프로젝트의 파일은 STEP 2와 바이트까지 같다
+    return d
 
 
 def _dump_small(obj: dict) -> bytes:
@@ -209,7 +216,7 @@ class Snapshot:
             "master": _dump_small({"part": "master", "schema_version": sv, "master": _strip_or_master_json(self.master)}),
             "assets": _dump_small({"part": "assets", "schema_version": sv, "assets": d(by_id(self.assets))}),
             "extensions": _dump_small({"part": "extensions", "schema_version": sv,
-                                       "extensions": self.extensions.model_dump(mode="json")}),
+                                       "extensions": _extensions_json(self.extensions)}),
         }
 
 

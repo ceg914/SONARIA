@@ -5,7 +5,7 @@ import math
 
 from ..model.document import ProjectDocument, check_expression
 from ..model.effects_registry import EFFECT_REGISTRY, MAX_CHAIN_EFFECTS, clamp_range
-from ..model.entities import ChannelStrip, Clip, EffectInstance, Note, NoteExpression, Timing, Track
+from ..model.entities import ChannelStrip, Clip, EffectInstance, Instrument, Note, NoteExpression, Timing, Track
 from ..model.timebase import MeterMap, TempoMap, TimeMapError
 from .base import Command, EditPolicy, Problems, Tx
 
@@ -601,3 +601,79 @@ class SetEffectEnabled(Command):
             fx.model_copy(update={"enabled": self.enabled}) if fx.instance_id == self.instance_id else fx
             for fx in effects)
         _put_effects(tx, self.track_id, owner, new_effects)
+
+
+# ---------------------------------------------------------------- 악기(STEP 3)
+def _with_profile(doc, instrument_id: str, profile_id: str):
+    lib = doc.extensions.library
+    p = {k: v for k, v in lib.profiles.items() if k != instrument_id}
+    if profile_id:
+        p[instrument_id] = profile_id
+    return doc.extensions.model_copy(update={"library": lib.model_copy(update={"profiles": p})})
+
+
+class AssignInstrument(Command):
+    """트랙에 악기를 배정한다. 같은 음색이 프로젝트에 있으면 그 악기를 쓰고, 없으면 넣는다. 음표와 표현은 건드리지 않는다."""
+    label_key = "cmd.assign_instrument"
+
+    def __init__(self, track_id: str, instrument: Instrument, profile_id: str = ""):
+        self.track_id, self.instrument, self.profile_id = track_id, instrument, profile_id
+
+    def label_params(self):
+        return {"name": self.instrument.name}
+
+    def validate(self, doc, policy):
+        t = doc.tracks.get(self.track_id)
+        if t is None:
+            return [("error.cmd.track_missing", {"id": self.track_id})]
+        if t.kind != "instrument":
+            return [("error.cmd.not_instrument_track", {"name": t.name})]
+        if t.protected and not policy.allow_protected:
+            return [("error.cmd.track_protected", {"name": t.name})]
+        old = doc.instruments.get(self.instrument.id)
+        if old is not None and old != self.instrument:
+            return [("error.cmd.id_exists", {"id": self.instrument.id})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        key = ("engine", "source_kind", "source", "bank", "program", "sha256")
+        same = next((i for i in sorted(doc.instruments.values(), key=lambda i: i.id)
+                     if all(getattr(i, k) == getattr(self.instrument, k) for k in key)), None)
+        inst = same or self.instrument
+        if same is None:
+            tx.put_in("instruments", inst.id, inst)
+        tx.replace_track(doc.tracks[self.track_id].model_copy(update={"instrument_id": inst.id}))
+        if self.profile_id != doc.extensions.library.profiles.get(inst.id, ""):
+            tx.set_attr("extensions", _with_profile(doc, inst.id, self.profile_id))
+
+
+class RelinkInstrument(Command):
+    """악기의 음원 파일을 다시 잇는다. ID·이름·지연 보정·트랙 배정은 그대로다."""
+    label_key = "cmd.relink_instrument"
+
+    def __init__(self, instrument_id: str, source: str, sha256: str):
+        self.instrument_id, self.source, self.sha256 = instrument_id, source, sha256
+
+    def validate(self, doc, policy):
+        if self.instrument_id not in doc.instruments:
+            return [("error.cmd.instrument_missing", {"id": self.instrument_id})]
+        return []
+
+    def run(self, doc, tx: Tx):
+        old = doc.instruments[self.instrument_id]
+        new = Instrument.model_validate({**old.model_dump(), "source_kind": "file", "source": self.source, "sha256": self.sha256})
+        tx.put_in("instruments", new.id, new)
+
+
+class SetComposeMode(Command):
+    label_key = "cmd.compose_mode"
+
+    def __init__(self, mode: str):
+        self.mode = mode
+
+    def validate(self, doc, policy):
+        return [] if self.mode in ("realistic", "free") else [("error.cmd.compose_mode", {})]
+
+    def run(self, doc, tx: Tx):
+        lib = doc.extensions.library.model_copy(update={"compose_mode": self.mode})
+        tx.set_attr("extensions", doc.extensions.model_copy(update={"library": lib}))
