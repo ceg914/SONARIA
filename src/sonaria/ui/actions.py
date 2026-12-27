@@ -23,7 +23,8 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("file.save_as", "action.file.save_as", "Ctrl+Shift+S"),
     ActionSpec("file.close", "action.file.close", "Ctrl+W"),
     ActionSpec("file.sample", "action.file.sample"),
-    ActionSpec("file.import_midi", "action.file.import_midi", planned_step=4),
+    ActionSpec("file.import_midi", "action.file.import_midi", "Ctrl+Shift+I"),
+    ActionSpec("file.export_midi", "action.file.export_midi"),
     ActionSpec("file.export_audio", "action.file.export_audio", "Ctrl+E"),
     ActionSpec("file.quit", "action.file.quit", "Ctrl+Q"),
     # 편집
@@ -35,6 +36,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("edit.quantize", "action.edit.quantize", "Ctrl+U"),
     ActionSpec("edit.split", "action.edit.split", "Ctrl+K"),
     ActionSpec("edit.join", "action.edit.join", "Ctrl+J"),
+    ActionSpec("edit.timing", "action.edit.timing", "Ctrl+Shift+T"),
     ActionSpec("edit.history", "action.edit.history", "Ctrl+H"),
     # 트랙
     ActionSpec("track.add", "action.track.add", "Ctrl+T"),

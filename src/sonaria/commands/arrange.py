@@ -309,3 +309,28 @@ class SetVelocity(Command):
 
     def summary(self):
         return {"type": "SetVelocity", "count": len(self.note_ids)}
+
+
+class SetVelocities(Command):
+    """음표마다 다른 세기(벨로시티 레인)."""
+    label_key = "cmd.set_velocity"
+
+    def __init__(self, values: dict[str, int]):
+        self.values = dict(values)
+
+    def label_params(self):
+        return {"count": len(self.values)}
+
+    def validate(self, doc, policy):
+        P = [p for i in self.values for p in _protected_note(doc, i, policy)][:20]
+        if any(not 1 <= v <= 127 for v in self.values.values()):
+            P.append(("error.cmd.velocity", {}))
+        return P
+
+    def run(self, doc, tx: Tx):
+        for i, v in self.values.items():
+            if doc.notes[i].velocity != v:
+                tx.put_note(doc.notes[i].model_copy(update={"velocity": v}))
+
+    def summary(self):
+        return {"type": "SetVelocities", "count": len(self.values)}

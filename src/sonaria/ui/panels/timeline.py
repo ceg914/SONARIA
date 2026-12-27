@@ -14,7 +14,7 @@ from ..theme_apply import Palette
 
 HEADER_W = 170
 ROW_H = 40
-RULER_H = 24
+RULER_H = 38   # 위에서부터 반복 구간 띠, 템포·박자·마커 줄, 마디 번호
 PX_PER_TICK = 0.02  # 1박(960 tick) = 19.2 px
 
 
@@ -122,6 +122,15 @@ class TimelineCanvas(QWidget):
                     p.drawText(x + 3, RULER_H - 6, str(bar))
             bar += 1
             tick = meter.bar_start_tick(bar)
+        # 템포·박자·조성이 바뀌는 자리와 마커. 첫 지점은 재생 컨트롤 영역에 있다
+        if vy0 <= RULER_H:
+            for t, text in self._ruler_marks():
+                x = self._x(t)
+                if x <= vx1 and x + 200 >= vx0:
+                    p.setPen(QPen(pal.accent, 1))
+                    p.drawLine(x, 10, x, RULER_H)
+                    p.setPen(pal.text)
+                    p.drawText(x + 3, 20, text)
         # 트랙
         for row, tid in enumerate(self.doc.track_order):
             t = self.doc.tracks[tid]
@@ -171,6 +180,20 @@ class TimelineCanvas(QWidget):
         if self.hasFocus():
             p.setPen(QPen(pal.focus_ring, 2))
             p.drawRect(self.rect().adjusted(1, 1, -2, -2))
+
+    def _ruler_marks(self) -> list[tuple[int, str]]:
+        """(tick, 글). 같은 자리의 것은 한 줄로 잇는다."""
+        at: dict[int, list[str]] = {}
+        tm = self.doc.timing
+        for p in tm.tempo[1:]:
+            at.setdefault(p.tick, []).append(f"♩={p.bpm:g}" if p.bpm == round(p.bpm, 2) else f"♩={p.bpm:.2f}")
+        for p in tm.meter[1:]:
+            at.setdefault(p.tick, []).append(f"{p.numerator}/{p.denominator}")
+        for p in tm.key[1:]:
+            at.setdefault(p.tick, []).append(p.tonic + ("m" if p.mode in ("minor", "aeolian") else ""))
+        for m in self.doc.markers.values():
+            at.setdefault(m.tick, []).append(m.name)
+        return [(t, "  ".join(at[t])) for t in sorted(at)]
 
     def _hit(self, pos: QPoint) -> tuple[str | None, str | None]:
         if self.doc is None or pos.y() < RULER_H:

@@ -30,6 +30,7 @@ from .actions import ACTIONS, spec
 from .audio_ui import AudioController
 from .editor_ui import EditorController
 from .library_ui import LibraryController
+from .midi_ui import MidiController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
 from .dialogs.simple import (METERS, HistoryDialog, NewProjectDialog, SettingsDialog, TasksDialog, TextDialog,
@@ -67,6 +68,7 @@ class MainWindow(QMainWindow):
         self.audio = AudioController(self)
         self.library_ui = LibraryController(self)
         self.editor = EditorController(self)
+        self.midi = MidiController(self)
         self._build_central()
         self._build_docks()
         self._build_actions()
@@ -103,7 +105,7 @@ class MainWindow(QMainWindow):
         self.split = QSplitter(Qt.Vertical)
         self.split.setObjectName("workspace_splitter")
         self.split.addWidget(self.timeline)
-        self.split.addWidget(self.piano)
+        self.split.addWidget(self.piano.box)
         self.split.setSizes([320, 520])
         self.stack.addWidget(self.start)
         self.stack.addWidget(self.split)
@@ -209,7 +211,8 @@ class MainWindow(QMainWindow):
         A("file.save_as", self.save_as)
         A("file.close", self.close_project)
         A("file.sample", self.sample_dialog)
-        A("file.import_midi")
+        A("file.import_midi", lambda: self.midi.import_dialog())
+        A("file.export_midi", lambda: self.midi.export_dialog())
         A("file.export_audio", lambda: self.audio.export_audio())
         A("file.quit", self.close)
         A("edit.undo", self.undo)
@@ -221,6 +224,7 @@ class MainWindow(QMainWindow):
         A("edit.split", lambda: self.editor.split())
         A("edit.join", lambda: self.editor.join())
         A("edit.history", self.show_history)
+        A("edit.timing", lambda: self.editor.timing_dialog())
         A("track.add", self.add_track)
         A("track.delete", self.delete_track)
         A("track.up", lambda: self.move_track(-1))
@@ -266,13 +270,14 @@ class MainWindow(QMainWindow):
         m.addAction(a["file.sample"])
         m.addAction(a["file.import_midi"])
         m.addAction(a["file.export_audio"])
+        m.addAction(a["file.export_midi"])
         m.addSeparator()
         m.addAction(a["file.quit"])
         m = mb.addMenu(tr("menu.edit"))
         for aid in ("edit.undo", "edit.redo"):
             m.addAction(a[aid])
         m.addSeparator()
-        for aid in ("edit.delete", "edit.select_all", "edit.duplicate", "edit.quantize", "edit.split", "edit.join", "edit.history"):
+        for aid in ("edit.delete", "edit.select_all", "edit.duplicate", "edit.quantize", "edit.split", "edit.join", "edit.timing", "edit.history"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.track"))
         for aid in ("track.add", "track.add_clip", "track.delete", "track.up", "track.down"):
@@ -467,7 +472,7 @@ class MainWindow(QMainWindow):
         has = s is not None
         busy = self._saving or self._loading
         a = self.actions_
-        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history"):
+        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "file.import_midi", "file.export_midi"):
             a[aid].setEnabled(has and not busy)
         for aid in ("file.new", "file.open", "file.sample"):
             a[aid].setEnabled(not busy)
@@ -632,7 +637,7 @@ class MainWindow(QMainWindow):
         if kind == "move":
             ids, dt, dp = value
             self.run_command(MoveNotes(ids, dt, dp))
-        elif kind == "velocity":
+        elif kind in ("velocity", "velocities"):
             self.editor.notes_edit(kind, value)
         elif kind == "resize":
             ids, dl = value

@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QSpinBox
 
-from ..commands.arrange import DuplicateClips, DuplicateNotes, JoinClips, MoveClips, QuantizeNotes, ResizeClip, SetVelocity, SplitClip
+from ..commands.arrange import DuplicateClips, DuplicateNotes, JoinClips, MoveClips, QuantizeNotes, ResizeClip, SetVelocities, SetVelocity, SplitClip
 from ..commands.base import CompositeCommand
-from ..commands.edits import DeleteClip
+from ..commands.edits import DeleteClip, SetTiming
 from ..core.strings import tr
+from .dialogs.timing import TimingDialog
 
 GRIDS = (("1/4", 960), ("1/8", 480), ("1/8T", 320), ("1/16", 240), ("1/16T", 160), ("1/32", 120))
 
@@ -61,7 +62,21 @@ class EditorController:
     def notes_edit(self, kind: str, value) -> bool:
         if kind == "velocity":
             return self.w.run_command(SetVelocity(value[0], delta=value[1]))
+        if kind == "velocities":
+            return self.w.run_command(SetVelocities(value))
         return False
+
+    def timing_dialog(self) -> None:
+        """템포·박자·조성 지점. 새 지점은 재생 위치에 놓는다."""
+        if self.doc is None:
+            return
+        d = TimingDialog(self.doc.timing, self._playhead(), self.w)
+        if d.exec() == QDialog.Accepted and self.doc is not None and d.result_timing != self.doc.timing:
+            self.w.run_command(SetTiming(d.result_timing))
+
+    def _playhead(self) -> int:
+        sv, at = self.w.audio.service, self.w.timeline.canvas.playhead
+        return int((sv.position_tick() if at is None and hasattr(sv, "position_tick") else at) or 0)
 
     def quantize(self) -> None:
         if self.w.sel_notes:
@@ -90,10 +105,7 @@ class EditorController:
     # ------------------------------------------------------------ 클립
     def split(self) -> None:
         """재생 위치에서 고른 클립을 나눈다."""
-        sv = self.w.audio.service
-        at = self.w.timeline.canvas.playhead
-        at = sv.position_tick() if at is None and hasattr(sv, "position_tick") else at
-        self.split_at(at or 0)
+        self.split_at(self._playhead())
 
     def split_at(self, tick: int) -> bool:
         ids = [i for i in self._clips() if (c := self.doc.clips[i]).start_tick < tick < c.start_tick + c.length_tick]

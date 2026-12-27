@@ -2,25 +2,32 @@
 
 STEP 1 범위: 선택(클릭, Shift+클릭), 이동(끌기, 화살표), 길이 변경(오른쪽 끝 끌기), 추가(빈 곳 두 번 클릭),
 삭제(Delete). 모든 변경은 편집 명령을 거치므로 실행 취소가 된다.
-STEP 4: 빈 곳을 끌어 범위 선택, Ctrl+위/아래로 세기. 벨로시티 레인과 고스트 노트는 아직 없다.
+STEP 4: 빈 곳을 끌어 범위 선택, Ctrl+위/아래로 세기, 가로 확대(Ctrl+휠), 스냅 고르기, 다른 클립의 음(고스트 노트), 조성 음 표시.
+벨로시티 레인은 velocity_lane.py다.
 """
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
 
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QPen
-from PySide6.QtWidgets import QScrollArea, QWidget
+from PySide6.QtGui import QBrush, QColor, QFont, QPainter, QPen
+from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QScrollArea, QToolButton, QVBoxLayout, QWidget
 
 from ...core.strings import tr
 from ...model.document import ProjectDocument
 from ..theme_apply import Palette
+from .velocity_lane import VelocityLane
 
 KEY_W = 52
 KEY_H = 12
 PX_PER_TICK = 0.06
 SNAP = 240  # 16분음표
+PX_MIN, PX_MAX = 0.0075, 0.48
+SCALES = {"major": (0, 2, 4, 5, 7, 9, 11), "minor": (0, 2, 3, 5, 7, 8, 10), "aeolian": (0, 2, 3, 5, 7, 8, 10), "dorian": (0, 2, 3, 5, 7, 9, 10),
+          "phrygian": (0, 1, 3, 5, 7, 8, 10), "lydian": (0, 2, 4, 6, 7, 9, 11), "mixolydian": (0, 2, 4, 5, 7, 9, 10), "locrian": (0, 1, 3, 5, 6, 8, 10)}
+_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 EDGE = 6
+SNAPS = (("1/1", 3840), ("1/2", 1920), ("1/4", 960), ("1/8", 480), ("1/8T", 320), ("1/16", 240), ("1/16T", 160), ("1/32", 120), ("1/64", 60))
 NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 BLACK = {1, 3, 6, 8, 10}
 
@@ -29,7 +36,15 @@ def pitch_name(p: int) -> str:
     return f"{NAMES[p % 12]}{p // 12 - 1}"
 
 
+def scale_pcs(tonic: str, mode: str) -> set[int]:
+    """조성의 음이름 번호(0~11)."""
+    root = _PC[tonic[0]] + (1 if tonic.endswith("#") else -1 if tonic.endswith("b") else 0)
+    return {(root + d) % 12 for d in SCALES[mode]}
+
+
 class PianoRollCanvas(QWidget):
+    zoom_requested = Signal(float, int)   # (배율, 고정할 화면 x)
+    view_changed = Signal()   # 보이는 내용이나 배율이 바뀜(벨로시티 레인이 따라 그린다)
     selection_changed = Signal(list)
     # (종류, 값): ("move", (ids, dt, dp)), ("resize", (ids, dl)), ("add", (pitch, start, length)), ("delete", ids)
     edit_requested = Signal(str, object)
@@ -44,6 +59,9 @@ class PianoRollCanvas(QWidget):
         self._drag: dict | None = None
         self._band: tuple[QPoint, QPoint] | None = None   # 범위 선택 사각형
         self.snap = SNAP
+        self.px = PX_PER_TICK                 # 가로 배율(tick당 픽셀)
+        self.show_ghost = self.show_scale = False
+        self._ghosts: tuple | None = None     # (키, 시작 목록, (시작, 끝, 음높이) 목록, 최대 길이)
         self.playhead: int | None = None  # 절대 tick
         self.issues: dict[str, tuple[str, str]] = {}  # 음표 ID → (warning/info, 설명). 라이브러리 검사가 넣는다
         self._order: tuple | None = None  # (키, 시작 tick 목록, 음표 목록, 최대 길이): 그리기 범위 찾기용
@@ -69,6 +87,7 @@ class PianoRollCanvas(QWidget):
         self.selection_changed.emit([])
         self.updateGeometry()
         self.update()
+        self.view_changed.emit()
 
     def set_palette(self, p: Palette) -> None:
         self.palette_ = p
@@ -89,11 +108,12 @@ class PianoRollCanvas(QWidget):
             if gone:
                 self.selected -= gone
                 self.selection_changed.emit(sorted(self.selected))
-        if cs is not None and self.clip_id is not None and not self._touches(cs):
+        if cs is not None and self.clip_id is not None and not self.show_ghost and not self._touches(cs):
             return
         self._rev += 1
         self.updateGeometry()
         self.update()
+        self.view_changed.emit()
 
     def _touches(self, cs) -> bool:
         if cs.timing or cs.tracks or cs.other or self.clip_id in cs.clips:
@@ -106,7 +126,7 @@ class PianoRollCanvas(QWidget):
 
     def sizeHint(self) -> QSize:
         c = self.clip()
-        w = KEY_W + int((c.length_tick if c else 960 * 16) * PX_PER_TICK) + 40
+        w = KEY_W + int((c.length_tick if c else 960 * 16) * self.px) + 40
         return QSize(w, 128 * KEY_H)
 
     def minimumSizeHint(self) -> QSize:
@@ -117,10 +137,10 @@ class PianoRollCanvas(QWidget):
         return (127 - pitch) * KEY_H
 
     def _x(self, tick: int) -> int:
-        return KEY_W + int(tick * PX_PER_TICK)
+        return KEY_W + int(tick * self.px)
 
     def _note_rect(self, n) -> QRect:
-        return QRect(self._x(n.start_tick), self._y(n.pitch), max(3, int(n.length_tick * PX_PER_TICK)), KEY_H - 1)
+        return QRect(self._x(n.start_tick), self._y(n.pitch), max(3, int(n.length_tick * self.px)), KEY_H - 1)
 
     def _hit(self, pos: QPoint):
         c = self.clip()
@@ -133,7 +153,7 @@ class PianoRollCanvas(QWidget):
         return None, None
 
     def _tick_at(self, x: int) -> int:
-        return max(0, int((x - KEY_W) / PX_PER_TICK))
+        return max(0, int((x - KEY_W) / self.px))
 
     # ---- 그리기
     def _notes_by_start(self, c):
@@ -143,6 +163,40 @@ class PianoRollCanvas(QWidget):
             notes = sorted(self.doc.notes_in_clip(c.id), key=lambda n: (n.start_tick, n.pitch, n.id))
             self._order = (key, [n.start_tick for n in notes], notes, max((n.length_tick for n in notes), default=0))
         return self._order[1], self._order[2], self._order[3]
+
+    def set_view(self, *, px: float | None = None, ghost: bool | None = None, scale: bool | None = None) -> None:
+        if px is not None:
+            self.px = max(PX_MIN, min(PX_MAX, px))
+        if ghost is not None:
+            self.show_ghost = ghost
+            self._ghosts = None
+        if scale is not None:
+            self.show_scale = scale
+        self.updateGeometry()
+        self.update()
+        self.view_changed.emit()
+
+    def _ghost_notes(self, c):
+        """이 클립과 시간이 겹치는 다른 클립의 음(이 클립 기준 tick). 문서가 바뀔 때만 다시 만든다."""
+        key = (id(self.doc), self._rev, c.id)
+        if self._ghosts is None or self._ghosts[0] != key:
+            out, end = [], c.start_tick + c.length_tick
+            for o in self.doc.clips.values():
+                oe = o.start_tick + o.length_tick
+                if o.id == c.id or o.asset_id is not None or o.start_tick >= end or oe <= c.start_tick:
+                    continue
+                d = o.start_tick - c.start_tick
+                out += [(n.start_tick + d, min(n.start_tick + n.length_tick + d, oe - c.start_tick), n.pitch) for n in self.doc.notes_in_clip(o.id)]
+            out.sort()
+            self._ghosts = (key, [g[0] for g in out], out, max((g[1] - g[0] for g in out), default=0))
+        return self._ghosts[1:]
+
+    def wheelEvent(self, ev):
+        if ev.modifiers() & Qt.ControlModifier and ev.angleDelta().y():
+            self.zoom_requested.emit(1.25 if ev.angleDelta().y() > 0 else 0.8, int(ev.position().x()))
+            ev.accept()
+        else:
+            super().wheelEvent(ev)
 
     def set_playhead(self, tick: int | None) -> None:
         if tick == self.playhead:
@@ -180,6 +234,13 @@ class PianoRollCanvas(QWidget):
                 if pitch % 12 == 0:
                     p.setPen(pal.text)
                     p.drawText(QRect(2, y, KEY_W - 6, KEY_H), Qt.AlignVCenter | Qt.AlignRight, pitch_name(pitch))
+        if self.show_scale and c is not None and row_w > 0:   # 조성의 음이 아닌 줄에 빗금을 넣는다(색만으로 구별하지 않음)
+            k = [k for k in self.doc.timing.key if k.tick <= c.start_tick][-1]
+            pcs = scale_pcs(k.tonic, k.mode)
+            br = QBrush(pal.border, Qt.BDiagPattern)
+            for pitch in range(127 - min(127, vis.bottom() // KEY_H), 128 - max(0, vis.top() // KEY_H)):
+                if pitch % 12 not in pcs:
+                    p.fillRect(QRect(row_x, self._y(pitch), row_w, KEY_H), br)
         if c is None or self.doc is None:
             p.setPen(pal.text)
             p.drawText(self.rect().adjusted(KEY_W + 12, 0, 0, 0).intersected(QRect(KEY_W, 40, 600, 40)),
@@ -198,7 +259,7 @@ class PianoRollCanvas(QWidget):
             x = self._x(t)
             if x > vis.right():
                 break
-            if x >= vis.left():
+            if x >= vis.left() and tpb * self.px >= 4:   # 너무 촘촘하면 박 선을 긋지 않는다
                 p.setPen(grid)
                 p.drawLine(x, vis.top(), x, vis.bottom())
             t += tpb
@@ -208,13 +269,21 @@ class PianoRollCanvas(QWidget):
         # 보이는 영역 밖 음표는 Qt 객체를 만들지 않고 정수 계산으로 먼저 거른다(Qt 호출마다 GIL을 다시 얻어야 해서,
         # 백그라운드 스레드가 바쁠 때 수천 개 음표의 QRect 생성만으로 수십 ms가 걸렸다: STEP 2 S1-08 재측정)
         vx0, vx1, vy0, vy1 = vis.left(), vis.right(), vis.top(), vis.bottom()
+        if self.show_ghost:
+            p.setPen(QPen(pal.text, 1, Qt.DotLine))
+            gs, ghosts, glen = self._ghost_notes(c)
+            for s, e, pitch in ghosts[bisect_left(gs, int((vx0 - KEY_W) / self.px) - glen - 1):bisect_right(gs, int((vx1 - KEY_W) / self.px) + 1)]:
+                y0, x0 = (127 - pitch) * KEY_H, max(KEY_W, self._x(s))
+                x1 = self._x(e)
+                if y0 <= vy1 and y0 + KEY_H >= vy0 and x1 > x0:
+                    p.drawRect(x0, y0 + 2, x1 - x0, KEY_H - 5)
         starts, ordered, max_len = self._notes_by_start(c)
-        t_lo = int((vx0 - KEY_W) / PX_PER_TICK) - max_len - 1
-        t_hi = int((vx1 - KEY_W) / PX_PER_TICK) + 1
+        t_lo = int((vx0 - KEY_W) / self.px) - max_len - 1
+        t_hi = int((vx1 - KEY_W) / self.px) + 1
         for n in ordered[bisect_left(starts, t_lo):bisect_right(starts, t_hi)]:
-            x0 = KEY_W + int(n.start_tick * PX_PER_TICK)
+            x0 = KEY_W + int(n.start_tick * self.px)
             y0 = (127 - n.pitch) * KEY_H
-            if x0 > vx1 or y0 > vy1 or y0 + KEY_H < vy0 or x0 + max(3, int(n.length_tick * PX_PER_TICK)) < vx0:
+            if x0 > vx1 or y0 > vy1 or y0 + KEY_H < vy0 or x0 + max(3, int(n.length_tick * self.px)) < vx0:
                 continue
             r = self._note_rect(n)
             sel = n.id in self.selected
@@ -283,7 +352,7 @@ class PianoRollCanvas(QWidget):
             return
         dx = pos.x() - self._drag["origin"].x()
         dy = pos.y() - self._drag["origin"].y()
-        dtick = int(round(dx / PX_PER_TICK / self.snap)) * self.snap
+        dtick = int(round(dx / self.px / self.snap)) * self.snap
         if self._drag["mode"] == "move":
             self._drag["dt"] = dtick
             self._drag["dp"] = -int(round(dy / KEY_H))
@@ -361,6 +430,54 @@ class PianoRollPanel(QScrollArea):
         self.setWidget(self.canvas)
         self.setWidgetResizable(True)
         self.setFocusPolicy(Qt.NoFocus)
+        self.canvas.zoom_requested.connect(self.zoom)
+        self.lane = VelocityLane(self)
+        self.box = QWidget()                      # 도구 줄 + 피아노 롤 + 벨로시티 레인
+        self.box.setMinimumSize(120, 90)          # 안쪽 부품의 최소 크기가 창의 최소 크기를 키우지 않게 한다(S1-13)
+        v = QVBoxLayout(self.box)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.setSpacing(0)
+        self.bar = QHBoxLayout()
+        self.bar.setContentsMargins(6, 2, 6, 2)
+        self.bar.setSpacing(10)
+        self.snap = QComboBox()
+        for name, t in SNAPS:
+            self.snap.addItem(tr("quantize.triplet", name=name[:-1]) if name.endswith("T") else name, t)
+        self.snap.setCurrentIndex(self.snap.findData(SNAP))
+        self.snap.setAccessibleName(tr("editor.snap"))
+        self.snap.currentIndexChanged.connect(lambda _i: setattr(self.canvas, "snap", self.snap.currentData()))
+        self.bar.addWidget(QLabel(tr("editor.snap")))
+        self.bar.addWidget(self.snap)
+        self.toggles = {}
+        for key, on, slot in (("ghost", False, lambda b: self.canvas.set_view(ghost=b)), ("scale", False, lambda b: self.canvas.set_view(scale=b)),
+                              ("velocity", True, self.lane.setVisible)):
+            t = self.toggles[key] = QCheckBox(tr(f"editor.{key}"))
+            t.setChecked(on)
+            t.toggled.connect(slot)
+            self.bar.addWidget(t)
+        self.zoom_buttons = []
+        for key, f in (("zoom_out", 0.8), ("zoom_in", 1.25)):
+            b = QToolButton()
+            b.setText("−" if f < 1 else "+")
+            b.setToolTip(tr(f"editor.{key}"))
+            b.setAccessibleName(tr(f"editor.{key}"))
+            b.clicked.connect(lambda _=False, f=f: self.zoom(f))
+            self.zoom_buttons.append(b)
+            self.bar.addWidget(b)
+        self.bar.addStretch(1)
+        v.addLayout(self.bar)
+        v.addWidget(self, 1)
+        v.addWidget(self.lane)
+
+    def zoom(self, factor: float, x: int | None = None) -> None:
+        """x(캔버스 좌표. 없으면 화면 가운데)의 시각이 제자리에 있게 가로 배율을 바꾼다."""
+        sb = self.horizontalScrollBar()
+        x = sb.value() + self.viewport().width() // 2 if x is None else x
+        tick, at = self.canvas._tick_at(x), x - sb.value()
+        self.canvas.set_view(px=self.canvas.px * factor)
+        self.canvas.resize(self.canvas.sizeHint().expandedTo(self.viewport().size()))
+        sb.setMaximum(max(0, self.canvas.width() - self.viewport().width()))
+        sb.setValue(self.canvas._x(tick) - at)
 
     def center_on_notes(self) -> None:
         c = self.canvas
