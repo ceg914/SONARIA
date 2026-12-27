@@ -767,6 +767,8 @@ class AudioEngineService:
             except Exception:  # noqa: BLE001
                 pass
             self._closed_ok = bool(e.shutdown(timeout_ms))
+            if not self._closed_ok:
+                log.warning("재생 엔진을 제한 시간 안에 종료하지 못했습니다")
             return self._closed_ok
 
 

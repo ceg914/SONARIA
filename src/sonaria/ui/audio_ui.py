@@ -494,6 +494,5 @@ class AudioController(QObject):
         self.status_timer.stop()
         self.sync_timer.stop()
         if self.service is not None:
-            if not self.service.shutdown():
-                log.warning("재생 엔진을 제한 시간 안에 종료하지 못했습니다")
+            self.service.shutdown()  # 실패하면 서비스가 로그에 남긴다
             self.service = None
