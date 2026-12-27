@@ -199,7 +199,7 @@ def _scan_sfz(path: Path) -> ScanResult:
             for k in range(a, min(127, b) + 1):
                 vel.setdefault((k, r.get("sw_last", "")), set()).add(v)
         if "sw_last" in r and (k := key_number(r["sw_last"])) is not None:
-            labels[k] = r.get("sw_label", labels.get(k, ""))
+            labels[k] = r.get("sw_label") or labels.get(k) or scope["control"].get(f"label_key{k}", "")
             sw = True
     loops = {r.get("loop_mode") for r in regions}
     if missing:

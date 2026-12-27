@@ -38,12 +38,12 @@ def _sfz(d: Path, name="첼로 시험.sfz", missing=False) -> Path:
     p = d / name
     p.write_text("""// 주석 <region> sample=no.wav
 #define $LOW c2
-<control> default_path=샘플 폴더/ label_cc1=Vibrato
+<control> default_path=샘플 폴더/ label_cc1=Vibrato label_key25=Pizz
 <global> ampeg_release=0.2 sw_lokey=24 sw_hikey=25 sw_default=24
 <group> sw_last=24 sw_label=Sustain lokey=$LOW hikey=c5 pitch_keycenter=60
 <region> sample=a b.wav hivel=80
 <region> sample=hard.wav lovel=81
-<group> sw_last=25 sw_label=Pizz
+<group> sw_last=25
 <region> sample=a b.wav key=48
 """, encoding="utf-8")
     return p
