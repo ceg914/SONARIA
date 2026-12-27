@@ -34,6 +34,17 @@ def _pick(rows: list[dict], low: bool) -> dict | None:
     return (min if low else max)(rows, key=lambda r: r["midi"], default=None)
 
 
+def check_articulations(names: dict[str, str], caps: dict | None) -> list[NoteIssue]:
+    """names: 음표 ID → 음표에 적은 연주법. 음원이 이름을 붙인 키스위치에 없으면 알린다. 음원을 읽지 못했으면 미확인이다."""
+    by: dict[str, list[str]] = {}
+    for nid, a in names.items():
+        by.setdefault(a, []).append(nid)
+    have = {n.casefold() for _, n in (caps or {}).get("keyswitches", ()) if n}
+    unnamed = caps is None or any(not n for _, n in caps.get("keyswitches", ())) or caps.get("key_low") is None
+    return [NoteIssue("articulation_unknown" if unnamed else "articulation", "info" if unnamed else "warning", tuple(ids),
+                      {"count": len(ids), "name": a}) for a, ids in sorted(by.items()) if a.casefold() not in have]
+
+
 def check_notes(notes, caps: dict | None, profile: dict | None, mode: str) -> list[NoteIssue]:
     """notes: (id, pitch, 시작 tick, 끝 tick)의 목록."""
     notes = list(notes)

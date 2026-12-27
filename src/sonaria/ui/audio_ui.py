@@ -184,6 +184,7 @@ class AudioController(QObject):
             self.service.pause()
         else:
             self.service.play()
+            self.w.library_ui.check_playback()
 
     def stop(self) -> None:
         if self.service is not None:

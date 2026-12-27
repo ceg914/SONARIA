@@ -682,6 +682,12 @@
   "library.download.error.too_big": "파일이 너무 큽니다",
   "library.download.error.connect": "서버에 연결하지 못했습니다({detail})",
   "library.download.error.interrupted": "받는 중에 끊겼습니다. 다시 누르면 이어받습니다",
-  "library.download.error.hash": "받은 파일의 SHA-256이 다릅니다. 파일을 지웠습니다"
+  "library.download.error.hash": "받은 파일의 SHA-256이 다릅니다. 파일을 지웠습니다",
+  "library.issue.articulation": "이 음원에 없는 연주법 ‘{name}’을 적은 음 {count}개. 기본 연주법으로 소리 납니다",
+  "library.issue.articulation_unknown": "연주법 ‘{name}’을 적은 음 {count}개. 음원이 지원하는지 확인되지 않았습니다",
+  "library.live.summary": "확인할 음 {count}개",
+  "library.live.too_many": "음표가 {limit}개를 넘어 편집 중 검사를 쉽니다",
+  "library.playback_missing": "{track} 트랙의 SFZ에 샘플 {count}개가 없어 일부 음이 나지 않습니다: {first} (그 밖의 파일 {more}개)",
+  "library.caps.pedal": "소프트 페달(CC67): 잰 피아노 음원 8개에서 소리가 달라지지 않았음"
  }
 }

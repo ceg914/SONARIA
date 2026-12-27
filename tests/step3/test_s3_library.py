@@ -232,7 +232,7 @@ def test_ui_workflow(qapp, make_window, tmp_path, native, monkeypatch):
     h = ui.preview(d.current())
     assert _wait(qapp, lambda: not h.active) and h.state == "done", (h.state, h.error if hasattr(h, "error") else "")
     from sonaria.core.strings import tr
-    assert d.status.text() == tr("library.preview_done")
+    assert _wait(qapp, lambda: d.status.text() == tr("library.preview_done"))   # 완료 신호는 상태가 바뀐 뒤에 GUI로 온다
     d.btn_assign.click()
     doc = win.session.doc
     inst = doc.instruments[doc.tracks[tid].instrument_id]

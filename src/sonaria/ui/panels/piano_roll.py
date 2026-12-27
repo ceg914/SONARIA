@@ -43,6 +43,7 @@ class PianoRollCanvas(QWidget):
         self.selected: set[str] = set()
         self._drag: dict | None = None
         self.playhead: int | None = None  # 절대 tick
+        self.issues: dict[str, tuple[str, str]] = {}  # 음표 ID → (warning/info, 설명). 라이브러리 검사가 넣는다
         self._order: tuple | None = None  # (키, 시작 tick 목록, 음표 목록, 최대 길이): 그리기 범위 찾기용
         self._rev = 0  # 보이는 클립에 영향이 있는 변경마다 늘린다(_order 무효화)
         self.setFocusPolicy(Qt.StrongFocus)
@@ -52,6 +53,7 @@ class PianoRollCanvas(QWidget):
     # ---- 상태
     def set_document(self, doc: ProjectDocument | None) -> None:
         self.doc = doc
+        self.issues = {}
         self._order = None
         self._rev += 1
         self.clip_id = None
@@ -69,6 +71,11 @@ class PianoRollCanvas(QWidget):
     def set_palette(self, p: Palette) -> None:
         self.palette_ = p
         self.update()
+
+    def set_issues(self, issues: dict[str, tuple[str, str]]) -> None:
+        if issues != self.issues:
+            self.issues = issues
+            self.update()
 
     def refresh(self, cs=None) -> None:
         """문서가 바뀐 뒤. cs(ChangeSet)를 주면 보이는 클립과 관계없는 변경일 때 다시 그리지 않는다
@@ -218,6 +225,12 @@ class PianoRollCanvas(QWidget):
                 pen.setStyle(Qt.DashLine)
             p.setPen(pen)
             p.drawRect(r.adjusted(0, 0, -1, -1))
+            mark = self.issues.get(n.id) if self.issues else None
+            if mark is not None:   # 색만으로 구별하지 않게 모양을 더한다: 경고는 채운 삼각형, 안내는 테두리만
+                p.setPen(QPen(pal.warning, 1))
+                p.setBrush(pal.warning if mark[0] == "warning" else Qt.NoBrush)
+                p.drawPolygon([QPoint(r.left() + 2, r.bottom() - 2), QPoint(r.left() + 10, r.bottom() - 2), QPoint(r.left() + 6, r.top() + 1)])
+                p.setBrush(Qt.NoBrush)
         if self.playhead is not None and c.start_tick <= self.playhead <= c.start_tick + c.length_tick:
             p.setPen(QPen(pal.accent, 2))
             x = self._x(self.playhead - c.start_tick)
@@ -256,6 +269,7 @@ class PianoRollCanvas(QWidget):
         if self._drag is None:
             n, part = self._hit(pos)
             self.setCursor(Qt.SizeHorCursor if part == "edge" else (Qt.OpenHandCursor if n else Qt.ArrowCursor))
+            self.setToolTip(self.issues[n.id][1] if n is not None and n.id in self.issues else "")
             return
         dx = pos.x() - self._drag["origin"].x()
         dy = pos.y() - self._drag["origin"].y()

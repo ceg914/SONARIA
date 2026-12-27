@@ -372,7 +372,8 @@ class MainWindow(QMainWindow):
         self.lbl_buffer = QLabel(tr("status.buffer_none"))
         self.lbl_tasks = QLabel(tr("status.tasks", count=0))
         self.lbl_save = QLabel("")
-        for w in (self.lbl_engine, self.lbl_device, self.lbl_buffer, self.lbl_tasks, self.lbl_save):
+        self.lbl_issues = QLabel("")   # 편집 중인 트랙의 음원·악기 검사 요약(STEP 3)
+        for w in (self.lbl_issues, self.lbl_engine, self.lbl_device, self.lbl_buffer, self.lbl_tasks, self.lbl_save):
             sb.addPermanentWidget(w)
 
     def _apply_shortcuts(self):
@@ -539,6 +540,7 @@ class MainWindow(QMainWindow):
         self.timeline.canvas.updateGeometry()
         self.timeline.canvas.update()
         self.piano.canvas.refresh(cs)
+        self.library_ui.schedule_check()
         self.sel_notes = sorted(self.piano.canvas.selected)
         if self.sel_track and self.sel_track not in self.session.doc.tracks:
             self.sel_track = None
@@ -598,6 +600,7 @@ class MainWindow(QMainWindow):
     def _on_clip_selected(self, cid: str):
         self.sel_clip = cid
         self.piano.canvas.set_clip(cid)
+        self.library_ui.schedule_check()
         self.piano.center_on_notes()
         self.inspector.show_selection(self.session.doc, self.sel_track, cid, [])
         self._update_position()

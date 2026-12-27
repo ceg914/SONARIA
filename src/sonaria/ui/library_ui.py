@@ -4,21 +4,28 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QFileDialog
 
+from ..audio.compile import resolve_instrument_path
 from ..commands.edits import AssignInstrument, RelinkInstrument, SetComposeMode
 from ..core.errors import SonariaError
 from ..core.strings import tr
 from ..library.index import LibraryIndex
-from ..library.knowledge import KnowledgeBase, check_notes
+from ..library.knowledge import KnowledgeBase, check_articulations, check_notes
 from ..library.preview import play_preview
-from ..library.scan import SUPPORTED
+from ..library.scan import SFZ_EXT, SUPPORTED, scan_file
 from ..model.entities import Instrument, new_id
 from ..storage.resources import check_resources
 from .dialogs.library import LibraryDialog
 from .packs_ui import PackController
 
 log = logging.getLogger("sonaria.ui.library")
+
+
+# 편집하는 동안의 검사는 GUI 스레드에서 한다. 이보다 음표가 많은 트랙은 배정할 때와 검사 버튼으로만 본다
+LIVE_LIMIT = 5000
+LIVE_DELAY_MS = 300
 
 
 class LibraryController:
@@ -29,7 +36,10 @@ class LibraryController:
         self._kb: KnowledgeBase | None = None
         self.dlg: LibraryDialog | None = None
         self._preview = None
+        self._sfz_ok: dict[Path, float] = {}      # 샘플이 모두 있던 SFZ와 그때의 수정 시각
         self.packs = PackController(self)
+        self._live = QTimer(window, singleShot=True, interval=LIVE_DELAY_MS)
+        self._live.timeout.connect(self.check_live)
 
     @property
     def index(self) -> LibraryIndex:
@@ -170,16 +180,82 @@ class LibraryController:
         clips = {c.id: c for c in doc.clips.values() if c.track_id == track_id}
         notes = [(n.id, n.pitch, clips[n.clip_id].start_tick + n.start_tick, clips[n.clip_id].start_tick + n.start_tick + n.length_tick)
                  for n in doc.notes.values() if n.clip_id in clips]
-        return check_notes(notes, caps, self.kb.profiles.get(lib.profiles.get(inst.id, "")), lib.compose_mode)
+        art = {n[0]: e.articulation for n in notes if (e := doc.expressions.get(n[0])) is not None and e.articulation}
+        return check_notes(notes, caps, self.kb.profiles.get(lib.profiles.get(inst.id, "")), lib.compose_mode) + check_articulations(art, caps)
 
     def issue_texts(self, track_id: str) -> list[str]:
+        return [self._issue_text(i) for i in self.issues(track_id)]
+
+    @staticmethod
+    def _issue_text(i) -> str:
         from .panels.piano_roll import pitch_name
 
-        out = []
-        for i in self.issues(track_id):
-            p = {k: pitch_name(v) if k in ("low", "high", "midi") else v for k, v in i.params.items()}
-            out.append(" ".join([tr(f"library.issue.{i.code}", **p), *(f"({c})" for c in i.conditions)]))
-        return out
+        p = {k: pitch_name(v) if k in ("low", "high", "midi") else v for k, v in i.params.items()}
+        return " ".join([tr(f"library.issue.{i.code}", **p), *(f"({c})" for c in i.conditions)])
+
+    # ------------------------------------------------------------ 편집하는 동안
+    def schedule_check(self) -> None:
+        """편집이 멈추고 조금 뒤에 한 번 검사한다. 끌거나 연속으로 고칠 때마다 검사하지 않는다."""
+        self._live.start()
+
+    def check_live(self) -> None:
+        """피아노 롤에 연 클립의 트랙을 검사해 걸린 음표에 표시하고, 상태 막대에 요약을 둔다. 음표는 고치지 않는다."""
+        s, canvas, label = self.w.session, self.w.piano.canvas, self.w.lbl_issues
+        c = canvas.clip()
+        marks: dict[str, tuple[str, str]] = {}
+        text = tip = ""
+        if s is not None and c is not None and s.doc.tracks[c.track_id].instrument_id:
+            if sum(len(s.doc.notes_by_clip.get(x, ())) for x in s.doc.clips_by_track.get(c.track_id, ())) > LIVE_LIMIT:
+                text = tr("library.live.too_many", limit=LIVE_LIMIT)
+            else:
+                try:
+                    found = self.issues(c.track_id)
+                except (SonariaError, OSError):         # 색인을 열지 못하면 검사만 쉰다. 편집은 막지 않는다
+                    found = []
+                lines = []
+                for i in found:
+                    lines.append(self._issue_text(i))
+                    for nid in i.note_ids:
+                        level, was = marks.get(nid, ("info", ""))
+                        marks[nid] = ("warning" if "warning" in (level, i.level) else "info", f"{was}\n{lines[-1]}".strip())
+                if lines:
+                    text, tip = tr("library.live.summary", count=len(marks)), "\n".join(lines)
+        canvas.set_issues(marks)
+        label.setText(text)
+        label.setToolTip(tip)
+
+    def check_playback(self) -> None:
+        """재생을 시작할 때 샘플이 빠진 SFZ 트랙을 알린다. 읽는 일은 작업 스레드에서 하고 재생을 기다리게 하지 않는다."""
+        s = self.w.session
+        if s is None:
+            return
+        doc, todo = s.doc, {}
+        for t in doc.tracks.values():
+            inst = doc.instruments.get(t.instrument_id or "")
+            if inst is not None and any(doc.notes_by_clip.get(c) for c in doc.clips_by_track.get(t.id, ())):
+                p = resolve_instrument_path(inst, s.root, [Path(d) for d in self.ctx.settings.data.instrument_dirs])
+                if p is not None and p.suffix.lower() in SFZ_EXT:
+                    todo.setdefault(p, []).append(t.name)
+        todo = {p: names for p, names in todo.items() if self._sfz_ok.get(p) != p.stat().st_mtime}
+        if not todo:
+            return
+
+        def scan(tok, prog):
+            bad = []
+            for p, names in todo.items():
+                tok.check()
+                r = scan_file(p)
+                if r.missing_samples:
+                    bad.append((", ".join(names), len(r.missing_samples), r.missing_samples[0]))
+                else:
+                    self._sfz_ok[p] = p.stat().st_mtime
+            return bad
+
+        def done(h):
+            if h.state == "done" and h.result:
+                name, n, first = h.result[0]
+                self.w.statusBar().showMessage(tr("library.playback_missing", track=name, count=n, first=first, more=len(h.result) - 1), 12000)
+        self.ctx.tasks.submit("task.library_scan", scan, on_done=done)
 
     def relink_project(self) -> int:
         """프로젝트에서 사라진 음원을 색인에 있는 같은 내용(SHA-256)의 파일로 잇는다. 내용이 다른 파일로는 바꾸지 않는다."""

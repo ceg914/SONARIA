@@ -17,7 +17,7 @@ def caps_text(caps: dict) -> str:
         tr("library.caps.range", value=unknown if lo is None else f"{pitch_name(lo)}–{pitch_name(hi)}"),
         tr("library.caps.layers", value=caps.get("velocity_layers") or unknown),
         tr("library.caps.keyswitch", value=", ".join(sw) or unknown),
-        tr("library.caps.cc", value=", ".join(map(str, caps.get("ccs") or ())) or unknown)])
+        tr("library.caps.cc", value=", ".join(map(str, caps.get("ccs") or ())) or unknown), tr("library.caps.pedal")])
 
 
 class LibraryDialog(QDialog):
