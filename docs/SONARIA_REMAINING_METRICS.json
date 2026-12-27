@@ -629,6 +629,59 @@
    "verdict": "FAIL",
    "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
    "note": "절대 상한 초과"
+  },
+  {
+   "id": "s2_11h_edit_p95_f3a7afa",
+   "unit": "ms",
+   "samples": 111,
+   "baseline": 30,
+   "value": 25.5,
+   "verdict": "PASS",
+   "evidence": "docs/step4_evidence/S2-11h_f3a7afa.json",
+   "note": "앞 세션 끝의 코드. 표본 수는 타이머 간격 수"
+  },
+  {
+   "id": "s2_11h_edit_p95_after",
+   "unit": "ms",
+   "samples": 2,
+   "baseline": 30,
+   "value": [
+    28.0,
+    23.3
+   ],
+   "verdict": "PASS",
+   "evidence": "docs/step4_evidence/S2-11h_after_1.json",
+   "note": "이번 코드 2회. 기준까지 2~7 ms"
+  },
+  {
+   "id": "midi_round_trip_notes",
+   "unit": "notes",
+   "samples": 864,
+   "baseline": null,
+   "value": 864,
+   "verdict": "PASS",
+   "evidence": "tests/step4/test_s4_midi.py",
+   "note": "위치·길이·높이·세기가 같음. Mido로 읽은 음도 같음"
+  },
+  {
+   "id": "midi_corrupt_files",
+   "unit": "files",
+   "samples": 3000,
+   "baseline": null,
+   "value": 0,
+   "verdict": "PASS",
+   "evidence": "tests/step4/test_s4_midi.py",
+   "note": "정해지지 않은 예외나 잘못된 문서의 수"
+  },
+  {
+   "id": "usage_new_tokens_session3",
+   "unit": "tokens",
+   "samples": 1,
+   "baseline": 450000,
+   "value": 347208,
+   "verdict": "PASS",
+   "evidence": "docs/SONARIA_REMAINING_USAGE_REPORT.md",
+   "note": "마지막 커밋과 보고 전"
   }
  ]
 }

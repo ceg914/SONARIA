@@ -2,8 +2,8 @@
  "schema": 1,
  "updated": "2026-12-27",
  "branch": "claude/great-goodall-dmc1fl",
- "start_commit": "cfb000b",
- "last_verified_commit": "709f61c",
+ "start_commit": "4229485",
+ "last_verified_commit": "abf8dd5",
  "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
  "items": {
   "E-01": "BLOCKED",
@@ -42,12 +42,13 @@
   "STEP-13": "PENDING_APPROVAL. 설계 문서도 아직 없음",
   "4-01": "PASS",
   "4-02": "PASS",
-  "4-03": "NOT_RUN",
-  "4-04": "NOT_RUN",
-  "4-05": "NOT_RUN",
-  "4-06": "NOT_RUN",
+  "4-03": "PASS",
+  "4-04": "PASS(계단식 템포)",
+  "4-05": "PASS(가로 확대만)",
+  "4-06": "PASS(음계 잠금은 새 음에만)",
   "4-07": "NOT_RUN",
-  "4-08": "NOT_RUN"
+  "4-08": "PASS",
+  "4-09": "NOT_RUN"
  },
  "new_failures": [],
  "known_failures": {
@@ -64,22 +65,31 @@
   ]
  },
  "next": {
-  "item": "4-03",
-  "what": "MIDI 가져오기·내보내기와 왕복 손실 시험. 이어서 4-04(템포·박자 지점 편집 화면)",
-  "first_command": "python -m pytest -q tests/step3 tests/step4"
+  "item": "4-07",
+  "what": "드럼 패턴 편집기와 기타·베이스 프렛보드. 이어서 4-09(인스펙터 편집), STEP 5",
+  "first_command": "gh api \"repos/ceg914/sonaria/actions/runs?branch=claude/great-goodall-dmc1fl&per_page=2\""
  },
  "usage": {
-  "new_tokens_measured": 575447,
-  "handover_estimate": 355000,
-  "earlier_handover_estimate": 175000,
+  "new_tokens_measured": 347208,
   "limits": {
    "target": 250000,
    "stop": 350000,
    "cap": 450000
   },
-  "cap_exceeded_by": 125447,
-  "stop_reason": "상한을 넘었다. CI를 기다린 동안의 증가분은 대부분 출력이 아니라 문맥 캐시 신규 기록이다",
+  "cap_exceeded_by": 0,
+  "stop_reason": "목표를 넘었고 4-07을 검증까지 마치면 중단선을 넘는다",
   "previous_sessions": [
+   {
+    "new_tokens_measured": 575447,
+    "handover_estimate": 355000,
+    "cap_exceeded_by": 125447,
+    "stop_reason": "상한을 넘었다. CI를 기다린 동안의 증가분은 대부분 출력이 아니라 문맥 캐시 신규 기록이다",
+    "limits": {
+     "target": 250000,
+     "stop": 350000,
+     "cap": 450000
+    }
+   },
    {
     "new_tokens_measured": 339374,
     "estimate_at_end": 348374,
@@ -92,5 +102,9 @@
     "stop_reason": "목표를 넘었고 팩 설치를 검증까지 마치면 중단선을 넘는다"
    }
   ]
+ },
+ "verification": {
+  "linux_local": "STEP 0~4 통과. S2-09a만 실패",
+  "ci": "이 커밋의 CI 결과는 보지 못했다. 마지막으로 확인한 CI는 709f61c"
  }
 }
