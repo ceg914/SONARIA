@@ -1,212 +1,233 @@
 {
- "schema": 1,
- "updated": "2026-12-27",
- "branch": "claude/great-goodall-dmc1fl",
- "start_commit": "4229485",
- "last_verified_commit": "이 문서를 담은 커밋(전체 회귀는 b6570e2)",
- "work_tree": "이 파일을 담은 문서 커밋 뒤 변경 없음",
- "items": {
-  "E-01": "BLOCKED",
-  "E-02": "PASS(Linux null 장치)",
-  "E-03": "PASS",
-  "E-04": "FAIL(SF3 30.6%, SF2 8.7%)",
-  "E-05": "PASS",
-  "E-06": "PASS",
-  "E-07": "PASS",
-  "E-08": "PASS(TSan·ASan+UBSan, 네이티브 시험)",
-  "E-09": "PASS",
-  "E-10": "PENDING_APPROVAL",
-  "3-01": "PASS",
-  "3-02": "PASS",
-  "3-03": "PASS",
-  "3-04": "PARTIAL(음역과 동시 발음만)",
-  "3-05": "PASS(트랙 음표 5,000개까지)",
-  "3-06": "PASS(null 장치)",
-  "3-07": "PASS(합성 팩)",
-  "3-08": "PASS(로컬 시험 서버)",
-  "3-09": "PASS",
-  "3-10": "PARTIAL",
-  "3-11": "PARTIAL(liquidsfz 미보정)",
-  "3-12": "PARTIAL(38종만)",
-  "3-13": "BLOCKED",
-  "3-14": "PENDING_APPROVAL",
-  "STEP-4": "PASS(계획표 4-01~4-09)",
-  "STEP-5": "PARTIAL",
-  "STEP-6": "PARTIAL",
-  "STEP-7": "PARTIAL",
-  "STEP-8": "PARTIAL",
-  "STEP-9": "NOT_RUN",
-  "STEP-10": "NOT_RUN",
-  "STEP-11": "NOT_RUN",
-  "STEP-12": "NOT_RUN",
-  "STEP-13": "PENDING_APPROVAL. 설계 문서도 아직 없음",
-  "4-01": "PASS",
-  "4-02": "PASS",
-  "4-03": "PASS",
-  "4-04": "PASS(계단식 템포)",
-  "4-05": "PASS(가로 확대만)",
-  "4-06": "PASS",
-  "4-07": "PASS",
-  "4-08": "PASS",
-  "4-09": "PASS",
-  "5-01": "PASS(FluidSynth로 확인)",
-  "5-02": "PASS",
-  "5-03": "PASS",
-  "5-04": "PASS",
-  "5-05": "PASS(합성 SFZ)",
-  "5-06": "PASS",
-  "5-07": "PASS(트랙 음량·팬)",
-  "5-08": "PASS(청취 안 함)",
-  "5-09": "PARTIAL",
-  "5-10": "PARTIAL",
-  "5-11": "PASS",
-  "6-01": "PASS",
-  "6-02": "PASS",
-  "6-03": "PASS(3박·4박만)",
-  "6-04": "PASS(조바꿈 제외)",
-  "6-05": "PASS",
-  "6-06": "PASS(합성 신호)",
-  "6-07": "PASS(Linux에서만 실행)",
-  "6-08": "PARTIAL(소리 성격만)",
-  "6-09": "PASS",
-  "6-10": "PASS",
-  "6-11": "PASS",
-  "6-12": "PASS",
-  "6-13": "BLOCKED(SONATLAS 스키마 없음)",
-  "6-14": "PENDING_APPROVAL(a~c 측정, d 청취 전)",
-  "7-01": "PASS(모의 서버)",
-  "7-02": "PASS(모의 서버)",
-  "7-03": "PASS",
-  "7-04": "PASS(모의 서버)",
-  "7-05": "PASS",
-  "7-06": "PASS",
-  "7-07": "PASS(null 장치, 청취 안 함)",
-  "7-08": "PASS",
-  "7-09": "PASS",
-  "7-10": "PASS",
-  "7-11": "PARTIAL(Windows 자격 증명 관리자 미확인)",
-  "7-12": "PASS",
-  "7-13": "PARTIAL",
-  "7-14": "PENDING_APPROVAL",
-  "8-01": "PASS",
-  "8-02": "PASS",
-  "8-03": "PASS(수치 시험, 청취 안 함)",
-  "8-04": "PASS",
-  "8-05": "PASS(test_mix·test_effects)",
-  "8-06": "PARTIAL(엔진만, 문서·화면 없음)",
-  "8-07": "PARTIAL(엔진만, 화면 없음)",
-  "8-08": "NOT_RUN",
-  "8-09": "NOT_RUN",
-  "8-10": "NOT_RUN",
-  "8-11": "NOT_RUN",
-  "8-12": "BLOCKED"
- },
- "new_failures": [],
- "known_failures": {
-  "linux": [
-   "T17-R1(CI)",
-   "S2-09a",
-   "S2A-01(음원이 없는 CI)"
-  ],
-  "windows": [
-   "S2-09a",
-   "S2-09d(간헐)",
-   "S2A-01",
-   "S2A-13"
-  ]
- },
- "next": {
-  "item": "8-08",
-  "what": "믹서 화면(버스, 센드, 이펙터 랙), 이어서 8-06·07의 문서와 화면, 프리즈, 마스터링. 먼저 CI에서 STEP 7 Windows 실패 3개가 풀렸는지 본다",
-  "first_command": "gh api \"repos/ceg914/sonaria/actions/runs?branch=claude/great-goodall-dmc1fl&per_page=2\""
- },
- "usage": {
-  "new_tokens_measured": 350445,
-  "limits": {
-   "target": 250000,
-   "stop": 350000,
-   "cap": 450000
+  "schema": 1,
+  "updated": "2026-12-29",
+  "branch": "claude/great-goodall-dmc1fl",
+  "start_commit": "f138c79",
+  "last_verified_commit": "이 문서를 담은 로컬 커밋. 시험별 결과는 STEP_8_REPORT.md",
+  "work_tree": "로컬 커밋만 있고 푸시하지 않음",
+  "items": {
+    "E-01": "BLOCKED",
+    "E-02": "PASS(Linux null 장치)",
+    "E-03": "PASS",
+    "E-04": "FAIL(SF3 30.6%, SF2 8.7%)",
+    "E-05": "PASS",
+    "E-06": "PASS",
+    "E-07": "PASS",
+    "E-08": "PASS(TSan·ASan+UBSan, 네이티브 시험)",
+    "E-09": "PASS",
+    "E-10": "PENDING_APPROVAL",
+    "3-01": "PASS",
+    "3-02": "PASS",
+    "3-03": "PASS",
+    "3-04": "PARTIAL(음역과 동시 발음만)",
+    "3-05": "PASS(트랙 음표 5,000개까지)",
+    "3-06": "PASS(null 장치)",
+    "3-07": "PASS(합성 팩)",
+    "3-08": "PASS(로컬 시험 서버)",
+    "3-09": "PASS",
+    "3-10": "PARTIAL",
+    "3-11": "PARTIAL(liquidsfz 미보정)",
+    "3-12": "PARTIAL(38종만)",
+    "3-13": "BLOCKED",
+    "3-14": "PENDING_APPROVAL",
+    "STEP-4": "PASS(계획표 4-01~4-09)",
+    "STEP-5": "PARTIAL",
+    "STEP-6": "PARTIAL",
+    "STEP-7": "PARTIAL",
+    "STEP-8": "PARTIAL",
+    "STEP-9": "NOT_RUN",
+    "STEP-10": "NOT_RUN",
+    "STEP-11": "NOT_RUN",
+    "STEP-12": "NOT_RUN",
+    "STEP-13": "PENDING_APPROVAL. 설계 문서도 아직 없음",
+    "4-01": "PASS",
+    "4-02": "PASS",
+    "4-03": "PASS",
+    "4-04": "PASS(계단식 템포)",
+    "4-05": "PASS(가로 확대만)",
+    "4-06": "PASS",
+    "4-07": "PASS",
+    "4-08": "PASS",
+    "4-09": "PASS",
+    "5-01": "PASS(FluidSynth로 확인)",
+    "5-02": "PASS",
+    "5-03": "PASS",
+    "5-04": "PASS",
+    "5-05": "PASS(합성 SFZ)",
+    "5-06": "PASS",
+    "5-07": "PASS(트랙 음량·팬)",
+    "5-08": "PASS(청취 안 함)",
+    "5-09": "PARTIAL",
+    "5-10": "PARTIAL",
+    "5-11": "PASS",
+    "6-01": "PASS",
+    "6-02": "PASS",
+    "6-03": "PASS(3박·4박만)",
+    "6-04": "PASS(조바꿈 제외)",
+    "6-05": "PASS",
+    "6-06": "PASS(합성 신호)",
+    "6-07": "PASS(Linux에서만 실행)",
+    "6-08": "PARTIAL(소리 성격만)",
+    "6-09": "PASS",
+    "6-10": "PASS",
+    "6-11": "PASS",
+    "6-12": "PASS",
+    "6-13": "BLOCKED(SONATLAS 스키마 없음)",
+    "6-14": "PENDING_APPROVAL(a~c 측정, d 청취 전)",
+    "7-01": "PASS(모의 서버)",
+    "7-02": "PASS(모의 서버)",
+    "7-03": "PASS",
+    "7-04": "PASS(모의 서버)",
+    "7-05": "PASS",
+    "7-06": "PASS",
+    "7-07": "PASS(null 장치, 청취 안 함)",
+    "7-08": "PASS",
+    "7-09": "PASS",
+    "7-10": "PASS",
+    "7-11": "PARTIAL(Windows 자격 증명 관리자 미확인)",
+    "7-12": "PASS",
+    "7-13": "PARTIAL",
+    "7-14": "PENDING_APPROVAL",
+    "8-01": "PASS",
+    "8-02": "PASS",
+    "8-03": "PASS(수치 시험, 청취 안 함)",
+    "8-04": "PASS",
+    "8-05": "PASS(test_mix·test_effects·engine_shutdown·engine_concurrency)",
+    "8-06": "PASS",
+    "8-07": "PASS",
+    "8-08": "PASS(Linux null 장치, 고해상도 배율 미확인)",
+    "8-09": "PARTIAL(반복 끝을 넘는 잔향이 이어지지 않음)",
+    "8-10": "PASS(수치 시험, 청취 안 함)",
+    "8-11": "PASS",
+    "8-12": "BLOCKED"
   },
-  "cap_exceeded_by": 0,
-  "stop_reason": "목표를 넘었고 8-08을 검증까지 마치면 중단선을 넘는다",
-  "previous_sessions": [
-   {
-    "new_tokens_measured": 575447,
-    "handover_estimate": 355000,
-    "cap_exceeded_by": 125447,
-    "stop_reason": "상한을 넘었다. CI를 기다린 동안의 증가분은 대부분 출력이 아니라 문맥 캐시 신규 기록이다",
+  "new_failures": [],
+  "known_failures": {
+    "linux": [
+      "T17-R1(CI)",
+      "S2-09a",
+      "S2A-01(음원이 없는 CI)"
+    ],
+    "windows": [
+      "S2-09a",
+      "S2-09d(간헐)",
+      "S2A-01",
+      "S2A-13"
+    ]
+  },
+  "next": {
+    "item": "8-09",
+    "what": "먼저 전체 회귀를 한 커밋에서 다시 돌린다. 이어서 프리즈한 트랙의 반복 끝 잔향, TD-25",
+    "first_command": "python -m pytest -q tests/step5 tests/step6"
+  },
+  "usage": {
+    "new_tokens_measured": 454513,
     "limits": {
-     "target": 250000,
-     "stop": 350000,
-     "cap": 450000
-    }
-   },
-   {
-    "new_tokens_measured": 339374,
-    "estimate_at_end": 348374,
-    "handover_estimate": 175000,
-    "limits": {
-     "target": 250000,
-     "stop": 350000,
-     "cap": 450000
+      "target": 250000,
+      "stop": 350000,
+      "cap": 450000
     },
-    "stop_reason": "목표를 넘었고 팩 설치를 검증까지 마치면 중단선을 넘는다"
-   },
-   {
-    "new_tokens_measured": 347208,
-    "limits": {
-     "target": 250000,
-     "stop": 350000,
-     "cap": 450000
+    "cap_exceeded_by": 4513,
+    "handover_estimate": 325000,
+    "stop_reason": "중단선을 넘어 구현을 멈췄다",
+    "previous_sessions": [
+      {
+        "new_tokens_measured": 350445,
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        },
+        "cap_exceeded_by": 0,
+        "stop_reason": "목표를 넘었고 8-08을 검증까지 마치면 중단선을 넘는다"
+      },
+      {
+        "new_tokens_measured": 575447,
+        "handover_estimate": 355000,
+        "cap_exceeded_by": 125447,
+        "stop_reason": "상한을 넘었다. CI를 기다린 동안의 증가분은 대부분 출력이 아니라 문맥 캐시 신규 기록이다",
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        }
+      },
+      {
+        "new_tokens_measured": 339374,
+        "estimate_at_end": 348374,
+        "handover_estimate": 175000,
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        },
+        "stop_reason": "목표를 넘었고 팩 설치를 검증까지 마치면 중단선을 넘는다"
+      },
+      {
+        "new_tokens_measured": 347208,
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        },
+        "cap_exceeded_by": 0,
+        "stop_reason": "목표를 넘었고 4-07을 검증까지 마치면 중단선을 넘는다"
+      },
+      {
+        "new_tokens_measured": 361621,
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        },
+        "cap_exceeded_by": 0,
+        "stop_reason": "목표를 넘었고 다음 항목을 검증까지 마치면 중단선을 넘는다. 인계 직전 실측"
+      },
+      {
+        "new_tokens_measured": 340906,
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        },
+        "cap_exceeded_by": 0,
+        "stop_reason": "목표를 넘었고 STEP 6 항목을 검증까지 마치면 중단선을 넘는다",
+        "estimate_note": "인계 직전 실측 359572. 중단선을 9572 넘었다"
+      },
+      {
+        "new_tokens_measured": 321139,
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        },
+        "cap_exceeded_by": 0,
+        "stop_reason": "목표를 넘었고 STEP 7 항목을 검증까지 마치면 중단선을 넘는다",
+        "estimate_note": "인계 직전 실측 340122"
+      },
+      {
+        "new_tokens_measured": 346438,
+        "limits": {
+          "target": 250000,
+          "stop": 350000,
+          "cap": 450000
+        },
+        "stop_reason": "목표를 넘었고 STEP 8 항목을 검증까지 마치면 중단선을 넘는다"
+      }
+    ]
+  },
+  "verification": {
+    "linux_local": {
+      "STEP 0": "18 passed, 6 skipped in 291.33s (0:04:51)",
+      "STEP 1": "39 passed in 72.20s (0:01:12)",
+      "CTest": "100% tests passed, 0 tests failed out of 13",
+      "STEP 2": "NOT_RUN(끝나지 않음)",
+      "STEP 3·4 최종 코드": "NOT_RUN(시작 전)",
+      "STEP 5·6 최종 코드": "NOT_RUN(시작 전)",
+      "STEP 7·8 최종 코드": "NOT_RUN(시작 전)",
+      "STEP 2 벤치": "NOT_RUN(시작 전)"
     },
-    "cap_exceeded_by": 0,
-    "stop_reason": "목표를 넘었고 4-07을 검증까지 마치면 중단선을 넘는다"
-   },
-   {
-    "new_tokens_measured": 361621,
-    "limits": {
-     "target": 250000,
-     "stop": 350000,
-     "cap": 450000
-    },
-    "cap_exceeded_by": 0,
-    "stop_reason": "목표를 넘었고 다음 항목을 검증까지 마치면 중단선을 넘는다. 인계 직전 실측"
-   },
-   {
-    "new_tokens_measured": 340906,
-    "limits": {
-     "target": 250000,
-     "stop": 350000,
-     "cap": 450000
-    },
-    "cap_exceeded_by": 0,
-    "stop_reason": "목표를 넘었고 STEP 6 항목을 검증까지 마치면 중단선을 넘는다",
-    "estimate_note": "인계 직전 실측 359572. 중단선을 9572 넘었다"
-   },
-   {
-    "new_tokens_measured": 321139,
-    "limits": {
-     "target": 250000,
-     "stop": 350000,
-     "cap": 450000
-    },
-    "cap_exceeded_by": 0,
-    "stop_reason": "목표를 넘었고 STEP 7 항목을 검증까지 마치면 중단선을 넘는다",
-    "estimate_note": "인계 직전 실측 340122"
-   },
-   {
-    "new_tokens_measured": 346438,
-    "limits": {
-     "target": 250000,
-     "stop": 350000,
-     "cap": 450000
-    },
-    "stop_reason": "목표를 넘었고 STEP 8 항목을 검증까지 마치면 중단선을 넘는다"
-   }
-  ]
- },
- "verification": {
-  "linux_local": "b6570e2 전체 회귀: S2-09a와 STEP 7 기대값 1개 실패. 기대값을 고친 뒤 STEP 7·8 재시험 통과",
-  "ci": "ca7aa82: Linux는 이전 목록만, Windows는 STEP 7 시험 3개가 새로 실패. 고쳤으나 결과를 보지 못함"
- }
+    "render_24_final_engine": null,
+    "ci": "f138c79 Windows: STEP 3~8 215 통과. 이번 코드는 NOT_RUN"
+  }
 }

@@ -332,6 +332,14 @@ static void stress() { // 재생 중 경로·체인·값·트랙 바꾸기
         if (i % 4 == 0) e.setTrackEffectChain(a, i % 8 ? std::vector<EffectSpec>{{"builtin.limiter", "l"}, {"builtin.reverb", "r"}} : std::vector<EffectSpec>{{"builtin.amp", "x"}});
         if (i % 5 == 0) e.setTrackEffectChain(g, i % 10 ? std::vector<EffectSpec>{{"builtin.cabinet", "c"}} : std::vector<EffectSpec>{{"builtin.pitch", "p"}});
         if (i % 7 == 0) e.setEffectResource(g, "c", std::vector<float>(64 + i % 9 * 2, 0.1f));
+        if (i % 6 == 0) { // 센드 양 자동화를 넣고 빼는 것과 마스터 체인 교체도 함께 겹친다
+            Engine::AutomationSpec x;
+            x.track = a;
+            x.sendTo = h;
+            x.points = {{0, -24.0f}, {i % 12 ? 960 : 1920, 0.0f}};
+            e.setAutomation({x});
+            e.setMasterEffectChain(i % 12 ? std::vector<EffectSpec>{{"builtin.limiter", "m"}} : std::vector<EffectSpec>{});
+        }
         e.setTrackEffectEnabled(a, "l", i % 2);
         e.takeReduction(a, "l");
         e.meters();

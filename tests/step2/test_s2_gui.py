@@ -257,13 +257,13 @@ def test_s2_11d_mixer(qapp, make_window, tmp_path):
         qapp.processEvents()
         time.sleep(0.02)
     quiet = max(win.mixer.master.meter.db)
-    planned = any(tr("planned.panel", what=tr("mixer.advanced"), step=8) == lb.text()
-                  for lb in win.mixer.findChildren(__import__("PySide6.QtWidgets", fromlist=["QLabel"]).QLabel))
+    # STEP 8에서 고급 믹싱을 만들어 "개발 예정" 표시 대신 실제 조작이 있는지 본다
+    planned = win.mixer.add_group.isEnabled() and win.mixer.add_return.isEnabled() and win.mixer.mastering.isEnabled()
     ok = gain_ok and mute_ok and solo_ok and playing_max > -60 and quiet < -60 and planned
     record("S2-11d", "PASS" if ok else "FAIL", {"gain_ok": gain_ok, "mute_ok": mute_ok, "solo_ok": solo_ok,
                                                 "meter_max_while_playing_db": round(playing_max, 1), "meter_after_stop_db": round(quiet, 1),
-                                                "advanced_planned_label": planned,
-                                                "criterion": "컨트롤 값 = 엔진 상태, 재생 중 미터 > -60 dBFS, 끝나면 아래로, 고급 믹싱 '개발 예정(STEP 8)'"})
+                                                "advanced_controls": planned,
+                                                "criterion": "컨트롤 값 = 엔진 상태, 재생 중 미터 > -60 dBFS, 끝나면 아래로, 버스 추가·마스터링 단추(STEP 8)"})
     assert ok
 
 

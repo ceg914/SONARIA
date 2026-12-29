@@ -302,7 +302,7 @@ def _check_samples_read(e) -> None:
 def render_project(module, src, root: Path | None, s: RenderSettings, *,
                    progress: Callable[[float], None] | None = None, cancel: threading.Event | None = None,
                    fault: Callable[[int], None] | None = None, search_dirs=None, profile_dirs=None,
-                   default_spec="auto") -> RenderResult:
+                   default_spec="auto", meter=None) -> RenderResult:
     """렌더를 끝까지 하거나(성공), 취소·오류로 멈춘다. 실패한 경우 어떤 최종 파일도 만들지 않는다."""
     t0 = time.perf_counter()
     progress = progress or (lambda f: None)
@@ -370,6 +370,9 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
                 x = x[cut:][:max(0, budget - written[i])]
                 written[i] += len(x)
                 w.write(x)
+            if meter is not None:                     # audio/loudness.py의 LoudnessMeter
+                lv = e.meters()
+                meter.add(lv["loudness_blocks"], lv["true_peak"])
             if fault is not None:
                 fault(k)
             k += 1

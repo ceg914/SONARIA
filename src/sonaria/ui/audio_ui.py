@@ -13,6 +13,8 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, QTimer, Signal, Slot
 
+from ..audio.loudness import LoudnessMeter
+from ..audio.loudness import db as lin_db
 from ..audio import devices as D
 from ..audio.render import RenderSettings, render_project
 from ..audio.service import AudioEngineService, DeviceSettings, ServiceEvent
@@ -59,6 +61,7 @@ class AudioController(QObject):
     def __init__(self, window):
         super().__init__(window)
         self.w = window
+        self.loudness, self._ticks, self._rms, self._rms_master = LoudnessMeter(), 0, {}, 0.0
         self.ctx = window.ctx
         self.service: AudioEngineService | None = None
         self.module = None
@@ -247,6 +250,10 @@ class AudioController(QObject):
         if not self.service.live_note(track_id, pitch, velocity, True, PREVIEW_MS):
             self.w.statusBar().showMessage(tr("audio.notice.loading_instrument"), 2000)
 
+    def reset_meters(self) -> None:
+        self.loudness.reset()
+        self.w.mixer.set_loudness(None, None, None, None)
+
     def keyboard_note(self, pitch: int, velocity: int, on: bool) -> None:
         tid = self.w.sel_track
         if self.service is None or tid is None:
@@ -306,7 +313,17 @@ class AudioController(QObject):
         shown = max(0, tick)
         self.w.timeline.canvas.set_playhead(shown)
         self.w.piano.canvas.set_playhead(shown)
-        self.w.mixer.set_levels(sv.meters())
+        lv = sv.meters()
+        self.loudness.add(lv["loudness_blocks"], lv["true_peak"])
+        self._ticks += 1
+        slow = self._ticks % 6 == 0                      # 글자는 초당 다섯 번이면 읽기에 충분하다
+        self._rms = {t: max(v, self._rms.get(t, 0.0)) for t, v in lv["rms"].items()}
+        self._rms_master = max(self._rms_master, lv["master_rms"])
+        self.w.mixer.set_levels({**lv, "rms": self._rms, "master_rms": self._rms_master}, sv.reductions() if slow else None)
+        if slow:
+            self._rms, self._rms_master = {}, 0.0
+            m = self.loudness
+            self.w.mixer.set_loudness(m.momentary(), m.short_term(), m.integrated(), lin_db(m.max_true_peak))
         playing = sv.is_playing()
         a = self.w.actions_["transport.play"]
         want = tr("action.transport.pause") if playing else tr("action.transport.play")
@@ -340,6 +357,7 @@ class AudioController(QObject):
         sb = self.w.statusBar()
         if ev.kind == "synced":
             self.last_sync = ev.params
+            self.w.mixer.refresh_channel()             # 프리즈가 살아 있는지 표시를 맞춘다
             probs = ev.params.get("problems") or []
             if probs:
                 tid, key, detail = probs[0]

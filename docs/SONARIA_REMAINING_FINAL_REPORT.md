@@ -4,6 +4,15 @@
 
 요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`, `STEP_6_REPORT.md`에 있다.
 
+## 아홉째 세션의 결과(2026-12-29, 최신)
+
+- 더한 것: 믹서 화면, 이펙터 랙, 센드·마스터 자동화, 프리즈, 마스터링. 8-06, 8-07, 8-08, 8-10, 8-11은 PASS, 8-09는 PARTIAL, 8-12는 BLOCKED다. 청취는 NOT_RUN이다.
+- 회귀 결과는 `STEP_8_REPORT.md`의 표에 있다. 이번 코드의 Windows 결과는 NOT_RUN이다.
+- TD-25와 STEP 9~12는 시작하지 않았다. STEP 13 설계 문서도 없다.
+- 원격에 푸시하지 않았다. 적용: `git fetch <번들 파일> claude/great-goodall-dmc1fl && git merge --ff-only FETCH_HEAD`(f138c79가 있는 저장소에서).
+- 사용자가 정할 것: 푸시 허용, TD-28, TD-49, T19-R2, TD-07(7-14), STEP 13, 200종 목록.
+- 다음 시작점: 전체 회귀를 한 커밋에서 다시 돌린 뒤 8-09.
+
 ## 여덟째 세션의 결과
 
 - 더한 것: STEP 8의 엔진과 문서 연결. 12개 항목 중 5개 PASS, 2개 PARTIAL, 4개 NOT_RUN, 1개 BLOCKED. 시험 표와 한계는 `STEP_8_REPORT.md`에 있다.

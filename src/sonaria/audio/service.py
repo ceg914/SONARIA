@@ -681,6 +681,16 @@ class AudioEngineService:
                 "rms": {back[eid]: v for eid, v in m["rms"].items() if eid in back}}
 
     @_uses_engine
+    def reductions(self) -> dict:
+        """채널마다 컴프레서·게이트·리미터가 지난번 읽은 뒤로 가장 크게 줄인 양(dB). 마스터는 ""이다."""
+        out = {}
+        for tid, eid, fx in [("", -1, self._master_effect_cache), *((t, i, self._effect_cache.get(i, ())) for t, i in list(self.track_index.items()))]:
+            v = [self.engine.take_reduction(eid, f.instance_id) for f in fx if f.enabled and f.type_id in ("builtin.compressor", "builtin.gate", "builtin.limiter")]
+            if v:
+                out[tid] = max(v)
+        return out
+
+    @_uses_engine
     def stats(self) -> dict:
         e = self.engine
         out = {"engine": e.stats(), "device": None, "sample_rate": self.sample_rate,

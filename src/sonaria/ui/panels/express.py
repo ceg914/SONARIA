@@ -1,6 +1,7 @@
 """연주 표현 화면(STEP 5): 인스펙터의 주법·휴머나이즈·스트럼, 초보자 조절, 타임라인 아래의 자동화 레인."""
 from __future__ import annotations
 
+import math
 import random
 
 from PySide6.QtCore import Qt, Signal
@@ -11,6 +12,8 @@ from ...audio.compile import switches_of
 from ...commands.arrange import SetExpressions
 from ...commands.express import HumanizeNotes, SetAutomation, StrumNotes, lane_of
 from ...core.strings import tr
+from ...model.automation import effects_of, split_fx, targets, value_range
+from ...model.effects_registry import EFFECT_REGISTRY
 from ...model.articulation import ARTICULATIONS, support
 from .timeline import HEADER_W, PX_PER_TICK
 
@@ -137,25 +140,73 @@ class AutomationStrip(QWidget):
         self.setAccessibleName(tr("panel.automation"))
         self.setToolTip(tr("automation.tip"))
         self.choose, self.shape = QComboBox(self), QComboBox(self)
-        for w, items, y in ((self.choose, ("gain_db", "pan"), 4), (self.shape, ("linear", "step"), 32)):
+        self._targets: list = []
+        for w, items, y in ((self.choose, (), 4), (self.shape, ("linear", "step"), 32)):
             for k in items:
                 w.addItem(tr(f"automation.{k}"), k)
             w.setAccessibleName(tr("panel.automation"))
             w.setGeometry(4, y, HEADER_W - 8, 24)
-        self.choose.currentIndexChanged.connect(self.refresh)
+        self._master, self._want = False, "gain_db"   # 마스터 레인을 직접 골랐는가, 마지막으로 고른 대상
+        self.choose.currentIndexChanged.connect(self._chosen)
         self.shape.activated.connect(lambda _i: self.points() and self._commit(self.points()))
         self.drag: dict[int, float] | None = None
         self._at = 0
         scroll.horizontalScrollBar().valueChanged.connect(self.update)
 
     def refresh(self) -> None:
-        a = lane_of(self.canvas.doc, self.canvas.sel_track, self.choose.currentData()) if self.canvas.doc else None
+        self._fill()
+        a = lane_of(self.canvas.doc, *self.target()) if self.canvas.doc else None
         if a is not None:
             self.shape.setCurrentIndex(self.shape.findData(a.interpolation))
         self.update()
 
+    def _fill(self) -> None:
+        """고른 트랙과 마스터에서 자동화할 수 있는 것. 지점이 있는 대상은 앞에 표시를 둔다."""
+        doc, tid = self.canvas.doc, self.canvas.sel_track
+        if doc is None:
+            return
+        tid = tid if tid in doc.tracks else None
+        has = {(a.track_id, a.parameter) for a in doc.automation.values()}
+        items = [((t, p), ("● " if (t, p) in has else "") + self._label(doc, t, p)) for t in ([tid] if tid else []) + [None] for p in targets(doc, t)]
+        if items == self._targets:
+            return
+        cur = self.target()
+        if not self._master:
+            cur = (tid, self._want)          # 트랙을 고르지 않아 마스터만 보이던 동안에도 고른 대상을 기억한다
+        self._targets = items
+        self.choose.blockSignals(True)
+        self.choose.clear()
+        for k, (_, text) in enumerate(items):
+            self.choose.addItem(text, k)
+        keys = [k for k, _ in items]
+        same = next((i for i, k in enumerate(keys) if k == cur), next((i for i, k in enumerate(keys) if k[1] == cur[1]), 0))
+        self.choose.setCurrentIndex(same)
+        self.choose.blockSignals(False)
+
+    def _chosen(self, _i: int) -> None:
+        t, self._want = self.target()
+        self._master = t is None
+        self.refresh()
+
+    @staticmethod
+    def _label(doc, t: str | None, p: str) -> str:
+        if p == "gain_db" and t is None:
+            return tr("automation.master")
+        if p in ("gain_db", "pan"):
+            return tr(f"automation.{p}")
+        if p.startswith("send:"):
+            return tr("automation.send", name=doc.tracks[p[5:]].name)
+        inst, name = split_fx(p)
+        fx = next(f for f in effects_of(doc, t) if f.instance_id == inst)
+        text = tr("automation.fx", fx=tr(EFFECT_REGISTRY[fx.type_id].label_key), param=tr(f"effect.param.{name}"))
+        return text if t is not None else f"{tr('automation.on_master')} · {text}"
+
+    def target(self) -> tuple[str | None, str]:
+        i = self.choose.currentIndex()
+        return self._targets[i][0] if 0 <= i < len(self._targets) else (self.canvas.sel_track, "gain_db")
+
     def points(self) -> dict[int, float]:
-        a = lane_of(self.canvas.doc, self.canvas.sel_track, self.choose.currentData()) if self.canvas.doc else None
+        a = lane_of(self.canvas.doc, *self.target()) if self.canvas.doc else None
         return {p.tick: p.value for p in a.points} if a is not None else {}
 
     def _x(self, tick: int) -> int:
@@ -166,26 +217,46 @@ class AutomationStrip(QWidget):
         return max(0, round(t / self.GRID) * self.GRID)
 
     def _span(self) -> tuple[float, float]:
-        return (-1.0, 1.0) if self.choose.currentData() == "pan" else (-60.0, 12.0)      # 맨 아래는 -96 dB로 본다
+        t, p = self.target()
+        if self._fader(p):
+            return -60.0, 12.0      # 맨 아래는 -96 dB로 본다
+        return (self.canvas.doc and value_range(self.canvas.doc, t, p)) or (0.0, 1.0)
+
+    @staticmethod
+    def _fader(p: str) -> bool:
+        return p == "gain_db" or p.startswith("send:")
 
     def _y(self, v: float) -> int:
         lo, hi = self._span()
         h = self.height() - 2 * self.TOP
-        return self.TOP + round((hi - max(lo, min(hi, v))) / (hi - lo) * h)
+        v = max(lo, min(hi, v))
+        if self.target()[1].endswith("_hz"):      # 주파수는 로그 눈금
+            lo, hi, v = math.log(lo), math.log(hi), math.log(v)
+        return self.TOP + round((hi - v) / (hi - lo) * h)
 
     def _v(self, y: int) -> float:
         lo, hi = self._span()
         f = min(1.0, max(0.0, (y - self.TOP) / (self.height() - 2 * self.TOP)))
         v = hi - f * (hi - lo)
-        if self.choose.currentData() == "pan":
+        t, p = self.target()
+        if p == "pan":
             return 0.0 if abs(v) < 0.06 else round(v, 2)
+        if not self._fader(p):
+            if p.endswith("_hz"):
+                v = math.exp(math.log(hi) - f * (math.log(hi) - math.log(lo)))
+            return max(lo, min(hi, float(f"{v:.3g}")))
+        if t is None and f >= 1.0:
+            return -24.0            # 마스터 음량의 아래 끝
+        if t is None:
+            v = max(-24.0, v)
         return -96.0 if f >= 1.0 else 0.0 if abs(v) < 1.0 else round(v, 1)
 
     def paintEvent(self, ev):
         p, pal = QPainter(self), self.canvas.palette_
         p.fillRect(self.rect(), pal.background)
         p.setPen(QPen(pal.border, 1, Qt.DashLine))
-        p.drawLine(HEADER_W, self._y(0), self.width(), self._y(0))
+        if self._span()[0] <= 0 <= self._span()[1]:
+            p.drawLine(HEADER_W, self._y(0), self.width(), self._y(0))
         pts = sorted((self.drag if self.drag is not None else self.points()).items())
         if not pts:
             return
@@ -203,7 +274,7 @@ class AutomationStrip(QWidget):
 
     def mousePressEvent(self, ev):
         q = ev.position().toPoint()
-        if self.canvas.doc is None or self.canvas.sel_track is None or q.x() < HEADER_W or ev.button() not in (Qt.LeftButton, Qt.RightButton):
+        if self.canvas.doc is None or (self.canvas.sel_track is None and self.target()[0] is not None) or q.x() < HEADER_W or ev.button() not in (Qt.LeftButton, Qt.RightButton):
             return
         pts = self.points()
         near = min(pts, key=lambda t: abs(self._x(t) - q.x()), default=None)
@@ -235,4 +306,4 @@ class AutomationStrip(QWidget):
             self.update()
 
     def _commit(self, pts: dict[int, float]) -> None:
-        self.edit_requested.emit(SetAutomation(self.canvas.sel_track, self.choose.currentData(), pts, self.shape.currentData() == "linear"))
+        self.edit_requested.emit(SetAutomation(*self.target(), pts, self.shape.currentData() == "linear"))

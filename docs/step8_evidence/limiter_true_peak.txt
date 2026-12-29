@@ -1,0 +1,8 @@
+engine -1.044 faded -1.044 | sine60 -0.419 -1.044
+engine -1.044 faded -1.043 | sine997 -1.044 -1.044
+engine -1.044 faded -1.044 | sine5001 -1.044 -1.044
+engine -1.044 faded -1.044 | sine11999 -0.955 -1.044
+engine -1.043 faded -1.043 | noise -1.043 -1.044
+engine -1.043 faded -1.043 | square100 -1.043 -2.095
+engine -1.044 faded -1.044 | impulse -1.044 -1.044
+engine -1.044 faded -1.044 | burst -1.044 -2.283

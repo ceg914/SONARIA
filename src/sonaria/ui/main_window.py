@@ -34,6 +34,7 @@ from .library_ui import LibraryController
 from .ai_ui import AIController
 from .analysis_ui import AnalysisController
 from .midi_ui import MidiController
+from .mixing_ui import MixingController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
 from .dialogs.simple import (METERS, HistoryDialog, NewProjectDialog, SettingsDialog, TasksDialog, TextDialog,
@@ -164,6 +165,7 @@ class MainWindow(QMainWindow):
         self.tabifyDockWidget(self.docks["mixer"], self.docks["keyboard"])
         self.docks["inspector"].raise_()
         self.docks["mixer"].raise_()
+        self.mixing = MixingController(self)
         self._default_state = self.saveState()
         self._tabbar_timer = QTimer(self)
         self._tabbar_timer.setSingleShot(True)
@@ -471,6 +473,7 @@ class MainWindow(QMainWindow):
         self.library.set_document(doc)
         self.mixer.set_document(doc)
         self.audio.on_session(s)
+        self.mixing.on_session()
         self.analysis.on_session()
         self.ai_ui.on_session()
         self.ai.button.setEnabled(s is not None)

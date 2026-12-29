@@ -262,7 +262,8 @@ EffectProcessor* Engine::findEffect(int id, const std::string& instanceId) const
 }
 
 float Engine::takeReduction(int id, const std::string& instanceId) {
-    std::lock_guard<std::mutex> lk(controlMutex_);
+    std::unique_lock<std::mutex> lk(controlMutex_, std::try_to_lock); // 화면이 부른다. 구조를 바꾸는 중이면 기다리지 않는다
+    if (!lk) return 0.0f;
     EffectProcessor* p = findEffect(id, instanceId);
     return p ? p->takeReduction() : 0.0f;
 }

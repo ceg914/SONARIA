@@ -429,9 +429,9 @@ class SetSend(Command):
 
     def _new(self, doc) -> ChannelStrip:
         cur = doc.mix.get(self.track_id) or ChannelStrip(track_id=self.track_id)
-        rest = [s for s in cur.sends if s.target_track_id != self.target_id]
-        if self.level_db is not None:
-            rest.append(Send(target_track_id=self.target_id, level_db=self.level_db, pre_fader=self.pre_fader))
+        new = [] if self.level_db is None else [Send(target_track_id=self.target_id, level_db=self.level_db, pre_fader=self.pre_fader)]
+        at = next((i for i, s in enumerate(cur.sends) if s.target_track_id == self.target_id), len(cur.sends))
+        rest = [*cur.sends[:at], *new, *cur.sends[at + 1:]]      # 양만 바꾸면 순서는 그대로 둔다
         return ChannelStrip.model_validate({**cur.model_dump(), "sends": [s.model_dump() for s in rest]})
 
     def validate(self, doc, policy):
