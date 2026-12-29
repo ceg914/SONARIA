@@ -370,6 +370,24 @@ def test_one_preset_loader_sounds_like_the_whole_font(native, tmp_path):
         _play(native, f, 0, 7)
 
 
+def test_every_channel_plays_the_track_instrument(native, tmp_path):
+    """엔진에 채널을 나눠 넣어도 트랙의 악기로 울린다(S2-07h가 채널 0~5를 쓴다)."""
+    f = _sf2(tmp_path / "a.sf2", [(0, 0), (0, 5)])
+
+    def play(ch):
+        e = native.Engine(48000.0, 4096, 960)
+        try:
+            t = e.add_track("t", "fluidsynth", f, 0, 5, 64, True, "standard")
+            e.set_events([(0, t, "on", ch, 60, 100), (960, t, "off", ch, 60, 0)])
+            e.play()
+            return np.array(e.render_chunk(SR, 512, [])[0])
+        finally:
+            e.shutdown()
+
+    first = play(0)
+    assert np.abs(first).max() > 0.001 and all(np.array_equal(first, play(c)) for c in (1, 5, 9, 15))
+
+
 def test_broken_soundfonts_fail_cleanly(native, tmp_path):
     good = Path(_sf2(tmp_path / "a.sf2", [(0, 0), (0, 1)])).read_bytes()
     rng = np.random.default_rng(3)

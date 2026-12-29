@@ -295,13 +295,15 @@ public:
             fluid_synth_add_sfloader(synth_, loader);
         }
         tlSubset = &subset;
-        // 가상 파일을 읽지 못하면 기본 로더가 원본을 읽는다. 다른 채널의 기본 프리셋은 가상 파일에 없으므로 고르지 않는다(문서는 채널 0만 쓴다)
+        // 가상 파일을 읽지 못하면 기본 로더가 원본을 읽는다. 채널의 기본 프리셋은 가상 파일에 없으므로 고르지 않는다
         sfontId_ = fluid_synth_sfload(synth_, cfg_.path.c_str(), subset.tail.empty() ? 1 : 0);
         tlSubset = nullptr;
         if (sfontId_ == FLUID_FAILED) throw std::runtime_error("SoundFont 로드 실패: " + cfg_.path);
-        if (fluid_synth_program_select(synth_, 0, sfontId_, cfg_.bank, cfg_.program) != FLUID_OK)
-            throw std::invalid_argument("뱅크/프로그램이 SoundFont에 없습니다: bank=" + std::to_string(cfg_.bank) +
-                                        " program=" + std::to_string(cfg_.program));
+        // 트랙 하나는 악기 하나다. 어느 채널로 오든 같은 악기로 울린다
+        for (int ch = 0; ch < fluid_synth_count_midi_channels(synth_); ++ch)
+            if (fluid_synth_program_select(synth_, ch, sfontId_, cfg_.bank, cfg_.program) != FLUID_OK)
+                throw std::invalid_argument("뱅크/프로그램이 SoundFont에 없습니다: bank=" + std::to_string(cfg_.bank) +
+                                            " program=" + std::to_string(cfg_.program));
         // 피치 벤드 범위: 기본 2반음(데이터 모델 단위는 -8192..8191)
         fluid_synth_pitch_wheel_sens(synth_, 0, 2);
     }
