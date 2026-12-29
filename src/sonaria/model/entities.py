@@ -77,6 +77,12 @@ TrackCategory = Literal["keys", "strings", "woodwinds", "brass", "music_box", "p
                         "ambience", "source_audio"]
 
 
+class Freeze(Frozen):
+    """악기와 인서트 이펙터까지 녹음해 둔 소리. key는 녹음에 들어간 것들의 지문이다(audio/freeze.py)."""
+    asset_id: Id
+    key: str = Field(min_length=1, max_length=128)
+
+
 class Track(Frozen):
     id: Id
     name: Name
@@ -85,6 +91,7 @@ class Track(Frozen):
     color: HexColor | None = None  # None이면 테마의 분류 색
     instrument_id: Id | None = None
     protected: bool = False
+    freeze: Freeze | None = Field(default=None, exclude_if=lambda v: v is None)  # 있으면 녹음해 둔 소리로 재생한다
 
 
 class ControlPoint(Frozen):
@@ -168,8 +175,8 @@ class AutomationPoint(Frozen):
 
 class AutomationLane(Frozen):
     id: Id
-    track_id: Id
-    parameter: Literal["gain_db", "pan"]
+    track_id: Id | None  # None이면 마스터
+    parameter: str = Field(pattern=r"^(gain_db|pan|send:[^:]+|fx:[^:]+:[a-z0-9_]+)$", max_length=256)  # model/automation.py
     interpolation: Literal["step", "linear"] = "linear"
     points: tuple[AutomationPoint, ...] = ()
 
@@ -190,6 +197,7 @@ class EffectInstance(Frozen):
     type_id: Id
     enabled: bool = True
     params: dict[str, float] = Field(default_factory=dict)
+    asset_id: Id | None = Field(default=None, exclude_if=lambda v: v is None)  # 캐비닛 응답 파일. None이면 내장 응답
 
 
 class ChannelStrip(Frozen):

@@ -26,6 +26,7 @@ from typing import Callable, Literal
 
 import numpy as np
 
+from .freeze import frozen_view
 from . import compile as C
 
 FORMATS = ("wav", "flac", "mp3", "ogg")
@@ -47,6 +48,7 @@ class RenderSettings:
     tail_max_s: float = 10.0
     tail_threshold_db: float = -90.0
     tail_hold_s: float = 0.5
+    use_freeze: bool = True       # 고품질 내보내기는 프리즈를 쓰지 않고 원본을 다시 렌더한다
     include_metronome: bool = False
     mp3_bitrate_k: int = 256
     ogg_quality: int = 6
@@ -71,6 +73,7 @@ class RenderResult:
     tail_hit_max: bool = False
     elapsed_s: float = 0.0
     problems: list = field(default_factory=list)
+    reduction_db: dict = field(default_factory=dict)     # 마스터 효과 인스턴스 → 가장 크게 줄인 양(dB)
     missing_samples: list = field(default_factory=list)  # (트랙 ID, 트랙 이름, 못 읽은 파일 수, 그중 하나)
 
 
@@ -186,6 +189,8 @@ def resolve_range(src, s: RenderSettings) -> tuple[int, int]:
 def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, search_dirs=None, profile_dirs=None,
                         default_spec="auto"):
     """내보내기 전용 엔진(재생 엔진과 별도). 반환: (엔진, {트랙 ID: 엔진 트랙}, 이름, 문제 목록)."""
+    from .service import AudioDecodeError
+
     e = module.Engine(float(s.sample_rate), 4096, 960)
     threads = s.worker_threads or max(1, min(4, os.cpu_count() or 1))
     if threads > 1:
@@ -195,6 +200,13 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
                          profile_dirs=profile_dirs or [], default_spec=default_spec,
                          available=list(module.available_backends()), sample_rate=s.sample_rate, index=ix)
     track_index, names, problems = {}, {}, []
+
+    def put_ir(fx, eid):
+        if fx.asset_id is not None:
+            try:
+                e.set_effect_resource(eid, fx.instance_id, C.load_ir(src, root, fx.asset_id, s.sample_rate))
+            except AudioDecodeError as ex:
+                problems.append(("", ex.key, src.assets[fx.asset_id].path if fx.asset_id in src.assets else fx.asset_id))
     for tp in plan.tracks:
         if tp.spec is None:
             if tp.has_notes:
@@ -220,7 +232,7 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
         evs = evs.concat(C.metronome_events(src, click, C.song_end_tick(src) + 3840))
     e.set_events_arrays(*evs.cols())
     # 오디오 클립
-    from .service import AudioDecodeError, load_audio_file
+    from .service import load_audio_file
     ids, nxt = {}, 1
     for c in src.clips.values():
         if c.asset_id is None or c.track_id not in track_index or c.asset_id in ids:
@@ -258,13 +270,26 @@ def build_render_engine(module, src, root: Path | None, s: RenderSettings, *, se
             for name, value in fx.params.items():
                 e.set_track_effect_param(eid, fx.instance_id, name, float(value))
             e.set_track_effect_enabled(eid, fx.instance_id, fx.enabled)
+            put_ir(fx, eid)
     if src.master.insert_effects:
         e.set_master_effect_chain([(fx.type_id, fx.instance_id) for fx in src.master.insert_effects])
         for fx in src.master.insert_effects:
             for name, value in fx.params.items():
                 e.set_master_effect_param(fx.instance_id, name, float(value))
             e.set_master_effect_enabled(fx.instance_id, fx.enabled)
+            put_ir(fx, -1)
     return e, track_index, names, problems
+
+
+def _echo_gap(src) -> float:
+    """메아리 사이의 가장 긴 조용한 시간(초). 이보다 짧게 기다리면 다음 메아리가 잘린다."""
+    gap = 0.0
+    for m in (*src.mix.values(), src.master):
+        for fx in m.insert_effects:
+            if fx.enabled and fx.type_id == "builtin.delay":
+                auto = [p.value for a in src.automation.values() if a.parameter == f"fx:{fx.instance_id}:time_ms" for p in a.points]
+                gap = max(gap, *auto, fx.params.get("time_ms", 375.0))
+    return gap / 1000.0 + 0.2 if gap else 0.0
 
 
 def _check_samples_read(e) -> None:
@@ -290,6 +315,11 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
     try:
         check_encoder(s.format)
         a, b = resolve_range(src, s)
+        # 프리즈한 소리는 정지와 함께 끊긴다. 곡 전체를 뽑을 때는 녹음의 끝까지 재생해 잔향을 살리고, 구간만 뽑을 때는 원본을 쓴다
+        if s.range == "project":
+            view = frozen_view(src, root, search_dirs, s.use_freeze and s.quality == "standard")[0]
+            if view is not src:
+                src, b = view, max(b, C.song_end_tick(view))
         final = Path(s.path)
         if not final.parent.is_dir():
             raise RenderError("render.error.folder", str(final.parent))
@@ -356,7 +386,7 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
         # 범위 끝: 보유 음 해제 후 꼬리
         e.stop()
         thr = 10.0 ** (s.tail_threshold_db / 20.0)
-        hold = int(s.tail_hold_s * s.sample_rate)
+        hold = int(max(s.tail_hold_s, _echo_gap(src)) * s.sample_rate)
         tail_max = int(s.tail_max_s * s.sample_rate)
         tail = quiet = 0
         step = max(s.block, int(0.1 * s.sample_rate))
@@ -384,6 +414,7 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
         for tmp, fin in zip(tmps, finals):
             os.replace(tmp, fin)
         writers = []
+        reduction = {fx.instance_id: float(e.take_reduction(-1, fx.instance_id)) for fx in src.master.insert_effects if fx.enabled}
         warnings = []
         if clipped > 0:
             warnings.append("render.warn.clipped")
@@ -398,7 +429,7 @@ def render_project(module, src, root: Path | None, s: RenderSettings, *,
         return RenderResult("done_with_warnings" if warnings else "done", finals, warnings=warnings,
                             peak_dbfs=round(_db(peak), 2), clipped_samples=clipped, non_finite_samples=nonfinite,
                             frames=total + tail, range_frames=total, tail_frames=tail, tail_hit_max=quiet < hold,
-                            elapsed_s=time.perf_counter() - t0, problems=problems, missing_samples=missing)
+                            elapsed_s=time.perf_counter() - t0, problems=problems, missing_samples=missing, reduction_db=reduction)
     except _Cancelled:
         return RenderResult("cancelled", elapsed_s=time.perf_counter() - t0)
     except RenderError as ex:

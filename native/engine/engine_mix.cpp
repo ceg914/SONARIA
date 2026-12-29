@@ -185,8 +185,31 @@ void Engine::setRouting(const std::vector<RouteSpec>& routes) {
     ensureAlive();
     std::lock_guard<std::mutex> lk(controlMutex_);
     auto r = buildRouting(routes);
+    // 나가는 곳이나 센드가 없어지는 트랙만 줄인다. 지연이 달라지면 모두 줄이고 지연선이 빌 때까지 기다린다
+    std::array<Track*, kMaxTracks> byId{};
+    for (Track* t : ownedTracks()) byId[t->id] = t;
+    auto delayOf = [](const Routing* x, int id) { return x ? std::pair{x->own[id], x->arrive[id]} : std::pair{0, 0}; };
+    auto keeps = [&](int id, int dst, bool send, bool pre) {
+        for (const auto& x : routes)
+            if (x.track == id) return send ? std::any_of(x.sends.begin(), x.sends.end(), [&](const auto& v) { return v.target == dst && v.pre == pre; }) : x.output == dst;
+        return !send && dst < 0;
+    };
+    std::vector<Track*> quiet;
+    bool moved = false;
+    for (int i = 0; i < kMaxTracks; ++i) {
+        if (!byId[i]) continue;
+        moved = moved || delayOf(r.get(), i) != delayOf(ownedRouting_.get(), i);
+        const RouteSpec* old = nullptr;
+        for (const auto& x : routeSpecs_) if (x.track == i) old = &x;
+        bool same = keeps(i, old ? old->output : -1, false, false);
+        if (old) for (const auto& v : old->sends) same = same && keeps(i, v.target, true, v.pre);
+        if (!same) quiet.push_back(byId[i]);
+    }
+    if (moved) quiet = ownedTracks();
+    Duck duck(*this, quiet, false, moved && ownedRouting_ ? ownedRouting_->latency : 0);
     routeSpecs_ = routes;
     if (r || ownedRouting_) publishRouting(std::move(r));
+    if (moved && ownedRouting_) duck.settle(ownedRouting_->latency);
 }
 
 void Engine::refreshRouting() {
@@ -259,6 +282,11 @@ void Engine::sumRouted(float* outL, float* outR, int frames) noexcept {
             std::memset(t->bufL.data(), 0, sizeof(float) * frames);
             std::memset(t->bufR.data(), 0, sizeof(float) * frames);
         }
+    auto sendLane = [&](int id, int dst) -> const Timeline::AutoLane* {
+        for (const auto& x : activeTimeline_->sends)
+            if (x.track == id && x.target == dst) return &x.lane;
+        return nullptr;
+    };
     auto send = [&](Track& t, bool dropped) {
         if (!dropped && t.automated) applyAutomation(t, frames);
         const auto [from, to] = rt.range[t.id];
@@ -269,6 +297,8 @@ void Engine::sumRouted(float* outL, float* outR, int frames) noexcept {
             float* orr = e.dst < 0 ? outR : d ? d->bufR.data() : nullptr;
             if (dropped) {
                 e.run(nullptr, nullptr, ol, orr, frames);
+            } else if (const Timeline::AutoLane* lane = e.send ? sendLane(t.id, e.dst) : nullptr) {
+                runSendAuto(e, *lane, e.pre ? t.preL.data() : t.bufL.data(), e.pre ? t.preR.data() : t.bufR.data(), ol, orr, frames, rt.own[t.id] + e.delay);
             } else if (e.send) {
                 e.run(e.pre ? t.preL.data() : t.bufL.data(), e.pre ? t.preR.data() : t.bufR.data(), ol, orr, frames);
             } else { // 출력: 버퍼 자체를 늦춰 stem도 같은 신호가 되게 한다
@@ -354,6 +384,86 @@ void Engine::applyMasterAutomation(float* l, float* r, int frames) noexcept {
     if (numSegs_ == 0) run(0, frames, transportSong_, false);
     for (int i = 0; i < numSegs_; ++i) run(segs_[i].offset, segs_[i].length, segs_[i].song, true);
     masterCur_ = cur;
+}
+
+// 센드 양 자동화. 지연선을 지난 소리에 곱하므로 그만큼 늦은 곡 위치의 값을 쓴다
+void Engine::runSendAuto(Edge& e, const Timeline::AutoLane& lane, const float* l, const float* r, float* ol, float* orr, int frames, int lag) noexcept {
+    const float k = static_cast<float>(1.0 - std::exp(-1.0 / (0.002 * sampleRate_)));
+    float cur = e.cur;
+    auto run = [&](int at, int n, int64_t song, bool moving) {
+        while (n > 0) {
+            const int64_t s = song - lag, off = ((s % kGrid) + kGrid) % kGrid;
+            const int m = moving ? static_cast<int>(std::min<int64_t>(n, kGrid - off)) : n;
+            const float g0 = dbToLin(lane.at(moving ? s - off : s)), d = moving ? (dbToLin(lane.at(s - off + kGrid)) - g0) / kGrid : 0.0f;
+            if (e.snap) { cur = g0 + d * static_cast<float>(off); e.snap = false; }
+            for (int i = 0; i < m; ++i) {
+                float a = l[at + i], b = r[at + i];
+                if (e.delay > 0) {
+                    std::swap(a, e.dl[e.w]);
+                    std::swap(b, e.dr[e.w]);
+                    if (++e.w == e.delay) e.w = 0;
+                }
+                cur += (g0 + d * static_cast<float>(off + i) - cur) * k;
+                if (ol) {
+                    ol[at + i] += a * cur;
+                    orr[at + i] += b * cur;
+                }
+            }
+            at += m;
+            n -= m;
+            song += m;
+        }
+    };
+    if (numSegs_ == 0) run(0, frames, transportSong_ + lag, false); // 멈춰 있을 때는 그 자리의 값
+    for (int i = 0; i < numSegs_; ++i) run(segs_[i].offset, segs_[i].length, segs_[i].song, true);
+    e.cur = cur;
+}
+
+// ------------------------------------------------------------------ 재생 중 구조 변경의 전환
+void Engine::applyDuck(bool on, float& cur, float step, float* l, float* r, int frames) noexcept {
+    const float d = on ? -step : step;
+    for (int i = 0; i < frames; ++i) {
+        cur = std::clamp(cur + d, 0.0f, 1.0f);
+        l[i] *= cur;
+        r[i] *= cur;
+    }
+}
+
+std::vector<Engine::Track*> Engine::ownedTracks() const {
+    std::vector<Track*> out;
+    for (const auto& t : owned_) out.push_back(t.get());
+    return out;
+}
+
+Engine::Duck::Duck(Engine& eng, const std::vector<Track*>& ts, bool master, int extra) : e(eng) {
+    using namespace std::chrono;
+    if (!e.deviceActive_.load() || (ts.empty() && !master)) return;
+    on = true;
+    e.masterDucked_ = false;
+    for (Track* t : ts) t->ducked = false;
+    for (Track* t : ts) t->duck.store(true, std::memory_order_release);
+    if (master) e.masterDuck_.store(true, std::memory_order_release);
+    const auto deadline = steady_clock::now() + milliseconds(300); // 콜백이 멎었으면 전환 처리를 포기하고 바꾼다
+    auto wait = [&](auto&& ok) {
+        while (e.deviceActive_.load() && !ok() && steady_clock::now() < deadline) std::this_thread::sleep_for(milliseconds(1));
+    };
+    wait([&] { return (!master || e.masterDucked_.load(std::memory_order_acquire)) &&
+                      std::all_of(ts.begin(), ts.end(), [](Track* t) { return t->ducked.load(std::memory_order_acquire); }); });
+    settle(extra);
+}
+
+void Engine::Duck::settle(int frames) {
+    using namespace std::chrono;
+    if (!on || frames <= 0) return;
+    const uint64_t until = e.framesTotal_.load(std::memory_order_acquire) + static_cast<uint64_t>(frames);
+    const auto deadline = steady_clock::now() + milliseconds(300);
+    while (e.deviceActive_.load() && e.framesTotal_.load(std::memory_order_acquire) < until && steady_clock::now() < deadline)
+        std::this_thread::sleep_for(milliseconds(1));
+}
+
+Engine::Duck::~Duck() {
+    for (const auto& t : e.owned_) t->duck.store(false, std::memory_order_release);
+    e.masterDuck_.store(false, std::memory_order_release);
 }
 
 void Engine::addRms(int id, const float* l, const float* r, int frames) noexcept {

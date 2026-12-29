@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, TypeAdapter, ValidationError
 from ..core.errors import ValidationFailed
 from .entities import (SCHEMA_VERSION, Asset, AutomationLane, ChannelStrip, Clip, Extensions, Instrument, CompositionState, LibraryState, LoopRange,
                        Marker, Master, Note, NoteExpression, ProjectInfo, ProjectMemory, Timing, Track)
+from .automation import value_range
 from .effects_registry import clamp_range
 from .timebase import MeterMap, TempoMap, TimeMapError
 
@@ -556,14 +557,20 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
         P.append(("error.cmd.send_cycle", {}))
     P += _check_insert_effects(doc.master.insert_effects)
     for a in doc.automation.values():
-        if a.track_id not in doc.tracks:
-            P.append(("error.model.ref_missing", {"what": "track", "id": a.track_id}))
+        rng = value_range(doc, a.track_id, a.parameter)
+        if rng is None:
+            P.append(("error.model.ref_missing", {"what": "automation", "id": f"{a.track_id or ''} {a.parameter}"}))
         ticks = [p.tick for p in a.points]
         if ticks != sorted(set(ticks)):
             P.append(("error.model.automation_order", {"id": a.id}))
-        lo, hi = (-96.0, 12.0) if a.parameter == "gain_db" else (-1.0, 1.0)
+        lo, hi = rng or (-1e9, 1e9)
         if any(not (lo <= p.value <= hi) for p in a.points):
             P.append(("error.model.automation_range", {"id": a.id}))
+    lanes = [(a.track_id, a.parameter) for a in doc.automation.values()]
+    if len(set(lanes)) != len(lanes):
+        P.append(("error.model.automation_order", {"id": "-"}))
+    refs = [t.freeze.asset_id for t in doc.tracks.values() if t.freeze] + [f.asset_id for s in (*doc.mix.values(), doc.master) for f in s.insert_effects if f.asset_id]
+    P += [("error.model.ref_missing", {"what": "asset", "id": i}) for i in refs if i not in doc.assets]
     if doc.loop is not None and doc.loop.end_tick <= doc.loop.start_tick:
         P.append(("error.model.loop_range", {}))
     ch = [c.tick for c in doc.extensions.composition.chords]

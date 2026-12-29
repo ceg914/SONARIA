@@ -5,6 +5,7 @@ import hashlib
 import math
 
 from ..model.document import ProjectDocument
+from ..model.automation import value_range
 from ..model.entities import AutomationLane, AutomationPoint, Instrument, new_id
 from ..model.synth import SynthPatch
 from .arrange import SetExpressions
@@ -95,7 +96,7 @@ class SetAutomation(Command):
     """트랙의 음량 또는 팬 자동화를 통째로 바꾼다. 지점이 없으면 레인을 지운다. 믹서의 값은 그대로 둔다."""
     label_key = "cmd.set_automation"
 
-    def __init__(self, track_id: str, parameter: str, points: dict[int, float], linear: bool = True):
+    def __init__(self, track_id: str | None, parameter: str, points: dict[int, float], linear: bool = True):
         self.track_id, self.parameter, self.points, self.linear, self.id = track_id, parameter, dict(points), linear, new_id()
 
     def _old(self, doc) -> AutomationLane | None:
@@ -107,12 +108,12 @@ class SetAutomation(Command):
                               points=tuple(AutomationPoint(tick=t, value=v) for t, v in sorted(self.points.items())))
 
     def validate(self, doc, policy):
-        t = doc.tracks.get(self.track_id)
-        if t is None:
+        t = doc.tracks.get(self.track_id) if self.track_id is not None else None
+        if t is None and self.track_id is not None:
             return [("error.cmd.track_missing", {"id": self.track_id})]
-        if t.protected and not policy.allow_protected:
+        if t is not None and t.protected and not policy.allow_protected:
             return [("error.cmd.track_protected", {"name": t.name})]
-        lo, hi = AUTOMATION_RANGE.get(self.parameter, (0, 0))
+        lo, hi = value_range(doc, self.track_id, self.parameter) or (0, 0)
         if lo == hi or len(self.points) > 20000 or any(k < 0 or not lo <= v <= hi for k, v in self.points.items()):
             return [("error.model.automation_range", {"id": self.parameter})]
         return []
@@ -127,9 +128,6 @@ class SetAutomation(Command):
 
     def summary(self):
         return {"type": "SetAutomation", "track_id": self.track_id, "parameter": self.parameter, "points": len(self.points)}
-
-
-AUTOMATION_RANGE = {"gain_db": (-96.0, 12.0), "pan": (-1.0, 1.0)}
 
 
 def lane_of(doc: ProjectDocument, track_id: str | None, parameter: str) -> AutomationLane | None:

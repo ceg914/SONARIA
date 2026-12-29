@@ -554,6 +554,8 @@ PYBIND11_MODULE(SONARIA_MODULE_NAME, m) {
                          if (k <= 3) throw std::invalid_argument("이펙터 자동화 대상이 올바르지 않습니다: " + what);
                          a.inst = what.substr(3, k - 3);
                          a.param = what.substr(k + 1);
+                     } else if (what.starts_with("send:")) { // "send:<엔진 트랙 번호>"
+                         a.sendTo = std::stoi(what.substr(5));
                      } else if (what != "gain_db" && what != "pan") {
                          throw std::invalid_argument("지원하지 않는 자동화 대상: " + what);
                      }

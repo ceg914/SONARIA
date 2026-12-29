@@ -111,6 +111,8 @@ struct Timeline {
         float at(int64_t song) const noexcept;
     };
     std::array<AutoLane, kMaxTracks> autoGain, autoPan;
+    struct SendLane { int track = 0, target = 0; AutoLane lane; }; // 센드 양 자동화(dB)
+    std::vector<SendLane> sends;
     AutoLane autoMaster;
     // 이펙터 파라미터 자동화(STEP 8). 64샘플마다 값을 넣는다. track -1은 마스터
     struct FxLane {
@@ -260,6 +262,7 @@ public:
         bool pan = false;    // 거짓이면 음량(dB)
         bool linear = true;  // 거짓이면 다음 지점까지 그대로
         std::vector<std::pair<int64_t, float>> points; // (tick, 값)
+        int sendTo = -1;     // 0 이상이면 그 버스로 보내는 양(dB)
         std::string inst, param; // 이펙터 자동화: 비어 있지 않으면 이펙터 파라미터. track -1은 마스터(음량이나 이펙터)
     };
     void setAutomation(const std::vector<AutomationSpec>& lanes);
@@ -342,6 +345,9 @@ private:
         std::atomic<bool> mute{false};
         std::atomic<float> peak{0.0f};
         float curL = 1.0f, curR = 1.0f;
+        // 체인·경로를 바꿀 때 소리를 잠깐 줄인다. duck은 제어 스레드가, 나머지는 이 트랙을 렌더하는 스레드가 쓴다
+        std::atomic<bool> duck{false}, ducked{false};
+        float duckCur = 1.0f;
         bool automated = false; // 이번 블록에 자동화를 쓰는가. 오디오 스레드가 작업을 나누기 전에 정한다
         bool autoSnap = false;  // 오디오 스레드 전용. 재생을 시작한 첫 블록: 자동화 값으로 바로 맞춘다
         std::vector<float> bufL, bufR;
@@ -381,6 +387,7 @@ private:
         std::vector<float> dl, dr;
         int w = 0;
         void run(const float* l, const float* r, float* ol, float* orr, int frames) noexcept; // ol/orr에 더한다. l이 없으면 무음
+        bool snap = false;               // 재생·탐색 뒤 첫 자동화 값으로 바로 간다
         void shift(float* l, float* r, int frames) noexcept;                                  // 제자리 지연
     };
     struct Routing {
@@ -467,6 +474,20 @@ private:
     std::unique_ptr<Routing> buildRouting(const std::vector<RouteSpec>& routes) const; // 필요 없으면 nullptr
     void publishRouting(std::unique_ptr<Routing> r);
     void adoptRouting() noexcept;       // 오디오 스레드
+    void runSendAuto(Edge& e, const Timeline::AutoLane& lane, const float* l, const float* r, float* ol, float* orr, int frames, int lag) noexcept;
+    static void applyDuck(bool on, float& cur, float step, float* l, float* r, int frames) noexcept;
+    // 재생 중 구조를 바꾸는 동안 소리를 줄여 둔다(5 ms). 지연선이 비도록 extra 샘플을 더 기다린다. 장치가 없으면 아무 일도 하지 않는다
+    struct Duck {
+        Engine& e;
+        Duck(Engine& eng, const std::vector<Track*>& ts, bool master, int extra);
+        void settle(int frames); // 바꾼 뒤: 새 지연선에 소리가 찰 때까지 기다렸다가 연다
+        ~Duck();
+        bool on = false;
+    };
+    std::vector<Track*> ownedTracks() const;
+    std::atomic<bool> masterDuck_{false}, masterDucked_{false};
+    float masterDuckCur_ = 1.0f;
+    std::atomic<uint64_t> framesTotal_{0};
     void initMeters();
     void refreshRouting();              // 트랙·체인이 바뀌어 지연이나 경로가 달라졌으면 다시 만든다
     EffectProcessor* findEffect(int id, const std::string& instanceId) const;

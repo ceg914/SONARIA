@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+import numpy as np
+
 from ..model.articulation import find_switch, shape_of
 from ..model.entities import Clip, Instrument, Track
 from ..model.synth import SynthPatch
@@ -484,8 +486,34 @@ def routes(doc, track_index: dict[str, int]) -> list[tuple]:
 
 def automation_specs(doc, track_index: dict[str, int]) -> list[tuple]:
     """믹서 자동화 → 엔진 형식. 실시간 재생과 내보내기가 함께 쓴다."""
-    return [(track_index[a.track_id], a.parameter, a.interpolation == "linear", [(p.tick, float(p.value)) for p in a.points])
-            for a in sorted(doc.automation.values(), key=lambda a: a.id) if a.points and a.track_id in track_index]
+    out = []
+    for a in sorted(doc.automation.values(), key=lambda a: a.id):
+        ti = -1 if a.track_id is None else track_index.get(a.track_id)
+        what = a.parameter
+        if what.startswith("send:"):
+            to = track_index.get(what[5:])
+            what = None if to is None else f"send:{to}"
+        if a.points and ti is not None and what is not None:
+            out.append((ti, what, a.interpolation == "linear", [(p.tick, float(p.value)) for p in a.points]))
+    return out
+
+
+MAX_IR = 4096  # 엔진의 kMaxIr
+
+
+def load_ir(src, root, asset_id: str, sample_rate: int):
+    """캐비닛 응답 (프레임, 2). 길거나 비었거나 못 읽으면 AudioDecodeError. 잘라 쓰지 않는다."""
+    from .service import AudioDecodeError, load_audio_file
+
+    a = src.assets.get(asset_id)
+    if a is None or root is None or not (root / a.path).is_file():
+        raise AudioDecodeError("audio.problem.asset_missing")
+    x = load_audio_file(root / a.path, sample_rate)
+    if len(x) > MAX_IR:
+        raise AudioDecodeError("audio.problem.ir_too_long")
+    if not len(x) or not np.abs(x).max() > 1e-9:
+        raise AudioDecodeError("audio.problem.ir_silent")
+    return np.ascontiguousarray(np.repeat(x, 2, axis=1) if x.shape[1] == 1 else x)
 
 
 def compile_clip_events(doc, clip, ti: int, ix: Index | None, tm: TempoMap, note_ids=None, cache: dict | None = None,

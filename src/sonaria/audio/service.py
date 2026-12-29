@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import contextlib
+import dataclasses
 import functools
 import logging
 import os
@@ -24,8 +25,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+import numpy as np
+
 from . import compile as C
 from . import devices as D
+from .freeze import frozen_view
 
 log = logging.getLogger("sonaria.audio")
 
@@ -118,6 +122,8 @@ class AudioEngineService:
         # STEP 2 ADDENDUM: 트랙 인서트 체인 중 마지막으로 엔진에 밀어넣은 상태(엔진 트랙 id로 키를 둔다 —
         # 모델 track_id가 아니라, 트랙이 다시 만들어지면(악기 변경 등) eid가 바뀌어 캐시가 저절로 무효화됨).
         self._effect_cache: dict[int, tuple] = {}
+        self._ir_bad: dict[tuple[int, str], tuple] = {}   # 못 쓰는 캐비닛 응답. 내장 응답으로 소리 낸다
+        self._latency = self._floor = 0
         self._master_effect_cache: tuple = ()
         self._buffers: dict[str, tuple[int, str, float]] = {}  # 자산 ID → (버퍼 ID, 경로, 수정 시각)
         self._next_buffer = 1
@@ -238,6 +244,8 @@ class AudioEngineService:
             return False
         for cid in dirty:
             c = src.clips.get(cid)
+            if c is not None and c.track_id in src.tracks and src.tracks[c.track_id].freeze is not None:
+                return False  # 프리즈가 아직 맞는지 다시 봐야 한다
             if c is not None and c.track_id not in self.track_index and clip_notes[cid]:
                 return False  # 새로 소리 낼 트랙: 악기를 올려야 한다
         self._mark("sync_light")
@@ -306,6 +314,7 @@ class AudioEngineService:
         self._buffers.clear()
         self.track_index = {}
         self._effect_cache.clear()
+        self._ir_bad.clear()
         self._master_effect_cache = ()
         self._clip_cache = None
         self._clip_track = {}
@@ -350,6 +359,11 @@ class AudioEngineService:
     def _sync(self, src, root: Path | None, reset: bool, changes=None):
         self._mark("sync")
         e = self.engine
+        raw = src
+        src, self.freeze_states = frozen_view(src, root, self.search_dirs)
+        live = tuple(sorted(t for t, s in self.freeze_states.items() if s == "ok"))
+        if live != self._frozen_live:
+            self._frozen_live, changes = live, None  # 재생 원본이 바뀐 트랙이 있다. 처음부터 다시 만든다
         t0 = time.perf_counter()
         if reset:
             e.clear_all()
@@ -377,6 +391,7 @@ class AudioEngineService:
         for tid, (eid, key) in list(self._loaded.items()):
             tp = desired.get(tid)
             if tp is None or tp.spec.key() != key:
+                self._automation_cache = self._regions_cache = None
                 self._routes_cache = None  # 엔진이 그 트랙의 경로를 지웠으니 다시 보낸다
                 e.remove_track(eid)   # 비활성·삭제·악기 변경: 백엔드를 내린다(제어 스레드, 실시간 경로 밖)
                 del self._loaded[tid]
@@ -423,11 +438,13 @@ class AudioEngineService:
         if lanes != self._automation_cache:
             e.set_automation(lanes)
             self._automation_cache = lanes
+        problems += [(t, f"audio.problem.freeze_{s}", "") for t, s in self.freeze_states.items() if s != "ok"]
+        self._root = root
         self._apply_mix(src)
+        problems += self.ir_problems
         if src.loop is not None:
             e.set_loop_ticks(src.loop.start_tick, src.loop.end_tick, self._loop_enabled)
-        self._src = src
-        self._root = root
+        self._src = raw
         self.problems = problems
         self.notify(ServiceEvent("synced", params={"problems": problems, "tracks": len(self._loaded),
                                                    "events": len(evs), "seconds": time.perf_counter() - t0,
@@ -464,7 +481,7 @@ class AudioEngineService:
 
     # ------------------------------------------------------------------ 믹서(어느 스레드든, 잠금 대기 없음)
     @staticmethod
-    def _sync_effect_chain(old_effects: tuple, new_effects: tuple, chain_setter, param_setter, enabled_setter) -> None:
+    def _sync_effect_chain(old_effects: tuple, new_effects: tuple, chain_setter, param_setter, enabled_setter, ir_setter=None) -> None:
         """구조(타입·순서·instance_id)가 바뀌었을 때만 chain_setter를 부른다. set_*_effect_chain은
         controlMutex_를 쥐고, 장치가 재생 중이면 작업 스레드의 ack를 최대 2초까지 기다릴 수 있는 무거운
         호출이라(engine.hpp의 waitForTrackChainAck), 구조가 그대로인데도 매번 부르면 재생 중 체인 편집이
@@ -484,6 +501,29 @@ class AudioEngineService:
                     param_setter(fx.instance_id, name, float(value))
             if prev is None or prev.enabled != fx.enabled:
                 enabled_setter(fx.instance_id, fx.enabled)
+        was = {fx.instance_id: fx.asset_id for fx in old_effects}
+        for fx in new_effects:
+            if ir_setter is not None and was.get(fx.instance_id) != fx.asset_id:
+                ir_setter(fx.instance_id, fx.asset_id)
+
+    freeze_states: dict = {}
+    _frozen_live: tuple = ()
+    master_ab: float | None = None  # 값이 있으면 마스터 체인을 끄고 이만큼(dB) 맞춰 듣는다. 문서와 내보내기에는 영향이 없다
+
+    def _put_ir(self, src, eid: int, inst: str, asset_id: str | None) -> None:
+        self._ir_bad.pop((eid, inst), None)
+        data = np.zeros((0, 2), dtype=np.float32)
+        if asset_id is not None:
+            try:
+                data = C.load_ir(src, self._root, asset_id, self.sample_rate)
+            except AudioDecodeError as ex:
+                self._ir_bad[eid, inst] = ("", ex.key, src.assets[asset_id].path if asset_id in src.assets else asset_id)
+        self.engine.set_effect_resource(eid, inst, data)
+
+    @property
+    def ir_problems(self) -> list:
+        used = {(eid, f.instance_id) for eid, fx in ((-1, self._master_effect_cache), *self._effect_cache.items()) for f in fx}
+        return [v for k, v in self._ir_bad.items() if k in used]
 
     def _apply_mix(self, src) -> None:
         e = self.engine
@@ -501,7 +541,8 @@ class AudioEngineService:
                 self._effect_cache.get(eid, ()), new_effects,
                 lambda spec, eid=eid: e.set_track_effect_chain(eid, spec),
                 lambda inst, name, val, eid=eid: e.set_track_effect_param(eid, inst, name, val),
-                lambda inst, on, eid=eid: e.set_track_effect_enabled(eid, inst, on))
+                lambda inst, on, eid=eid: e.set_track_effect_enabled(eid, inst, on),
+                lambda inst, aid, eid=eid: self._put_ir(src, eid, inst, aid))
             self._effect_cache[eid] = new_effects
         routes = C.routes(src, self.track_index)
         if routes != self._routes_cache:
@@ -513,15 +554,26 @@ class AudioEngineService:
             else:
                 e.set_routing(routes)
             self._routes_cache = routes
-        e.set_master_gain_db(float(src.master.gain_db))
-        self._sync_effect_chain(self._master_effect_cache, src.master.insert_effects,
-                               e.set_master_effect_chain, e.set_master_effect_param, e.set_master_effect_enabled)
-        self._master_effect_cache = src.master.insert_effects
+        ab, fx = self.master_ab, src.master.insert_effects
+        if ab is not None:
+            fx = tuple(f.model_copy(update={"enabled": False}) for f in fx)
+        e.set_master_gain_db(float(src.master.gain_db) + (ab or 0.0))
+        self._sync_effect_chain(self._master_effect_cache, fx, e.set_master_effect_chain, e.set_master_effect_param, e.set_master_effect_enabled,
+                                lambda inst, aid: self._put_ir(src, -1, inst, aid))
+        self._master_effect_cache = fx
+        self._latency = int(e.output_latency)
+
+    def _mix_view(self, src):
+        """프리즈로 재생 중인 트랙의 이펙터는 이미 소리에 들어 있다. 다시 걸지 않는다."""
+        if not self._frozen_live:
+            return src
+        mix = {k: m.model_copy(update={"insert_effects": ()}) if k in self._frozen_live else m for k, m in src.mix.items()}
+        return dataclasses.replace(src.snapshot() if hasattr(src, "snapshot") else src, mix=mix)
 
     @_uses_engine
     def apply_mix(self, snapshot) -> None:
         """믹서 값만 바뀐 경우(GUI 스레드에서 바로). 이벤트를 다시 컴파일하지 않는다."""
-        self._apply_mix(snapshot)
+        self._apply_mix(self._mix_view(snapshot))
 
     # ------------------------------------------------------------------ 트랜스포트(GUI 스레드에서 바로)
     _loop_enabled = False
@@ -542,6 +594,10 @@ class AudioEngineService:
         pos = self.position_samples()
         if tm is None:
             return 0
+        if self._latency and pos > 0 and self.engine.playing:  # 지금 들리는 소리는 이펙터 지연만큼 앞의 것이다
+            lp = self._src.loop if self._src is not None and self._loop_enabled else None
+            lo = max([x for x in (self._floor, tm.tick_to_sample(lp.start_tick) if lp else 0) if x <= pos], default=0)
+            pos = max(lo, pos - self._latency)
         if pos >= 0:
             return tm.sample_to_tick(pos)
         return -tm.sample_to_tick(-pos)
@@ -558,6 +614,7 @@ class AudioEngineService:
         tm = self.tempo_map()
         pos = self.position_samples()
         self.play_start_tick = tm.sample_to_tick(max(0, pos)) if tm else 0
+        self._floor = max(0, pos)
         if self.count_in_bars > 0 and self._src is not None and self._click is not None:
             beats, beat_samples, bpb = C.count_in_params(self._src, self.play_start_tick, self.count_in_bars,
                                                         self.sample_rate)
@@ -580,6 +637,8 @@ class AudioEngineService:
     def seek_tick(self, tick: int) -> None:
         tick = max(0, int(tick))
         self.engine.seek_tick(tick)
+        tm = self.tempo_map()
+        self._floor = tm.tick_to_sample(tick) if tm else 0
         if not self.is_playing():
             self.play_start_tick = tick
 

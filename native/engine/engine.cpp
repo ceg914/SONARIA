@@ -314,7 +314,7 @@ void Engine::removeTrack(int id) {
     std::unique_ptr<Track> victim = std::move(*it);
     owned_.erase(it);
     comp_[id].reset();
-    std::erase_if(automationSpecs_, [&](const auto& a) { return a.track == id; });
+    std::erase_if(automationSpecs_, [&](const auto& a) { return a.track == id || a.sendTo == id; });
     graveyard_.emplace_back(nextGeneration_, std::move(victim));
     publishTrackSet();
     refreshRouting();
@@ -520,6 +520,9 @@ void Engine::setTrackEffectChain(int id, const std::vector<EffectSpec>& spec) {
     Track& t = trackRef(id);
     ProcessSpec ps{sampleRate_, maxBlock_};
     auto chain = buildEffectChain(spec, t.ownedChain.get(), ps); // 검증 실패 시 예외, t는 바뀌지 않음
+    const int was = t.ownedChain ? t.ownedChain->latencySamples() : 0;
+    const bool moved = was != chain->latencySamples(); // 지연이 달라지면 다른 트랙의 지연선도 새로 만든다
+    Duck duck(*this, moved ? ownedTracks() : std::vector<Track*>{&t}, false, moved && ownedRouting_ ? ownedRouting_->latency : 0);
     chain->generation = nextGeneration_++;
     const uint64_t gen = chain->generation;
     EffectChain* raw = chain.get();
@@ -529,6 +532,7 @@ void Engine::setTrackEffectChain(int id, const std::vector<EffectSpec>& spec) {
     waitForTrackChainAck(t, gen);
     collectTrackChainGarbage(t);
     refreshRouting(); // 지연이 달라졌으면 경로의 지연 보정도 다시
+    duck.settle(t.ownedChain->latencySamples() + (moved && ownedRouting_ ? ownedRouting_->latency : 0));
 }
 
 void Engine::setMasterEffectChain(const std::vector<EffectSpec>& spec) {
@@ -536,6 +540,7 @@ void Engine::setMasterEffectChain(const std::vector<EffectSpec>& spec) {
     std::lock_guard<std::mutex> lk(controlMutex_);
     ProcessSpec ps{sampleRate_, maxBlock_};
     auto chain = buildEffectChain(spec, ownedMasterChain_.get(), ps);
+    Duck duck(*this, {}, true, 0);
     chain->generation = nextGeneration_++;
     const uint64_t gen = chain->generation;
     EffectChain* raw = chain.get();
@@ -544,6 +549,7 @@ void Engine::setMasterEffectChain(const std::vector<EffectSpec>& spec) {
     pendingMasterChain_.exchange(raw, std::memory_order_acq_rel);
     waitForMasterChainAck(gen);
     collectMasterChainGarbage();
+    duck.settle(ownedMasterChain_->latencySamples());
 }
 
 bool Engine::setTrackEffectParam(int id, const std::string& instanceId, const std::string& param, float value) {
@@ -774,6 +780,13 @@ std::unique_ptr<Timeline> Engine::compile(const std::vector<TickEvent>& events) 
             if (!f.lane.points.empty()) tl->fx.push_back(std::move(f));
             continue;
         }
+        if (a.sendTo >= 0) {
+            Timeline::SendLane x{a.track, a.sendTo, {}};
+            x.lane.linear = a.linear;
+            for (const auto& [tick, v] : a.points) x.lane.points.push_back({tempo_.tickToSample(tick), v});
+            if (!x.lane.points.empty()) tl->sends.push_back(std::move(x));
+            continue;
+        }
         auto& lane = a.track < 0 ? tl->autoMaster : (a.pan ? tl->autoPan : tl->autoGain)[a.track];
         lane.linear = a.linear;
         lane.points.clear();
@@ -799,7 +812,7 @@ float Timeline::AutoLane::at(int64_t song) const noexcept {
 void Engine::setAutomation(const std::vector<AutomationSpec>& lanes) {
     ensureAlive();
     for (const auto& a : lanes) {
-        if (a.track < -1 || a.track >= kMaxTracks || (a.track < 0 && a.pan)) throw std::invalid_argument("자동화 트랙 번호 범위 밖");
+        if (a.track < -1 || a.track >= kMaxTracks || (a.track < 0 && (a.pan || a.sendTo >= 0)) || a.sendTo >= kMaxTracks) throw std::invalid_argument("자동화 트랙 번호 범위 밖");
         int64_t prev = -1;
         for (const auto& [tick, v] : a.points) {
             if (tick <= prev) throw std::invalid_argument("자동화 지점은 0 이상이고 시간순이어야 합니다");
@@ -1284,6 +1297,8 @@ void Engine::startTransport(int64_t songPos, const Command* ci) noexcept {
     for (Track* t : activeSet_->slots)
         if (t) t->autoSnap = true;
     masterSnap_ = true;
+    if (activeRouting_)
+        for (auto& e : activeRouting_->edges) e->snap = true;
     if (countLen > 0 && ci->track >= 0 && ci->track < kMaxTracks && activeSet_->slots[ci->track]) {
         for (int k = 0; k < ci->a; ++k) {
             BlockEvent ev;
@@ -1737,6 +1752,10 @@ void Engine::renderTrack(Track& t, int frames, uint32_t gen) noexcept {
     if (t.activeChain && !t.activeChain->items.empty()) {
         applyFx(&t, *t.activeChain, bufs[0], bufs[1], frames);
     }
+    if (const bool dk = t.duck.load(std::memory_order_acquire); dk || t.duckCur < 1.0f) {
+        applyDuck(dk, t.duckCur, static_cast<float>(1.0 / (0.005 * sampleRate_)), bufs[0], bufs[1], frames);
+        t.ducked.store(dk && t.duckCur <= 0.0f, std::memory_order_release);
+    }
     if (t.wantPre) {
         std::memcpy(t.preL.data(), bufs[0], sizeof(float) * frames);
         std::memcpy(t.preR.data(), bufs[1], sizeof(float) * frames);
@@ -1933,6 +1952,10 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
     if (activeMasterChain_ && !activeMasterChain_->items.empty()) {
         applyFx(nullptr, *activeMasterChain_, outL, outR, frames);
     }
+    if (const bool dk = masterDuck_.load(std::memory_order_acquire); dk || masterDuckCur_ < 1.0f) {
+        applyDuck(dk, masterDuckCur_, static_cast<float>(1.0 / (0.005 * sampleRate_)), outL, outR, frames);
+        masterDucked_.store(dk && masterDuckCur_ <= 0.0f, std::memory_order_release);
+    }
     const bool autoMaster = !activeTimeline_->autoMaster.points.empty();
     if (autoMaster) applyMasterAutomation(outL, outR, frames);
 
@@ -1972,6 +1995,7 @@ void Engine::processChunk(float* outL, float* outR, int frames) noexcept {
     }
 
     stBlocks_.fetch_add(1, std::memory_order_relaxed);
+    framesTotal_.fetch_add(static_cast<uint64_t>(frames), std::memory_order_release);
     stFrames_.fetch_add(static_cast<uint64_t>(frames), std::memory_order_relaxed);
     posPublished_.store(playing_ ? outPos_ - playOffset_ : transportSong_, std::memory_order_release);
     playingPublished_.store(playing_, std::memory_order_release);

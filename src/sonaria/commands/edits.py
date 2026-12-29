@@ -277,6 +277,12 @@ class AddTrack(Command):
         tx.put_in("mix", self.track.id, self.strip)
 
 
+def drop_lanes(doc, tx: Tx, track_id: str | None, gone) -> None:
+    """대상이 없어진 자동화를 지운다(실행 취소하면 함께 돌아온다)."""
+    for k in sorted(k for k, a in doc.automation.items() if a.track_id == track_id and gone(a.parameter)):
+        tx.put_in("automation", k, None)
+
+
 class DeleteTrack(Command):
     """트랙과 그 클립·음표·표현·믹스 설정·자동화를 함께 지운다. 다른 트랙에서 이 트랙(리턴)으로 가는 송신도 뗀다."""
     label_key = "cmd.delete_track"
@@ -304,7 +310,7 @@ class DeleteTrack(Command):
                     tx.set_expression(nid, None)
                 tx.del_note(nid)
             tx.del_clip(cid)
-        for lane_id in sorted(k for k, a in doc.automation.items() if a.track_id == tid):
+        for lane_id in sorted(k for k, a in doc.automation.items() if a.track_id == tid or a.parameter == f"send:{tid}"):
             tx.put_in("automation", lane_id, None)
         for other_id, s in sorted(doc.mix.items()):
             if other_id != tid and (s.output == tid or any(snd.target_track_id == tid for snd in s.sends)):
@@ -443,6 +449,8 @@ class SetSend(Command):
         return []
 
     def run(self, doc, tx: Tx):
+        if self.level_db is None:
+            drop_lanes(doc, tx, self.track_id, lambda p: p == f"send:{self.target_id}")
         tx.put_in("mix", self.track_id, self._new(doc))
 
 
@@ -586,6 +594,7 @@ class RemoveEffect(Command):
 
     def run(self, doc, tx: Tx):
         effects, owner = _effects_owner(doc, self.track_id)
+        drop_lanes(doc, tx, self.track_id, lambda p: p.startswith(f"fx:{self.instance_id}:"))
         _put_effects(tx, self.track_id, owner, tuple(fx for fx in effects if fx.instance_id != self.instance_id))
 
 
