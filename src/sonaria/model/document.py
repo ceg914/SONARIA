@@ -579,7 +579,19 @@ def validate_document(doc: ProjectDocument) -> list[tuple[str, dict]]:
     g = doc.extensions.game
     if g.loop_start_tick is not None and g.loop_end_tick is not None and g.loop_end_tick <= g.loop_start_tick:
         P.append(("error.model.loop_range", {}))
-    return P
+    return P + check_game(g)
+
+
+def check_game(g) -> list[tuple[str, dict]]:
+    names = [s.name for s in g.segments]
+    out = [("error.game.segment_range", {"name": s.name}) for s in g.segments if s.end_tick <= s.start_tick]
+    for what in (names, [y.name for y in g.layers]):
+        out += [("error.game.same_name", {"name": n}) for n in sorted({n for n in what if what.count(n) > 1})]
+    tracks = [t for y in g.layers for t in y.tracks]
+    if len(set(tracks)) != len(tracks):
+        out.append(("error.game.track_twice", {}))
+    out += [("error.game.no_segment", {"name": n}) for t in g.transitions for n in (t.source, t.target, t.via) if n is not None and n not in names]
+    return out
 
 
 def check_controls(lanes) -> list[tuple[str, dict]]:

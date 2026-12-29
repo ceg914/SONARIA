@@ -1685,6 +1685,13 @@
   "workspace.ask.delete": "공유본 '{name}'을(를) 지울까요? 곡에 놓인 내용은 남습니다",
   "workspace.ask.pull": "이 곡에서 고친 내용이 공유본 '{name}'의 내용으로 바뀝니다. 받을까요?",
   "workspace.ask.push": "공유본 '{name}'을(를) 이 곡의 내용으로 바꿀까요? 다른 곡은 그 곡에서 받을 때까지 그대로입니다",
-  "workspace.ask.restore": "'{name}' 버전으로 되돌릴까요? 지금 상태는 새 버전으로 남깁니다"
+  "workspace.ask.restore": "'{name}' 버전으로 되돌릴까요? 지금 상태는 새 버전으로 남깁니다",
+  "cmd.set_game": "게임 음악 설정 변경",
+  "error.game.segment_range": "'{name}' 구간의 끝이 시작보다 앞입니다.",
+  "error.game.same_name": "'{name}' 이름이 두 번 쓰였습니다.",
+  "error.game.track_twice": "한 트랙은 한 층에만 넣을 수 있습니다.",
+  "error.game.no_segment": "전환이 가리키는 '{name}' 구간이 없습니다.",
+  "error.game.no_segments": "구간이 없습니다. 구간을 먼저 정하세요.",
+  "game.warn.not_steady": "'{name}' 반복은 바퀴마다 소리가 조금 다릅니다. 이음매를 20 ms 섞었습니다."
  }
 }

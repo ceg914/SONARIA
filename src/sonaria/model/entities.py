@@ -267,6 +267,29 @@ class AnalysisItem(Frozen):
     result_path: str = Field(default="", max_length=1024)
 
 
+class GameSegment(Frozen):
+    """수평 구성의 한 구간. 끝 tick은 구간에 들지 않는다."""
+    name: Annotated[str, Field(min_length=1, max_length=40)]
+    start_tick: int = Field(ge=0)
+    end_tick: int = Field(gt=0)
+    loop: bool = False
+
+
+class GameLayer(Frozen):
+    """수직 구성의 한 층. 어느 층에도 없는 트랙은 내보낼 때 나머지 층이 된다."""
+    name: Annotated[str, Field(min_length=1, max_length=40)]
+    tracks: tuple[Id, ...] = ()
+
+
+class GameTransition(Frozen):
+    """source를 듣다가 target으로 넘어가는 규칙. sync는 기다리는 경계, via는 사이에 한 번 들려주는 구간이다."""
+    source: Annotated[str, Field(min_length=1, max_length=40)]
+    target: Annotated[str, Field(min_length=1, max_length=40)]
+    sync: Literal["now", "beat", "bar", "end"] = "bar"
+    fade_ms: int = Field(default=0, ge=0, le=10000)
+    via: str | None = None
+
+
 class GameMetadata(Frozen):
     """게임 음악 메타데이터(STEP 10)."""
     cue_name: str = Field(default="", max_length=128)
@@ -274,8 +297,10 @@ class GameMetadata(Frozen):
     intro_end_tick: int | None = Field(default=None, ge=0)
     loop_start_tick: int | None = Field(default=None, ge=0)
     loop_end_tick: int | None = Field(default=None, gt=0)
-    layers: tuple[str, ...] = ()
+    layers: tuple[GameLayer, ...] = Field(default=(), max_length=32)
     tags: tuple[str, ...] = ()
+    segments: tuple[GameSegment, ...] = Field(default=(), max_length=64, exclude_if=lambda v: not v)
+    transitions: tuple[GameTransition, ...] = Field(default=(), max_length=256, exclude_if=lambda v: not v)
 
 
 class LibraryState(Frozen):
