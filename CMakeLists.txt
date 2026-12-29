@@ -56,6 +56,7 @@ endif()
 add_library(sonaria_engine STATIC
   native/engine/tempo_map.cpp
   native/engine/backends.cpp
+  native/engine/sf_subset.cpp
   native/engine/synth.cpp
   native/engine/engine.cpp
   native/engine/engine_mix.cpp
@@ -206,6 +207,7 @@ if(SONARIA_BUILD_TESTS)
     add_library(sonaria_engine_asan STATIC
       native/engine/tempo_map.cpp
       native/engine/backends.cpp
+      native/engine/sf_subset.cpp
       native/engine/synth.cpp
       native/engine/engine.cpp
       native/engine/engine_mix.cpp

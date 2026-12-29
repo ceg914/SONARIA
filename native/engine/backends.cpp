@@ -14,6 +14,8 @@
 
 #if SONARIA_WITH_FLUIDSYNTH
 #include <fluidsynth.h>
+#include <fstream>
+#include "sf_subset.hpp"
 #endif
 #if SONARIA_WITH_SFIZZ
 #include "backend_sfizz.hpp"
@@ -210,6 +212,59 @@ public:
 
 #if SONARIA_WITH_FLUIDSYNTH
 // ---------------------------------------------------------------- FluidSynth
+// 프리셋 하나만 남긴 가상 사운드폰트를 읽는 콜백. 여는 콜백은 파일명만 받으므로 읽는 동안만 스레드 변수로 넘긴다.
+// 신스는 sfload 안에서만 파일을 연다(dynamic-sample-loading 0).
+thread_local const SfSubset* tlSubset = nullptr;
+
+struct SubsetFile {
+    std::ifstream f;
+    const SfSubset* s;
+    int64_t pos = 0;
+};
+
+void* subsetOpen(const char*) {
+    if (!tlSubset) return nullptr;
+    auto h = std::make_unique<SubsetFile>();
+    h->s = tlSubset;
+    h->f.open(std::filesystem::u8path(tlSubset->path), std::ios::binary);
+    return h->f ? h.release() : nullptr;
+}
+
+int subsetRead(void* buf, fluid_long_long_t count, void* handle) {
+    auto& h = *static_cast<SubsetFile*>(handle);
+    char* out = static_cast<char*>(buf);
+    if (count < 0 || h.pos + count > h.s->size()) return FLUID_FAILED;
+    const int64_t start = h.pos;
+    const int64_t head = std::clamp<int64_t>(h.s->tailPos - start, 0, count);
+    if (head > 0) {
+        h.f.clear();
+        h.f.seekg(start);
+        if (!h.f.read(out, head)) return FLUID_FAILED;
+        // RIFF 크기(4~7바이트)는 바뀐 길이에 맞춘다
+        const uint32_t n = static_cast<uint32_t>(h.s->size() - 8);
+        for (int64_t i = std::max<int64_t>(4, start); i < std::min<int64_t>(8, start + head); ++i)
+            out[i - start] = static_cast<char>((n >> (8 * (i - 4))) & 0xff);
+    }
+    if (count > head) std::memcpy(out + head, h.s->tail.data() + (start + head - h.s->tailPos), static_cast<size_t>(count - head));
+    h.pos += count;
+    return FLUID_OK;
+}
+
+int subsetSeek(void* handle, fluid_long_long_t offset, int origin) {
+    auto& h = *static_cast<SubsetFile*>(handle);
+    const int64_t to = offset + (origin == SEEK_CUR ? h.pos : origin == SEEK_END ? h.s->size() : 0);
+    if (to < 0 || to > h.s->size()) return FLUID_FAILED;
+    h.pos = to;
+    return FLUID_OK;
+}
+
+fluid_long_long_t subsetTell(void* handle) { return static_cast<SubsetFile*>(handle)->pos; }
+
+int subsetClose(void* handle) {
+    delete static_cast<SubsetFile*>(handle);
+    return FLUID_OK;
+}
+
 class FluidSynthBackend final : public InstrumentBackend {
 public:
     explicit FluidSynthBackend(const BackendConfig& cfg) : cfg_(cfg) {}
@@ -231,7 +286,18 @@ public:
         fluid_settings_setnum(settings_, "synth.gain", 0.5);
         synth_ = new_fluid_synth(settings_);
         if (!synth_) throw std::runtime_error("FluidSynth 신스 생성 실패");
-        sfontId_ = fluid_synth_sfload(synth_, cfg_.path.c_str(), 1);
+        SfSubset subset = makeSfSubset(cfg_.path, cfg_.bank, cfg_.program);
+        presets_ = std::move(subset.presets);
+        if (!subset.tail.empty()) {
+            fluid_sfloader_t* loader = new_fluid_defsfloader(settings_);
+            if (!loader || fluid_sfloader_set_callbacks(loader, subsetOpen, subsetRead, subsetSeek, subsetTell, subsetClose) != FLUID_OK)
+                throw std::runtime_error("FluidSynth 로더 생성 실패");
+            fluid_synth_add_sfloader(synth_, loader);
+        }
+        tlSubset = &subset;
+        // 가상 파일을 읽지 못하면 기본 로더가 원본을 읽는다. 다른 채널의 기본 프리셋은 가상 파일에 없으므로 고르지 않는다(문서는 채널 0만 쓴다)
+        sfontId_ = fluid_synth_sfload(synth_, cfg_.path.c_str(), subset.tail.empty() ? 1 : 0);
+        tlSubset = nullptr;
         if (sfontId_ == FLUID_FAILED) throw std::runtime_error("SoundFont 로드 실패: " + cfg_.path);
         if (fluid_synth_program_select(synth_, 0, sfontId_, cfg_.bank, cfg_.program) != FLUID_OK)
             throw std::invalid_argument("뱅크/프로그램이 SoundFont에 없습니다: bank=" + std::to_string(cfg_.bank) +
@@ -250,16 +316,7 @@ public:
                       {"pitch_bend", "yes(기본 ±2반음)"}, {"sustain_cc64", "yes"},
                       {"key_range", "unknown(공개 API에서 zone 조회 불가)"},
                       {"velocity_layers", "unknown"}};
-        if (synth_) {
-            fluid_sfont_t* sf = fluid_synth_get_sfont_by_id(synth_, sfontId_);
-            if (sf) {
-                fluid_sfont_iteration_start(sf);
-                while (fluid_preset_t* p = fluid_sfont_iteration_next(sf)) {
-                    i.presets.emplace_back(fluid_preset_get_banknum(p) * 128 + fluid_preset_get_num(p),
-                                           fluid_preset_get_name(p));
-                }
-            }
-        }
+        i.presets = presets_;
         finalizeBackendInfo(i);
         return i;
     }
@@ -297,6 +354,7 @@ private:
     fluid_settings_t* settings_ = nullptr;
     fluid_synth_t* synth_ = nullptr;
     int sfontId_ = -1;
+    std::vector<std::pair<int, std::string>> presets_;
 };
 #endif
 

@@ -300,3 +300,90 @@ def test_task_history_bounded():
         assert m.tasks()[-1].id == hs[-1].id + 1  # 최근 것은 남는다
     finally:
         m.shutdown()
+
+
+# ---------------------------------------------------------------- TD-25: 쓰는 프리셋만 읽기
+def _sf2(path: Path, presets) -> str:
+    """프리셋마다 악기와 샘플이 다르고, 전역 존과 모듈레이터가 있는 작은 SF2."""
+    import struct
+
+    def ck(i, b):
+        return i + struct.pack("<I", len(b)) + b
+
+    name = lambda s: s.encode()[:19].ljust(20, b"\0")  # noqa: E731
+    pcm, shdr, phdr, pbag, pgen, inst, ibag, igen, imod = b"", b"", b"", b"", b"", b"", b"", b"", b""
+    n = len(presets)
+    for i, (bank, prog) in enumerate(presets):
+        rev = n - 1 - i                                         # 프리셋 순서와 악기·샘플 순서를 어긋나게 둔다
+        start = len(pcm) // 2
+        w = (12000 * np.sin(2 * np.pi * np.arange(4800) * (i + 1) / 96)).astype("<i2").tobytes()
+        pcm += w + b"\0" * 92
+        shdr += struct.pack("<20s5IBbHH", name(f"s{i}"), start, start + 4800, start + 96, start + 4704, SR, 60, 0, rev, 1)
+        phdr += struct.pack("<20s3H3I", name(f"p{i}"), prog, bank, len(pbag) // 4, 0, 0, 0)
+        pbag += struct.pack("<HH", len(pgen) // 4, 0)
+        pgen += struct.pack("<HhHH", 48, 10 * i, 41, rev)
+        inst += struct.pack("<20sH", name(f"i{i}"), len(ibag) // 4)
+        ibag += struct.pack("<HH", len(igen) // 4, len(imod) // 10)     # 전역 존
+        igen += struct.pack("<Hh", 17, 100 * i - 100)
+        imod += struct.pack("<HHhHH", 0x0081, 48, 200, 0, 0)            # CC1 → 감쇠
+        ibag += struct.pack("<HH", len(igen) // 4, len(imod) // 10)
+        igen += struct.pack("<HhHH", 54, 1, 53, i)
+    phdr += struct.pack("<20s3H3I", name("EOP"), 0, 0, len(pbag) // 4, 0, 0, 0)
+    pbag += struct.pack("<HH", len(pgen) // 4, 0)
+    inst += struct.pack("<20sH", name("EOI"), len(ibag) // 4)
+    ibag += struct.pack("<HH", len(igen) // 4, len(imod) // 10)
+    pdta = b"".join(ck(i, b) for i, b in ((b"phdr", phdr), (b"pbag", pbag), (b"pmod", bytes(10)), (b"pgen", pgen + bytes(4)), (b"inst", inst), (b"ibag", ibag),
+                                          (b"imod", imod + bytes(10)), (b"igen", igen + bytes(4)), (b"shdr", shdr + name("EOS") + bytes(26))))
+    body = b"sfbk" + ck(b"LIST", b"INFO" + ck(b"ifil", struct.pack("<HH", 2, 1)) + ck(b"isng", b"EMU8000\0") + ck(b"INAM", b"t\0")) + \
+        ck(b"LIST", b"sdta" + ck(b"smpl", pcm)) + ck(b"LIST", b"pdta" + pdta)
+    path.write_bytes(ck(b"RIFF", body))
+    return str(path)
+
+
+def _play(native, path, bank, prog, n=1):
+    e = native.Engine(48000.0, 4096, 960)
+    try:
+        ts = [e.add_track(f"t{i}", "fluidsynth", path, bank, prog, 64, True, "standard") for i in range(n)]
+        e.set_events([(0, ts[-1], "cc", 0, 1, 80), (0, ts[-1], "on", 0, 60, 100), (960, ts[-1], "off", 0, 60, 0)])
+        e.play()
+        x = np.array(e.render_chunk(SR, 512, [])[0])
+        return x, e.tracks()[0]["info"]["presets"]
+    finally:
+        e.shutdown()
+
+
+def test_one_preset_loader_sounds_like_the_whole_font(native, tmp_path):
+    """같은 음원을 한 프리셋만 담아 만든 파일과 여러 프리셋이 든 파일이 같은 소리를 낸다. 목록은 전체가 보인다. 한글 경로."""
+    where = [(0, 0), (0, 5), (8, 5), (128, 0)]
+    (tmp_path / "음원").mkdir()
+    f = _sf2(tmp_path / "음원" / "여럿.sf2", where)
+    sounds = []
+    for bank, prog in where:
+        x, names = _play(native, f, bank, prog)
+        assert sorted(k for k, _ in names) == sorted(b * 128 + p for b, p in where) and {v for _, v in names} == {"p0", "p1", "p2", "p3"}
+        assert np.abs(x).max() > 0.001 and np.array_equal(x, _play(native, f, bank, prog, 3)[0])
+        sounds.append(x)
+    freq = [int(np.argmax(np.abs(np.fft.rfft(x[2400:12000, 0] + x[2400:12000, 1])))) for x in sounds]
+    # i번 프리셋은 (3-i)번 샘플(500 Hz의 4-i배)을 10i 센트벨 낮춰 낸다
+    assert [round(v * SR / 9600 / 500) for v in freq] == [4, 3, 2, 1]
+    with pytest.raises(ValueError, match="bank=0 program=7"):
+        _play(native, f, 0, 7)
+
+
+def test_broken_soundfonts_fail_cleanly(native, tmp_path):
+    good = Path(_sf2(tmp_path / "a.sf2", [(0, 0), (0, 1)])).read_bytes()
+    rng = np.random.default_rng(3)
+    at = good.index(b"pdta")
+    for k in range(150):
+        b = bytearray(good)
+        if k % 3 == 0:
+            b = b[: int(rng.integers(0, len(good)))]
+        else:
+            for _ in range(int(rng.integers(1, 6))):
+                b[int(rng.integers(at, len(b)))] = int(rng.integers(0, 256))
+        (tmp_path / "x.sf2").write_bytes(bytes(b))
+        try:
+            x, _ = _play(native, str(tmp_path / "x.sf2"), 0, 1)
+            assert x.shape == (SR, 2)
+        except (RuntimeError, ValueError):
+            pass                                                # 열지 못한다고 알리면 된다. 프로세스가 죽지 않는 것을 본다
