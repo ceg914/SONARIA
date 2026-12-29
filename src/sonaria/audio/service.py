@@ -360,7 +360,7 @@ class AudioEngineService:
         self._mark("sync")
         e = self.engine
         raw = src
-        src, self.freeze_states = frozen_view(src, root, self.search_dirs)
+        src, self.freeze_states = frozen_view(src, root, self.search_dirs, looping=self._loop_enabled)
         live = tuple(sorted(t for t, s in self.freeze_states.items() if s == "ok"))
         if live != self._frozen_live:
             self._frozen_live, changes = live, None  # 재생 원본이 바뀐 트랙이 있다. 처음부터 다시 만든다
@@ -438,7 +438,7 @@ class AudioEngineService:
         if lanes != self._automation_cache:
             e.set_automation(lanes)
             self._automation_cache = lanes
-        problems += [(t, f"audio.problem.freeze_{s}", "") for t, s in self.freeze_states.items() if s != "ok"]
+        problems += [(t, f"audio.problem.freeze_{s}", "") for t, s in self.freeze_states.items() if s not in ("ok", "loop")]
         self._root = root
         self._apply_mix(src)
         problems += self.ir_problems
@@ -649,6 +649,16 @@ class AudioEngineService:
             self.engine.set_loop_ticks(int(start_tick), int(end_tick), True)
         else:
             self.engine.set_loop_ticks(0, 0, False)
+        if self.freeze_states:
+            self.submit(self._refresh_freeze)
+
+    def _refresh_freeze(self):
+        """반복을 켜고 끄면 프리즈한 소리를 쓸 수 있는 트랙이 달라진다. 달라졌을 때만 다시 맞춘다."""
+        if self._src is None:
+            return
+        states = frozen_view(self._src, self._root, self.search_dirs, looping=self._loop_enabled)[1]
+        if states != self.freeze_states:
+            self._sync(self._src, self._root, False)
 
     @_uses_engine
     def set_metronome(self, on: bool) -> None:

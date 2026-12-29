@@ -1501,6 +1501,7 @@
   "channel.freeze": "프리즈",
   "channel.unfreeze": "프리즈 해제",
   "channel.freeze_ok": "악기와 이펙터를 녹음한 소리로 재생합니다. 음량, 팬, 센드, 출력은 그대로 움직입니다",
+  "channel.freeze_loop": "반복 구간의 경계에 소리가 걸쳐 있어, 반복하는 동안 원본으로 재생합니다",
   "channel.freeze_stale": "원본이 바뀌어 원본으로 재생하고 있습니다. 다시 프리즈하세요",
   "channel.freeze_missing": "프리즈 파일이 없어 원본으로 재생하고 있습니다. 다시 프리즈하세요",
   "channel.freeze_failed": "프리즈하지 못했습니다: {why}",

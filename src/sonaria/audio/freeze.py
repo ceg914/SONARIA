@@ -2,6 +2,9 @@
 그 자동화는 그대로 실시간으로 남는다.
 
 녹음한 뒤 원본이 바뀌었거나 파일이 없으면 원본으로 재생한다. 그래서 낡은 소리가 조용히 쓰이는 일이 없다.
+
+반복 재생에서는 녹음한 소리가 반복 끝에서 끊기고, 반복 앞의 음이 남긴 울림이 되감을 때마다 다시 들린다. 그래서 반복의 시작이나 끝에
+소리가 걸쳐 있으면 그 트랙은 반복을 켠 동안 원본으로 재생한다.
 """
 from __future__ import annotations
 
@@ -13,7 +16,9 @@ from pathlib import Path
 from ..model.entities import ChannelStrip, Clip, Master
 from ..model.timebase import PPQ, TempoMap
 
+QUIET = 1e-5       # -100 dBFS. 이보다 작으면 소리가 없다고 본다
 _seen: dict[tuple, str] = {}    # (경로, 크기, 시각) → sha256
+_quiet: dict[tuple, bool] = {}  # (sha256, 시작, 끝) → 조용한가
 
 
 def _sha(path: Path) -> str:
@@ -65,18 +70,46 @@ def state(src, tid: str, root: Path | None, search_dirs=None) -> str:
     return "ok" if freeze_key(src, tid, root, search_dirs) == fr.key else "stale"
 
 
-def frozen_view(src, root: Path | None, search_dirs=None, use: bool = True):
-    """(재생에 쓸 스냅샷, {트랙: 상태}). 프리즈가 살아 있는 트랙을 오디오 트랙으로 바꿔 놓는다. 이펙터를 빼므로 두 번 걸리지 않는다."""
+def _is_quiet(path: Path, sha: str, start: int, stop: int) -> bool:
+    import numpy as np
+    import soundfile as sf
+
+    k = (sha, start, stop)
+    if k not in _quiet:
+        with sf.SoundFile(str(path)) as f:
+            start, stop = max(0, start), min(stop, f.frames)
+            if start < stop:
+                f.seek(start)
+            x = f.read(stop - start, dtype="float32") if start < stop else np.zeros(0, np.float32)
+        _quiet[k] = not x.size or float(np.abs(x).max()) < QUIET
+    return _quiet[k]
+
+
+def crosses_loop(src, tid: str, root: Path, tm: TempoMap) -> bool:
+    """녹음한 소리가 반복 구간의 시작이나 끝에 걸쳐 있는가. 메아리 사이의 조용한 틈보다 길게 본다."""
+    from .render import _echo_gap
+
+    a = src.assets[src.tracks[tid].freeze.asset_id]
+    n = int(max(0.5, _echo_gap(solo_view(src, tid))) * src.timing.sample_rate)
+    s, e = tm.tick_to_sample(src.loop.start_tick), tm.tick_to_sample(src.loop.end_tick)
+    return not (_is_quiet(root / a.path, a.sha256, s - n, s) and _is_quiet(root / a.path, a.sha256, e, e + n))
+
+
+def frozen_view(src, root: Path | None, search_dirs=None, use: bool = True, looping: bool = False):
+    """(재생에 쓸 스냅샷, {트랙: 상태}). 프리즈가 살아 있는 트랙을 오디오 트랙으로 바꿔 놓는다. 이펙터를 빼므로 두 번 걸리지 않는다.
+    looping이면 반복 경계에 소리가 걸친 트랙은 원본으로 두고 상태를 loop로 적는다."""
     marks = [t for t in src.tracks.values() if t.freeze is not None]
     if not marks:
         return src, {}
     states = {t.id: state(src, t.id, root, search_dirs) for t in marks}
+    tm = TempoMap(list(src.timing.tempo), src.timing.sample_rate, PPQ)
+    if looping and src.loop is not None:
+        states = {t: "loop" if s == "ok" and crosses_loop(src, t, root, tm) else s for t, s in states.items()}
     ok = {t for t, s in states.items() if s == "ok" and use}
     if not ok:
         return src, states
     import soundfile as sf
 
-    tm = TempoMap(list(src.timing.tempo), src.timing.sample_rate, PPQ)
     clips = {k: c for k, c in src.clips.items() if c.track_id not in ok}
     tracks, mix = dict(src.tracks), dict(src.mix)
     for tid in ok:

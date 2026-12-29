@@ -16,12 +16,12 @@ from sonaria.audio.render import RenderSettings, build_render_engine, render_pro
 from sonaria.audio.service import AudioEngineService
 from sonaria.commands.base import ValidationFailed
 from sonaria.commands.edits import (AddEffect, AssignInstrument, DeleteNotes, DeleteTrack, RemoveEffect, ReorderEffect, SetChannelStrip,
-                                    SetEffectParam, SetSend)
+                                    SetEffectParam, SetLoop, SetSend)
 from sonaria.commands.express import SetAutomation, lane_of
 from sonaria.commands.mixing import SetEffectAsset, SetEffects, SetFreeze
 from sonaria.model import fx_presets
 from sonaria.model.automation import targets
-from sonaria.model.entities import Asset, Instrument
+from sonaria.model.entities import Asset, Instrument, LoopRange
 from sonaria.storage.session import ProjectSession
 
 from .test_s8_routing import fx, song, wav  # noqa: F401
@@ -224,6 +224,40 @@ def test_freeze_falls_back_when_stale_or_missing(native, song, tmp_path):
         sv.update(song.doc.snapshot()).result(30)
         assert sv.freeze_states == {"a": "missing"}
         assert np.abs(live(sv, 2.0)[:80000] - frozen[:80000]).max() < 3e-4      # 원본으로 같은 소리
+    finally:
+        sv.shutdown()
+
+
+def test_frozen_track_keeps_its_tail_over_the_loop(native, song):
+    """반복을 세 번 도는 소리가 프리즈 앞뒤에 같다. 잔향이 반복 끝에서 끊기지 않고, 반복 앞의 울림이 되돌아오지도 않는다."""
+    song.history.execute(SetEffects("a", (fx("delay", "d", time_ms=300.0, mix=0.5), fx("reverb", "v", mix=0.6))))
+
+    def looped(sv, start, end):
+        song.history.execute(SetLoop(LoopRange(start_tick=start, end_tick=end)))
+        sv.update(song.doc.snapshot()).result(30)
+        sv.set_loop(start, end, True)
+        sv.submit(lambda: None).result(30)
+        sec = 3 * (sv.tempo_map().tick_to_sample(end) - sv.tempo_map().tick_to_sample(start)) / 48000
+        return live(sv, sec, sv.tempo_map().tick_to_sample(start))
+
+    sv = service(native, song)
+    try:
+        ranges = ((0, 1920), (960, 2880))
+        want = [looped(sv, *r) for r in ranges]
+        freeze(native, song, "a")
+        for r, w in zip(ranges, want):
+            got = looped(sv, *r)
+            assert sv.freeze_states == {"a": "loop"} and not [p for p in sv.problems if p[0] == "a"]
+            assert np.abs(w).max() > 0.01 and np.abs(got - w).max() < 3e-4
+        far = 400 * 960                                          # 소리가 다 사라진 뒤에 끝나는 반복은 프리즈를 그대로 쓴다
+        song.history.execute(SetLoop(LoopRange(start_tick=0, end_tick=far)))
+        sv.update(song.doc.snapshot()).result(30)
+        assert sv.freeze_states == {"a": "ok"}
+        looped(sv, 0, 1920)
+        assert sv.freeze_states == {"a": "loop"}
+        sv.set_loop(0, 0, False)
+        sv.submit(lambda: None).result(30)
+        assert sv.freeze_states == {"a": "ok"} and sv.engine.track_effect_chain(sv.track_index["a"]) == []
     finally:
         sv.shutdown()
 
