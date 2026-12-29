@@ -12,9 +12,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..commands.base import CommandHistory
-from ..core.errors import StorageError
+from ..commands.shared import SetVersions
+from ..core.errors import SonariaError, StorageError
 from ..model.document import ProjectDocument, Snapshot, new_document
-from ..model.entities import new_id
+from ..model.entities import Branch, new_id
 from .edit_log import EditLog
 from .lock import ProjectLock
 from .migrations import is_legacy_v0, migrate_v0
@@ -180,6 +181,7 @@ class ProjectSession:
 
         parts["info"] = dump_json({"info": new_info.model_dump(mode="json"), "part": "info", "schema_version": 1})
         doc = ProjectDocument.from_parts(parts)
+        doc.extensions = doc.extensions.model_copy(update={"branches": ()})    # 버전이 가리키는 세대는 원본에만 있다
         store = ProjectStore(target, self.store.revisions_keep)
         store.init_dirs()
         for sub in ("assets", "analysis", "ai_history"):
@@ -191,6 +193,34 @@ class ProjectSession:
         s = ProjectSession(target, doc, store, lock, self.history.limit)
         s.save("save_as")
         return s
+
+    # ---- 곡 버전(이름 붙인 세대). 이름이 붙은 세대는 오래된 세대를 정리할 때 남는다
+    def save_version(self, name: str, description: str = "") -> Branch:
+        """지금 상태를 세대로 저장하고 이름을 붙인다. 이름 목록도 문서이므로 이어서 한 번 더 저장한다."""
+        rev = self.save("version")
+        v = Branch(id=new_id(), name=name, base_revision=rev, created_at=time.time(), description=description)
+        self.history.execute(SetVersions((*self.doc.extensions.branches, v)))
+        self.save("version_name")
+        return v
+
+    def restore_version(self, version_id: str, backup_name: str) -> None:
+        """그 버전의 내용으로 되돌린다. 지금 상태는 backup_name 버전으로 먼저 남긴다. 버전 목록은 지금 것을 유지한다.
+        실행 취소 기록은 비우고 '저장 안 됨' 상태가 된다. 화면은 문서를 다시 연결해야 한다."""
+        v = next((b for b in self.doc.extensions.branches if b.id == version_id), None)
+        if v is None or not v.base_revision:
+            raise StorageError("error.shared.no_version")
+        try:
+            doc = ProjectDocument.from_parts(self.store.read_revision(self.root / "revisions", v.base_revision)[0])
+        except (OSError, ValueError, KeyError, SonariaError) as e:
+            raise StorageError("error.shared.no_version") from e
+        self.save_version(backup_name)
+        doc.info = self.doc.info
+        doc.extensions = doc.extensions.model_copy(update={"branches": self.doc.extensions.branches})
+        self.doc = doc
+        self.history = CommandHistory(doc, limit=self.history.limit)
+        self.history.mark_unsaved()
+        self.history.note("restore", "history.version", name=v.name)
+        self.last_autosave_version = -1
 
     def close(self) -> None:
         self.lock.release()

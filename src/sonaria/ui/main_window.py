@@ -35,6 +35,7 @@ from .ai_ui import AIController
 from .analysis_ui import AnalysisController
 from .midi_ui import MidiController
 from .mixing_ui import MixingController
+from .workspace_ui import WorkspaceController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
 from .dialogs.simple import (METERS, HistoryDialog, NewProjectDialog, SettingsDialog, TasksDialog, TextDialog,
@@ -106,6 +107,7 @@ class MainWindow(QMainWindow):
         self.start.new_requested.connect(self.new_project)
         self.start.open_requested.connect(self.open_dialog)
         self.start.sample_requested.connect(self.sample_dialog)
+        self.start.workspace_requested.connect(lambda: self.workspace.show())
         self.start.recent_requested.connect(self.open_project)
         self.start.recent_remove_requested.connect(self._remove_recent)
         self.timeline = TimelinePanel(self.ctx.palette)
@@ -166,6 +168,7 @@ class MainWindow(QMainWindow):
         self.docks["inspector"].raise_()
         self.docks["mixer"].raise_()
         self.mixing = MixingController(self)
+        self.workspace = WorkspaceController(self)
         self._default_state = self.saveState()
         self._tabbar_timer = QTimer(self)
         self._tabbar_timer.setSingleShot(True)
@@ -230,6 +233,7 @@ class MainWindow(QMainWindow):
         A("file.open", self.open_dialog)
         A("file.save", self.save)
         A("file.save_as", self.save_as)
+        A("file.workspace", lambda: self.workspace.show())
         A("file.close", self.close_project)
         A("file.sample", self.sample_dialog)
         A("file.import_midi", lambda: self.midi.import_dialog())
@@ -301,6 +305,7 @@ class MainWindow(QMainWindow):
         for aid in ("file.save", "file.save_as", "file.close"):
             m.addAction(a[aid])
         m.addSeparator()
+        m.addAction(a["file.workspace"])
         m.addAction(a["file.sample"])
         m.addAction(a["file.import_midi"])
         m.addAction(a["file.import_audio"])
@@ -476,6 +481,7 @@ class MainWindow(QMainWindow):
         self.mixing.on_session()
         self.analysis.on_session()
         self.ai_ui.on_session()
+        self.workspace.on_doc_changed()
         self.ai.button.setEnabled(s is not None)
         self.inspector.show_selection(doc, None, None, [])
         self.stack.setCurrentWidget(self.split if s else self.start)
@@ -601,6 +607,8 @@ class MainWindow(QMainWindow):
         self.timeline.canvas.update()
         self.piano.canvas.refresh(cs)
         self.automation.refresh()
+        if cs.other:
+            self.workspace.on_doc_changed()
         if self._synth is not None:
             self._synth.refresh()
         self.library_ui.schedule_check()

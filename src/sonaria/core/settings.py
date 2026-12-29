@@ -43,6 +43,7 @@ class AppSettings(BaseModel):
     window_state: str = ""     # base64(QMainWindow.saveState)
     splitter_state: str = ""
     last_open_dir: str = ""
+    last_workspace: str = ""
     engine_build_dir: str = ""  # 비우면 SONARIA_BUILD 또는 build/native
     show_start_page: bool = True
     # 오디오(STEP 2). 장치는 번호가 아니라 (호스트 API, 이름)으로 기억한다. 장치 이름 ""은 기본 장치, "null"은 가상 장치

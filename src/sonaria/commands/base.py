@@ -372,9 +372,9 @@ class CommandHistory:
             del self.entries[: len(self.entries) - self.log_limit]
         log.debug("편집 %s: %s", action, cmd.label_key)
 
-    def note(self, action: str, label_key: str) -> None:
-        """명령이 아닌 일(자동 저장본 복구)을 내역에 적는다."""
-        self.entries.append(HistoryEntry(next(self._seq), time.time(), action, label_key, {}, {}, self.doc.version))
+    def note(self, action: str, label_key: str, **label_params) -> None:
+        """명령이 아닌 일(자동 저장본 복구, 버전으로 되돌리기)을 내역에 적는다."""
+        self.entries.append(HistoryEntry(next(self._seq), time.time(), action, label_key, label_params, {}, self.doc.version))
 
     def _notify(self) -> None:
         for fn in list(self.listeners):

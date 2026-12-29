@@ -23,6 +23,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("file.save_as", "action.file.save_as", "Ctrl+Shift+S"),
     ActionSpec("file.close", "action.file.close", "Ctrl+W"),
     ActionSpec("file.sample", "action.file.sample"),
+    ActionSpec("file.workspace", "action.file.workspace"),
     ActionSpec("file.import_midi", "action.file.import_midi", "Ctrl+Shift+I"),
     ActionSpec("file.import_audio", "action.file.import_audio"),
     ActionSpec("file.export_midi", "action.file.export_midi"),

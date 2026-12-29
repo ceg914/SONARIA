@@ -328,6 +328,14 @@ class ProjectMemory(Frozen):
     themes: tuple[Annotated[str, Field(min_length=1, max_length=500)], ...] = Field(default=(), max_length=50)
 
 
+class SharedLink(Frozen):
+    """작업 공간의 공유 자료를 참조하는 자리(STEP 9). 내용은 프로젝트 안에 사본으로 있으므로 작업 공간이 없어도 곡이 열린다."""
+    kind: Literal["motif", "chain"]
+    local_id: str = Field(min_length=1, max_length=64)   # 음형 ID, 트랙 ID, 마스터면 "master"
+    shared_id: Id
+    digest: str = Field(pattern=r"^[0-9a-f]{64}$")       # 마지막으로 맞춘 공유본 내용의 지문
+
+
 class Extensions(Frozen):
     branches: tuple[Branch, ...] = ()
     active_branch_id: Id | None = None
@@ -336,19 +344,55 @@ class Extensions(Frozen):
     library: LibraryState = LibraryState()
     composition: CompositionState = CompositionState()
     memory: ProjectMemory = ProjectMemory()
+    links: tuple[SharedLink, ...] = Field(default=(), max_length=2000, exclude_if=lambda v: not v)
 
 
 # ---------------------------------------------------------------- 작업 공간(STEP 9 확장)
+STATUSES = ("idea", "writing", "mixing", "done")
+
+
 class WorkspaceProject(Frozen):
     project_id: Id
-    path: str = Field(min_length=1, max_length=1024)  # workspace.json 기준 상대 경로
+    path: str = Field(min_length=1, max_length=1024)  # workspace.json 기준 상대 경로(/ 구분). 다른 드라이브면 절대 경로
     name: Name
+    status: Literal[STATUSES] = "idea"  # type: ignore[valid-type]
+    tags: tuple[Annotated[str, Field(min_length=1, max_length=40)], ...] = Field(default=(), max_length=20)
+
+
+class World(Frozen):
+    """세계관. 사용자가 적는 글이다."""
+    story: str = Field(default="", max_length=20000)
+    characters: str = Field(default="", max_length=20000)
+    places: str = Field(default="", max_length=20000)
 
 
 class Workspace(Frozen):
-    schema_version: Literal[1] = 1
+    """OST 작업 공간. 1판은 규격만 있었고 공유 파일 경로 목록을 담았다. 2판은 공유 자료를 motifs/, presets/ 폴더에서 직접 읽는다."""
+    schema_version: Literal[2] = 2
     id: Id
     name: Name
-    projects: tuple[WorkspaceProject, ...] = ()
-    motifs: tuple[str, ...] = ()   # 공유 모티프 파일 경로(STEP 9)
-    presets: tuple[str, ...] = ()  # 공유 프리셋 파일 경로(STEP 9)
+    projects: tuple[WorkspaceProject, ...] = Field(default=(), max_length=2000)
+    world: World = World()
+
+
+MOTIF_RELATIONS = ("peace", "battle", "tragedy", "musicbox", "other")
+
+
+class ChainEffect(Frozen):
+    type_id: str = Field(min_length=1, max_length=64)
+    enabled: bool = True
+    params: dict[str, float] = Field(default_factory=dict)
+
+
+class SharedItem(Frozen):
+    """공유 자료 파일 하나. 모티프는 pattern_notes와 length_tick을, 체인 프리셋은 effects를 쓴다."""
+    schema_version: Literal[1] = 1
+    id: Id
+    kind: Literal["motif", "chain"]
+    name: Name
+    length_tick: int = Field(default=0, ge=0)
+    notes: tuple[PatternNote, ...] = ()
+    effects: tuple[ChainEffect, ...] = ()
+    derived_from: Id | None = None                       # 변주면 원본 모티프
+    relation: Literal[MOTIF_RELATIONS] | None = None     # type: ignore[valid-type]
+    updated_at: float = 0.0
