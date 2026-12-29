@@ -3,13 +3,13 @@
   "updated": "2026-12-29",
   "branch": "claude/great-goodall-dmc1fl",
   "start_commit": "f138c79",
-  "last_verified_commit": "c237030",
+  "last_verified_commit": "dd9273f",
   "work_tree": "작업 브랜치에 푸시함",
   "items": {
     "E-01": "BLOCKED",
     "E-02": "PASS(Linux null 장치)",
     "E-03": "PASS",
-    "E-04": "FAIL(SF3 30.6%, SF2 8.7%)",
+    "E-04": "PASS(Linux)",
     "E-05": "PASS",
     "E-06": "PASS",
     "E-07": "PASS",
@@ -99,126 +99,57 @@
     "8-09": "PASS(경계에 소리가 걸치면 원본으로 재생)",
     "8-10": "PASS(수치 시험, 청취 안 함)",
     "8-11": "PASS",
-    "8-12": "BLOCKED"
+    "8-12": "BLOCKED",
+    "9-01": "PASS",
+    "9-02": "PASS",
+    "9-03": "PASS",
+    "9-04": "PASS",
+    "9-05": "PASS",
+    "9-06": "PASS",
+    "9-07": "PASS",
+    "9-08": "PASS",
+    "9-09": "PASS",
+    "10-01": "PASS",
+    "10-02": "PASS",
+    "10-03": "PASS",
+    "10-04": "PASS",
+    "10-05": "PASS",
+    "10-06": "PASS",
+    "10-07": "NOT_RUN",
+    "10-08": "NOT_RUN"
   },
   "new_failures": [],
   "known_failures": {
     "linux": [
       "T17-R1(CI)",
-      "S2-09a",
-      "S2A-01(음원이 없는 CI)"
+      "S2A-01",
+      "S2-11a(CI, dd9273f에서 한 번)"
     ],
     "windows": [
       "S2-09a",
       "S2-09d(간헐)",
       "S2A-01",
-      "S2A-13"
+      "S2A-13",
+      "S2-05e(cd16269에서 한 번)"
     ]
   },
   "next": {
-    "item": "TD-25",
-    "what": "같은 사운드폰트를 쓰는 트랙의 신스 메모리(S2-09a). 이어서 STEP 9",
-    "first_command": "sed -n 1,120p docs/MEMORY_ANALYSIS.md"
+    "item": "10-07",
+    "what": "게임 음악 설정 화면. SetGame, segments_from_loop, export_game을 부르는 창을 만든다",
+    "first_command": "sed -n 1,80p src/sonaria/audio/game.py"
   },
   "usage": {
-    "new_tokens_measured": 568427,
+    "new_tokens_measured": 432108,
+    "since": "2026-12-29T18:28:10Z",
     "limits": {
       "target": 250000,
       "stop": 350000,
       "cap": 450000
-    },
-    "cap_exceeded_by": 118427,
-    "handover_estimate": 325000,
-    "stop_reason": "상한을 넘었다. 사용자의 계속 지시로 회귀와 8-09까지 하고 멈췄다",
-    "previous_sessions": [
-      {
-        "new_tokens_measured": 350445,
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        },
-        "cap_exceeded_by": 0,
-        "stop_reason": "목표를 넘었고 8-08을 검증까지 마치면 중단선을 넘는다"
-      },
-      {
-        "new_tokens_measured": 575447,
-        "handover_estimate": 355000,
-        "cap_exceeded_by": 125447,
-        "stop_reason": "상한을 넘었다. CI를 기다린 동안의 증가분은 대부분 출력이 아니라 문맥 캐시 신규 기록이다",
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        }
-      },
-      {
-        "new_tokens_measured": 339374,
-        "estimate_at_end": 348374,
-        "handover_estimate": 175000,
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        },
-        "stop_reason": "목표를 넘었고 팩 설치를 검증까지 마치면 중단선을 넘는다"
-      },
-      {
-        "new_tokens_measured": 347208,
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        },
-        "cap_exceeded_by": 0,
-        "stop_reason": "목표를 넘었고 4-07을 검증까지 마치면 중단선을 넘는다"
-      },
-      {
-        "new_tokens_measured": 361621,
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        },
-        "cap_exceeded_by": 0,
-        "stop_reason": "목표를 넘었고 다음 항목을 검증까지 마치면 중단선을 넘는다. 인계 직전 실측"
-      },
-      {
-        "new_tokens_measured": 340906,
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        },
-        "cap_exceeded_by": 0,
-        "stop_reason": "목표를 넘었고 STEP 6 항목을 검증까지 마치면 중단선을 넘는다",
-        "estimate_note": "인계 직전 실측 359572. 중단선을 9572 넘었다"
-      },
-      {
-        "new_tokens_measured": 321139,
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        },
-        "cap_exceeded_by": 0,
-        "stop_reason": "목표를 넘었고 STEP 7 항목을 검증까지 마치면 중단선을 넘는다",
-        "estimate_note": "인계 직전 실측 340122"
-      },
-      {
-        "new_tokens_measured": 346438,
-        "limits": {
-          "target": 250000,
-          "stop": 350000,
-          "cap": 450000
-        },
-        "stop_reason": "목표를 넘었고 STEP 8 항목을 검증까지 마치면 중단선을 넘는다"
-      }
-    ]
+    }
   },
   "verification": {
-    "linux_local": "c237030 전체 회귀: S2-09a, S2A-01만 실패. 벤치 6개 통과",
+    "linux_local": "dd9273f 전체 회귀: S2A-01만 실패, 벤치 6개 통과. STEP 3·4 시험이 끝난 뒤 종료 충돌 1회(TD-94). 4c96b57 전체 회귀는 진행 중",
     "render_24_final_engine": true,
-    "ci": "c237030: Linux T17-R1·S2-09a·S2A-01, Windows S2-09a·S2-09d·S2A-01·S2A-13 실패. 모두 이전 목록"
+    "ci": "dd9273f Linux: T17-R1, S2-11a, S2A-01 실패. cd16269 Windows: S2-05e, S2-09a, S2A-01, S2A-13 실패"
   }
 }

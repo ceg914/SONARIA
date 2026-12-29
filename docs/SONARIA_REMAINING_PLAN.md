@@ -11,7 +11,7 @@
 | E-01 | 실제 Windows 장치(재생 중 샘플레이트 변경, 종료, 분리·복구, 내보내기 취소) | D3, TD-01 | 사용자 PC | `tools/windows/verify_windows.ps1`, `verify_engine_shutdown.ps1`, `step2_device_test.py` | 물리 장치 결과 기록 | BLOCKED |
 | E-02 | 호출 비용, 잠금 대기, 콜백 시간 | D3 | 없음 | `remaining_evidence/engine/bench_calls.py`, `bench_handle.cpp` | b298069·3d8eb7e·HEAD 같은 조건 수치 | PASS(Linux null 장치) |
 | E-03 | 반복 생성·종료의 메모리·스레드 | D3, TD-25 | 없음 | `lifecycle.py`, `heap_in_use.py`, `fluid_leak.c` | 캐시와 누수 구분 | PASS |
-| E-04 | 트랙 수별 메모리(S2-09a) | D3, TD-25 | 신스 공유 설계 | `tests/step2/test_s2_memory.py` | 추가 트랙 < 샘플 크기의 10% | FAIL(SF3 30.6%, SF2 8.7%) |
+| E-04 | 트랙 수별 메모리(S2-09a) | D3, TD-25 | 신스 공유 설계 | `tests/step2/test_s2_memory.py` | 추가 트랙 < 샘플 크기의 10% | PASS(Linux, 트랙당 SF3 3.25 MB·SF2 3.29 MB). 실제 사운드폰트가 없는 Windows CI는 FAIL |
 | E-05 | 진단 스레드의 늦은 종료 | TD-83 | 없음 | `ui/bridges.py`, `test_s2_bridge_shutdown.py` | 5개 시험 | PASS |
 | E-06 | 시간 기준의 부하 영향 | TD-82 | 없음 | `CMakeLists.txt` RUN_SERIAL, `test_engine_concurrency.cpp` | 기준 유지, 단독 실행 규칙 | PASS |
 | E-07 | 24개 렌더 비교 | D3 | 없음 | `engine_s1_evidence/render_hash.py` | 세 빌드의 해시 같음 | PASS |
@@ -136,8 +136,8 @@
 | 단계 | 명세 | 먼저 풀 부채 | 첫 작업 | 상태 |
 |---|---|---|---|---|
 | 8 믹싱 | M8, A STEP 8 | TD-08, 25 | 8-12 | PARTIAL |
-| 9 OST 작업 공간 | M9 | TD-15 | 작업 공간 파일과 프로젝트 ID 중복 처리 | NOT_RUN |
-| 10 게임 음악 | M9 | STEP 8 | 루프 길이와 접합 시험 | NOT_RUN |
+| 9 OST 작업 공간 | M9 | TD-15 | 9개 항목 PASS(`STEP_9_REPORT.md`) | PASS |
+| 10 게임 음악 | M9 | STEP 8 | 8개 가운데 6개 PASS. 화면(10-07)과 게임 엔진 확인(10-08)은 NOT_RUN(`STEP_10_REPORT.md`) | PARTIAL |
 | 11 악보 | M12 단계표, D4 | STEP 4 | 기보용 양자화 자료형 | NOT_RUN |
 | 12 안정화 | M13, D4 | TD-01, 16, 19, 20, 24, 27, 29, 31 | 통합 경로 시험, Windows 패키지 | NOT_RUN |
 | 13 VST3 | M 254행 | 별도 승인 | 조사와 설계 문서부터 | PENDING_APPROVAL. 설계 문서도 아직 없음 |

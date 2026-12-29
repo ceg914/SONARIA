@@ -170,3 +170,7 @@ Windows에서는 `malloc_trim`이 없다. 1·2·3번 수정은 플랫폼과 무�
 ## 9. 장시간 재생(S2-09h)
 
 S2-05i와 같은 실행(`tools/run_long_playback.py`)으로 잰다. 결과는 STEP_2_REPORT.md 3장에 적는다.
+
+## TD-25 뒤의 결과(2026-12-29)
+
+쓰는 프리셋의 목차만 담은 가상 사운드폰트를 FluidSynth에 준다(`native/engine/sf_subset.cpp`). 트랙 하나를 더할 때 FluidR3는 12.97 MB에서 3.29 MB, MuseScore SF3는 12.23 MB에서 3.25 MB가 됐다. 기준은 4.00 MB다. 상세는 `step2_evidence/results/S2-09a_td25.json`.
