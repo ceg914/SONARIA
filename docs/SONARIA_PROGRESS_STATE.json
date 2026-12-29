@@ -3,8 +3,8 @@
   "updated": "2026-12-29",
   "branch": "claude/great-goodall-dmc1fl",
   "start_commit": "f138c79",
-  "last_verified_commit": "이 문서를 담은 로컬 커밋. 시험별 결과는 STEP_8_REPORT.md",
-  "work_tree": "로컬 커밋만 있고 푸시하지 않음",
+  "last_verified_commit": "c237030",
+  "work_tree": "작업 브랜치에 푸시함",
   "items": {
     "E-01": "BLOCKED",
     "E-02": "PASS(Linux null 장치)",
@@ -96,7 +96,7 @@
     "8-06": "PASS",
     "8-07": "PASS",
     "8-08": "PASS(Linux null 장치, 고해상도 배율 미확인)",
-    "8-09": "PARTIAL(반복 끝을 넘는 잔향이 이어지지 않음)",
+    "8-09": "PASS(경계에 소리가 걸치면 원본으로 재생)",
     "8-10": "PASS(수치 시험, 청취 안 함)",
     "8-11": "PASS",
     "8-12": "BLOCKED"
@@ -116,20 +116,20 @@
     ]
   },
   "next": {
-    "item": "8-09",
-    "what": "먼저 전체 회귀를 한 커밋에서 다시 돌린다. 이어서 프리즈한 트랙의 반복 끝 잔향, TD-25",
-    "first_command": "python -m pytest -q tests/step5 tests/step6"
+    "item": "TD-25",
+    "what": "같은 사운드폰트를 쓰는 트랙의 신스 메모리(S2-09a). 이어서 STEP 9",
+    "first_command": "sed -n 1,120p docs/MEMORY_ANALYSIS.md"
   },
   "usage": {
-    "new_tokens_measured": 454513,
+    "new_tokens_measured": 568427,
     "limits": {
       "target": 250000,
       "stop": 350000,
       "cap": 450000
     },
-    "cap_exceeded_by": 4513,
+    "cap_exceeded_by": 118427,
     "handover_estimate": 325000,
-    "stop_reason": "중단선을 넘어 구현을 멈췄다",
+    "stop_reason": "상한을 넘었다. 사용자의 계속 지시로 회귀와 8-09까지 하고 멈췄다",
     "previous_sessions": [
       {
         "new_tokens_measured": 350445,
@@ -217,17 +217,8 @@
     ]
   },
   "verification": {
-    "linux_local": {
-      "STEP 0": "18 passed, 6 skipped in 291.33s (0:04:51)",
-      "STEP 1": "39 passed in 72.20s (0:01:12)",
-      "CTest": "100% tests passed, 0 tests failed out of 13",
-      "STEP 2": "NOT_RUN(끝나지 않음)",
-      "STEP 3·4 최종 코드": "NOT_RUN(시작 전)",
-      "STEP 5·6 최종 코드": "NOT_RUN(시작 전)",
-      "STEP 7·8 최종 코드": "NOT_RUN(시작 전)",
-      "STEP 2 벤치": "NOT_RUN(시작 전)"
-    },
-    "render_24_final_engine": null,
-    "ci": "f138c79 Windows: STEP 3~8 215 통과. 이번 코드는 NOT_RUN"
+    "linux_local": "c237030 전체 회귀: S2-09a, S2A-01만 실패. 벤치 6개 통과",
+    "render_24_final_engine": true,
+    "ci": "c237030: Linux T17-R1·S2-09a·S2A-01, Windows S2-09a·S2-09d·S2A-01·S2A-13 실패. 모두 이전 목록"
   }
 }

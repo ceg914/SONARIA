@@ -980,6 +980,16 @@
       "value": -1.043,
       "verdict": "상한 -1 아래",
       "evidence": "docs/step8_evidence/limiter_true_peak.txt"
+    },
+    {
+      "id": "freeze.loop_max_difference",
+      "unit": "샘플 차",
+      "baseline": {
+        "5b24c39": 0.009
+      },
+      "value": "<0.0003",
+      "verdict": "통과",
+      "evidence": "tests/step8/test_s8_mixing.py"
     }
   ]
 }
