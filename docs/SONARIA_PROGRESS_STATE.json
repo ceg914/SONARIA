@@ -3,7 +3,7 @@
   "updated": "2026-12-30",
   "branch": "claude/great-goodall-dmc1fl",
   "start_commit": "f138c79",
-  "last_verified_commit": "f6f4a3e",
+  "last_verified_commit": "b4a6a82",
   "work_tree": "작업 브랜치에 푸시함",
   "items": {
     "E-01": "BLOCKED",
@@ -136,8 +136,7 @@
       "S2-09a",
       "S2-09d(간헐)",
       "S2A-01",
-      "S2A-13",
-      "S2-05e(간헐, 원인 수정함. CI 재확인 전)"
+      "S2A-13"
     ]
   },
   "next": {
@@ -146,7 +145,7 @@
     "first_command": "grep -n '열림' docs/TECHNICAL_DEBT.md | grep 'STEP 12'"
   },
   "usage": {
-    "new_tokens_measured": 256805,
+    "new_tokens_measured": 303329,
     "since": "2026-12-30T08:59:32Z",
     "limits": {
       "target": 250000,
@@ -155,8 +154,8 @@
     }
   },
   "verification": {
-    "linux_local": "f6f4a3e 전체 회귀: S2A-01과 test_large_project_stays_responsive 실패. 뒤의 것은 다른 작업을 함께 돌릴 때 났고 단독으로는 4번 통과. 857cb75 전체 회귀는 진행 중",
+    "linux_local": "b4a6a82 전체 회귀: S2A-01만 실패, 벤치 6개 통과, 24개 렌더 동일, 종료 충돌 없음",
     "render_24_final_engine": true,
-    "ci": "f6f4a3e Linux: T17-R1, S2A-01 실패. Windows는 진행 중"
+    "ci": "b4a6a82 Linux: T17-R1, S2A-01 실패. 479d5ce Windows: S2-09a, S2A-01, S2A-13 실패. b4a6a82 Windows는 진행 중"
   }
 }
