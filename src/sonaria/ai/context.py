@@ -97,10 +97,16 @@ def build_context(doc, target: Target, support: Callable[[str], dict | None] = l
     clips = sorted((c for c in doc.clips.values() if c.track_id in set(ids) and c.start_tick < target.end_tick and c.start_tick + c.length_tick > target.start_tick),
                    key=lambda c: (ids.index(c.track_id), c.start_tick, c.id))
     aliases |= {f"c{i}": ("clip", c.id) for i, c in enumerate(clips, 1)}
+    # 창을 열어 두면 편집할 때마다 부른다. 한도를 넘는 범위는 목록을 만들기 전에 세기만 하고 그친다(TD-97)
+    if sum(len(doc.notes_by_clip.get(c.id, ())) for c in clips) > MAX_NOTES:
+        count = 0
+        for c in clips:
+            a, b, notes = target.start_tick - c.start_tick, target.end_tick - c.start_tick, doc.notes
+            count += sum([a <= notes[i].start_tick < b for i in doc.notes_by_clip.get(c.id, ())])
+        if count > MAX_NOTES:
+            raise SonariaError("error.ai.too_many_notes", count=count, limit=MAX_NOTES)
     notes = [(k, c.start_tick + n.start_tick, n.pitch, n.id) for k, c in enumerate(clips) for n in doc.notes_in_clip(c.id)
              if target.start_tick <= c.start_tick + n.start_tick < target.end_tick]
-    if len(notes) > MAX_NOTES:
-        raise SonariaError("error.ai.too_many_notes", count=len(notes), limit=MAX_NOTES)
     aliases |= {f"n{i}": ("note", x[3]) for i, x in enumerate(sorted(notes), 1)}
     rows, header = current(doc, target, aliases)
     return Context(target, aliases, rows, header, _digest(rows, aliases, header), {a: support(tid) for a, (k, tid) in aliases.items() if k == "track"})

@@ -38,6 +38,9 @@ def candidate_dirs(configured: str = "") -> list[Path]:
             out.append(Path(p))
     if out:
         return out
+    frozen = getattr(sys, "_MEIPASS", None)     # 배포 패키지
+    if frozen:
+        return [Path(frozen) / "native"]
     repo = find_repo_root()
     if repo is not None:
         out += [repo / "build" / "native", repo / "build" / "win"]

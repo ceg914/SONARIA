@@ -64,6 +64,7 @@ struct DeviceStats {
     uint64_t underflowFlags = 0;  // PortAudio paOutputUnderflow 플래그 횟수
     uint64_t deadlineMisses = 0;  // 처리 시간 > 버퍼 길이
     double maxCallbackUs = 0.0;
+    double p50CallbackUs = 0.0;
     double p95CallbackUs = 0.0;
     double p99CallbackUs = 0.0;
     double meanCallbackUs = 0.0;

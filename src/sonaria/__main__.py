@@ -5,6 +5,7 @@
   python -m sonaria --project <경로>     시작하면서 프로젝트 열기
   python -m sonaria --version
   python -m sonaria --smoke-test         창 생성 → 예제 프로젝트 저장·다시 열기 → 종료(시험 S1-12)
+  python -m sonaria --self-test <폴더>   소리 내기, 저장·복원, 내보내기 점검(설치본 확인용)
   python -m sonaria --screenshots <디렉터리>   기본 테마 3종 실행 화면 저장
 """
 from __future__ import annotations
@@ -28,6 +29,7 @@ def _parse(argv: list[str]) -> argparse.Namespace:
     ap.add_argument("--project")
     ap.add_argument("--smoke-test", action="store_true")
     ap.add_argument("--screenshots")
+    ap.add_argument("--self-test", metavar="DIR")
     return ap.parse_args(argv)
 
 
@@ -120,9 +122,13 @@ def main(argv: list[str] | None = None) -> int:
     from .core.paths import AppPaths
 
     dev = a.dev or os.environ.get("SONARIA_DEV") == "1"
-    if a.smoke_test or a.screenshots:
+    if a.smoke_test or a.screenshots or a.self_test:
         data_dir = a.data_dir or tempfile.mkdtemp(prefix="sonaria-data-")
         paths = AppPaths.resolve(dev, data_dir)
+        if a.self_test:
+            from .self_test import run
+
+            return run(paths, Path(a.self_test))
         return smoke_test(paths) if a.smoke_test else screenshots(paths, a.screenshots)
     paths = AppPaths.resolve(dev, a.data_dir)
     from .ui.app import run

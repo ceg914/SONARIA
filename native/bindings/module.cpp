@@ -122,6 +122,7 @@ py::dict deviceStatsToDict(const DeviceStats& s) {
     d["underflow_flags"] = s.underflowFlags;
     d["deadline_misses"] = s.deadlineMisses;
     d["max_callback_us"] = s.maxCallbackUs;
+    d["p50_callback_us"] = s.p50CallbackUs;
     d["p95_callback_us"] = s.p95CallbackUs;
     d["p99_callback_us"] = s.p99CallbackUs;
     d["mean_callback_us"] = s.meanCallbackUs;

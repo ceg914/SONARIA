@@ -410,6 +410,7 @@ DeviceStats AudioOutput::stats(bool percentiles) const {
         s.meanCallbackUs = sum / n;
         std::sort(d.begin(), d.end());
         s.maxCallbackUs = d.back();
+        s.p50CallbackUs = d[static_cast<size_t>(0.50 * (n - 1))];
         s.p95CallbackUs = d[static_cast<size_t>(0.95 * (n - 1))];
         s.p99CallbackUs = d[static_cast<size_t>(0.99 * (n - 1))];
     }

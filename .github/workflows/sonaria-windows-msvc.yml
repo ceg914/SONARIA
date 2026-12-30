@@ -14,6 +14,7 @@ on:
       - "tests/**"
       - "resources/**"
       - "requirements/**"
+      - "packaging/**"
       - "pyproject.toml"
       - ".github/workflows/sonaria-windows-msvc.yml"
   workflow_dispatch:
@@ -136,7 +137,7 @@ jobs:
           SONARIA_BUILD: ${{ github.workspace }}\build\win
         run: |
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
-          python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 tests/step8 tests/step9 tests/step10 tests/step11 2>&1 | Tee-Object -FilePath pytest-step3.log
+          python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 tests/step8 tests/step9 tests/step10 tests/step11 tests/step12 2>&1 | Tee-Object -FilePath pytest-step3.log
 
       - name: 실행 진입점
         if: always()
@@ -156,6 +157,28 @@ jobs:
         run: |
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
           python tools/windows/list_devices.py 2>&1 | Tee-Object -FilePath devices.log
+
+      # 패키지는 여기서 만들어 검사만 한다. 저장소가 공개라 올리면 누구나 받을 수 있으므로 산출물로 올리지 않는다
+      - name: 패키지 만들기(PyInstaller, 라이선스 고지, DLL 검사, 설치 프로그램)
+        if: always()
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements/package.txt pefile
+          python packaging/build.py --native build/win --dlls "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows" --sfizz ext/sfizz-1.2.3 2>&1 | Tee-Object -FilePath package.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $v = python -c "import sys; sys.path.insert(0, 'src'); import sonaria; print(sonaria.__version__)"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DAppVersion=$v" packaging\sonaria.iss 2>&1 | Tee-Object -FilePath installer.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Get-ChildItem build\package\*.exe, build\package\*.zip | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Length)  $($_.Name)" } | Tee-Object -FilePath package-sums.log
+
+      - name: 설치 → 실행 → 저장·복원·내보내기 → 제거
+        if: always()
+        shell: powershell
+        run: |
+          python -c "import sys; sys.path.insert(0, 'tools'); from make_test_instruments import make_sf2; from pathlib import Path; make_sf2(Path('test.sf2'))"
+          $s = (Get-ChildItem build\package\*-setup.exe | Select-Object -First 1).FullName
+          powershell -ExecutionPolicy Bypass -File tools\windows\verify_package.ps1 -Setup $s -Sf2 test.sf2 -Out package-verify.json
+          exit $LASTEXITCODE
 
       - name: liquidsfz clang-cl 빌드 시도(실험적, 실패해도 계속)
         if: always()
@@ -207,6 +230,8 @@ jobs:
           path: |
             *.log
             vcpkg-list.txt
+            package-verify.json
+            build/package/manifest.json
             artifacts/step0/results/*.json
             artifacts/step1/results/*.json
             artifacts/step2/results/*.json
