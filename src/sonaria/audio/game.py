@@ -290,7 +290,7 @@ def export_game(module, src, root: Path | None, s: GameSettings, *, progress=Non
         segs = {x.name: {"name": x.name, "loop": x.loop, "start_tick": x.start_tick, "end_tick": x.end_tick,
                          "length": tm.tick_to_sample(x.end_tick) - tm.tick_to_sample(x.start_tick), "layers": []} for x in g.segments}
         parts: dict = {}
-        peak = 0.0
+        clipped = 0
         for view_name, tracks in views:
             player = _Player(module, layer_view(src, tracks), root, s, cancel, tick, dirs)
             if tracks is None:
@@ -313,7 +313,7 @@ def export_game(module, src, root: Path | None, s: GameSettings, *, progress=Non
                     y = player.once(a, b)
                     info = {**write(stem, y), "body": b - a}
                     got = (y[: b - a], None, y[b - a:])
-                peak = max(peak, *(float(np.abs(v).max()) for v in got if v is not None and len(v)))
+                clipped += sum(int(np.count_nonzero(np.abs(v) > 1.0)) for v in got if v is not None)
                 if tracks is None:
                     m["mix"] = info
                     parts[x.name] = got
@@ -324,8 +324,8 @@ def export_game(module, src, root: Path | None, s: GameSettings, *, progress=Non
                 raise RenderError("render.error.non_finite", str(st["non_finite_samples"]))
             player.close()
             player = None
-        if peak > 1.0:
-            res.warnings.append(("render.warn.clipped", {}))
+        if clipped:
+            res.warnings.append(("render.warn.clipped", {"count": clipped}))
         by_name = {x.name: x for x in g.segments}
         rules = []
         for r in g.transitions:

@@ -148,3 +148,28 @@ def test_settings_undo_save_and_match_plain_render(native, song, tmp_path):
     r = render_project(native, song.doc.snapshot(), song.root, RenderSettings(path=tmp_path / "p.wav", bit_depth=32, range="selection", start_tick=0, end_tick=BAR))
     n = segs["intro"]["length"]
     assert np.abs(sf.read(str(r.files[0]), dtype="float32")[0][600:n] - load(tmp_path / "o", segs["intro"]["mix"])[600:n]).max() < 1e-3
+
+
+def test_modulation_is_reported_and_the_seam_is_blended(native, song, tmp_path):
+    """바퀴마다 달라지는 소리: 반복 바퀴의 끝이 그 앞에 실제로 이어지던 소리로 끝나 이음매가 튀지 않는다."""
+    song.history.execute(AddNotes([Note(id=f"long{k}", clip_id="ca", pitch=48, start_tick=k * BAR + 2000, length_tick=1800, velocity=90) for k in range(4)]))
+    echo(song, "builtin.chorus", rate_hz=0.37, mix=1.0)
+    r, segs = run(native, song, tmp_path / "o", layers=False)
+    m = segs["loop"]["mix"]
+    assert r.status == "done_with_warnings" and r.warnings[0][0] == "game.warn.not_steady" and not m["check"]["steady"]
+    x, n = load(tmp_path / "o", m), m["loop_start"]
+    seam = np.abs(x[n] - x[-1]).max()
+    assert seam <= np.abs(np.diff(x[n:], axis=0)).max() * 1.01
+
+
+def test_soundfont_song_loops_without_a_step(native, song, tmp_path):
+    from tests.step2.s2util import real_instruments
+
+    path = real_instruments().get("fluidr3")
+    if path is None:
+        pytest.skip("실제 사운드폰트가 없음")
+    song.history.execute(AssignInstrument("a", Instrument(id="sf", name="현악", engine="fluidsynth", source=str(path), program=48)))
+    r, segs = run(native, song, tmp_path / "o", layers=False)
+    m = segs["loop"]["mix"]
+    x, n = load(tmp_path / "o", m), m["loop_start"]
+    assert np.abs(x).max() > 0.01 and np.abs(x[n] - x[-1]).max() <= np.abs(np.diff(x[n:], axis=0)).max() * 1.01

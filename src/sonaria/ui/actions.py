@@ -75,6 +75,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("tools.engine_timecheck", "action.tools.engine_timecheck"),
     ActionSpec("tools.library_manager", "action.tools.library_manager"),
     ActionSpec("tools.analysis", "action.tools.analysis", "Ctrl+Shift+A"),
+    ActionSpec("tools.game", "action.tools.game"),
     ActionSpec("tools.ai", "action.tools.ai", "Ctrl+Shift+G"),
     # 도움말
     ActionSpec("help.about", "action.help.about", "F1"),

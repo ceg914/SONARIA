@@ -35,6 +35,7 @@ from .ai_ui import AIController
 from .analysis_ui import AnalysisController
 from .midi_ui import MidiController
 from .mixing_ui import MixingController
+from .game_ui import GameController
 from .workspace_ui import WorkspaceController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
@@ -169,6 +170,7 @@ class MainWindow(QMainWindow):
         self.docks["mixer"].raise_()
         self.mixing = MixingController(self)
         self.workspace = WorkspaceController(self)
+        self.game = GameController(self)
         self._default_state = self.saveState()
         self._tabbar_timer = QTimer(self)
         self._tabbar_timer.setSingleShot(True)
@@ -233,6 +235,7 @@ class MainWindow(QMainWindow):
         A("file.open", self.open_dialog)
         A("file.save", self.save)
         A("file.save_as", self.save_as)
+        A("tools.game", lambda: self.game.show())
         A("file.workspace", lambda: self.workspace.show())
         A("file.close", self.close_project)
         A("file.sample", self.sample_dialog)
@@ -347,7 +350,7 @@ class MainWindow(QMainWindow):
             m.addAction(a[aid])
         m.addSeparator()
         for aid in ("tools.analysis", "tools.engine_test", "tools.engine_timecheck", "tools.effect_chain", "tools.library_manager",
-                    "tools.ai"):
+                    "tools.game", "tools.ai"):
             m.addAction(a[aid])
         m = mb.addMenu(tr("menu.help"))
         m.addAction(a["help.about"])
@@ -481,6 +484,7 @@ class MainWindow(QMainWindow):
         self.mixing.on_session()
         self.analysis.on_session()
         self.ai_ui.on_session()
+        self.game.on_session()
         self.workspace.on_doc_changed()
         self.ai.button.setEnabled(s is not None)
         self.inspector.show_selection(doc, None, None, [])
@@ -520,7 +524,7 @@ class MainWindow(QMainWindow):
         has = s is not None
         busy = self._saving or self._loading
         a = self.actions_
-        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.import_audio", "file.export_midi", "tools.analysis", "tools.ai"):
+        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.import_audio", "file.export_midi", "tools.analysis", "tools.game", "tools.ai"):
             a[aid].setEnabled(has and not busy)
         for aid in ("file.new", "file.open", "file.sample"):
             a[aid].setEnabled(not busy)
@@ -607,6 +611,7 @@ class MainWindow(QMainWindow):
         self.timeline.canvas.update()
         self.piano.canvas.refresh(cs)
         self.automation.refresh()
+        self.game.on_doc_changed()
         if cs.other:
             self.workspace.on_doc_changed()
         if self._synth is not None:

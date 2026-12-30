@@ -29,7 +29,18 @@ def qapp():
 
     app = make_qapp([sys.argv[0]])
     strings.load(find_resources_dir())
-    return app
+    yield app
+    # 남은 창을 Qt가 살아 있을 때 지운다. 인터프리터가 끝날 때 PySide가 지우면 순서에 따라 이미 지워진 것을 또 지운다(TD-94)
+    import gc
+
+    from PySide6.QtCore import QCoreApplication, QEvent
+
+    for w in app.topLevelWidgets():
+        if w.parent() is None:
+            w.hide()
+            w.deleteLater()
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    gc.collect()
 
 
 @pytest.fixture
