@@ -1,0 +1,85 @@
+{
+ "id": "STEP12-LOAD",
+ "device": "null",
+ "environment": {
+  "platform": "linux",
+  "cpu_count": 4
+ },
+ "rows": [
+  {
+   "block": 256,
+   "threads": 4,
+   "minutes": 10.0,
+   "tracks": 32,
+   "patches": [
+    "FluidR3_GM.sf2",
+    "MuseScore_General_Lite.sf3"
+   ],
+   "voices_min": 496,
+   "voices_mean": 717,
+   "voices_max": 784,
+   "callbacks": 112498,
+   "late": 4,
+   "late_ratio": 3.6e-05,
+   "deadline_misses": 1,
+   "budget_us": 5333,
+   "mean_us": 634,
+   "p50_us": 612,
+   "p95_us": 796,
+   "p99_us": 953,
+   "max_us": 7159,
+   "cpu_cores": 0.37,
+   "rss_start_mb": 336.2,
+   "rss_end_mb": 337.3,
+   "held_after_stop": 0,
+   "samples": [
+    {
+     "t": 60,
+     "rss_mb": 337.3,
+     "voices": 736
+    },
+    {
+     "t": 120,
+     "rss_mb": 337.3,
+     "voices": 776
+    },
+    {
+     "t": 180,
+     "rss_mb": 337.3,
+     "voices": 728
+    },
+    {
+     "t": 240,
+     "rss_mb": 337.3,
+     "voices": 688
+    },
+    {
+     "t": 301,
+     "rss_mb": 337.3,
+     "voices": 728
+    },
+    {
+     "t": 361,
+     "rss_mb": 337.3,
+     "voices": 728
+    },
+    {
+     "t": 421,
+     "rss_mb": 337.3,
+     "voices": 744
+    },
+    {
+     "t": 481,
+     "rss_mb": 337.3,
+     "voices": 728
+    },
+    {
+     "t": 541,
+     "rss_mb": 337.3,
+     "voices": 784
+    }
+   ]
+  }
+ ],
+ "criterion": "실제 장치 10분에서 늦은 콜백 0. 가상 장치의 값은 참고"
+}
