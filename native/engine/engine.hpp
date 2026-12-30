@@ -345,6 +345,7 @@ private:
         std::atomic<bool> mute{false};
         std::atomic<float> peak{0.0f};
         float curL = 1.0f, curR = 1.0f;
+        bool fresh = true;      // 이 트랙을 맡은 스레드 전용. 처음 그리는 블록은 1에서 옮겨 가지 않고 믹서 값으로 시작한다(TD-93)
         // 체인·경로를 바꿀 때 소리를 잠깐 줄인다. duck은 제어 스레드가, 나머지는 이 트랙을 렌더하는 스레드가 쓴다
         std::atomic<bool> duck{false}, ducked{false};
         float duckCur = 1.0f;

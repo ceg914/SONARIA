@@ -1787,6 +1787,8 @@
     "cmd.set_notation": "악보 표기 변경",
     "action.file.import_score": "악보 가져오기(MusicXML)…",
     "action.file.export_score": "악보 내보내기(MusicXML)…",
+    "score.busy": "악보를 계산하고 있습니다.",
+    "task.score_layout": "악보 계산",
     "task.score_import": "악보 읽기",
     "task.score_export": "악보 내보내기",
     "score.title": "악보",

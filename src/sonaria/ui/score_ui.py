@@ -13,11 +13,12 @@ from ..core.errors import SonariaError
 from ..core.strings import tr
 from ..interchange.musicxml import MAX_XML, ImportScore, export_losses, make_scores, read_musicxml, save_musicxml, score_tracks
 from ..model.entities import Note, TrackNotation, new_id
-from ..notation.score import has_pickup, track_score
+from ..notation.score import has_pickup, measure, track_score
 from .midi_ui import MidiDialog
 from .score_canvas import ScoreCanvas, has_font
 
 CLEFS = ("auto", "treble", "bass", "alto", "tenor", "grand")
+SYNC_NOTES = 1500                   # 음이 이보다 많은 트랙은 작업 스레드에서 계산한다(TD-96)
 LENGTHS = (3840, 1920, 960, 480, 240, 120, 320)
 
 
@@ -106,6 +107,8 @@ class ScoreController(QObject):
         self.w = window
         self.dlg: ScoreDialog | None = None
         self.score = None
+        self._shown = None          # 화면에 있는 악보의 트랙
+        self._job = None            # 계산 중인 작업
         self._timer = QTimer(self, singleShot=True, interval=100)
         self._timer.timeout.connect(self.refresh)
 
@@ -125,7 +128,10 @@ class ScoreController(QObject):
         return self.dlg
 
     def on_session(self) -> None:
+        self._drop_job()
+        self.score = self._shown = None
         if self.dlg is not None:
+            self.dlg.canvas.set_score(None)
             self.dlg.canvas.selection.clear()
             self.dlg.hide()
 
@@ -154,14 +160,44 @@ class ScoreController(QObject):
         self.dlg.fill([(t, d.tracks[t].name) for t in ids], now, st, n.pickup and can, can)
         snap = d.snapshot()
         end = max((c.start_tick + c.length_tick for c in d.clips.values() if c.track_id == now), default=0)
-        self.score = track_score(snap, now, end) if now else None
         show = {0: (m[1].numerator, m[1].denominator)} if has_pickup(snap) else {}
-        self.dlg.canvas.set_score(self.score, show)
+        self._drop_job()
+        if now and sum(len(d.notes_by_clip.get(c, ())) for c in d.clips_by_track.get(now, ())) > SYNC_NOTES:
+            if now != self._shown:          # 다른 트랙의 악보를 새 이름 아래에 두지 않는다
+                self._show(now, None, {}, None)
+
+            def work(token, progress):
+                s = track_score(snap, now, end, token.check)
+                return s, measure(s, token.check)
+
+            def done(h):
+                if self._job is h:
+                    self._job = None
+                    if h.state == "done":
+                        self._show(now, h.result[0], show, h.result[1])
+                    else:
+                        self.show_status()
+            self._job = self.w.ctx.tasks.submit("task.score_layout", work, on_done=done)
+            self.show_status()
+            return
+        score = track_score(snap, now, end) if now else None
+        self._show(now, score, show, measure(score) if score else None)
+
+    def _show(self, track, score, meters, measured) -> None:
+        self._shown, self.score = track, score
+        self.dlg.canvas.set_score(score, meters, measured)
         self.show_status()
+
+    def _drop_job(self) -> None:
+        if self._job is not None:
+            self._job.token.cancel()
+            self._job = None
 
     def show_status(self) -> None:
         s, k = self.score, len(self.dlg.canvas.selection)
         text = [] if has_font() else [tr("score.no_font")]
+        if self._job is not None:
+            text.append(tr("score.busy"))
         if s is not None and s.moved:
             text.append(tr("score.status.moved", count=s.moved))
         if s is not None and s.cut:
@@ -183,6 +219,8 @@ class ScoreController(QObject):
     def insert(self, tick: int, written: int) -> None:
         """누른 자리의 클립에 음을 넣는다. 클립이 없는 자리에는 넣지 않는다."""
         tid, d, n = self.dlg.track.currentData(), self.doc, self.dlg.canvas.step
+        if self.score is None:
+            return
         c = next((c for c in d.clips.values() if c.track_id == tid and c.asset_id is None and c.start_tick <= tick < c.start_tick + c.length_tick), None)
         pitch = written + self.score.transpose
         if c is None or not 0 <= pitch <= 127:

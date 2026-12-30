@@ -1768,6 +1768,11 @@ void Engine::renderTrack(Track& t, int frames, uint32_t gen) noexcept {
     const float p = t.pan.load(std::memory_order_relaxed);
     const float tl = g * std::min(1.0f, 1.0f - p);
     const float tr = g * std::min(1.0f, 1.0f + p);
+    if (t.fresh) {
+        t.fresh = false;
+        t.curL = tl;
+        t.curR = tr;
+    }
     const float dl = (tl - t.curL) / static_cast<float>(frames);
     const float dr = (tr - t.curR) / static_cast<float>(frames);
     float pkL = 0.0f, pkR = 0.0f;

@@ -221,8 +221,8 @@ def _voices(chords, score: TrackScore) -> list[list]:
     return voices
 
 
-def track_score(src, track_id: str, last: int | None = None) -> TrackScore:
-    """트랙 하나의 악보. last는 이 tick까지 마디를 만든다(여러 트랙의 길이를 맞출 때)."""
+def track_score(src, track_id: str, last: int | None = None, check=lambda: None) -> TrackScore:
+    """트랙 하나의 악보. last는 이 tick까지 마디를 만든다(여러 트랙의 길이를 맞출 때). check는 취소됐으면 예외를 낸다."""
     st = next((x for x in src.extensions.notation.tracks if x.track_id == track_id), TrackNotation(track_id=track_id))
     clips = {c.id: c for c in src.clips.values() if c.track_id == track_id}
     notes = [(clips[n.clip_id].start_tick + n.start_tick, n) for n in src.notes.values() if n.clip_id in clips]
@@ -239,6 +239,7 @@ def track_score(src, track_id: str, last: int | None = None) -> TrackScore:
     grid = _Grid(bars, [(a, b) for a, b, _ in spans])
     staves: list[dict] = [{} for _ in clefs]
     for a, b, n in sorted(spans, key=lambda x: (x[0], x[2].pitch, x[2].id)):
+        check()
         qa = grid.snap(a)
         qb = max(grid.snap(b), grid.after(qa))
         if qa >= bars[-1].end:              # 마지막 마디의 끝에 붙은 음
@@ -253,8 +254,35 @@ def track_score(src, track_id: str, last: int | None = None) -> TrackScore:
     for s, groups in enumerate(staves):
         voices = _voices([[a, b, d] for (a, b), d in groups.items()], score) or [[]]
         for v, chords in enumerate(voices):
+            check()
             _write(bars, grid, chords, (s, v))
     return score
+
+
+@dataclass
+class Measured:
+    """배치에 쓰는 값. 창 너비와 무관해서 작업 스레드에서 미리 구할 수 있다."""
+    bars: list[tuple[list[int], list[float], float]]        # 마디마다 (자리, 자리의 가로 위치, 너비)
+    ids: set[str]
+
+
+def measure(score: TrackScore, check=lambda: None) -> Measured:
+    out, ids = [], set()
+    for b in score.bars:
+        check()
+        wide: dict[int, float] = {}
+        for v in b.voices.values():
+            for s in v:
+                ids.update(h.note_id for h in s.heads)
+                marked = any(spell(h.pitch - score.transpose, b.fifths, b.mode)[1] for h in s.heads)
+                wide[s.tick] = max(wide.get(s.tick, 0.0), 10.0 if marked else 0.0)
+        ticks, xs, at = sorted(wide), [], 0.0
+        for t, n in zip(ticks, ticks[1:] + [b.end]):
+            at += wide[t]
+            xs.append(at)
+            at += 16 + min(44.0, 9.0 * ((n - t) / 240) ** 0.6)
+        out.append((ticks, xs, max(56.0, at + 6)))
+    return Measured(out, ids)
 
 
 def _clefs(want: str, track, pitches, drum: bool) -> tuple[str, ...]:

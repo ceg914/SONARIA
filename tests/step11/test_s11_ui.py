@@ -120,3 +120,29 @@ def test_window_text_is_korean(qapp, win):
     texts = [d.windowTitle(), d.canvas.accessibleName(), *(w.text() for k in (QLabel, QAbstractButton) for w in d.findChildren(k))]
     texts += [d.clef.itemText(i) for i in range(d.clef.count())] + [d.length.itemText(i) for i in range(d.length.count())]
     assert not [t for t in texts if re.search("[A-Za-z]", t.replace("Shift", "").replace("Delete", ""))]
+
+
+def test_large_track_is_laid_out_in_the_background(qapp, win):
+    """TD-96: 음 1만 개 트랙. 계산은 작업 스레드에서 하고, 그동안 다른 트랙의 악보를 보이지 않으며, 고치면 새 악보로 바뀐다."""
+    h, n = win.session.history, 10_000
+    h.execute(AddTrack(Track(id="big", name="큰 트랙", category="strings")))
+    h.execute(AddClip(Clip(id="cb", track_id="big", name="", start_tick=0, length_tick=480 * n)))
+    h.execute(AddNotes([Note(id=f"b{i}", clip_id="cb", pitch=60 + i % 20, start_tick=480 * i, length_tick=400, velocity=80) for i in range(n)]))
+    s, c = win.score, win.score.dlg.canvas
+    s.refresh("big")
+    assert s.score is None and s._job is not None and c.center_of("n0") is None
+    assert wait(qapp, lambda: s._job is None) and s.score.track_id == "big"
+    last = c.center_of(f"b{n - 1}")
+    assert c.head_at(last) == f"b{n - 1}" and last.y() < c.height()
+    c.selection = {"b5"}
+    s.edit("pitch", 1)
+    assert wait(qapp, lambda: s._job is None) and c.selection == {"b5"}
+    assert next(x for b in s.score.bars for v in b.voices.values() for y in v for x in y.heads if x.note_id == "b5").pitch == 66
+    t = time.perf_counter()
+    for _ in range(5):
+        s.refresh()
+    assert (time.perf_counter() - t) / 5 < 0.1                         # 닫는 조건: 1만 개에서 100 ms 아래
+    s.refresh("a")                                                      # 계산 중에 다른 트랙으로 옮긴다
+    time.sleep(0.3)
+    qapp.processEvents()
+    assert s.score.track_id == "a" and c.center_of("n0") is not None

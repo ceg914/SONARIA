@@ -9,7 +9,7 @@ from PySide6.QtGui import QFont, QFontDatabase, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from ..core.strings import tr
-from ..notation.score import FIFTH_ORDER, STEP_PC, STEPS, TrackScore, spell
+from ..notation.score import FIFTH_ORDER, STEP_PC, STEPS, Measured, TrackScore, measure, spell
 
 FONT = "Bravura"
 SP = 8.0                    # 오선 한 칸
@@ -59,6 +59,8 @@ class _Cell:
     show_key: bool
     show_time: bool
     ticks: list[int] = field(default_factory=list)
+    raw: list[float] = field(default_factory=list)      # 넓히기 전의 자리
+    k: float = 1.0                                      # 줄을 맞추려고 넓힌 비율
     xs: list[float] = field(default_factory=list)
     items: list[_Item] = field(default_factory=list)
 
@@ -67,6 +69,7 @@ class _Cell:
 class _System:
     y: float
     cells: list[_Cell]
+    placed: bool = False    # 음표 자리는 보이거나 누를 때 구한다
 
 
 class ScoreCanvas(QWidget):
@@ -82,6 +85,7 @@ class ScoreCanvas(QWidget):
         self.inserting = False
         self.step = 480                         # 넣을 음의 길이이자 위치 격자
         self.meters: dict[int, tuple[int, int]] = {}
+        self.measured: Measured | None = None
         self._systems: list[_System] = []
         self._height = 200.0
         self.setFocusPolicy(Qt.StrongFocus)
@@ -89,12 +93,12 @@ class ScoreCanvas(QWidget):
         self.setAccessibleName(tr("score.canvas"))
 
     # ------------------------------------------------------------ 자료
-    def set_score(self, score: TrackScore | None, meters=None) -> None:
+    def set_score(self, score: TrackScore | None, meters=None, measured: Measured | None = None) -> None:
         """meters: 마디 순번 → 적을 박자표(못갖춘마디처럼 실제 길이와 다를 때)."""
         self.score, self.meters = score, meters or {}
+        self.measured = measured or (measure(score) if score is not None else None)
         if score is not None:
-            ids = {h.note_id for b in score.bars for v in b.voices.values() for s in v for h in s.heads}
-            self.selection &= ids
+            self.selection &= self.measured.ids
         self._layout()
 
     def _meter(self, i: int):
@@ -121,45 +125,30 @@ class ScoreCanvas(QWidget):
                 prev = self.score.bars[i - 1] if i else None
                 time = prev is None or self._meter(i) != self._meter(i - 1)
                 key = prev is not None and b.fifths != prev.fifths
-                c = self._cell(b, x, not cells, key, time)
+                c = self._cell(i, x, not cells, key, time)
                 if cells and x + c.width > right:
                     self._justify(cells, right)
                     self._systems.append(_System(y, cells))
                     y += self._system_height()
                     x, cells = MARGIN, []
-                    c = self._cell(b, x, True, key, time)
+                    c = self._cell(i, x, True, key, time)
                 cells.append(c)
                 x += c.width
             self._systems.append(_System(y, cells))
-            for s in self._systems:
-                for c in s.cells:
-                    self._place(s, c)
             self._height = y + self._system_height()
         self.setFixedHeight(int(max(200, self._height)))
         self.update()
 
-    def _cell(self, b, x: float, first: bool, key: bool, time: bool) -> _Cell:
-        head = 10.0
+    def _cell(self, i: int, x: float, first: bool, key: bool, time: bool) -> _Cell:
+        b, head = self.score.bars[i], 10.0
         if first:
             head += 28
         if first or key:
             head += abs(b.fifths) * 8 + (6 if b.fifths else 0)
         if time:
             head += 24
-        ticks = sorted({s.tick for v in b.voices.values() for s in v})
-        acc = {t: 0 for t in ticks}
-        for v in b.voices.values():
-            for s in v:
-                if s.heads:
-                    acc[s.tick] = max(acc[s.tick], 10 if any(spell(h.pitch - self.score.transpose, b.fifths, b.mode)[1] for h in s.heads) else 0)
-        gaps = [n - t for t, n in zip(ticks, ticks[1:] + [b.end])]
-        c = _Cell(b, x, 0, head, first or key, time, ticks)
-        at = head
-        for t, g in zip(ticks, gaps):
-            at += acc[t]
-            c.xs.append(at)
-            at += 16 + min(44.0, 9.0 * (g / 240) ** 0.6)
-        c.width = max(56.0 + head, at + 6)
+        ticks, xs, width = self.measured.bars[i]
+        c = _Cell(b, x, head + width, head, first or key, time, ticks, xs)
         return c
 
     @staticmethod
@@ -170,7 +159,7 @@ class ScoreCanvas(QWidget):
         x = cells[0].x
         for c in cells:
             c.x = x
-            c.xs = [c.head + (v - c.head) * k for v in c.xs]
+            c.k = k
             c.width = c.head + (c.width - c.head) * k
             x += c.width
 
@@ -178,14 +167,25 @@ class ScoreCanvas(QWidget):
         """맨 윗줄에서 아래로 센 반 칸."""
         return TOP[clef] - (octave * 7 + STEPS.index(step))
 
+    def _ready(self, s: _System) -> _System:
+        if not s.placed:
+            s.placed = True
+            for c in s.cells:
+                c.xs = [c.head + v * c.k for v in c.raw]
+                self._place(s, c)
+        return s
+
+    def _syms(self, bar, staff: int):
+        """(기호, 성부)를 자리 차례로."""
+        return sorted(((x, v) for (sf, v), xs in bar.voices.items() if sf == staff for x in xs), key=lambda p: (p[0].tick, p[1]))
+
     def _place(self, s: _System, c: _Cell) -> None:
         many = {st: sum(k[0] == st for k in c.bar.voices) > 1 for st in range(self.staff_count)}
         for st in range(self.staff_count):
             state = {}              # (음이름, 옥타브) → 이 마디에서 마지막으로 적은 변화표
             clef, top = self.score.clefs[st], self._staff_y(s.y, st)
             signed = {FIFTH_ORDER[i]: 1 for i in range(max(0, c.bar.fifths))} | {FIFTH_ORDER[6 - i]: -1 for i in range(max(0, -c.bar.fifths))}
-            syms = sorted(((x, v) for (sf, v), xs in c.bar.voices.items() if sf == st for x in xs), key=lambda p: (p[0].tick, p[1]))
-            for x, v in syms:
+            for x, v in self._syms(c.bar, st):
                 px = c.x + c.xs[bisect.bisect_left(c.ticks, x.tick)]
                 it = _Item(x, px, st, v)
                 for h in x.heads:
@@ -226,7 +226,7 @@ class ScoreCanvas(QWidget):
         for s in self._systems:
             if s.y - 6 * SP > e.rect().bottom() or s.y + self._system_height() < e.rect().top():
                 continue
-            self._paint_system(p, s, f)
+            self._paint_system(p, self._ready(s), f)
 
     def _paint_system(self, p, s: _System, f) -> None:
         ink = self.pal.text
@@ -334,7 +334,9 @@ class ScoreCanvas(QWidget):
     # ------------------------------------------------------------ 조작
     def head_at(self, pos: QPointF) -> str | None:
         for s in self._systems:
-            for c in s.cells:
+            if not s.y - 12 * SP <= pos.y() <= s.y + self._system_height() + 12 * SP:      # 덧줄에 있는 음까지
+                continue
+            for c in self._ready(s).cells:
                 if c.x <= pos.x() <= c.x + c.width:
                     for it in c.items:
                         for h in it.heads:
@@ -343,7 +345,8 @@ class ScoreCanvas(QWidget):
         return None
 
     def center_of(self, note_id: str) -> QPointF | None:
-        return next((h.rect.center() for s in self._systems for c in s.cells for it in c.items for h in it.heads if h.note_id == note_id), None)
+        s = next((s for s in self._systems for c in s.cells for v in c.bar.voices.values() for x in v for h in x.heads if h.note_id == note_id), None)
+        return next((h.rect.center() for c in self._ready(s).cells for it in c.items for h in it.heads if h.note_id == note_id), None) if s else None
 
     def place_at(self, pos: QPointF) -> tuple[int, int] | None:
         """(tick, 적는 음높이). 위치는 넣을 음의 길이를 격자로 삼고, 음높이는 조표를 따른다."""
@@ -352,7 +355,7 @@ class ScoreCanvas(QWidget):
         for s in self._systems:
             if not s.y - 4 * SP <= pos.y() <= s.y + self._system_height() - 4 * SP:
                 continue
-            for c in s.cells:
+            for c in self._ready(s).cells:
                 if not c.x + c.head - 12 <= pos.x() < c.x + c.width:
                     continue
                 xs, ts = [*(c.x + v for v in c.xs), c.x + c.width], [*c.ticks, c.bar.end]
@@ -396,7 +399,7 @@ class ScoreCanvas(QWidget):
 
     def _walk(self, d: int) -> None:
         """이웃한 음으로 옮겨 고른다. 붙임줄로 이어진 음은 하나로 센다."""
-        ids = list(dict.fromkeys(h.note_id for s in self._systems for c in s.cells for it in c.items for h in it.heads))
+        ids = list(dict.fromkeys(h.note_id for b in self.score.bars for st in range(self.staff_count) for x, _ in self._syms(b, st) for h in x.heads))
         if not ids:
             return
         at = [i for i, n in enumerate(ids) if n in self.selection]
