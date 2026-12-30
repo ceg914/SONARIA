@@ -115,6 +115,10 @@ def screenshots(paths, out_dir: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if getattr(sys, "frozen", False):           # 묶은 실행 파일은 PYTHONUTF8을 따르지 않아, 출력을 파이프로 받으면 한글에서 멈춘다
+        for f in (sys.stdout, sys.stderr):
+            if f is not None and not f.isatty():
+                f.reconfigure(encoding="utf-8", errors="backslashreplace")
     a = _parse(sys.argv[1:] if argv is None else argv)
     if a.version:
         print(f"SONARIA {__version__}")
