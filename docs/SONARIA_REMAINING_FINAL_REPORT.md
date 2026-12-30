@@ -4,7 +4,15 @@
 
 요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`, `STEP_6_REPORT.md`에 있다.
 
-## 아홉째 세션 셋째 한도(2026-12-30, 최신)
+## 아홉째 세션 넷째 한도(2026-12-30, 최신)
+
+- STEP 12: 9개 가운데 6개 PASS. 10분 부하는 가상 장치에서 늦은 콜백 4번으로 FAIL, 실제 장치는 NOT_RUN, 설치 검증은 GitHub 러너에서만 해서 PARTIAL이다.
+- Windows 설치 프로그램을 만들었다. 설치, 실행, 저장·복원·내보내기, 제거가 GitHub Windows 러너에서 통과했다. 공개 저장소라 파일은 올리지 않았다.
+- TD-93, TD-96, TD-97을 닫았다.
+- 결정을 기다리는 9가지는 `USER_DECISIONS.md`에 있다.
+- STEP 3~7의 남은 항목과 STEP 13 설계는 시작하지 않았다. 청취는 NOT_RUN이다.
+
+## 아홉째 세션 셋째 한도(2026-12-30)
 
 - 정지 직후에 누른 재생을 버리던 결함을 고쳤다. 고치기 전 200번 중 102번, 고친 뒤 0번이다. S2-05e가 Windows CI에서 가끔 실패한 원인이고 TD-25와 관계없다.
 - 손상된 사운드폰트가 앱을 죽일 수 있던 결함을 막았다. FluidSynth가 모듈레이터의 대상 번호를 검사하지 않고 배열 밖에 썼다. 망가뜨린 파일 401개를 valgrind로 열어 메모리 오류 0건을 확인했고, 정상 프리셋 500개의 소리는 그대로다.

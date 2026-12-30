@@ -3,7 +3,7 @@
   "updated": "2026-12-30",
   "branch": "claude/great-goodall-dmc1fl",
   "start_commit": "f138c79",
-  "last_verified_commit": "b4a6a82",
+  "last_verified_commit": "cd17d08",
   "work_tree": "작업 브랜치에 푸시함",
   "items": {
     "E-01": "BLOCKED",
@@ -123,7 +123,16 @@
     "11-04": "PASS",
     "11-05": "PASS",
     "11-06": "PASS",
-    "11-07": "PARTIAL"
+    "11-07": "PARTIAL",
+    "12-01": "PASS",
+    "12-02": "PASS(모의 서버)",
+    "12-03": "FAIL(가상 장치 10분, 늦은 콜백 4번)",
+    "12-04": "NOT_RUN",
+    "12-05": "PASS(Linux)",
+    "12-06": "PASS(가상 장치)",
+    "12-07": "PASS",
+    "12-08": "PASS(GitHub Windows 러너)",
+    "12-09": "PARTIAL(GitHub Windows 러너만)"
   },
   "new_failures": [],
   "known_failures": {
@@ -140,13 +149,13 @@
     ]
   },
   "next": {
-    "item": "STEP 3~7 남은 항목, STEP 12",
-    "what": "TD-96과 통합 경로 시험, Windows 패키지",
-    "first_command": "grep -n '열림' docs/TECHNICAL_DEBT.md | grep 'STEP 12'"
+    "item": "STEP 13 설계 문서, STEP 3~7 남은 항목",
+    "what": "STEP_13_PRE_DESIGN.md를 쓰고, docs/USER_DECISIONS.md의 답에 따라 3-12, 6-14, 7-14를 진행",
+    "first_command": "sed -n '/## 7\\. STEP 13/,/^## 8/p' docs/SONARIA_REMAINING_DIRECTIVE_2.md"
   },
   "usage": {
-    "new_tokens_measured": 303329,
-    "since": "2026-12-30T08:59:32Z",
+    "new_tokens_measured": 339489,
+    "since": "2026-12-30T10:45:35Z",
     "limits": {
       "target": 250000,
       "stop": 350000,
@@ -154,8 +163,8 @@
     }
   },
   "verification": {
-    "linux_local": "b4a6a82 전체 회귀: S2A-01만 실패, 벤치 6개 통과, 24개 렌더 동일, 종료 충돌 없음",
+    "linux_local": "0ba97f3 전체 회귀: S2A-01만 실패, 벤치 6개 통과, 24개 렌더가 새 기준과 동일. cd17d08은 실행 파일의 출력 인코딩만 바꿔 관련 시험만 다시 함",
     "render_24_final_engine": true,
-    "ci": "b4a6a82 Linux: T17-R1, S2A-01 실패. 479d5ce Windows: S2-09a, S2A-01, S2A-13 실패. b4a6a82 Windows는 진행 중"
+    "ci": "cd17d08 Linux: STEP 0과 STEP 2 단계 실패(이전 커밋에서는 T17-R1, S2A-01). cd17d08 Windows: S2-09a, S2A-01, S2A-13 실패, 설치 검증 통과"
   }
 }
