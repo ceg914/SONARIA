@@ -23,6 +23,8 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("file.save_as", "action.file.save_as", "Ctrl+Shift+S"),
     ActionSpec("file.close", "action.file.close", "Ctrl+W"),
     ActionSpec("file.sample", "action.file.sample"),
+    ActionSpec("file.import_score", "action.file.import_score"),
+    ActionSpec("file.export_score", "action.file.export_score"),
     ActionSpec("file.workspace", "action.file.workspace"),
     ActionSpec("file.import_midi", "action.file.import_midi", "Ctrl+Shift+I"),
     ActionSpec("file.import_audio", "action.file.import_audio"),
@@ -62,7 +64,7 @@ ACTIONS: list[ActionSpec] = [
     ActionSpec("view.reset_layout", "action.view.reset_layout"),
     ActionSpec("view.automation", "action.view.automation"),
     ActionSpec("view.simple", "action.view.simple"),
-    ActionSpec("view.score", "action.view.score", planned_step=11),
+    ActionSpec("view.score", "action.view.score"),
     # 도구
     ActionSpec("tools.settings", "action.tools.settings", "Ctrl+,"),
     ActionSpec("tools.shortcuts", "action.tools.shortcuts"),

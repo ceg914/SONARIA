@@ -136,7 +136,7 @@ jobs:
           SONARIA_BUILD: ${{ github.workspace }}\build\win
         run: |
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
-          python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 tests/step8 tests/step9 tests/step10 2>&1 | Tee-Object -FilePath pytest-step3.log
+          python -m pytest -q -p no:cacheprovider tests/step3 tests/step4 tests/step5 tests/step6 tests/step7 tests/step8 tests/step9 tests/step10 tests/step11 2>&1 | Tee-Object -FilePath pytest-step3.log
 
       - name: 실행 진입점
         if: always()

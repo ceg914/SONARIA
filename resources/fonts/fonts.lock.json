@@ -16,6 +16,10 @@
    "sha256": "b80629f715b4603fd099c0ceaa94cc7a15308a75a9cf52f0613a312ee6d53c28",
    "files": {"package/files/cinzel-latin-400-normal.woff": ["cinzel-latin-400-normal.woff", "99c6477f06f0c717d31f2bb41013582c347be65366179d5726d107ad908ff3b0"],
              "package/files/cinzel-latin-700-normal.woff": ["cinzel-latin-700-normal.woff", "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb"],
-             "package/LICENSE": ["Cinzel-LICENSE.txt", "f5a242cf68ad6ebd0603b3359a74c593ca080318a681035be5296ba2c6b04ae6"]}}
+             "package/LICENSE": ["Cinzel-LICENSE.txt", "f5a242cf68ad6ebd0603b3359a74c593ca080318a681035be5296ba2c6b04ae6"]}},
+  {"name": "@vexflow-fonts/bravura", "version": "1.0.2", "url": "https://registry.npmjs.org/@vexflow-fonts/bravura/-/bravura-1.0.2.tgz",
+   "sha256": "0198aadbcdb5cf78e98bb1bbcefccfe886dd77d764b98948269a81391928759f",
+   "files": {"package/bravura.otf": ["Bravura.otf", "dca2d90c88437a701b1c2e71fa54e76f9fa41d7deee935d74dc871ea66ecfdd2"],
+             "package/LICENSE.txt": ["Bravura-LICENSE.txt", "eaf7e8faffbe4e404fc19e625c89cef03992dc736051ae7e2fefe205cd6c93db"]}}
  ]
 }

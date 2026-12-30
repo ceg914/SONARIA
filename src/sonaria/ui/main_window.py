@@ -36,6 +36,7 @@ from .analysis_ui import AnalysisController
 from .midi_ui import MidiController
 from .mixing_ui import MixingController
 from .game_ui import GameController
+from .score_ui import ScoreController
 from .workspace_ui import WorkspaceController
 from .context import AppContext
 from .dialogs.editors import ShortcutsDialog, ThemeEditorDialog
@@ -171,6 +172,7 @@ class MainWindow(QMainWindow):
         self.mixing = MixingController(self)
         self.workspace = WorkspaceController(self)
         self.game = GameController(self)
+        self.score = ScoreController(self)
         self._default_state = self.saveState()
         self._tabbar_timer = QTimer(self)
         self._tabbar_timer.setSingleShot(True)
@@ -243,6 +245,8 @@ class MainWindow(QMainWindow):
         A("file.import_audio", lambda: self.analysis.import_dialog())
         A("tools.analysis", lambda: self.analysis.show())
         A("file.export_midi", lambda: self.midi.export_dialog())
+        A("file.import_score", lambda: self.score.import_dialog())
+        A("file.export_score", lambda: self.score.export_dialog())
         A("file.export_audio", lambda: self.audio.export_audio())
         A("file.quit", self.close)
         A("edit.undo", self.undo)
@@ -280,7 +284,7 @@ class MainWindow(QMainWindow):
         met.toggled.connect(lambda on: self.audio.set_metronome(on))
         A("transport.panic", lambda: self.audio.panic())
         A("view.reset_layout", self.reset_layout)
-        A("view.score")
+        A("view.score", lambda: self.score.show())
         A("tools.settings", self.show_settings)
         A("tools.shortcuts", self.show_shortcuts)
         A("tools.theme_editor", self.show_theme_editor)
@@ -314,6 +318,8 @@ class MainWindow(QMainWindow):
         m.addAction(a["file.import_audio"])
         m.addAction(a["file.export_audio"])
         m.addAction(a["file.export_midi"])
+        m.addAction(a["file.import_score"])
+        m.addAction(a["file.export_score"])
         m.addSeparator()
         m.addAction(a["file.quit"])
         m = mb.addMenu(tr("menu.edit"))
@@ -485,6 +491,7 @@ class MainWindow(QMainWindow):
         self.analysis.on_session()
         self.ai_ui.on_session()
         self.game.on_session()
+        self.score.on_session()
         self.workspace.on_doc_changed()
         self.ai.button.setEnabled(s is not None)
         self.inspector.show_selection(doc, None, None, [])
@@ -524,7 +531,7 @@ class MainWindow(QMainWindow):
         has = s is not None
         busy = self._saving or self._loading
         a = self.actions_
-        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.import_audio", "file.export_midi", "tools.analysis", "tools.game", "tools.ai"):
+        for aid in ("file.save", "file.save_as", "file.close", "track.add", "edit.history", "edit.timing", "edit.chords", "edit.patterns", "file.import_midi", "file.import_audio", "file.export_midi", "file.import_score", "file.export_score", "view.score", "tools.analysis", "tools.game", "tools.ai"):
             a[aid].setEnabled(has and not busy)
         for aid in ("file.new", "file.open", "file.sample"):
             a[aid].setEnabled(not busy)
@@ -612,6 +619,7 @@ class MainWindow(QMainWindow):
         self.piano.canvas.refresh(cs)
         self.automation.refresh()
         self.game.on_doc_changed()
+        self.score.on_doc_changed()
         if cs.other:
             self.workspace.on_doc_changed()
         if self._synth is not None:

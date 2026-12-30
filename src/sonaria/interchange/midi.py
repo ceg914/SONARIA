@@ -25,16 +25,12 @@ from ..commands.edits import SetTiming
 from ..core.strings import tr
 from ..model.entities import CONTROL_TARGETS, ChannelStrip, Clip, ControlLane, ControlPoint, Instrument, Marker, Note, Track, new_id
 from ..model.timebase import BPM_MAX, BPM_MIN, DENOMINATORS, PPQ, KeyPoint, MeterMap, MeterPoint, TempoPoint
+from .keys import MAJOR, MINOR, MODE_SHIFT, SHARPS
 from .smf import SmfError, meta, read_smf, write_smf
 
 MAX_NOTES = 200_000
 MAX_TICK = 20_000_000           # 4/4로 약 5,200마디. 잘못된 시간값 하나가 화면 크기를 무너뜨리지 않게 한다
 WHOLE = PPQ * 4
-MAJOR = ("B", "Gb", "Db", "Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#")   # 조표 -7~7. -7(Cb)은 B로 적는다
-MINOR = ("Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#")
-SHARPS = {"C": 0, "C#": 7, "Db": -5, "D": 2, "D#": -3, "Eb": -3, "E": 4, "F": -1, "F#": 6, "Gb": -6, "G": 1, "G#": -4, "Ab": -4,
-          "A": 3, "A#": -2, "Bb": -2, "B": 5}
-MODE_SHIFT = {"major": 0, "lydian": 1, "mixolydian": -1, "dorian": -2, "minor": -3, "aeolian": -3, "phrygian": -4, "locrian": -5}
 CATEGORIES = ("keys", "percussion", "keys", "strings", "strings", "strings", "strings", "brass", "woodwinds", "woodwinds",
               "synth", "synth", "synth", "strings", "percussion", "ambience")   # GM 음색 8개 묶음마다
 Losses = list[tuple[str, dict]]

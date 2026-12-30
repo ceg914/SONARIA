@@ -361,6 +361,18 @@ class SharedLink(Frozen):
     digest: str = Field(pattern=r"^[0-9a-f]{64}$")       # 마지막으로 맞춘 공유본 내용의 지문
 
 
+class TrackNotation(Frozen):
+    """트랙을 악보에 적는 방법(STEP 11). 소리에는 영향이 없다."""
+    track_id: Id
+    transpose: int = Field(default=0, ge=-36, le=36)    # 들리는 음 - 적는 음(반음). B♭ 클라리넷은 -2
+    clef: Literal["auto", "treble", "bass", "alto", "tenor", "grand"] = "auto"
+
+
+class NotationState(Frozen):
+    pickup: bool = False        # 첫 마디를 못갖춘마디로 적는다
+    tracks: tuple[TrackNotation, ...] = Field(default=(), max_length=1000)
+
+
 class Extensions(Frozen):
     branches: tuple[Branch, ...] = ()
     active_branch_id: Id | None = None
@@ -370,6 +382,7 @@ class Extensions(Frozen):
     composition: CompositionState = CompositionState()
     memory: ProjectMemory = ProjectMemory()
     links: tuple[SharedLink, ...] = Field(default=(), max_length=2000, exclude_if=lambda v: not v)
+    notation: NotationState = Field(default=NotationState(), exclude_if=lambda v: v == NotationState())
 
 
 # ---------------------------------------------------------------- 작업 공간(STEP 9 확장)

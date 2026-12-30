@@ -35,7 +35,7 @@
 python -m pip install -r requirements/dev.txt
 ```
 
-2) 글꼴(Pretendard·JetBrains Mono·Cinzel, SIL OFL). 없으면 대체 글꼴로 실행된다:
+2) 글꼴(Pretendard·JetBrains Mono·Cinzel·Bravura, SIL OFL). 없으면 대체 글꼴로 실행된다:
 
 ```bash
 python tools/fetch_fonts.py
