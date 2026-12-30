@@ -12,6 +12,7 @@ DefaultDirName={localappdata}\Programs\SONARIA
 DefaultGroupName=SONARIA
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
+MinVersion=10.0.15063
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\build\package

@@ -87,6 +87,14 @@ def current(doc, target: Target, aliases: dict[str, tuple[str, str]]) -> tuple[d
     return {a: _row(doc, k, oid, back) for a, (k, oid) in aliases.items()}, _header(doc, target)
 
 
+def _count(doc, target: Target, clips) -> int:
+    n = 0
+    for c in clips:
+        a, b, ids = target.start_tick - c.start_tick, target.end_tick - c.start_tick, doc.notes_by_clip.get(c.id, ())
+        n += len(ids) if a <= 0 and b >= c.length_tick else sum([a <= doc.notes[i].start_tick < b for i in ids])
+    return n
+
+
 def build_context(doc, target: Target, support: Callable[[str], dict | None] = lambda tid: None) -> Context:
     if target.mode not in PERMISSIONS:
         raise SonariaError("error.ai.mode")
@@ -97,14 +105,18 @@ def build_context(doc, target: Target, support: Callable[[str], dict | None] = l
     clips = sorted((c for c in doc.clips.values() if c.track_id in set(ids) and c.start_tick < target.end_tick and c.start_tick + c.length_tick > target.start_tick),
                    key=lambda c: (ids.index(c.track_id), c.start_tick, c.id))
     aliases |= {f"c{i}": ("clip", c.id) for i, c in enumerate(clips, 1)}
-    # 창을 열어 두면 편집할 때마다 부른다. 한도를 넘는 범위는 목록을 만들기 전에 세기만 하고 그친다(TD-97)
+    # 창을 열어 두면 편집할 때마다 부른다. 한도를 넘는 것이 확실해지면 더 세지 않는다(TD-97).
+    # 알리는 수는 범위가 클립을 다 덮으면 그 클립의 음표 수, 일부만 덮으면 정확히 센 수다
     if sum(len(doc.notes_by_clip.get(c.id, ())) for c in clips) > MAX_NOTES:
-        count = 0
+        found = 0
         for c in clips:
-            a, b, notes = target.start_tick - c.start_tick, target.end_tick - c.start_tick, doc.notes
-            count += sum([a <= notes[i].start_tick < b for i in doc.notes_by_clip.get(c.id, ())])
-        if count > MAX_NOTES:
-            raise SonariaError("error.ai.too_many_notes", count=count, limit=MAX_NOTES)
+            a, b = target.start_tick - c.start_tick, target.end_tick - c.start_tick
+            for i in doc.notes_by_clip.get(c.id, ()):
+                found += a <= doc.notes[i].start_tick < b
+                if found > MAX_NOTES:
+                    break
+            if found > MAX_NOTES:
+                raise SonariaError("error.ai.too_many_notes", count=_count(doc, target, clips), limit=MAX_NOTES)
     notes = [(k, c.start_tick + n.start_tick, n.pitch, n.id) for k, c in enumerate(clips) for n in doc.notes_in_clip(c.id)
              if target.start_tick <= c.start_tick + n.start_tick < target.end_tick]
     aliases |= {f"n{i}": ("note", x[3]) for i, x in enumerate(sorted(notes), 1)}

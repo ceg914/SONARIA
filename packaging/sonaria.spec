@@ -15,7 +15,7 @@ a = Analysis(
     excludes=["tkinter", "pytest", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.QtWebEngineCore", "PySide6.QtNetwork", "PySide6.QtPdf"],
 )
 # 쓰지 않는 Qt 부품. 번역 파일은 한국어만 남긴다
-DROP = ("qt6qml", "qt6quick", "qt6pdf", "qt6virtualkeyboard", "opengl32sw", "qt6network")
+DROP = ("qt6qml", "qt6quick", "qt6pdf", "qt6virtualkeyboard", "opengl32sw", "qt6network", "qtuiotouchplugin", "qpdf")      # 뒤의 둘은 qt6network와 qt6pdf가 있어야 한다
 a.binaries = [b for b in a.binaries if not Path(b[0]).name.lower().startswith(DROP) and "virtualkeyboard" not in b[0].lower()]
 a.datas = [d for d in a.datas if "translations" not in Path(d[0]).parts or Path(d[0]).stem.endswith("_ko")]
 pyz = PYZ(a.pure)

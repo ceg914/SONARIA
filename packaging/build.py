@@ -25,8 +25,8 @@ OUT = ROOT / "build" / "package"
 # 배포판에 들어가는 파이썬 꾸러미
 DISTS = ["PySide6", "PySide6_Essentials", "shiboken6", "pydantic", "pydantic_core", "annotated-types", "typing_extensions", "typing-inspection", "numpy", "soundfile", "cffi",
          "pycparser", "keyring", "jaraco.classes", "jaraco.functools", "jaraco.context", "more-itertools", "pywin32-ctypes"]
-# Windows가 갖고 있는 DLL. VC++ 런타임(msvcp, vcruntime, concrt)은 없는 PC가 있으므로 여기에 넣지 않는다
-SYSTEM = re.compile(r"^(api-ms-win-|ext-ms-|kernel32|kernelbase|ntdll|user32|gdi32|gdi32full|advapi32|shell32|shlwapi|ole32|oleaut32|ws2_32|winmm|ucrtbase|msvcrt|crypt32|bcrypt|"
+# Windows 10 1703 이상이 갖고 있는 DLL(icuuc는 1703부터). VC++ 런타임(msvcp, vcruntime, concrt)은 없는 PC가 있으므로 여기에 넣지 않는다
+SYSTEM = re.compile(r"^(api-ms-win-.*|ext-ms-.*|icuuc|icuin|mscms|kernel32|kernelbase|ntdll|user32|gdi32|gdi32full|advapi32|shell32|shlwapi|ole32|oleaut32|ws2_32|winmm|ucrtbase|msvcrt|crypt32|bcrypt|"
                     r"comdlg32|comctl32|dwmapi|uxtheme|imm32|version|setupapi|rpcrt4|secur32|userenv|netapi32|iphlpapi|dnsapi|winhttp|wtsapi32|d3d9|d3d11|d3d12|dxgi|dcomp|dwrite|d2d1|"
                     r"dsound|ksuser|avrt|mmdevapi|powrprof|psapi|dbghelp|mpr|authz|shcore|opengl32|winspool|propsys|cfgmgr32|hid|normaliz|usp10|msimg32|wldap32|ncrypt|d3dcompiler_47|uiautomationcore|"
                     r"windowscodecs|mf|mfplat|mfreadwrite|bcryptprimitives|dbgeng|pdh|wsock32|runtimeobject|combase|cabinet|msi|urlmon|wininet|credui|winusb|dxva2|evr|strmiids|python3\d*)(\.|$)", re.I)
