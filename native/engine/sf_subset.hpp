@@ -14,6 +14,7 @@ struct SfSubset {
     std::string path;                                   // UTF-8 원본 경로
     std::vector<std::pair<int, std::string>> presets;   // 원본의 전체 목록: (bank*128+program, 이름)
     std::vector<uint8_t> tail;                          // 새 pdta LIST 청크. 비어 있으면 원본을 그대로 읽어야 한다
+    bool unsafe = false;                                // 원본에 범위를 벗어난 모듈레이터가 있다. 원본을 그대로 읽히면 안 된다
     int64_t tailPos = 0;                                // 원본에서 pdta가 시작하는 위치
 
     int64_t size() const { return tailPos + static_cast<int64_t>(tail.size()); }

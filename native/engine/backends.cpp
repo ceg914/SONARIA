@@ -288,6 +288,7 @@ public:
         if (!synth_) throw std::runtime_error("FluidSynth 신스 생성 실패");
         SfSubset subset = makeSfSubset(cfg_.path, cfg_.bank, cfg_.program);
         presets_ = std::move(subset.presets);
+        if (subset.tail.empty() && subset.unsafe) throw std::runtime_error("손상된 SoundFont: " + cfg_.path);
         if (!subset.tail.empty()) {
             fluid_sfloader_t* loader = new_fluid_defsfloader(settings_);
             if (!loader || fluid_sfloader_set_callbacks(loader, subsetOpen, subsetRead, subsetSeek, subsetTell, subsetClose) != FLUID_OK)

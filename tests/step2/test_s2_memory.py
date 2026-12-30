@@ -388,6 +388,22 @@ def test_every_channel_plays_the_track_instrument(native, tmp_path):
     assert np.abs(first).max() > 0.001 and all(np.array_equal(first, play(c)) for c in (1, 5, 9, 15))
 
 
+def test_modulator_outside_the_spec_is_neutralised(native, tmp_path):
+    """규격(60)을 넘는 번호를 가리키는 모듈레이터. FluidSynth는 검사 없이 배열 밖에 써서 힙을 깼다. 소리는 그 모듈레이터가 없는 것과 같다."""
+    import struct
+
+    good = Path(_sf2(tmp_path / "a.sf2", [(0, 0), (0, 1)])).read_bytes()
+    at = good.index(b"imod") + 8
+    sounds = []
+    for dest, amount in ((201, 200), (0x7FFF, 200), (48, 0)):
+        b = bytearray(good)
+        for k in range(2):
+            struct.pack_into("<Hh", b, at + 10 * k + 2, dest, amount)
+        (tmp_path / "b.sf2").write_bytes(bytes(b))
+        sounds.append(_play(native, str(tmp_path / "b.sf2"), 0, 1)[0])
+    assert np.abs(sounds[2]).max() > 0.001 and np.array_equal(sounds[0], sounds[2]) and np.array_equal(sounds[1], sounds[2])
+
+
 def test_broken_soundfonts_fail_cleanly(native, tmp_path):
     good = Path(_sf2(tmp_path / "a.sf2", [(0, 0), (0, 1)])).read_bytes()
     rng = np.random.default_rng(3)

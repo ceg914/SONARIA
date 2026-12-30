@@ -31,6 +31,12 @@ struct Table {
 using Bytes = std::vector<uint8_t>;
 void append(Bytes& b, const uint8_t* p, size_t n) { b.insert(b.end(), p, p + n); }
 
+// 모듈레이터가 바꿀 생성기 번호. FluidSynth는 규격(60)을 넘는 번호를 검사하지 않고 배열 밖에 쓴다. 0x8000은 다른 모듈레이터로 잇는 표시다
+bool badTarget(const uint8_t* mod) {
+    const uint16_t dest = u16(mod + 2);
+    return dest > 60 && dest < 0x8000;
+}
+
 // 프리셋이나 악기 하나의 존을 옮긴다. link는 oper 생성기의 값(악기 또는 샘플 번호)을 새 번호로 바꾼다.
 template <class F>
 bool copyZones(const Table& bag, const Table& mod, const Table& gen, size_t b0, size_t b1, int oper, F link, Bytes& obag, Bytes& omod, Bytes& ogen) {
@@ -42,7 +48,15 @@ bool copyZones(const Table& bag, const Table& mod, const Table& gen, size_t b0, 
         put16(head, ogen.size() / kGen);
         put16(head + 2, omod.size() / kMod);
         append(obag, head, kBag);
-        if (m1 > m0) append(omod, mod[m0], (m1 - m0) * kMod);
+        for (size_t m = m0; m < m1; ++m) {
+            uint8_t x[kMod];
+            std::memcpy(x, mod[m], kMod);
+            if (badTarget(x)) { // 순번이 밀리지 않도록 자리는 두고 아무 일도 하지 않게 한다
+                put16(x + 2, 60);
+                put16(x + 4, 0);
+            }
+            append(omod, x, kMod);
+        }
         for (size_t g = g0; g < g1; ++g) {
             uint8_t x[kGen];
             std::memcpy(x, gen[g], kGen);
@@ -80,6 +94,8 @@ bool build(const Bytes& src, int bank, int program, SfSubset& out) {
         t[i].count = n / widths[i];
         pos += 8 + n;
     }
+    for (int i : {2, 6})
+        for (size_t m = 0; m < t[i].count; ++m) out.unsafe = out.unsafe || badTarget(t[i][m]);
     const Table &phdr = t[0], &inst = t[4], &shdr = t[8];
     for (size_t p = 0; p + 1 < phdr.count; ++p) {
         const char* s = reinterpret_cast<const char*>(phdr[p]);
