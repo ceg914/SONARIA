@@ -178,6 +178,32 @@ def test_s2_05e_device_loss_recovery(native):
     assert ok, trials
 
 
+@pytest.mark.parametrize("how", ["pause", "stop"])
+def test_play_right_after_pause_is_not_lost(native, how):
+    """엔진이 정지를 아직 처리하지 않았을 때 누른 재생을 버리지 않는다(S2-05e가 느린 PC에서 실패한 원인)."""
+    from sonaria.audio.service import DeviceSettings
+
+    svc = _svc(native)
+    svc.load_project(_doc().snapshot(), None).result()
+    svc.open_device(DeviceSettings(device_name="null", buffer_frames=2048)).result()
+    try:
+        svc.seek_tick(1920)
+        svc.play()                                  # 옮긴 직후의 재생도 옮긴 자리에서 시작한 것으로 안다
+        assert svc.play_start_tick == 1920 and wait_until(None, svc.is_playing, 2.0)
+        for _ in range(5):
+            time.sleep(0.12)
+            getattr(svc, how)()
+            svc.play()
+            time.sleep(0.15)
+            assert svc.is_playing() and svc.play_requested()
+        assert how == "pause" or svc.play_start_tick == 1920
+        svc.play()
+        svc.pause()
+        assert wait_until(None, lambda: not svc.is_playing(), 2.0)
+    finally:
+        svc.shutdown()
+
+
 # ---------------------------------------------------------------- S2-05f
 def test_s2_05f_device_change_while_playing(native):
     from sonaria.audio.service import DeviceSettings

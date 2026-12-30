@@ -195,7 +195,7 @@ class AudioController(QObject):
     def play_pause(self) -> None:
         if self.service is None or self.w.session is None:
             return
-        if self.service.is_playing():
+        if self.service.is_playing() and self.service.play_requested():
             self.service.pause()
         else:
             self.service.play()

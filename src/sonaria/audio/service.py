@@ -132,6 +132,9 @@ class AudioEngineService:
         self.metronome = False
         self.count_in_bars = 0
         self.play_start_tick = 0
+        # 엔진의 playing과 position은 다음 콜백에서야 바뀐다. 그 사이에 온 요청은 마지막으로 시킨 것을 기준으로 판단한다
+        self._want_play = False
+        self._aim_tick: int | None = None     # 멈춘 상태에서 옮긴 위치
         self.device: DeviceSettings | None = None
         self.device_choice: D.DeviceChoice | None = None
         self._device_open = False
@@ -300,6 +303,7 @@ class AudioEngineService:
         self._mark("clear_all")
         self.engine.clear_all()
         self._reset_caches()
+        self._want_play, self._aim_tick = False, None      # 엔진도 멈추고 처음으로 간다
         self._src = None
         self._root = None
 
@@ -368,6 +372,7 @@ class AudioEngineService:
         if reset:
             e.clear_all()
             self._reset_caches()
+            self._want_play, self._aim_tick = False, None      # 엔진도 멈추고 처음으로 간다
             self._last_active.clear()
         ix = C.Index(src)
         plan = C.plan_tracks(src, root, search_dirs=self.search_dirs, profile_dirs=self.profile_dirs,
@@ -606,15 +611,23 @@ class AudioEngineService:
     def is_playing(self) -> bool:
         return bool(self.engine.playing)
 
+    def play_requested(self) -> bool:
+        """마지막으로 시킨 것이 재생인지. 엔진이 아직 따라오지 않았어도 바로 바뀐다."""
+        return self._want_play
+
     @_uses_engine
     def play(self) -> None:
         e = self.engine
-        if e.playing:
+        if e.playing and self._want_play:
             return
         tm = self.tempo_map()
-        pos = self.position_samples()
-        self.play_start_tick = tm.sample_to_tick(max(0, pos)) if tm else 0
-        self._floor = max(0, pos)
+        if self._aim_tick is not None:
+            self.play_start_tick, self._floor = self._aim_tick, tm.tick_to_sample(self._aim_tick) if tm else 0
+        else:
+            pos = self.position_samples()
+            self.play_start_tick = tm.sample_to_tick(max(0, pos)) if tm else 0
+            self._floor = max(0, pos)
+        self._want_play, self._aim_tick = True, None
         if self.count_in_bars > 0 and self._src is not None and self._click is not None:
             beats, beat_samples, bpb = C.count_in_params(self._src, self.play_start_tick, self.count_in_bars,
                                                         self.sample_rate)
@@ -624,14 +637,17 @@ class AudioEngineService:
 
     @_uses_engine
     def pause(self) -> None:
+        self._want_play = False
         self.engine.stop()
 
     @_uses_engine
     def stop(self) -> None:
         """정지: 보유 음을 해제하고 재생을 시작한 위치로 돌아간다."""
         e = self.engine
+        self._want_play = False
         e.stop()
-        e.seek_tick(int(self.play_start_tick))
+        self._aim_tick = int(self.play_start_tick)
+        e.seek_tick(self._aim_tick)
 
     @_uses_engine
     def seek_tick(self, tick: int) -> None:
@@ -639,8 +655,8 @@ class AudioEngineService:
         self.engine.seek_tick(tick)
         tm = self.tempo_map()
         self._floor = tm.tick_to_sample(tick) if tm else 0
-        if not self.is_playing():
-            self.play_start_tick = tick
+        if not self._want_play:
+            self.play_start_tick = self._aim_tick = tick
 
     @_uses_engine
     def set_loop(self, start_tick: int, end_tick: int, enabled: bool) -> None:
@@ -765,7 +781,7 @@ class AudioEngineService:
         """샘플레이트 변경: 새 엔진에 프로젝트를 다시 올리고 재생 상태(위치 tick, 재생 여부)를 옮긴다."""
         self._mark("rebuild_engine")
         old = self.engine
-        was_playing = bool(old.playing)
+        was_playing = self._want_play
         tm_old = self.tempo_map()
         pos = int(old.position)
         tick = tm_old.sample_to_tick(max(0, pos)) if tm_old else 0
@@ -819,7 +835,7 @@ class AudioEngineService:
     def _recover(self, reason: str, detected: float, age_ms: float):
         self._mark("recover")
         e = self.engine
-        was_playing = bool(e.playing)
+        was_playing = self._want_play
         pos_before = int(e.position)
         self.notify(ServiceEvent("device_lost", "audio.notice.device_lost", {"reason": reason}))
         try:

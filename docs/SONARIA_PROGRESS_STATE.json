@@ -118,9 +118,7 @@
     "10-07": "NOT_RUN",
     "10-08": "NOT_RUN"
   },
-  "new_failures": [
-    "S2-05e(Windows CI, cd16269와 dd9273f에서 연달아. c237030에서는 통과. TD-25와의 관계 미확인)"
-  ],
+  "new_failures": [],
   "known_failures": {
     "linux": [
       "T17-R1(CI)",
@@ -131,7 +129,8 @@
       "S2-09a",
       "S2-09d(간헐)",
       "S2A-01",
-      "S2A-13"
+      "S2A-13",
+      "S2-05e(간헐, 원인 수정함. CI 재확인 전)"
     ]
   },
   "next": {
