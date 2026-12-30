@@ -203,3 +203,5 @@ PID 확인은 Linux에서 `kill(pid, 0)`, Windows에서 `OpenProcess` + `GetExit
 - `extensions.links`: 작업 공간의 공유본을 가리키는 연결. 비어 있으면 쓰지 않는다.
 - `extensions.game`: `segments`, `transitions`는 비어 있으면 쓰지 않는다. `layers`는 이름과 트랙 목록이다.
 - 작업 공간 파일은 `workspace.json` 형식 2다. 형식 1은 열 때 옮기고 `workspace.v1.json`으로 남긴다.
+
+- `extensions.notation`(STEP 11): 못갖춘마디 여부와 트랙별 이조·음자리표. 기본값이면 쓰지 않는다.

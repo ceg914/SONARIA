@@ -138,6 +138,6 @@
 | 8 믹싱 | M8, A STEP 8 | TD-08, 25 | 8-12 | PARTIAL |
 | 9 OST 작업 공간 | M9 | TD-15 | 9개 항목 PASS(`STEP_9_REPORT.md`) | PASS |
 | 10 게임 음악 | M9 | STEP 8 | 8개 가운데 7개 PASS. 게임 엔진 확인(10-08)은 NOT_RUN(`STEP_10_REPORT.md`) | PARTIAL |
-| 11 악보 | M12 단계표, D4 | STEP 4 | 기보용 양자화 자료형 | NOT_RUN |
+| 11 악보 | M12 단계표, D4 | STEP 4 | 7개 가운데 6개 PASS, 11-07(다른 프로그램에서 읽기)은 PARTIAL(`STEP_11_REPORT.md`) | PARTIAL |
 | 12 안정화 | M13, D4 | TD-01, 16, 19, 20, 24, 27, 29, 31 | 통합 경로 시험, Windows 패키지 | NOT_RUN |
 | 13 VST3 | M 254행 | 별도 승인 | 조사와 설계 문서부터 | PENDING_APPROVAL. 설계 문서도 아직 없음 |
