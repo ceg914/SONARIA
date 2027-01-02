@@ -99,7 +99,7 @@ def licenses(dest: Path, vcpkg: Path | None, used: list[Path], sfizz: Path | Non
         put(port, ports_version(vcpkg, port), "copyright 파일 참고", [(f, "copyright")] if f.is_file() else [])
     for f in sorted((ROOT / "resources" / "fonts").glob("*-LICENSE.txt")):
         put("글꼴 " + f.name.removesuffix("-LICENSE.txt"), "fonts.lock.json", "OFL-1.1", [(f, f.name)])
-    text = ["SONARIA에 들어 있는 오픈 소스", "", "Qt와 PySide6, FluidSynth, libsndfile 등 LGPL 라이브러리는 따로 있는 DLL로 들어 있다. 같은 이름의 호환되는 파일로 바꿔 쓸 수 있다.",
+    text = ["SONARIA에 들어 있는 오픈 소스", "", "Qt와 PySide6, FluidSynth, libsndfile, mpg123, LAME 등 LGPL 라이브러리는 따로 있는 DLL로 들어 있다. 같은 이름의 호환되는 파일로 바꿔 쓸 수 있다.",
             "음원(SoundFont, SFZ)은 들어 있지 않다.", ""] + [f"- {r['name']} {r['version']}: {r['license']}" for r in rows]
     (dest / "NOTICE.txt").write_text("\n".join(text) + "\n", encoding="utf-8")
     return rows
@@ -122,6 +122,15 @@ def ports(vcpkg: Path, used: list[Path]) -> set[str]:
             if d and d not in out and not d.startswith("vcpkg-"):
                 out.add(d)
                 todo.append(d)
+    return out
+
+
+def owners(vcpkg: Path, used: list[Path]) -> dict[str, str]:
+    """DLL 이름 → 그것을 설치한 vcpkg 꾸러미. 못 찾으면 빈 문자열."""
+    out = {f.name: "" for f in used}
+    for lst in (vcpkg.parent / "vcpkg" / "info").glob("*_x64-windows.list"):
+        have = {line.rsplit("/", 1)[-1].lower() for line in lst.read_text(encoding="utf-8").splitlines() if "/bin/" in line and "/debug/" not in line}
+        out.update({n: lst.name.split("_")[0] for n in out if n.lower() in have})
     return out
 
 
@@ -169,6 +178,9 @@ def main() -> int:
         return 2
     lic = licenses(stage / "licenses", a.dlls, used, a.sfizz)
     empty = [r["name"] for r in lic if not r["files"]]
+    noted = {r["name"] for r in lic}
+    dll_of = owners(a.dlls, used) if a.dlls and used else {}
+    empty += [f"{dll}({port or '꾸러미를 못 찾음'})" for dll, port in dll_of.items() if port not in noted]
     subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--distpath", str(OUT), "--workpath", str(OUT / "work"), str(ROOT / "packaging" / "sonaria.spec")],
                    check=True, env={**os.environ, "SONARIA_STAGE": str(stage)})
     app = OUT / "SONARIA"
@@ -179,12 +191,15 @@ def main() -> int:
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f, Path("SONARIA") / f.relative_to(app))
-    man = {"version": __version__, "files": len(files), "bytes": sum(f.stat().st_size for f in files), "missing_dlls": lost, "without_license_file": empty, "licenses": lic,
+    man = {"version": __version__, "files": len(files), "bytes": sum(f.stat().st_size for f in files), "missing_dlls": lost, "without_license_file": empty, "dll_packages": dll_of, "licenses": lic,
            "zip": {"name": zp.name, "bytes": zp.stat().st_size, "sha256": sha(zp)},
            "native": sorted(f.name for f in (stage / "native").iterdir()), "tree": {str(f.relative_to(app)).replace("\\", "/"): sha(f) for f in files}}
     (OUT / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (OUT / "SHA256SUMS.txt").write_text(f"{man['zip']['sha256']}  {zp.name}\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in man.items() if k not in ("tree", "licenses")}, ensure_ascii=False, indent=1))
+    for x in lic:
+        n = sum((stage / "licenses" / re.sub(r"[^\w.-]", "_", x["name"]) / f).stat().st_size for f in x["files"])
+        print(f"고지 {x['name']} {x['version']}: 파일 {len(x['files'])}개, {n}바이트")
     return 1 if lost or empty else 0
 
 
