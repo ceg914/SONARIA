@@ -1,12 +1,11 @@
 ﻿# 설치 프로그램 검증: 설치 → 실행 → 저장·복원·내보내기 → 제거. 설치 폴더 밖의 도구에 기대지 않도록 PATH를 Windows 기본값으로 줄인다.
-# 사용: powershell -ExecutionPolicy Bypass -File tools\windows\verify_package.ps1 -Setup <setup.exe> [-Sf2 <test.sf2>] [-Out 결과.json]
-param([Parameter(Mandatory)][string]$Setup, [string]$Sf2 = "", [string]$Out = "package-verify.json")
+# 사용: powershell -ExecutionPolicy Bypass -File tools\windows\verify_package.ps1 -Setup <setup.exe> [-Out 결과.json]
+param([Parameter(Mandatory)][string]$Setup, [string]$Out = "package-verify.json")
 $ErrorActionPreference = "Stop"
 $work = Join-Path $env:TEMP ("소나리아 점검 " + [guid]::NewGuid().ToString("N").Substring(0, 8))
 $app = Join-Path $work "설치 폴더\SONARIA"
 $data = Join-Path $work "작업"
 New-Item -ItemType Directory -Force $data | Out-Null
-if ($Sf2) { Copy-Item $Sf2 (Join-Path $data "test.sf2") }
 $r = [ordered]@{ setup = (Split-Path $Setup -Leaf); sha256 = (Get-FileHash $Setup -Algorithm SHA256).Hash.ToLower(); os = [Environment]::OSVersion.VersionString }
 $p = Start-Process $Setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=`"$app`"", "/LOG=`"$work\install.log`"" -PassThru -Wait
 $r.install_exit = $p.ExitCode

@@ -11,19 +11,20 @@ from pathlib import Path
 
 
 def _instruments(work: Path) -> list[tuple[str, str]]:
-    """(엔진, 파일). 작은 사인 SFZ를 만들고, 작업 폴더에 test.sf2가 있으면 함께 쓴다."""
+    """(엔진, 파일). 작은 사인파로 SFZ, SF2, SF3를 만든다. SF3는 묶음에 든 FluidSynth와 libsndfile을 함께 확인한다."""
     import numpy as np
     import soundfile as sf
+
+    from .testtone import make_sf2, make_sf3
 
     d = work / "음원"
     d.mkdir(exist_ok=True)
     t = np.arange(48000) / 48000
     sf.write(d / "sine.wav", (0.4 * np.sin(2 * math.pi * 440 * t)).astype("float32"), 48000, subtype="PCM_16")
     (d / "sine.sfz").write_text("<region> sample=sine.wav key=69 lokey=0 hikey=127 loop_mode=loop_continuous loop_start=0 loop_end=47999\n", encoding="utf-8")
-    out = [("testpulse", ""), ("sfizz", str(d / "sine.sfz"))]
-    if (work / "test.sf2").is_file():
-        out.append(("fluidsynth", str(work / "test.sf2")))
-    return out
+    make_sf2(d / "sine.sf2")
+    make_sf3(d / "sine.sf3")
+    return [("testpulse", ""), ("sfizz", str(d / "sine.sfz")), ("fluidsynth", str(d / "sine.sf2")), ("fluidsynth", str(d / "sine.sf3"))]
 
 
 def run(paths, work: Path) -> int:
@@ -64,7 +65,7 @@ def _run(paths, work: Path) -> int:
     s = win.create_project(work, "자체 점검")
     kinds = _instruments(work)
     for i, (eng, path) in enumerate(kinds):
-        s.history.execute(AddTrack(Track(id=f"t{i}", name=eng)))
+        s.history.execute(AddTrack(Track(id=f"t{i}", name=Path(path).name or eng)))
         s.history.execute(AssignInstrument(f"t{i}", Instrument(id=f"i{i}", name=eng, engine=eng, source_kind="file", source=path)))
         s.history.execute(AddClip(Clip(id=f"c{i}", track_id=f"t{i}", name="", start_tick=0, length_tick=3840)))
         s.history.execute(AddNotes([Note(id=f"n{i}{k}", clip_id=f"c{i}", pitch=60 + k, start_tick=960 * k, length_tick=900, velocity=100) for k in range(4)]))

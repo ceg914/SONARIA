@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """STEP 2 ADDENDUM S2A-01 기준선 캡처.
 
-ADDENDUM(이펙터 체인) 구현 전의 HEAD에서 한 번 실행해 결정적 신호의 SHA-256 해시를 남긴다.
+결정적 신호의 SHA-256 해시를 남긴다. 첫 기준선은 ADDENDUM(이펙터 체인) 구현 전의 bfd3d35에서 구웠고
+docs/step2_evidence/results/S2A-01_baseline_bfd3d35.json에 있다. 지금 기준선은 첫 블록의 음량을 고친 뒤(TD-93)의 값이다.
+근거: docs/step2_evidence/S2A-01_REBASELINE.md.
 구현 뒤 빈 체인·안정된 바이패스 상태에서 같은 신호를 같은 해시로 재현해야 S2A-01이 PASS다
-(docs/STEP_2_TEST_PLAN.md ADDENDUM 장). 커밋 bfd3d35(ADDENDUM 작업 시작 직전)에서 실행했다.
+(docs/STEP_2_TEST_PLAN.md ADDENDUM 장).
 
 결과: artifacts/step2/results/S2A-01_baseline.json(원본, Git 제외), docs/step2_evidence/results/에 사본.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
+import platform
 import sys
 import time
 from pathlib import Path
@@ -21,6 +25,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("SONARIA_AUDIO_DEVICE", "null")
+
+import numpy as np  # noqa: E402
 
 from step2.s2util import real_instruments, synth_instruments  # noqa: E402
 from sonaria.engine import native as N  # noqa: E402
@@ -32,7 +38,27 @@ def sha(x) -> str:
     return hashlib.sha256(x.tobytes()).hexdigest()
 
 
+def cpu() -> dict:
+    """해시가 기계마다 다를 수 있어 어떤 CPU에서 구웠는지 남긴다."""
+    name = platform.processor()
+    if os.name == "nt":
+        import winreg
+
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+            name = winreg.QueryValueEx(k, "ProcessorNameString")[0].strip()
+    elif Path("/proc/cpuinfo").is_file():
+        name = next((x.split(":", 1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name")), name)
+    try:
+        from numpy._core._multiarray_umath import __cpu_features__ as f
+    except ImportError:
+        f = {}
+    return {"name": name, "id": platform.processor(), "features": [k for k in ("SSE42", "AVX", "F16C", "FMA3", "AVX2", "AVX512F", "AVX512_SKX", "AVX512_ICL") if f.get(k)]}
+
+
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--save", type=Path, help="오프라인 렌더의 샘플을 npz로 함께 저장")
+    args = ap.parse_args()
     mod, st = N.load("")
     if mod is None:
         print("네이티브 모듈 없음:", st)
@@ -80,6 +106,8 @@ def main() -> int:
     out["offline_master_sha256"] = sha(m1)
     out["offline_master_peak_dbfs"] = round(20.0 * __import__("numpy").log10(max(1e-9, float(abs(m1).max()))), 2)
     out["offline_stem_sha256"] = {f"track{i}": sha(s1[i]) for i in range(len(s1))}
+    if args.save:
+        np.savez_compressed(args.save, master=m1, stems=s1)
     out["offline_frames"] = int(m1.shape[0])
 
     # 2) null 장치 실시간 캡처(고정 블록 256): 한 트랙(testpulse)으로 짧게
@@ -102,13 +130,14 @@ def main() -> int:
     out["realtime_capture_frames"] = int(rt.shape[0])
 
     out["sample_rate"] = SR
-    out["source_commit"] = os.environ.get("SONARIA_BASELINE_COMMIT", "bfd3d35")
+    out["source_commit"] = os.environ.get("SONARIA_BASELINE_COMMIT", "")
+    out["cpu"] = cpu()
     out["captured_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
     dst = ROOT / "artifacts" / "step2" / "results" / "S2A-01_baseline.json"
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({k: v for k, v in out.items() if "sha256" not in k or not isinstance(v, dict)}, ensure_ascii=False, indent=1))
+    print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0
 
 

@@ -48,13 +48,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}\vcpkg-bincache
-          key: vcpkg-x64-windows-fluidsynth-portaudio-libsndfile-v1
+          key: vcpkg-x64-windows-fluidsynth-sndfile-portaudio-libsndfile-v2
 
       - name: 의존성 설치(vcpkg FluidSynth, PortAudio, libsndfile)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
-          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install fluidsynth:x64-windows portaudio:x64-windows libsndfile:x64-windows --clean-after-build
+          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install "fluidsynth[sndfile]:x64-windows" portaudio:x64-windows libsndfile:x64-windows --clean-after-build
           & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" list | Tee-Object -FilePath vcpkg-list.txt
 
       - name: sfizz 1.2.3 / liquidsfz 소스 받기
@@ -175,9 +175,8 @@ jobs:
         if: always()
         shell: powershell
         run: |
-          python -c "import sys; sys.path.insert(0, 'tools'); from make_test_instruments import make_sf2; from pathlib import Path; make_sf2(Path('test.sf2'))"
           $s = (Get-ChildItem build\package\*-setup.exe | Select-Object -First 1).FullName
-          powershell -ExecutionPolicy Bypass -File tools\windows\verify_package.ps1 -Setup $s -Sf2 test.sf2 -Out package-verify.json
+          powershell -ExecutionPolicy Bypass -File tools\windows\verify_package.ps1 -Setup $s -Out package-verify.json
           exit $LASTEXITCODE
 
       - name: liquidsfz clang-cl 빌드 시도(실험적, 실패해도 계속)

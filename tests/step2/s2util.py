@@ -59,12 +59,12 @@ def build_dir() -> Path:
 
 
 def synth_instruments() -> dict:
-    """합성 사인파 SF2·SFZ(시험 전용, 커밋하지 않음)를 만든다."""
+    """합성 사인파 SF2·SF3·SFZ(시험 전용, 커밋하지 않음)를 만든다."""
     sf2 = TEST_INSTR / "sonaria_test_sine.sf2"
-    if not sf2.is_file():
+    if not (sf2.is_file() and sf2.with_suffix(".sf3").is_file()):
         subprocess.run([sys.executable, str(ROOT / "tools" / "make_test_instruments.py"), str(TEST_INSTR)], check=True,
                        capture_output=True)
-    return {"sf2": str(sf2), "sfz": str(TEST_INSTR / "sonaria_test_sine.sfz")}
+    return {"sf2": str(sf2), "sf3": str(sf2.with_suffix(".sf3")), "sfz": str(TEST_INSTR / "sonaria_test_sine.sfz")}
 
 
 def real_instruments() -> dict:

@@ -9,7 +9,7 @@ $root = Resolve-Path "$PSScriptRoot\..\.."
 Set-Location $root
 if (-not $env:VCPKG_ROOT) { throw "VCPKG_ROOT 환경 변수가 없습니다" }
 
-& "$env:VCPKG_ROOT\vcpkg.exe" install fluidsynth:x64-windows portaudio:x64-windows libsndfile:x64-windows
+& "$env:VCPKG_ROOT\vcpkg.exe" install "fluidsynth[sndfile]:x64-windows" portaudio:x64-windows libsndfile:x64-windows
 python -m pip install pybind11==3.1.0 ninja numpy pydantic pytest soundfile mido PySide6 pyloudnorm keyring
 
 if (-not (Test-Path ext\sfizz-1.2.3)) {
