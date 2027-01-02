@@ -1,8 +1,24 @@
 # SONARIA 잔여 작업 보고서
 
-2026-12-27, 여덟째 세션까지. STEP 4는 9개 항목이 모두 PASS다. STEP 5는 11개 가운데 9개, STEP 6은 14개 가운데 11개가 PASS다. STEP 7은 14개 가운데 11개, STEP 8은 12개 가운데 5개가 PASS다. STEP 9~12는 시작하지 않았다. STEP 13은 승인 대기이고 조사 문서도 없다.
+2027-01-02 기준이다.
 
-요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`, `STEP_6_REPORT.md`에 있다.
+| STEP | 항목 | PASS | 나머지 |
+|---|---:|---:|---|
+| 3 | 14 | 8 | PARTIAL 3-04, 3-10, 3-11, 3-12. BLOCKED 3-13. PENDING_APPROVAL 3-14 |
+| 4 | 9 | 9 | |
+| 5 | 11 | 9 | PARTIAL 5-09, 5-10 |
+| 6 | 14 | 11 | PARTIAL 6-08. BLOCKED 6-13. PENDING_APPROVAL 6-14 |
+| 7 | 14 | 11 | PARTIAL 7-11, 7-13. PENDING_APPROVAL 7-14 |
+| 8 | 12 | 11 | BLOCKED 8-12 |
+| 9 | 9 | 9 | |
+| 10 | 8 | 7 | NOT_RUN 10-08 |
+| 11 | 7 | 6 | PARTIAL 11-07 |
+| 12 | 9 | 6 | FAIL 12-03. NOT_RUN 12-04. PARTIAL 12-09 |
+| 13 | | | PENDING_APPROVAL. 설계 문서도 아직 없다 |
+
+실제 오디오 장치, 사용자가 쓰는 Windows PC, 청취는 모두 NOT_RUN이다. 안정판이 아니다.
+
+요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`부터 `STEP_12_REPORT.md`까지에 있다.
 
 ## 아홉째 세션 넷째 한도(2026-12-30, 최신)
 

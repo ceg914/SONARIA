@@ -155,6 +155,7 @@
 
 - 근거 문서: `STEP_2_ADDENDUM.md`(저장소 루트, 사용자 업로드 원문). 이 장은 그 문서의 요구를 시험으로 바꾼 것이며, 1~11장의 기존 기준은 하나도 바꾸지 않는다. 공통 기록 규칙(11장)을 그대로 따른다.
 - 기준선 커밋: `bfd3d35`(ADDENDUM 작업 시작 직전의 HEAD). S2A-01의 "빈 체인·안정된 바이패스 = 기존 신호"는 이 커밋에서 `tools/capture_addendum_baseline.py`로 미리 구운 해시(`artifacts/step2/results/S2A-01_baseline.json`, 사본 `docs/step2_evidence/results/`)와 비교한다.
+- 2027-01-02: TD-93으로 첫 블록의 음량이 바뀌어 사용자 승인으로 기준값을 새로 떴다(`327bbd8`). 옛 값과 근거: `step2_evidence/S2A-01_REBASELINE.md`.
 - 이 장의 시험은 모두 testpulse·합성 사인·독립 재계산(Python float64) 신호로 한다. 실제 기타·베이스·드럼·신스 음원의 확보·청취는 STEP 3·5 범위이고 이번 장에서 다루지 않는다(ADDENDUM 0장).
 
 ### 12.1 DSP 모듈 정의(실행 전 고정)
