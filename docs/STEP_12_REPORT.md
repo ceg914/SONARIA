@@ -37,7 +37,7 @@ P99는 예산의 18%다. 늦은 4번은 이 VM에서 실시간 스레드도 가�
 - 만들기: `python packaging/build.py --native build/win --dlls <vcpkg>/installed/x64-windows --sfizz <소스>`, 이어서 `ISCC /DAppVersion=0.1.0 packaging\sonaria.iss`. 결과는 `build/package/`에 생긴다.
 - 폴더형이다. LGPL DLL을 바꿔 끼울 수 있다. 관리자 권한 없이 사용자별로 설치하고, 제거해도 프로젝트와 설정은 남긴다. Windows 10 1703 이상이 필요하다.
 - 음원은 넣지 않았다. 서명하지 않아 Windows가 경고할 수 있다.
-- 저장소가 공개라 CI 산출물로 올리지 않았다. 그래서 지금 받을 수 있는 패키지 파일은 없다. 받는 방법은 `docs/USER_DECISIONS.md` 1번에서 정한다.
+- 저장소가 비공개일 때만 CI가 설치 파일을 14일 동안 올린다. 2027-01-02에는 공개 상태여서 올리지 않았고, 지금 받을 수 있는 패키지 파일은 없다. PC 시험 순서는 `docs/WINDOWS_TEST_GUIDE.md`에 있다.
 - 체크섬(CI에서 만들 때마다 달라진다): `0629fe8`의 설치 파일 SHA-256 `51e4353d8fd178c2feddb0dd98f145d20304d58ee0ecb6ba61633827aa033d10`
 - `cd17d08`까지의 패키지는 FluidSynth에 `sndfile` 기능이 없어 SF3를 열지 못했다.
 

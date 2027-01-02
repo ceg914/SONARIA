@@ -3,7 +3,7 @@
   "updated": "2027-01-02",
   "branch": "claude/great-goodall-dmc1fl",
   "start_commit": "f138c79",
-  "last_verified_commit": "0629fe8",
+  "last_verified_commit": "13e6a46",
   "work_tree": "작업 브랜치에 푸시함",
   "items": {
     "E-01": "BLOCKED",
@@ -149,22 +149,22 @@
     ]
   },
   "next": {
-    "item": "STEP 13 설계 문서, STEP 3~7 남은 항목",
-    "what": "STEP_13_PRE_DESIGN.md를 쓰고, docs/USER_DECISIONS.md의 답에 따라 3-12, 6-14, 7-14를 진행",
-    "first_command": "sed -n '/## 7\\. STEP 13/,/^## 8/p' docs/SONARIA_REMAINING_DIRECTIVE_2.md"
+    "item": "설치 파일 올리기, 사용자 PC 시험(12-04, 12-09)",
+    "what": "저장소가 비공개가 되면 Windows CI를 다시 돌려 산출물을 확인하고, WINDOWS_TEST_GUIDE.md의 결과를 기록",
+    "first_command": "gh api repos/ceg914/sonaria --jq .visibility"
   },
   "usage": {
-    "new_tokens_measured": 237645,
-    "since": "2027-01-02T06:38:57Z",
+    "new_tokens_measured": 94090,
+    "since": "2027-01-02T08:38:19Z",
     "limits": {
-      "target": 250000,
-      "stop": 350000,
-      "cap": 450000
+      "target": 100000,
+      "stop": 150000,
+      "cap": 200000
     }
   },
   "verification": {
-    "linux_local": "2961383 전체 회귀: S2A-01 통과, STEP 6의 경쟁 하나만 실패. e12c880에서 고친 뒤 STEP 1, 3~12 모두 통과. 0629fe8은 packaging/build.py만 바꿈",
+    "linux_local": "2961383 전체 회귀: S2A-01 통과, STEP 6의 경쟁 하나만 실패. e12c880에서 고친 뒤 STEP 1, 3~12 모두 통과. 0629fe8은 packaging/build.py만 바꿈. 13e6a46(SF3 등록 수정)은 STEP 1, 3, 12만 다시 돌려 통과",
     "render_24_final_engine": true,
-    "ci": "0629fe8 Linux: T17-R1, S2A-01 실패. Windows: S2-09a, S2A-01, S2A-13 실패, SF3를 포함한 설치 검증 통과"
+    "ci": "13e6a46 Windows: S2-09a, S2-09d, S2A-01, S2A-13 실패, 설치 검증 통과, 공개 저장소라 업로드 건너뜀. Linux CI 결과는 확인하지 않음"
   }
 }
