@@ -381,7 +381,7 @@ class AnalysisDialog(QDialog):
         b["apply"].setEnabled(has and self.res is not None and self._ready and not busy)
 
     def set_running(self, task) -> None:
-        self._task = task if task is not None and task.active else None
+        self._task = task       # 벌써 끝난 작업이어도 결과를 받을 때까지는 도는 것으로 둔다
         self.progress.setValue(0)
         self.progress.setVisible(self._task is not None)
         self._poll.start() if self._task else self._poll.stop()

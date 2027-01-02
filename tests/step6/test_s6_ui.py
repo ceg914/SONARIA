@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import time
 
 import numpy as np
 import pytest
@@ -221,3 +222,24 @@ def test_leaving_project_while_analyzing(win, tmp_path):
     w.close_project()
     assert _wait(lambda: w.analysis.task is None or not w.analysis.task.active)
     assert w.session is None and not w.said
+
+
+def test_controls_stay_busy_until_a_fast_result_is_shown(win, tmp_path, monkeypatch):
+    """캐시에서 읽는 분석은 창이 작업을 표시하기 전에 끝날 수 있다. 그래도 결과를 보여 줄 때까지는 다시 실행할 수 없어야 한다."""
+    w = win
+    _import(w, tmp_path, _song())
+    w.analysis.show()
+    assert _wait(lambda: len(w.analysis.dialog.view.peaks) > 100)
+    assert _run(w) == 1
+    submit = w.ctx.tasks.submit
+
+    def finished_first(key, fn, on_done=None):
+        h = submit(key, fn, on_done=on_done)
+        end = time.monotonic() + 30
+        while h.active and time.monotonic() < end:     # 화면 이벤트를 돌리지 않고 작업만 끝낸다
+            time.sleep(0.005)
+        return h
+    monkeypatch.setattr(w.ctx.tasks, "submit", finished_first)
+    assert _run(w) == 0
+    b = w.analysis.dialog.buttons
+    assert b["run"].isEnabled() and not b["cancel"].isEnabled()
