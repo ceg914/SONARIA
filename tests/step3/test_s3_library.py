@@ -263,3 +263,18 @@ def test_ui_workflow(qapp, make_window, tmp_path, native, monkeypatch):
     win.undo()
     assert win.session.doc.state_hash() == state
 
+
+
+@pytest.mark.parametrize("padded", [True, False])
+def test_sf3_with_an_odd_sample_chunk(tmp_path, padded):
+    """MuseScore의 SF3는 홀수 크기 샘플 청크 뒤에 채움 바이트를 넣지 않는다. 표준대로 넣은 파일과 똑같이 등록된다."""
+    from sonaria.testtone import make_sf2
+
+    p = tmp_path / "악기.sf3"
+    make_sf2(p)
+    b = p.read_bytes()
+    i, j = b.index(b"sdta") - 8, b.index(b"pdta") - 8
+    odd = b"LIST" + struct.pack("<I", j - i - 8 + 1) + b[i + 8:j] + b"\x01" + (b"\0" if padded else b"")
+    body = b[8:i] + odd + b[j:]
+    p.write_bytes(b"RIFF" + struct.pack("<I", len(body)) + body)
+    assert [(x.name, x.bank, x.program) for x in scan_file(p).patches] == [("Sine", 0, 0)]

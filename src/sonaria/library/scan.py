@@ -88,7 +88,10 @@ def _scan_sf(path: Path) -> ScanResult:
                 else:
                     raise ScanError("library.error.truncated")
             else:
-                f.seek(n + (n & 1) - (4 if cid == b"LIST" else 0), 1)
+                f.seek(n - (4 if cid == b"LIST" else 0), 1)
+                if n & 1:       # 홀수 크기 뒤에는 채움 바이트가 오지만, MuseScore의 SF3처럼 생략한 파일도 있다
+                    here = f.tell()
+                    f.seek(here if f.read(4) == b"LIST" else here + 1)
     out = []
     for i in range(0, len(phdr) - 38 * 2 + 1, 38):  # 마지막 레코드는 끝 표시(EOP)
         raw, prog, bank = struct.unpack_from("<20sHH", phdr, i)

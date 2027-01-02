@@ -158,7 +158,7 @@ jobs:
           $env:SONARIA_DLL_DIRS = "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin"
           python tools/windows/list_devices.py 2>&1 | Tee-Object -FilePath devices.log
 
-      # 패키지는 여기서 만들어 검사만 한다. 저장소가 공개라 올리면 누구나 받을 수 있으므로 산출물로 올리지 않는다
+      # 공개 저장소의 산출물은 누구나 받을 수 있다. 설치 파일은 저장소가 비공개이고 설치 검증을 통과했을 때만 올린다
       - name: 패키지 만들기(PyInstaller, 라이선스 고지, DLL 검사, 설치 프로그램)
         if: always()
         shell: pwsh
@@ -172,12 +172,36 @@ jobs:
           Get-ChildItem build\package\*.exe, build\package\*.zip | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Length)  $($_.Name)" } | Tee-Object -FilePath package-sums.log
 
       - name: 설치 → 실행 → 저장·복원·내보내기 → 제거
+        id: verify
         if: always()
         shell: powershell
         run: |
           $s = (Get-ChildItem build\package\*-setup.exe | Select-Object -First 1).FullName
           powershell -ExecutionPolicy Bypass -File tools\windows\verify_package.ps1 -Setup $s -Out package-verify.json
           exit $LASTEXITCODE
+
+      - name: 저장소가 비공개인지 확인
+        id: repo
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $p = gh api "repos/$env:GITHUB_REPOSITORY" --jq .private
+          "비공개: $p"
+          "private=$p" >> $env:GITHUB_OUTPUT
+
+      - name: 설치 파일 올리기(비공개 저장소만)
+        if: always() && steps.repo.outputs.private == 'true' && steps.verify.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SONARIA-windows-x64-setup
+          path: |
+            build/package/*-setup.exe
+            package-sums.log
+            docs/WINDOWS_TEST_GUIDE.md
+          if-no-files-found: error
+          retention-days: 14
 
       - name: liquidsfz clang-cl 빌드 시도(실험적, 실패해도 계속)
         if: always()
