@@ -2,7 +2,7 @@
 name: SONARIA Windows render hash
 on:
   push:
-    paths: [".github/workflows/sonaria-windows-render-hash.yml", "tools/compare_renders.py"]
+    paths: [".github/workflows/sonaria-windows-render-hash.yml", "tools/compare_renders.py", "tools/windows/find_approx_ops.py"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +42,12 @@ jobs:
           New-Item -ItemType Directory -Force probe | Out-Null
           Copy-Item (Get-ChildItem build\win -Recurse -Filter "sonaria_native*.pyd").FullName probe
           Copy-Item "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin\*.dll" probe
+      - name: 제조사마다 결과가 다른 근사 명령 찾기
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Select-String -Path build\win\build.ninja -Pattern "/fp:\S+|/arch:\S+" -AllMatches | ForEach-Object { $_.Matches.Value } | Group-Object | Format-Table Count, Name
+          python tools/windows/find_approx_ops.py build/win
       - uses: actions/cache/save@v4      # 실행 파일은 공개 산출물로 올리지 않고 캐시로만 넘긴다
         with:
           path: probe
