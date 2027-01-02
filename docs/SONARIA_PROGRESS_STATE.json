@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "branch": "claude/great-goodall-dmc1fl",
   "start_commit": "f138c79",
-  "last_verified_commit": "cd17d08",
+  "last_verified_commit": "0629fe8",
   "work_tree": "작업 브랜치에 푸시함",
   "items": {
     "E-01": "BLOCKED",
@@ -131,20 +131,20 @@
     "12-05": "PASS(Linux)",
     "12-06": "PASS(가상 장치)",
     "12-07": "PASS",
-    "12-08": "PASS(GitHub Windows 러너)",
+    "12-08": "PASS(GitHub Windows 러너, 0629fe8)",
     "12-09": "PARTIAL(GitHub Windows 러너만)"
   },
   "new_failures": [],
   "known_failures": {
     "linux": [
       "T17-R1(CI)",
-      "S2A-01",
+      "S2A-01(CI, 실제 음원 없음)",
       "S2-11a(CI, dd9273f에서 한 번)"
     ],
     "windows": [
       "S2-09a",
       "S2-09d(간헐)",
-      "S2A-01",
+      "S2A-01(실제 음원 없음)",
       "S2A-13"
     ]
   },
@@ -154,8 +154,8 @@
     "first_command": "sed -n '/## 7\\. STEP 13/,/^## 8/p' docs/SONARIA_REMAINING_DIRECTIVE_2.md"
   },
   "usage": {
-    "new_tokens_measured": 339489,
-    "since": "2026-12-30T10:45:35Z",
+    "new_tokens_measured": 237645,
+    "since": "2027-01-02T06:38:57Z",
     "limits": {
       "target": 250000,
       "stop": 350000,
@@ -163,8 +163,8 @@
     }
   },
   "verification": {
-    "linux_local": "0ba97f3 전체 회귀: S2A-01만 실패, 벤치 6개 통과, 24개 렌더가 새 기준과 동일. cd17d08은 실행 파일의 출력 인코딩만 바꿔 관련 시험만 다시 함",
+    "linux_local": "2961383 전체 회귀: S2A-01 통과, STEP 6의 경쟁 하나만 실패. e12c880에서 고친 뒤 STEP 1, 3~12 모두 통과. 0629fe8은 packaging/build.py만 바꿈",
     "render_24_final_engine": true,
-    "ci": "cd17d08 Linux: STEP 0과 STEP 2 단계 실패(이전 커밋에서는 T17-R1, S2A-01). cd17d08 Windows: S2-09a, S2A-01, S2A-13 실패, 설치 검증 통과"
+    "ci": "0629fe8 Linux: T17-R1, S2A-01 실패. Windows: S2-09a, S2A-01, S2A-13 실패, SF3를 포함한 설치 검증 통과"
   }
 }

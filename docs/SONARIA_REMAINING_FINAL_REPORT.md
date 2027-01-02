@@ -20,7 +20,17 @@
 
 요구별 상태는 `SONARIA_REMAINING_PLAN.md`, 수치는 `SONARIA_REMAINING_METRICS.json`, 기능과 한계는 `STEP_3_REPORT.md`, `STEP_4_REPORT.md`, `STEP_5_REPORT.md`부터 `STEP_12_REPORT.md`까지에 있다.
 
-## 아홉째 세션 넷째 한도(2026-12-30, 최신)
+## 아홉째 세션 다섯째 한도(2027-01-02, 최신)
+
+- Windows에서 SF3가 열리지 않던 것을 고쳤다. FluidSynth를 `sndfile` 기능과 함께 빌드한다. SF3 시험을 STEP 2에, SF3 점검을 설치본 자체 점검에 넣었고 GitHub Windows 러너에서 둘 다 통과했다.
+- 패키지에 DLL 8개가 늘었다. vcpkg DLL 10개를 꾸러미와 고지에 하나씩 대조한다. 빠진 DLL 0개, 고지 누락 0개(`0629fe8`).
+- S2A-01의 기준값을 새로 떴다. 수정 전 엔진과 1~255번 샘플만 달랐다. 근거는 `step2_evidence/S2A-01_REBASELINE.md`, 옛 값도 그 안의 `results/`에 있다.
+- Windows에서 S2A-01 해시가 두 값으로 갈리는 것은 CPU 제조사 때문이다. 최대 차이는 5.96e-08이다(`step2_evidence/S2A-01_WINDOWS_HASH.md`, TD-98).
+- 분석이 아주 빨리 끝나면 취소 단추가 켜지지 않던 경쟁을 고쳤다(`e12c880`). 이전부터 있던 결함이다.
+- 회귀: `2961383`에서 전체를 돌려 STEP 6의 이 경쟁 하나만 실패했다. 고친 뒤 STEP 1, 3~12를 다시 돌려 모두 통과했다. STEP 0, 2와 벤치는 다시 돌리지 않았다.
+- STEP 13은 시작하지 않았다. 실제 장치와 청취는 NOT_RUN이다.
+
+## 아홉째 세션 넷째 한도(2026-12-30)
 
 - STEP 12: 9개 가운데 6개 PASS. 10분 부하는 가상 장치에서 늦은 콜백 4번으로 FAIL, 실제 장치는 NOT_RUN, 설치 검증은 GitHub 러너에서만 해서 PARTIAL이다.
 - Windows 설치 프로그램을 만들었다. 설치, 실행, 저장·복원·내보내기, 제거가 GitHub Windows 러너에서 통과했다. 공개 저장소라 파일은 올리지 않았다.
